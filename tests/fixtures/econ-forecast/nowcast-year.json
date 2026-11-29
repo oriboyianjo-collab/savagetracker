@@ -1,0 +1,16 @@
+[
+  {
+    "chart": { "_comment": "2026-11-27 00:00", "subcaption": "2026-11" },
+    "categories": [{ "category": [{ "label": "11/02" }] }],
+    "dataset": [
+      { "seriesname": "CPI Inflation", "data": [{ "value": "3.04" }] },
+      { "seriesname": "Core CPI Inflation", "data": [{ "value": "2.87" }] },
+      { "seriesname": "PCE Inflation", "data": [{ "value": "3.10" }] },
+      { "seriesname": "Core PCE Inflation", "data": [{ "value": "3.05" }] },
+      { "seriesname": "Actual CPI Inflation", "data": [{ "value": "" }] },
+      { "seriesname": "Actual Core CPI Inflation", "data": [{ "value": "" }] },
+      { "seriesname": "Actual PCE Inflation", "data": [{ "value": "" }] },
+      { "seriesname": "Actual Core PCE Inflation", "data": [{ "value": "" }] }
+    ]
+  }
+]

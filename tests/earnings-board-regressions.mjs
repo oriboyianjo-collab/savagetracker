@@ -514,5 +514,41 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
 }
 
 
+// --- applyEpsEstimate (EARNINGS_ESTIMATES EPS consensus) ---
+{
+  const est = { estimates: [{ date: '2026-12-31', horizon: 'fiscal quarter', eps_estimate_average: '1.234', revenue_estimate_average: '5000000000' }] };
+  const row = { 'סימול': 'XXX', 'תאריך': '2027-01-20', 'רבעון_מסתיים': '2026-12-31', 'מזהה': 'r-1' };
+  ok('applyEpsEstimate fills an empty upcoming row', eb.applyEpsEstimate(row, est, '2026-12-31') && row['צפי_EPS'] === '1.234' && row['מקור_צפי_EPS'] === 'Alpha Vantage EARNINGS_ESTIMATES' && row['בסיס_צפי_EPS'] === 'Analyst consensus (Alpha Vantage)' && row['מטבע_EPS'] === 'USD');
+  ok('applyEpsEstimate adds no note fields', !('הערה' in row) && !('הערה_en' in row));
+
+  const have = { 'סימול': 'XXX', 'צפי_EPS': '2', 'מקור_צפי_EPS': 'https://example.invalid', 'רבעון_מסתיים': '2026-12-31', 'מזהה': 'r-2' };
+  ok('an existing estimate (any source) is never replaced', !eb.applyEpsEstimate(have, est, '2026-12-31') && have['צפי_EPS'] === '2');
+  const avHave = { 'סימול': 'XXX', 'צפי_EPS': '1.1', 'מקור_צפי_EPS': 'Alpha Vantage EARNINGS_CALENDAR', 'רבעון_מסתיים': '2026-12-31', 'מזהה': 'r-3' };
+  ok('an existing Alpha Vantage estimate is never replaced either', !eb.applyEpsEstimate(avHave, est, '2026-12-31') && avHave['צפי_EPS'] === '1.1');
+  const done = { 'סימול': 'XXX', 'בפועל_EPS': '1.5', 'רבעון_מסתיים': '2026-12-31', 'מזהה': 'r-4' };
+  ok('a row with results is never given an estimate', !eb.applyEpsEstimate(done, est, '2026-12-31') && !('צפי_EPS' in done));
+
+  const none = { 'סימול': 'XXX', 'רבעון_מסתיים': '2026-12-31', 'מזהה': 'r-5' };
+  const estNone = { estimates: [{ date: '2026-12-31', horizon: 'fiscal quarter', eps_estimate_average: 'None' }] };
+  ok("'None' estimate leaves the row unchanged", !eb.applyEpsEstimate(none, estNone, '2026-12-31') && !('צפי_EPS' in none));
+  const missing = { 'סימול': 'XXX', 'רבעון_מסתיים': '2026-12-31', 'מזהה': 'r-6' };
+  ok('a missing estimate leaves the row unchanged', !eb.applyEpsEstimate(missing, { estimates: [{ date: '2026-12-31', horizon: 'fiscal quarter' }] }, '2026-12-31') && !('צפי_EPS' in missing));
+  ok('null / malformed payload is safe', !eb.applyEpsEstimate(missing, null, '2026-12-31') && !eb.applyEpsEstimate(missing, {}, '2026-12-31'));
+
+  const two = { 'סימול': 'XXX', 'רבעון_מסתיים': '2026-12-31', 'מזהה': 'r-7' };
+  const estTwo = { estimates: [{ date: '2026-12-29', horizon: 'fiscal quarter', eps_estimate_average: '1' }, { date: '2027-01-03', horizon: 'fiscal quarter', eps_estimate_average: '2' }] };
+  ok('two candidate quarters within 7 days and no exact match -> no fill', !eb.applyEpsEstimate(two, estTwo, '2026-12-31') && !('צפי_EPS' in two));
+  const one = { 'סימול': 'XXX', 'רבעון_מסתיים': '2026-12-31', 'מזהה': 'r-8' };
+  const estOne = { estimates: [{ date: '2026-12-29', horizon: 'fiscal quarter', eps_estimate_average: '0.98' }] };
+  ok('a single candidate within 7 days fills', eb.applyEpsEstimate(one, estOne, '2026-12-31') && one['צפי_EPS'] === '0.98');
+  const annual = { 'סימול': 'XXX', 'רבעון_מסתיים': '2026-12-31', 'מזהה': 'r-9' };
+  const estAnnual = { estimates: [{ date: '2026-12-31', horizon: 'fiscal year', eps_estimate_average: '9' }] };
+  ok('fiscal-year estimates are ignored', !eb.applyEpsEstimate(annual, estAnnual, '2026-12-31'));
+
+  const rev = { 'סימול': 'XXX', 'רבעון_מסתיים': '2026-12-31', 'מזהה': 'r-10' };
+  ok('applyRevEstimate still fills revenue from the same fixture', eb.applyRevEstimate(rev, est, '2026-12-31') && rev['צפי_הכנסות'] === '5B');
+  ok('applyRevEstimate adds no note fields', !('הערה' in rev) && !('הערה_en' in rev));
+}
+
 if (failed) { console.log(failed + ' failed'); process.exit(1); }
 console.log('all earnings-board checks passed');

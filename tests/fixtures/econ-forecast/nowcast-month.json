@@ -1,0 +1,44 @@
+[
+  {
+    "chart": { "_comment": "2026-11-27 00:00", "subcaption": "2026-10" },
+    "categories": [{ "category": [{ "label": "11/02" }] }],
+    "dataset": [
+      { "seriesname": "CPI Inflation", "data": [{ "value": "0.30" }, { "value": "0.31" }] },
+      { "seriesname": "Core CPI Inflation", "data": [{ "value": "0.25" }] },
+      { "seriesname": "PCE Inflation", "data": [{ "value": "0.14" }] },
+      { "seriesname": "Core PCE Inflation", "data": [{ "value": "0.27" }] },
+      { "seriesname": "Actual CPI Inflation", "data": [{ "value": "0.40" }] },
+      { "seriesname": "Actual Core CPI Inflation", "data": [{ "value": "0.30" }] },
+      { "seriesname": "Actual PCE Inflation", "data": [{ "value": "0.30" }] },
+      { "seriesname": "Actual Core PCE Inflation", "data": [{ "value": "0.30" }] }
+    ]
+  },
+  {
+    "chart": { "_comment": "2026-11-27 00:00", "subcaption": "2026-11" },
+    "categories": [{ "category": [{ "label": "11/02" }] }],
+    "dataset": [
+      { "seriesname": "CPI Inflation", "data": [{ "value": "0.24" }, { "value": "" }] },
+      { "seriesname": "Core CPI Inflation", "data": [{ "value": "0.21" }] },
+      { "seriesname": "PCE Inflation", "data": [{ "value": "0.14" }] },
+      { "seriesname": "Core PCE Inflation", "data": [{ "value": "0.27" }] },
+      { "seriesname": "Actual CPI Inflation", "data": [{ "value": "" }] },
+      { "seriesname": "Actual Core CPI Inflation", "data": [{ "value": "" }] },
+      { "seriesname": "Actual PCE Inflation", "data": [{ "value": "" }] },
+      { "seriesname": "Actual Core PCE Inflation", "data": [{ "value": "" }] }
+    ]
+  },
+  {
+    "chart": { "_comment": "2026-11-27 00:00", "subcaption": "2026-12" },
+    "categories": [{ "category": [{ "label": "11/02" }] }],
+    "dataset": [
+      { "seriesname": "CPI Inflation", "data": [{ "value": "0.18" }] },
+      { "seriesname": "Core CPI Inflation", "data": [{ "value": "0.20" }] },
+      { "seriesname": "PCE Inflation", "data": [{ "value": "-0.0009" }] },
+      { "seriesname": "Core PCE Inflation", "data": [{ "value": "0.22" }] },
+      { "seriesname": "Actual CPI Inflation", "data": [{ "value": "" }] },
+      { "seriesname": "Actual Core CPI Inflation", "data": [{ "value": "" }] },
+      { "seriesname": "Actual PCE Inflation", "data": [{ "value": "" }] },
+      { "seriesname": "Actual Core PCE Inflation", "data": [{ "value": "" }] }
+    ]
+  }
+]

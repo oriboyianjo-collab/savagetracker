@@ -27,7 +27,7 @@ const SEC_INTERVAL_MS = 1000;           // 1 req/s: financials-fast may use the 
 const AV_INTERVAL_MS = 1500;            // AV free key: max 1 request per second
 const AV_GAP_H = 3;                     // the scheduled backup and the earnings-live dispatch can both fire: one AV run per slot
 const AV_PER_RUN = 12;                  // 2 runs per New York day (14:00 and 02:00 Israel = morning and evening ET) x 12 = 24 <= 25/day
-const AV_REV_RESERVE = 3;              // calls per run kept for revenue estimates when rows need one
+const AV_EST_RESERVE = 5;              // calls per run kept for EARNINGS_ESTIMATES
 const AV_TRIES = 4;                     // counted Alpha Vantage EARNINGS tries per row (only when AV has the quarter)
 const AUTO = 'alphavantage-calendar';
 const NOTE_KEYS = ['הערה', 'הערה_en'];
@@ -249,6 +249,16 @@ function applyRevEstimate(row, est, fq) {
   row['צפי_הכנסות'] = money(v); row['מטבע_צפי_הכנסות'] = 'USD'; row['בסיס_צפי_הכנסות'] = 'Analyst consensus (Alpha Vantage), total revenue';
   row['מקור_צפי_הכנסות'] = 'Alpha Vantage EARNINGS_ESTIMATES';
   if (has(z.revenue_estimate_analyst_count)) row['אנליסטים_צפי_הכנסות'] = String(Math.round(+z.revenue_estimate_analyst_count));
+  return true;
+}
+function applyEpsEstimate(row, est, fq) {
+  if (has(row['צפי_EPS']) || isPublished(row) || !est || !Array.isArray(est.estimates)) return false;   // never replace an existing estimate; never after results
+  const q = est.estimates.filter((e) => e.horizon === 'fiscal quarter');
+  const z = q.find((e) => e.date === fq) || (q.filter((e) => Math.abs(diffDays(e.date, fq)) <= 7).length === 1 ? q.find((e) => Math.abs(diffDays(e.date, fq)) <= 7) : null);
+  const v = z && Number(z.eps_estimate_average); if (!z || z.eps_estimate_average == null || z.eps_estimate_average === 'None' || !isFinite(v)) return false;
+  row['צפי_EPS'] = epsStr(v); row['מטבע_EPS'] = row['מטבע_EPS'] || 'USD';
+  row['בסיס_צפי_EPS'] = 'Analyst consensus (Alpha Vantage)'; row['מקור_צפי_EPS'] = 'Alpha Vantage EARNINGS_ESTIMATES';
+  if (has(z.eps_estimate_analyst_count)) row['אנליסטים_צפי_EPS'] = String(Math.round(+z.eps_estimate_analyst_count));
   return true;
 }
 
@@ -647,12 +657,19 @@ async function main() {
       // A try counts only when Alpha Vantage already has the reported quarter (it often posts it a day later), so a row is
       // asked again on every run for 3 days until then, at most 4 counted tries.
       const needEps = rows.filter((r) => (!has(r['בפועל_EPS']) || prEps(r)) && String(r['תאריך']) >= addDays(today, -3) && String(r['תאריך']) <= today && released(r) && (tried[r['מזהה']] || 0) < AV_TRIES).sort(byRank);
-      // upcoming rows, and rows reported in the last 3 days whose revenue came in without an estimate (so a beat/miss % can show)
-      const needRev = rows.filter((r) => !has(r['צפי_הכנסות']) && has(r['רבעון_מסתיים']) && !(state.estTried || {})[r['מזהה']]
-        && ((!isPublished(r) && String(r['תאריך']) >= today && String(r['תאריך']) <= addDays(today, 3))
-          || ((isPublished(r) || released(r)) && String(r['תאריך']) >= addDays(today, -3) && String(r['תאריך']) <= today))).sort(byRank);
-      // Market-cap order, no fixed cap: EPS actuals use every call of the run except up to AV_REV_RESERVE kept for revenue estimates.
-      const revKeep = Math.min(AV_REV_RESERVE, needRev.length);
+      // upcoming rows missing an EPS or revenue estimate, and rows reported in the last 3 days whose revenue came in
+      // without an estimate (so a beat/miss % can show)
+      const estTry = state.estTried || {};               // value: { d: 'YYYY-MM-DD', n: tries }
+      const tryOk = (r) => { const t = estTry[r['מזהה']]; if (!t) return true; if (typeof t === 'string') return t !== today; return t.n < 2 && t.d !== today; };
+      const needEst = rows.filter((r) => has(r['רבעון_מסתיים']) && tryOk(r) && (
+          // upcoming within 7 days, missing EPS or revenue estimate
+          (!isPublished(r) && String(r['תאריך']) >= today && String(r['תאריך']) <= addDays(today, 7)
+            && (!has(r['צפי_EPS']) || !has(r['צפי_הכנסות'])))
+          // reported in the last 3 days without a revenue estimate (unchanged behaviour)
+          || (!has(r['צפי_הכנסות']) && (isPublished(r) || released(r)) && String(r['תאריך']) >= addDays(today, -3) && String(r['תאריך']) <= today)))
+        .sort((a, b) => { const da = String(a['תאריך']) <= addDays(today, 2), db = String(b['תאריך']) <= addDays(today, 2); return da === db ? byRank(a, b) : (da ? -1 : 1); });
+      // Due within 2 days first, then market-cap order, no fixed cap: EPS actuals use every call of the run except up to AV_EST_RESERVE kept for estimates.
+      const revKeep = Math.min(AV_EST_RESERVE, needEst.length);
       for (const r of needEps) {
         if (av.left() <= revKeep) break;
         const s = symKey(r['סימול']); if (fetched.earn[s]) continue;
@@ -664,10 +681,10 @@ async function main() {
         catch (e) { if (e.limit) { warnings.push(e.message); break; } throw e; }
       }
       state.estTried = state.estTried || {};
-      for (const r of needRev) {
+      for (const r of needEst) {
         if (av.left() <= 0) break;
         const s = symKey(r['סימול']); if (fetched.est[s]) continue;
-        try { fetched.est[s] = JSON.parse(await av.get('EARNINGS_ESTIMATES', 'symbol=' + encodeURIComponent(s))); state.estTried[r['מזהה']] = today; }
+        try { fetched.est[s] = JSON.parse(await av.get('EARNINGS_ESTIMATES', 'symbol=' + encodeURIComponent(s))); const prev = state.estTried[r['מזהה']]; state.estTried[r['מזהה']] = { d: today, n: ((prev && prev.n) || (typeof prev === 'string' ? 1 : 0)) + 1 }; }
         catch (e) { if (e.limit) { warnings.push(e.message); break; } throw e; }
       }
       state.avTried = Object.fromEntries(Object.entries(tried).slice(-500));
@@ -798,11 +815,12 @@ async function main() {
   }
 
   // 3) actuals
-  let epsFilled = 0, revFilled = 0, revEst = 0;
+  let epsFilled = 0, revFilled = 0, revEst = 0, epsEst = 0;
   for (const r of rows) {
     const s = symKey(r['סימול']);
     if (fetched.earn[s] && applyAvActual(r, avQuarter(fetched.earn[s], String(r['תאריך']), r['רבעון_מסתיים']))) epsFilled++;
     if (fetched.est[s] && applyRevEstimate(r, fetched.est[s], r['רבעון_מסתיים'])) revEst++;
+    if (fetched.est[s] && applyEpsEstimate(r, fetched.est[s], r['רבעון_מסתיים'])) epsEst++;
   }
   const revFrom = [addDays(today, -14), '2026-11-04'].sort()[1];
   for (const r of rows) {
@@ -840,7 +858,7 @@ async function main() {
     await sealRow(r, b ? fresh.get(r) : true); changed++;
   }
   if (live) { secApplied += live.secApplied; epsFilled += live.epsFilled; revFilled += live.revFilled; }
-  Object.assign(stats, { secApplied, preApplied: preApplied || 0, preannounceReverted: preannounceReverted || 0, preannounceRestored: preannounceRestored || 0, callTimes: rows.filter((r) => has(r.call_time_il)).length, epsFilled, revFilled, revEst, pruned, changed, added, rows: keep.length, warnings });
+  Object.assign(stats, { secApplied, preApplied: preApplied || 0, preannounceReverted: preannounceReverted || 0, preannounceRestored: preannounceRestored || 0, callTimes: rows.filter((r) => has(r.call_time_il)).length, epsFilled, revFilled, revEst, epsEst, pruned, changed, added, rows: keep.length, warnings });
   fs.writeFileSync(cacheFile, JSON.stringify(fetched));
   fs.writeFileSync(stateFile, JSON.stringify(state));
   if (changed || pruned) fs.writeFileSync(file, JSON.stringify(keep));
@@ -851,5 +869,5 @@ async function main() {
 
 const parsePreannounce = (text, fn) => parseEarningsPreannounce(text, fn || ilClock);
 const parseCallClock = (text, date, fn) => parseCallTimeFromRelease(text, date, fn || ilClock);
-module.exports = { liveNewRow, coverageGaps, NEW_ROW_TOP_N, avClient, avReserve, applySec6k, applyLive, applyPrEps, epsPlausible, pickPrEps, prEps, moneyNum, revenuePlausible, applyCalendar, find202, findPreannounceFilings, applySec, applyPreannounce, applyCallTime, revertInvalidPreannounceDates, restorePrunedPreannounceRows, lastGoodScheduledDate, parseEarningsPreannounce: parsePreannounce, parseCallTimeFromRelease: parseCallClock, storedCik, resolveCik, shardRevenue, applyRevenue, avQuarter, applyAvActual, applyRevEstimate, sealRow, parseCsv, money, indexBySymbol, CL };
+module.exports = { liveNewRow, coverageGaps, NEW_ROW_TOP_N, avClient, avReserve, applySec6k, applyLive, applyPrEps, epsPlausible, pickPrEps, prEps, moneyNum, revenuePlausible, applyCalendar, find202, findPreannounceFilings, applySec, applyPreannounce, applyCallTime, revertInvalidPreannounceDates, restorePrunedPreannounceRows, lastGoodScheduledDate, parseEarningsPreannounce: parsePreannounce, parseCallTimeFromRelease: parseCallClock, storedCik, resolveCik, shardRevenue, applyRevenue, avQuarter, applyAvActual, applyRevEstimate, applyEpsEstimate, sealRow, parseCsv, money, indexBySymbol, CL };
 if (require.main === module) main().catch((e) => { console.log('::error::earnings-board: ' + e.message); process.exitCode = 1; });
