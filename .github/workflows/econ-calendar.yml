@@ -1,5 +1,5 @@
 # Official economic calendar updater (calendar.json). Approved by Ori, Nov 22 2026.
-# Official US/EU sources only. Never writes הערה / הערה_en or צפי (stays empty).
+# Official US/EU sources only. Never writes הערה / הערה_en. צפי is written only by scripts/econ-forecast.cjs from Cleveland Fed / Atlanta Fed nowcasts (credited, non-commercial).
 # Official revisions update בפועל / קודם to the revised value (BLS: latest vintage, numeric values only).
 # Optional secrets (job skips that API if missing): BLS_API_KEY, BEA_API_KEY, CENSUS_API_KEY, EIA_API_KEY.
 # User-Agent: SavageTracker Savtra12@gmail.com; 1 request/second; stop on HTTP 403/429, no workaround.
@@ -50,12 +50,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           # Full run (BLS API too) on the daily schedule and manual runs; release-window runs stay light.
           ECON_FULL: ${{ (github.event_name == 'workflow_dispatch' || github.event.schedule == '0 5 * * *') && '1' || '0' }}
+          # Nowcast forecasts (7–11 MB downloads): daily full run, manual runs and the 14:00 ET slot only.
+          ECON_FORECAST: ${{ (github.event_name == 'workflow_dispatch' || github.event.schedule == '0 5 * * *' || github.event.schedule == '5 18,19 * * 1-5') && '1' || '0' }}
         run: |
           set -euo pipefail
           lb="${LOOKBACK:-14}"
           case "$lb" in ''|*[!0-9]*) lb=14;; esac
           if [ "${DRY:-false}" = "true" ]; then
             node scripts/econ-calendar.cjs --lookback "$lb" --dry-run --out calendar.preview.json --report econ-report.json > /dev/null
+            if [ "${ECON_FORECAST:-0}" = "1" ]; then node scripts/econ-forecast.cjs --file calendar.preview.json --out calendar.preview.json --report econ-forecast.json || echo "::warning::forecast step failed – existing forecasts kept"; cat econ-forecast.json 2>/dev/null || true; fi
             node -e 'const r=require("./econ-report.json");console.log(JSON.stringify({added:r.added,filled:r.filled,revised:r.revised,blocked:r.humanSkipped,changes:r.changes.filter(c=>!["מקור","קישור"].includes(c.field))},null,1))'
             exit 0
           fi
@@ -66,6 +69,10 @@ jobs:
             git reset -q --hard origin/main
             node scripts/econ-calendar.cjs --lookback "$lb" --report /tmp/econ-report.json > /dev/null
             node -e 'const r=require("/tmp/econ-report.json");console.log(JSON.stringify({added:r.added,filled:r.filled,revised:r.revised,blocked:r.humanSkipped,changes:r.changes.filter(c=>!["מקור","קישור"].includes(c.field)),skipped:r.skipped},null,1))'
+            if [ "${ECON_FORECAST:-0}" = "1" ]; then
+              node scripts/econ-forecast.cjs --report /tmp/econ-forecast.json || echo "::warning::forecast step failed – existing forecasts kept"
+              node -e 'try{const r=require("/tmp/econ-forecast.json");console.log(JSON.stringify({forecast:{filled:r.filled,updated:r.updated,humanSkip:r.humanSkip,skipped:r.skipped}}))}catch(e){}'
+            fi
             # Only calendar.json may change; anything else is a bug -> stop.
             other="$(git status --porcelain | grep -v ' calendar.json$' || true)"
             if [ -n "$other" ]; then echo "Unexpected changes: $other" >&2; exit 1; fi

@@ -205,6 +205,28 @@ ok('stale GDPNow (> 21 days) -> skipped (null)', nowcast.parseGdpnowXlsx(gdpXlsx
   ok('a second identical run changes nothing and does not rewrite the file', r2.report.filled === 0 && r2.report.updated === 0 && r2.report.wrote === false);
 }
 
+// --- HTTP 403 on the first request stops the run; nothing is written ---
+{
+  let blocked = null;
+  const fake = {
+    log: [],
+    isBlocked: () => blocked,
+    async get(url) {
+      if (blocked) { const e = new Error('http blocked after 403'); e.code = 'HTTP_BLOCKED'; throw e; }
+      const e = new Error('Stopped after HTTP 403 from ' + url + ' (no retry/workaround)');
+      e.code = 'HTTP_STOP'; e.status = 403;
+      blocked = { status: 403 };
+      throw e;
+    },
+  };
+  const { sources: s3, skipped: sk3 } = await nowcast.ingest(fake, { now: NOW });
+  ok('HTTP 403 skips all three sources', s3.clevelandMonth === null && s3.clevelandYear === null && s3.gdpnow === null && sk3.length === 3, JSON.stringify(sk3));
+  const rows = [cpiRow()];
+  const before = JSON.stringify(rows);
+  const r = await ef.applyForecasts(rows, s3, { now: NOW });
+  ok('nothing is written after a 403', r.changed === 0 && JSON.stringify(rows) === before);
+}
+
 // --- the official-actuals job still protects צפי ---
 {
   const row = { 'מזהה': 'c-0001', 'צפי': '' };
