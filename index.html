@@ -591,6 +591,21 @@ body.srch-on{overflow:hidden}
 .rrow .rwhy{color:#f59e0b;white-space:pre-line}.rrow .rnote2{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .rrow .rnote2 span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--text);opacity:.85;white-space:pre-line;overflow-wrap:anywhere}.rrow .rnote2.open span{display:block;-webkit-line-clamp:unset}
 .rrow .rnote2 b{font-weight:800;color:inherit}.rrow .rnote2 .rmore2{font-style:normal;font-weight:700;color:var(--primary);font-size:.66rem}
+.rsum{grid-column:1/-1;margin:6px 0 4px;margin-inline-start:37px;padding:8px 10px 7px;background:rgba(59,130,246,.10);border:1px solid rgba(59,130,246,.28);border-radius:12px;text-align:start;min-width:0;direction:rtl;unicode-bidi:isolate}
+html[dir=ltr] .rsum{direction:ltr}
+.rsum h4{margin:0 0 5px;font-size:.72rem;font-weight:800;color:var(--primary);letter-spacing:.01em}
+.rsum p{margin:0 0 4px;font-size:.68rem;line-height:1.4;color:var(--text)}
+.rsum .rsum-lab{margin:4px 0 1px;font-size:.66rem;color:var(--muted)}
+.rsum p+.rsum-lab,.rsum ul+.rsum-lab,.rsum ul+p{margin-top:6px}
+.rsum ul{margin:0;padding:0;list-style:none}
+.rsum li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.70rem;line-height:1.45}
+.rsum li .nm{font-weight:700;direction:ltr;unicode-bidi:isolate}
+.rsum li .nm.he{direction:rtl;unicode-bidi:isolate;font-weight:700}
+.rsum li .vals{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;color:var(--text);white-space:nowrap}
+.rsum-ltr{margin:0 0 7px;font-size:11.5px;line-height:1.45;color:var(--text);direction:ltr;text-align:left}
+.rsum .rsrc{margin:6px 0 0;font-size:.58rem;color:var(--muted);line-height:1.3;direction:rtl;text-align:start}
+html[dir=ltr] .rsum .rsrc{direction:ltr}
+.rsum bdi{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
 .rrow.r-pos{box-shadow:inset -3px 0 0 var(--green)}.rrow.r-neg{box-shadow:inset -3px 0 0 var(--red)}.rrow .rlk{position:absolute;left:2px;top:2px;font-size:.7rem;text-decoration:none;color:var(--muted)}
 .rcard{border:1px solid var(--border);border-radius:14px;padding:10px;margin-bottom:8px;background:var(--bg-fff)}.rtop{display:flex;align-items:center;gap:8px}.rtop .t{flex:1;min-width:0}.rtop .t b{font-size:.94rem}
 .rtop .t small{display:block;color:var(--muted);font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rq{font-size:.72rem;font-weight:700;border-radius:8px;padding:2px 7px;background:rgba(99,102,241,.16);color:#6366f1;white-space:nowrap;direction:ltr}
@@ -8064,11 +8079,122 @@ function scrollRepDayIntoView(day, center){
   const run=()=>{ if(!align()) requestAnimationFrame(()=>{ if(!align()) requestAnimationFrame(align); }); else requestAnimationFrame(align); };
   run();
 }
+/* RSUM:BEGIN v357 תקציר הדוח: structured facts from report-summaries*.json, fixed bilingual strings only */
+const RS_STR = {
+  "title": () => I18n.p("ui-1539", "תקציר הדוח"),
+  "source": () => I18n.p("ui-1540", "מקור: דוח רשמי ב־{src}"),
+  "lab.power": () => I18n.p("ui-1541", "הספק"),
+  "lab.contracts": () => I18n.p("ui-1542", "חוזים בולטים"),
+  "lab.expanded": () => I18n.p("ui-1543", "חוזים שהורחבו ברבעון"),
+  "lab.newcust": () => I18n.p("ui-1544", "לקוחות חדשים, בין היתר"),
+  "lab.brands": () => I18n.p("ui-1545", "מותגים חדשניים (שינוי במטבע מקומי)"),
+  "lab.outlook": () => I18n.p("ui-1546", "תחזית {year} שהועלתה"),
+  "lab.regions": () => I18n.p("ui-1547", "מכירות לפי אזור"),
+  "lab.products": () => I18n.p("ui-1548", "מוצרים וקיבולת"),
+  "lab.kpis": () => I18n.p("ui-1549", "מדדים עיקריים"),
+  "row.active": () => I18n.p("ui-1550", "פעיל"),
+  "row.contracted": () => I18n.p("ui-1551", "חוזי"),
+  "row.outside_us": () => I18n.p("ui-1552", "מחוץ לארה״ב"),
+  "row.ye_target": () => I18n.p("ui-1553", "יעד פעיל לסוף {year}"),
+  "row.combined": () => I18n.p("ui-1554", "יחד"),
+  "row.nim": () => I18n.p("ui-1555", "מרווח ריבית נטו"),
+  "row.comp_sales": () => I18n.p("ui-1556", "מכירות בחנויות זהות"),
+  "row.combined_ratio": () => I18n.p("ui-1557", "יחס משולב"),
+  "row.occupancy": () => I18n.p("ui-1558", "תפוסה"),
+  "row.ffo": () => I18n.p("ui-1559", "FFO"),
+  "row.rpo": () => I18n.p("ui-1560", "RPO"),
+  "row.arr": () => I18n.p("ui-1561", "ARR"),
+  "row.book_to_bill": () => I18n.p("ui-1562", "יחס הזמנות למכירות"),
+  "row.backlog": () => I18n.p("ui-1563", "צבר הזמנות"),
+  "row.deliveries": () => I18n.p("ui-1564", "מסירות"),
+  "row.launched": () => I18n.p("ui-1565", "הושק ברבעון"),
+  "row.in_production": () => I18n.p("ui-1566", "הופעל בייצור"),
+  "row.reg.us": () => I18n.p("ui-1567", "ארה״ב"),
+  "row.reg.eu": () => I18n.p("ui-1568", "אירופה"),
+  "row.reg.intl": () => I18n.p("ui-1569", "שווקים בינלאומיים"),
+  "row.subscribers": () => I18n.p("ui-1570", "מנויים"),
+  "sent.backlog": () => I18n.p("ui-1571", "צבר הכנסות כ־{amount} מיליארד לסוף הרבעון."),
+  "sent.fda_approved": () => I18n.p("ui-1572", "ה־FDA אישר את {drug} בארה״ב ב{month} {year}."),
+  "sent.power_doubled": () => I18n.p("ui-1573", "ההספק הפעיל הוכפל מתחילת השנה."),
+  "sent.intl_countries": () => I18n.p("ui-1574", "מחוץ לארה״ב נכללות {countries}."),
+  "sent.order_from": () => I18n.p("ui-1575", "הזמנת {name} היא מ{month} {year}."),
+  "sent.commit_until": () => I18n.p("ui-1576", "התחייבות {name} היא עד {month} {year}."),
+  "sent.nda_accepted": () => I18n.p("ui-1577", "ה־FDA קיבל לסקירה את {drug} {ind}. החלטה צפויה ב{quarter} של {year}."),
+  "sent.peak_sales": () => I18n.p("ui-1578", "יעד השיא של {area} הוא {amount} במכירות."),
+  "area.schizophrenia": () => I18n.p("ui-1579", "תיק הטיפול בסכיזופרניה"),
+  "ind.tourette": () => I18n.p("ui-1580", "לטורט בילדים"),
+  "cty.India": () => I18n.p("ui-1581", "הודו"),
+  "cty.Indonesia": () => I18n.p("ui-1582", "אינדונזיה"),
+  "cty.Spain": () => I18n.p("ui-1583", "ספרד"),
+  "cty.Norway": () => I18n.p("ui-1584", "נורווגיה"),
+  "cty.Sweden": () => I18n.p("ui-1585", "שוודיה"),
+  "cty.United Kingdom": () => I18n.p("ui-1586", "בריטניה"),
+  "cty.Canada": () => I18n.p("ui-1587", "קנדה"),
+  "cty.Japan": () => I18n.p("ui-1588", "יפן"),
+  "cty.Germany": () => I18n.p("ui-1589", "גרמניה"),
+  "cty.France": () => I18n.p("ui-1590", "צרפת"),
+  "qtr.1": () => I18n.p("ui-1591", "רבעון הראשון"),
+  "qtr.2": () => I18n.p("ui-1592", "רבעון השני"),
+  "qtr.3": () => I18n.p("ui-1593", "רבעון השלישי"),
+  "qtr.4": () => I18n.p("ui-1594", "רבעון הרביעי"),
+  "mon.1": () => I18n.p("ui-1595", "ינואר"),
+  "mon.2": () => I18n.p("ui-1596", "פברואר"),
+  "mon.3": () => I18n.p("ui-1597", "מרץ"),
+  "mon.4": () => I18n.p("ui-1598", "אפריל"),
+  "mon.5": () => I18n.p("ui-1599", "מאי"),
+  "mon.6": () => I18n.p("ui-1600", "יוני"),
+  "mon.7": () => I18n.p("ui-1601", "יולי"),
+  "mon.8": () => I18n.p("ui-1602", "אוגוסט"),
+  "mon.9": () => I18n.p("ui-1603", "ספטמבר"),
+  "mon.10": () => I18n.p("ui-1604", "אוקטובר"),
+  "mon.11": () => I18n.p("ui-1605", "נובמבר"),
+  "mon.12": () => I18n.p("ui-1606", "דצמבר"),
+};
+const RS_ROWKIND = {"active": "he", "contracted": "he", "outside_us": "he", "ye_target": "he", "combined": "he", "nim": "he", "comp_sales": "he", "combined_ratio": "he", "occupancy": "he", "ffo": "ltr", "rpo": "ltr", "arr": "ltr", "book_to_bill": "he", "backlog": "he", "deliveries": "he", "launched": "he", "in_production": "he", "reg.us": "he", "reg.eu": "he", "reg.intl": "he", "subscribers": "he"};
+const RS = {idx: null, idxAt: 0, idxP: null, months: {}, loading: {}};
+const rsSlot = (k, v)=>{
+  if(Array.isArray(v)){ const t = v.map(c=>{ const f = RS_STR['cty.'+c]; return esc(f ? f() : c); }), he = I18n.language!=='en';
+    return t.length<2 ? (t[0]||'') : t.slice(0,-1).join(', ')+(he ? ' ו' : ' and ')+t[t.length-1]; }
+  v = String(v);
+  if(k==='month') return esc((RS_STR['mon.'+v]||(()=>v))());
+  if(k==='area' || k==='ind' || k==='quarter'){ const f = RS_STR[(k==='quarter'?'qtr':k)+'.'+v]; return esc(f ? f() : v); }
+  return '<bdi dir="ltr">'+esc(v)+'</bdi>'; };
+const rsFill = (t, slots)=>String(t).replace(/\{(\w+)\}/g, (m, k)=>slots && slots[k]!=null ? rsSlot(k, slots[k]) : '');
+const rsLab = (b)=>{ const f = RS_STR['lab.'+b.lab]; return f ? `<p class="rsum-lab">${rsFill(f(), b.slots)}</p>` : ''; };
+function rsumHtml(r){
+  const key = r.symbol+'|'+String(r.date||'').slice(0,10), M = RS.months[key.split('|')[1].slice(0,7)], it = M && M.items && M.items[key];
+  if(!it || !Array.isArray(it.b) || !it.b.length) return '';
+  let h = '';
+  it.b.forEach(b=>{
+    if(b.k==='sentence'){ const f = RS_STR['sent.'+b.id]; if(f) h += `<p>${rsFill(f(), b.slots)}</p>`; }
+    else if(b.k==='names' && b.names && b.names.length){ const l = rsLab(b); if(l) h += l+`<p class="rsum-ltr"><bdi dir="ltr">${b.names.map(esc).join(', ')}</bdi></p>`; }
+    else if(b.k==='rows' && b.rows && b.rows.length){ const l = rsLab(b); if(!l) return;
+      h += l+'<ul>'+b.rows.map(x=>{ let nm;
+        if(x.nm) nm = `<span class="nm"><bdi dir="ltr">${esc(x.nm)}</bdi></span>`;
+        else { const f = RS_STR['row.'+x.key]; if(!f) return ''; nm = `<span class="nm${RS_ROWKIND[x.key]==='he' ? ' he' : ''}">${rsFill(f(), x.slots)}</span>`; }
+        return `<li>${nm}<span class="vals"><bdi dir="ltr">${esc(x.v)}${x.d ? ' &nbsp;'+esc(x.d) : ''}</bdi></span></li>`; }).join('')+'</ul>'; }
+  });
+  return h ? `<div class="rsum"><h4>${RS_STR.title()}</h4>${h}<div class="rsrc">${rsFill(RS_STR.source(), {src: 'SEC'})}</div></div>` : '';
+}
+function rsEnsure(L){
+  const go = ()=>{ [...new Set(L.map(r=>String(r.date||'').slice(0,7)))].forEach(m=>{
+    const ix = RS.idx.months[m], have = RS.months[m];
+    if(!ix || RS.loading[m] || (have && have.u===ix.u)) return;
+    RS.loading[m] = 1;
+    fetch('report-summaries/'+m+'.json', {cache:'no-store'}).then(x=>x.ok ? x.json() : null).catch(()=>null).then(j=>{
+      RS.months[m] = j && j.items ? j : {items: {}, u: ix.u}; RS.months[m].u = ix.u; delete RS.loading[m];
+      const its = RS.months[m].items; if(finTab==='rep' && Object.keys(its).length) drawReports(); }); }); };
+  if(RS.idx && Date.now()-RS.idxAt < 600e3){ go(); return; }
+  if(RS.idxP) return;
+  RS.idxP = fetch('report-summaries.json', {cache:'no-store'}).then(x=>x.ok ? x.json() : null).catch(()=>null).then(j=>{ RS.idx = j && j.months ? j : {months: {}}; RS.idxAt = Date.now(); RS.idxP = null; go(); });
+}
+/* RSUM:END */
 function drawReports(){ const repReset=repEnter; const D = ntData.rep, el = $('repList'); if(!D) return; if(!D.items.length){ $('repFil').innerHTML = ''; el.innerHTML = ntEmpty('rep', D.err); alReveal(); return; }
   const held = new Set(computeAll().positions.filter(p=>Math.abs(p.qty)>1e-9).map(p=>p.sym)), watched = new Set(wlData.lists.flatMap(l=>l.items.map(x=>x.sym)));
   const L = D.items.map(o=>{ const r = {}; for(const k in REP_K) r[k] = pickK(o, REP_K, k);r.view={};for(const k of ContentLanguage.HUMAN.reports)r.view[k]=ContentLanguage.displayText('reports',o,k,I18n.language); r.symbol = r.symbol.toUpperCase(); r.d = ntDate(r.date); r.tag = held.has(r.symbol) ? I18n.p("ui-1306","בתיק") : watched.has(r.symbol) ? I18n.p("ui-1307","במעקב") : ''; r.ixs = idxOf(o); r.hasIdx = hasIdxKey(o); return r; }).filter(r=>r.company || r.symbol);
   if(L.some(r=>!r.ixs.length && !r.hasIdx) && (!idxMem || Date.now()-idxMem.at > 20*3600e3)) loadIdxMem().then(m=>{ if(m && finTab==='rep') drawReports(); });
   L.forEach(r=>{ if(!r.ixs.length && !r.hasIdx) r.ixs = memOf(r.symbol); });
+  rsEnsure(L);
   const ixL = {}; L.forEach(r=>{ r.ixs.forEach(x=>{ if(!ixL[x.k]) ixL[x.k] = x.l; }); r.ix = r.ixs.length ? r.ixs.map(x=>x.k) : ['other']; });
   const ixOrd = [...new Set(L.flatMap(r=>r.ixs.map(x=>x.k)))].sort((a,b)=>{ const i = k=>{ const j = IDX_AL.findIndex(x=>x[0]===k); return j<0 ? 99 : j; }; return i(a)-i(b) || (ixL[a]<ixL[b]?-1:1); });
   if(ntFil.idx!=='all' && ntFil.idx!=='other' && !ixOrd.includes(ntFil.idx)) ntFil.idx = 'all';
@@ -8222,7 +8348,7 @@ function drawReports(){ const repReset=repEnter; const D = ntData.rep, el = $('r
     const whyHtml = ()=> whyL.length ? ib(whyL.map(x=>`<div>${esc(x)}</div>`).join(''), I18n.p("ui-1389","למה אין השוואה לצפי"), 'warn') : '';
     return `<article class="rrow${(ec||rc) ? ' r-'+(ec||rc) : ''}"${r.symbol ? ` data-rsym="${esc(r.symbol)}" data-rname="${esc(r.view.company)}" data-rdate="${esc(r.d)}" data-rday="${esc(String(r.date||'').slice(0,10))}" role="button" tabindex="0"` : ''}>${r.symbol ? logoHtml(r.symbol) : '<span></span>'}`+
       `<div class="rn"><div class="r1"><b class="ltr">${esc(r.symbol || r.view.company)}</b>${releaseClock}${ti}${r.tag ? `<span class="rtag">${r.tag}</span>` : ''}<span class="rix">${ix}</span>${whyHtml(r)}</div><small class="rmeta"><span class="rcompany">${esc(shortN(r.symbol ? r.view.company : ''))}${r.quarter ? ' · '+esc(r.quarter) : ''}</span>${ntFil.sort==='cap' && multiDay ? '<bdi class="rdate num">'+esc(fmtDate(r.d))+'</bdi>' : ''}${ntFil.sort==='cap' ? '<bdi class="rcap num">'+(r.capV ? fmtCap(r.capV) : I18n.p("ui-1390","שווי לא ידוע"))+'</bdi>' : ''}</small>${callHtml}</div>`+
-      `<div class="rv">${val('EPS', r.epsEst, r.eps, ec, eu ? null : surp(e2, e1), E, tagB(r.epsEstB, r.epsB, r.epsCur||r.epsActCur), false, null, false, eu, srcOf(r.epsEstB))}</div><div class="rv">${val(I18n.p("ui-1391","הכנסות"), r.revEst, r.rev, rc, isRng ? null : surp(r2, r1), R, tagB(r.revEstB, r.revB, r.revCur||r.revActCur), true, RR, isRng, ru, srcOf(r.revEstB))}</div>${link}`+
+      `<div class="rv">${val('EPS', r.epsEst, r.eps, ec, eu ? null : surp(e2, e1), E, tagB(r.epsEstB, r.epsB, r.epsCur||r.epsActCur), false, null, false, eu, srcOf(r.epsEstB))}</div><div class="rv">${val(I18n.p("ui-1391","הכנסות"), r.revEst, r.rev, rc, isRng ? null : surp(r2, r1), R, tagB(r.revEstB, r.revB, r.revCur||r.revActCur), true, RR, isRng, ru, srcOf(r.revEstB))}</div>${link}`+rsumHtml(r)+
       (r.note ? `<div class="rnote2" role="button" tabindex="0" aria-expanded="false" data-rnote><span>${repNoteHtml(r.view.note)}</span>${r.view.note.length > 90 || (r.view.note.match(/\n/g)||[]).length >= 2 ? I18n.p("ui-1392","<i class=\"rmore2\">עוד ▾</i>") : ''}</div>` : '')+`</article>`; };
   const grp = (A)=>{ let h = '', last = null; A.forEach(r=>{ if(r.d!==last){ last = r.d; h += `<div class="rday">${dayHead(r.d)}</div>`; } h += card(r); }); return h; };
   // v186: in market-cap sort the list is one global ranking – no day/section group headers; the card shows its date when the filter spans days

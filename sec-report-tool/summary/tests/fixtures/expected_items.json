@@ -1,0 +1,215 @@
+{
+ "crwv": {
+  "t": "cloud_data_center",
+  "b": [
+   {
+    "k": "sentence",
+    "id": "backlog",
+    "slots": {
+     "amount": "$132.5"
+    }
+   },
+   {
+    "k": "rows",
+    "lab": "power",
+    "rows": [
+     {
+      "key": "active",
+      "v": ">1.7GW",
+      "d": "+200MW"
+     },
+     {
+      "key": "contracted",
+      "v": ">4.6GW",
+      "d": "+900MW"
+     },
+     {
+      "key": "outside_us",
+      "v": ">1.3GW"
+     },
+     {
+      "key": "ye_target",
+      "slots": {
+       "year": "2026"
+      },
+      "v": ">1.85GW"
+     }
+    ]
+   },
+   {
+    "k": "sentence",
+    "id": "power_doubled",
+    "slots": {}
+   },
+   {
+    "k": "sentence",
+    "id": "intl_countries",
+    "slots": {
+     "countries": [
+      "India",
+      "Indonesia",
+      "Spain"
+     ]
+    }
+   },
+   {
+    "k": "rows",
+    "lab": "contracts",
+    "rows": [
+     {
+      "nm": "Meta",
+      "v": "~$21B"
+     },
+     {
+      "nm": "OpenAI",
+      "v": "~$6.5B"
+     }
+    ]
+   },
+   {
+    "k": "sentence",
+    "id": "order_from",
+    "slots": {
+     "name": "Meta",
+     "month": 3,
+     "year": "2026"
+    }
+   },
+   {
+    "k": "sentence",
+    "id": "commit_until",
+    "slots": {
+     "name": "OpenAI",
+     "month": 5,
+     "year": "2031"
+    }
+   },
+   {
+    "k": "names",
+    "lab": "expanded",
+    "names": [
+     "OpenAI",
+     "Perplexity",
+     "Cohere",
+     "Jane Street"
+    ]
+   },
+   {
+    "k": "names",
+    "lab": "newcust",
+    "names": [
+     "Canva",
+     "Substack",
+     "Wayve"
+    ]
+   },
+   {
+    "k": "rows",
+    "lab": "products",
+    "rows": [
+     {
+      "key": "launched",
+      "v": "CoreWeave Forge"
+     },
+     {
+      "key": "in_production",
+      "v": "NVIDIA Vera Rubin NVL72"
+     }
+    ]
+   }
+  ]
+ },
+ "teva": {
+  "t": "pharma_biotech",
+  "b": [
+   {
+    "k": "rows",
+    "lab": "brands",
+    "rows": [
+     {
+      "nm": "AUSTEDO",
+      "v": "$751M +21%"
+     },
+     {
+      "nm": "AJOVY",
+      "v": "$269M +61%"
+     },
+     {
+      "nm": "UZEDY",
+      "v": "$85M +96%"
+     },
+     {
+      "key": "combined",
+      "v": "~$1.1B +33%"
+     }
+    ]
+   },
+   {
+    "k": "rows",
+    "lab": "outlook",
+    "slots": {
+     "year": "2026"
+    },
+    "rows": [
+     {
+      "nm": "AUSTEDO",
+      "v": "$2.55–2.65B"
+     },
+     {
+      "nm": "AJOVY",
+      "v": "$930–960M"
+     },
+     {
+      "nm": "UZEDY",
+      "v": "$290–310M"
+     }
+    ]
+   },
+   {
+    "k": "rows",
+    "lab": "regions",
+    "rows": [
+     {
+      "key": "reg.us",
+      "v": "$1.87B −11%"
+     },
+     {
+      "key": "reg.eu",
+      "v": "$1.32B +7%"
+     },
+     {
+      "key": "reg.intl",
+      "v": "$592M +6%"
+     }
+    ]
+   },
+   {
+    "k": "sentence",
+    "id": "fda_approved",
+    "slots": {
+     "drug": "WELTRUZA",
+     "month": 10,
+     "year": "2026"
+    }
+   },
+   {
+    "k": "sentence",
+    "id": "nda_accepted",
+    "slots": {
+     "drug": "ecopipam",
+     "ind": "tourette",
+     "quarter": "1",
+     "year": "2027"
+    }
+   },
+   {
+    "k": "sentence",
+    "id": "peak_sales",
+    "slots": {
+     "area": "schizophrenia",
+     "amount": "$1.5–2.0B"
+    }
+   }
+  ]
+ }
+}
