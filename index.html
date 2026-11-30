@@ -2597,7 +2597,11 @@ function applyCurrencyResult(S){
  const E=currencyEconomic('ILS');S.cashILS=E.cashValue;S.equity=E.equity;S.totalPL=E.profit;S.unrealILS=E.unrealized;S.realizedILS=E.realized;S.feesILS=E.fees;S.divILS=E.dividend;S.intILS=E.interest==null||E.bonus==null?null:E.interest+E.bonus;S.taxPaidILS=E.taxPaid;S.cgtPaidILS=E.cgtPaid;S.L.netDepILS=E.netDeposits;S.L.netDepUSD=currencyEconomic('USD').netDeposits;S.totalPLPct=E.profit!=null&&E.netDeposits>0?E.profit/E.netDeposits*100:null;
  S.cashWeight=E.cashValue!=null&&E.equity>0?E.cashValue/E.equity*100:null;
  let di=0,du=0,pi=0,pu=0,validI=true,validU=true;const dayMissing=[];   // v339: only a holding whose off-hours daily pair is unavailable (dayStale) is left out of the total and counted; every other null still blanks the total as before
- for(const P of S.positions){const c=E.contributions[P.sym],i=economicDaily(P.sym,P.qty,'ILS'),u=economicDaily(P.sym,P.qty,'USD'),stale=!P.manual&&!!state.quotes[P.sym]?.dayStale;if(stale&&!i&&!u&&!dayMissing.includes(P.sym))dayMissing.push(P.sym);P.mvILS=c?.marketValue??null;P.unrealILS=c?.unrealized??null;P.weight=P.mvILS!=null&&E.equity>0?P.mvILS/E.equity*100:null;P.dayILS=i?.amount??null;
+ for(const P of S.positions){const c=E.contributions[P.sym];let i=economicDaily(P.sym,P.qty,'ILS'),u=economicDaily(P.sym,P.qty,'USD');const stale=!P.manual&&!!state.quotes[P.sym]?.dayStale;
+  {const pv=!stale&&!P.manual?P.dayProv:null,fin=Number.isFinite;   // v356: dated bar / dated FX not ready yet -> the provisional pair from computeAll instead of blanking the header; economicDaily wins as soon as it has a value
+   if(!i&&pv&&fin(pv.ils)&&fin(pv.prevILS))i={amount:pv.ils,previous:pv.prevILS,provisional:true};
+   if(!u&&pv&&fin(pv.usd)&&fin(pv.prevUSD))u={amount:pv.usd,previous:pv.prevUSD,provisional:true};}
+  if(stale&&!i&&!u&&!dayMissing.includes(P.sym))dayMissing.push(P.sym);P.mvILS=c?.marketValue??null;P.unrealILS=c?.unrealized??null;P.weight=P.mvILS!=null&&E.equity>0?P.mvILS/E.equity*100:null;P.dayILS=i?.amount??null;
   if(i){di+=i.amount;pi+=i.previous}else if(!stale)validI=false;if(u){du+=u.amount;pu+=u.previous}else if(!stale)validU=false;
  }
  S.dayMissing=dayMissing;S.dayILS=validI&&!(dayMissing.length&&!(pi>0))?di:null;S.dayUSD=validU&&!(dayMissing.length&&!(pu>0))?du:null;S.dayPct=validI&&pi>0?di/pi*100:null;S.dayPctUSD=validU&&pu>0?du/pu*100:null;
@@ -2937,6 +2941,10 @@ function computeAll(){
     const row = Object.assign({}, P, {hypKnown,asset:a, price, prev:pr.prev, manual:!!pr.manual, est, mv, unreal, unrealPct: basis? unreal/basis*100 : null, taxGross:eP, shieldUse, taxILS, taxNow, refundP, costILS, taxableNow, hyp,
       day, dayPct: (day!=null && pr.prev)? (pr.price/pr.prev-1)*100*(P.qty<0?-1:1) : null,
       closeFee, netIfSold, mvILS:toILS(mv,P.cur), unrealILS:toILS(unreal,P.cur), dayILS: dayILSx, quote:pr.q});
+    // v356: provisional daily pair of this row (saved/last price pair + last FX, no history bars needed). applyCurrencyResult uses it only while economicDaily
+    // has no dated bar / dated FX yet; never stored, never a lock. Null for manual prices and for rows whose pair is unavailable (dayStale).
+    row.dayProv = (day!=null && dayILSx!=null && !pr.manual && !(pr.q && pr.q.dayStale)) ? {ils:dayILSx, prevILS:P.qty*pr.prev*(P.cur==='USD' ? fxP : 1),
+      usd: P.cur==='USD' ? day : (fxNow() && fxP ? P.qty*(pr.price/fxNow() - pr.prev/fxP) : null), prevUSD: P.cur==='USD' ? P.qty*pr.prev : (fxP ? P.qty*pr.prev/fxP : null)} : null;
     if(!hypKnown||TM.shieldNow==null){row.taxGross=hypKnown?eP:null;row.shieldUse=null;row.taxILS=null;row.taxNow=null;row.refundP=null;row.netIfSold=null;}
     mvILS += row.mvILS||0; unrealILS += row.unrealILS||0; dayILS += row.dayILS||0; closeFeesILS += toILS(closeFee,P.cur)||0;
     positions.push(row);
@@ -3141,6 +3149,38 @@ const DLK_KEY = 'ptDayDisp.v1';
 function dlkAll(){ try{ return JSON.parse(localStorage.getItem(DLK_KEY)||'{}') || {}; }catch(e){ return {}; } }
 function dlkGet(sym, d){ const e = dlkAll()[sym]; return e && e.p>0 && e.prev>0 && e.d===d ? e : null; }
 function dlkSave(m){ try{ const ks = Object.keys(m); if(ks.length>800) ks.slice(0, ks.length-800).forEach(k=>delete m[k]); localStorage.setItem(DLK_KEY, JSON.stringify(m)); }catch(e){} }
+// v356: instant first paint of the daily change. Only SAME-SESSION pairs are used: the expected session is usExpectedBar().d outside the regular
+// session and the New York date inside it. Sources: ptOffHrsPair (exp match), ptTodayLock + ptPrevLock, ptDayDisp, and (regular session) ptPrevLock / ptYPrev.
+// Nothing is invented: no pair for this session -> nothing is set and the cell stays as it was ('—' when there was no value).
+function fpExpectedDate(){ return usSession()==='reg' ? zoned('America/New_York', new Date()).date : usExpectedBar(new Date()).d; }
+function fpUsLocked(sy, cur){ sy = String(sy).toUpperCase(); if(OFFH_IDX.test(sy) || PLK_IDX.has(sy)) return true;
+  return !/^[.@]|=/.test(sy) && !/^IDXF:/.test(sy) && marketOf(sy)==='us' && !isCrypto(sy) && !isUsTreasuryYield(sy) && (cur==null || cur==='USD'); }
+function fpCloseTs(d){ const e = etDate(d, US_EARLY.has(d) ? '13:00' : '16:00'); return e ? e.getTime() : null; }
+function fpLockedPair(sy){   // off hours only: the locked daily pair of the expected session, same priority as cnbcQuotes (bar pair, locked closes, last displayed pair)
+  if(usSession()==='reg') return null; const E = usExpectedBar(new Date()).d;
+  const c = offhAll()[sy]; if(c && c.exp===E && c.p>0 && c.p0>0) return {price:c.p, prev:c.p0, date:c.d, ts:c.ts||fpCloseTs(c.d)};
+  const tk = tlkGet(sy, E), pk = plkGet(sy, E); if(tk>0 && pk>0) return {price:tk, prev:pk, date:E, ts:fpCloseTs(E)};
+  const dl = dlkGet(sy, E); if(dl) return {price:dl.p, prev:dl.prev, date:E, ts:fpCloseTs(E)};
+  return null; }
+function fpRegPrev(sy, d){ return plkGet(sy, d) || yPrevGet(sy, d) || null; }   // regular session: the same-session lock, else the existing provisional Yahoo prior close
+function fpFreshPre(q, price){   // an extended-hours line is kept only while it is recent and of the current extended session; its change is re-based on the shown price
+  const p = q && q.pre; if(!p || !(p.price>0) || !p.ts || Date.now()-p.ts > 20*60e3) return null;
+  const us = usSession(); if(!((p.kind==='pre' && us==='pre') || (p.kind==='after' && us==='post'))) return null;
+  const chg = p.price - price; return Object.assign({}, p, {chg, pct: price ? chg/price*100 : null}); }
+function fpApplyPair(q, lp){ q.price = lp.price; q.prev = lp.prev; q.pdc = lp.prev; q.date = lp.date; if(lp.ts) q.ts = lp.ts; q.realTime = false; delete q.dayStale; q.pre = fpFreshPre(q, lp.price); }
+function fpSeedQuotes(){   // before the first renderAll: a saved quote with a missing / stale prev gets the locked pair of this session; a good pair is never overwritten
+  let n = 0; const E = fpExpectedDate(), reg = usSession()==='reg';
+  for(const s of Object.keys(state.quotes||{})){ const q = state.quotes[s];
+    if(!q || !(q.price>0) || num(state.manual && state.manual[s])!=null || !fpUsLocked(s, q.cur)) continue;
+    if(q.prev>0 && !q.dayStale && q.date===E) continue;
+    if(reg){ if(q.date!==E) continue; const p = fpRegPrev(s, E); if(p>0){ q.prev = p; q.pdc = p; delete q.dayStale; n++; } continue; }
+    const lp = fpLockedPair(s); if(lp){ fpApplyPair(q, lp); n++; } }
+  return n; }
+// keep(sym) for the startup fetch: a good pair of THIS session is already on screen (in memory after the seed) -> the fast path leaves it untouched until the lock fill ends
+function fpKeepQuote(sy){ const old = state.quotes[sy]; return !!(old && old.price>0 && old.prev>0 && !old.dayStale && old.date===fpExpectedDate() && fpUsLocked(sy, old.cur) && !OFFH_IDX.test(String(sy).toUpperCase())); }
+// regular session, fast path: a symbol whose lock is still being read (CNBC prior close rejected by the 0.2% guard) keeps the last displayed pair of the SAME session instead of '—'; the lock replaces it when it lands
+function fpHoldRegPrev(out, oldOf){ if(usSession()!=='reg') return; const E = fpExpectedDate();
+  for(const k in out){ const o = out[k], old = oldOf(k); if(o && o.price>0 && !(o.prev>0) && o.plkPend && o.date===E && old && old.prev>0 && !old.dayStale && old.date===E){ o.prev = old.prev; o.pdc = old.prev; delete o.dayStale; } } }
 // a CNBC prior close more than 0.2% away from the lock marks a mismatching server: its open/high/low are not used (last good values kept, else empty)
 function plkGuardOhl(sym, o, cand, lk){ const X = o.x; if(!X) return;
   if(cand!=null && Math.abs(cand-lk) > Math.abs(lk)*0.002){ const g = plkOhl[sym]; X.open = g ? g.open : null; X.high = g ? g.high : null; X.low = g ? g.low : null; o.prevMismatch = true; }
@@ -3191,12 +3231,16 @@ async function coingeckoQuotes(syms){
   return out;
 }
 // One batched CNBC request for every stock/ETF/index + crypto (SYM.CM=) + USD/ILS; CoinGecko only for coins CNBC doesn't carry
-async function fetchQuotes(syms, withFx){
+async function fetchQuotes(syms, withFx, fp){   // v356: fp = {onFill} -> fast + keep (startup / pull-to-refresh); no fp -> the old awaiting path (live poll, single lookups)
   const cr = syms.filter(isCrypto), st = syms.filter(s=>!isCrypto(s));
   const fxs = [...new Set(st.map(euCur).filter(Boolean))].map(c=>FXQ[c][0]);   // v66: FX for European holdings, same request
   const req = [...new Set([...st, ...cr.map(s=>s+'.CM='), ...(withFx?['ILS=']:[]), ...(withFx ? IDX.map(x=>x.s) : []), ...fxs])];   // + the two index tiles
   let q = {}, ok = true;
-  if(req.length){ try{ q = await cnbcQuotes(req); }catch(e){ ok = false; console.warn('CNBC failed', e.message); } }
+  const held = new Set();
+  if(req.length){ try{
+    if(fp){ q = await cnbcQuotes(req, {fast:true, keep:s=>{ const k = fpKeepQuote(s); if(k) held.add(s); return k; }, onFill:o=>fp.onFill(o)}); fpHoldRegPrev(q, k=>state.quotes[k]); }
+    else q = await cnbcQuotes(req);
+  }catch(e){ ok = false; console.warn('CNBC failed', e.message); } }
   const out = {};
   st.forEach(s=>{ if(q[s]) out[s] = q[s]; });
   cr.forEach(s=>{ if(q[s+'.CM=']) out[s] = q[s+'.CM=']; });
@@ -3204,7 +3248,7 @@ async function fetchQuotes(syms, withFx){
   if(miss.length) Object.assign(out, await coingeckoQuotes(miss));
   let fxu = false; for(const c in FXQ){ const x = q[FXQ[c][0]]; if(x && x.price > 0){ fxx[c]=FXQ[c][1]?1/x.price:x.price;fxxAsOf[c]=Date.now();fxu=true; } }
   if(fxu) try{ localStorage.setItem(FXX_KEY, JSON.stringify(fxx)); }catch(e){}
-  return {quotes:out, fx:q['ILS='] || null, ok, raw:q};
+  return {quotes:out, fx:q['ILS='] || null, ok, raw:q, held};
 }
 async function fetchFX(){
   const tries = [
@@ -3360,6 +3404,7 @@ function openSymbols(){ const L = computeLedger(); return Object.values(L.pos).f
 function applyQuotes(res, syms){
   const now = Date.now(); let errors = 0;
   syms.forEach(s=>{ const q = res.quotes[s];
+    if(!q && res.held && res.held.has(s)) return;   // v356: kept on screen with its same-session pair until the lock fill applies the new object
     if(q){ state.quotes[s] = Object.assign(q, {updated:now, error:null}); yMerge(s, state.quotes[s]);
       if(!state.assets[s]) state.assets[s] = assetOf(s);
       if(!state.assets[s].name && q.name) state.assets[s].name = q.name; }
@@ -3367,6 +3412,18 @@ function applyQuotes(res, syms){
   if(res.fx && res.fx.price>0) state.fx = {rate:res.fx.price, prev:res.fx.prev, updated:now, source:'CNBC', ts:res.fx.ts};
   return errors;
 }
+// v356: the lock fill of a fast startup fetch ended in the background: apply the held symbols' filled pairs (same session only), FX, index tiles, save, repaint
+function fpOnFill(out, syms){ try{
+  const now = Date.now(), E = fpExpectedDate(); let ch = false;
+  for(const s of syms){ const o = out[isCrypto(s) ? s+'.CM=' : s]; if(!o) continue; const cur = state.quotes[s];
+    if(cur===o){ ch = true; continue; }   // the fill mutated the object that is already on screen
+    if(!(o.price>0 && o.prev>0) || o.dayStale || o.date!==E) continue;   // no same-session pair: the old pair stays
+    if(cur && (cur.ts||0) > (o.ts||0)) continue;
+    yMerge(s, o); state.quotes[s] = Object.assign(o, {updated:now, error:null}); if(state.assets[s] && !state.assets[s].name && o.name) state.assets[s].name = o.name; ch = true; }
+  const f = out['ILS=']; if(f && f.price>0 && state.fx.ts!==f.ts) state.fx = {rate:f.price, prev:f.prev, updated:now, source:'CNBC', ts:f.ts};
+  idxApply(out).catch(e=>console.warn('index tiles', e.message));
+  if(ch){ save(); if(ui.tab==='perf' && perfLive && perfChart) livePatch(); else renderAll(); }
+}catch(e){ console.warn('quote fill', e.message); } }
 // live=true: background poll → patch the UI in place instead of re-rendering
 async function refreshPrices(silent, live, quiet){   // quiet: this call (pull-to-refresh) never shows the result toast
   const b = $('btnRefresh') || document.createElement('button');   // v58: no header refresh button (pull-to-refresh + polling remain)
@@ -3377,7 +3434,7 @@ async function refreshPrices(silent, live, quiet){   // quiet: this call (pull-t
   let errors = 0, ok = true;
   try{
     const syms = trackedSymbols();
-    const res = await fetchQuotes(syms, true);           // ONE batched request (stocks + crypto + USD/ILS)
+    const res = await fetchQuotes(syms, true, live ? null : {onFill:out=>fpOnFill(out, syms)});           // ONE batched request (stocks + crypto + USD/ILS); v356: startup / pull-to-refresh = fast + keep, the live poll still awaits the lock fill
     ok = res.ok;
     errors += applyQuotes(res, syms);
     idxApply(res.raw || {}).catch(e=>console.warn('index tiles', e.message));
@@ -4025,7 +4082,7 @@ async function drawRowChart(box){ const sym = box.dataset.rch, a = assetOf(sym) 
   box.querySelector('[data-rci]').innerHTML = IV_OPT[R].map(v=>`<button data-v="${v}" class="${v===iv?'on':''}">${IV_LBL[v]}</button>`).join('');
   const old = rowCharts.get(el); if(old){ try{ old.remove(); }catch(e){} rowCharts.delete(el); } el.querySelectorAll('.tv-lightweight-charts, table').forEach(x=>x.remove());
   historyCoverage(el,box.querySelector('[data-rccoverage]'),'',[]); const msg = el.querySelector('.chart-msg'); msg.style.display = 'flex'; msg.textContent = I18n.p("ui-0262","טוען גרף…");
-  if(!iq(it)) await instQuotes([it]); const pts = withLive(it, R, await instBars(it, R, iv)); if(seq!==box.__seq || !el.isConnected) return;
+  if(!iqLive(it)) await instQuotes([it]); const pts = withLive(it, R, await instBars(it, R, iv)); if(seq!==box.__seq || !el.isConnected) return;
   historyCoverage(el,box.querySelector('[data-rccoverage]'),R,instCache[instKey(it,R,iv)]?.pts||[],it); if(pts.length < 2 || !lwOk()){ msg.textContent = I18n.p("ui-0263","אין נתונים לטווח הזה"); return; } msg.style.display = 'none';
   const intr = ivIntra(iv), off = -new Date().getTimezoneOffset()*60, c = makeChart(el, false); rowCharts.set(el, c);
   c.applyOptions({timeScale:{timeVisible:intr, secondsVisible:false}, localization:{locale:I18n.locale, priceFormatter:v=>Math.abs(v)>=10000 ? v.toLocaleString('en-US',{maximumFractionDigits:0}) : v.toFixed(Math.abs(v)<10 ? 3 : 2)}});
@@ -4694,16 +4751,50 @@ function importExtras(j){ if(j && j.watchlists){ wlData = cleanWl(j.watchlists);
 // an instrument = a catalog entry or a security from the directory search
 function secInst(m){ if(m.type==='fx' && FX_BY[String(m.sym).toUpperCase()]) return fxInst(FX_BY[String(m.sym).toUpperCase()]); const sym = m.sym.toUpperCase(), im=israelIndexMeta(sym), cr = m.type==='crypto', yl = isUsTreasuryYield(sym); return {k:'sec:'+sym, y: yl ? 1 : undefined, dp: yl ? 3 : undefined, sec:true, sym, q: cr ? sym+'.CM=' : sym, n:im?israelIndexName(im):m.name||sym, type:im?'index':m.type||'stock', cur: euCur(sym) || m.currency || (isTaseSec(sym) || isTaIndex(sym) ? 'ILS' : 'USD'), stock: !im && !cr && !yl && m.type!=='index' && marketOf(sym)==='us'}; }
 function mktInst(k){ if(MKT_BY[k]){ const c = MKT_BY[k]; return Object.assign({q:c.s}, c); } const m = mktCfg.meta[k]; return m ? secInst(m) : null; }
-const mq = {};   // live quotes keyed by the CNBC request symbol (upper-case)
+// v356: market quotes persist in localStorage (portfolioTracker.mq.v1) as compact records so the first Market paint shows the last level and change with no network.
+// On load every US-locked symbol is gated to the expected session (locks / displayed pair of that session, else price only with '—' change); other symbols keep their
+// last pair for 5 days. Loaded entries carry cached:true until a network answer replaces them.
+const MQ_KEY = 'portfolioTracker.mq.v1', MQ_CAP = 400, MQ_FIELDS = ['price','prev','pdc','date','ts','cur','dayStale','status','name','source','time','idx','fileSrc'];
+function mqGate(k, o){
+  if(fpUsLocked(k, o.cur) && !o.fileSrc){ const E = fpExpectedDate();
+    if(usSession()==='reg'){ if(o.date!==E){ o.prev = null; o.pdc = null; o.pre = null; }
+      else if(!(o.prev>0) || o.dayStale){ const p = fpRegPrev(k, E); if(p>0){ o.prev = p; o.pdc = p; delete o.dayStale; } else { o.prev = null; o.pdc = null; } } }
+    else { const lp = fpLockedPair(k);
+      if(lp) fpApplyPair(o, lp);
+      else if(!(o.prev>0 && !o.dayStale && o.date===E)){ o.prev = null; o.pdc = null; o.pre = null; } }
+  } else if(!(o.prev>0) || o.dayStale || !(o.ts>0) || Date.now()-o.ts > 5*864e5){ o.prev = null; o.pdc = null; }
+  return o; }
+function mqLoad(){ const out = {}; let raw = null; try{ raw = JSON.parse(localStorage.getItem(MQ_KEY)||'null'); }catch(e){}
+  const m = raw && raw.q && typeof raw.q==='object' ? raw.q : null; if(!m) return out;
+  for(const k of Object.keys(m)){ const e = m[k]; if(!e || !(e.price>0)) continue; const o = {};
+    for(const f of MQ_FIELDS) if(e[f]!=null) o[f] = e[f];
+    if(e.pre && e.pre.price>0) o.pre = e.pre;
+    o.realTime = false; o.cached = true; out[k] = mqGate(k, o); }
+  return out; }
+const mq = (()=>{ try{ return mqLoad(); }catch(e){ return {}; } })();   // live quotes keyed by the CNBC request symbol (upper-case)
+let mqTimer = 0;
+function mqRecord(q){ const o = {}; for(const f of MQ_FIELDS) if(q[f]!=null) o[f] = q[f]; if(q.pre && q.pre.price>0) o.pre = {price:q.pre.price, chg:q.pre.chg, pct:q.pre.pct, ts:q.pre.ts, kind:q.pre.kind}; return o; }
+function mqSave(){ clearTimeout(mqTimer); mqTimer = 0;
+  try{ let ks = Object.keys(mq).filter(k=>mq[k] && mq[k].price>0); if(!ks.length) return;
+    const byTs = (a,b)=>(mq[a].ts||0)-(mq[b].ts||0); if(ks.length>MQ_CAP){ ks.sort(byTs); ks = ks.slice(ks.length-MQ_CAP); }   // the oldest by ts go first
+    const write = list=>{ const q = {}; list.forEach(k=>{ q[k] = mqRecord(mq[k]); }); localStorage.setItem(MQ_KEY, JSON.stringify({v:1, saved:Date.now(), q})); };
+    try{ write(ks); }catch(e){ ks.sort(byTs); try{ write(ks.slice(Math.floor(ks.length/2))); }catch(e2){} }   // quota: only this key is trimmed (oldest half), one retry, then skip - no other key is touched
+  }catch(e){} }
+function mqSaveSoon(){ if(!mqTimer) mqTimer = setTimeout(mqSave, 1500); }
+document.addEventListener('visibilitychange', ()=>{ if(document.hidden) mqSave(); }); window.addEventListener('pagehide', mqSave);
+function iqLive(it){ const q = iq(it); if(!q) return null; if(it.der){ const a = mq[it.der.a], b = mq[it.der.b]; return a && b && !a.cached && !b.cached ? q : null; } return q.cached ? null : q; }   // a persisted entry paints at once but still needs a network answer
 async function instQuotes(list,active,fast){ const qs = [...new Set(list.flatMap(i=>i.der ? [i.der.a, i.der.b] : [i.q,...(euCur(i.sym)?[FXQ[euCur(i.sym)][0]]:[])]))].filter(Boolean); if(!qs.length) return;
   const fxSync=()=>{for(const c in FXQ){const x=mq[FXQ[c][0]];if(x?.price>0){fxx[c]=FXQ[c][1]?1/x.price:x.price;fxxAsOf[c]=Date.now();}}};
   for(let i=0;i<qs.length;i+=40){if(active&&!active())break; try{
     if(fast){   // speed: Markets paints restQuote prices at once; the daily-bar fill (locks) runs in the background and redraws
-      Object.assign(mq, yMergeAll(await cnbcQuotes(qs.slice(i,i+40), {fast:true,
-        keep:(s,o)=>{ const old=mq[s]; return !!(old && old.price>0 && old.prev>0 && !old.dayStale); },
-        onFill:out=>{ for(const k in out){ if(!mq[k] || mq[k]===out[k] || (mq[k].ts||0) <= (out[k].ts||0)){ yMerge(k,out[k]); mq[k]=out[k]; } } fxSync(); mktFillRedraw(); } })));
+      { const r = await cnbcQuotes(qs.slice(i,i+40), {fast:true,
+        keep:(s,o)=>{ const old=mq[s]; return !!(old && old.price>0 && old.prev>0 && !old.dayStale && old.date===fpExpectedDate()); },   // v356: same-session pair only
+        onFill:out=>{ for(const k in out){ const n = out[k], old = mq[k];
+          if(!old || old===n || (old.ts||0) <= (n.ts||0)){ if(old && old!==n && old.prev>0 && !old.dayStale && old.date===fpExpectedDate() && !(n.prev>0 && !n.dayStale && n.date===old.date)) continue;   // v356: a fill with no same-session pair never replaces the pair on screen
+            yMerge(k,n); mq[k]=n; } } fxSync(); mqSaveSoon(); mktFillRedraw(); } });
+      fpHoldRegPrev(r, k=>mq[k]); Object.assign(mq, yMergeAll(r)); }
     } else Object.assign(mq, yMergeAll(await cnbcQuotes(qs.slice(i,i+40))));
-    fxSync(); }catch(e){ console.warn('market quotes', e.message); } } }
+    fxSync(); mqSaveSoon(); }catch(e){ console.warn('market quotes', e.message); } } }
 function mktFillRedraw(){ if(document.hidden || ui.tab!=='market') return; if(etfUi.mode==='etf') drawEtf(); else if(etfUi.mode==='mk'){ if(etfUi.sub==='com') drawCom(); else if(etfUi.sub==='fx') drawFx(); else drawGlb(); } }
 function iq(it){ if(it.der){ const a = mq[it.der.a], b = mq[it.der.b]; return a && b && a.price && b.price ? {price:a.price/b.price*it.der.m, prev: a.prev && b.prev ? a.prev/b.prev*it.der.m : null} : null; }
   const q = mq[String(it.q).toUpperCase()] || null; if(!q || !it.sec || marketOf(it.sym)!=='us') return q;
@@ -4849,7 +4940,7 @@ function drawMarket(){ const g = $('mktGrid'); if(!g) return; const L = mktItems
   const q0 = Object.values(mq).map(q=>q.ts||0).filter(Boolean); $('mktUpd').textContent = q0.length ? '· '+new Date(Math.max(...q0)).toLocaleTimeString(I18n.locale,{hour:'2-digit', minute:'2-digit'}) : ''; }
 async function renderMarket(){ applyMktMode(); if(etfUi.mode==='mk'){ ++mktSeq; return etfUi.sub==='com' ? renderCom() : etfUi.sub==='fx' ? renderFx() : renderGlb(); } if(etfUi.mode==='etf'){ ++mktSeq; return renderEtf(); }
   const seq = ++mktSeq, L = mktItems(); drawMarket();
-  if(L.some(it=>!iq(it))) { await instQuotes(L); if(seq===mktSeq) drawMarket(); }
+  if(L.some(it=>!iqLive(it))) { await instQuotes(L); if(seq===mktSeq) drawMarket(); }
   await Promise.all(L.map(it=>instBars(it, mktRange).then(()=>{ if(seq!==mktSeq) return; const el = $('mktGrid').querySelector(`[data-mk="${CSS.escape(it.k)}"]`); if(el) el.outerHTML = mktCardHtml(it); }).catch(()=>{})));
   if(seq===mktSeq) drawMarket(); }
 async function mktTick(){ if(document.hidden) return;
@@ -4920,7 +5011,7 @@ function drawCom(){ const g = $('comGrid'); if(!g) return; const L = comItems();
   if(comEditing){ $('comRows').innerHTML = comCfg.keys.map((k,i)=>{ const c = COM_BY[k]; return `<div class="cr" data-ck="${k}${I18n.p("ui-0432","\"><button class=\"x\" data-cdel aria-label=\"הסרת ")}${esc(I18n.t(c.n))}">✕</button><div><b>${esc(I18n.t(c.n))}</b><small>${esc(I18n.t(c.u))} · ${esc(c.s.replace('.1',''))}${I18n.p("ui-0433","</small></div><button data-cmv=\"up\" aria-label=\"למעלה\" ")}${i===0?'disabled':''}${I18n.p("ui-0434",">▲</button><button data-cmv=\"down\" aria-label=\"למטה\" ")}${i===comCfg.keys.length-1?'disabled':''}>▼</button></div>`; }).join('');
     const rest = COM_CAT.filter(c=>!comCfg.keys.includes(c.k)); $('comAddList').innerHTML = rest.length ? rest.map(c=>`<button data-cadd="${c.k}">+ ${esc(I18n.t(c.n))}</button>`).join('') : I18n.p("ui-0435","<div class=\"note\">כל הסחורות כבר ברשימה.</div>"); }
   $('comUpd').textContent = '';  }
-async function renderCom(){drawCom();const L=comItems();if(L.some(it=>!iq(it)))await instQuotes(L,null,true);if(etfUi.mode==='mk'&&etfUi.sub==='com')drawCom();const seq=mktSeq;void verifyComQuoteDates(L).then(()=>{if(seq===mktSeq&&etfUi.mode==='mk'&&etfUi.sub==='com'&&ui.tab==='market')drawCom();}).catch(()=>{});}
+async function renderCom(){drawCom();const L=comItems();await instQuotes(L,null,true);if(etfUi.mode==='mk'&&etfUi.sub==='com')drawCom();const seq=mktSeq;void verifyComQuoteDates(L).then(()=>{if(seq===mktSeq&&etfUi.mode==='mk'&&etfUi.sub==='com'&&ui.tab==='market')drawCom();}).catch(()=>{});}
 $('comEdit').onclick = ()=>{ comEditing = !comEditing; drawCom(); };
 $('comDone').onclick = ()=>{ comEditing = false; drawCom(); };
 $('comReset').onclick = ()=>{ if(!confirm(I18n.p("ui-0436","לאפס את הסחורות לברירת המחדל (6 הפריטים המקוריים)?"))) return; comCfg = {keys:COM_DEFAULT.slice()}; saveCom(); renderCom(); };
@@ -5027,7 +5118,7 @@ const glbItems = ()=>glbCfg.keys.map(glbInst).filter(Boolean);
 let idxFileAt = 0;
 async function loadIdxFile(){ if(Date.now()-idxFileAt < 60e3 && mq['IDXF:TASI']) return; idxFileAt = Date.now();
   try{ const j = await fetchJSON('indices.json?t='+Date.now(), 8000), Q = (j && j.quotes) || {};
-    for(const k in Q){ const x = Q[k]; if(x && x.price > 0 && x.ts > 0) mq['IDXF:'+k.toUpperCase()] = {price:x.price, prev:x.prev > 0 ? x.prev : null, ts:x.ts, cur:x.cur||'USD', name:x.name||'', fileSrc:true, realTime:false}; } }catch(e){} }
+    for(const k in Q){ const x = Q[k]; if(x && x.price > 0 && x.ts > 0) mq['IDXF:'+k.toUpperCase()] = {price:x.price, prev:x.prev > 0 ? x.prev : null, ts:x.ts, cur:x.cur||'USD', name:x.name||'', fileSrc:true, realTime:false}; } mqSaveSoon(); }catch(e){} }
 const GLB_FLAG = {"ארה\"ב": "us", "בריטניה": "gb", "גרמניה": "de", "צרפת": "fr", "ספרד": "es", "איטליה": "it", "הולנד": "nl", "שוויץ": "ch", "אירופה": "eu", "יפן": "jp", "הונג קונג": "hk", "סין": "cn", "דרום קוריאה": "kr", "טאיוואן": "tw", "הודו": "in", "אוסטרליה": "au", "סינגפור": "sg", "קנדה": "ca", "ברזיל": "br", "מקסיקו": "mx", "איחוד האמירויות": "ae", "שוודיה": "se", "נורווגיה": "no", "פינלנד": "fi", "דנמרק": "dk", "בלגיה": "be", "אירלנד": "ie", "פורטוגל": "pt", "צ'כיה": "cz", "הונגריה": "hu", "מלזיה": "my", "תאילנד": "th", "הפיליפינים": "ph", "וייטנאם": "vn", "ישראל": "il", "קולומביה": "co", "ערב הסעודית": "sa", "קטאר": "qa", "טורקיה": "tr"};
 function glbTile(it){ const q = iq(it), last = q ? q.price : null, prev = q ? q.prev : null, p = last!=null && prev ? (last/prev-1)*100 : null, c = GLB_BY[it.k];
   const fi = GLB_FLAG[c.c];
@@ -5038,7 +5129,7 @@ function drawGlb(){ const g = $('glbGrid'); if(!g) return; const L = glbItems();
   if(glbEditing){ const qq0 = (($('glbSearch')||{}).value||'').trim().toLowerCase(); $('glbRows').innerHTML = glbCfg.keys.map((k,i)=>{ const c = GLB_BY[k]; if(qq0 && !(c.n+' '+c.c+' '+c.e+' '+c.s).toLowerCase().includes(qq0)) return ''; return `<div class="cr" data-gk="${k}${I18n.p("ui-0479","\"><button class=\"x\" data-gdel aria-label=\"הסרת ")}${esc(I18n.t(c.n))}">✕</button><div><b>${esc(I18n.t(c.n))}</b><small>${esc(I18n.t(c.c))} · ${esc(c.s)}${I18n.p("ui-0480","</small></div><button data-gmv=\"up\" aria-label=\"למעלה\" ")}${i===0?'disabled':''}${I18n.p("ui-0481",">▲</button><button data-gmv=\"down\" aria-label=\"למטה\" ")}${i===glbCfg.keys.length-1?'disabled':''}>▼</button></div>`; }).join('');
     const qq = (($('glbSearch')||{}).value||'').trim().toLowerCase(); const rest = GLB_CAT.filter(c=>!glbCfg.keys.includes(c.k) && (!qq || (c.n+' '+c.c+' '+c.e+' '+c.s).toLowerCase().includes(qq))); $('glbAddList').innerHTML = rest.length ? rest.map(c=>`<button data-gadd="${c.k}">+ ${esc(I18n.t(c.n))} · ${esc(I18n.t(c.c))}</button>`).join('') : I18n.p("ui-0482","<div class=\"note\">לא נמצאו מדדים.</div>"); }
   const t = Object.values(mq).map(x=>x.ts||0).filter(Boolean); $('glbUpd').textContent = t.length ? '· '+new Date(Math.max(...t)).toLocaleTimeString(I18n.locale,{hour:'2-digit', minute:'2-digit'}) : ''; }
-async function renderGlb(){ drawGlb(); const L = glbItems(); if(L.some(it=>!iq(it))){ await Promise.all([instQuotes(L.filter(i=>!i.fileSrc),null,true), L.some(i=>i.fileSrc) ? loadIdxFile() : null]); if(etfUi.mode==='mk' && etfUi.sub==='glob') drawGlb(); } }
+async function renderGlb(){ drawGlb(); const L = glbItems(); await Promise.all([instQuotes(L.filter(i=>!i.fileSrc),null,true), L.some(i=>i.fileSrc) ? loadIdxFile() : null]); if(etfUi.mode==='mk' && etfUi.sub==='glob') drawGlb(); }   // v356: paint from the cache first, then ALWAYS refresh in the background (fast + keep) even when every tile already has a quote
 $('glbEdit').onclick = ()=>{ glbEditing = !glbEditing; drawGlb(); };
 $('glbDone').onclick = ()=>{ glbEditing = false; drawGlb(); };
 $('glbReset').onclick = ()=>{ if(!confirm(I18n.p("ui-0483","לאפס את הגלובל לברירת המחדל (8 המדדים המקוריים)?"))) return; glbCfg = {keys:GLB_DEFAULT.slice()}; saveGlb(); renderGlb(); };
@@ -5898,7 +5989,7 @@ async function drawInstChart(){ const S = instSheet; if(!S) return; const it = S
   const cnd = !it.y && (S.style || 'candle')==='candle'; if($('isStyle')) $('isStyle').querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.v===(cnd?'candle':'line')));
   if(posChart){ posChart.remove(); posChart = null; } S.series = null; S.bar = null; el.querySelectorAll('.tv-lightweight-charts, table').forEach(x=>x.remove());
   historyCoverage(el,$('isCoverage'),'',[]); const msg = $('isMsg'); msg.style.display = 'flex'; msg.textContent = I18n.p("ui-0672","טוען גרף…");
-  if(!iq(it)) await instQuotes([it]);
+  if(!iqLive(it)) await instQuotes([it]);
   S.iv = ivOf(S.range); drawIvSeg(); const pts = withLive(it, S.range, await instBars(it, S.range, S.iv)); if(seq!==S.seq || instSheet!==S) return;
   historyCoverage(el,$('isCoverage'),S.range,instCache[instKey(it,S.range,S.iv)]?.pts||[],it); instSheetLive(); if(pts.length < 2 || !lwOk()){ msg.textContent = I18n.p("ui-0673","אין נתונים לטווח הזה"); return; } msg.style.display = 'none';
   const intr = ivIntra(S.iv), off = -new Date().getTimezoneOffset()*60;   // show Israel wall-clock times on the axis
@@ -6488,7 +6579,7 @@ let posSeq = 0, posNoteX = '';
 async function drawPosIntraday(sym, seq){   // v172: the 1D (יום) option – intraday bars through the same path as the instrument sheet (instBars); candles by default
   const el = $('posChartEl'), msg = $('posMsg'), a = assetOf(sym) || {}, it = secInst({sym, type:a.type||'stock', currency:a.currency}), cur = it.cur;
   { const _rc=$('posRchg'); if(_rc) _rc.innerHTML=''; const _rh=$('obRchg'); if(_rh) _rh.innerHTML=''; }
-  if(!iq(it)) await instQuotes([it]);
+  if(!iqLive(it)) await instQuotes([it]);
   const iv = ivOf('1D'), raw = await instBars(it, '1D', iv); if(seq!==posSeq || el!==$('posChartEl')) return;
   if(!raw.length){ posNoteX = I18n.p("ui-1001"," · אין נתוני תוך־יום לנייר זה – מוצג YTD"); ui.posRange = 'YTD'; $('posRange').querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.v===ui.posRange)); return drawPosChart(sym); }
   if(posChart){ posChart.remove(); posChart = null; }
@@ -8565,6 +8656,7 @@ window.setReturnMethod=setReturnMethod;
 document.addEventListener('toggle',e=>{if(e.target.matches?.('.al-stock-fold'))alertStockOpen=e.target.open},true);
 document.addEventListener('input',e=>{if(e.target.id==='txSecurityQuery'){ui.txQuery=e.target.value;const pos=e.target.selectionStart;renderTxList();const q=$('txSecurityQuery');q.focus();q.setSelectionRange(pos,pos)}});
 // ====================== init ======================
+try{ fpSeedQuotes(); }catch(e){ console.warn('first-paint seed', e.message); }   // v356: saved quotes with a missing / stale prev get this session's locked pair before the first paint
 renderAll();
 if(dispCur()==='USD' || state.txs.some(t=>t.type==='sell' || (t.type==='buy' && t.currency==='USD'))) loadTaxData().then(D=>{ if(D) renderAll(); });   // ~14 KB, cached by the service worker
 refreshPrices(true).then(()=>{ pollReady = true; schedulePoll(); });          // always fetch fresh quotes on open, then start the live loop
