@@ -57,7 +57,7 @@ def sanitized(result):
             from datetime import date
             day=date.fromisoformat
             day(d)
-            if not isinstance(y,int)or not 2020<=y<=2099:raise ValueError('bad FY checkpoint')
+            if not isinstance(y,int)or not 2019<=y<=2099:raise ValueError('bad FY checkpoint')
             q['fy_ends'].append([d,y])
         q['preliminary_q4']=[]
         for y in cp.get('preliminary_q4',[]):
@@ -65,7 +65,7 @@ def sanitized(result):
             q['preliminary_q4'].append(y)
         q['rejected_q4']=[]
         for y in cp.get('rejected_q4',[]):
-            if not isinstance(y,int)or not 2020<=y<=2099:raise ValueError('bad rejected Q4 year')
+            if not isinstance(y,int)or not 2019<=y<=2099:raise ValueError('bad rejected Q4 year')
             q['rejected_q4'].append(y)
         q['errors']=[]
         for e in cp.get('errors',[]):

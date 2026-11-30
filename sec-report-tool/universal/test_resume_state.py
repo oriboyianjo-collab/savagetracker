@@ -9,4 +9,8 @@ class ResumeTests(unittest.TestCase):
     def test_safe_unresolved_slots(self):self.assertEqual(sanitized(self.sample())['rows'][0]['unresolved_slots'],['2026-Q4'])
     def test_hash_binding(self):x=self.sample();x['inventory_sha256']='bad';self.assertRaises(ValueError,sanitized,x)
     def test_pass_id(self):x=self.sample();x['pass_id']='$(arbitrary)';self.assertRaises(ValueError,sanitized,x)
+    def with_cp(self,**cp):x=self.sample();x['checkpoints']={'DLTR':cp};return x
+    def test_fy2019_fy_ends_accepted(self):s=sanitized(self.with_cp(fy_ends=[['2020-02-01',2019]]));self.assertEqual(s['checkpoints']['DLTR']['fy_ends'],[['2020-02-01',2019]])
+    def test_fy2019_rejected_q4_accepted(self):s=sanitized(self.with_cp(rejected_q4=[2019]));self.assertEqual(s['checkpoints']['DLTR']['rejected_q4'],[2019])
+    def test_fy2018_still_rejected(self):self.assertRaises(ValueError,sanitized,self.with_cp(fy_ends=[['2019-02-02',2018]]));self.assertRaises(ValueError,sanitized,self.with_cp(rejected_q4=[2018]))
 if __name__=='__main__':unittest.main(verbosity=2)
