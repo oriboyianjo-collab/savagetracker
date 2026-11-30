@@ -2601,7 +2601,7 @@ function applyCurrencyResult(S){
   {const pv=!stale&&!P.manual?P.dayProv:null,fin=Number.isFinite;   // v356: dated bar / dated FX not ready yet -> the provisional pair from computeAll instead of blanking the header; economicDaily wins as soon as it has a value
    if(!i&&pv&&fin(pv.ils)&&fin(pv.prevILS))i={amount:pv.ils,previous:pv.prevILS,provisional:true};
    if(!u&&pv&&fin(pv.usd)&&fin(pv.prevUSD))u={amount:pv.usd,previous:pv.prevUSD,provisional:true};}
-  if(stale&&!i&&!u&&!dayMissing.includes(P.sym))dayMissing.push(P.sym);P.mvILS=c?.marketValue??null;P.unrealILS=c?.unrealized??null;P.weight=P.mvILS!=null&&E.equity>0?P.mvILS/E.equity*100:null;P.dayILS=i?.amount??null;
+  if(stale&&!state.quotes[P.sym]?.fpPend&&!i&&!u&&!dayMissing.includes(P.sym))dayMissing.push(P.sym);P.mvILS=c?.marketValue??null;P.unrealILS=c?.unrealized??null;P.weight=P.mvILS!=null&&E.equity>0?P.mvILS/E.equity*100:null;P.dayILS=i?.amount??null;
   if(i){di+=i.amount;pi+=i.previous}else if(!stale)validI=false;if(u){du+=u.amount;pu+=u.previous}else if(!stale)validU=false;
  }
  S.dayMissing=dayMissing;S.dayILS=validI&&!(dayMissing.length&&!(pi>0))?di:null;S.dayUSD=validU&&!(dayMissing.length&&!(pu>0))?du:null;S.dayPct=validI&&pi>0?di/pi*100:null;S.dayPctUSD=validU&&pu>0?du/pu*100:null;
@@ -2943,7 +2943,7 @@ function computeAll(){
       closeFee, netIfSold, mvILS:toILS(mv,P.cur), unrealILS:toILS(unreal,P.cur), dayILS: dayILSx, quote:pr.q});
     // v356: provisional daily pair of this row (saved/last price pair + last FX, no history bars needed). applyCurrencyResult uses it only while economicDaily
     // has no dated bar / dated FX yet; never stored, never a lock. Null for manual prices and for rows whose pair is unavailable (dayStale).
-    row.dayProv = (day!=null && dayILSx!=null && !pr.manual && !(pr.q && pr.q.dayStale)) ? {ils:dayILSx, prevILS:P.qty*pr.prev*(P.cur==='USD' ? fxP : 1),
+    row.dayProv = (day!=null && dayILSx!=null && !pr.manual && (P.cur==='USD' || P.cur==='ILS') && !(pr.q && pr.q.dayStale)) ? {ils:dayILSx, prevILS:P.qty*pr.prev*(P.cur==='USD' ? fxP : 1),
       usd: P.cur==='USD' ? day : (fxNow() && fxP ? P.qty*(pr.price/fxNow() - pr.prev/fxP) : null), prevUSD: P.cur==='USD' ? P.qty*pr.prev : (fxP ? P.qty*pr.prev/fxP : null)} : null;
     if(!hypKnown||TM.shieldNow==null){row.taxGross=hypKnown?eP:null;row.shieldUse=null;row.taxILS=null;row.taxNow=null;row.refundP=null;row.netIfSold=null;}
     mvILS += row.mvILS||0; unrealILS += row.unrealILS||0; dayILS += row.dayILS||0; closeFeesILS += toILS(closeFee,P.cur)||0;
@@ -3172,9 +3172,10 @@ function fpSeedQuotes(){   // before the first renderAll: a saved quote with a m
   let n = 0; const E = fpExpectedDate(), reg = usSession()==='reg';
   for(const s of Object.keys(state.quotes||{})){ const q = state.quotes[s];
     if(!q || !(q.price>0) || num(state.manual && state.manual[s])!=null || !fpUsLocked(s, q.cur)) continue;
-    if(q.prev>0 && !q.dayStale && q.date===E) continue;
+    if(q.prev>0 && !q.dayStale && q.date===E && !(!reg && q.ts>0 && q.ts<fpCloseTs(E) && fpLockedPair(s))) continue;   // off hours a mid-session saved pair gives way to the locked close pair
     if(reg){ if(q.date!==E) continue; const p = fpRegPrev(s, E); if(p>0){ q.prev = p; q.pdc = p; delete q.dayStale; n++; } continue; }
-    const lp = fpLockedPair(s); if(lp){ fpApplyPair(q, lp); n++; } }
+    delete q.fpPend; const lp = fpLockedPair(s); if(lp){ fpApplyPair(q, lp); n++; }
+    else { q.prev = null; q.pdc = null; q.pre = null; q.dayStale = true; } }
   return n; }
 // keep(sym) for the startup fetch: a good pair of THIS session is already on screen (in memory after the seed) -> the fast path leaves it untouched until the lock fill ends
 function fpKeepQuote(sy){ const old = state.quotes[sy]; return !!(old && old.price>0 && old.prev>0 && !old.dayStale && old.date===fpExpectedDate() && fpUsLocked(sy, old.cur) && !OFFH_IDX.test(String(sy).toUpperCase())); }
@@ -3238,7 +3239,8 @@ async function fetchQuotes(syms, withFx, fp){   // v356: fp = {onFill} -> fast +
   let q = {}, ok = true;
   const held = new Set();
   if(req.length){ try{
-    if(fp){ q = await cnbcQuotes(req, {fast:true, keep:s=>{ const k = fpKeepQuote(s); if(k) held.add(s); return k; }, onFill:o=>fp.onFill(o)}); fpHoldRegPrev(q, k=>state.quotes[k]); }
+    if(fp){ q = await cnbcQuotes(req, {fast:true, keep:s=>{ const k = fpKeepQuote(s); if(k) held.add(s); return k; }, onFill:o=>fp.onFill(o)}); fpHoldRegPrev(q, k=>state.quotes[k]);
+      if(usSession()!=='reg') for(const s of st){ const o = q[s]; if(o && o.price>0 && !(o.prev>0) && !o.dayStale && fpUsLocked(s, o.cur)){ o.dayStale = true; o.fpPend = true; } } }
     else q = await cnbcQuotes(req);
   }catch(e){ ok = false; console.warn('CNBC failed', e.message); } }
   const out = {};
@@ -3416,9 +3418,10 @@ function applyQuotes(res, syms){
 function fpOnFill(out, syms){ try{
   const now = Date.now(), E = fpExpectedDate(); let ch = false;
   for(const s of syms){ const o = out[isCrypto(s) ? s+'.CM=' : s]; if(!o) continue; const cur = state.quotes[s];
-    if(cur===o){ ch = true; continue; }   // the fill mutated the object that is already on screen
+    if(cur===o){ if(o.fpPend){ delete o.fpPend; if(o.price>0 && o.prev>0 && o.date===E) delete o.dayStale; } yMerge(s, o); ch = true; continue; }
+    delete o.fpPend;   // the fill mutated the object that is already on screen
     if(!(o.price>0 && o.prev>0) || o.dayStale || o.date!==E) continue;   // no same-session pair: the old pair stays
-    if(cur && (cur.ts||0) > (o.ts||0)) continue;
+    if(cur && usSession()==='reg' && (cur.ts||0) > (o.ts||0)) continue;   // off hours a valid same-session pair is accepted whatever the saved ts (a post-close quote time must not block the bar-verified pair)
     yMerge(s, o); state.quotes[s] = Object.assign(o, {updated:now, error:null}); if(state.assets[s] && !state.assets[s].name && o.name) state.assets[s].name = o.name; ch = true; }
   const f = out['ILS=']; if(f && f.price>0 && state.fx.ts!==f.ts) state.fx = {rate:f.price, prev:f.prev, updated:now, source:'CNBC', ts:f.ts};
   idxApply(out).catch(e=>console.warn('index tiles', e.message));
@@ -3437,7 +3440,8 @@ async function refreshPrices(silent, live, quiet){   // quiet: this call (pull-t
     const res = await fetchQuotes(syms, true, live ? null : {onFill:out=>fpOnFill(out, syms)});           // ONE batched request (stocks + crypto + USD/ILS); v356: startup / pull-to-refresh = fast + keep, the live poll still awaits the lock fill
     ok = res.ok;
     errors += applyQuotes(res, syms);
-    idxApply(res.raw || {}).catch(e=>console.warn('index tiles', e.message));
+    { const raw = Object.assign({}, res.raw || {}); if(!live && usSession()!=='reg') for(const k in raw) if(OFFH_IDX.test(k) && !(raw[k] && raw[k].prev>0)) delete raw[k];
+    idxApply(raw).catch(e=>console.warn('index tiles', e.message)); }
     setTimeout(()=>spkRun().catch(e=>console.warn('sparklines', e.message)), 50);
     if(!res.fx && (!live || !state.fx.rate || Date.now()-(state.fx.updated||0) > 600000)){ if(!(await fetchFX())) errors++; }
   }catch(e){ console.warn('refresh failed', e); errors++; ok = false; }
@@ -4755,6 +4759,11 @@ function mktInst(k){ if(MKT_BY[k]){ const c = MKT_BY[k]; return Object.assign({q
 // On load every US-locked symbol is gated to the expected session (locks / displayed pair of that session, else price only with '—' change); other symbols keep their
 // last pair for 5 days. Loaded entries carry cached:true until a network answer replaces them.
 const MQ_KEY = 'portfolioTracker.mq.v1', MQ_CAP = 400, MQ_FIELDS = ['price','prev','pdc','date','ts','cur','dayStale','status','name','source','time','idx','fileSrc'];
+function mqLastSession(k, o){   // a cached non-US pair is kept only while no newer weekday session can have happened since its own date; never for 24/7 crypto
+  if(!(o.prev>0) || o.dayStale || /\.CM=$/.test(k)) return false;
+  const d = /^\d{4}-\d{2}-\d{2}$/.test(o.date||'') ? o.date : (o.ts>0 ? new Date(o.ts).toISOString().slice(0,10) : null), td = today(); if(!d || d > td) return false;
+  for(let x = addDays(d,1); x < td; x = addDays(x,1)){ const w = new Date(x+'T12:00:00Z').getUTCDay(); if(w>0 && w<6) return false; }
+  return true; }
 function mqGate(k, o){
   if(fpUsLocked(k, o.cur) && !o.fileSrc){ const E = fpExpectedDate();
     if(usSession()==='reg'){ if(o.date!==E){ o.prev = null; o.pdc = null; o.pre = null; }
@@ -4762,7 +4771,7 @@ function mqGate(k, o){
     else { const lp = fpLockedPair(k);
       if(lp) fpApplyPair(o, lp);
       else if(!(o.prev>0 && !o.dayStale && o.date===E)){ o.prev = null; o.pdc = null; o.pre = null; } }
-  } else if(!(o.prev>0) || o.dayStale || !(o.ts>0) || Date.now()-o.ts > 5*864e5){ o.prev = null; o.pdc = null; }
+  } else if(!mqLastSession(k, o)){ o.prev = null; o.pdc = null; }
   return o; }
 function mqLoad(){ const out = {}; let raw = null; try{ raw = JSON.parse(localStorage.getItem(MQ_KEY)||'null'); }catch(e){}
   const m = raw && raw.q && typeof raw.q==='object' ? raw.q : null; if(!m) return out;
@@ -5128,7 +5137,7 @@ function drawGlb(){ const g = $('glbGrid'); if(!g) return; const L = glbItems();
   g.style.display = glbEditing ? 'none' : ''; $('glbEditBox').hidden = !glbEditing; $('glbEdit').textContent = glbEditing ? I18n.p("ui-0477","✓ סיום") : I18n.p("ui-0478","✏️ עריכה"); $('glbEdit').setAttribute('aria-pressed', String(glbEditing));
   if(glbEditing){ const qq0 = (($('glbSearch')||{}).value||'').trim().toLowerCase(); $('glbRows').innerHTML = glbCfg.keys.map((k,i)=>{ const c = GLB_BY[k]; if(qq0 && !(c.n+' '+c.c+' '+c.e+' '+c.s).toLowerCase().includes(qq0)) return ''; return `<div class="cr" data-gk="${k}${I18n.p("ui-0479","\"><button class=\"x\" data-gdel aria-label=\"הסרת ")}${esc(I18n.t(c.n))}">✕</button><div><b>${esc(I18n.t(c.n))}</b><small>${esc(I18n.t(c.c))} · ${esc(c.s)}${I18n.p("ui-0480","</small></div><button data-gmv=\"up\" aria-label=\"למעלה\" ")}${i===0?'disabled':''}${I18n.p("ui-0481",">▲</button><button data-gmv=\"down\" aria-label=\"למטה\" ")}${i===glbCfg.keys.length-1?'disabled':''}>▼</button></div>`; }).join('');
     const qq = (($('glbSearch')||{}).value||'').trim().toLowerCase(); const rest = GLB_CAT.filter(c=>!glbCfg.keys.includes(c.k) && (!qq || (c.n+' '+c.c+' '+c.e+' '+c.s).toLowerCase().includes(qq))); $('glbAddList').innerHTML = rest.length ? rest.map(c=>`<button data-gadd="${c.k}">+ ${esc(I18n.t(c.n))} · ${esc(I18n.t(c.c))}</button>`).join('') : I18n.p("ui-0482","<div class=\"note\">לא נמצאו מדדים.</div>"); }
-  const t = Object.values(mq).map(x=>x.ts||0).filter(Boolean); $('glbUpd').textContent = t.length ? '· '+new Date(Math.max(...t)).toLocaleTimeString(I18n.locale,{hour:'2-digit', minute:'2-digit'}) : ''; }
+  const t = Object.values(mq).filter(x=>!x.cached).map(x=>x.ts||0).filter(Boolean); $('glbUpd').textContent = t.length ? '· '+new Date(Math.max(...t)).toLocaleTimeString(I18n.locale,{hour:'2-digit', minute:'2-digit'}) : ''; }
 async function renderGlb(){ drawGlb(); const L = glbItems(); await Promise.all([instQuotes(L.filter(i=>!i.fileSrc),null,true), L.some(i=>i.fileSrc) ? loadIdxFile() : null]); if(etfUi.mode==='mk' && etfUi.sub==='glob') drawGlb(); }   // v356: paint from the cache first, then ALWAYS refresh in the background (fast + keep) even when every tile already has a quote
 $('glbEdit').onclick = ()=>{ glbEditing = !glbEditing; drawGlb(); };
 $('glbDone').onclick = ()=>{ glbEditing = false; drawGlb(); };
@@ -6114,7 +6123,7 @@ function drawFx(){ const g = $('fxGrid'); if(!g) return; const L = fxItems(), K 
   if(fxEditing){ const qq = (($('fxSearchIn')||{}).value||'').trim().toLowerCase();
     $('fxRows').innerHTML = K.map((k,i)=>{ const f = FX_BY[k]; if(!fxMatch(f,qq)) return ''; return `<div class="cr" data-fk="${esc(k)}${I18n.p("ui-0745","\"><button class=\"x\" data-fdel aria-label=\"הסרת ")}${esc(k)}">✕</button><div><b>${esc(k)}</b><small>${esc(f.n)}${I18n.p("ui-0746","</small></div><button data-fmv=\"up\" aria-label=\"למעלה\" ")}${i===0?'disabled':''}${I18n.p("ui-0747",">▲</button><button data-fmv=\"down\" aria-label=\"למטה\" ")}${i===K.length-1?'disabled':''}>▼</button></div>`; }).join('');
     const rest = FX_DIR.filter(f=>!K.includes(f.code) && fxMatch(f,qq)); $('fxAddList').innerHTML = rest.length ? rest.map(f=>`<button data-fadd="${esc(f.code)}">+ ${esc(f.code)} · ${esc(f.n)}</button>`).join('') : I18n.p("ui-0748","<div class=\"note\">לא נמצאו צמדים.</div>"); }
-  const t = L.map(it=>{ const q = iq(it); return q && q.ts || 0; }).filter(Boolean); $('fxUpd').textContent = t.length ? '· '+new Date(Math.max(...t)).toLocaleTimeString(I18n.locale,{hour:'2-digit', minute:'2-digit'}) : ''; }
+  const t = L.map(it=>{ const q = iqLive(it); return q && q.ts || 0; }).filter(Boolean); $('fxUpd').textContent = t.length ? '· '+new Date(Math.max(...t)).toLocaleTimeString(I18n.locale,{hour:'2-digit', minute:'2-digit'}) : ''; }
 async function renderFx(){ drawFx(); const L = fxItems(); await instQuotes(L,null,true); if(etfUi.mode==='mk' && etfUi.sub==='fx') drawFx(); }
 $('fxEdit').onclick = ()=>{ fxEditing = !fxEditing; drawFx(); };
 $('fxDone').onclick = ()=>{ fxEditing = false; drawFx(); };
