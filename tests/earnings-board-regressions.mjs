@@ -614,6 +614,17 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
   ok('6-K without a known currency never fills (foreign issuers report in other currencies)', !('בפועל_EPS' in t4));
   const t5 = teva(); eb.applyLive([t5], { filings: [mk6('t-5', { adj_eps: 0.86, non_gaap: true, cur: 'CNY' })] }, { today: T, cikOf: (s) => ciks[s] });
   ok('6-K in another currency than the row never fills', !('בפועל_EPS' in t5));
+  for (const c of [null, 'OTHER', 'other']) { const tx = teva(); eb.applyLive([tx], { filings: [mk6('t-x', { adj_eps: 0.86, non_gaap: true, ...(c ? { cur: c } : {}) })] }, { today: T, cikOf: (s) => ciks[s] });
+    ok('6-K record with cur ' + c + ' never fills', !('בפועל_EPS' in tx)); }
+  // F3: AV comparison only for rows fetched for in this run (earnFor)
+  { const secRow = (id, d) => ({ 'סימול': 'DIS', 'תאריך': d, 'מזהה': id, 'צפי_EPS': '1.67', 'בפועל_EPS': '1.77', 'מטבע_EPS': 'USD', 'בסיס_בפועל_EPS': 'Non-GAAP (adjusted) diluted EPS as labelled by the company, company press release (SEC 8-K)', 'מקור_בפועל_EPS': 'https://www.sec.gov/x', 'השוואה_EPS': 'כן', 'השוואה_EPS_en': 'Yes' });
+    const fetchedAv = { earn: { DIS: { quarterlyEarnings: [{ fiscalDateEnding: '2026-09-27', reportedDate: '2026-11-17', reportedEPS: '1.37', estimatedEPS: '1.67' }, { fiscalDateEnding: '2026-06-28', reportedDate: '2026-08-06', reportedEPS: '1.00', estimatedEPS: '1.20' }] } }, earnFor: ['r-1'] };
+    const cur = secRow('r-1', '2026-11-17'), old = secRow('r-2', '2026-08-06'), dupe = secRow('r-3', '2026-11-17'); const o2 = JSON.stringify(old), d2 = JSON.stringify(dupe);
+    eb.applyAvResult(cur, fetchedAv, {}); eb.applyAvResult(old, fetchedAv, {}); eb.applyAvResult(dupe, fetchedAv, {});
+    ok('F3: the row fetched for (in earnFor) with AV 0.40 away -> לא, EPS kept', cur['השוואה_EPS'] === 'לא' && cur['בפועל_EPS'] === '1.77');
+    ok('F3: same symbol other date / duplicate row not in earnFor -> unchanged', JSON.stringify(old) === o2 && JSON.stringify(dupe) === d2);
+    const cached = { earn: fetchedAv.earn }; const c2 = secRow('r-1', '2026-11-17'); const c2s = JSON.stringify(c2); eb.applyAvResult(c2, cached, {});
+    ok('F3: --apply-only rerun from a cache without earnFor -> unchanged', JSON.stringify(c2) === c2s); }
   const t6 = teva(); t6['בפועל_EPS'] = '0.90'; t6['בסיס_בפועל_EPS'] = 'Adjusted EPS, street basis (Alpha Vantage)'; t6['אימות_פרסום_SEC'] = 't-6';
   eb.applyLive([t6], { filings: [mk6('t-6', { adj_eps: 0.86, non_gaap: true, cur: 'USD' })] }, { today: T, cikOf: (s) => ciks[s] });
   ok('existing EPS (even an earlier AV fill) is not overwritten by a later parse', t6['בפועל_EPS'] === '0.90');

@@ -314,8 +314,18 @@ def process_filing(transport, fin_dir: Path, syms, f, items_known=False, dry=Fal
                     continue
                 adj, mentioned = press_release.adjusted_eps(html, end, None)
                 if adj is not None:
-                    out.update({'url': url, 'e': end, 'adj_eps': adj, 'non_gaap': mentioned, 'eps_only': True,
-                                'cur': base.get('cur') or 'USD'})
+                    cur = base.get('cur')
+                    if not shards:
+                        # no shard = no known currency: the exhibit has to say U.S. dollars explicitly, otherwise the figure is dropped
+                        cur = _exhibit_currency(re.sub(r'\s+', ' ', htmlmod.unescape(re.sub(r'<[^>]+>', ' ', html))))
+                        out.update({'url': url, 'e': end, 'non_gaap': mentioned, 'eps_only': True, 'cur': cur})
+                        if cur != 'USD':
+                            notes.append('adjusted EPS %s dropped: currency %s not confirmed as USD' % (adj, cur))
+                            break
+                        out['adj_eps'] = adj
+                    else:
+                        out.update({'url': url, 'e': end, 'adj_eps': adj, 'non_gaap': mentioned, 'eps_only': True,
+                                    'cur': cur or 'USD'})
                     notes.append('adjusted EPS %s only (quarter ending %s)' % (adj, end))
                     break
         return 'nopr', '; '.join(dict.fromkeys(notes))[:300] or 'no confident GAAP table'
@@ -354,8 +364,10 @@ def _exhibit_currency(text):
         fam.add('EUR')
     if re.search(r'\bGBP\b|\u00a3|pounds? sterling', text, re.I):
         fam.add('GBP')
-    if re.search(r'(?<![A-Za-z])(?:C|CA|CDN|A|AU|NZ|HK|NT|R|S|SG|MX|Mex)\$|\b(?:CAD|AUD|NZD|HKD|TWD|BRL|MXN|SGD|JPY|KRW|INR|CHF|SEK|NOK|DKK|ZAR|ARS|CLP|COP|PEN|TRY)\b'
-                 r'|canadian dollars?|australian dollars?|hong kong dollars?|taiwan dollars?|singapore dollars?|reais|brazilian real|pesos?\b|\byen\b|\u00a5|\u20a9|\u20b9|rupees?|swiss francs?|kronor|kroner|\brand\b', text, re.I):
+    if (re.search(r'(?<![A-Za-z])(?:C|CA|CDN|A|AU|NZ|HK|NT|R|S|SG|MX|Mex)\$', text)
+            or re.search(r'\b(?:CAD|AUD|NZD|HKD|TWD|BRL|MXN|SGD|JPY|KRW|INR|CHF|SEK|NOK|DKK|ZAR|ARS|CLP|COP|PEN|TRY)\b', text)      # codes: upper case only ("try" is a word)
+            or re.search(r'canadian dollars?|australian dollars?|hong kong dollars?|taiwan dollars?|singapore dollars?|new zealand dollars?|reais|brazilian real'
+                         r'|pesos?\b|\byen\b|\u00a5|\u20a9|\u20b9|rupees?|swiss francs?|kronor|kroner|south african rand', text, re.I)):
         fam.add('OTHER')
     if re.search(r'US\$|U\.S\.\s?\$|U\.S\. dollars?|US dollars?|\bUSD\b', text, re.I):
         fam.add('USD')

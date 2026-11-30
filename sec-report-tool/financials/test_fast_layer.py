@@ -452,17 +452,37 @@ class EpsSecActuals(unittest.TestCase):
         self.assertEqual(fl._exhibit_currency('Net income was C$5 million'), 'OTHER')
         self.assertIsNone(fl._exhibit_currency('Net income was C$5 million (US$4 million)'))
         self.assertEqual(fl._exhibit_currency('(U.S. $ in millions) diluted EPS $0.86'), 'USD')
+        self.assertIsNone(fl._exhibit_currency('Diluted EPS was R$ 1.20 (US$0.22)'))
+        self.assertNotEqual(fl._exhibit_currency('Diluted EPS was $2.10. All amounts are in Canadian dollars.'), 'USD')
+        self.assertNotEqual(fl._exhibit_currency('Diluted EPS was C$2.10'), 'USD')
+        self.assertNotEqual(fl._exhibit_currency('Diluted EPS was HK$1.10'), 'USD')
+        self.assertIsNone(fl._exhibit_currency('Diluted EPS was $0.86'))
+        self.assertEqual(fl._exhibit_currency('Results (U.S. dollars in millions). We will try again.'), 'USD')    # "try" is a word, not TRY
 
     def test_no_shard_board_parse_uses_no_extra_request(self):
         import fast_layer as fl
         import tempfile
         d = Path(tempfile.mkdtemp())          # empty financials dir: no shard for the company
-        sec = FakeSec({'ex99.htm': fx('jjsf-q4fy26-pr')}, [('/Archives/edgar/data/1/x/ex99.htm', 'EX-99.1')])
+        usd = fx('jjsf-q4fy26-pr').replace('<p>', '<p>(U.S. dollars in millions, except per share data) </p><p>', 1)
+        sec = FakeSec({'ex99.htm': usd}, [('/Archives/edgar/data/1/x/ex99.htm', 'EX-99.1')])
         out = {}
         st, detail = fl.process_filing(sec, d, [], {'cik': '1', 'acc': 'A', 'filed': '2026-11-18'}, True, dry=True, need_parse=True, out=out)
         self.assertEqual(st, 'nopr')
-        self.assertEqual((out['adj_eps'], out.get('eps_only')), (1.39, True))
+        self.assertEqual((out['adj_eps'], out.get('eps_only'), out['cur']), (1.39, True, 'USD'))
         self.assertEqual(len(sec.calls), 2)                     # filing index + exhibit
+        # no explicit USD marker (bare "$" only): currency unknown -> the figure is dropped, EPS stays blank
+        sec = FakeSec({'ex99.htm': fx('jjsf-q4fy26-pr')}, [('/Archives/edgar/data/1/x/ex99.htm', 'EX-99.1')])
+        out = {}
+        fl.process_filing(sec, d, [], {'cik': '1', 'acc': 'A', 'filed': '2026-11-18'}, True, dry=True, need_parse=True, out=out)
+        self.assertNotIn('adj_eps', out)
+        self.assertIsNone(out['cur'])
+        # a Canadian-dollar release: cur is not USD, no EPS
+        cad = fx('jjsf-q4fy26-pr').replace('<p>', '<p>All amounts are in Canadian dollars. </p><p>', 1)
+        sec = FakeSec({'ex99.htm': cad}, [('/Archives/edgar/data/1/x/ex99.htm', 'EX-99.1')])
+        out = {}
+        fl.process_filing(sec, d, [], {'cik': '1', 'acc': 'A', 'filed': '2026-11-18'}, True, dry=True, need_parse=True, out=out)
+        self.assertNotIn('adj_eps', out)
+        self.assertEqual(out['cur'], 'OTHER')
         # without a board `out` the old behaviour holds
         self.assertEqual(fl.process_filing(sec, d, [], {'cik': '1', 'acc': 'A', 'filed': '2026-11-18'}, True, dry=True)[0], 'skip')
 
@@ -478,6 +498,14 @@ class EpsSecActuals(unittest.TestCase):
     def test_prose_guidance_range_with_dash(self):
         self.assertIsNone(pr._prose_adjusted('Adjusted diluted EPS of $1.00-$1.10 for the quarter.'))
         self.assertIsNone(pr._prose_adjusted('Adjusted EPS was $1.00 \u2013 $1.10.'))
+
+    def test_prose_probes_from_review(self):
+        adj = pr._prose_adjusted
+        self.assertIsNone(adj('Adjusted EPS of 2.5x the prior year.'))
+        self.assertIsNone(adj('Non-GAAP EPS of 1.95 euro.'))
+        self.assertIsNone(adj('Adjusted EPS of $1.01-$1.03 for the quarter.'))
+        self.assertIsNone(adj('Adjusted EPS was $1.05-1.10.'))
+        self.assertEqual(adj('Non-GAAP net income per ADS was US$1.06.'), 1.06)
 
     def test_prose_positives(self):
         adj = pr._prose_adjusted

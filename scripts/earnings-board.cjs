@@ -263,6 +263,15 @@ function compareAvToSec(row, z, ctx) {
   if (epsSecMode(ctx) === 'dry') { if (ctx && ctx.epsLog) ctx.epsLog.push({ kind: 'av-differs-would-mark-not-comparable', id: row['מזהה'], sym: row['סימול'], date: row['תאריך'], sec: row['בפועל_EPS'], av }); return false; }
   return markDifferentSources(row);
 }
+// One row's AV EARNINGS result: fills an empty EPS (fallback); a row that keeps its SEC EPS is compared with AV only when its AV
+// quarter was fetched in THIS run because the row was empty then (fetched.earnFor, row ids). Older rows of the same symbol, duplicates and
+// --apply-only reruns from the cache are never touched. Returns true when an EPS was filled.
+function applyAvResult(row, fetched, ctx) {
+  const z = avQuarter(fetched.earn[symKey(row['סימול'])], String(row['תאריך']), row['רבעון_מסתיים']);
+  if (applyAvActual(row, z, ctx)) return true;
+  if ((fetched.earnFor || []).includes(row['מזהה'])) compareAvToSec(row, z, ctx);
+  return false;
+}
 // Estimate-queue order: today and the last 3 days first, then tomorrow, then day+2..+7 (market-cap rank decides inside a bucket).
 function estBucket(date, today) {
   const d = String(date || '');
@@ -322,7 +331,7 @@ function applyPrEps(row, f, ctx) {
   const est = has(row['צפי_EPS']) ? Number(row['צפי_EPS']) : NaN;
   if (!epsPlausible(p.v)) return false;
   // a 6-K exhibit carries its own currency (foreign issuers): only a known currency that matches the row (default USD) is used
-  if (f.form === '6-K') { const rc = String(row['מטבע_EPS'] || 'USD').toUpperCase(); if (!f.cur || String(f.cur).toUpperCase() !== rc) return false; }
+  if (f.form === '6-K') { const rc = String(row['מטבע_EPS'] || 'USD').toUpperCase(); if (!f.cur || String(f.cur).toUpperCase() === 'OTHER' || String(f.cur).toUpperCase() !== rc) return false; }
   if (has(row['מטבע_EPS']) && String(row['מטבע_EPS']).toUpperCase() !== String(f.cur || 'USD').toUpperCase()) return false;
   row['בפועל_EPS'] = epsStr(p.v);
   row['מטבע_EPS'] = row['מטבע_EPS'] || f.cur || 'USD';
@@ -897,7 +906,7 @@ async function main() {
   let epsFilled = 0, revFilled = 0, revEst = 0, epsEst = 0;
   for (const r of rows) {
     const s = symKey(r['סימול']);
-    if (fetched.earn[s]) { const z = avQuarter(fetched.earn[s], String(r['תאריך']), r['רבעון_מסתיים']); if (applyAvActual(r, z, { mode: epsMode, epsLog })) epsFilled++; else if ((fetched.earnFor || []).includes(r['מזהה'])) compareAvToSec(r, z, { mode: epsMode, epsLog }); }
+    if (fetched.earn[s]) { if (applyAvResult(r, fetched, { mode: epsMode, epsLog })) epsFilled++; }
     if (fetched.est[s] && applyRevEstimate(r, fetched.est[s], r['רבעון_מסתיים'])) revEst++;
     if (fetched.est[s] && applyEpsEstimate(r, fetched.est[s], r['רבעון_מסתיים'])) epsEst++;
   }
@@ -950,5 +959,5 @@ async function main() {
 
 const parsePreannounce = (text, fn) => parseEarningsPreannounce(text, fn || ilClock);
 const parseCallClock = (text, date, fn) => parseCallTimeFromRelease(text, date, fn || ilClock);
-module.exports = { epsSecMode, compareAvToSec, markDifferentSources, sameClassRows, liveNewRow, coverageGaps, NEW_ROW_TOP_N, avClient, avReserve, applySec6k, applyLive, applyPrEps, epsPlausible, pickPrEps, prEps, moneyNum, revenuePlausible, applyCalendar, find202, findPreannounceFilings, applySec, applyPreannounce, applyCallTime, revertInvalidPreannounceDates, restorePrunedPreannounceRows, lastGoodScheduledDate, parseEarningsPreannounce: parsePreannounce, parseCallTimeFromRelease: parseCallClock, storedCik, resolveCik, shardRevenue, applyRevenue, avQuarter, applyAvActual, applyRevEstimate, applyEpsEstimate, estBucket, compareEstNeed, sealRow, parseCsv, money, indexBySymbol, CL };
+module.exports = { applyAvResult, epsSecMode, compareAvToSec, markDifferentSources, sameClassRows, liveNewRow, coverageGaps, NEW_ROW_TOP_N, avClient, avReserve, applySec6k, applyLive, applyPrEps, epsPlausible, pickPrEps, prEps, moneyNum, revenuePlausible, applyCalendar, find202, findPreannounceFilings, applySec, applyPreannounce, applyCallTime, revertInvalidPreannounceDates, restorePrunedPreannounceRows, lastGoodScheduledDate, parseEarningsPreannounce: parsePreannounce, parseCallTimeFromRelease: parseCallClock, storedCik, resolveCik, shardRevenue, applyRevenue, avQuarter, applyAvActual, applyRevEstimate, applyEpsEstimate, estBucket, compareEstNeed, sealRow, parseCsv, money, indexBySymbol, CL };
 if (require.main === module) main().catch((e) => { console.log('::error::earnings-board: ' + e.message); process.exitCode = 1; });
