@@ -174,7 +174,7 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
   ok('eps: non-numbers / per-share figures >= 1000 rejected', !eb.epsPlausible(1500) && !eb.epsPlausible(NaN));
   // the AV street figure may later replace the press-release EPS (same provider as the estimate -> comparable)
   const z = { fiscalDateEnding: '2026-10-31', reportedDate: '2026-11-17', reportedEPS: '3.86', estimatedEPS: '3.86' };
-  const hd2 = clone(hd); ok('AV street actual replaces the press-release EPS and enables the comparison', eb.applyAvActual(hd2, z) && hd2['השוואה_EPS'] === 'כן' && /Alpha Vantage/.test(hd2['בסיס_בפועל_EPS']) && !('הסבר_EPS' in hd2));
+  const hd2 = clone(hd); ok('AV street actual never replaces the press-release EPS (fallback only, 30.11.2026)', !eb.applyAvActual(hd2, z) && JSON.stringify(hd2) === JSON.stringify(hd));
   const man = { 'בפועל_EPS': '1.00', 'בסיס_בפועל_EPS': 'manual' }; ok('a manual EPS is never replaced', !eb.applyAvActual(man, z) && man['בפועל_EPS'] === '1.00');
   // a filing already on the row (hourly job confirmed it) still gets its figures
   const r2 = base()[0]; r2['אימות_פרסום_SEC'] = '0000354950-26-000184'; eb.applyLive([r2], feed, { today, cikOf: (s) => ciks[s] });
@@ -321,8 +321,8 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
   ] };
   const rows = [panw, wwd, uti, snex, noest];
   eb.applyLive(rows, feed, { today: T, cikOf: (s) => ciks[s] });
-  ok('PANW: adjusted EPS 1.05 vs 0.52 shown with beat/miss (102% off, no guard); revenue 3.445B within 15%; note untouched',
-    panw['בפועל_EPS'] === '1.05' && panw['השוואה_EPS'] === 'כן' && panw['הכנסות_בפועל'] === '3.445B' && panw['השוואה_הכנסות'] === 'כן' && panw['הערה'] === 'n', JSON.stringify(panw));
+  ok('PANW: adjusted EPS 1.05 shown, estimate 0.52 sits nearer GAAP 0.57 -> not comparable; revenue 3.445B within 15%; note untouched',
+    panw['בפועל_EPS'] === '1.05' && panw['השוואה_EPS'] === 'לא' && panw['הכנסות_בפועל'] === '3.445B' && panw['השוואה_הכנסות'] === 'כן' && panw['הערה'] === 'n', JSON.stringify(panw));
   ok('WWD: adjusted EPS 2.83 (summary-table layout) + revenue 1.16B without an estimate', wwd['בפועל_EPS'] === '2.83' && wwd['הכנסות_בפועל'] === '1.16B' && !('השוואה_הכנסות' in wwd), JSON.stringify(wwd));
   ok('UTI: no non-GAAP EPS (only adjusted EBITDA) -> verified GAAP EPS 0.32 vs 0.33 + revenue 235.883M', uti['בפועל_EPS'] === '0.32' && /^GAAP diluted EPS/.test(uti['בסיס_בפועל_EPS']) && uti['השוואה_EPS'] === 'כן' && uti['הכנסות_בפועל'] === '235.883M', JSON.stringify(uti));
   ok('SNEX: no EPS in the release -> EPS blank; net-income-verified revenue shown', !('בפועל_EPS' in snex) && snex['הכנסות_בפועל'] === '37.459B', JSON.stringify(snex));
@@ -561,6 +561,80 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
   ok('tomorrow before day+2', sort([row('BIG', '2026-12-03'), row('SMALL', '2026-12-01')]) === 'SMALL,BIG');
   ok('date < today shares bucket 0 with today', sort([row('SMALL', T), row('BIG', '2026-11-28')]) === 'BIG,SMALL' && eb.compareEstNeed(row('BIG', '2026-11-28'), row('SMALL', T), T, byRank) < 0);
   ok('same bucket: byRank decides', sort([row('SMALL', '2026-12-04'), row('MID', '2026-12-05'), row('BIG', '2026-12-06')]) === 'BIG,MID,SMALL');
+}
+
+// --- SEC-first EPS actuals (Ori brief 30.11.2026): AV is fallback only, 6-K figures, dual-class rows, dry mode ---
+{
+  const T = '2026-11-18';
+  const prRow = () => ({ 'סימול': 'DIS', 'תאריך': T, 'צפי_EPS': '1.67', 'מקור_צפי_EPS': 'Alpha Vantage EARNINGS_CALENDAR', 'בפועל_EPS': '1.77', 'מטבע_EPS': 'USD',
+    'בסיס_בפועל_EPS': 'Non-GAAP (adjusted) diluted EPS as labelled by the company, company press release (SEC 8-K), Q4 FY2026', 'מקור_בפועל_EPS': 'https://www.sec.gov/x', 'השוואה_EPS': 'כן', 'השוואה_EPS_en': 'Yes', 'אימות_פרסום_SEC': 'a-1' });
+  for (const av of ['1.77', '1.80', '0.50']) {
+    const r = prRow(), b = JSON.stringify(r);
+    ok('overwrite: SEC row untouched by AV reportedEPS ' + av, !eb.applyAvActual(r, { reportedEPS: av, estimatedEPS: '1.60', reportedDate: T }) && JSON.stringify(r) === b);
+  }
+  const hum = prRow(); hum['בסיס_בפועל_EPS'] = 'manual'; const hb = JSON.stringify(hum);
+  ok('overwrite: manual EPS untouched', !eb.applyAvActual(hum, { reportedEPS: '2', reportedDate: T }) && JSON.stringify(hum) === hb);
+  const emp = { 'סימול': 'AAA', 'תאריך': T, 'צפי_EPS': '1.00' };
+  ok('fallback: empty EPS is still filled from AV', eb.applyAvActual(emp, { reportedEPS: '1.10', estimatedEPS: '1.00', reportedDate: T }) && emp['בפועל_EPS'] === '1.1' && /Alpha Vantage/.test(emp['מקור_בפועל_EPS']));
+  // AV fetched in the same run and far from the SEC figure -> not comparable; close -> unchanged; EPS never changes
+  const d1 = prRow(), d2 = prRow();
+  ok('AV differs by > 0.02 from SEC: comparison -> לא with the different-sources note, EPS kept', eb.compareAvToSec(d1, { reportedEPS: '1.50' }) && d1['השוואה_EPS'] === 'לא' && d1['בפועל_EPS'] === '1.77' && /different sources/.test(d1['הסבר_EPS_en']));
+  ok('AV within 0.02: nothing changes', !eb.compareAvToSec(d2, { reportedEPS: '1.78' }) && d2['השוואה_EPS'] === 'כן');
+  ok('source tags: 6-K and 8-K both count as company press release', eb.prEps({ 'בסיס_בפועל_EPS': 'GAAP diluted EPS, company press release (SEC 6-K)' }) && eb.prEps({ 'בסיס_בפועל_EPS': 'x, company press release (SEC 8-K), Q3' }) && !eb.prEps({ 'בסיס_בפועל_EPS': 'Adjusted EPS, street basis (Alpha Vantage)' }));
+  // applyPrEps PANW comparability and TGT
+  const panw = { 'סימול': 'PANW', 'תאריך': T, 'צפי_EPS': '0.52', 'בסיס_צפי_EPS': 'Analyst consensus (Alpha Vantage)' };
+  eb.applyPrEps(panw, { form: '8-K', eps: 0.57, adj_eps: 1.05, non_gaap: true, cik: '1327567', acc: 'a-9', cur: 'USD' });
+  ok('PANW: adj 1.05, gaap 0.57, estimate 0.52 -> EPS 1.05 and comparison לא', panw['בפועל_EPS'] === '1.05' && panw['השוואה_EPS'] === 'לא' && /different sources/.test(panw['הסבר_EPS_en']));
+  const tgt = { 'סימול': 'TGT', 'תאריך': T, 'צפי_EPS': '2.05', 'בסיס_צפי_EPS': 'Analyst consensus (Alpha Vantage)' };
+  eb.applyPrEps(tgt, { form: '8-K', eps: 2.65, adj_eps: 2.65, non_gaap: true, cik: '27419', acc: 'a-8', cur: 'USD' });
+  ok('TGT: company 2.65 (GAAP = adjusted), comparison כן', tgt['בפועל_EPS'] === '2.65' && tgt['השוואה_EPS'] === 'כן');
+  const lowEst = { 'סימול': 'LOW', 'תאריך': T, 'צפי_EPS': '2.86' };
+  eb.applyPrEps(lowEst, { form: '8-K', eps: 2.98, adj_eps: 3.10, non_gaap: true, cik: '60667', acc: 'a-7', cur: 'USD' });
+  ok('LOW (side effect of the brief rule, flagged for review): est 2.86 is 0.12 nearer GAAP 2.98 than adj 3.10 -> לא, EPS still 3.1', lowEst['בפועל_EPS'] === '3.1' && lowEst['השוואה_EPS'] === 'לא');
+  // pickPrEps wording
+  const k = eb.pickPrEps({}, { form: '6-K', adj_eps: 0.86, eps: 0.2, non_gaap: true });
+  ok('6-K basis wording', k.v === 0.86 && k.basis === 'Non-GAAP (adjusted) diluted EPS as labelled by the company, company press release (SEC 6-K)');
+  ok('GAAP-estimate row takes GAAP diluted; no figure -> nothing', eb.pickPrEps({ 'בסיס_צפי_EPS': 'GAAP consensus' }, { adj_eps: 1.1, eps: 1.0 }).v === 1 && eb.pickPrEps({ 'בסיס_צפי_EPS': 'GAAP consensus' }, { adj_eps: 1.1 }) === null);
+  ok('no non-GAAP EPS + GAAP present -> GAAP; unclear non-GAAP -> blank', /company reports no non-GAAP EPS/.test(eb.pickPrEps({}, { eps: 0.32, non_gaap: false }).basis) && eb.pickPrEps({}, { eps: 0.32, non_gaap: true }) === null);
+  // applyLive: 6-K figures
+  const ciks = { TEVA: '0000818686', 'MOG.A': '0000067887', 'MOG.B': '0000067887', ICCM: '0001213900' };
+  const mk6 = (acc, extra) => ({ cik: ciks.TEVA, acc, form: '6-K', results: true, accepted: '2026-11-18T06:30:00-05:00', url: 'https://www.sec.gov/Archives/edgar/data/818686/x/ex99.htm', ...extra });
+  const teva = () => ({ 'סימול': 'TEVA', 'תאריך': T, 'צפי_EPS': '0.80', 'בסיס_צפי_EPS': 'Analyst consensus (Alpha Vantage)', 'מזהה': 'r-1' });
+  const t1 = teva(); eb.applyLive([t1], { filings: [mk6('t-1', { adj_eps: 0.86, eps: 0.2, non_gaap: true, cur: 'USD', e: '2026-09-30', eps_unverified: true })] }, { today: T, cikOf: (s) => ciks[s] });
+  ok('6-K with adj_eps fills EPS 0.86 with SEC 6-K tags (not GAAP 0.20)', t1['בפועל_EPS'] === '0.86' && /\(SEC 6-K\)/.test(t1['בסיס_בפועל_EPS']) && /sec\.gov/.test(t1['מקור_בפועל_EPS']) && t1['אימות_פרסום_SEC'] === 't-1' && t1['השוואה_EPS'] === 'כן', JSON.stringify(t1));
+  const t2 = teva(); eb.applyLive([t2], { filings: [mk6('t-2', { eps: 0.2, non_gaap: false, cur: 'USD', eps_unverified: true })] }, { today: T, cikOf: (s) => ciks[s] });
+  ok('6-K GAAP-only (no non-GAAP EPS) fills GAAP diluted', t2['בפועל_EPS'] === '0.2' && /GAAP diluted EPS \(company reports no non-GAAP EPS\).*\(SEC 6-K\)/.test(t2['בסיס_בפועל_EPS']));
+  const t3 = teva(); eb.applyLive([t3], { filings: [mk6('t-3', {})] }, { today: T, cikOf: (s) => ciks[s] });
+  ok('6-K results=true without figures: confirmation + link only', !('בפועל_EPS' in t3) && t3['אימות_פרסום_SEC'] === 't-3' && /sec\.gov/.test(t3['קישור_לדוח']));
+  const t4 = teva(); eb.applyLive([t4], { filings: [mk6('t-4', { adj_eps: 0.86, non_gaap: true })] }, { today: T, cikOf: (s) => ciks[s] });
+  ok('6-K without a known currency never fills (foreign issuers report in other currencies)', !('בפועל_EPS' in t4));
+  const t5 = teva(); eb.applyLive([t5], { filings: [mk6('t-5', { adj_eps: 0.86, non_gaap: true, cur: 'CNY' })] }, { today: T, cikOf: (s) => ciks[s] });
+  ok('6-K in another currency than the row never fills', !('בפועל_EPS' in t5));
+  const t6 = teva(); t6['בפועל_EPS'] = '0.90'; t6['בסיס_בפועל_EPS'] = 'Adjusted EPS, street basis (Alpha Vantage)'; t6['אימות_פרסום_SEC'] = 't-6';
+  eb.applyLive([t6], { filings: [mk6('t-6', { adj_eps: 0.86, non_gaap: true, cur: 'USD' })] }, { today: T, cikOf: (s) => ciks[s] });
+  ok('existing EPS (even an earlier AV fill) is not overwritten by a later parse', t6['בפועל_EPS'] === '0.90');
+  // dual-class
+  const MOG = '0001628280-26-075170';
+  const mog = () => [{ 'סימול': 'MOG.A', 'תאריך': '2026-11-20', 'צפי_EPS': '2.70', 'מזהה': 'r-3848' }, { 'סימול': 'MOG.B', 'תאריך': '2026-11-20', 'מזהה': 'r-3849' }];
+  const feedM = { filings: [{ cik: ciks['MOG.A'], acc: MOG, form: '8-K', accepted: '2026-11-20T08:00:00-05:00', url: 'https://www.sec.gov/Archives/edgar/data/67887/x/ex99.htm', eps: 3.4, adj_eps: 3.37, non_gaap: true, cur: 'USD', slot: 'Q4 FY2026' }] };
+  const m1 = mog(); eb.applyLive(m1, feedM, { today: '2026-11-20', cikOf: (s) => ciks[s] });
+  ok('dual class: MOG.A and MOG.B both get 3.37 with the same accession', m1[0]['בפועל_EPS'] === '3.37' && m1[1]['בפועל_EPS'] === '3.37' && m1[1]['אימות_פרסום_SEC'] === MOG && m1[0]['מקור_בפועל_EPS'] === m1[1]['מקור_בפועל_EPS'], JSON.stringify(m1));
+  const m2 = mog(); m2[0]['אימות_פרסום_SEC'] = MOG; m2[0]['בפועל_EPS'] = '3.37'; m2[1]['אימות_פרסום_SEC'] = MOG;     // today's state on main: B confirmed, EPS missing
+  eb.applyLive(m2, feedM, { today: '2026-11-20', cikOf: (s) => ciks[s] });
+  ok('dual class: B already confirmed for the accession but empty gets the figure on the next pass', m2[1]['בפועל_EPS'] === '3.37');
+  const m3 = mog(); m3[1]['תאריך'] = '2026-11-19'; eb.applyLive(m3, feedM, { today: '2026-11-20', cikOf: (s) => ciks[s] });
+  ok('dual class: a row with another date is not touched', !('בפועל_EPS' in m3[1]));
+  // dry mode: nothing the new rules add is written, only logged
+  const log = [];
+  const t7 = teva(); eb.applyLive([t7], { filings: [mk6('t-7', { adj_eps: 0.86, non_gaap: true, cur: 'USD' })] }, { today: T, cikOf: (s) => ciks[s], mode: 'dry', epsLog: log });
+  ok('dry: 6-K fill is logged, not written', !('בפועל_EPS' in t7) && log.some((e) => e.kind === 'would-fill' && e.sym === 'TEVA' && e.proposed === '0.86'), JSON.stringify(log));
+  const m4 = mog(); const log2 = []; eb.applyLive(m4, feedM, { today: '2026-11-20', cikOf: (s) => ciks[s], mode: 'dry', epsLog: log2 });
+  ok('dry: legacy 8-K fill on the matched row, sibling only logged', m4[0]['בפועל_EPS'] === '3.37' && !('בפועל_EPS' in m4[1]) && log2.some((e) => e.sym === 'MOG.B'));
+  const ov = prRow(); const log3 = [];
+  ok('dry: legacy AV overwrite stays, refusal logged', eb.applyAvActual(ov, { reportedEPS: '1.80', estimatedEPS: '1.67', reportedDate: T }, { mode: 'dry', epsLog: log3 }) && ov['בפועל_EPS'] === '1.8' && log3[0].kind === 'av-overwrite-refused');
+  const pd = { 'סימול': 'PANW', 'תאריך': T, 'צפי_EPS': '0.52' }; const log4 = [];
+  eb.applyPrEps(pd, { form: '8-K', eps: 0.57, adj_eps: 1.05, non_gaap: true, cik: '1', acc: 'a-1', cur: 'USD' }, { mode: 'dry', epsLog: log4 });
+  ok('dry: PANW flip logged, comparison stays legacy כן', pd['השוואה_EPS'] === 'כן' && log4[0].kind === 'comparison-would-flip');
 }
 
 if (failed) { console.log(failed + ' failed'); process.exit(1); }

@@ -383,5 +383,114 @@ class PeriodicFeed(unittest.TestCase):
             periodic_filings(Blocked(), datetime(2026, 11, 26, tzinfo=timezone.utc))
 
 
+class EpsSecActuals(unittest.TestCase):
+    """Board EPS from the company's own release (8-K and 6-K), frozen fixtures only (Ori brief 30.11.2026).
+    The TEVA excerpt comes from teva-ex99.htm (Form 6-K EX-99, accession 0001171843-26-007054, source sha256
+    06550a464b8588ff4070a67521a1f5122c5a9c3308d2ef3d1c43feebf85dcea2); the other fixtures are described in fixtures/."""
+
+    def _pick(self, name, quarters):
+        html = fx(name)
+        got = pr.extract(html, quarters, [])
+        self.assertIsNotNone(got, name)
+        adj, mentioned = pr.adjusted_eps(html, got['e'], got.get('eps'))
+        return got.get('eps'), adj, mentioned
+
+    def test_company_figures_on_frozen_8k_fixtures(self):
+        self.assertEqual(self._pick('dis-q4fy26-pr', DisneyStyle.Q)[:2], (1.51, 1.77))
+        self.assertEqual(self._pick('low-q3fy26-pr', Nov18Releases.LOW)[:2], (2.98, 3.1))
+        self.assertEqual(self._pick('tgt-q3fy26-pr', Nov18Releases.TGT)[:2], (2.65, 2.65))     # not AV 2.15, not guidance 10.65-11.40
+        self.assertEqual(self._pick('tjx-q3fy27-pr', Nov18Releases.TJX)[1], 1.34)
+        self.assertEqual(self._pick('brbr-q4fy26-pr', Nov18Releases.BRBR)[1], 0.22)
+        self.assertEqual(self._pick('wwd-q4fy26-pr', Nov18AfterClose.WWD)[1], 2.83)
+        eps, adj, mentioned = self._pick('uti-q4fy26-pr', Nov18AfterClose.UTI)
+        self.assertEqual((eps, adj, mentioned), (0.32, None, False))                           # EBITDA is not EPS
+        eps, adj, _ = self._pick('panw-q1fy27-pr', Nov18AfterClose.PANW)
+        self.assertEqual((eps, adj), (0.57, 1.05))                                             # not 0.46, not guidance 1.01-1.03
+        html = fx('nvda-q3fy27-pr-slim')
+        got = pr.extract(html, quarter_records(shard()), [])
+        self.assertEqual(pr.adjusted_eps(html, got['e'], got.get('eps'))[0], 2.68)      # "Non-GAAP" summary table, not GAAP 2.70
+
+    def test_jjsf_eps_only(self):
+        html = fx('jjsf-q4fy26-pr')
+        end = pr.current_quarter_end(html)
+        self.assertEqual(pr.adjusted_eps(html, end, None)[0], 1.39)
+
+    def test_teva_6k_current_quarter_non_gaap(self):
+        html = fx('teva-6k-q32026-ex991-slim')
+        end = pr.current_quarter_end(html)
+        self.assertEqual(end, '2026-09-30')
+        adj, mentioned = pr.adjusted_eps(html, end, None)
+        self.assertEqual((adj, mentioned), (0.86, True))          # not GAAP 0.20, not revenue 4.4, not outlook 1.92-2.11
+        self.assertEqual(pr.gaap_diluted_current(html, end), 0.20)
+
+    def test_6k_records(self):
+        import fast_layer as fl
+        sec = FakeSec({'ex99.htm': fx('teva-6k-q32026-ex991-slim')}, [('/Archives/edgar/data/1/x/ex99.htm', 'EX-99.1')], items='')
+        rec = fl.process_6k(sec, {'cik': '1', 'acc': 'A', 'filed': '2026-11-18'})
+        self.assertTrue(rec['results'])
+        self.assertEqual((rec['adj_eps'], rec['eps'], rec['e'], rec['cur'], rec['eps_unverified']), (0.86, 0.20, '2026-09-30', 'USD', True))
+        # ICCM: nine-month exhibit, no current-quarter column -> no figure at all (3.57 is a nine-month net loss per share)
+        sec = FakeSec({'ex99.htm': fx('iccm-6k-9m2026-ex991')}, [('/Archives/edgar/data/1/x/ex99.htm', 'EX-99.1')], items='')
+        rec = fl.process_6k(sec, {'cik': '1', 'acc': 'A', 'filed': '2026-11-18'})
+        self.assertTrue(rec['results'])
+        self.assertNotIn('eps', rec); self.assertNotIn('adj_eps', rec)
+        # PRE: no usable per-share result
+        sec = FakeSec({'ex99.htm': fx('pre-6k-q32026-ex991')}, [('/Archives/edgar/data/1/x/ex99.htm', 'EX-99.1')], items='')
+        rec = fl.process_6k(sec, {'cik': '1', 'acc': 'A', 'filed': '2026-11-18'})
+        self.assertNotIn('eps', rec); self.assertNotIn('adj_eps', rec)
+        # KNDI: release in the 6-K body, nine months only -> no EPS
+        sec = FakeSec({'main.htm': fx('kndi-6k-9m2026-main')}, [('/Archives/edgar/data/1/x/main.htm', '6-K')], items='')
+        rec = fl.process_6k(sec, {'cik': '1', 'acc': 'A', 'filed': '2026-11-18'})
+        self.assertNotIn('eps', rec); self.assertNotIn('adj_eps', rec)
+
+    def test_currency_ambiguous_gives_none(self):
+        import fast_layer as fl
+        self.assertEqual(fl._exhibit_currency('Revenues were US$4.4 billion'), 'USD')
+        self.assertIsNone(fl._exhibit_currency('Revenues were RMB 10 billion (US$1.4 billion)'))
+        self.assertEqual(fl._exhibit_currency('EPS was RMB 1.2 per ADS'), 'CNY')
+
+    def test_no_shard_board_parse_uses_no_extra_request(self):
+        import fast_layer as fl
+        import tempfile
+        d = Path(tempfile.mkdtemp())          # empty financials dir: no shard for the company
+        sec = FakeSec({'ex99.htm': fx('jjsf-q4fy26-pr')}, [('/Archives/edgar/data/1/x/ex99.htm', 'EX-99.1')])
+        out = {}
+        st, detail = fl.process_filing(sec, d, [], {'cik': '1', 'acc': 'A', 'filed': '2026-11-18'}, True, dry=True, need_parse=True, out=out)
+        self.assertEqual(st, 'nopr')
+        self.assertEqual((out['adj_eps'], out.get('eps_only')), (1.39, True))
+        self.assertEqual(len(sec.calls), 2)                     # filing index + exhibit
+        # without a board `out` the old behaviour holds
+        self.assertEqual(fl.process_filing(sec, d, [], {'cik': '1', 'acc': 'A', 'filed': '2026-11-18'}, True, dry=True)[0], 'skip')
+
+    def test_prose_negatives(self):
+        def adj(text, gaap=None):
+            return pr._prose_adjusted(text, gaap)
+        self.assertIsNone(adj('Adjusted EBITDA was $1.5 billion.'))
+        self.assertIsNone(adj('Diluted weighted average shares were 1.05 billion.'))
+        self.assertIsNone(adj('The company expects Adjusted EPS of $1.00 to $1.10 for the full year.'))
+        self.assertIsNone(adj('Adjusted EPS was $1.05 to $1.10 in the guidance range.'))
+        self.assertIsNone(adj('Non-GAAP diluted EPS guidance for the quarter was $0.90.'))
+
+    def test_prose_positives(self):
+        adj = pr._prose_adjusted
+        self.assertEqual(adj('Non-GAAP net income was $881 million, or $1.05 per diluted share.'), 1.05)
+        self.assertEqual(adj('Adjusted diluted EPS was ($0.44).'), -0.44)
+        self.assertEqual(adj('Adjusted diluted EPS was $(0.44).'), -0.44)
+        self.assertEqual(adj('Adjusted diluted EPS was (0.44).'), -0.44)
+        self.assertEqual(adj('Adjusted diluted EPS was -$0.44.'), -0.44)
+        self.assertEqual(adj('Non-GAAP diluted EPS was $0.4.'), 0.4)
+        self.assertEqual(adj('Non-GAAP diluted EPS was $0.4412.'), 0.4412)
+        self.assertEqual(adj('Non-GAAP diluted earnings per ADS was $0.86.'), 0.86)
+        self.assertEqual(adj('Non-GAAP earnings per American Depositary Share was $0.86.'), 0.86)
+        self.assertEqual(adj('Non-GAAP net income was $12 million, or $0.31 per ADS.'), 0.31)
+        self.assertEqual(adj('GAAP and non-GAAP diluted EPS were $0.57 and $1.05, respectively.', 0.57), 1.05)
+
+    def test_ads_label_in_table(self):
+        rows = [['', 'Three Months Ended'], ['', 'September 30,'], ['', '2026', '2025'],
+                ['Non-GAAP diluted earnings per ADS', '0.88', '0.70'], ['Guidance non-GAAP earnings per ADS', '3.0', '2.0']]
+        html = '<p>Non-GAAP diluted earnings per ADS were shown.</p><table>' + ''.join('<tr>' + ''.join('<td>%s</td>' % c for c in r) + '</tr>' for r in rows) + '</table>'
+        self.assertEqual(pr.adjusted_eps(html, '2026-09-30', None), (0.88, True))
+
+
 if __name__ == '__main__':
     unittest.main()

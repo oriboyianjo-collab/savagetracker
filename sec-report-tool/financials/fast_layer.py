@@ -263,10 +263,12 @@ def process_filing(transport, fin_dir: Path, syms, f, items_known=False, dry=Fal
             shards[s] = json.loads(p.read_text())
         except (OSError, ValueError):
             pass
-    if not shards:
+    if not shards and out is None:
         return 'skip', 'no shard'
-    base = next(iter(shards.values()))
-    if not need_parse:
+    # No financials shard (board mode): the exhibit is still fetched once and read for the company's own EPS (eps_only path,
+    # no GAAP verification, no shard written). Nothing else changes for shard-less companies.
+    base = next(iter(shards.values())) if shards else {}
+    if not need_parse and shards:
         for pmap in base.get('p', {}).values():
             for rec in pmap.values():
                 if rec.get('a') == f['acc']:
@@ -288,7 +290,7 @@ def process_filing(transport, fin_dir: Path, syms, f, items_known=False, dry=Fal
         html = pages[url] = transport.get_text(url)
         if not html:
             continue
-        parsed = press_release.extract(html, quarter_records(base), notes)
+        parsed = press_release.extract(html, quarter_records(base), notes) if shards else None
         if parsed:
             parsed['url'] = url
             if out is not None:
@@ -340,9 +342,50 @@ MONEY_RE = re.compile(r'(revenues?|net\s+(?:income|loss|profit)|profit|ebitda|ea
                       r'|(revenues?|net\s+(?:income|loss|profit))[^.]{0,100}[\d.,]+\s*(?:million|billion)', re.I)
 
 
+def _exhibit_currency(text):
+    """'USD' / 'CNY' / 'ILS' / 'EUR' when exactly one currency family is named in the exhibit, else None."""
+    fam = set()
+    if re.search(r'\bRMB\b|\bCNY\b|renminbi', text, re.I):
+        fam.add('CNY')
+    if re.search(r'\bNIS\b|\bILS\b|shekel', text, re.I):
+        fam.add('ILS')
+    if re.search(r'\bEUR\b|\u20ac|\beuros?\b', text, re.I):
+        fam.add('EUR')
+    if re.search(r'\bGBP\b|\u00a3|pounds? sterling', text, re.I):
+        fam.add('GBP')
+    if re.search(r'US\$|U\.S\. dollars?|\bUSD\b|\$', text, re.I):
+        fam.add('USD')
+    return fam.pop() if len(fam) == 1 else None
+
+
+def _eps_fields(html, text):
+    """Per-share figures of a 6-K results exhibit; {} when the current quarter cannot be identified."""
+    try:
+        import press_release
+    except ImportError:          # beautifulsoup4 / lxml missing: results flag and link only (as before)
+        return {}
+    try:
+        end = press_release.current_quarter_end(html)
+        if not end:
+            return {}
+        adj, mentioned = press_release.adjusted_eps(html, end, None)
+        gaap = press_release.gaap_diluted_current(html, end)
+    except Exception:
+        return {}
+    if adj is None and gaap is None:
+        return {'e': end, 'non_gaap': mentioned}
+    out = {'e': end, 'adj_eps': adj, 'non_gaap': mentioned, 'eps': gaap, 'eps_unverified': True, 'eps_only': True}
+    cur = _exhibit_currency(re.sub(r'\s+', ' ', htmlmod.unescape(re.sub(r'<[^>]+>', ' ', html))))
+    if cur:
+        out['cur'] = cur
+    return out
+
+
 def process_6k(transport, f):
     """Foreign issuer 6-K on the earnings board: is its EX-99 a results release? Returns the board record.
-    Only the release time and link are used on the board (no SEC prior-year data to verify numbers)."""
+    Release time, link and (new) the company's own per-share result for the CURRENT quarter: adj_eps (company-labelled
+    non-GAAP / adjusted diluted EPS or per ADS) and eps (GAAP diluted, flagged eps_unverified: there is no SEC prior-year
+    data to verify a foreign issuer's table). Nine-month / YTD-only exhibits give no figure. Currency only when unambiguous."""
     items, exhibits, accepted = filing_index(transport, f['cik'], f['acc'], main_doc=True)
     rec = {'form': '6-K', 'cik': f['cik'], 'filed': f['filed'], 'accepted': f.get('updated') or accepted, 'syms': [], 'results': False}
     for url in exhibits[:2]:
@@ -352,6 +395,7 @@ def process_6k(transport, f):
         text = re.sub(r'\s+', ' ', htmlmod.unescape(re.sub(r'<[^>]+>', ' ', html)))[:20000]
         if RESULTS_RE.search(text[:4000]) and MONEY_RE.search(text):
             rec.update(results=True, url=url)
+            rec.update(_eps_fields(html, text))
             break
     return rec
 
@@ -417,15 +461,22 @@ def main(argv=None):
         _log('ACCESS HELD during discovery:', e)
         return 2
 
+    board_ciks = set()
+    if board and args.board_ciks:
+        try:
+            board_ciks = set(str(c).zfill(10) for c in json.loads(Path(args.board_ciks).read_text()))
+        except (OSError, ValueError):
+            pass
     ok = n = 0
     seen = set()
     for f, items_known in todo:
-        if f['acc'] in seen or (f['acc'] in done and not args.accession and not (board and f['acc'] not in prs and f['cik'] in universe)):
+        if f['acc'] in seen or (f['acc'] in done and not args.accession and not (board and f['acc'] not in prs and (f['cik'] in universe or f['cik'] in board_ciks))):
             continue
         seen.add(f['acc'])
         syms = universe.get(f['cik'])
-        if not syms:
+        if not syms and not (board and f['cik'] in board_ciks and (f.get('form') or '8-K').startswith('8-K')):
             continue
+        syms = syms or []           # board CIK without a shard: eps_only parse of the exhibit, no shard is written
         need = board and f['acc'] not in prs
         if n >= args.max_filings or (args.budget_min and time.monotonic() - t0 > args.budget_min * 60):
             _log('budget reached; remaining filings next run')

@@ -57,19 +57,19 @@ EPS_LAB = re.compile(r'dilut')
 EPS_NOT = re.compile(r'shares|weighted|average|number|outstanding|count|basic and diluted share|dilutive (effect|securities)|anti')
 EPS_AVOID = re.compile(r'continuing|discontinued|before|class [b-z]\b|preferred')
 SHARES_LAB = re.compile(r'(weighted|average|shares).*dilut|dilut.*(shares|weighted)|^diluted$')
-ADJ_EPS = re.compile(r'(non[\s-]*gaap|adjusted|core)\b.*(dilut|per share|eps\b|per diluted)|(dilut|eps\b|per share).*(non[\s-]*gaap|adjusted|excluding certain items)')
+ADJ_EPS = re.compile(r'(non[\s-]*gaap|adjusted|core)\b.*(dilut|per share|per ads\b|per american depositary|eps\b|per diluted)|(dilut|eps\b|per share|per ads\b|per american depositary).*(non[\s-]*gaap|adjusted|excluding certain items)')
 ADJ_NOT = re.compile(r'shares|weighted|average|guidance|outlook|basic(?! and dilut)|tax|impact|adjustments?$|excluding (?!certain items)|attributable to non|53\s*rd|week')
 # Does the release report a non-GAAP / adjusted EPS? Only per-share wording counts: a release whose only non-GAAP measure is
 # e.g. adjusted EBITDA (UTI) reports GAAP diluted EPS as its EPS.
 _NG = r'(?:non[\s\u2010-\u2013-]*gaap|adjusted|core)'
 NON_GAAP_EPS_TEXT = re.compile(
-    _NG + r'\s+(?:diluted\s+)?(?:eps\b|earnings\s+per|net\s+(?:income|earnings)\s+per|(?:net\s+)?(?:income|earnings)\b(?:[^.;]|\.(?=\d)){0,80}?\bper\s+(?:diluted\s+)?share)'
-    r'|' + _NG + r'\s+(?:net\s+)?(?:income|earnings)\s+per\s+(?:diluted\s+)?share'
-    r'|\b(?:eps|earnings\s+per\s+(?:diluted\s+)?share)\b[^.;]{0,30}?(?:\(\s*)?(?:non[\s\u2010-\u2013-]*gaap|as\s+adjusted)'
+    _NG + r'\s+(?:diluted\s+)?(?:eps\b|earnings\s+per|net\s+(?:income|earnings)\s+per|(?:net\s+)?(?:income|earnings)\b(?:[^.;]|\.(?=\d)){0,80}?\bper\s+(?:diluted\s+)?(?:share|ADS|American\s+Depositary\s+Share))'
+    r'|' + _NG + r'\s+(?:net\s+)?(?:income|earnings)\s+per\s+(?:diluted\s+)?(?:share|ADS|American\s+Depositary\s+Share)'
+    r'|\b(?:eps|earnings\s+per\s+(?:diluted\s+)?(?:share|ADS|American\s+Depositary\s+Share))\b[^.;]{0,30}?(?:\(\s*)?(?:non[\s\u2010-\u2013-]*gaap|as\s+adjusted)'
     r'|eps\s+excluding\s+certain\s+items', re.I)
 SUMMARY_Q = re.compile(r'(?:first|second|third|fourth|1st|2nd|3rd|4th)\s+quarter|\bq[1-4]\b|three\s+months|quarter\s+ended', re.I)
 SUMMARY_L = re.compile(r'fiscal\s+year|full[\s-]+year|year\s+ended|twelve\s+months|nine\s+months|six\s+months|year[\s-]+to[\s-]+date|\bytd\b', re.I)
-_MONEY_CELL = re.compile(r'^\s*\$?\s*(\(?-?\d{1,3}\.\d{2}\)?)\s*(?:[,;]|$|\s)')
+_MONEY_CELL = re.compile(r'^\s*\$?\s*(\(?-?\d{1,3}\.\d{1,4}\)?)\s*(?:[,;]|$|\s)')
 
 
 def _cell_texts(tr):
@@ -321,6 +321,33 @@ def current_quarter_end(html):
     return latest.isoformat() if all((latest - e).days <= 7 or (latest - e).days >= 60 for e in ends) else None
 
 
+def gaap_diluted_current(html, end):
+    """GAAP diluted EPS of the release's current three-month column (quarter ending `end`), read from a table row labelled
+    diluted EPS. Used for Form 6-K releases (no SEC prior-year data to verify against, so the value is flagged unverified by
+    the caller). None unless exactly one such value exists: nine-month / YTD columns are never read, no guessing."""
+    if not end:
+        return None
+    found = set()
+    for t in BeautifulSoup(html, 'lxml').find_all('table'):
+        pt = parse_table(t)
+        if not pt:
+            continue
+        idx = [i for i, (c, k) in enumerate(zip(pt['cols'], pt['kinds'])) if k == 'Q' and c.isoformat() == end]
+        if len(idx) != 1:
+            continue
+        i = idx[0]
+        for lab, rows in pt['data'].items():
+            if not EPS_LAB.search(lab) or EPS_NOT.search(lab) or EPS_AVOID.search(lab) or SHARES_LAB.search(lab) or ADJ_EPS.search(lab) or NON_GAAP.search(lab):
+                continue
+            if not re.search(r'per\s+(?:share|ads|american)|\beps\b|earnings.*dilut|dilut.*(?:earnings|income|loss)', lab, re.I):
+                continue
+            for vals in rows:
+                v = vals[i]
+                if v is not None and abs(v) < 1000:
+                    found.add(round(v, 4))
+    return found.pop() if len(found) == 1 else None
+
+
 def extract(html, quarters, notes=None):
     """Parse a press release.
 
@@ -502,19 +529,22 @@ def gaap_eps(d, cur, pri, sc, n, pn):
     return vals.pop()
 
 
-_D = r'\$\s?(\(?\d{1,3}\.\d{2}\)?)'
-PROSE_BOTH = re.compile(r'gaap and (?:non[\s-]*gaap|adjusted) (?:diluted )?(?:earnings|net income|eps)(?: per (?:diluted )?share)?'
+# One to four decimals; "$0.44", "$(0.44)", "($0.44)", "(0.44)", "-$0.44", "$-0.44". A figure followed by million/billion is not per share.
+_D = r'(-?\s?\$\s?-?\(?\d{1,3}\.\d{1,4}\)?|\(\s?\$?\s?\d{1,3}\.\d{1,4}\s?\)|-?\d{1,3}\.\d{1,4})(?!\d)(?!\s*(?:million|billion|thousand|m\b|bn\b|%))'
+_SH = r'(?:diluted\s+)?(?:share|ADS|American\s+Depositary\s+Share)'
+PROSE_BOTH = re.compile(r'gaap and (?:non[\s-]*gaap|adjusted) (?:diluted )?(?:earnings|net income|eps)(?: per ' + _SH + r')?'
                         r'(?: for the (?:quarter|period))? (?:were|was) ' + _D + r' and ' + _D + r',? respectively', re.I)
-PROSE_ONE = re.compile(r'(?:non[\s-]*gaap|adjusted) (?:diluted )?(?:eps|earnings per (?:diluted )?share|net income per (?:diluted )?share|'
-                       r'(?:net )?earnings per (?:diluted )?share)(?: for the (?:quarter|period))? (?:was|were|of|totaled|came in at) ' + _D + r'(?! (?:to|and|-))', re.I)
-PROSE_NI = re.compile(r'(?:non[\s-]*gaap|adjusted) net (?:income|earnings) (?:was|of|totaled) \$\s?[\d.,]+ (?:million|billion),? or ' + _D + r' per diluted share', re.I)
+PROSE_ONE = re.compile(r'(?:non[\s-]*gaap|adjusted) (?:diluted )?(?:eps|earnings per ' + _SH + r'|net income per ' + _SH + r'|'
+                       r'(?:net )?earnings per ' + _SH + r')(?: for the (?:quarter|period))? (?:was|were|of|totaled|came in at) ' + _D + r'(?! (?:to|and|-))', re.I)
+PROSE_NI = re.compile(r'(?:non[\s-]*gaap|adjusted) net (?:income|earnings) (?:was|of|totaled) \$\s?[\d.,]+ (?:million|billion),? or ' + _D + r' per ' + _SH, re.I)
 PROSE_CTX = re.compile(r'outlook|guidance|expect|anticipat|forecast|full[\s-]+year|year[\s-]+to[\s-]+date|nine[\s-]+months|six[\s-]+months|twelve[\s-]+months|fiscal year|for the year|annual|range', re.I)
 PROSE_SOFT = re.compile(r'fiscal 20\d\d|prior[\s-]+year|last year|a year ago|compared (?:to|with)|versus|vs\.', re.I)
 
 
 def _pnum(t):
-    neg = t.startswith('(')
-    v = float(t.strip('()'))
+    """'$0.44' -> 0.44; '(0.44)', '($0.44)', '$(0.44)', '-$0.44', '$-0.44' -> -0.44."""
+    neg = '(' in t or '-' in t
+    v = float(re.search(r'\d{1,3}\.\d{1,4}', t).group(0))
     return -v if neg else v
 
 
@@ -542,7 +572,8 @@ def adjusted_eps(html, end, gaap=None):
     (value or None, non_gaap_mentioned)."""
     soup = BeautifulSoup(html, 'lxml')
     text = soup.get_text(' ', strip=True)
-    mentioned = bool(NON_GAAP_EPS_TEXT.search(text))
+    section = _nongaap_section_eps(soup)       # "Non-GAAP" titled summary table (NVDA layout): its diluted EPS row is the adjusted EPS
+    mentioned = bool(NON_GAAP_EPS_TEXT.search(text)) or bool(section)
     if not mentioned:
         return None, False
     found = set()
@@ -563,11 +594,51 @@ def adjusted_eps(html, end, gaap=None):
                     found.add(round(v, 4))
     if not found:
         found = _summary_adjusted(soup)
+    if not found:
+        found = section
     if len(found) == 1:
         return found.pop(), True
     if found:
         return None, True
     return _prose_adjusted(text, gaap), True
+
+
+_QFY = re.compile(r'^\s*q([1-4])\s*fy\s*\'?(\d{2,4})\b', re.I)
+
+
+def _nongaap_section_eps(soup):
+    """Summary table headed by a lone "Non-GAAP" cell, then a header row whose quarter columns read "Q3 FY27 | Q2 FY27 | Q3 FY26"
+    (the leftmost is the current quarter) and a "Diluted earnings per share" row. Returns {value} for the current-quarter
+    column, else an empty set. The header must really be latest-first, otherwise nothing is read."""
+    found = set()
+    for t in soup.find_all('table'):
+        if parse_table(t):
+            continue
+        rows = [r for r in (_cell_texts(tr) for tr in t.find_all('tr')) if r]
+        if not rows or not any(len(r) == 1 and re.fullmatch(r'non[\s-]*gaap', r[0].strip(), re.I) for r in rows[:3]):
+            continue
+        hdr = next((r for r in rows if len(r) >= 3 and _QFY.match(r[1] or '')), None)
+        if not hdr:
+            continue
+        keys = []
+        for c in hdr[1:]:
+            m = _QFY.match(c or '')
+            if not m:
+                break
+            y = int(m.group(2)); y = y + 2000 if y < 100 else y
+            keys.append((y, int(m.group(1))))
+        if len(keys) < 2 or keys[0] != max(keys) or keys.count(keys[0]) != 1:
+            continue
+        for r in rows:
+            lab = norm_label(r[0])
+            if not re.search(r'dilut', lab) or not re.search(r'earnings|eps|income', lab) or re.search(r'shares|weighted|average|guidance|outlook|expect', lab):
+                continue
+            if len(r) < 2:
+                continue
+            m = _MONEY_CELL.match(r[1])
+            if m and not re.search(r'\d\s*[-\u2013]\s*\$?\d', r[1]):
+                found.add(round(_pnum(m.group(1)), 4))
+    return found
 
 
 def _summary_adjusted(soup):

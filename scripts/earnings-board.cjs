@@ -223,9 +223,17 @@ function avQuarter(earn, rowDate, fq) {
   return q.find((z) => (fq ? z.fiscalDateEnding === fq : false) && Math.abs(diffDays(z.reportedDate, rowDate)) <= 3)
     || q.find((z) => z.reportedDate && Math.abs(diffDays(z.reportedDate, rowDate)) <= 3) || null;
 }
-function applyAvActual(row, z) {
-  if (!z || !has(z.reportedEPS) || z.reportedEPS === 'None' || (has(row['בפועל_EPS']) && !prEps(row))) return false;
+// EPS actuals precedence (Ori brief 30.11.2026): the company's own SEC release (8-K / 6-K) is the source; Alpha Vantage EARNINGS
+// is a fallback only and never replaces an existing EPS (SEC, manual or otherwise). ctx.mode 'dry' keeps the old overwrite of a
+// press-release EPS (nothing changes in reports.json) and only records what the new rule would refuse in ctx.epsLog.
+function epsSecMode(ctx) { return (ctx && ctx.mode) === 'dry' ? 'dry' : 'on'; }
+function applyAvActual(row, z, ctx) {
+  if (!z || !has(z.reportedEPS) || z.reportedEPS === 'None') return false;
   const wasPr = prEps(row);
+  if (has(row['בפועל_EPS'])) {
+    if (!(wasPr && epsSecMode(ctx) === 'dry')) return false;
+    if (ctx && ctx.epsLog) ctx.epsLog.push({ kind: 'av-overwrite-refused', id: row['מזהה'], sym: row['סימול'], date: row['תאריך'], current: row['בפועל_EPS'], currentBasis: row['בסיס_בפועל_EPS'], avReported: String(z.reportedEPS) });
+  }
   row['בפועל_EPS'] = epsStr(z.reportedEPS);
   row['מטבע_EPS'] = row['מטבע_EPS'] || 'USD';
   row['בסיס_בפועל_EPS'] = 'Adjusted EPS, street basis (Alpha Vantage)';
@@ -241,6 +249,19 @@ function applyAvActual(row, z) {
     else if (isFinite(est)) { row['השוואה_EPS'] = 'לא'; row['השוואה_EPS_en'] = 'No'; row['הסבר_EPS'] = 'הצפי והתוצאה ממקורות שונים; לא חושבה הפתעה.'; row['הסבר_EPS_en'] = 'Estimate and actual come from different sources; no surprise was calculated.'; }
   }
   return true;
+}
+// A row that keeps its SEC EPS while Alpha Vantage's street figure for the same quarter was fetched in this run anyway (the row was
+// empty at fetch time): when the two differ by more than $0.02 the beat/miss is marked 'not comparable'. Never changes the EPS.
+const EPS_DIFF_EXPL = ['הצפי והתוצאה ממקורות שונים; לא חושבה הפתעה.', 'Estimate and actual come from different sources; no surprise was calculated.'];
+function markDifferentSources(row) {
+  if (row['השוואה_EPS'] === 'לא' && row['הסבר_EPS_en'] === EPS_DIFF_EXPL[1]) return false;
+  row['השוואה_EPS'] = 'לא'; row['השוואה_EPS_en'] = 'No'; row['הסבר_EPS'] = EPS_DIFF_EXPL[0]; row['הסבר_EPS_en'] = EPS_DIFF_EXPL[1]; return true;
+}
+function compareAvToSec(row, z, ctx) {
+  if (!z || !prEps(row) || !has(z.reportedEPS) || z.reportedEPS === 'None' || !has(row['בפועל_EPS'])) return false;
+  const av = Number(z.reportedEPS), sec = Number(row['בפועל_EPS']); if (!isFinite(av) || !isFinite(sec) || Math.abs(av - sec) <= 0.02) return false;
+  if (epsSecMode(ctx) === 'dry') { if (ctx && ctx.epsLog) ctx.epsLog.push({ kind: 'av-differs-would-mark-not-comparable', id: row['מזהה'], sym: row['סימול'], date: row['תאריך'], sec: row['בפועל_EPS'], av }); return false; }
+  return markDifferentSources(row);
 }
 // Estimate-queue order: today and the last 3 days first, then tomorrow, then day+2..+7 (market-cap rank decides inside a bucket).
 function estBucket(date, today) {
@@ -278,32 +299,45 @@ function applyEpsEstimate(row, est, fq) {
 // consensus, which follows the company's adjusted (non-GAAP) EPS when the company reports one: so the clearly labelled adjusted EPS
 // is used when present, GAAP diluted EPS only when the release has no non-GAAP EPS at all (or the estimate is explicitly GAAP).
 // Anything else stays blank (never guessed); Alpha Vantage's street figure may replace it later (applyAvActual).
-const PR_EPS = /company press release \(SEC 8-K\)/;
+const PR_EPS = /company press release \(SEC 8-K|SEC 6-K\)/;
 const prEps = (r) => PR_EPS.test(String(r['בסיס_בפועל_EPS'] || ''));
 // The EPS reaching here is the company's own labelled adjusted EPS or a verified GAAP diluted EPS: any distance from the
 // estimate is accepted (Ori, 19.11.2026 - no 100% / sign-flip guard); only a per-share figure that is not a number is refused.
 function epsPlausible(v) {
   return isFinite(v) && Math.abs(v) < 1000;
 }
+const secForm = (f) => (f && f.form === '6-K' ? 'SEC 6-K' : 'SEC 8-K');
 function pickPrEps(row, f) {
+  const src = secForm(f);
   const gaapEst = /\bGAAP\b/i.test(String(row['בסיס_צפי_EPS'] || '')) && !/non[\s-]*GAAP|adjusted|street/i.test(String(row['בסיס_צפי_EPS'] || ''));
-  if (gaapEst) return f.eps != null ? { v: +f.eps, basis: 'GAAP diluted EPS, company press release (SEC 8-K)' } : null;
-  if (f.adj_eps != null) return { v: +f.adj_eps, basis: 'Non-GAAP (adjusted) diluted EPS as labelled by the company, company press release (SEC 8-K)' };
-  if (f.non_gaap === false && f.eps != null) return { v: +f.eps, basis: 'GAAP diluted EPS (company reports no non-GAAP EPS), company press release (SEC 8-K)' };
+  if (gaapEst) return f.eps != null ? { v: +f.eps, basis: 'GAAP diluted EPS, company press release (' + src + ')' } : null;
+  if (f.adj_eps != null) return { v: +f.adj_eps, basis: 'Non-GAAP (adjusted) diluted EPS as labelled by the company, company press release (' + src + ')', adj: true };
+  if (f.non_gaap === false && f.eps != null) return { v: +f.eps, basis: 'GAAP diluted EPS (company reports no non-GAAP EPS), company press release (' + src + ')' };
   return null;
 }
-function applyPrEps(row, f) {
+// ctx.mode 'dry': the PANW comparability flip below is only logged (ctx.epsLog), not written.
+function applyPrEps(row, f, ctx) {
   if (has(row['בפועל_EPS'])) return false;
   const p = pickPrEps(row, f); if (!p) return false;
   const est = has(row['צפי_EPS']) ? Number(row['צפי_EPS']) : NaN;
   if (!epsPlausible(p.v)) return false;
+  // a 6-K exhibit carries its own currency (foreign issuers): only a known currency that matches the row (default USD) is used
+  if (f.form === '6-K') { const rc = String(row['מטבע_EPS'] || 'USD').toUpperCase(); if (!f.cur || String(f.cur).toUpperCase() !== rc) return false; }
   if (has(row['מטבע_EPS']) && String(row['מטבע_EPS']).toUpperCase() !== String(f.cur || 'USD').toUpperCase()) return false;
   row['בפועל_EPS'] = epsStr(p.v);
   row['מטבע_EPS'] = row['מטבע_EPS'] || f.cur || 'USD';
   row['בסיס_בפועל_EPS'] = p.basis + (f.slot ? ', ' + f.slot : '');
   row['מקור_בפועל_EPS'] = f.url || `https://www.sec.gov/Archives/edgar/data/${+f.cik}/${f.acc.replace(/-/g, '')}/${f.acc}-index.htm`;
-  // Adjusted (or GAAP-only) EPS vs the analyst consensus is the standard beat/miss comparison (Ori, 18.11.2026).
-  if (!has(row['השוואה_EPS']) && isFinite(est)) { row['השוואה_EPS'] = 'כן'; row['השוואה_EPS_en'] = 'Yes'; }
+  // Adjusted (or GAAP-only) EPS vs the analyst consensus is the standard beat/miss comparison (Ori, 18.11.2026) ...
+  // ... unless the stored estimate sits clearly nearer the company's GAAP EPS than the adjusted figure shown (PANW: est 0.52,
+  // GAAP 0.57, adjusted 1.05): the estimate is then on a different basis, so no surprise is calculated.
+  const diffBasis = p.adj && f.eps != null && isFinite(est) && isFinite(+f.eps) && Math.abs(est - p.v) - Math.abs(est - +f.eps) > 0.05;
+  if (!has(row['השוואה_EPS']) && isFinite(est)) {
+    if (diffBasis) {
+      if (epsSecMode(ctx) === 'dry') { row['השוואה_EPS'] = 'כן'; row['השוואה_EPS_en'] = 'Yes'; if (ctx && ctx.epsLog) ctx.epsLog.push({ kind: 'comparison-would-flip', id: row['מזהה'], sym: row['סימול'], date: row['תאריך'], adj: p.v, gaap: +f.eps, est }); }
+      else markDifferentSources(row);
+    } else { row['השוואה_EPS'] = 'כן'; row['השוואה_EPS_en'] = 'Yes'; }
+  }
   return true;
 }
 // Foreign private issuer results release on Form 6-K: confirmation + link; the time only when the 6-K was accepted on the
@@ -543,10 +577,23 @@ function applyLive(rows, feed, ctx) {
       else if (applySec(row, { acc: f.acc, iso, et, dd: hit0.dd, form: f.form || '8-K' }, { today, cik: f.cik, link: f.url })) st.secApplied++;
       const pr = f.text || f.pr || f.body || f.excerpt || f.summary || '';
       if (pr) applyCallTime(row, pr, { today, source: f.url, basis: f.form === '6-K' ? 'sec-6k-pr' : 'sec-8k-item-2.02-pr', date: row['תאריך'] });
-      if (f.form === '6-K') continue;
     }
-    if (f.form === '6-K' || row['אימות_פרסום_SEC'] !== f.acc) continue;   // 6-K: release time + link only (numbers from Alpha Vantage)
-    if (applyPrEps(row, f)) st.epsFilled++;
+    if (row['אימות_פרסום_SEC'] !== f.acc) continue;
+    if (f.form === '6-K') {
+      // 6-K: release time + link always; the per-share figures only when the 6-K parse produced them (company-labelled current quarter)
+      if (f.adj_eps == null && f.eps == null) continue;
+      if (epsSecMode(ctx) === 'dry') {          // dry: log what would be filled (row and same-class rows), write nothing
+        for (const t of [row, ...sameClassRows(list, row, f.acc)]) { if (has(t['בפועל_EPS'])) continue; const tc = JSON.parse(JSON.stringify(t)); if (applyPrEps(tc, f)) logFill(ctx, t, tc, 'SEC 6-K'); }
+        continue;
+      }
+      if (applyPrEps(row, f, ctx)) st.epsFilled++;
+      for (const t of sameClassRows(list, row, f.acc)) { confirmSibling(t, f, iso, et, ctx, st); if (applyPrEps(t, f, ctx)) st.epsFilled++; }
+      continue;
+    }
+    if (applyPrEps(row, f, ctx)) st.epsFilled++;
+    // Dual-class listings (MOG.A / MOG.B) share one filing: the same company figure goes to every same-CIK, same-date row.
+    if (epsSecMode(ctx) === 'dry') { for (const t of sameClassRows(list, row, f.acc)) { if (has(t['בפועל_EPS'])) continue; const tc = JSON.parse(JSON.stringify(t)); if (applyPrEps(tc, f)) logFill(ctx, t, tc, 'SEC 8-K, same-class row'); } }
+    else for (const t of sameClassRows(list, row, f.acc)) { confirmSibling(t, f, iso, et, ctx, st); if (applyPrEps(t, f, ctx)) st.epsFilled++; }
     // r_nv: the SEC prior-year quarter had no revenue (e.g. a Q4 derived from the 10-K), so the release was verified through net
     // income only; that revenue is shown only next to an estimate (15% check), never on its own.
     const rev = { r: +f.r, pr: true, tag: f.tag || '', cur: f.cur || 'USD', acc: f.acc, label: (f.slot || '') + (f.r_nv ? ' (net income verified vs SEC prior year)' : ''), cik: f.cik };
@@ -561,6 +608,20 @@ function applyLive(rows, feed, ctx) {
     }
   }
   return st;
+}
+// Other board rows of the same company (CIK) and the same date that already carry this accession, or are still open for it.
+function sameClassRows(list, row, acc) {
+  return list.filter((t) => t !== row && String(t['תאריך']) === String(row['תאריך']) && (t['אימות_פרסום_SEC'] === acc || (!secConfirmed(t) && !isPublished(t))));
+}
+function confirmSibling(t, f, iso, et, ctx, st) {
+  if (t['אימות_פרסום_SEC'] === f.acc) return;
+  const hit = { acc: f.acc, iso, et, dd: diffDays(et.date, String(t['תאריך'])), form: f.form || '8-K' };
+  const c = { today: ctx.today, cik: f.cik, link: f.url };
+  if (f.form === '6-K' ? applySec6k(t, hit, c) : applySec(t, hit, c)) st.secApplied++;
+}
+function logFill(ctx, t, tc, via) {
+  if (!ctx || !ctx.epsLog) return;
+  ctx.epsLog.push({ kind: 'would-fill', via, id: t['מזהה'], sym: t['סימול'], date: t['תאריך'], current: t['בפועל_EPS'] || '', currentBasis: t['בסיס_בפועל_EPS'] || '', proposed: tc['בפועל_EPS'], proposedBasis: tc['בסיס_בפועל_EPS'], comparison: tc['השוואה_EPS'] || '', comparisonNow: t['השוואה_EPS'] || '' });
 }
 
 // ---------- network ----------
@@ -636,6 +697,11 @@ async function main() {
   const state = fs.existsSync(stateFile) ? JSON.parse(fs.readFileSync(stateFile, 'utf8')) : {};
   const today = opt('today', dayIn('America/New_York'));
   const applyOnly = flag('apply-only');
+  // SEC-first EPS actuals (Ori brief 30.11.2026): scripts/eps-sec-mode.txt = dry | on (default dry: the old behaviour stays in
+  // force, the would-be changes are only logged). The log goes to the run output / state dir, never into reports.json.
+  const epsModeFile = path.join(ROOT, 'scripts', 'eps-sec-mode.txt');
+  const epsMode = (fs.existsSync(epsModeFile) ? fs.readFileSync(epsModeFile, 'utf8').trim() : 'dry') === 'on' ? 'on' : 'dry';
+  const epsLog = [];
   const file = path.join(ROOT, 'reports.json');
   const raw = fs.readFileSync(file, 'utf8');
   const rows = JSON.parse(raw);
@@ -667,7 +733,7 @@ async function main() {
       const released = (r) => { const d = String(r['תאריך']); return d < today || (d === today && (r['מועד'] === 'before' || secConfirmed(r))); };
       // A try counts only when Alpha Vantage already has the reported quarter (it often posts it a day later), so a row is
       // asked again on every run for 3 days until then, at most 4 counted tries.
-      const needEps = rows.filter((r) => (!has(r['בפועל_EPS']) || prEps(r)) && String(r['תאריך']) >= addDays(today, -3) && String(r['תאריך']) <= today && released(r) && (tried[r['מזהה']] || 0) < AV_TRIES).sort(byRank);
+      const needEps = rows.filter((r) => (!has(r['בפועל_EPS']) || (epsMode === 'dry' && prEps(r))) && String(r['תאריך']) >= addDays(today, -3) && String(r['תאריך']) <= today && released(r) && (tried[r['מזהה']] || 0) < AV_TRIES).sort(byRank);
       // upcoming rows missing an EPS or revenue estimate, and rows reported in the last 3 days whose revenue came in
       // without an estimate (so a beat/miss % can show)
       const estTry = state.estTried || {};               // value: { d: 'YYYY-MM-DD', n: tries }
@@ -790,7 +856,7 @@ async function main() {
       for (const s of Object.keys(rank).sort((a, b) => rank[a] - rank[b])) { if (rank[s] > NEW_ROW_TOP_N) break; const c = cikOf(s); if (c && !cikToSym.has(String(c).padStart(10, '0'))) cikToSym.set(String(c).padStart(10, '0'), s); }
       newRow = { mode: rowsMode, cikToSym, rank, names, idx: indexBySymbol(rows), topN: NEW_ROW_TOP_N };
     }
-    live = applyLive(rows, feed, { today, cikOf, newRow });
+    live = applyLive(rows, feed, { today, cikOf, newRow, mode: epsMode, epsLog });
     if (newRow && newRow.wouldAdd) { live.newRowsWouldAdd = newRow.wouldAdd; console.log('::notice::earnings-board: live-rows dry, would add ' + newRow.wouldAdd.join(', ')); }
     if (rowsMode !== 'off') { const gaps = coverageGaps(rows, rank, today); stats.coverageGapCount = gaps.length; if (gaps.length) console.log('::notice::earnings-board: top-' + NEW_ROW_TOP_N + ' without a board row (' + gaps.length + '): ' + gaps.slice(0, 40).join(', ')); }
     // CIKs on the board today/tomorrow: the next round watches their Form 6-K (foreign issuers) too
@@ -829,7 +895,7 @@ async function main() {
   let epsFilled = 0, revFilled = 0, revEst = 0, epsEst = 0;
   for (const r of rows) {
     const s = symKey(r['סימול']);
-    if (fetched.earn[s] && applyAvActual(r, avQuarter(fetched.earn[s], String(r['תאריך']), r['רבעון_מסתיים']))) epsFilled++;
+    if (fetched.earn[s]) { const z = avQuarter(fetched.earn[s], String(r['תאריך']), r['רבעון_מסתיים']); if (applyAvActual(r, z, { mode: epsMode, epsLog })) epsFilled++; else compareAvToSec(r, z, { mode: epsMode, epsLog }); }
     if (fetched.est[s] && applyRevEstimate(r, fetched.est[s], r['רבעון_מסתיים'])) revEst++;
     if (fetched.est[s] && applyEpsEstimate(r, fetched.est[s], r['רבעון_מסתיים'])) epsEst++;
   }
@@ -873,6 +939,8 @@ async function main() {
   fs.writeFileSync(cacheFile, JSON.stringify(fetched));
   fs.writeFileSync(stateFile, JSON.stringify(state));
   if (changed || pruned) fs.writeFileSync(file, JSON.stringify(keep));
+  stats.epsSec = { mode: epsMode, events: epsLog.length };
+  if (epsLog.length) { fs.writeFileSync(path.join(stateDir, 'eps-sec-dry.json'), JSON.stringify(epsLog)); for (const e of epsLog.slice(0, 60)) console.log('::notice::eps-sec ' + epsMode + ' ' + JSON.stringify(e)); }
   log(JSON.stringify(stats));
   fs.writeFileSync(path.join(stateDir, 'summary.json'), JSON.stringify(stats));
   for (const w of warnings) console.log('::warning::earnings-board: ' + w);
@@ -880,5 +948,5 @@ async function main() {
 
 const parsePreannounce = (text, fn) => parseEarningsPreannounce(text, fn || ilClock);
 const parseCallClock = (text, date, fn) => parseCallTimeFromRelease(text, date, fn || ilClock);
-module.exports = { liveNewRow, coverageGaps, NEW_ROW_TOP_N, avClient, avReserve, applySec6k, applyLive, applyPrEps, epsPlausible, pickPrEps, prEps, moneyNum, revenuePlausible, applyCalendar, find202, findPreannounceFilings, applySec, applyPreannounce, applyCallTime, revertInvalidPreannounceDates, restorePrunedPreannounceRows, lastGoodScheduledDate, parseEarningsPreannounce: parsePreannounce, parseCallTimeFromRelease: parseCallClock, storedCik, resolveCik, shardRevenue, applyRevenue, avQuarter, applyAvActual, applyRevEstimate, applyEpsEstimate, estBucket, compareEstNeed, sealRow, parseCsv, money, indexBySymbol, CL };
+module.exports = { epsSecMode, compareAvToSec, markDifferentSources, sameClassRows, liveNewRow, coverageGaps, NEW_ROW_TOP_N, avClient, avReserve, applySec6k, applyLive, applyPrEps, epsPlausible, pickPrEps, prEps, moneyNum, revenuePlausible, applyCalendar, find202, findPreannounceFilings, applySec, applyPreannounce, applyCallTime, revertInvalidPreannounceDates, restorePrunedPreannounceRows, lastGoodScheduledDate, parseEarningsPreannounce: parsePreannounce, parseCallTimeFromRelease: parseCallClock, storedCik, resolveCik, shardRevenue, applyRevenue, avQuarter, applyAvActual, applyRevEstimate, applyEpsEstimate, estBucket, compareEstNeed, sealRow, parseCsv, money, indexBySymbol, CL };
 if (require.main === module) main().catch((e) => { console.log('::error::earnings-board: ' + e.message); process.exitCode = 1; });
