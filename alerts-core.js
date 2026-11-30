@@ -33,6 +33,7 @@
     for(const k of ['category','סוג','קטגוריה']){if(x&&x[k]!=null&&String(x[k]).trim()!==''){raw=String(x[k]).trim().toLowerCase();break;}}
     if(raw==='macro'||raw==='מאקרו')return 'macro';
     if(raw==='micro'||raw==='מיקרו')return 'micro';
+    if(raw==='company'||raw==='companies')return 'micro';
     // Legacy labels and blanks are not a category. Map only when the item itself is a company story or a macro release; other topics stay under הכל.
     const legacy=!raw||raw==='stocks'||raw==='stock'||raw==='tech'||raw==='technology'||raw==='markets'||raw==='market'||raw==='דוחות';
     if(!legacy)return '';
