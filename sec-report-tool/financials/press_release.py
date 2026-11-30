@@ -530,12 +530,12 @@ def gaap_eps(d, cur, pri, sc, n, pn):
 
 
 # One to four decimals; "$0.44", "$(0.44)", "($0.44)", "(0.44)", "-$0.44", "$-0.44". A figure followed by million/billion is not per share.
-_D = r'(-?\s?\$\s?-?\(?\d{1,3}\.\d{1,4}\)?|\(\s?\$?\s?\d{1,3}\.\d{1,4}\s?\)|-?\d{1,3}\.\d{1,4})(?!\d)(?!\s*(?:million|billion|thousand|m\b|bn\b|%))'
+_D = r'(-?\s?(?:US)?\$\s?-?\(?\d{1,3}\.\d{1,4}\)?|\(\s?(?:US)?\$?\s?\d{1,3}\.\d{1,4}\s?\))(?!\d)(?!\s*(?:million|billion|thousand|m\b|bn\b|%|x\b|times\b))'
 _SH = r'(?:diluted\s+)?(?:share|ADS|American\s+Depositary\s+Share)'
 PROSE_BOTH = re.compile(r'gaap and (?:non[\s-]*gaap|adjusted) (?:diluted )?(?:earnings|net income|eps)(?: per ' + _SH + r')?'
                         r'(?: for the (?:quarter|period))? (?:were|was) ' + _D + r' and ' + _D + r',? respectively', re.I)
 PROSE_ONE = re.compile(r'(?:non[\s-]*gaap|adjusted) (?:diluted )?(?:eps|earnings per ' + _SH + r'|net income per ' + _SH + r'|'
-                       r'(?:net )?earnings per ' + _SH + r')(?: for the (?:quarter|period))? (?:was|were|of|totaled|came in at) ' + _D + r'(?! (?:to|and|-))', re.I)
+                       r'(?:net )?earnings per ' + _SH + r')(?: for the (?:quarter|period))? (?:was|were|of|totaled|came in at) ' + _D + r'(?! (?:to|and|-))(?!\s*(?:-|\u2013|\u2014)\s*(?:US)?\$?\s?\(?\d)', re.I)
 PROSE_NI = re.compile(r'(?:non[\s-]*gaap|adjusted) net (?:income|earnings) (?:was|of|totaled) \$\s?[\d.,]+ (?:million|billion),? or ' + _D + r' per ' + _SH, re.I)
 PROSE_CTX = re.compile(r'outlook|guidance|expect|anticipat|forecast|full[\s-]+year|year[\s-]+to[\s-]+date|nine[\s-]+months|six[\s-]+months|twelve[\s-]+months|fiscal year|for the year|annual|range', re.I)
 PROSE_SOFT = re.compile(r'fiscal 20\d\d|prior[\s-]+year|last year|a year ago|compared (?:to|with)|versus|vs\.', re.I)

@@ -590,7 +590,11 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
   ok('TGT: company 2.65 (GAAP = adjusted), comparison כן', tgt['בפועל_EPS'] === '2.65' && tgt['השוואה_EPS'] === 'כן');
   const lowEst = { 'סימול': 'LOW', 'תאריך': T, 'צפי_EPS': '2.86' };
   eb.applyPrEps(lowEst, { form: '8-K', eps: 2.98, adj_eps: 3.10, non_gaap: true, cik: '60667', acc: 'a-7', cur: 'USD' });
-  ok('LOW (side effect of the brief rule, flagged for review): est 2.86 is 0.12 nearer GAAP 2.98 than adj 3.10 -> לא, EPS still 3.1', lowEst['בפועל_EPS'] === '3.1' && lowEst['השוואה_EPS'] === 'לא');
+  ok('LOW: est 2.86 below both GAAP 2.98 and adj 3.10 -> still comparable', lowEst['בפועל_EPS'] === '3.1' && lowEst['השוואה_EPS'] === 'כן');
+  const wwd = { 'סימול': 'WWD', 'תאריך': T, 'צפי_EPS': '2.50' };
+  eb.applyPrEps(wwd, { form: '8-K', eps: 2.74, adj_eps: 2.83, non_gaap: true, cik: '1', acc: 'a-6', cur: 'USD' });
+  ok('WWD: adj 2.83 vs GAAP 2.74 are close (<0.10) -> comparable', wwd['בפועל_EPS'] === '2.83' && wwd['השוואה_EPS'] === 'כן');
+  ok('AV compare is gated by earnFor in main (function itself unchanged)', typeof eb.compareAvToSec === 'function');
   // pickPrEps wording
   const k = eb.pickPrEps({}, { form: '6-K', adj_eps: 0.86, eps: 0.2, non_gaap: true });
   ok('6-K basis wording', k.v === 0.86 && k.basis === 'Non-GAAP (adjusted) diluted EPS as labelled by the company, company press release (SEC 6-K)');

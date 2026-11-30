@@ -299,7 +299,7 @@ function applyEpsEstimate(row, est, fq) {
 // consensus, which follows the company's adjusted (non-GAAP) EPS when the company reports one: so the clearly labelled adjusted EPS
 // is used when present, GAAP diluted EPS only when the release has no non-GAAP EPS at all (or the estimate is explicitly GAAP).
 // Anything else stays blank (never guessed); Alpha Vantage's street figure may replace it later (applyAvActual).
-const PR_EPS = /company press release \(SEC 8-K|SEC 6-K\)/;
+const PR_EPS = /company press release \(SEC [86]-K\)/;
 const prEps = (r) => PR_EPS.test(String(r['בסיס_בפועל_EPS'] || ''));
 // The EPS reaching here is the company's own labelled adjusted EPS or a verified GAAP diluted EPS: any distance from the
 // estimate is accepted (Ori, 19.11.2026 - no 100% / sign-flip guard); only a per-share figure that is not a number is refused.
@@ -331,7 +331,8 @@ function applyPrEps(row, f, ctx) {
   // Adjusted (or GAAP-only) EPS vs the analyst consensus is the standard beat/miss comparison (Ori, 18.11.2026) ...
   // ... unless the stored estimate sits clearly nearer the company's GAAP EPS than the adjusted figure shown (PANW: est 0.52,
   // GAAP 0.57, adjusted 1.05): the estimate is then on a different basis, so no surprise is calculated.
-  const diffBasis = p.adj && f.eps != null && isFinite(est) && isFinite(+f.eps) && Math.abs(est - p.v) - Math.abs(est - +f.eps) > 0.05;
+  const g = +f.eps, dA = Math.abs(est - p.v), dG = Math.abs(est - g);
+  const diffBasis = p.adj && f.eps != null && isFinite(est) && isFinite(g) && Math.abs(p.v - g) >= 0.10 && 3 * dG < dA && dA - dG > 0.05;
   if (!has(row['השוואה_EPS']) && isFinite(est)) {
     if (diffBasis) {
       if (epsSecMode(ctx) === 'dry') { row['השוואה_EPS'] = 'כן'; row['השוואה_EPS_en'] = 'Yes'; if (ctx && ctx.epsLog) ctx.epsLog.push({ kind: 'comparison-would-flip', id: row['מזהה'], sym: row['סימול'], date: row['תאריך'], adj: p.v, gaap: +f.eps, est }); }
@@ -747,11 +748,12 @@ async function main() {
         .sort((a, b) => compareEstNeed(a, b, today, byRank));
       // Today (and the last 3 days) first, then tomorrow, then day+2..+7, market-cap order inside each bucket, no fixed cap: EPS actuals use every call of the run except up to AV_EST_RESERVE kept for estimates.
       const revKeep = Math.min(AV_EST_RESERVE, needEst.length);
+      fetched.earnFor = [];
       for (const r of needEps) {
         if (av.left() <= revKeep) break;
-        const s = symKey(r['סימול']); if (fetched.earn[s]) continue;
+        const s = symKey(r['סימול']); if (fetched.earn[s]) { fetched.earnFor.push(r['מזהה']); continue; }
         try {
-          fetched.earn[s] = JSON.parse(await av.get('EARNINGS', 'symbol=' + encodeURIComponent(s)));
+          fetched.earn[s] = JSON.parse(await av.get('EARNINGS', 'symbol=' + encodeURIComponent(s))); fetched.earnFor.push(r['מזהה']);
           const z = avQuarter(fetched.earn[s], String(r['תאריך']), r['רבעון_מסתיים']);
           if (z && has(z.reportedEPS) && z.reportedEPS !== 'None') tried[r['מזהה']] = (tried[r['מזהה']] || 0) + 1;
         }
@@ -895,7 +897,7 @@ async function main() {
   let epsFilled = 0, revFilled = 0, revEst = 0, epsEst = 0;
   for (const r of rows) {
     const s = symKey(r['סימול']);
-    if (fetched.earn[s]) { const z = avQuarter(fetched.earn[s], String(r['תאריך']), r['רבעון_מסתיים']); if (applyAvActual(r, z, { mode: epsMode, epsLog })) epsFilled++; else compareAvToSec(r, z, { mode: epsMode, epsLog }); }
+    if (fetched.earn[s]) { const z = avQuarter(fetched.earn[s], String(r['תאריך']), r['רבעון_מסתיים']); if (applyAvActual(r, z, { mode: epsMode, epsLog })) epsFilled++; else if ((fetched.earnFor || []).includes(r['מזהה'])) compareAvToSec(r, z, { mode: epsMode, epsLog }); }
     if (fetched.est[s] && applyRevEstimate(r, fetched.est[s], r['רבעון_מסתיים'])) revEst++;
     if (fetched.est[s] && applyEpsEstimate(r, fetched.est[s], r['רבעון_מסתיים'])) epsEst++;
   }

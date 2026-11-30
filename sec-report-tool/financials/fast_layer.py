@@ -343,7 +343,8 @@ MONEY_RE = re.compile(r'(revenues?|net\s+(?:income|loss|profit)|profit|ebitda|ea
 
 
 def _exhibit_currency(text):
-    """'USD' / 'CNY' / 'ILS' / 'EUR' when exactly one currency family is named in the exhibit, else None."""
+    """'USD' only when the exhibit names U.S. dollars explicitly and no other currency; 'CNY' / 'ILS' / 'EUR' / 'GBP' / 'OTHER'
+    when exactly one non-USD family is named; None when ambiguous. A bare "$" alone is never enough (C$, R$, HK$, NT$, A$...)."""
     fam = set()
     if re.search(r'\bRMB\b|\bCNY\b|renminbi', text, re.I):
         fam.add('CNY')
@@ -353,7 +354,10 @@ def _exhibit_currency(text):
         fam.add('EUR')
     if re.search(r'\bGBP\b|\u00a3|pounds? sterling', text, re.I):
         fam.add('GBP')
-    if re.search(r'US\$|U\.S\. dollars?|\bUSD\b|\$', text, re.I):
+    if re.search(r'(?<![A-Za-z])(?:C|CA|CDN|A|AU|NZ|HK|NT|R|S|SG|MX|Mex)\$|\b(?:CAD|AUD|NZD|HKD|TWD|BRL|MXN|SGD|JPY|KRW|INR|CHF|SEK|NOK|DKK|ZAR|ARS|CLP|COP|PEN|TRY)\b'
+                 r'|canadian dollars?|australian dollars?|hong kong dollars?|taiwan dollars?|singapore dollars?|reais|brazilian real|pesos?\b|\byen\b|\u00a5|\u20a9|\u20b9|rupees?|swiss francs?|kronor|kroner|\brand\b', text, re.I):
+        fam.add('OTHER')
+    if re.search(r'US\$|U\.S\.\s?\$|U\.S\. dollars?|US dollars?|\bUSD\b', text, re.I):
         fam.add('USD')
     return fam.pop() if len(fam) == 1 else None
 

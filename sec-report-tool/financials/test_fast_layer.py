@@ -448,6 +448,10 @@ class EpsSecActuals(unittest.TestCase):
         self.assertEqual(fl._exhibit_currency('Revenues were US$4.4 billion'), 'USD')
         self.assertIsNone(fl._exhibit_currency('Revenues were RMB 10 billion (US$1.4 billion)'))
         self.assertEqual(fl._exhibit_currency('EPS was RMB 1.2 per ADS'), 'CNY')
+        self.assertIsNone(fl._exhibit_currency('Net income was $5 million'))                    # a bare $ is never enough
+        self.assertEqual(fl._exhibit_currency('Net income was C$5 million'), 'OTHER')
+        self.assertIsNone(fl._exhibit_currency('Net income was C$5 million (US$4 million)'))
+        self.assertEqual(fl._exhibit_currency('(U.S. $ in millions) diluted EPS $0.86'), 'USD')
 
     def test_no_shard_board_parse_uses_no_extra_request(self):
         import fast_layer as fl
@@ -470,6 +474,10 @@ class EpsSecActuals(unittest.TestCase):
         self.assertIsNone(adj('The company expects Adjusted EPS of $1.00 to $1.10 for the full year.'))
         self.assertIsNone(adj('Adjusted EPS was $1.05 to $1.10 in the guidance range.'))
         self.assertIsNone(adj('Non-GAAP diluted EPS guidance for the quarter was $0.90.'))
+
+    def test_prose_guidance_range_with_dash(self):
+        self.assertIsNone(pr._prose_adjusted('Adjusted diluted EPS of $1.00-$1.10 for the quarter.'))
+        self.assertIsNone(pr._prose_adjusted('Adjusted EPS was $1.00 \u2013 $1.10.'))
 
     def test_prose_positives(self):
         adj = pr._prose_adjusted
