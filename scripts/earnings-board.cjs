@@ -242,6 +242,17 @@ function applyAvActual(row, z) {
   }
   return true;
 }
+// Estimate-queue order: today and the last 3 days first, then tomorrow, then day+2..+7 (market-cap rank decides inside a bucket).
+function estBucket(date, today) {
+  const d = String(date || '');
+  if (d <= today) return 0;
+  if (d === addDays(today, 1)) return 1;
+  return 2;
+}
+function compareEstNeed(a, b, today, byRank) {
+  const ba = estBucket(a['תאריך'], today), bb = estBucket(b['תאריך'], today);
+  return ba === bb ? byRank(a, b) : ba - bb;
+}
 function applyRevEstimate(row, est, fq) {
   if (has(row['צפי_הכנסות']) || !est || !Array.isArray(est.estimates)) return false;
   const z = est.estimates.find((e) => e.horizon === 'fiscal quarter' && e.date === fq) || (est.estimates.filter((e) => e.horizon === 'fiscal quarter' && Math.abs(diffDays(e.date, fq)) <= 7).length === 1 ? est.estimates.find((e) => e.horizon === 'fiscal quarter' && Math.abs(diffDays(e.date, fq)) <= 7) : null);
@@ -667,8 +678,8 @@ async function main() {
             && (!has(r['צפי_EPS']) || !has(r['צפי_הכנסות'])))
           // reported in the last 3 days without a revenue estimate (unchanged behaviour)
           || (!has(r['צפי_הכנסות']) && (isPublished(r) || released(r)) && String(r['תאריך']) >= addDays(today, -3) && String(r['תאריך']) <= today)))
-        .sort((a, b) => { const da = String(a['תאריך']) <= addDays(today, 2), db = String(b['תאריך']) <= addDays(today, 2); return da === db ? byRank(a, b) : (da ? -1 : 1); });
-      // Due within 2 days first, then market-cap order, no fixed cap: EPS actuals use every call of the run except up to AV_EST_RESERVE kept for estimates.
+        .sort((a, b) => compareEstNeed(a, b, today, byRank));
+      // Today (and the last 3 days) first, then tomorrow, then day+2..+7, market-cap order inside each bucket, no fixed cap: EPS actuals use every call of the run except up to AV_EST_RESERVE kept for estimates.
       const revKeep = Math.min(AV_EST_RESERVE, needEst.length);
       for (const r of needEps) {
         if (av.left() <= revKeep) break;
@@ -869,5 +880,5 @@ async function main() {
 
 const parsePreannounce = (text, fn) => parseEarningsPreannounce(text, fn || ilClock);
 const parseCallClock = (text, date, fn) => parseCallTimeFromRelease(text, date, fn || ilClock);
-module.exports = { liveNewRow, coverageGaps, NEW_ROW_TOP_N, avClient, avReserve, applySec6k, applyLive, applyPrEps, epsPlausible, pickPrEps, prEps, moneyNum, revenuePlausible, applyCalendar, find202, findPreannounceFilings, applySec, applyPreannounce, applyCallTime, revertInvalidPreannounceDates, restorePrunedPreannounceRows, lastGoodScheduledDate, parseEarningsPreannounce: parsePreannounce, parseCallTimeFromRelease: parseCallClock, storedCik, resolveCik, shardRevenue, applyRevenue, avQuarter, applyAvActual, applyRevEstimate, applyEpsEstimate, sealRow, parseCsv, money, indexBySymbol, CL };
+module.exports = { liveNewRow, coverageGaps, NEW_ROW_TOP_N, avClient, avReserve, applySec6k, applyLive, applyPrEps, epsPlausible, pickPrEps, prEps, moneyNum, revenuePlausible, applyCalendar, find202, findPreannounceFilings, applySec, applyPreannounce, applyCallTime, revertInvalidPreannounceDates, restorePrunedPreannounceRows, lastGoodScheduledDate, parseEarningsPreannounce: parsePreannounce, parseCallTimeFromRelease: parseCallClock, storedCik, resolveCik, shardRevenue, applyRevenue, avQuarter, applyAvActual, applyRevEstimate, applyEpsEstimate, estBucket, compareEstNeed, sealRow, parseCsv, money, indexBySymbol, CL };
 if (require.main === module) main().catch((e) => { console.log('::error::earnings-board: ' + e.message); process.exitCode = 1; });

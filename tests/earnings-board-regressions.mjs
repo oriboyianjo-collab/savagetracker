@@ -550,5 +550,18 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
   ok('applyRevEstimate adds no note fields', !('הערה' in rev) && !('הערה_en' in rev));
 }
 
+// --- estimate queue order: today, then tomorrow, then day+2..+7 ---
+{
+  const T = '2026-11-30', rank = { BIG: 1, MID: 2, SMALL: 3 };
+  const byRank = (a, b) => (rank[a['סימול']] || 1e9) - (rank[b['סימול']] || 1e9);
+  const row = (s, d) => ({ 'סימול': s, 'תאריך': d });
+  const sort = (rows) => rows.sort((a, b) => eb.compareEstNeed(a, b, T, byRank)).map((r) => r['סימול']).join(',');
+  ok('estBucket: today and earlier are 0, tomorrow 1, later 2', eb.estBucket(T, T) === 0 && eb.estBucket('2026-11-28', T) === 0 && eb.estBucket('2026-12-01', T) === 1 && eb.estBucket('2026-12-02', T) === 2 && eb.estBucket('2026-12-07', T) === 2);
+  ok('today (small cap) before tomorrow and day+2 despite worse rank', sort([row('BIG', '2026-12-02'), row('MID', '2026-12-01'), row('SMALL', T)]) === 'SMALL,MID,BIG');
+  ok('tomorrow before day+2', sort([row('BIG', '2026-12-03'), row('SMALL', '2026-12-01')]) === 'SMALL,BIG');
+  ok('date < today shares bucket 0 with today', sort([row('SMALL', T), row('BIG', '2026-11-28')]) === 'BIG,SMALL' && eb.compareEstNeed(row('BIG', '2026-11-28'), row('SMALL', T), T, byRank) < 0);
+  ok('same bucket: byRank decides', sort([row('SMALL', '2026-12-04'), row('MID', '2026-12-05'), row('BIG', '2026-12-06')]) === 'BIG,MID,SMALL');
+}
+
 if (failed) { console.log(failed + ' failed'); process.exit(1); }
 console.log('all earnings-board checks passed');
