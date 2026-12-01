@@ -649,6 +649,13 @@ body.kb-on main{padding-bottom:12px!important}
 body:not(.kb-on):has(#tab-portfolio.on){padding-bottom:calc(var(--nav-h) + var(--safe-b) - 2.4px)}
 .pc-ch{background:var(--bg-fff);border:1px solid var(--border);border-radius:12px;padding:6px}.pc-ch-t{display:flex;gap:6px;align-items:center;justify-content:space-between;margin-bottom:6px;overflow-x:auto;scrollbar-width:none}
 .pc-ch-t .seg{flex:0 0 auto}.pc-ch-t .seg button{padding:4px 8px;font-size:.72rem;min-height:28px}.pc-ch .chart{margin:0}
+/* ST-POS-CARD mockup: period change on the expanded portfolio chart, typography matches #isC */
+.pc-ch .pc-rchg{display:flex;align-items:baseline;gap:8px;margin:2px 4px 8px;min-height:1.3em}
+.pc-ch .pc-rchg b{font-weight:700}
+.pc-ch .pc-rchg:empty{display:none}
+.is-held-pos{margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
+.is-held-pos .pc-sec h4{margin:12px 0 8px;font-size:.85rem}
+
 #ntRep{position:relative}
 .rbar{display:flex;gap:8px;align-items:center;margin:0 0 8px;min-height:36px}.rsi{flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--bg-fff);color:var(--text);font-size:.95rem;display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
 .rqw{flex:1;display:flex;gap:6px}.rqw[hidden]{display:none}.rqw input{flex:1;min-width:0;height:36px;border:1px solid var(--primary);background:var(--bg-fff);color:var(--text);border-radius:999px;padding:0 14px;font:inherit;font-size:.82rem}
@@ -4013,7 +4020,7 @@ function positionInlineBody(p,F){const cur=p.cur,short=p.qty<0,f=(k,tag='b')=>`<
           <div class="pc-kv">
             <div><span>${short?I18n.p("ui-0165","כמות בשורט"):I18n.p("ui-0166","כמות")}</span><b class="num">${fmtQtyP(Math.abs(p.qty))}${I18n.p("ui-0170","</b></div>\n            <div><span>מחיר</span>")}${f('price')}</div>
             <div><span>${short?I18n.p("ui-0167","מחיר שורט"):I18n.p("ui-0168","עלות ממוצעת")}</span><b class="num">${fmtMoney(p.avg,cur)}${I18n.p("ui-0171","</b></div>\n            <div><span>עלות</span>")}${f('cost')}${I18n.p("ui-0172","</div>\n            <div class=\"w\"><span>שווי</span><em>")}${f('mv')}${cur==='USD'?'<i class="sep">·</i>'+f('mvils2'):''}${I18n.p("ui-0173","</em></div>\n            <div class=\"w\"><span>% מהתיק</span>")}${f('hwd')}${I18n.p("ui-0174","</div>\n          </div>\n          <div class=\"pc-sec\"><h4>ביצועים</h4></div>\n          <div class=\"pc-kv\">\n            <div class=\"w\"><span>שינוי מעלות</span><em>")}${f('unra')}${f('unrp')}${I18n.p("ui-0175","</em></div>\n            <div class=\"w\"><span>שינוי יומי</span><em>")}${f('daya')}${f('dayp')}</em></div>
-            <div class="w" data-pos-ext${posExtChange(p)?'':' hidden'}>${f('extl','span')}<em>${f('exta')}${f('extp')}${I18n.p("ui-0176","</em></div>\n          </div>\n          <div class=\"pc-sec\"><h4>מס</h4></div>\n          <div class=\"pc-kv\"><div class=\"w\"><span>עלות בשקלים למס</span>")}${f('costils')}${I18n.p("ui-0177","</div></div>\n          <div class=\"pc-sec\"><h4>גרף</h4></div>\n          <div class=\"pc-ch\" data-rch=\"")}${esc(p.sym)}"><div class="pc-ch-t"><button class="btn btn-sm btn-light" data-custom-chart="${esc(p.sym)}${I18n.p("ui-0178","\">טווח תאריכים</button><div class=\"seg sm\" data-rcr>")}${INST_RANGES.map(([v,l])=>`<button data-v="${v}">${l}</button>`).join('')}${I18n.p("ui-0179","</div></div>\n            <div class=\"pc-ch-t\"><div class=\"seg sm ivseg\" data-rci></div><div class=\"seg sm cst\" data-rcs><button data-v=\"line\">קו</button><button data-v=\"candle\">נרות</button></div></div>\n            <div class=\"chart pc-chart\" style=\"height:180px\"><div class=\"chart-msg\">טוען גרף…</div></div><div class=\"note\" data-rccoverage hidden></div></div>\n          <div class=\"pc-btn\"><button class=\"btn btn-light btn-sm\" data-cact=\"open\">📄 פרטים מלאים</button><button class=\"btn btn-light btn-sm\" data-cact=\"buy\">🛒 קנייה</button><button class=\"btn btn-light btn-sm\" data-cact=\"sell\">💰 מכירה</button></div></div>").replace('<div class="pc-btn">',`<div class="pc-btn${secInst({sym:p.sym,type:p.asset.type||'stock',currency:p.cur}).stock?' has-finance':''}">${secInst({sym:p.sym,type:p.asset.type||'stock',currency:p.cur}).stock?portfolioFinanceActionHtml(p.sym):''}`)}`;}
+            <div class="w" data-pos-ext${posExtChange(p)?'':' hidden'}>${f('extl','span')}<em>${f('exta')}${f('extp')}${I18n.p("ui-0176","</em></div>\n          </div>\n          <div class=\"pc-sec\"><h4>מס</h4></div>\n          <div class=\"pc-kv\"><div class=\"w\"><span>עלות בשקלים למס</span>")}${f('costils')}${I18n.p("ui-0177","</div></div>\n          <div class=\"pc-sec\"><h4>גרף</h4></div>\n          <div class=\"pc-ch\" data-rch=\"")}${esc(p.sym)}"><div class="pc-ch-t"><button class="btn btn-sm btn-light" data-custom-chart="${esc(p.sym)}${I18n.p("ui-0178","\">טווח תאריכים</button><div class=\"seg sm\" data-rcr>")}${INST_RANGES.map(([v,l])=>`<button data-v="${v}">${l}</button>`).join('')}${I18n.p("ui-0179","</div></div>\n            <div class=\"pc-rchg\"><b data-pc-rchg class=\"num\"></b></div>\n            <div class=\"pc-ch-t\"><div class=\"seg sm ivseg\" data-rci></div><div class=\"seg sm cst\" data-rcs><button data-v=\"line\">קו</button><button data-v=\"candle\">נרות</button></div></div>\n            <div class=\"chart pc-chart\" style=\"height:180px\"><div class=\"chart-msg\">טוען גרף…</div></div><div class=\"note\" data-rccoverage hidden></div></div>\n          <div class=\"pc-btn\"><button class=\"btn btn-light btn-sm\" data-cact=\"open\">📄 פרטים מלאים</button><button class=\"btn btn-light btn-sm\" data-cact=\"buy\">🛒 קנייה</button><button class=\"btn btn-light btn-sm\" data-cact=\"sell\">💰 מכירה</button></div></div>").replace('<div class="pc-btn">',`<div class="pc-btn${secInst({sym:p.sym,type:p.asset.type||'stock',currency:p.cur}).stock?' has-finance':''}">${secInst({sym:p.sym,type:p.asset.type||'stock',currency:p.cur}).stock?portfolioFinanceActionHtml(p.sym):''}`)}`;}
 function renderPortfolio(S){
   renderCash(S); renderSplitSug(); renderSortBar(S.positions.length);
   S = Object.assign({}, S, {positions: sortPositions(S.positions)}); sortPending = null;
@@ -4350,6 +4357,26 @@ function xhAttach(el, c){ el.classList.add('xh-ok'); el.classList.remove('zoomed
 const rowCharts = new Map(), rowRange = {}, rowStyle = {};   // rowRange / rowStyle: per-visit choices; every expand resets them to 1D + candles
 function rowChartsSync(){ rowCharts.forEach((c, el)=>{ if(!el.isConnected){ try{ c.remove(); }catch(e){} rowCharts.delete(el); } });
   document.querySelectorAll('#posList .pcard.pc.open .pc-ch,#posList .pcard.full-inline.open .pc-ch').forEach(b=>{ const el = b.querySelector('.pc-chart'); if(!rowCharts.has(el)) drawRowChart(b); }); }
+function paintRowRchg(box, it, range, pts){
+  if(!box) return;
+  let host = box.querySelector('.pc-rchg');
+  if(!host){
+    host = document.createElement('div');
+    host.className = 'pc-rchg';
+    host.innerHTML = '<b data-pc-rchg class="num"></b>';
+    const first = box.querySelector('.pc-ch-t'), chart = box.querySelector('.pc-chart');
+    if(first && first.nextSibling) box.insertBefore(host, first.nextSibling);
+    else if(chart) box.insertBefore(host, chart);
+    else box.appendChild(host);
+  }
+  const el = host.querySelector('[data-pc-rchg]') || host;
+  const q = iq(it);
+  const base = range==='1D' ? (q && q.prev) : instRangeBase(it, range, pts||[]);
+  const end = customRange(range) ? ((pts&&pts.length)?pts[pts.length-1][1]:null) : (q && q.price!=null ? q.price : ((pts&&pts.length)?pts[pts.length-1][1]:null));
+  const ch = chgInst(it, end, base);
+  el.innerHTML = ch.t;
+  el.className = 'num '+cls(ch.c);
+}
 async function drawRowChart(box){ const sym = box.dataset.rch, a = assetOf(sym) || {}, it = secInst({sym, type:a.type||'stock', currency:a.currency}), R = rowRange[sym] || '1D', iv = ivOf(R), el = box.querySelector('.pc-chart');
   const seq = (box.__seq = (box.__seq||0) + 1), cnd = (rowStyle[sym] || 'candle')==='candle';
   box.querySelectorAll('[data-rcr] button').forEach(b=>b.classList.toggle('on', b.dataset.v===R)); box.querySelectorAll('[data-rcs] button').forEach(b=>b.classList.toggle('on', b.dataset.v===(cnd?'candle':'line')));
@@ -4357,6 +4384,7 @@ async function drawRowChart(box){ const sym = box.dataset.rch, a = assetOf(sym) 
   const old = rowCharts.get(el); if(old){ try{ old.remove(); }catch(e){} rowCharts.delete(el); } el.querySelectorAll('.tv-lightweight-charts, table').forEach(x=>x.remove());
   historyCoverage(el,box.querySelector('[data-rccoverage]'),'',[]); const msg = el.querySelector('.chart-msg'); msg.style.display = 'flex'; msg.textContent = I18n.p("ui-0262","טוען גרף…");
   if(!iqLive(it)) await instQuotes([it]); const pts = withLive(it, R, await instBars(it, R, iv, 0, {warm:true})); if(seq!==box.__seq || !el.isConnected) return;
+  paintRowRchg(box, it, R, pts);
   historyCoverage(el,box.querySelector('[data-rccoverage]'),R,instCache[instKey(it,R,iv)]?.pts||[],it); if(pts.length < 2 || !lwOk()){ msg.textContent = I18n.p("ui-0263","אין נתונים לטווח הזה"); return; } msg.style.display = 'none';
   const intr = ivIntra(iv), off = -new Date().getTimezoneOffset()*60, c = makeChart(el, false); rowCharts.set(el, c); MiniEMA.setPrefix(el, prefixCloses(it,R,iv));
   c.applyOptions({timeScale:{timeVisible:intr, secondsVisible:false}, localization:{locale:I18n.locale, priceFormatter:v=>Math.abs(v)>=10000 ? v.toLocaleString('en-US',{maximumFractionDigits:0}) : v.toFixed(Math.abs(v)<10 ? 3 : 2)}});
@@ -6131,6 +6159,24 @@ function stockFinanceButtonHtml(sym){return `<div class="btn-row stock-finance-r
 function instReturnChoiceHtml(it){if(!it.sec||israelIndexMeta(it.sym))return '';const en=I18n.language==='en';return `<div id="isReturnChoice" style="margin:10px 0;padding:12px;border:1px solid var(--border);border-radius:14px;background:var(--bg-fff)"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b>${en?'Return measure':'מדידת תשואה'}</b></div><div class="seg sm" style="display:flex" role="group" aria-label="${en?'Return measure':'מדידת תשואה'}"><button type="button" data-return-mode="price" class="on" aria-pressed="true" style="flex:1">${en?'Price only':'מחיר בלבד'}</button><button type="button" data-return-mode="total" aria-pressed="false" style="flex:1" dir="ltr">Total Return</button></div><div id="isReturnNote" style="display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.8rem;line-height:1.5;margin-top:8px"><button type="button" id="isReturnInfo" aria-expanded="false" aria-controls="isReturnExplanation" aria-label="${en?'Return availability explanation':'הסבר על זמינות תשואה כוללת'}" style="border:1px solid var(--muted);border-radius:50%;width:20px;height:20px;min-width:20px;padding:0;background:transparent;color:var(--muted);font-size:13px">i</button><span id="isReturnStatus"></span></div><div id="isReturnExplanation" hidden style="margin-top:8px;padding:10px;border:1px solid var(--border);border-radius:10px;color:var(--muted);font-size:.8rem;line-height:1.5"></div></div>`;}
 function instReturnChoiceSync(){const S=instSheet,root=$('isReturnChoice');if(!S||!root)return;const en=I18n.language==='en',total=S.returnMode==='total';root.querySelectorAll('[data-return-mode]').forEach(b=>{const on=b.dataset.returnMode===(total?'total':'price');b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});$('isReturnStatus').textContent=total?(en?'No verified total-return data for this range':'אין נתוני תשואה כוללת מאומתים לטווח הזה'):(en?'Split-adjusted price only, excluding distributions':'מחיר בלבד: התאמת ספליטים, בלי להוסיף חלוקות');$('isReturnExplanation').textContent=total?(en?'Total Return is not available yet for this range: distribution data and calculation method have not been verified. No estimated total return is shown. Price candles remain unchanged.':'Total Return אינו זמין עדיין לטווח הזה: נתוני החלוקות ושיטת החישוב טרם אומתו. לא מוצגת תשואה כוללת משוערת. נרות המחיר נשארים ללא שינוי.'):(en?'This is the existing approximate price-return calculation, excluding distributions. Existing data checks still apply. Price candles remain unchanged.':'זהו חישוב תשואת המחיר הקיים בקירוב, ללא הוספת חלוקות. בדיקות הנתונים הקיימות נשמרות. נרות המחיר נשארים ללא שינוי.');if(total){$('isC').textContent=en?'No verified total return':'אין תשואה כוללת מאומתת';$('isC').className='num muted';$('isC').style.fontSize='.8rem';const row=$('isStats')?.children[1];if(row){row.children[0].textContent=en?'Total Return':'תשואה כוללת';row.children[1].textContent='—';}}else $('isC').style.removeProperty('font-size');}
 
+
+function instHeldPosHtml(it){
+  const S=computeAll(), p=S.positions.find(x=>x.sym===it.sym)||S.closed.find(x=>x.sym===it.sym);
+  if(!p) return '';
+  const cur=p.cur, short=p.qty<0, open=Math.abs(p.qty)>1e-9, sym=p.sym;
+  const en=I18n.language==='en';
+  return `<div class="is-held-pos" id="isHeldPos">
+    <div class="pc-sec"><h4>${en?'Position':'פוזיציה'}</h4></div>
+    <div class="kv" id="posKv">${posKvHtml(p)}</div>
+    <div class="note" id="posInfo">${posInfoHtml(p)}</div>
+    <div id="posSplitSug">${splitSugHtml(sym)}</div>
+    <div class="btn-row" style="margin-top:8px"><button class="btn btn-light" data-pact="manual">✏️ ${en?'Manual price':'מחיר ידני'}${num(state.manual[sym])!=null?I18n.p("ui-0938"," (פעיל)"):''}</button><button class="btn btn-light" data-pact="split">✂️ ${en?'Split / consolidation':'פיצול / איחוד'}</button>
+      ${!open ? (isHiddenClosed(sym) ? (en?'<button class="btn btn-light" data-pact="unhide">↩️ Restore to list</button>':'<button class="btn btn-light" data-pact="unhide">↩️ החזרה לרשימה</button>') : (en?'<button class="btn btn-light" data-pact="hide">Remove from list</button>':'<button class="btn btn-light" data-pact="hide">הסר מהרשימה</button>')) : ''}</div>
+    <div class="btn-row" style="margin-top:8px"><button class="btn btn-danger" data-pact="remove">🗑️ ${en?'Remove completely':'הסר לגמרי'}</button></div>
+    <div id="posLots">${lotsHtml(sym, cur)}</div>
+    <div class="sym-tx"><h4>${en?'Your transactions in <span class="ltr">':'העסקאות שלך ב-<span class="ltr">'}${esc(sym)}</span> <small class="muted" style="font-weight:500">${en?'(tap to edit or delete)':'(לחיצה לעריכה או מחיקה)'}</small></h4><div id="symTx">${symTxHtml(sym)}</div></div>
+  </div>`;
+}
 function instSheetHtml(it){ const held = it.sec && computeAll().positions.some(p=>p.sym===it.sym);
   return `<h3><span>${it.sec ? logoHtml(it.sym, true) : it.fl ? `<span class="fxfl">${it.fl}</span>` : ''}<span>${esc(israelIndexMeta(it.sym)?it.n:it.sec ? it.sym : it.n)}${I18n.p("ui-0622","</span></span><button class=\"x\" data-close aria-label=\"סגירה\">✕</button></h3>\n    <div class=\"muted\" style=\"margin:-8px 0 8px;font-size:.85rem\">")}<div style="position:relative">${esc(it.sec ? it.n : it.fileSrc ? I18n.p("ui-0618","Yahoo Finance · ללא גרף") : it.s)}${it.sec&&!israelIndexMeta(it.sym) ? '' : '<span id="isAsof"></span>'}${companyCapHtml(it,iq(it))}</div></div>
     <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><div class="ishd"><b id="isV" class="num" style="font-size:1.5rem"></b><b id="isC" class="num"></b><span id="isXP" class="isx"></span><span id="isXC" class="isx"></span></div>${it.y ? '' : styleSegHtml('isStyle', 'candle')}</div>
@@ -6141,7 +6187,7 @@ function instSheetHtml(it){ const held = it.sec && computeAll().positions.some(p
     ${it.sec ? wlAddHtml(it.sym, it.n, it.type, it.cur) : it.fx ? wlAddHtml(it.sym, it.n, 'fx', '') : ''}
     ${it.stock ? stockFinanceButtonHtml(it.sym) : ''}
     ${held ? `${I18n.p("ui-0620","<div class=\"btn-row\" style=\"margin-top:8px\"><button class=\"btn btn-light\" id=\"isPos\">💼 פתיחת הפוזיציה בתיק</button></div>")}` : ''}
-    ${it.stock ? I18n.p("ui-0621","<div class=\"note\">מניות ותעודות סל בארה״ב: מסחר רגיל בלבד (09:30–16:00 ניו יורק).</div>") : ''}`; }
+    ${it.stock ? I18n.p("ui-0621","<div class=\"note\">מניות ותעודות סל בארה״ב: מסחר רגיל בלבד (09:30–16:00 ניו יורק).</div>") : ''}${held ? instHeldPosHtml(it) : ''}`; }
 
 // ---- v102: 'פרטים' – Webull-style key stats (3 columns, label above value). Only CNBC data the app already requests (+ 3M avg volume from the CNBC daily bars); '--' when missing ----
 const DET_KEY = 'portfolioTracker.detOpen.v1'; let detOpen = localStorage.getItem(DET_KEY)!=='0';
@@ -6347,6 +6393,7 @@ async function drawInstChart(){ const S = instSheet; if(!S) return; const it = S
     data = pts.map(p=>({time:Math.floor(p[0]/1000) + (intr ? off : 0), value:p[1]})).filter(d=>!seen.has(d.time) && seen.add(d.time)); }
   s.setData(data); ChartTools.tradeMarkers(s,it.sym,S.iv);ChartTools.context(el,it,S.range,S.iv,cnd?'candle':'line');ChartTools.volume(el,ChartTools.barRows(instCache[instKey(it,S.range,S.iv)]?.pts||[],'intraday',intr?off:0),'CNBC'); S.series = s; S.off = intr ? off : 0; S.lastT = data[data.length-1].time;
   const q = iq(it); if(S.range==='1D' && q && q.prev) s.createPriceLine({price:q.prev, color:'#94a3b8', lineWidth:1, lineStyle:2, axisLabelVisible:false, title:I18n.p("ux-0579","סגירה")});
+  { const P = computeAll().positions.find(x=>x.sym===it.sym); if(P && Math.abs(P.qty)>1e-9 && P.avg) s.createPriceLine({price:convertCur(P.avg, P.cur, it.cur||P.cur), color:'#f59e0b', lineWidth:1, lineStyle:2, axisLabelVisible:!hidden(), title:P.qty<0?I18n.p("ux-0611","מחיר שורט"):I18n.p("ux-0612","עלות")}); }
   posChart.timeScale().fitContent(); }
 function openInstSheet(it, range){ openSheet(instSheetHtml(it)); instSheet = {it, range:israelIndexMeta(it.sym)?(range||'1M'):'1D', style:'candle', seq:0}; if(it.sec&&!israelIndexMeta(it.sym)&&it.type!=='crypto') loadAbout(it.sym); if(it.sec&&!israelIndexMeta(it.sym)) obMount(it.sym);   // Non-index opens retain daily+candles; Israeli search opens verified daily-history month. v175: the order-book mount had been swallowed by this comment since v172
   // v84: buy / sell straight from any instrument screen (search, watchlist, market, news, reports) – pre-filled symbol, currency and live price
@@ -6358,6 +6405,25 @@ function openInstSheet(it, range){ openSheet(instSheetHtml(it)); instSheet = {it
   const pb = $('isPos'); if(pb) pb.onclick = ()=>openPosition(it.sym);
   $('isIv').addEventListener('click', e=>{ const b = e.target.closest('button[data-iv]'); if(!b || !instSheet) return; ivSet(instSheet.range, b.dataset.iv); drawInstChart(); });
   const sb = $('isStyle'); if(sb) sb.addEventListener('click', e=>{ const b = e.target.closest('button[data-v]'); if(!b || !instSheet) return; instSheet.style = b.dataset.v; drawInstChart(); });
+  const heldP = it.sec && (computeAll().positions.find(p=>p.sym===it.sym) || computeAll().closed.find(p=>p.sym===it.sym));
+  if(heldP){
+    sheetSym = it.sym; sheetPrice = heldP.price;
+    const cur = heldP.cur;
+    $('sheetBody').querySelectorAll('[data-pact]').forEach(b=>b.onclick = ()=>{
+      const act = b.dataset.pact, S = computeAll(), p = S.positions.find(x=>x.sym===it.sym) || S.closed.find(x=>x.sym===it.sym);
+      if(act==='manual'){
+        const v = prompt(`${I18n.p("ui-0951","מחיר נוכחי ידני ל-")}${it.sym} (${cur==='USD'?I18n.p("ui-0949","בדולר"):cur==='ILS'?I18n.p("ui-0950","בשקלים"):esc(cur)}${I18n.p("ui-0952","). השאירו ריק לחזרה למחיר אוטומטי:")}`, state.manual[it.sym]??'');
+        if(v===null) return; if(v.trim()===''){delete state.manual[it.sym];if(state.manualCurrency)delete state.manualCurrency[it.sym]}else { const n = num(v); if(n==null||n<0) return toast(I18n.p("ui-0953","מחיר לא תקין")); state.manual[it.sym]=n;(state.manualCurrency||(state.manualCurrency={}))[it.sym]=cur; }
+        save(); renderAll(); openInstSheet(it, instSheet&&instSheet.range); return;
+      }
+      if(act==='hide'){ if(hideClosed(it.sym)) closeSheet(); return; }
+      if(act==='remove') return removeFlow(it.sym);
+      if(act==='unhide'){ unhideClosed(it.sym); openInstSheet(it, instSheet&&instSheet.range); return; }
+      if(act==='split') return openTxForm('split', {symbol:it.sym}, null, it.sym);
+    });
+    $('symTx')&&$('symTx').addEventListener('click', e=>{ const b = e.target.closest('[data-tx]'); if(b) openTxForm(null, null, b.dataset.tx, it.sym); });
+    $('posSplitSug')&&$('posSplitSug').addEventListener('click', splitSugClick);
+  }
   drawInstChart(); }
 
 // ---- v66: "add to watchlist" in every instrument / position sheet – pick one of the existing lists (✓ = already there) ----
@@ -8862,7 +8928,7 @@ $('posList').addEventListener('click', e=>{ if(e.target.closest('.ct-expand')) r
     const rb = e.target.closest('.pc-ch button'); if(rb){ const box = rb.closest('.pc-ch'), g = rb.parentElement.dataset;
       if('rcr' in g) rowRange[sym] = rb.dataset.v; else if('rci' in g) ivSet(rowRange[sym] || '1D', rb.dataset.v); else if('rcs' in g) rowStyle[sym] = rb.dataset.v; drawRowChart(box); return; }
     const a = e.target.closest('[data-cact]'); if(!a) return;
-    if(a.dataset.cact==='open') return openPosition(sym);
+    if(a.dataset.cact==='open'){ const a0=assetOf(sym)||{}; return openInstSheet(secInst({sym, type:a0.type||'stock', currency:a0.currency}), '1D'); }
     const S = computeAll(), p = S.positions.find(x=>x.sym===sym); if(!p) return;
     return openTxForm(a.dataset.cact, {symbol:sym, currency:p.cur, assetType:p.asset.type, date:today(), ...(p.price!=null ? {price: p.price<10 ? Math.round(p.price*10000)/10000 : Math.round(p.price*100)/100} : {}), ...(a.dataset.cact==='sell' && p.qty>0 ? {qty:p.qty} : {})}, null, sym); } const c = e.target.closest('.pcard'); if(c) openPosition(c.dataset.sym); });
 $('txList').addEventListener('click', e=>{ const b = e.target.closest('[data-tx]'); if(b) openTxForm(null, null, b.dataset.tx); });
@@ -8873,7 +8939,7 @@ applyTheme(false);
 setTimeout(()=>spkRun().catch(()=>{}), 1500);
 if($('heatTgl')) $('heatTgl').addEventListener('click', e=>{ e.stopPropagation(); try{ localStorage.setItem(HEAT_KEY, heatOpen() ? '0' : '1'); }catch(_){} heatKey = ''; renderHeat(computeAll()); });
 if($('heatHead')) $('heatHead').addEventListener('click', e=>{ if(!heatOpen() && !e.target.closest('#heatTgl')) $('heatTgl').click(); });
-$('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hsym]'); if(t) openPosition(t.dataset.hsym); });
+$('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hsym]'); if(t){ const sym = t.dataset.hsym, a0 = assetOf(sym)||{}; openInstSheet(secInst({sym, type:a0.type||'stock', currency:a0.currency}), '1D'); } });
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // PWA: manifest + service worker only when served over http(s); as a plain file:// page everything else still works
@@ -9455,7 +9521,7 @@ function alReveal(){ try{ const f = alFocus; if(!f) return;
 }catch(e){ console.warn('alReveal', e); } }
 function alGoto(kind, sym, key){
   try{ alClearPins(); }catch(_){}
-  if(kind==='px' || (!kind && sym)){ alFocus = null; try{ const S = computeAll(); if(S.positions.some(p=>p.sym===sym) || S.closed.some(p=>p.sym===sym)){ if(ui.tab==='settings') setTab('portfolio'); openPosition(sym); return; } }catch(e){} setTab('watch'); return; }
+  if(kind==='px' || (!kind && sym)){ alFocus = null; try{ const S = computeAll(); if(S.positions.some(p=>p.sym===sym) || S.closed.some(p=>p.sym===sym)){ if(ui.tab==='settings') setTab('portfolio'); const a0 = assetOf(sym)||{}; openInstSheet(secInst({sym, type:a0.type||'stock', currency:a0.currency}), '1D'); return; } }catch(e){} setTab('watch'); return; }
   if(key && (kind==='news' || kind==='rep')){ alFocus = {kind:kind==='rep'?'rep':'news', key:String(key), sym:sym||'', applied:false, done:false, miss:false, newsMark:alNewsTick, repMark:alRepTick, at:0}; alDeep = true; try{ if($('sheet').classList.contains('open')) closeSheet(); }catch(e){} }
   else alFocus = null;
   if(kind==='rep'){ finTab='rep'; try{ sessionStorage.setItem('portfolioTracker.finTab','rep'); }catch(_){} repEnter=true; if(ui.tab==='fin'){ applyFinTab(); loadNt('rep'); } else setTab('fin'); return; }
