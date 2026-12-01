@@ -252,7 +252,7 @@ function build(a, r) {
       return fit(em, P, parts.join(' ')); }
     case 'guidance': return fit(d.dir > 0 ? EMOJI.guide_up : EMOJI.guide_down, P, first(c));
     case 'preannounce': return fit(EMOJI.guide_down, P, first(c));
-    case 'fda_approve': { const m = c.match(/FDA (?:אישר את|אישרה את) ([^;,]+?)(?: לטיפול| לדימות| בגישה| להפחתת| ל-|;|,|$)/) || c.match(/אישור FDA(?: 510\(k\))? ל-?([^;,]+?)(?: לדימות| להפחתת| לסגירת|;|,|$)/); return fit(EMOJI.fda_approve, P, m ? `אישור FDA ל-${trunc(m[1].trim().replace(/^(מכשור|התקן|מכשיר|פלטפורמת|קטטר|מוצר|תרופה|מערכת) /, '').replace(/^ה-?(?=[A-Z])/, ''), 30)}` : first(c)); }
+    case 'fda_approve': { const m = c.match(/FDA (?:אישר את|אישרה את) ([^;,]+?)(?: לטיפול| לדימות| בגישה| להפחתת| ל-|;|,|$)/) || c.match(/אישור FDA(?: 510\(k\))? ל-?([^;,]+?)(?: לדימות| להפחתת| לסגירת|;|,|$)/); return fit(EMOJI.fda_approve, P, m ? `אישור FDA ל-${trunc(m[1].trim().replace(/^(מכשור|התקן|מכשיר|פלטפורמת|קטטר|מוצר|תרופה|מערכת) /, '').replace(/^ה-?(?=[A-Z])/, '').replace(/^ה(?=\S)/, ''), 30)}` : first(c)); }
     case 'fda_reject': case 'trial': return fit(r.type === 'trial' ? EMOJI.trial : EMOJI.fda_reject, P, first(c));
     case 'mgmt': { const m = t.match(/([A-Z][\w.'’-]+(?: [A-Z][\w.'’-]+){1,2}) (מונה|ימונה|מונתה|מתפטר|מתפטרת|פורש|פורשת)[^;,]*?(?:ל|-)(מנכ"ל|מנכ״ל|CEO|CFO|COO|סמנכ"ל הכספים|יו"ר|יו״ר)/); if (m) return fit(EMOJI.mgmt, P, `${m[1]} ${m[2]} ל${m[3].replace(/^CEO$/, '-CEO').replace(/^CFO$/, '-CFO').replace(/^COO$/, '-COO')}`.replace('ל-', 'ל-')); return fit(EMOJI.mgmt, P, first(c)); }
     case 'cb': return fit(EMOJI.cb, P, first(c));
@@ -267,6 +267,47 @@ function build(a, r) {
     case 'layoffs': return fit(EMOJI.layoffs, P, first(c)); case 'buyback': return fit(EMOJI.buyback, P, first(c)); case 'dividend_cut': case 'dividend_hike': return fit(EMOJI.dividend, P, first(c));
     default: return fit(EMOJI.default, P, first(c));
   }
+}
+
+// ---------- volume controls (Part A review v1: daily budget, night bar, same-story window) ----------
+// Notification-only: the day count, (ticker,type) last-push times and the overnight hold list live
+// in a small local state file (push-news.cjs). Never news.json, never the feed, no portfolio data.
+const TMAX_WEEKDAY = 28, TMAX_WEEKEND = 30;                  // dynamic-floor ceilings
+const FLOOR_MIN_WEEKDAY = 12, FLOOR_MIN_WEEKEND = 14;        // dynamic-floor bottoms (a thin day still delivers its best)
+const TARGET_WEEKDAY = 140, TARGET_WEEKEND = 40;             // daily targets
+const CAP_WEEKDAY = 160, CAP_WEEKEND = 55;                   // hard caps: a full stop, no bypass
+const PACE_K = 0.4;                                          // floor rise per item ahead of pace (v2 formula)
+const DAY_START_MIN = 7 * 60, DAY_END_MIN = 23 * 60;         // publishing day, Israel time (night = 23:00-07:00)
+const NIGHT_BUMP = 4;                                        // night bar = max(T, T0 + 4)
+const NIGHT_RELEASE_MAX = 12;                                 // held items released from 07:00, one by one
+const STORY_WINDOW_MS = 6 * 3600e3;                          // one push per (primary ticker + tight type) per 6h
+const TIGHT_TYPES = new Set(['earnings', 'guidance', 'preannounce', 'ma', 'fda_approve', 'fda_reject', 'trial', 'mgmt', 'halt', 'bankruptcy', 'recall', 'incident', 'short_report', 'move', 'cb', 'legal', 'tariff', 'opec', 'geo_hard', 'buyback', 'dividend_cut', 'dividend_hike', 'layoffs', 'big_contract', 'split', 'index_add', 'ipo']);
+
+function ilParts(now) {
+  const d = now || new Date();
+  const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(d);
+  const hm = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jerusalem', hour: '2-digit', minute: '2-digit', hour12: false }).format(d);
+  const parts = hm.split(':'); const h = +parts[0] % 24, m = +parts[1] || 0;
+  const wd = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Jerusalem', weekday: 'short' }).format(d);
+  return { day, minutes: h * 60 + m, weekend: wd === 'Sat' || wd === 'Sun' };
+}
+const isNightIL = (minutes) => minutes >= DAY_END_MIN || minutes < DAY_START_MIN;
+function targetsFor(weekend) {
+  return weekend
+    ? { t0: FLOOR_WEEKEND, tmin: FLOOR_MIN_WEEKEND, tmax: TMAX_WEEKEND, target: TARGET_WEEKEND, cap: CAP_WEEKEND }
+    : { t0: FLOOR_WEEKDAY, tmin: FLOOR_MIN_WEEKDAY, tmax: TMAX_WEEKDAY, target: TARGET_WEEKDAY, cap: CAP_WEEKDAY };
+}
+// Expected count by this minute of the publishing day (linear 07:00 -> 23:00 Israel).
+function expectedByNow(minutes, weekend) {
+  const f = Math.min(1, Math.max(0, (minutes - DAY_START_MIN) / (DAY_END_MIN - DAY_START_MIN)));
+  return targetsFor(weekend).target * f;
+}
+// Dynamic floor (v2): T = clamp(T0 + 0.4 x (sent - expectedByNow), floor, ceiling). Ahead of pace the
+// bar rises toward Tmax; behind, it sinks so a quiet afternoon still delivers the best remaining items.
+function dynamicFloor(sentToday, now) {
+  const p = ilParts(now), t = targetsFor(p.weekend);
+  const x = t.t0 + PACE_K * (sentToday - expectedByNow(p.minutes, p.weekend));
+  return Math.max(t.tmin, Math.min(t.tmax, x));
 }
 
 // ---------- eligibility (Part A: temporary fixed floor until the Worker budget is approved) ----------
@@ -288,5 +329,9 @@ module.exports = {
   score, build, detect, staleDays, amounts,
   toScorerArticle, tickersOf, isLate, isFollowUp, loadRank,
   pushable, floorFor, isWeekendIL,
+  ilParts, isNightIL, targetsFor, expectedByNow, dynamicFloor,
   FLOOR_WEEKDAY, FLOOR_WEEKEND, DUP_BYPASS, MAXLEN,
+  TMAX_WEEKDAY, TMAX_WEEKEND, FLOOR_MIN_WEEKDAY, FLOOR_MIN_WEEKEND,
+  TARGET_WEEKDAY, TARGET_WEEKEND, CAP_WEEKDAY, CAP_WEEKEND,
+  PACE_K, DAY_START_MIN, DAY_END_MIN, NIGHT_BUMP, NIGHT_RELEASE_MAX, STORY_WINDOW_MS, TIGHT_TYPES,
 };

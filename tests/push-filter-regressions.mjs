@@ -1,6 +1,9 @@
 // ST-PUSH-FILTER regressions: feed safety (news.json count + content unchanged, scorer failure
-// never a feed problem) and scoring behavior spot checks. Synthetic fixtures only. No network,
-// no secrets, no portfolio data. Nothing here rewrites any repo fixture.
+// never a feed problem and never a push-everything problem), scoring behavior spot checks, and
+// the review-v1 volume controls (budget / hard cap, night hold+release, 6h same-story window).
+// Synthetic fixtures only. No network, no secrets, no portfolio data. Nothing here rewrites any
+// repo fixture; the only file written is the throwaway PUSH_STATE_FILE in os.tmpdir().
+process.env.PUSH_STATE_FILE = (process.env.TMPDIR || '/tmp') + '/pushfilter-state-' + process.pid + '.json';
 import { createRequire } from 'module';
 import fs from 'fs';
 import os from 'os';
@@ -31,7 +34,8 @@ const FIXTURE = [
   { 'מזהה': 'n-8', category: 'company', symbols: ['TEVA'], 'תאריך': '2026-12-01', 'הועלה': '2026-12-01 18:08', 'כותרת': 'עדכון ל-n-1234 | טבע (TEVA): FDA אישר את התרופה החדשה לטיפול במיגרנה', 'מקורות': [{ label: 'FDA' }] },
 ];
 const RANK = ps.loadRank(path.join(ROOT, 'mcap-rank.json'));
-const MON = new Date('2026-11-30T12:00:00Z'); // Monday, Israel weekday
+const MON = new Date('2026-11-30T12:00:00Z');   // Monday 14:00 Israel (weekday, inside the publishing day)
+const st = (day, over = {}) => Object.assign(pn.freshState(day), over);
 
 // --- 4.1 feed safety: news.json count and content are unchanged ---
 {
@@ -42,7 +46,7 @@ const MON = new Date('2026-11-30T12:00:00Z'); // Monday, Israel weekday
   const articles = JSON.parse(beforeBytes);
   const snapshot = JSON.stringify(articles);
 
-  const r = pn.scoreNewsForPush(articles, { rank: RANK, now: MON });
+  const r = pn.scoreNewsForPush(articles, { rank: RANK, now: MON, state: st('2026-11-30') });
   const afterBytes = fs.readFileSync(file, 'utf8');
   ok('4.1: fixture file byte-identical after the scoring pass', afterBytes === beforeBytes);
   ok('4.1: article array deep-equal after the pass (count + content)',
@@ -52,31 +56,36 @@ const MON = new Date('2026-11-30T12:00:00Z'); // Monday, Israel weekday
   ok('4.1: intent payload carries score fields on COPIES only',
     r.news.some((x) => typeof x.score === 'number' && typeof x.push_title === 'string')
     && r.news.every((x) => !FIXTURE.includes(x)));
-  ok('4.1: push-news.cjs never writes or renames news.json (static source check)',
-    !/(writeFile|writeFileSync|appendFile|appendFileSync|rename|renameSync|unlink|rm|rmSync|truncate)\s*\(/.test(read('scripts/push-news.cjs')));
+  const src = read('scripts/push-news.cjs');
+  const writes = src.match(/fs\.writeFileSync\(\s*[^,)]*/g) || [];
+  ok('4.1: the only file the wiring ever writes is the notification STATE_FILE (static source check)',
+    writes.length > 0 && writes.every((w) => /fs\.writeFileSync\(\s*STATE_FILE$/.test(w)), JSON.stringify(writes));
+  ok('4.1: no other file-mutation calls in push-news.cjs (static source check)',
+    !/fs\.(appendFileSync|appendFile|renameSync|rename|unlinkSync|unlink|rmSync|rm|truncateSync|truncate|writeFile)\s*\(/.test(src));
   ok('4.1: push-score.cjs has no write calls at all (static source check)',
-    !/(writeFile|writeFileSync|appendFile|appendFileSync|rename|renameSync|unlink|rm|rmSync|truncate)\s*\(/.test(read('scripts/push-score.cjs')));
+    !/(writeFile|writeFileSync|appendFile|appendFileSync|rename|renameSync|unlink|rm|rmSync|truncate|mkdir)\s*\(/.test(read('scripts/push-score.cjs')));
   fs.rmSync(dir, { recursive: true, force: true });
 }
 
-// --- 4.2 scorer failure does not affect the feed ---
-{
+// --- 4.2 scorer failure: skip that push, never the feed, never the process (review v1 inversion) ---
+for (const withState of [false, true]) {
+  const tag = withState ? ' (with volume state)' : ' (fixed-floor fallback)';
   const articles = JSON.parse(JSON.stringify(FIXTURE));
   const snapshot = JSON.stringify(articles);
   const boom = new Error('synthetic scorer explosion');
+  const mk = (fn) => ({ rank: RANK, now: MON, _score: fn, warn: () => {}, ...(withState ? { state: st('2026-11-30') } : {}) });
   let calls = 0;
   const throwOne = (sa, ctx) => { calls++; if (calls === 3) throw boom; return ps.score(sa, ctx); };
-  const r1 = pn.scoreNewsForPush(articles, { rank: RANK, now: MON, _score: throwOne, warn: () => {} });
-  ok('4.2: one scorer throw does not throw out of the pass', r1.errors === 1);
-  ok('4.2: the failed item is still sent (unscored fallback), others continue',
-    r1.news.length > 0 && r1.news.some((x) => x['מזהה'] === 'n-3' && !('score' in x))
-    && r1.news.some((x) => typeof x.score === 'number'));
-  ok('4.2: records unchanged after a scorer failure', JSON.stringify(articles) === snapshot);
-  const r2 = pn.scoreNewsForPush(articles, { rank: RANK, now: MON, _score: () => { throw boom; }, warn: () => {} });
-  ok('4.2: scorer throwing on EVERY item still yields all items unscored, none removed or retitled',
-    r2.errors === FIXTURE.length && r2.news.length === FIXTURE.length
-    && r2.news.every((x, i) => x['מזהה'] === FIXTURE[i]['מזהה'] && x['כותרת'] === FIXTURE[i]['כותרת'] && !('score' in x)));
-  ok('4.2: records unchanged when the scorer always throws', JSON.stringify(articles) === snapshot);
+  const r1 = pn.scoreNewsForPush(articles, mk(throwOne));
+  ok('4.2: one scorer throw does not throw out of the pass' + tag, r1.errors === 1);
+  ok('4.2: the failed item is SKIPPED (not sent unscored), others continue' + tag,
+    r1.news.length > 0 && !r1.news.some((x) => x['מזהה'] === 'n-3')
+    && r1.news.some((x) => typeof x.score === 'number'), JSON.stringify(r1.news.map((x) => x['מזהה'])));
+  ok('4.2: records unchanged after a scorer failure' + tag, JSON.stringify(articles) === snapshot);
+  const r2 = pn.scoreNewsForPush(articles, mk(() => { throw boom; }));
+  ok('4.2: scorer throwing on EVERY item sends NONE (no fail-open restore), pass completes' + tag,
+    r2.errors === FIXTURE.length && r2.news.length === 0);
+  ok('4.2: records unchanged when the scorer always throws' + tag, JSON.stringify(articles) === snapshot);
 }
 
 // --- 4.3 scoring behavior ---
@@ -118,16 +127,125 @@ const MON = new Date('2026-11-30T12:00:00Z'); // Monday, Israel weekday
   ok('4.3: the "פורסם באיחור |" prefix is stripped from the push title', !/פורסם באיחור/.test(tLate), tLate);
   const tFup = B(FIXTURE[7]);
   ok('4.3: the "עדכון ל-n-…" prefix is stripped from the push title', !/עדכון ל-n-/.test(tFup), tFup);
+  ok('4.3: FDA title drops the leading ה after ל- (typography review note)', !/ל-ה/.test(tFup) && /ל-תרופה החדשה/.test(tFup), tFup);
   console.log('sample titles:');
   for (const x of titles) console.log('  ' + x.id + ' -> [' + x.t.length + '] ' + x.t);
   console.log('  beat -> ' + tBeat);
   console.log('  nobeat -> ' + tNoBeat);
 
   // floor by day
-  ok('4.3: fixed floor 13 on a weekday, 15 on a weekend (Part B deferred)',
+  ok('4.3: fixed floor 13 on a weekday, 15 on a weekend (fallback when no usable state)',
     ps.floorFor(new Date('2026-11-30T12:00:00Z')) === 13 && ps.floorFor(new Date('2026-11-28T12:00:00Z')) === 15);
-  ok('4.3: weekday eligibility uses the floor (12 is in on Monday only below 13? no: 12 is out)',
+  ok('4.3: weekday eligibility uses the floor (12 is out, 13 is in)',
     !ps.pushable({ score: 12, type: 'other' }, {}, MON) && ps.pushable({ score: 13, type: 'other' }, {}, MON));
+}
+
+// --- 4.4 volume controls (review v1): dynamic floor, hard cap, night hold/release, 6h window ---
+{
+  const eligible = (id, sym = 'CRWD') => ({ 'מזהה': id, category: 'company', symbols: [sym], 'תאריך': '2026-11-30', 'הועלה': '2026-11-30 14:00', 'כותרת': 'CrowdStrike (CRWD): רוכשת את Zscaler ב-$43.9B בעסקת ענק', 'מקורות': [{ label: 'Reuters' }] });   // ma, score >= 40
+  const stub = (score, type) => () => ({ score, type, why: 'stub', d: { dir: 0, size: 0 } });
+
+  // dynamic floor: rises toward Tmax as the day's count climbs ahead of pace
+  ok('4.4: floor sits at the bottom (12) when the day is behind pace', ps.dynamicFloor(0, MON) === 12, String(ps.dynamicFloor(0, MON)));
+  ok('4.4: floor reaches Tmax (28) well ahead of pace', ps.dynamicFloor(140, MON) === 28, String(ps.dynamicFloor(140, MON)));
+  {
+    const mid = pn.scoreNewsForPush([eligible('v1')], { rank: RANK, now: MON, _score: stub(16, 'other'), warn: () => {}, state: st('2026-11-30') });
+    const high = pn.scoreNewsForPush([eligible('v2')], { rank: RANK, now: MON, _score: stub(16, 'other'), warn: () => {}, state: st('2026-11-30', { count: 140 }) });
+    ok('4.4: a score-16 item passes early in the day but not once the count is far ahead of pace',
+      mid.news.length === 1 && high.news.length === 0 && high.omitted === 1);
+  }
+
+  // hard cap: a full stop
+  {
+    const s1 = st('2026-11-30', { count: 159 });
+    const r = pn.scoreNewsForPush([eligible('c1', 'AAA'), eligible('c2', 'BBB'), eligible('c3', 'CCC')], { rank: RANK, now: MON, warn: () => {}, state: s1 });
+    ok('4.4: the day count stops at the hard cap (1 more in, the rest capped)', r.news.length === 1 && r.capped === 2 && s1.count === 160, JSON.stringify({ n: r.news.length, capped: r.capped, count: s1.count }));
+    const r2 = pn.scoreNewsForPush([eligible('c4', 'DDD')], { rank: RANK, now: MON, warn: () => {}, state: st('2026-11-30', { count: 160 }) });
+    ok('4.4: nothing new is sent once the cap is reached', r2.news.length === 0 && r2.capped === 1);
+  }
+
+  // 6h same-story window, tight types only
+  {
+    const t0 = MON.getTime();
+    const at = (h) => new Date(t0 + h * 3600e3);
+    const earn50 = stub(50, 'earnings');
+    const s = st('2026-11-30');
+    const a = (id) => ({ 'מזהה': id, category: 'company', symbols: ['ABC'], 'תאריך': '2026-11-30', 'הועלה': '2026-11-30 14:00', 'כותרת': 'ABC: תוצאות רבעון 3 - הכנסות 1.2 מיליארד דולר', 'מקורות': [{ label: 'x' }] });
+    const r1 = pn.scoreNewsForPush([a('w1')], { rank: RANK, now: at(0), _score: earn50, warn: () => {}, state: s });
+    const r2 = pn.scoreNewsForPush([a('w2')], { rank: RANK, now: at(3), _score: earn50, warn: () => {}, state: s });
+    ok('4.4: second tight-type story on the same ticker within 6h is folded', r1.news.length === 1 && r2.news.length === 0 && r2.folded === 1);
+    const r3 = pn.scoreNewsForPush([a('w3')], { rank: RANK, now: at(7), _score: earn50, warn: () => {}, state: s });
+    ok('4.4: the same (ticker,type) pushes again after 6h', r3.news.length === 1 && r3.folded === 0);
+    const s2 = st('2026-11-30');
+    pn.scoreNewsForPush([a('w4')], { rank: RANK, now: at(0), _score: earn50, warn: () => {}, state: s2 });
+    const r4 = pn.scoreNewsForPush([a('w5')], { rank: RANK, now: at(1), _score: stub(80, 'earnings'), warn: () => {}, state: s2 });
+    ok('4.4: a score >= 80 follow-up bypasses the 6h window', r4.news.length === 1 && r4.folded === 0);
+    const s3 = st('2026-11-30');
+    const o = (id) => ({ 'מזהה': id, category: 'company', symbols: ['F'], 'תאריך': '2026-11-30', 'הועלה': '2026-11-30 14:00', 'כותרת': 'Ford (F): לפי דיווח, תפסיק את ייצור הרכב במפעל קלן עד אמצע 2028; כ-2,500 משרות', 'מקורות': [{ label: 'x' }] });
+    const r5 = pn.scoreNewsForPush([o('w6'), o('w7')], { rank: RANK, now: at(0), _score: stub(30, 'other'), warn: () => {}, state: s3 });
+    ok('4.4: two "other" stories on one ticker are both sent (not collapsed, with state)', r5.news.length === 2 && r5.folded === 0);
+  }
+
+  // night bar + hold + morning release
+  {
+    const NIGHT = new Date('2026-11-30T23:30:00Z');    // Tuesday 01:30 Israel
+    const MORNING = new Date('2026-12-01T05:30:00Z');  // Tuesday 07:30 Israel
+    const s = st('2026-12-01');
+    const articles = [eligible('nt1', 'AAA'), eligible('nt2', 'BBB'), eligible('nt3', 'CCC')];
+    const snapshot = JSON.stringify(articles);
+    const scores = [stub(16, 'other'), stub(85, 'ma'), stub(10, 'other')];
+    let i = 0;
+    const r = pn.scoreNewsForPush(articles, { rank: RANK, now: NIGHT, _score: () => scores[i++](), warn: () => {}, state: s });
+    ok('4.4: at night a below-night-bar item that cleared the day bar is HELD, not pushed',
+      r.held === 1 && s.holds.length === 1 && !r.news.some((x) => x['מזהה'] === 'nt1'), JSON.stringify({ held: r.held, news: r.news.map((x) => x['מזהה']) }));
+    ok('4.4: a score >= 80 still goes out at night; below the day bar is simply omitted',
+      r.news.some((x) => x['מזהה'] === 'nt2') && r.omitted === 1, JSON.stringify(r.news.map((x) => x['מזהה'])));
+    ok('4.4: held/omitted items do not vanish from the feed (records unchanged)', JSON.stringify(articles) === snapshot);
+    const rr = pn.scoreNewsForPush([eligible('nt4', 'DDD')], { rank: RANK, now: MORNING, _score: stub(50, 'other'), warn: () => {}, state: s });
+    ok('4.4: from 07:00 the held item is released as its own push (and counted, never double-counted)',
+      rr.released === 1 && rr.news.some((x) => x['מזהה'] === 'nt1') && rr.news.length === 2 && s.holds.length === 0
+      && s.ids.filter((x) => x === 'nt1').length === 1, JSON.stringify({ released: rr.released, news: rr.news.map((x) => x['מזהה']) }));
+    const sOver = st('2026-12-01', { holds: Array.from({ length: 13 }, (_, k) => ({ id: 'ov' + k, at: 1, payload: { 'מזהה': 'ov' + k } })) });
+    const rOver = pn.scoreNewsForPush([], { rank: RANK, now: MORNING, warn: () => {}, state: sOver });
+    ok('4.4: at most 12 held items are released; the overflow never pushes (feed unchanged)',
+      rOver.released === 12 && rOver.news.length === 12 && sOver.holds.length === 0 && sOver.count === 12);
+  }
+
+  // Israel-midnight rollover: count restarts, ids stay for dedup, holds survive
+  {
+    const s = st('2026-11-30', { count: 100, ids: ['old1'], holds: [{ id: 'h1', at: 1, payload: { 'מזהה': 'h1' } }] });
+    pn.scoreNewsForPush([], { rank: RANK, now: new Date('2026-11-30T22:30:00Z'), warn: () => {}, state: s });   // 00:30 Israel, 1 Dec
+    ok('4.4: Israel-midnight rollover restarts the day count but keeps ids and holds',
+      s.day === '2026-12-01' && s.count === 0 && s.ids.includes('old1') && s.holds.length === 1, JSON.stringify(s));
+  }
+
+  // re-send dedup: an id already counted today is included verbatim (Worker dedupes) but never double-counted
+  {
+    const s = st('2026-11-30');
+    pn.scoreNewsForPush([eligible('d1', 'EEE')], { rank: RANK, now: MON, warn: () => {}, state: s });
+    const c0 = s.count;
+    const r = pn.scoreNewsForPush([eligible('d1', 'EEE')], { rank: RANK, now: MON, warn: () => {}, state: s });
+    ok('4.4: re-sent items keep flowing to the Worker without inflating the day count',
+      r.news.length === 1 && s.count === c0, JSON.stringify({ c0, count: s.count }));
+  }
+
+  // missing / corrupt state file
+  {
+    try { fs.unlinkSync(process.env.PUSH_STATE_FILE); } catch (e) {}
+    const fresh = pn.loadPushState(MON);
+    ok('4.4: a missing state file starts a fresh day', fresh && fresh.day === '2026-11-30' && fresh.count === 0);
+    pn.savePushState(st('2026-11-30', { count: 42 }));
+    const back = pn.loadPushState(MON);
+    ok('4.4: state survives a save/load roundtrip', back && back.count === 42);
+    fs.writeFileSync(process.env.PUSH_STATE_FILE, '{not json');
+    const corrupt = pn.loadPushState(MON);
+    const rawAfter = fs.readFileSync(process.env.PUSH_STATE_FILE, 'utf8');
+    ok('4.4: a corrupt state file falls back (null) and is left untouched', corrupt === null && rawAfter === '{not json');
+    const rFix = pn.scoreNewsForPush(FIXTURE.map((x) => ({ ...x })), { rank: RANK, now: MON, _score: stub(14, 'other'), warn: () => {}, state: null });
+    ok('4.4: fallback sends at the fixed weekday floor (14 >= 13) with no volume state; the follow-up marker still applies',
+      rFix.news.length === FIXTURE.length - 1 && !rFix.news.some((x) => x['מזהה'] === 'n-8'), String(rFix.news.length));
+    try { fs.unlinkSync(process.env.PUSH_STATE_FILE); } catch (e) {}
+  }
 }
 
 console.log(failed ? failed + ' FAILURES' : 'ALL PASS');
