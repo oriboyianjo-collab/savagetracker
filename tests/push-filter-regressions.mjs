@@ -127,7 +127,7 @@ for (const withState of [false, true]) {
   ok('4.3: the "פורסם באיחור |" prefix is stripped from the push title', !/פורסם באיחור/.test(tLate), tLate);
   const tFup = B(FIXTURE[7]);
   ok('4.3: the "עדכון ל-n-…" prefix is stripped from the push title', !/עדכון ל-n-/.test(tFup), tFup);
-  ok('4.3: FDA title drops the leading ה after ל- (typography review note)', !/ל-ה/.test(tFup) && /ל-תרופה החדשה/.test(tFup), tFup);
+  ok('4.3: FDA title attaches ל with no hyphen and no leading ה (typography review notes v1+v2)', !/ל-/.test(tFup) && !/לה/.test(tFup) && /לתרופה החדשה/.test(tFup), tFup);
   console.log('sample titles:');
   for (const x of titles) console.log('  ' + x.id + ' -> [' + x.t.length + '] ' + x.t);
   console.log('  beat -> ' + tBeat);
@@ -155,13 +155,16 @@ for (const withState of [false, true]) {
       mid.news.length === 1 && high.news.length === 0 && high.omitted === 1);
   }
 
-  // hard cap: a full stop
+  // hard cap: a full stop below 80; score >= 80 still goes past it (review v2, same bypass as the 6h window)
   {
     const s1 = st('2026-11-30', { count: 159 });
-    const r = pn.scoreNewsForPush([eligible('c1', 'AAA'), eligible('c2', 'BBB'), eligible('c3', 'CCC')], { rank: RANK, now: MON, warn: () => {}, state: s1 });
+    const r = pn.scoreNewsForPush([eligible('c1', 'AAA'), eligible('c2', 'BBB'), eligible('c3', 'CCC')], { rank: RANK, now: MON, _score: stub(60, 'other'), warn: () => {}, state: s1 });   // 60: above the max dynamic floor (28), below the cap bypass
     ok('4.4: the day count stops at the hard cap (1 more in, the rest capped)', r.news.length === 1 && r.capped === 2 && s1.count === 160, JSON.stringify({ n: r.news.length, capped: r.capped, count: s1.count }));
-    const r2 = pn.scoreNewsForPush([eligible('c4', 'DDD')], { rank: RANK, now: MON, warn: () => {}, state: st('2026-11-30', { count: 160 }) });
-    ok('4.4: nothing new is sent once the cap is reached', r2.news.length === 0 && r2.capped === 1);
+    const r2 = pn.scoreNewsForPush([eligible('c4', 'DDD')], { rank: RANK, now: MON, _score: stub(16, 'other'), warn: () => {}, state: st('2026-11-30', { count: 160 }) });
+    ok('4.4: at the cap a score-16 item is dropped', r2.news.length === 0 && r2.capped === 1);
+    const s3 = st('2026-11-30', { count: 160 });
+    const r3 = pn.scoreNewsForPush([eligible('c5', 'EEE')], { rank: RANK, now: MON, _score: stub(80, 'other'), warn: () => {}, state: s3 });
+    ok('4.4: a score-80 item is sent past the cap and counts (no second cap)', r3.news.length === 1 && r3.capped === 0 && s3.count === 161 && r3.news[0].score === 80, JSON.stringify({ n: r3.news.length, capped: r3.capped, count: s3.count }));
   }
 
   // 6h same-story window, tight types only

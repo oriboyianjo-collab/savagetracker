@@ -252,7 +252,7 @@ function build(a, r) {
       return fit(em, P, parts.join(' ')); }
     case 'guidance': return fit(d.dir > 0 ? EMOJI.guide_up : EMOJI.guide_down, P, first(c));
     case 'preannounce': return fit(EMOJI.guide_down, P, first(c));
-    case 'fda_approve': { const m = c.match(/FDA (?:אישר את|אישרה את) ([^;,]+?)(?: לטיפול| לדימות| בגישה| להפחתת| ל-|;|,|$)/) || c.match(/אישור FDA(?: 510\(k\))? ל-?([^;,]+?)(?: לדימות| להפחתת| לסגירת|;|,|$)/); return fit(EMOJI.fda_approve, P, m ? `אישור FDA ל-${trunc(m[1].trim().replace(/^(מכשור|התקן|מכשיר|פלטפורמת|קטטר|מוצר|תרופה|מערכת) /, '').replace(/^ה-?(?=[A-Z])/, '').replace(/^ה(?=\S)/, ''), 30)}` : first(c)); }
+    case 'fda_approve': { const m = c.match(/FDA (?:אישר את|אישרה את) ([^;,]+?)(?: לטיפול| לדימות| בגישה| להפחתת| ל-|;|,|$)/) || c.match(/אישור FDA(?: 510\(k\))? ל-?([^;,]+?)(?: לדימות| להפחתת| לסגירת|;|,|$)/); if (!m) return fit(EMOJI.fda_approve, P, first(c)); const ph = trunc(m[1].trim().replace(/^(מכשור|התקן|מכשיר|פלטפורמת|קטטר|מוצר|תרופה|מערכת) /, '').replace(/^ה-?(?=[A-Z])/, '').replace(/^ה(?=\S)/, ''), 30); return fit(EMOJI.fda_approve, P, `אישור FDA ל${/^[\u0590-\u05FF]/.test(ph) ? '' : '-'}${ph}`); }
     case 'fda_reject': case 'trial': return fit(r.type === 'trial' ? EMOJI.trial : EMOJI.fda_reject, P, first(c));
     case 'mgmt': { const m = t.match(/([A-Z][\w.'’-]+(?: [A-Z][\w.'’-]+){1,2}) (מונה|ימונה|מונתה|מתפטר|מתפטרת|פורש|פורשת)[^;,]*?(?:ל|-)(מנכ"ל|מנכ״ל|CEO|CFO|COO|סמנכ"ל הכספים|יו"ר|יו״ר)/); if (m) return fit(EMOJI.mgmt, P, `${m[1]} ${m[2]} ל${m[3].replace(/^CEO$/, '-CEO').replace(/^CFO$/, '-CFO').replace(/^COO$/, '-COO')}`.replace('ל-', 'ל-')); return fit(EMOJI.mgmt, P, first(c)); }
     case 'cb': return fit(EMOJI.cb, P, first(c));

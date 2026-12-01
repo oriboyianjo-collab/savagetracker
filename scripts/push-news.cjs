@@ -92,6 +92,8 @@ function scoreNewsForPush(items, opts = {}) {
     if (st.day !== il.day) {   // Israel-midnight rollover: the count restarts, recent ids stay (re-sends must not double-count), holds survive
       st.day = il.day; st.count = 0; st.ids = st.ids.slice(-500); st.story = {};
     }
+    // release fires on the first run after 07:00 Israel, whenever that run happens (there is no 07:00 cron): holds survive
+    // the Israel-midnight rollover above and go out once it is no longer night, counted against the new day, up to 12
     if (!pushScore.isNightIL(il.minutes) && st.holds.length) {   // from 07:00: release up to 12, one by one; the rest never push (they stay in the feed)
       const rel = st.holds.splice(0, pushScore.NIGHT_RELEASE_MAX);
       for (const h of rel) { out.push(h.payload); st.count++; if (h.id) { st.ids.push(h.id); relIds.add(h.id); } }
@@ -124,7 +126,7 @@ function scoreNewsForPush(items, opts = {}) {
     if (item && item.suppress_push === true) { omitted++; continue; }   // read, never write
     if (pushScore.isFollowUp(item || {}) && r.score < pushScore.DUP_BYPASS) { omitted++; continue; }   // one story, one push
     const p = pushScore.targetsFor(il.weekend);
-    if (st.count >= p.cap) { capped++; continue; }                      // hard cap: a full stop
+    if (st.count >= p.cap && r.score < pushScore.DUP_BYPASS) { capped++; continue; }   // hard cap: a full stop below 80; score >= 80 still goes (and counts, so the day may close slightly over the cap)
     const T = pushScore.dynamicFloor(st.count, now);
     if (pushScore.isNightIL(il.minutes) && r.score < pushScore.DUP_BYPASS) {
       const nf = Math.max(T, p.t0 + pushScore.NIGHT_BUMP);              // night bar = max(T, T0 + 4)
