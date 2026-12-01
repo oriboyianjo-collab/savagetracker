@@ -82,6 +82,10 @@ Total Private Construction             1,700,000     1,680,000     1,690,000    
   ok('C: Table 1 SAAR levels parsed', t1 && t1.levels.cur === 2215704 && t1.levels.prev === 2179689 && t1.levels.prev2 === 2207003, JSON.stringify(t1));
   ok('C: קודם from official levels = -1.2%', t1 && format.formatPct(mom(t1.levels.prev, t1.levels.prev2)) === '-1.2%');
   ok('C: Table 1 cur/prev matches the 1.7% headline', t1 && Math.abs(mom(t1.levels.cur, t1.levels.prev) - 1.7) <= 0.15);
+  // pdftotext -layout indents body rows; the parser must still find the official row.
+  const t1i = census.parseConstructionTable1(table.replace(/\nTotal Construction/, '\n   Total Construction'));
+  ok('C: Table 1 parsed with leading whitespace (indented official row)',
+    t1i && t1i.levels.cur === 2215704 && format.formatPct(mom(t1i.levels.prev, t1i.levels.prev2)) === '-1.2%', JSON.stringify(t1i));
   ok('C: sources are census.gov, never FRED',
     /^https:\/\/www\.census\.gov\//.test(census.C30_HTML) && /^https:\/\/www\.census\.gov\//.test(census.C30_PDF) && !/fred/i.test(census.C30_HTML + census.C30_PDF));
   // End-to-end: schedule row from the official listview + headline from the C30 page; PDF unavailable -> קודם empty.
@@ -142,16 +146,34 @@ Total Private Construction             1,700,000     1,680,000     1,690,000    
   const rp = await pmi.ingest(poisoned, { from: '2026-12-01', to: '2026-12-04', lookbackFrom: '2026-12-01' });
   ok('D: a fixture with a PMI figure still writes no figure',
     rp.candidates.length > 0 && !JSON.stringify(rp.candidates).includes('52.1'));
-  // S&P page blocked (CloudFront 403): one request, no retry, documented rule dates still produce rows.
-  const blocked = {
-    isBlocked: () => null,
+  // S&P page blocked (CloudFront 403): the client stops (HTTP_STOP) and the source writes
+  // NO S&P rows - never a rule-date fallback after a stop.
+  const stopErr = Object.assign(new Error('Stopped after HTTP 403 from https://www.pmi.spglobal.com/Public/Release/ReleaseDates (no retry/workaround)'), { code: 'HTTP_STOP', status: 403 });
+  const blockedHttp = {
+    isBlocked: () => ({ status: 403, url: 'https://www.pmi.spglobal.com/Public/Release/ReleaseDates' }),
     getText: async () => ismHtml,
-    get: async () => ({ status: 403, text: () => '' }),
+    get: async () => { throw stopErr; },
   };
-  const rb = await pmi.ingest(blocked, { from: '2026-12-01', to: '2026-12-04', lookbackFrom: '2026-12-01' });
-  ok('D: S&P 403 -> rule-date rows plus a skipped reason, no crash',
-    rb.candidates.some((c) => c._meta.agency === 'spglobal' && c['תאריך'] === '2026-12-01')
-    && rb.skipped.some((x) => x.source === 'spg-calendar' && /403/.test(x.reason)), JSON.stringify(rb.skipped));
+  const rb = await pmi.ingest(blockedHttp, { from: '2026-12-01', to: '2026-12-04', lookbackFrom: '2026-12-01' });
+  ok('D: S&P 403 -> no S&P rows, no rule-date bypass, stop recorded',
+    !rb.candidates.some((c) => c._meta && c._meta.agency === 'spglobal')
+    && rb.skipped.some((x) => x.source === 'spg-calendar' && /403/.test(x.reason) && !/rule dates used/.test(x.reason)), JSON.stringify(rb));
+  ok('D: ISM rows fetched before the S&P stop are still written',
+    rb.candidates.some((c) => c._meta && c._meta.agency === 'ism' && c['תאריך'] === '2026-12-01'), JSON.stringify(rb.candidates));
+  // The shared client itself: 403/429 always stop; allowStatuses can never bypass them.
+  const { createHttp } = require('../scripts/econ-calendar/http.cjs');
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (u) => ({ status: 429, ok: false, headers: { get: () => 'text/plain' }, arrayBuffer: async () => new ArrayBuffer(0), url: String(u) });
+  try {
+    const h = createHttp();
+    let err = null;
+    try { await h.get('https://example.com/calendar', { allowStatuses: [429] }); } catch (e) { err = e; }
+    ok('D: http client stops on 429 even with allowStatuses (HTTP_STOP + isBlocked)',
+      !!err && err.code === 'HTTP_STOP' && !!h.isBlocked() && h.isBlocked().status === 429, err && String(err.message));
+    let err2 = null;
+    try { await h.get('https://example.com/other'); } catch (e) { err2 = e; }
+    ok('D: after a stop, later calls throw HTTP_BLOCKED without a new request', !!err2 && err2.code === 'HTTP_BLOCKED', err2 && String(err2.message));
+  } finally { globalThis.fetch = realFetch; }
 }
 
 // --- E. Fed speakers from the official Board month page ---
@@ -225,6 +247,10 @@ Total Private Construction             1,700,000     1,680,000     1,690,000    
   ok('F: מקור fallback limited to http(s)', /if\(!r\.link\)\{ const src=String\(o\['מקור'\]/.test(html) && html.includes('/^https?:\\/\\//i.test(src)'));
   ok('F: chip on the subtitle line with safe link attrs',
     html.includes('class="clink"') && html.includes('target="_blank"') && html.includes('rel="noopener noreferrer"') && html.includes('דוח ↗'));
+  ok('F: r.link itself must be http(s) before the chip renders',
+    html.includes('${r.link && /^https?:\\/\\//i.test(r.link) ? `<a class="clink"'));
+  ok('F: chip ids ui-1611/ui-1612 registered in English (ui-1607..1610 belong to the ETF fund labels on main)',
+    read('i18n-en.js').includes('"ui-1611": "Official report"') && read('i18n-en.js').includes('"ui-1612": "Report ↗"') && !html.includes('"ui-1607"') && !html.includes('"ui-1608"'));
   ok('F: chip style block present, dark + light',
     html.includes('<style id="cal-official-link">') && html.includes('a.clink{') && html.includes('html:not(.dark) a.clink{'));
   ok('F: 5-column grid and 370px tightening unchanged',
@@ -237,7 +263,7 @@ Total Private Construction             1,700,000     1,680,000     1,690,000    
   const mb = execSync('git merge-base origin/main HEAD', { cwd: ROOT, encoding: 'utf8' }).trim();
   const changed = execSync(`git diff --name-only ${mb} -- calendar.json news.json reports.json`, { cwd: ROOT, encoding: 'utf8' }).trim();   // merge-base: the publisher keeps committing packets to main, so a plain origin/main diff flags main's own news.json commits
   ok('G: no changes to calendar.json / news.json / reports.json', changed === '', changed);
-  ok('G: sw.js is v360 (index.html changed)', read('sw.js').includes("const CACHE = 'portfolio-shell-v360';"));
+  ok('G: sw.js is v361 (index.html changed)', read('sw.js').includes("const CACHE = 'portfolio-shell-v361';"));
   ok('H: no package.json added (node built-ins only)', !fs.existsSync(path.join(ROOT, 'package.json')));
 }
 

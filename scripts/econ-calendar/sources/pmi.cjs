@@ -10,8 +10,11 @@
  *   ISM Services:      third business day of the month, 10:00 ET.
  *   S&P US Manufacturing PMI (final): first working day, 14:45 UTC.
  *   S&P US Services + Composite (final): third working day, 14:45 UTC.
- * One request per page, no retries; on 403/429 or an unparseable page the rule
- * dates are used and a skipped[] reason records what happened.
+ * One request per page, no retries. On HTTP 403/429 the shared client stops
+ * (HTTP_STOP): rule dates are NOT used after a stop and no rows from the stopped
+ * page onward are written (an S&P stop still keeps the ISM rows fetched before it).
+ * An unparseable 200 page may still fall back to the documented rule dates,
+ * with a skipped[] reason recording what happened.
  */
 
 const { byId } = require('../catalog.cjs');
@@ -120,11 +123,15 @@ async function ingest(http, { from, to, lookbackFrom, log = () => {} }) {
     }
   } catch (e) {
     log(`ISM calendar fetch skipped: ${e.message}`);
+    if (e.code === 'HTTP_STOP' || e.code === 'HTTP_BLOCKED') {
+      skipped.push({ source: 'ism-calendar', reason: `${e.message}; stopped, no ISM rows written` });
+      return { candidates: out, skipped };
+    }
     skipped.push({ source: 'ism-calendar', reason: `${e.message}; documented rule dates used` });
-    if (e.code === 'HTTP_STOP' || e.code === 'HTTP_BLOCKED') return { candidates: out, skipped };
   }
+  let spgStopped = false;
   try {
-    const res = await http.get(SPG_CAL, { allowStatuses: [403, 429] });
+    const res = await http.get(SPG_CAL);   // no allowStatuses: a 403/429 must stop the client, never fall through to rule dates
     if (res.status === 200) {
       spgParsed = parseSpgCalendar(res.text());
       if (!spgParsed.mfg.length && !spgParsed.svcs.length && !spgParsed.comp.length) {
@@ -135,8 +142,13 @@ async function ingest(http, { from, to, lookbackFrom, log = () => {} }) {
     }
   } catch (e) {
     log(`S&P Global calendar fetch skipped: ${e.message}`);
-    skipped.push({ source: 'spg-calendar', reason: `${e.message}; documented rule dates used` });
-    if (e.code === 'HTTP_STOP' || e.code === 'HTTP_BLOCKED') return { candidates: out, skipped };
+    if (e.code === 'HTTP_STOP' || e.code === 'HTTP_BLOCKED') {
+      // 403/429: no rule-date fallback for S&P - but ISM rows already fetched above still stand.
+      skipped.push({ source: 'spg-calendar', reason: `${e.message}; stopped, no S&P rows written` });
+      spgStopped = true;
+    } else {
+      skipped.push({ source: 'spg-calendar', reason: `${e.message}; documented rule dates used` });
+    }
   }
 
   const ismMfg = byId('ism-mfg'), ismSvcs = byId('ism-svcs');
@@ -164,8 +176,8 @@ async function ingest(http, { from, to, lookbackFrom, log = () => {} }) {
       }));
     }
 
-    // S&P Global US finals: first / third working day, 14:45 UTC.
-    for (const [entry, n, kind] of [[spgMfg, 1, 'mfg'], [spgSvcs, 3, 'svcs'], [spgComp, 3, 'comp']]) {
+    // S&P Global US finals: first / third working day, 14:45 UTC. Never after a 403/429 stop.
+    for (const [entry, n, kind] of spgStopped ? [] : [[spgMfg, 1, 'mfg'], [spgSvcs, 3, 'svcs'], [spgComp, 3, 'comp']]) {
       if (!entry) continue;
       const rule = nthBusinessDay(year, month, n);
       if (!rule) { skipped.push({ source: 'spg-rule', reason: `no ${n}th business day in ${year}-${pad(month)}` }); continue; }

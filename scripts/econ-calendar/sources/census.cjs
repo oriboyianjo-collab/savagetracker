@@ -207,7 +207,7 @@ function parseConstructionSpending(html) {
 /** Official C30 Table 1 (PDF text, -layout): the first "Total Construction" row with SAAR levels in
  *  $millions, latest month first: current, prior (revised), month before (revised). */
 function parseConstructionTable1(pdfText) {
-  const m = String(pdfText || '').match(/^Total Construction\s+([\d,]{6,})\s+([\d,]{6,})\s+([\d,]{6,})/m);
+  const m = String(pdfText || '').match(/^\s*Total Construction\s+([\d,]{6,})\s+([\d,]{6,})\s+([\d,]{6,})/m);
   if (!m) return null;
   const num = (s) => +s.replace(/,/g, '');
   const levels = { cur: num(m[1]), prev: num(m[2]), prev2: num(m[3]) };
