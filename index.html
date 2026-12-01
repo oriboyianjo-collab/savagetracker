@@ -1411,6 +1411,29 @@ html.ext-sess #wlLists .wr[data-continuous="true"]>.pc-d{padding-block:7.5px}
 .pcard [data-f="extp"]{font-size:.75rem}
 #posList .pcard.pc .pgrid>.pc-d{overflow:visible}
 #posList .pcard.pc .pgrid>.pc-d>[data-f=he]:not(:empty):not(.hltx){font-size:.75rem!important;width:max-content;max-width:none;align-self:flex-end}
+</style><style id="pre-line-fit">
+/* Row pre/after/night line must fit in the pill column, including '+115.61%'. */
+.pc-d .xl .ext-pct{font-size:inherit}
+.wgrid .pc-d .xl.is-pre::before,
+.wgrid .pc-d .xl.is-after::before,
+.wgrid .pc-d .xl.is-night::before,
+.pgrid .pc-d .xl.is-pre::before,
+.pgrid .pc-d .xl.is-after::before,
+.pgrid .pc-d .xl.is-night::before,
+.pc-d [data-f="he"]::before{
+  font-size:.72em;
+  padding:0 2px;
+  margin-inline-end:2px;
+  letter-spacing:0;
+}
+/* >=371px is already --k-d:74px — leave it alone. */
+@media (max-width:370px){:root{--k-d:74px;--k-sp:40px}}
+@media (max-width:340px){:root{--k-d:72px;--k-sp:30px}}
+/* Portfolio compact rows set their own --k-d (L1359–1361). Keep the same floors. */
+#posList .pcard.pc .pgrid,
+.card:has(#posList>.pcard.pc)>.pos-cols.pgrid{--k-d:74px}
+@media (max-width:370px){#posList .pcard.pc .pgrid,.card:has(#posList>.pcard.pc)>.pos-cols.pgrid{--k-d:74px}}
+@media (max-width:340px){#posList .pcard.pc .pgrid,.card:has(#posList>.pcard.pc)>.pos-cols.pgrid{--k-d:72px}}
 </style><style>#tnAc [data-free],#pnStockAc [data-free]{display:none}</style><style>body.watch-near-full header.top .tot-wrap,body.watch-near-full header.top .tot-pre,body.watch-near-full header.top .hcash,body.watch-near-full header.top .hmin,body.watch-near-full header.top .upd{display:none!important}body.watch-near-full header.top .hcard{padding-bottom:12px!important}</style><style id="logo-safe-approved-overlays">
 body.overlay-logo-safe{overflow:hidden;--nav-h:64px}
 body.overlay-logo-safe header.top .tot-wrap,body.overlay-logo-safe header.top .tot-pre,body.overlay-logo-safe header.top .hcash,body.overlay-logo-safe header.top .hmin,body.overlay-logo-safe header.top .upd{display:none!important}
