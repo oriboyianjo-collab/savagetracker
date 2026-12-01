@@ -523,6 +523,27 @@ const CATALOG = [
     he: 'מכירות בתים קיימים', en: 'Existing home sales',
     aliases: ['Existing-Home Sales'],
   }),
+  ev({
+    id: 'ism-mfg', agency: 'ism', country: 'US', importance: 2, private: true,
+    he: 'מדד ISM ייצור', en: 'ISM manufacturing index',
+  }),
+  ev({
+    id: 'ism-svcs', agency: 'ism', country: 'US', importance: 2, private: true,
+    he: 'מדד ISM שירותים', en: 'ISM services index',
+  }),
+  ev({
+    id: 'spg-mfg-final', agency: 'spglobal', country: 'US', importance: 1, private: true,
+    he: 'מדד מנהלי הרכש בייצור S&P Global - סופי', en: 'S&P Global manufacturing PMI - final',
+  }),
+  ev({
+    id: 'spg-svcs-final', agency: 'spglobal', country: 'US', importance: 1, private: true,
+    he: 'מדד מנהלי הרכש בשירותים S&P Global - סופי', en: 'S&P Global services PMI - final',
+  }),
+  ev({
+    id: 'spg-comp-final', agency: 'spglobal', country: 'US', importance: 1, private: true,
+    he: 'מדד מנהלי הרכש המשוקלל S&P Global - סופי', en: 'S&P Global composite PMI - final',
+    aliases: ['מדד מנהלי הרכש המשולב S&P Global - סופי'],
+  }),
 ];
 
 function byId(id) { return CATALOG.find((e) => e.id === id); }

@@ -18,6 +18,7 @@ const census = require('./econ-calendar/sources/census.cjs');
 const dol = require('./econ-calendar/sources/dol.cjs');
 const eia = require('./econ-calendar/sources/eia.cjs');
 const fed = require('./econ-calendar/sources/fed.cjs');
+const pmi = require('./econ-calendar/sources/pmi.cjs');
 const other = require('./econ-calendar/sources/other.cjs');
 const weekly = require('./econ-calendar/sources/weekly.cjs');
 
@@ -66,6 +67,7 @@ async function collect(http, opts, log) {
     ['dol', dol.ingest],
     ['eia', eia.ingest],
     ['fed', fed.ingest],
+    ['pmi-schedule', pmi.ingest],
     ['regional-fed', other.ingestRegional],
     ['treasury', other.ingestTreasury],
     ['eurostat', other.ingestEurostat],

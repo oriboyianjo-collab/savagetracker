@@ -18,10 +18,12 @@ on:
         type: string
         default: '14'
   schedule:
-    - cron: '0 5 * * *'              # daily full run: 07:00 Israel winter / 08:00 summer
-    - cron: '*/15 12-17 * * 1-5'     # US release window: 14:00–19:45 Israel winter (15:00–20:45 summer)
-    - cron: '5 18,19 * * 1-5'        # 14:00 ET prints (FOMC-style)
-    - cron: '25 20,21 * * 1-5'       # ~16:15 ET Fed H.15 / H.4.1
+    - cron: '0 5 * * *'            # daily FULL run: 07:00 Israel winter / 08:00 summer. ECON_FULL=1
+    - cron: '5 15 * * 1-5'         # 17:05 Israel winter - just after 10:00 ET prints (JOLTS, ISM, Census)
+    - cron: '20 15 * * 1-5'        # 17:20 Israel winter - retry if the first is delayed
+    - cron: '45 15 * * 1-5'        # 17:45 Israel winter
+    - cron: '5 18,19 * * 1-5'      # 14:00 ET prints (keep)
+    - cron: '25 20,21 * * 1-5'     # ~16:15 ET Fed H.15 / H.4.1 (keep)
 permissions:
   contents: write
   actions: write
@@ -54,6 +56,7 @@ jobs:
           ECON_FORECAST: ${{ (github.event_name == 'workflow_dispatch' || github.event.schedule == '0 5 * * *' || github.event.schedule == '5 18,19 * * 1-5') && '1' || '0' }}
         run: |
           set -euo pipefail
+          echo "schedule='${{ github.event.schedule }}' event='${{ github.event_name }}' ECON_FULL=${ECON_FULL}"
           lb="${LOOKBACK:-14}"
           case "$lb" in ''|*[!0-9]*) lb=14;; esac
           if [ "${DRY:-false}" = "true" ]; then

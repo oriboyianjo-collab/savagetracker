@@ -1,13 +1,16 @@
 'use strict';
 
 const { CATALOG, matchSummary } = require('../catalog.cjs');
-const { candidate, inRange, periodFromYm } = require('./util.cjs');
-const { etWallToIsrael } = require('../time.cjs');
+const { candidate, inRange, periodFromYm, mom } = require('./util.cjs');
+const { pdfToText } = require('../pdf.cjs');
+const { etWallToIsrael, ymdInZone, IL, todayIsrael } = require('../time.cjs');
 const { formatPct, formatHomesSaar, formatBillionUSD } = require('../format.cjs');
 
 const LIST = 'https://www.census.gov/economic-indicators/calendar-listview-2026.html';
 const STARTS_HTML = 'https://www.census.gov/construction/nrc/current/index.html';
 const STARTS_PDF = 'https://www.census.gov/construction/nrc/pdf/newresconst.pdf';
+const C30_HTML = 'https://www.census.gov/construction/c30/current/index.html';
+const C30_PDF = 'https://www.census.gov/construction/c30/pdf/release.pdf';
 
 const MONTHS = {
   January: 1, February: 2, March: 3, April: 4, May: 5, June: 6,
@@ -54,7 +57,7 @@ function entriesFor(title) {
   return CATALOG.filter((e) => e.agency === 'census' && (e.aliases || []).some((a) => title.startsWith(a) || a.startsWith(title.slice(0, 40))));
 }
 
-async function ingest(http, { from, to, lookbackFrom, keys = {}, log = () => {} }) {
+async function ingest(http, { from, to, lookbackFrom, keys = {}, now, log = () => {} }) {
   const out = [];
   const skipped = [];
   const dateMin = lookbackFrom || from;
@@ -105,6 +108,59 @@ async function ingest(http, { from, to, lookbackFrom, keys = {}, log = () => {} 
     skipped.push({ source: 'census-starts', reason: e.message });
   }
 
+  // Construction spending (C30): official current release page, keyless. Headline MoM from the
+  // release text; קודם from the official Table 1 SAAR levels when the text does not state it.
+  try {
+    const today = now ? ymdInZone(now, IL) : todayIsrael();
+    const ev = events.filter((e) => /Construction Spending/i.test(e.title) && inRange(e.date, dateMin, to) && e.date <= today)
+      .sort((a, b) => b.date.localeCompare(a.date))[0];
+    const entry = CATALOG.find((c) => c.id === 'census-construction');
+    if (entry && ev) {
+      const html = await http.getText(C30_HTML);
+      let parsed = parseConstructionSpending(html);
+      let url = C30_HTML;
+      let pdfText = null;
+      if (!parsed || parsed.actual == null || parsed.previous == null) {
+        try {
+          const res = await http.get(C30_PDF, { accept: 'application/pdf' });
+          pdfText = pdfToText(res.buf);
+          if (!parsed || parsed.actual == null) { parsed = parseConstructionSpending(pdfText) || parsed; url = C30_PDF; }
+        } catch (e2) {
+          log(`C30 PDF skipped: ${e2.message}`);
+          skipped.push({ source: 'census-c30-pdf', reason: e2.message });
+        }
+      }
+      if (parsed && parsed.actual != null && parsed.previous == null && pdfText) {
+        const t1 = parseConstructionTable1(pdfText);
+        if (t1) {
+          const check = mom(t1.levels.cur, t1.levels.prev);
+          if (parsed.pctValue == null || check == null || Math.abs(check - parsed.pctValue) <= 0.15) {
+            const prevMom = mom(t1.levels.prev, t1.levels.prev2);
+            if (prevMom != null) parsed.previous = formatPct(prevMom);
+          } else {
+            skipped.push({ source: 'census-c30-table', reason: `Table 1 MoM ${check.toFixed(1)} disagrees with headline ${parsed.pctValue}` });
+          }
+        } else {
+          skipped.push({ source: 'census-c30-table', reason: 'Table 1 SAAR row not parsed; קודם left empty' });
+        }
+      }
+      if (parsed && parsed.actual != null) {
+        const per = ev.periodYm ? periodFromYm(ev.periodYm) : {};
+        out.push(candidate(entry, {
+          date: ev.date, time: ev.time, url,
+          period: per.period, periodEn: per.periodEn,
+          actual: parsed.actual, previous: parsed.previous,
+          meta: { agency: 'census', series: 'construction-spending' },
+        }));
+      } else {
+        skipped.push({ source: 'census-c30', reason: 'C30 headline not parsed; nothing written' });
+      }
+    }
+  } catch (e) {
+    log(`Census construction spending skipped: ${e.message}`);
+    skipped.push({ source: 'census-c30', reason: e.message });
+  }
+
   if (!keys.CENSUS_API_KEY) {
     skipped.push({ source: 'census-api', reason: 'no CENSUS_API_KEY; using public pages only', keyNeeded: false });
   }
@@ -130,4 +186,33 @@ function parseHousingStarts(html) {
   return null;
 }
 
-module.exports = { ingest, parseList, parseHousingStarts, LIST };
+/** Official C30 headline: "Construction spending during October 2026 was estimated at a seasonally
+ *  adjusted annual rate of $2,215.7 billion, 1.7 percent (±0.8 percent) above the revised September
+ *  estimate of $2,179.7 billion." -> actual +1.7% ("below" -> negative). MoM sentence only; the
+ *  year-ago sentence (no "revised") must not match. */
+function parseConstructionSpending(html) {
+  const text = String(html || '').replace(/<[^>]+>/g, ' ').replace(/&plusmn;/g, '±').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
+  const m = text.match(/Construction spending during\s+([A-Z][a-z]+)\s+(20\d{2})[^.]*?annual rate of \$([\d,.]+)\s*(billion|million|trillion)[^,.]*?,\s*(-?[\d.]+)\s*percent\s*\([^)]*\)\s*\*?\s*(above|below)\s+the revised\s+[A-Z][a-z]+\s+estimate of \$([\d,.]+)\s*(billion|million|trillion)/i);
+  if (!m) return null;
+  const pct = +m[5] * (m[6].toLowerCase() === 'below' ? -1 : 1);
+  return {
+    month: m[1], year: +m[2],
+    actual: formatPct(pct),
+    pctValue: pct,
+    levelText: `${m[3]} ${m[4]}`,
+    previous: undefined, // the sentence does not state the prior month's MoM
+  };
+}
+
+/** Official C30 Table 1 (PDF text, -layout): the first "Total Construction" row with SAAR levels in
+ *  $millions, latest month first: current, prior (revised), month before (revised). */
+function parseConstructionTable1(pdfText) {
+  const m = String(pdfText || '').match(/^Total Construction\s+([\d,]{6,})\s+([\d,]{6,})\s+([\d,]{6,})/m);
+  if (!m) return null;
+  const num = (s) => +s.replace(/,/g, '');
+  const levels = { cur: num(m[1]), prev: num(m[2]), prev2: num(m[3]) };
+  if (!levels.cur || !levels.prev || !levels.prev2) return null;
+  return { levels };
+}
+
+module.exports = { ingest, parseList, parseHousingStarts, parseConstructionSpending, parseConstructionTable1, LIST, C30_HTML, C30_PDF };

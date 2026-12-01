@@ -39,7 +39,7 @@ function createHttp() {
     const buf = Buffer.from(await res.arrayBuffer());
     const rec = { url: redact(url), status: res.status, bytes: buf.length };
     log.push(rec);
-    if (res.status === 403 || res.status === 429) {
+    if ((res.status === 403 || res.status === 429) && !opts.allowStatuses?.includes(res.status)) {
       blocked = { status: res.status, url: redact(url), at: new Date().toISOString() };
       const err = new Error(`Stopped after HTTP ${res.status} from ${redact(url)} (no retry/workaround)`);
       err.code = 'HTTP_STOP';
