@@ -5258,6 +5258,19 @@ function etfFinish(rows){ const by = new Map(); let nq = 0;
 const ISS_URL = 'holdings/issuer.json', ISS_REPO = 'oriboyianjo-collab/portfolio'; let issP = null, issAt = 0, issData = null;
 function etfIssuer(force){ if(issP && !force && Date.now()-issAt < 20*60e3) return issP; issAt = Date.now();
   return issP = fetch(ISS_URL+'?h='+Math.floor(Date.now()/6e5), {cache:'no-store'}).then(r=>r.ok ? r.json() : null).then(j=>{ if(j && j.funds && typeof j.funds==='object') issData = j; return issData; }).catch(()=>issData); }
+// Official issuer fund metrics, loaded like issuer.json: network with cache:'no-store' + coarse buster, 20-minute in-memory reuse, last good data on error. Not in the sw SHELL list.
+const EM_URL = 'holdings/etf-metrics.json'; let emP = null, emAt = 0, emData = null;
+function etfMetrics(force){ if(emP && !force && Date.now()-emAt < 20*60e3) return emP; emAt = Date.now();
+  return emP = fetch(EM_URL+'?h='+Math.floor(Date.now()/6e5), {cache:'no-store'}).then(r=>r.ok ? r.json() : null).then(j=>{ if(j && j.d && typeof j.d==='object') emData = j; return emData; }).catch(()=>emData); }
+function emInfo(it){ const t = String(it && it.sym || '').toUpperCase(), r = emData && emData.d && emData.d[t]; return r && typeof r === 'object' ? r : null; }
+// A US instrument is shown as a fund in Details when it has a metrics row, is typed etf, or has an issuer net-assets entry (same idea as capCell).
+function isFundDet(it){ return !!it && marketOf(it.sym)==='us' && (!!emInfo(it) || it.type==='etf' || !!naInfo(it)); }
+// Details needs both data files loaded before fund detection can see a stock-typed fund (SPY from the portfolio); load once per session, redraw when they land.
+let emDetLoad = false, issDetLoad = false;
+function detFundDataEnsure(it){ if(!it || marketOf(it.sym)!=='us') return;
+  if(!emData && !emDetLoad){ emDetLoad = true; etfMetrics().then(()=>{ if(emData && detItem()) drawDet(); }); }
+  if(!issData && !issDetLoad){ issDetLoad = true; etfIssuer().then(()=>{ if(issData && detItem()) drawDet(); }); }
+}
 async function etfLoad(t, force){ const c = etfData[t]; if(!force && c && c.v===ETF_SCHEMA && Date.now()-c.at < ETF_TTL && (t!=='NCLD' || (c.exposureVersion===1 && c.baselineVersion===1))) return c;
   const lo = encodeURIComponent(t.toLowerCase()), h = Math.floor(Date.now()/36e5);
   const [a, b, iss] = await Promise.all([etfFetch(`https://tickerinside.com/api/v1/fund/${lo}.json?h=${h}`), etfFetch(`https://etfiq.com/data/books/${lo}.json?h=${h}`), etfIssuer(!!force).catch(()=>null)]);
@@ -5989,7 +6002,31 @@ function capCell(it, q, cur){ const n = naInfo(it), etf = it.type==='etf' || !!n
   if(n) return [fmtCap(n.v, 'USD'), n.asOf ? I18n.p("ui-0644","נכון ל־")+fmtDate(n.asOf) : '', {ttl:I18n.p("ux-0577","שווי שוק של קרן"), tip:I18n.p("ux-0578","<p>בקרנות סל מוצג <b>סך הנכסים המנוהלים בקרן</b> (Net Assets), כפי שהמנפיק מפרסם, עם תאריך הנתון. זה לא שווי ליחידה (NAV).</p>")}];
   if(etf && marketOf(it.sym)==='us'){ if(!issData) etfIssuer().then(()=>{ if(detItem()) drawDet(); }); return DET_DASH; }
   return q && q.mcap ? fmtCap(q.mcap, cur) : DET_DASH; }
+// Official issuer fund metrics (holdings/etf-metrics.json): fund P/E, P/B, expense ratio and holdings count as the issuer
+// publishes them, each with the official as-of date. Published portfolio statistics - never recomputed from the live price.
+// The 4th array element opts the cell into rendering its muted as-of small line; existing cells keep their current look.
+function emCells(it){ const r = emInfo(it) || {};
+  const fx = v=> (typeof v==='number' && isFinite(v)) ? detFmtN(v, 2)+'x' : DET_DASH;
+  const pctS = v=> (typeof v==='number' && isFinite(v)) ? String(+v.toFixed(4))+'%' : DET_DASH;
+  const hc = v=> (typeof v==='number' && isFinite(v) && v>0) ? String(Math.round(v)) : DET_DASH;
+  const asOf = r.asOf ? I18n.p("ui-0644","נכון ל־")+fundDate(r.asOf) : '';
+  const srcLine = `<p class="ib-f">${esc(r.issuer||'')}${r.asOf ? ' · '+I18n.p("ui-0644","נכון ל־")+fmtDate(r.asOf) : ''}</p>`;
+  const meth = m=> m ? `<p class="ib-f">${esc(m)}</p>` : '';
+  return {
+    pe: [fx(r.pe), asOf, {ttl:I18n.p("ui-1607","מכפיל רווח (קרן)"), tip:`<p class="ib-f">${I18n.p("ux-0745","מכפיל הרווח של קרן הוא נתון תיק שהמנפיק מפרסם, לא חישוב מהמחיר החי.")}</p>${meth(r.peMethod)}${srcLine}`}, 1],
+    pb: [fx(r.pb), asOf, {ttl:I18n.p("ui-1608","מכפיל הון (קרן)"), tip:`<p class="ib-f">${I18n.p("ux-0746","מכפיל ההון של קרן הוא נתון תיק שהמנפיק מפרסם, לא חישוב מהמחיר החי.")}</p>${meth(r.pbMethod)}${srcLine}`}, 1],
+    ter: [pctS(r.ter), r.asOfTer && r.asOfTer!==r.asOf ? I18n.p("ui-0644","נכון ל־")+fundDate(r.asOfTer) : asOf, {ttl:I18n.p("ui-1609","דמי ניהול"), tip:`<p class="ib-f">${I18n.p("ux-0747","דמי הניהול השנתיים של הקרן (באחוזים), כפי שהמנפיק מפרסם.")}</p>${r.asOfTer ? `<p class="ib-f">${I18n.p("ui-0644","נכון ל־")}${fmtDate(r.asOfTer)}</p>` : ''}${srcLine}`}, 1],
+    holdings: [hc(r.holdingsCount), asOf, {ttl:I18n.p("ui-1610","מספר החזקות"), tip:`<p class="ib-f">${I18n.p("ux-0748","מספר ההחזקות בתיק הקרן, כפי שהמנפיק מפרסם.")}</p>${srcLine}`}, 1]
+  };
+}
 function detRows(it, q){ const X = (q && q.x) || {}, FC = fundCells(it, q), FW = fwdCells(it, q), cur = it.cur, pr = v=>v==null || !isFinite(v) ? DET_DASH : fmtPrice(v, cur), pc = (X.high!=null && X.low!=null && q && q.prev) ? (X.high-X.low)/q.prev*100 : null;
+  if(isFundDet(it)){ const EM = emCells(it); return [
+    [I18n.p("ui-0645","פתיחה"), pr(X.open)], [I18n.p("ui-0646","סגירה קודמת"), pr(q && q.prev)], [I18n.p("ui-0647","טווח יומי %"), pc!=null ? pc.toFixed(2)+'%' : DET_DASH],
+    [I18n.p("ui-0648","שיא 52 שבועות"), pr(X.yh)], [I18n.p("ui-0649","שפל 52 שבועות"), pr(X.yl)], [I18n.p("ui-0650","ווליום יומי"), FC.vol],
+    [I18n.p("ui-1607","מכפיל רווח (קרן)"), EM.pe], [I18n.p("ui-1608","מכפיל הון (קרן)"), EM.pb], [I18n.p("ui-1609","דמי ניהול"), EM.ter],
+    [I18n.p("ui-1610","מספר החזקות"), EM.holdings], [I18n.p("ui-0658","מניות במחזור"), detFmtBig(X.shs)], [I18n.p("ui-0659","שווי שוק"), capCell(it, q, cur)],
+    [I18n.p("ui-0660","דיבידנד"), pr(X.div)], [I18n.p("ui-0661","תשואת דיבידנד"), X.dy!=null ? X.dy.toFixed(2)+'%' : DET_DASH], [I18n.p("ui-0662","תאריך אקס-דיבידנד"), detFmtDate(X.exd)],
+    [I18n.p("ui-0664","בטא"), FC.beta]]; }
   const a3 = av3m[it.sym]; return [
   [I18n.p("ui-0645","פתיחה"), pr(X.open)], [I18n.p("ui-0646","סגירה קודמת"), pr(q && q.prev)], [I18n.p("ui-0647","טווח יומי %"), pc!=null ? pc.toFixed(2)+'%' : DET_DASH],
   [I18n.p("ui-0648","שיא 52 שבועות"), pr(X.yh)], [I18n.p("ui-0649","שפל 52 שבועות"), pr(X.yl)], [I18n.p("ui-0650","ווליום יומי"), FC.vol],
@@ -6011,6 +6048,10 @@ function detailFinancialProvenance(it,g){
   n.dataset.symbol=String(it.sym);n.hidden=g.hidden;
   n.style.cssText='padding:10px 12px;margin:0 0 10px;border:1px solid var(--border);border-radius:10px;font-size:12px;line-height:1.65;background:var(--bg-soft)';
   n.replaceChildren();const line=(text,bold=false,warn=false)=>{const e=document.createElement(bold?'b':'div');e.textContent=text;e.dir='auto';if(bold)e.style.fontSize='13px';if(warn)e.style.color='#e9b76c';n.append(e)};
+  if(isFundDet(it)){ const r=emInfo(it);   // funds have no company report: one muted source line instead of the company-report banner, and no cell blanking
+    if(r && r.asOf){ line(tx('נתוני קרן נכון ל־','Fund data as of ')+date(r.asOf)+' · '+r.issuer,true); line(tx('מקור: קובץ רשמי של המנפיק (לא דוח חברה)','Source: official issuer file (not a company report)')); }
+    else line(tx('אין עדיין נתוני קרן מהמנפיק','No issuer fund data yet'),false,true);
+    return; }
   // Latest-report proof is intentionally unavailable until the source-qualified producer ships.
   const verified=false;
   if(valid){line(tx('נתונים פיננסיים נכון ל־','Financial data as of ')+(verified?p.fiscalPeriod+' '+p.fiscalYear+' · ':'')+date(f.asof),true);line(tx('דוח ','Report ')+'\u2066'+f.k+'\u2069'+tx(' · הוגש ב־',' · Filed ')+date(f.filed));line(tx('חל על הון עצמי למניה ובסיס מכפיל ההון בלבד','Applies to book value per share and the P/B book-value basis only'));line(verified?tx('אומת מול הדוח האחרון שפורסם','Verified against the latest published report'):tx('טרם אומת שזהו הדוח האחרון שפורסם','Not yet verified as the latest published report'),false,!verified)}
@@ -6030,10 +6071,10 @@ function detailFinancialProvenance(it,g){
   if(cells[15]&&f&&f.fl)add(cells[15],(f.fls==='Y'?'Yahoo':'SEC-derived')+' · '+date(f.fld)+' · '+tx('הערכה','Estimate'));
 }
 
-function drawDet(){ const it = detItem(), g = $('isDetG'); if(!it || !g) return; const q = iq(it); updateCompanyCap(it,q||(sheetSym===it.sym?state.quotes[it.sym]:null));
-  g.classList.toggle('det-co', !!(it.sec && it.type==='stock' && !it.y && !naInfo(it)));   // two-column layout for company cards only (same test as companyCapText); funds keep the 3-column grid
-  g.innerHTML = detRows(it, q).map(([l,v])=>{ if(Array.isArray(v)){ const [val, sub, t] = v, na = val==='--';
-      return `<div class="fx"><span>${l}${t ? ib(t.tip, t.ttl, t.warn?'warn':'') : ''}</span><b class="num${na?' na':''}${l===I18n.p("ui-0665","מכפיל הון (P/B)") && val!==g.dataset.pbv ? ' tick' : ''}">${val}</b></div>`; }
+function drawDet(){ const it = detItem(), g = $('isDetG'); if(!it || !g) return; detFundDataEnsure(it); const q = iq(it); updateCompanyCap(it,q||(sheetSym===it.sym?state.quotes[it.sym]:null));
+  g.classList.toggle('det-co', !!(it.sec && it.type==='stock' && !it.y && !naInfo(it) && !emInfo(it)));   // two-column layout for company cards only (same test as companyCapText); funds keep the 3-column grid
+  g.innerHTML = detRows(it, q).map(([l,v])=>{ if(Array.isArray(v)){ const [val, sub, t, showSub] = v, na = val==='--';
+      return `<div class="fx"><span>${l}${t ? ib(t.tip, t.ttl, t.warn?'warn':'') : ''}</span><b class="num${na?' na':''}${l===I18n.p("ui-0665","מכפיל הון (P/B)") && val!==g.dataset.pbv ? ' tick' : ''}">${val}</b>${showSub && sub ? `<small>${sub}</small>` : ''}</div>`; }
     return `<div><span>${l}</span><b class="num${v===DET_DASH||v==='…'?' na':''}">${v}</b></div>`; }).join('');
   detailFinancialProvenance(it,g);
   { const pb = detRows(it, q).find(r=>r[0]===I18n.p("ui-0666","מכפיל הון (P/B)")); g.dataset.pbv = pb ? pb[1][0] : ''; } }
