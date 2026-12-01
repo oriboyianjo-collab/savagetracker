@@ -306,8 +306,10 @@ Total Private Construction             1,700,000     1,680,000     1,690,000    
     html.includes('class="clink"') && html.includes('target="_blank"') && html.includes('rel="noopener noreferrer"') && html.includes('דוח ↗'));
   ok('F: r.link itself must be http(s) before the chip renders',
     html.includes('${r.link && /^https?:\\/\\//i.test(r.link) ? `<a class="clink"'));
-  ok('F: chip ids ui-1611/ui-1612 registered in English (ui-1607..1610 belong to the ETF fund labels on main)',
-    read('i18n-en.js').includes('"ui-1611": "Official report"') && read('i18n-en.js').includes('"ui-1612": "Report ↗"') && !html.includes('"ui-1607"') && !html.includes('"ui-1608"'));
+  ok('F: chip ids ui-1611/ui-1612 registered in English and used by the chip (ui-1607..1610 are the ETF fund labels, also present on main)',
+    read('i18n-en.js').includes('"ui-1611": "Official report"') && read('i18n-en.js').includes('"ui-1612": "Report ↗"')
+    && /class="clink"[^`]*ui-1611/.test(html) && /class="clink"[^`]*ui-1612/.test(html)
+    && !/class="clink"[^`]*ui-160[78]/.test(html));
   ok('F: chip style block present, dark + light',
     html.includes('<style id="cal-official-link">') && html.includes('a.clink{') && html.includes('html:not(.dark) a.clink{'));
   ok('F: 5-column grid and 370px tightening unchanged',
