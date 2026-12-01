@@ -49,9 +49,15 @@ jobs:
         run: |
           if [ -n "$BEFORE" ] && ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then git fetch --no-tags --depth=1 origin "$BEFORE" 2>/dev/null || true; fi
           if [ -n "$TEST_TITLE" ]; then node scripts/push-news.cjs --test "$TEST_TITLE"; else node scripts/push-news.cjs --before "${BEFORE:-HEAD~1}" --after "$AFTER"; fi
-      # always(): a failed Worker POST still keeps the day's counts and holds; a cache miss on restore is just a fresh day
+      # always(): a failed Worker POST still keeps the day's counts and holds; a cache miss on restore is just a fresh day.
+      # hashFiles cannot see /tmp (it only searches GITHUB_WORKSPACE), so existence is checked by a real step.
+      - name: note push state
+        if: always()
+        id: push_state
+        run: |
+          if [ -f /tmp/push-news/state.json ]; then echo "present=true" >> "$GITHUB_OUTPUT"; else echo "present=false" >> "$GITHUB_OUTPUT"; fi
       - name: save push state
-        if: always() && hashFiles('/tmp/push-news/state.json') != ''
+        if: always() && steps.push_state.outputs.present == 'true'
         uses: actions/cache/save@v4
         with:
           path: /tmp/push-news/state.json
