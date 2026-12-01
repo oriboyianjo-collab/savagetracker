@@ -1,0 +1,292 @@
+'use strict';
+// push-score.cjs - deterministic news-push scoring + push-title builder (ST-PUSH-FILTER, Part A).
+// Decides ONLY whether an article is sent as a push intent. It never blocks, delays, drops or
+// alters any article in news.json or in the in-app feed; it reads article fields and returns
+// copies. Headline + existing metadata only: no network, no AI, no paid APIs, no portfolio
+// or watchlist reads. Ported from the review pack's v2/push-score.js (reference scorer).
+const fs = require('fs');
+const path = require('path');
+
+// ---------- input adapter: news.json record -> scorer article (read-only derivation) ----------
+function tickersOf(a) {
+  const t = [];
+  if (Array.isArray(a.symbols)) t.push(...a.symbols);
+  if (a['סימול']) t.push(String(a['סימול']));
+  if (!t.length && a['חברה'] && /^[A-Z][A-Z0-9.\-]{0,9}$/.test(String(a['חברה']))) t.push(String(a['חברה']));
+  return [...new Set(t.map((s) => String(s).trim().toUpperCase()).filter(Boolean))];
+}
+function sourceLabel(a) {
+  const m = a['מקורות'];
+  return Array.isArray(m) && m.length && m[0] ? String(m[0].label || '') : '';
+}
+function isLate(a) {
+  return /פורסם באיחור/.test(String(a['כותרת'] || '').slice(0, 120));
+}
+function toScorerArticle(a) {
+  return {
+    title: String(a['כותרת'] || ''),
+    tickers: tickersOf(a).join(' '),
+    orig_category: String(a.category || ''),
+    date: String(a['תאריך'] || '').slice(0, 10),
+    late: isLate(a) ? 'True' : 'False',
+    source: sourceLabel(a),
+    dup_of: a.dup_of || null,
+    increment_of: a.increment_of || null,
+  };
+}
+// One story, one push: explicit follow-up markers (read-only fields / title prefix).
+function isFollowUp(a) {
+  return !!(a.dup_of || a.increment_of || /^\s*עדכון ל-n-\d+/.test(String(a['כותרת'] || '')));
+}
+
+// ---------- rank context (public mcap-rank.json, read-only) ----------
+function loadRank(file) {
+  const rank = {};
+  try {
+    const m = JSON.parse(fs.readFileSync(file || path.join(__dirname, '..', 'mcap-rank.json'), 'utf8'));
+    (m.ranked || []).forEach((z, i) => { if (z && z[0] && rank[z[0]] == null) rank[z[0]] = i + 1; });
+  } catch (e) { /* rank lookups fall back to 9999 */ }
+  return rank;
+}
+
+// ---------- scorer (ported rules) ----------
+const MEGA = new Set(['AAPL', 'NVDA', 'MSFT', 'GOOGL', 'GOOG', 'AMZN', 'META', 'TSLA', 'AVGO']);
+const IL = new Set(['TEVA', 'CHKP', 'NICE', 'WIX', 'MNDY', 'CYBR', 'ESLT', 'NVMI', 'CAMT', 'ICL', 'GLBE', 'FVRR', 'INMD', 'TSEM', 'LMND', 'ODD', 'SEDG', 'PAYO', 'S', 'CRWD-IL']);
+const FAMOUS_RE = /אנבידיה|טסלה|אפל\b|גוגל|מיקרוסופט|אמזון|מטא\b|OpenAI|Anthropic|ביטקוין|Bitcoin|ברקשייר|Berkshire|JPMorgan|ג'יי.?פי.?מורגן|טבע\b|צ'ק פוינט|אלביט|נייס\b|וויקס|מאנדיי/;
+const AMT_RE = /(?:\$\s?(\d[\d,.]*)\s?(מיליארד|מיליון|טריליון|B\b|M\b|bn|billion|million)?|(\d[\d,.]*)\s*(מיליארד|מיליון|טריליון)\s*(?:דולר|\$|ליש"ט|אירו|יורו|יואן|וון|ין)?)/g;
+const MULT = { 'טריליון': 1000, 'מיליארד': 1, 'מיליון': 0.001, B: 1, bn: 1, billion: 1, M: 0.001, million: 0.001 };
+function amounts(t0) { // USD-ish billions (no FX conversion - only for magnitude buckets)
+  const t = t0.replace(/שווי (ה)?שוק של [^;,]*?(טריליון|מיליארד|מיליון)[^;,]*/g, ''); const out = []; let m; AMT_RE.lastIndex = 0;
+  while ((m = AMT_RE.exec(t))) {
+    const num = parseFloat((m[1] || m[3] || '').replace(/,/g, '')); const unit = m[2] || m[4];
+    if (!isFinite(num) || !unit) continue;
+    if (/(וון|ין|יואן)/.test(t.slice(m.index, m.index + m[0].length + 6))) continue; // skip KRW/JPY/CNY
+    out.push(num * (MULT[unit] ?? 0));
+  }
+  return out;
+}
+const pcts = (t) => [...t.matchAll(/([+\-−]?\d+(?:\.\d+)?)\s?%/g)].map((m) => parseFloat(m[1].replace('−', '-')));
+const RUMOR = /לפי דיווח|דיווחים|שמועות|מדווח|ייתכן|מגלה עניין|במגעים|בוחנת|שוקלת|נשקלת|טרם אומת|לא אומת|ללא אימות|מיוחס/;
+const STATEMENT = /אומר|אמר|הצהיר|מתאר|טוען|טענה|מזהיר|קורא ל|במאמר|מכתב|מצטט|ללא הוכחה|בריאיון|מעריך|מעריכה/;
+const STALE_MON = { 'ינואר': 1, 'פברואר': 2, 'מרץ': 3, 'אפריל': 4, 'מאי': 5, 'יוני': 6, 'יולי': 7, 'אוגוסט': 8, 'ספטמבר': 9, 'אוקטובר': 10, 'נובמבר': 11, 'דצמבר': 12 };
+function staleDays(t, pd) { // pd = 'YYYY-MM-DD' (push date)
+  const d0 = new Date(pd + 'T12:00:00Z'); let best = 0;
+  if (isNaN(d0)) return 0;
+  for (const m of t.slice(0, 80).matchAll(/(\d{1,2}) ב(ינואר|פברואר|מרץ|אפריל|מאי|יוני|יולי|אוגוסט|ספטמבר|אוקטובר|נובמבר|דצמבר)/g)) {
+    const mo = STALE_MON[m[2]]; let y = d0.getUTCFullYear(); if (mo > d0.getUTCMonth() + 2) y--;
+    const dd = (d0 - new Date(Date.UTC(y, mo - 1, +m[1], 12))) / 864e5; if (dd > best) best = dd;
+  }
+  return best;
+}
+function detect(t, a, rank) {
+  const tk = (a.tickers || '').split(' ').filter(Boolean);
+  const mega = tk.some((s) => MEGA.has(s));
+  const mp = pcts(t), maxPct = mp.length ? Math.max(...mp.map(Math.abs)) : 0, amt = amounts(t), maxAmt = amt.length ? Math.max(...amt) : 0;
+  const rumor = RUMOR.test(t), stmt = STATEMENT.test(t);
+  const macroItem = !tk.length || /^(macro|מאקרו)$/i.test(a.orig_category);
+  // ---- noise first
+  if (/בדיקת טענות|Pomerantz|Rosen Law|Levi & Korsinsky|Bragar|Faruqi|Schall|Gross Law|Bronstein|תביעה ייצוגית|משקיעים שהפסידו/.test(t)) return { type: 'law_firm', base: 2 };
+  if (/(הגדיל[הו]?|צמצמ[הו]?|הקטינ[הו]?|הפחית[הו]?|הגדלת|רכש[הו]?|מכר[הו]?)[^;]{0,40}(ההחזקה|אחזקה|החזקה|מספר המניות|את החזקתה)|החזקת [A-Z][\w ]+ ירדה|ברבעון (הראשון|השני|השלישי|הרביעי)[^;]{0,25}(החזקה|אחזקה)/.test(t) && /ברבעון|MarketBeat|13F/.test(t)) return { type: 'holdings_13f', base: 4 };
+  // ---- hard corporate events
+  if (/(הגיש[הה]?|מגיש[הה]?|הגישו|ביקש[הה]?|מבקש[הה]?) (בקשה )?(ל|להגנה לפי )?(פרק 11|פשיטת רגל|הגנה מפני נושים|Chapter 11)|פושט[תה]? רגל|הוכרזה? פשיטת רגל/.test(t) && !rumor && !/זכיין|ספק|לקוח|שותפ|מבקשות|מבקשת מבית|נכסים|דחות|מכירת רישיון|לפי דיווח/.test(t)) return { type: 'bankruptcy', base: 74 };
+  if (/עצירת מסחר|הושעה המסחר|הפסקת מסחר במניית|Trading halt/i.test(t)) return { type: 'halt', base: 62 };
+  if (/דוח שורט|Short report|Hindenburg|Muddy Waters|Citron/i.test(t) && !/לפי דיווח/.test(t)) return { type: 'short_report', base: 58 };
+  if (/מצטרפת למדד S&P 500|תתווסף למדד S&P 500|תצטרף למדד S&P 500|הצטרפה למדד S&P 500|נכנסת ל-?S&P 500/.test(t)) return { type: 'index_add', base: 62 };
+  // ---- analyst (never push): base low, tiny bumps
+  if (/אומדן|Zacks|(העלה|העלתה|מעלה|העלו) (את )?תחזית EPS|תחזית EPS|הפחית[הו]? (את )?(תחזית|אומדן)|הוריד[הו]? (את )?(תחזית|אומדן)|יעד( מחיר| ה?מחיר)?[^\n]{0,25}\d|מחיר יעד|Overweight|Outperform|Underweight|Underperform|Equal.?Weight|Market Perform|Neutral\b|Buy\b|Sell\b|Hold\b|משדרג|מדרג|הורידה דירוג|העלתה דירוג|מורידה את הדירוג|מעלה את הדירוג|פותח?ת? (בסיקור|בכיסוי)|החלה לסקר|חידשה סיקור|קריאה שניונית|קריאה משנית/.test(t) && !/תוצאות|רבעון/.test(t.slice(0, 50))) {
+    let b = 12; const ch = t.match(/מ-?\s?(\d[\d.,]*)\s*ל-?\s?(\d[\d.,]*)/); if (ch) { const p = Math.abs(+ch[2].replace(/,/g, '') / +ch[1].replace(/,/g, '') - 1) * 100; if (p >= 15) b += 10; else if (p >= 8) b += 4; }
+    if (/משדרג|מורידה? (את )?הדירוג|הורידה דירוג|downgrade|upgrade/i.test(t)) b += 8;
+    if (/שומרת|שמרה|חוזרת על|הותירה|נשאר/.test(t)) b -= 6;
+    const rk = rank;
+    if (rk <= 30 && /משדרג|מורידה? (את )?הדירוג|הורידה דירוג|העלתה דירוג|מעלה את הדירוג|downgrade|upgrade/i.test(t) && !/שומר|חוזר/.test(t)) b = 38; // engagement lane: big-name rating change, capped
+    return { type: 'analyst', base: Math.min(b, 38) };
+  }
+  // ---- insider / dividends / buybacks
+  if (/מכר[וה] מניות|רכש[הו] מניות בהיקף|עסקת פנים|Form 4|קנה מניות ב|מכירת מניות של/.test(t)) return { type: 'insider', base: maxAmt >= 0.1 ? 40 : maxAmt >= 0.02 ? 28 : 8 };
+  if (/דיבידנד/.test(t)) { if (/הושעה|בוטל|ביטול|הופחת|קיצוץ/.test(t)) return { type: 'dividend_cut', base: 62 }; if (/העלאת הדיבידנד|העלתה את הדיבידנד|הגדילה את הדיבידנד/.test(t) && maxPct >= 10) return { type: 'dividend_hike', base: 36 }; return { type: 'dividend', base: 10 }; }
+  if (/רכישה חוזרת|רכישה עצמית|הרשאת רכישה/.test(t)) return { type: 'buyback', base: maxAmt >= 10 ? 52 : maxAmt >= 2 ? 38 : 14 };
+  // ---- management
+  if (/(?<!ס)מנכ"?ל|(?<!ס)מנכ״ל|CEO|CFO|סמנכ"?ל(ית)? הכספים|סמנכ"לית|יו"?ר|יו״ר|נשיא החברה|COO/.test(t) && /מינוי|מינה|מינתה|מונה|מתמנה|תחליף|מתפטר|התפטר|פורש|פרש|הודח|מפטר|פיטר|הוחלף|יחליף|יורש|עוזב|עזב|עזיבת|יתמנה/.test(t) && !/ערכאת|בית המשפט|תביעה|התנצל|מנכ.?ל (Flipkart|בית|חטיבת|פעילות|יחידת|אזור|סניף)|דירקטור|לדירקטוריון/.test(t)) {
+    const role = /(?<!ס)מנכ"?ל|(?<!ס)מנכ״ל|CEO/.test(t) ? 'ceo' : /CFO|סמנכ"?ל(ית)? הכספים|סמנכ"לית/.test(t) ? 'cfo' : /יו"?ר|יו״ר/.test(t) ? 'chair' : 'other';
+    let b = { ceo: 70, cfo: 50, chair: 54, other: 32 }[role]; if (/התפטר|הודח|פיטר|פורש|פרש|עוזב|עזב/.test(t)) b += 8; if (rumor || /מתכנן|נעזרת/.test(t)) b -= 18;
+    return { type: 'mgmt', base: b, role };
+  }
+  // ---- guidance / earnings
+  const raise = /(העלת[הה]?|מעלה|העלאת|מעלות|הועלתה) (את )?(ה)?תחזית|תחזית[^;]{0,25}הועלתה/.test(t), cut = /(קיצו[ץצ]|הפחית[הה]?|הורידה|מורידה|חתכה|חותכת|הפחתת|קיצוץ) (ב|את )?(ה)?תחזית|תחזית[^;]{0,40}מתחת לצפי/.test(t);
+  const earn = !/סקירת [A-Z]/.test(t) && !/שיחת תוצאות|נקבעה|תתקיים|מכחיש|הכחיש|ללא קשר/.test(t) && /תוצאות|דוח|הכנסות|מכירות|EPS|רווח|הפסד|Core FFO/.test(t) && /תוצאות (ה?רבעון|ה?רבעוניות|כספיות|הדוח|שנתיות|Q\d)|דוח(ות)? (רבעוני|שנתי|כספי)|רבעון (ראשון|שני|שלישי|רביעי)|ברבעון|Q[1-4]\b|FY ?\d{2}|הכנסות|רווח (למניה|נקי|תפעולי)|EPS|מכירות (ברבעון|הרבעון)|הפסד (נקי|למניה)/.test(t) && !/מועד פרסום|תפרסם|צפויה לפרסם|יפרסם|שיחת ועידה|ישתתפ|בכנס/.test(t.slice(0, 80));
+  if (/אזהרת רווח|פרסום מוקדם|preannounce/i.test(t)) return { type: 'preannounce', base: 72 };
+  const hasRevEps = /הכנסות|מכירות|EPS|רווח (למניה|מתואם|נקי)|Core FFO/.test(t) && /\d/.test(t);
+  if ((raise || cut) && !hasRevEps && !/סקירת|Kalkine|צופה|מעריך/.test(t) && tk.length) return { type: 'guidance', base: 64, dir: cut ? -1 : 1 };
+  if (earn && /\d/.test(t)) {
+    const beat = /מעל (ה)?(צפי|הציפיות|התחזית|קונצנזוס)|הכתה|הפתיעה לטובה|beat/i.test(t), miss = /מתחת ל(צפי|ציפיות|תחזית|קונצנזוס)|פספסה|הפתיעה לרעה|miss/i.test(t);
+    let b = 44, dir = 0;
+    if (beat || miss) { b += 24; dir = beat ? 1 : -1; }
+    const vs = t.match(/([\d.,]+)\s*(מיליארד|מיליון)?[^;\d]{0,30}מול (?:ה)?צפי(?: של| ה?מצוטט)? ([\d.,]+)/);
+    let sur = 0; if (vs) { const a1 = +vs[1].replace(/,/g, ''), e1 = +vs[3].replace(/,/g, ''); if (e1) { sur = (a1 / e1 - 1) * 100; if (!beat && !miss) { b += 20; dir = sur >= 0 ? 1 : -1; } } }
+    const s = Math.max(Math.abs(sur), 0); if (s >= 10) b += 8; else if (s >= 4) b += 4;
+    if (/שיא/.test(t)) b += 3; if (raise) { b += 10; if (!dir) dir = 1; } if (cut) { b += 10; if (!dir) dir = -1; }
+    return { type: 'earnings', base: b, dir, sur };
+  }
+  if (earn) return { type: 'earnings_headline', base: 8 };
+  if (/עמוד הסטטוס|דף הסטטוס|עדכון מצב|סומנו כפתורות|מגה.?ואט|גיגה.?ואט|\bPPA\b|הסכם רכישת חשמל|רכישת חשמל|רכישת אנרגיה/.test(t)) return { type: 'status_or_ppa', base: 14 };
+  // ---- M&A
+  if (/רוכש|רכישת|רכישה|נרכש|מיזוג|מתמזג|השתלטות|הצעת רכש|הצעה לרכישה|acquire|acquisition|merger|buyout|take[- ]?private|תמכור את|מוכרת את|מכירת (פעילות|חטיבת|חברת)|פיצול|ספין/.test(t) && !/הנפקה/.test(t.slice(0, 20))) {
+    let b = rumor ? 38 : 56; if (/ללא הצעת|אין הצעה|לא הוכרז|לא הודיעה|לא הושלמה|טרם נקבע|ללא הכרזה/.test(t)) b -= 24; if (/נכס|בניין|Square|Street|משרדי|מגרש/.test(t)) b -= 22; const done = /השלימה את|הושלמה|השלמת/.test(t); if (done) b = 50;
+    if (maxAmt >= 50) b += 34; else if (maxAmt >= 10) b += 28; else if (maxAmt >= 2) b += 20; else if (maxAmt >= 1) b += 14; else if (maxAmt >= 0.3) b += 6; else b -= 18;
+    if (/מימון|תמחור|איגרות חוב|אג"ח|GPU|רכישת (שרתים|שבבים)/.test(t)) return { type: 'financing', base: 28 };
+    return { type: 'ma', base: b, size: maxAmt, rumor, done };
+  }
+  // ---- regulatory / legal
+  if (/FDA/.test(t)) {
+    if (/דחה|דחיית|מכתב תגובה מלא|CRL|סירב|עצר[הה]? את/.test(t)) return { type: 'fda_reject', base: 72 };
+    if (/אישר|אישור|אושר|קיבלה אישור/.test(t) && !/שיתוף פעולה|מרחיבות|המאושר|יבוצע/.test(t)) return { type: 'fda_approve', base: /510\(k\)|קטטר|התקן|מכשיר|פלטפורמה|תוספת התוויה/.test(t) ? 40 : 56 };
+    if (/שלב (2|3|II|III)|ניסוי/.test(t) && /(עמד|הצליח|לא עמד|כשל|נכשל)/.test(t)) return { type: 'trial', base: /נכשל|כשל|לא עמד/.test(t) ? 70 : 60 };
+  }
+  if (/(שלב (2|3)|ניסוי קליני)/.test(t) && /(נכשל|כשל|לא עמד ביעד|עמד ביעד|הצליח|תוצאות חיוביות)/.test(t)) return { type: 'trial', base: /נכשל|כשל|לא עמד/.test(t) ? 70 : 58 };
+  if (/FTC|DOJ|משרד המשפט|SEC\b|בית המשפט|שופט|הנציבות האירופית|CMA|בית הדין|רגולטור|ITC|FCC/.test(t)) {
+    const decided = /אישר[הו]?|דחת[הו]?|החליט|קנס|פסק|הכריע|הטיל|הורה|ביטל|חסם|אושרה|הסדר/.test(t) && !/לא פסק|טרם|מבקש|עתירה|דורש|צפוי|עשוי|טוען|לבדיקה|תעריף/.test(t);
+    if (decided) { let b = 38; if (maxAmt >= 1) b = 66; else if (maxAmt >= 0.1) b = 48; if (/חסם|חוסם|מונע|מאשר את (המיזוג|הרכישה)|אישר את (המיזוג|הרכישה)/.test(t)) b = Math.max(b, 66); return { type: 'legal', base: b }; }
+    return { type: 'legal_soft', base: 18 };
+  }
+  // ---- macro
+  if (macroItem || /הפד|ECB|בנק ישראל|BoJ|BoE/.test(t)) {
+    const cb = /החליט|הותיר|הותירה|העלה את הריבית|הוריד את הריבית|החלטת ריבית|הפחית[הה]? ריבית|העלתה ריבית/.test(t) && /ריבית/.test(t) && !stmt && !/דרישה|דרישתו|דורש|חזר|קורא|אין החלטה|ללא החלטה/.test(t);
+    if (cb) return { type: 'cb', base: /הפד|Fed|FOMC/.test(t) ? 84 : /ECB|BoE|BoJ|בנק ישראל|בנק אנגליה|בנק יפן/.test(t) ? 66 : 28 };
+    const us = /ארה"?ב|ארה״ב|ארצות הברית|BEA|BLS/.test(t);
+    const big = /CPI|PCE|מדד המחירים לצרכן|מדד המחירים ליצרן|אינפלציית|תמ"?ג|GDP|NFP|דוח התעסוקה|משרות (שנוספו|חדשות)|שיעור האבטלה|ריבית הפד/.test(t) && !/אמון|ציפיות|תביעות|JOLTS|משרות פנויות|מניות|חוזי|Nikkei|שימוע/.test(t);
+    const sur = /מעל (ה)?(צפי|תחזית|הציפיות|קונצנזוס)|מתחת ל(צפי|תחזית|ציפיות|קונצנזוס)|הפתיע|לעומת צפי|מול צפי|לעומת תחזית/.test(t);
+    const data = /אינפלציה|מדד|PMI|CPI|PCE|PPI|תמ"?ג|GDP|אבטלה|תעסוקה|משרות|ייצור תעשייתי|מכירות קמעונאיות|סחר חוץ|מאזן סחר|צמיחה|ISM|הוצאות משקי הבית|הזמנות|יצוא|יבוא/.test(t) && (/\d/.test(t));
+    if (data) {
+      if (us && big) return { type: 'macro_us_key', base: sur ? 86 : 66, sur };
+      if (us) return { type: 'macro_us', base: sur ? 56 : 28, sur };
+      const major = /אירו|גוש|גרמניה|בריטניה|יפן|סין|ישראל/.test(t); return { type: 'macro_other', base: major ? (sur ? 46 : 26) : 14, sur };
+    }
+    if (/OPEC|אופ"?ק|אופק\+/.test(t) && /החליט|הסכימו על|הגדל|הפחת/.test(t) && !/הדגישו|הוולונטריות|אמר|מדגיש/.test(t)) return { type: 'opec', base: 68 };
+    if (/מכס(ים)?|סנקציות|אמברגו/.test(t) && /\d+%|הוטלו|הוטל|אושרו|נכנס|חותם|נחתם|הוכרזו/.test(t) && !stmt) return { type: 'tariff', base: 62 };
+    if (/תקיפה|הותקפ|הפצצה|פיצוץ|הפסקת אש|הסכם שלום|הורמוז|מכליות|חסימת מצר|פלישה|הוטבע|הוטבעה|כורה|מוקשים/.test(t)) {
+      if (stmt) return { type: 'geo_statement', base: 16 };
+      let b = 46; if (/נפט|גז|הורמוז|מכליות|שבבים|מצר|תעלת|ים האדום|נמל/.test(t)) b += 14; if (/הרוגים|הרוג|\d+ (פצועים|ספינות|מכליות)/.test(t)) b += 4; if (rumor) b -= 10;
+      return { type: 'geo_hard', base: b };
+    }
+    if (stmt) return { type: 'macro_statement', base: 10 };
+    return { type: 'macro_other_item', base: 14 };
+  }
+  // ---- corporate events with magnitude
+  if (/ריקול|Recall/.test(t)) return { type: 'recall', base: 46 };
+  if (/פריצה|מתקפת סייבר|תקלה|הפסקת שירות|השבתה/.test(t) && !stmt && !/נפתרה|נפתרו|קצרה|עמוד הסטטוס|סומנו|מסומנת|מוגבל/.test(t)) return { type: 'incident', base: mega || (rank <= 100) ? 46 : 28 };
+  if (/פיטורים|קיצוץ (של )?[\d,]+ משרות|מפטרת|יפוטרו/.test(t)) { const n = (t.match(/([\d,]{3,}) (משרות|עובדים)/) || [])[1]; return { type: 'layoffs', base: n && +n.replace(/,/g, '') >= 1000 ? 48 : 30 }; }
+  if (/פיצול מניות|Stock split/i.test(t)) return { type: 'split', base: 44 };
+  if (/הנפקה|IPO/.test(t)) return { type: 'ipo', base: maxAmt >= 1 ? 44 : 22 };
+  if (/(חתמה|חתם|זכתה|זכה|הוענק|הוענקה|אישר[הו]? (חוזה|הזמנה)|הזמנה של|הסכם (לאספקה|רב.?שנתי|ל-))/.test(t) && !/אג"ח|תעריף|רישוי|אבני דרך/.test(t) && maxAmt >= 1) return { type: 'big_contract', base: maxAmt >= 10 ? 62 : 46 };
+  if (/זינק|זינקה|צנח|צנחה|ירדה|עלתה|ירד|עלה|נפל|נפלה/.test(t) && /(המניה|מניית|מניה)/.test(t) && maxPct >= 3 && /(בטרום|בפתיחה|במסחר|ביום|היום|אחרי השעות|בשעות המסחר המורחבות|לאחר הדוח|בעקבות)/.test(t) && !/בחודש|בשבוע|מאז|בשנה|מתחת לשיא|מהשיא/.test(t)) {
+    let b = maxPct >= 15 ? 64 : maxPct >= 10 ? 58 : maxPct >= 6 ? 46 : 30; if (/במסחר המוקדם|טרום|Pre-?market|אחרי השעות|בשעות המסחר המורחבות|לאחר הדוח/.test(t)) b += 4; return { type: 'move', base: b, pct: maxPct };
+  }
+  if (/שפל 52 שבועות|שיא 52 שבועות|ממוצע נע/.test(t)) return { type: 'technical', base: 8 };
+  if (/משיק|משיקה|מציגה|מציג|מכריז|הכריז|הודיעה|נבחרה|פרס|הוכרה|תורמת|תרומה|מענק|Giving|מקצה|השקעה|משקיעה|תוכנית|פוסט|בלוג|גרסה|מוצר|AI\b/.test(t)) return { type: 'pr', base: maxAmt >= 1 ? 30 : 16 };
+  return { type: 'other', base: 14 };
+}
+
+// score(article, ctx) -> { score: 0..100, type, why, d, rank }. article = toScorerArticle() shape. ctx = { rank }.
+function score(a, ctx = {}) {
+  const t = a.title; const tk = (a.tickers || '').split(' ').filter(Boolean);
+  const ranks = ctx.rank || {};
+  const rank = tk.length ? Math.min(...tk.map((s) => ranks[s] || 9999)) : 9999;
+  const d = detect(t, a, rank); let s = d.base; const why = [d.type + ':' + d.base];
+  // fame / relevance (device-independent)
+  let fame = 0; if (tk.some((x) => MEGA.has(x))) fame = 14; else if (rank <= 30) fame = 9; else if (rank <= 100) fame = 5; else if (rank <= 500) fame = 2;
+  if (!tk.length && FAMOUS_RE.test(t)) fame = Math.max(fame, 6);
+  if (tk.some((x) => IL.has(x)) || /טבע\b|אלביט|צ'ק פוינט|וויקס|בנק ישראל|שקל/.test(t)) fame += 6;
+  if (!['analyst', 'law_firm', 'pr', 'earnings_headline', 'dividend', 'technical', 'macro_statement', 'geo_statement'].includes(d.type)) { s += fame; if (fame) why.push('fame+' + fame); }
+  else if (fame >= 9) { s += 3; why.push('fame+3'); }
+  // specificity
+  if (/[\d]/.test(t) && /(\$|%|מיליארד|מיליון)/.test(t) && !['analyst', 'law_firm', 'pr'].includes(d.type)) { s += 3; why.push('numbers+3'); }
+  // freshness / provenance penalties
+  const late = a.late === 'True'; const stale = staleDays(t, a.date);
+  if (late || stale > 2) { s = Math.min(s * 0.55, 45); why.push('stale×0.55,cap45'); }
+  if (/קריאה שניונית|קריאה משנית/.test(t)) { s -= 8; why.push('secondary-8'); }
+  if (/טרם אומת|לא אומת|ללא אימות|\(דיווח, לא/.test(t) && !['ma'].includes(d.type)) { s -= 10; why.push('unverified-10'); }
+  if (STATEMENT.test(t) && !['geo_statement', 'macro_statement', 'analyst'].includes(d.type)) { s -= 8; why.push('statement-8'); }
+  if (/לפי (StockTwits|Kalkine|Longbridge|TIKR|MarketBeat|StockAnalysis|GuruFocus|Gokhshtein|Tickerreport|TokenPost|Quiver)/.test(t) || /^(MarketBeat|StockAnalysis|GuruFocus|TIKR|TipRanks)/.test(a.source || '')) { s -= 8; why.push('aggregator-8'); }
+  if (a.dup_of) { s = Math.min(s, 30); why.push('dup:cap30'); }
+  // v2 hard-out caps: these classes stay below the push floor (12) so they never notify.
+  // Exception: a PR / financing item whose base is already >= 28 (large disclosed $ amount) stays eligible.
+  const OUT_CAP = { analyst: 6, law_firm: 6, holdings_13f: 6, technical: 6, earnings_headline: 6, macro_statement: 6, geo_statement: 6, dividend: 6, pr: 6 };
+  if (OUT_CAP[d.type] != null && !(d.type === 'pr' && (d.base || 0) >= 28)) {
+    if (s > OUT_CAP[d.type]) { why.push('outcap' + OUT_CAP[d.type]); s = OUT_CAP[d.type]; }
+  }
+  s = Math.max(0, Math.min(100, Math.round(s)));
+  return { score: s, type: d.type, why: why.join(' '), d, rank };
+}
+
+// ---------- push title builder (deterministic, <= 60 chars, notification only) ----------
+const MAXLEN = 60;
+function clean(t, hasTk) {
+  if (hasTk) { const i = t.indexOf(':'); if (i > 0 && i <= 60 && !/[;\d]/.test(t.slice(0, i)) && !/^(פורסם|הודעת|עדכון)/.test(t)) t = t.slice(i + 1).trim(); }
+  return t.replace(/^(פורסם באיחור [-|]\s*)/, '').replace(/^(הודעת [^|]{2,40}\|\s*)/, '').replace(/^\d{1,2} ב\S+ \|\s*/, '').replace(/^(עדכון ל-n-\d+\s*[,|]?\s*|עדכון ותיקון\s*\|\s*|השלמה ל[^|]+\|\s*)/, '')
+    .replace(/^[^:()]{2,60}\(([A-Z][A-Z0-9.\-]{0,9})\):\s*/, '').replace(/^[A-Za-z][\w &.,'’\-]{1,40}:\s*/, '').replace(/^לפי [^,:]{2,40},\s*/, '').replace(/\s*\((?:PR Newswire|Business Wire|Reuters[^)]*|GlobeNewswire|קריאה[^)]*)\)\s*$/, '').trim();
+}
+function trunc(s, n) { if (s.length <= n) return s; const cut = s.slice(0, n - 1); const i = cut.lastIndexOf(' '); return (i > n * 0.55 ? cut.slice(0, i) : cut).replace(/[,;:\-–]\s*$/, '') + '…'; }
+const money = (b) => b >= 1 ? '$' + (b >= 100 ? Math.round(b) : (+b.toFixed(1))) + 'B' : '$' + Math.round(b * 1000) + 'M';
+function pfx(a, one) { const tk = (a.tickers || '').split(' ').filter(Boolean); if (!tk.length) return ''; return (tk.length === 1 || one) ? tk[0] : tk.slice(0, 2).join('/'); }
+const EMOJI = { ma: '🤝', earn_up: '🟢', earn_down: '🔴', guide_up: '📈', guide_down: '📉', fda_approve: '💊', fda_reject: '⛔', trial: '🧪', mgmt: '👤', cb: '🏦', macro: '📊', geo: '🌍', oil: '🛢️', legal: '⚖️', bankruptcy: '🚨', halt: '⏸️', move_up: '🚀', move_down: '🔻', split: '✂️', index: '➕', short: '🕳️', contract: '🧾', recall: '🔧', incident: '⚠️', layoffs: '✂️', buyback: '💰', dividend: '💵', default: '📰' };
+function build(a, r) {
+  const t = a.title, c = clean(t, !!(a.tickers || '').trim()), P = pfx(a), d = r.d;
+  const fit = (emoji, p, b) => { const lead = emoji + ' ' + (p ? p + ': ' : ''); return lead + trunc(b, MAXLEN - lead.length); };
+  const first = (s) => s.split(/[;؛]|\s[–-]\s/)[0].trim();
+  switch (r.type) {
+    case 'ma': {
+      const P1 = pfx(a, true); let m = t.match(/תמכור את (.+?) ל-?(.+?) תמורת ([^;,]+)/); if (m) return fit(EMOJI.ma, P1, `מוכרת ${trunc(m[1], 18)} ל-${trunc(m[2], 14)} ב-${money(d.size)}`);
+      m = c.match(/(השלימה את )?רכישת (?:חברת )?([^,;:()]+?)(?: בעסקת| ב-?\$| ב\d| בשווי| תמורת| לפי| מ-| מקרנות| בברזיל|,|;|$)/);
+      const tgt = m ? trunc(m[2].trim(), 24) : null; const size = d.size > 0 ? ' ב-' + money(d.size) : '';
+      if (tgt) return fit(EMOJI.ma, P1, `${d.done ? 'השלימה רכישת' : d.rumor ? 'בוחנת רכישת' : 'רוכשת את'} ${tgt}${size}`);
+      return fit(EMOJI.ma, P1, first(c)); }
+    case 'earnings': {
+      const c2 = c.replace(/\b(Q\d|FY\d*)\b/g, ''); const rev = c2.match(/הכנסות[^\d]{0,25}([\d.,]+) (מיליארד|מיליון)/), est = c.match(/מול (?:ה)?צפי(?: של| ה?מצוטט)? ([\d.,]+)( מיליארד| מיליון)?/), eps = c.match(/(?:EPS|רווח (?:מתואם )?(?:למניה )?(?:של )?)[^\d]{0,12}([\d.]+) דולר/);
+      const up = d.dir > 0, em = d.dir === 0 ? EMOJI.default : up ? EMOJI.earn_up : EMOJI.earn_down; const parts = [];
+      if (rev) parts.push(`הכנסות $${rev[1]}${rev[2] === 'מיליארד' ? 'B' : 'M'}`);
+      else if (eps) parts.push(`EPS $${eps[1]}`);
+      if (est && rev) parts.push(`מול צפי ${est[1]}`);
+      else if (/מעל (ה)?(צפי|הציפיות|קונצנזוס)/.test(c)) parts.push('מעל הצפי'); else if (/מתחת ל(צפי|ציפיות|קונצנזוס)/.test(c)) parts.push('מתחת לצפי');
+      if (/העלאת תחזית|העלתה את התחזית/.test(c)) parts.push('והעלאת תחזית'); if (/קיצוץ תחזית|הורידה את התחזית/.test(c)) parts.push('וקיצוץ תחזית');
+      if (!parts.length || (!rev && !eps && parts.length < 2)) return fit(em, P, first(c));
+      return fit(em, P, parts.join(' ')); }
+    case 'guidance': return fit(d.dir > 0 ? EMOJI.guide_up : EMOJI.guide_down, P, first(c));
+    case 'preannounce': return fit(EMOJI.guide_down, P, first(c));
+    case 'fda_approve': { const m = c.match(/FDA (?:אישר את|אישרה את) ([^;,]+?)(?: לטיפול| לדימות| בגישה| להפחתת| ל-|;|,|$)/) || c.match(/אישור FDA(?: 510\(k\))? ל-?([^;,]+?)(?: לדימות| להפחתת| לסגירת|;|,|$)/); return fit(EMOJI.fda_approve, P, m ? `אישור FDA ל-${trunc(m[1].trim().replace(/^(מכשור|התקן|מכשיר|פלטפורמת|קטטר|מוצר|תרופה|מערכת) /, '').replace(/^ה-?(?=[A-Z])/, ''), 30)}` : first(c)); }
+    case 'fda_reject': case 'trial': return fit(r.type === 'trial' ? EMOJI.trial : EMOJI.fda_reject, P, first(c));
+    case 'mgmt': { const m = t.match(/([A-Z][\w.'’-]+(?: [A-Z][\w.'’-]+){1,2}) (מונה|ימונה|מונתה|מתפטר|מתפטרת|פורש|פורשת)[^;,]*?(?:ל|-)(מנכ"ל|מנכ״ל|CEO|CFO|COO|סמנכ"ל הכספים|יו"ר|יו״ר)/); if (m) return fit(EMOJI.mgmt, P, `${m[1]} ${m[2]} ל${m[3].replace(/^CEO$/, '-CEO').replace(/^CFO$/, '-CFO').replace(/^COO$/, '-COO')}`.replace('ל-', 'ל-')); return fit(EMOJI.mgmt, P, first(c)); }
+    case 'cb': return fit(EMOJI.cb, P, first(c));
+    case 'macro_us_key': case 'macro_us': case 'macro_other': return fit(EMOJI.macro, P, first(c));
+    case 'opec': case 'geo_hard': case 'tariff': return fit(/נפט|גז|הורמוז|מכליות/.test(c) ? EMOJI.oil : EMOJI.geo, P, first(c));
+    case 'legal': return fit(EMOJI.legal, P, first(c));
+    case 'bankruptcy': return fit(EMOJI.bankruptcy, P, first(c));
+    case 'halt': return fit(EMOJI.halt, P, first(c));
+    case 'move': return fit(/עלתה|זינק|עלה/.test(c) ? EMOJI.move_up : EMOJI.move_down, P, first(c));
+    case 'split': return fit(EMOJI.split, P, first(c)); case 'index_add': return fit(EMOJI.index, P, first(c)); case 'short_report': return fit(EMOJI.short, P, first(c));
+    case 'big_contract': return fit(EMOJI.contract, P, first(c)); case 'recall': return fit(EMOJI.recall, P, first(c)); case 'incident': return fit(EMOJI.incident, P, first(c));
+    case 'layoffs': return fit(EMOJI.layoffs, P, first(c)); case 'buyback': return fit(EMOJI.buyback, P, first(c)); case 'dividend_cut': case 'dividend_hike': return fit(EMOJI.dividend, P, first(c));
+    default: return fit(EMOJI.default, P, first(c));
+  }
+}
+
+// ---------- eligibility (Part A: temporary fixed floor until the Worker budget is approved) ----------
+const FLOOR_WEEKDAY = 13, FLOOR_WEEKEND = 15, DUP_BYPASS = 80;
+function isWeekendIL(now) {
+  const wd = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Jerusalem', weekday: 'short' }).format(now || new Date());
+  return wd === 'Sat' || wd === 'Sun';
+}
+function floorFor(now) { return isWeekendIL(now) ? FLOOR_WEEKEND : FLOOR_WEEKDAY; }
+// scored = score() result; article = ORIGINAL news.json record (for suppress_push / follow-up markers, read-only)
+function pushable(scored, article, now) {
+  if (!scored) return false;
+  if (article && article.suppress_push === true) return false;           // read, never write
+  if (isFollowUp(article || {}) && scored.score < DUP_BYPASS) return false; // one story, one push
+  return scored.score >= floorFor(now);
+}
+
+module.exports = {
+  score, build, detect, staleDays, amounts,
+  toScorerArticle, tickersOf, isLate, isFollowUp, loadRank,
+  pushable, floorFor, isWeekendIL,
+  FLOOR_WEEKDAY, FLOOR_WEEKEND, DUP_BYPASS, MAXLEN,
+};

@@ -7,6 +7,7 @@
 const { execFileSync } = require('child_process');
 const fs = require('fs');
 require('../alerts-core.js');
+const pushScore = require('./push-score.cjs');
 const URL_ = process.env.PUSH_NEWS_URL || 'https://savage-orderbook.oriboyianjo.workers.dev/push/v2/news';
 const arg = (n) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : ''; };
 const warn = (m) => console.log('::warning::push-news: ' + m);
@@ -38,7 +39,35 @@ function alertReports(r0, r1, now = Date.now(), cap = 120) {
   if (out.length > cap) warn('reports: ' + out.length + ' alert-worthy rows, sending the ' + cap + ' biggest companies');
   return out.slice(0, cap);
 }
-module.exports = { alertReports };
+
+// ST-PUSH-FILTER (Part A): score the already-read newest-80 list and attach score/type/push_title
+// to COPIES for the Worker intent payload. This is notification-only: the array read from news.json
+// and the file on disk are never mutated, nothing is written back, and items below the floor are
+// omitted from the POST body only (they stay published in the app). A scorer exception is a push
+// problem, never a feed problem: it is logged and the item is sent unscored (today's behavior).
+function scoreNewsForPush(items, opts = {}) {
+  const rank = opts.rank || pushScore.loadRank(opts.rankFile);
+  const now = opts.now != null ? new Date(opts.now) : new Date();
+  const scoreFn = opts._score || pushScore.score, buildFn = opts._build || pushScore.build;
+  const warnFn = opts.warn || warn;
+  const out = []; let omitted = 0, errors = 0;
+  for (const item of items) {
+    let r = null, title = null;
+    try {
+      const sa = pushScore.toScorerArticle(item);
+      r = scoreFn(sa, { rank });
+      title = buildFn(sa, r);
+    } catch (e) {
+      errors++;
+      warnFn('scorer failed for ' + ((item && item['מזהה']) || '?') + ': ' + e.message + '; item sent unscored');
+    }
+    if (r && pushScore.pushable(r, item, now)) out.push({ ...item, score: r.score, score_type: r.type, push_title: title });
+    else if (r) omitted++;
+    else out.push({ ...item }); // unscored fallback: a scorer failure must not drop the notification
+  }
+  return { news: out, omitted, errors };
+}
+module.exports = { alertReports, scoreNewsForPush };
 
 if (require.main === module) (async () => {
   if (!key)throw new Error('PUSH_NEWS_KEY missing; nothing queued');
@@ -56,6 +85,12 @@ if (require.main === module) (async () => {
   if (!news.length && !reports.length) { console.log('push-news: nothing to send'); return; }
   const commit=git('rev-parse',after)?.trim();if(!commit)throw new Error('Exact commit unavailable');
   const commitTime=Number(git('show','-s','--format=%ct',after)?.trim())*1000;
+  if (news.length) {
+    const s = scoreNewsForPush(news, { now: new Date(commitTime) });
+    if (s.omitted || s.errors) console.log('push-news: scoring omitted ' + s.omitted + ' of ' + news.length + ' items from the push intent (feed unchanged)' + (s.errors ? '; ' + s.errors + ' scorer failures sent unscored' : ''));
+    news = s.news;
+  }
+  if (!news.length && !reports.length) { console.log('push-news: nothing to send (all items below the push floor; feed unchanged)'); return; }
   const body = JSON.stringify({ schema:2, commit, commitTime, news, reports });
   if(Buffer.byteLength(body)>1000000)throw new Error('Publication intent exceeds safe request size');
   // Retry transient failures (network, 429, 5xx such as a Cloudflare daily-limit 500) with backoff: ~3.5 min in total.
