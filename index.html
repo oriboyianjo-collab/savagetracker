@@ -775,6 +775,9 @@ html.ext-sess .pcard .pc-d .xl,html.ext-sess .wr .pc-d .xl{min-height:13px}
 .det-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:8px;row-gap:14px;padding:12px 14px 16px;border-top:1px solid var(--border)}.det-g[hidden]{display:none}
 .det-g>div{min-width:0}.det-g>div:nth-child(3n+1){text-align:start}.det-g>div:nth-child(3n+2){text-align:center}.det-g>div:nth-child(3n){text-align:end}
 .det-g span{display:block;font-size:.68rem;color:var(--muted);line-height:1.25;margin-bottom:3px;min-height:1.7em}
+/* Fund 3-col grid: reserve two label lines so a wrapping "מכפיל רווח (קרן)" + ⓘ does not push that cell's value below its neighbors. */
+.det-g:not(.det-co)>div>span{min-height:2.55em;display:flex;flex-wrap:wrap;align-items:flex-start;column-gap:4px}
+.det-g:not(.det-co)>div>span .ib{flex:0 0 auto}
 .det-g b{display:block;font-size:.9rem;font-weight:700;direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-variant-numeric:tabular-nums}.det-g>div:nth-child(3n+1) b{text-align:right}.det-g>div:nth-child(3n) b{text-align:left}.det-g>div:nth-child(3n+2) b{text-align:center}.det-g b.na{color:var(--muted);font-weight:600}
 .det-g.det-co{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:0;row-gap:0;padding:2px 14px 6px}
 .det-g.det-co>div:nth-child(n){display:flex;flex-direction:column;align-items:flex-start;text-align:start;padding:10px 0}
