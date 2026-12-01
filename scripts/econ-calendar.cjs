@@ -67,17 +67,18 @@ async function collect(http, opts, log) {
     ['dol', dol.ingest],
     ['eia', eia.ingest],
     ['fed', fed.ingest],
-    ['pmi-schedule', pmi.ingest],
     ['regional-fed', other.ingestRegional],
     ['treasury', other.ingestTreasury],
     ['eurostat', other.ingestEurostat],
     ['weekly-schedule', weekly.ingest],
+    // pmi runs last: an S&P 403 stops only pmi.spglobal.com (per-host stop in http.cjs),
+    // and last position keeps it from delaying every other official host.
+    ['pmi-schedule', pmi.ingest],
   ];
+  // No blanket skip here: a 403/429 blocks only its own host (http.cjs), so one stopped
+  // host must not abandon the other official sources. Each runner catches its own
+  // HTTP_STOP / HTTP_BLOCKED; a failed runner is recorded and the rest still run.
   for (const [name, fn] of runners) {
-    if (http.isBlocked()) {
-      skipped.push({ source: name, reason: 'stopped after HTTP 403/429' });
-      continue;
-    }
     try {
       const r = await fn(http, opts);
       candidates.push(...(r.candidates || []));
@@ -85,7 +86,6 @@ async function collect(http, opts, log) {
     } catch (e) {
       log(`${name} failed: ${e.message}`);
       skipped.push({ source: name, reason: e.message, stop: e.code === 'HTTP_STOP' || e.code === 'HTTP_BLOCKED' });
-      if (e.code === 'HTTP_STOP' || e.code === 'HTTP_BLOCKED') break;
     }
   }
   return { candidates, skipped };

@@ -132,7 +132,7 @@ async function ingest(http, opts = {}) {
   ];
 
   for (const [name, url, parse] of steps) {
-    if (http.isBlocked && http.isBlocked()) {
+    if (http.isBlocked && http.isBlocked(url)) {
       skipped.push({ source: name, reason: 'stopped after HTTP 403/429' });
       continue;
     }

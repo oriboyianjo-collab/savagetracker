@@ -10,10 +10,20 @@ function redact(u) {
 
 function createHttp() {
   let lastAt = 0;
-  let blocked = null; // { status, url, at }
+  const blockedHosts = new Map(); // hostname -> { status, url, at }; a 403/429 blocks only that host, never the process
   const log = [];
 
-  function isBlocked() { return blocked; }
+  function hostOf(u) {
+    try { return new URL(String(u)).hostname.toLowerCase(); } catch { return String(u || ''); }
+  }
+
+  // Per-host stop: with a URL, says whether THAT host is stopped; without one, returns
+  // the first block (callers that only ask "did anything stop"). The stop rule is per host:
+  // no more requests to the blocked host, no retry, no alternative route - other official hosts proceed.
+  function isBlocked(url) {
+    if (url == null) return blockedHosts.size ? blockedHosts.values().next().value : null;
+    return blockedHosts.get(hostOf(url)) || null;
+  }
 
   async function waitGap() {
     const wait = lastAt + MIN_GAP_MS - Date.now();
@@ -21,10 +31,11 @@ function createHttp() {
   }
 
   async function get(url, opts = {}) {
-    if (blocked) {
-      const err = new Error(`http blocked after ${blocked.status} from ${blocked.url}`);
+    const prior = blockedHosts.get(hostOf(url));
+    if (prior) {
+      const err = new Error(`http blocked after ${prior.status} from ${prior.url}`);
       err.code = 'HTTP_BLOCKED';
-      err.status = blocked.status;
+      err.status = prior.status;
       throw err;
     }
     await waitGap();
@@ -39,8 +50,8 @@ function createHttp() {
     const buf = Buffer.from(await res.arrayBuffer());
     const rec = { url: redact(url), status: res.status, bytes: buf.length };
     log.push(rec);
-    if (res.status === 403 || res.status === 429) {   // always stop on 403/429; allowStatuses only ever applies to other non-OK statuses
-      blocked = { status: res.status, url: redact(url), at: new Date().toISOString() };
+    if (res.status === 403 || res.status === 429) {   // always stop this host on 403/429; allowStatuses only ever applies to other non-OK statuses
+      blockedHosts.set(hostOf(url), { status: res.status, url: redact(url), at: new Date().toISOString() });
       const err = new Error(`Stopped after HTTP ${res.status} from ${redact(url)} (no retry/workaround)`);
       err.code = 'HTTP_STOP';
       err.status = res.status;

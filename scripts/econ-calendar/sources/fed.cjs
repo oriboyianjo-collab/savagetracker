@@ -232,13 +232,13 @@ async function ingest(http, { from, to, lookbackFrom, now, log = () => {} }) {
   const cp = CATALOG.find((e) => e.id === 'fed-cp');
 
   await publishedRelease(http, H15, h15, '23:15', dateMin, to, out, log);
-  if (http.isBlocked()) return { candidates: out, skipped };
+  if (http.isBlocked(H15)) return { candidates: out, skipped };
   await publishedRelease(http, H41, h41, '23:30', dateMin, to, out, log);
-  if (http.isBlocked()) return { candidates: out, skipped };
+  if (http.isBlocked(H15)) return { candidates: out, skipped };
   await publishedRelease(http, H8, h8, '23:15', dateMin, to, out, log);
-  if (http.isBlocked()) return { candidates: out, skipped };
+  if (http.isBlocked(H15)) return { candidates: out, skipped };
   await publishedRelease(http, CP, cp, '20:00', dateMin, to, out, log);
-  if (http.isBlocked()) return { candidates: out, skipped };
+  if (http.isBlocked(H15)) return { candidates: out, skipped };
 
   // FOMC minutes / calendar (titles only + published flag).
   try {
@@ -279,7 +279,7 @@ async function ingest(http, { from, to, lookbackFrom, now, log = () => {} }) {
       try {
         html = await http.getText(pageUrl);
       } catch (e) {
-        if (http.isBlocked()) throw e;
+        if (http.isBlocked(pageUrl)) throw e;
         log(`Fed events page ${year}-${month} skipped: ${e.message}`);
         skipped.push({ source: 'fed-events', reason: `${year}-${month}: ${e.message}` });
         continue;
@@ -307,7 +307,7 @@ async function ingest(http, { from, to, lookbackFrom, now, log = () => {} }) {
           meta: { agency: 'fed', series: 'fed-speaker' },
         }));
       }
-      if (http.isBlocked()) return { candidates: out, skipped };
+      if (http.isBlocked(H15)) return { candidates: out, skipped };
     }
   } catch (e) {
     log(`Fed events ingest skipped: ${e.message}`);

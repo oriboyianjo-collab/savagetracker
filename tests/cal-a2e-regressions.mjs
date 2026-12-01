@@ -172,8 +172,65 @@ Total Private Construction             1,700,000     1,680,000     1,690,000    
       !!err && err.code === 'HTTP_STOP' && !!h.isBlocked() && h.isBlocked().status === 429, err && String(err.message));
     let err2 = null;
     try { await h.get('https://example.com/other'); } catch (e) { err2 = e; }
-    ok('D: after a stop, later calls throw HTTP_BLOCKED without a new request', !!err2 && err2.code === 'HTTP_BLOCKED', err2 && String(err2.message));
+    ok('D: after a stop, later calls to the SAME host throw HTTP_BLOCKED without a new request', !!err2 && err2.code === 'HTTP_BLOCKED', err2 && String(err2.message));
   } finally { globalThis.fetch = realFetch; }
+}
+
+// --- D2. per-host stop: an S&P 403 blocks only pmi.spglobal.com; other official hosts proceed ---
+{
+  const { createHttp } = require('../scripts/econ-calendar/http.cjs');
+  const realFetch = globalThis.fetch;
+  const calls = [];
+  globalThis.fetch = async (u) => {
+    const url = String(u);
+    calls.push(url);
+    if (url.includes('pmi.spglobal.com')) return { status: 403, ok: false, headers: { get: () => 'text/html' }, arrayBuffer: async () => new ArrayBuffer(0), url };
+    return { status: 200, ok: true, headers: { get: () => 'text/plain' }, arrayBuffer: async () => new TextEncoder().encode('ok').buffer, url };
+  };
+  try {
+    const h = createHttp();
+    let stop = null;
+    try { await h.get('https://www.pmi.spglobal.com/Public/Release/ReleaseDates'); } catch (e) { stop = e; }
+    ok('D2: S&P 403 -> HTTP_STOP', !!stop && stop.code === 'HTTP_STOP' && stop.status === 403, stop && String(stop.message));
+    const after = calls.length;
+    let again = null;
+    try { await h.get('https://www.pmi.spglobal.com/Public/Release/ReleaseDates'); } catch (e) { again = e; }
+    ok('D2: second call to pmi.spglobal.com blocked with NO new request',
+      !!again && again.code === 'HTTP_BLOCKED' && calls.length === after, again && String(again.message));
+    ok('D2: host-scoped isBlocked: pmi blocked, treasury not',
+      !!h.isBlocked('https://www.pmi.spglobal.com/x') && !h.isBlocked('https://home.treasury.gov/x'));
+    const r = await h.getText('https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv');
+    ok('D2: another official host is still fetched after the S&P 403',
+      r === 'ok' && calls.some((u) => u.includes('home.treasury.gov')), JSON.stringify(calls));
+  } finally { globalThis.fetch = realFetch; }
+}
+
+// --- D3. collect(): a stopped host never skips unrelated runners; pmi runs last ---
+{
+  const cal = require('../scripts/econ-calendar.cjs');
+  const calls = [];
+  const stopErr = (host) => Object.assign(new Error(`Stopped after HTTP 403 from https://${host} (no retry/workaround)`), { code: 'HTTP_STOP', status: 403 });
+  const http = {
+    isBlocked: (u) => (u && String(u).includes('pmi.spglobal.com') ? { status: 403, url: 'https://www.pmi.spglobal.com/' } : null),
+    log: [],
+    getText: async (u) => { calls.push(String(u)); if (String(u).includes('pmi.spglobal.com')) throw stopErr('www.pmi.spglobal.com'); return '<html></html>'; },
+    get: async (u) => {
+      calls.push(String(u));
+      if (String(u).includes('pmi.spglobal.com')) throw stopErr('www.pmi.spglobal.com');
+      return { status: 200, buf: Buffer.from('{}'), text: () => '{}', contentType: 'application/json', url: String(u) };
+    },
+  };
+  const keys = { BLS_API_KEY: '', BEA_API_KEY: '', CENSUS_API_KEY: '', EIA_API_KEY: '' };
+  const r = await cal.collect(http, { from: '2026-12-01', to: '2026-12-05', lookbackFrom: '2026-11-17', keys, log: () => {}, now: new Date('2026-12-01T12:00:00Z'), full: false }, () => {});
+  const hosts = (frag) => calls.some((u) => u.includes(frag));
+  ok('D3: pmi stop recorded, no S&P rows',
+    r.skipped.some((x) => x.source === 'spg-calendar' && /403/.test(x.reason) && !/rule dates used/.test(x.reason)) && !r.candidates.some((c) => c._meta && c._meta.agency === 'spglobal'), JSON.stringify(r.skipped.filter((x) => /spg|pmi/.test(x.source))));
+  ok('D3: unrelated official hosts still fetched despite the pmi stop (treasury + eurostat + fed)',
+    hosts('fiscaldata.treasury.gov') && hosts('ec.europa.eu') && hosts('federalreserve.gov'), JSON.stringify(calls.slice(0, 40)));
+  ok('D3: pmi-schedule ran LAST (its host appears only after the other hosts)',
+    calls.length > 0 && calls.findIndex((u) => u.includes('pmi.spglobal.com')) > calls.findIndex((u) => u.includes('federalreserve.gov'))
+      && calls.findIndex((u) => u.includes('pmi.spglobal.com')) > calls.findIndex((u) => u.includes('fiscaldata.treasury.gov')),
+    JSON.stringify(calls.slice(0, 40)));
 }
 
 // --- E. Fed speakers from the official Board month page ---

@@ -165,7 +165,7 @@ async function ingest(http, { from, to, lookbackFrom, keys = {}, log = () => {},
   for (const w of work) {
     const tk = `${w.spec.table}|${w.spec.freq || 'M'}|${w.ref.year}`;
     if (!(tk in tables)) {
-      if (http.isBlocked()) break;
+      if (http.isBlocked(API)) break;
       try {
         const url = `${API}?UserID=${key}&method=GetData&datasetname=NIPA&TableName=${w.spec.table}&Frequency=${w.spec.freq || 'M'}&Year=${w.ref.year - 1},${w.ref.year}&ResultFormat=JSON`;
         const res = await http.get(url, { accept: 'application/json' });
