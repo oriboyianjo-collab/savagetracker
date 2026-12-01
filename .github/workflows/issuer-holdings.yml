@@ -17,7 +17,7 @@ on:
         required: false
         default: 'false'
   push:
-    paths: ['holdings/extra-funds.json', 'scripts/fetch-issuer-holdings.cjs']
+    paths: ['holdings/extra-funds.json', 'scripts/fetch-issuer-holdings.cjs', 'scripts/fetch-etf-metrics.cjs']
   issues:
     types: [opened]
 permissions:
@@ -37,8 +37,10 @@ jobs:
         with: { ref: main }
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
-      - name: install xlsx (SPDR files)
-        run: npm install --no-save --no-audit --no-fund xlsx@0.18.5
+      - name: install xlsx (SPDR files) + poppler (Vanguard profile PDF)
+        run: |
+          npm install --no-save --no-audit --no-fund xlsx@0.18.5
+          sudo apt-get install -y poppler-utils
       - name: add ticker (issue title / manual input)
         env:
           ISSUE_TITLE: ${{ github.event.issue.title }}
@@ -55,7 +57,7 @@ jobs:
         if: github.event.inputs.dry_run != 'true'
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add holdings/issuer.json holdings/extra-funds.json
+          git add holdings/issuer.json holdings/extra-funds.json holdings/etf-metrics.json
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -m "issuer holdings update"
           for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && break || sleep 5; done
