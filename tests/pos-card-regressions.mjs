@@ -26,18 +26,29 @@ const MODEL = {
   SOXL: { last: 22, prev: 20, k: 1.02, name: 'Direxion Daily Semiconductor Bull 3X', cap: '12.34B' },
   TSLQ: { last: 12, prev: 14, k: 1.015, name: 'Direxion Daily TSLA Bear 1X', cap: '1.2B' },
   NVDA: { last: 130, prev: 128, k: 1.005, name: 'NVIDIA Corp', cap: '3.2T' },
+  SPLT: { last: 6, prev: 6, k: 1, name: 'Synthetic Split Co', cap: '0.6B' },
+  SPL2: { last: 8, prev: 8, k: 1, name: 'Synthetic Split Two', cap: '0.8B' },
   'ILS=': { last: 3.5, prev: 3.5, k: 1, name: 'USD/ILS', cap: '-' },   // FX: keep the seeded 3.5 rate stable
 };
 const gen = { last: 100, prev: 100, k: 1, name: 'Synthetic', cap: '1.0B' };
-function nyToday() { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date()); }
-function lastWeekday(d) { const x = new Date(d + 'T12:00:00Z'); while (x.getUTCDay() === 0 || x.getUTCDay() === 6) x.setUTCDate(x.getUTCDate() - 1); return x.toISOString().slice(0, 10); }
-const LAST_D = lastWeekday(nyToday());
+function lastNySession() {   // last COMPLETED NY session: before the 16:00 ET close on a weekday that's the previous trading day
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+  const x = new Date(`${p.year}-${p.month}-${p.day}T12:00:00Z`), wd = () => x.getUTCDay() !== 0 && x.getUTCDay() !== 6, mins = (+p.hour % 24) * 60 + (+p.minute);
+  if (wd() && mins < 16 * 60) x.setUTCDate(x.getUTCDate() - 1);
+  while (!wd()) x.setUTCDate(x.getUTCDate() - 1);
+  return x.toISOString().slice(0, 10); }
+const LAST_D = lastNySession();
 function* weekdays(from, to) { const d = new Date(from + 'T12:00:00Z'), e = new Date(to + 'T12:00:00Z'); while (d <= e) { if (d.getUTCDay() !== 0 && d.getUTCDay() !== 6) yield d.toISOString().slice(0, 10); d.setUTCDate(d.getUTCDate() + 1); } }
 function dailyClose(sym, d) {
   const m = MODEL[sym] || gen;
-  if (d >= LAST_D) return m.last;
-  let n = 0; for (const w of weekdays(d, LAST_D)) { if (w > d && w <= LAST_D) n++; }   // weekdays strictly after d, up to LAST_D
-  return n <= 1 ? m.prev : Math.min(m.prev * Math.pow(m.k, n - 1), 9000);
+  let c;
+  if (d >= LAST_D) c = m.last;
+  else {
+    let n = 0; for (const w of weekdays(d, LAST_D)) { if (w > d && w <= LAST_D) n++; }   // weekdays strictly after d, up to LAST_D
+    c = n <= 1 ? m.prev : Math.min(m.prev * Math.pow(m.k, n - 1), 9000);
+  }
+  if ((sym === 'SPLT' || sym === 'SPL2') && d < '2026-11-10') c *= 2;   // synthetic 2:1 split on 2026-11-10
+  return c;
 }
 const etFmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
 function etToUtcMs(d, hh, mm) {
@@ -144,13 +155,17 @@ localStorage.setItem('portfolioTracker.ports.v1', JSON.stringify({version:1,acti
  {id:'t0',ts:1,type:'deposit',date:'2026-10-01',currency:'USD',amount:60000,note:'synthetic'},
  {id:'t1',ts:2,type:'buy',date:'2026-11-02',symbol:'SOXL',currency:'USD',qty:100,price:18,fee:0,note:'synthetic'},
  {id:'t2',ts:3,type:'buy',date:'2026-11-20',symbol:'SOXL',currency:'USD',qty:50,price:19,fee:0,note:'synthetic'},
- {id:'t3',ts:4,type:'sell',date:'2026-11-25',symbol:'TSLQ',currency:'USD',qty:30,price:15,fee:0,note:'synthetic short'}
+ {id:'t3',ts:4,type:'sell',date:'2026-11-25',symbol:'TSLQ',currency:'USD',qty:30,price:15,fee:0,note:'synthetic short'},
+ {id:'t4',ts:5,type:'buy',date:'2026-11-03',symbol:'SPLT',currency:'USD',qty:10,price:5,fee:0,note:'synthetic'},
+ {id:'t5',ts:6,type:'buy',date:'2026-11-03',symbol:'SPL2',currency:'USD',qty:10,price:8,fee:0,note:'synthetic'}
 ]}]}));
 localStorage.setItem('portfolioTracker.v2', JSON.stringify({version:2,txs:[],assets:{
  SOXL:{name:'Direxion Daily Semiconductor Bull 3X',type:'stock',currency:'USD'},
  TSLQ:{name:'Direxion Daily TSLA Bear 1X',type:'stock',currency:'USD'},
- NVDA:{name:'NVIDIA Corp',type:'stock',currency:'USD'}},
- quotes:{SOXL:{price:22,prev:20,cur:'USD'},TSLQ:{price:12,prev:14,cur:'USD'},NVDA:{price:130,prev:128,cur:'USD'}},
+ NVDA:{name:'NVIDIA Corp',type:'stock',currency:'USD'},
+ SPLT:{name:'Synthetic Split Co',type:'stock',currency:'USD'},
+ SPL2:{name:'Synthetic Split Two',type:'stock',currency:'USD'}},
+ quotes:{SOXL:{price:22,prev:20,cur:'USD'},TSLQ:{price:12,prev:14,cur:'USD'},NVDA:{price:130,prev:128,cur:'USD'},SPLT:{price:6,prev:6,cur:'USD'},SPL2:{price:8,prev:8,cur:'USD'}},
  manual:{},fx:{rate:3.5,prev:3.5,updated:null,source:null},settings:null,lastRefresh:null,refreshErrors:0,hiddenClosed:[],removedSymbols:[],importMap:{}}));
 localStorage.setItem('portfolioTracker.watch.v1', JSON.stringify({lists:[{id:'w1',name:'Synth',items:[
  {sym:'SOXL',name:'Direxion Daily Semiconductor Bull 3X',type:'stock',currency:'USD'},
@@ -268,8 +283,11 @@ async function runCase(vp, lang, shots) {
   ok(`${tag}: TSLQ row carries the short tag`, /שורט|Short/.test(shortTag), shortTag);
   await ev(`document.querySelector('.pcard.pc[data-sym=TSLQ] [data-ctoggle]').click();1`);
   await waitFor(ev, `/%/.test((document.querySelector('.pcard.pc[data-sym=TSLQ] [data-pc-rchg]')||{}).textContent||'')`, 50, 300);
+  const tslqDay = await ev(`(document.querySelector('.pcard.pc[data-sym=TSLQ] [data-pc-rchg]')||{}).textContent||''`);
   await ev(`document.querySelector('.pcard.pc[data-sym=TSLQ] [data-cact=open]').click();1`);
   ok(`${tag}: short instrument sheet opens`, await waitFor(ev, `document.querySelector('#sheet.open') && !!document.getElementById('isHeldPos')`, 50, 300));
+  const isCShort = await ev(`(document.getElementById('isC')||{}).textContent||''`);
+  ok(`${tag}: (e) short row Day change equals the sheet change (instrument change, no P&L flip)`, pctTxt(tslqDay) === pctTxt(isCShort), `row=${tslqDay} sheet=${isCShort}`);
   const sh = JSON.parse(await ev(`JSON.stringify({kv:(document.getElementById('posKv')||{}).textContent||'', pacts:[...document.querySelectorAll('#sheetBody [data-pact]')].map(b=>b.dataset.pact)})`));
   ok(`${tag}: short labels in the position block`, /שורט|Short/.test(sh.kv), sh.kv.slice(0, 120));
   ok(`${tag}: short position actions wired (manual/split/remove)`, ['manual', 'split', 'remove'].every((k) => sh.pacts.includes(k)));
@@ -286,6 +304,56 @@ async function runCase(vp, lang, shots) {
   const srch = JSON.parse(await ev(`JSON.stringify({open:!document.getElementById('srchOv').hidden, html:document.getElementById('srchRes').innerHTML.length})`));
   ok(`${tag}: search overlay opens and renders without crashing`, srch.open && srch.html > 0, JSON.stringify(srch));
   await ev(`document.getElementById('srchClose').click();1`);
+
+  // ---- C: actions launched from the held block return to the instrument sheet (ST-POS-CARD v2) ----
+  await ev(`document.querySelector('.pcard.pc[data-sym=SOXL] [data-cact=open]').click();1`);
+  ok(`${tag}: C: instrument sheet re-opens for the held-block action tests`, await waitFor(ev, `document.querySelector('#sheet.open #isHeldPos')`, 50, 300));
+
+  // (a) edit a transaction from the held block and save -> instrument sheet, not the old position sheet
+  await ev(`document.querySelector('#symTx [data-tx]').click();1`);
+  ok(`${tag}: C: tx editor opens from the held block`, await waitFor(ev, `!!document.querySelector('#txForm [type=submit]')`, 30, 300));
+  await ev(`const p=document.getElementById('fPrice'); p.value='18.50'; p.dispatchEvent(new Event('input',{bubbles:true}));1`);
+  await ev(`document.querySelector('#txForm [type=submit]').click();1`);
+  ok(`${tag}: C(a): tx save from the held block returns to the instrument sheet (isHeldPos+isV, no posChartEl)`, await waitFor(ev, `document.querySelector('#sheet.open #isHeldPos') && !!document.getElementById('isV') && !document.getElementById('posChartEl')`, 50, 300));
+
+  // (f) privacy toggle with the held block open masks amounts and keeps the sheet open
+  await ev(`document.getElementById('btnEye').click();1`);
+  await sleep(500);
+  const priv = JSON.parse(await ev(`JSON.stringify({on:document.body.classList.contains('privacy'), sheet:!!document.querySelector('#sheet.open #isHeldPos')})`));
+  ok(`${tag}: C(f): privacy masks amounts and the instrument sheet stays open`, priv.on && priv.sheet, JSON.stringify(priv));
+  await ev(`document.getElementById('btnEye').click();1`);
+  await sleep(400);
+
+  // (c) remove -> cancel returns to the instrument sheet
+  await ev(`[...document.querySelectorAll('#sheetBody [data-pact]')].find(b=>b.dataset.pact==='remove').click();1`);
+  ok(`${tag}: C: removal flow opens (blocked - 150 sh held)`, await waitFor(ev, `!!document.getElementById('rmBack')`, 30, 300));
+  await ev(`document.getElementById('rmBack').click();1`);
+  ok(`${tag}: C(c): removal cancel returns to the instrument sheet`, await waitFor(ev, `document.querySelector('#sheet.open #isHeldPos') && !document.getElementById('posChartEl')`, 50, 300));
+
+  // (d) the old position sheet via #isPos still returns to the old sheet after a tx edit
+  await ev(`document.getElementById('isPos').click();1`);
+  ok(`${tag}: C: old position sheet opens via #isPos`, await waitFor(ev, `!!document.getElementById('posChartEl')`, 30, 300));
+  await ev(`document.querySelector('#symTx [data-tx]').click();1`);
+  ok(`${tag}: C: tx editor opens from the old sheet`, await waitFor(ev, `!!document.querySelector('#txForm [type=submit]')`, 30, 300));
+  await ev(`document.querySelector('#txForm [type=submit]').click();1`);
+  ok(`${tag}: C(d): old-sheet tx save still returns to the old sheet (posChartEl, no isHeldPos)`, await waitFor(ev, `!!document.getElementById('posChartEl') && !document.getElementById('isHeldPos')`, 50, 300));
+  await ev(`document.querySelector('#sheet [data-close]').click();1`);
+  await sleep(400);
+
+  // (b) split suggestion inside the held block: dismiss and apply both stay on the instrument sheet
+  for (const [sym, sel, act] of [['SPLT', '[data-ss-no]', 'dismiss'], ['SPL2', '[data-ss-apply]', 'apply']]) {
+    await ev(`document.querySelector('.pcard.pc[data-sym=${sym}] [data-ctoggle]').click();1`);
+    await waitFor(ev, `!!document.querySelector('.pcard.pc[data-sym=${sym}] [data-cact=open]')`, 30, 300);
+    await ev(`document.querySelector('.pcard.pc[data-sym=${sym}] [data-cact=open]').click();1`);
+    ok(`${tag}: C: ${sym} instrument sheet opens`, await waitFor(ev, `document.querySelector('#sheet.open #isHeldPos')`, 50, 300));
+    ok(`${tag}: C: ${sym} split suggestion rendered in the held block`, await waitFor(ev, `!!document.querySelector('#posSplitSug ${sel}')`, 60, 400));
+    await ev(`document.querySelector('#posSplitSug ${sel}').click();1`);
+    ok(`${tag}: C(b): ${sym} split-suggestion ${act} stays on the instrument sheet`, await waitFor(ev, `document.querySelector('#sheet.open #isHeldPos') && !document.getElementById('posChartEl')`, 50, 300));
+    await ev(`document.querySelector('#sheet [data-close]').click();1`);
+    await sleep(400);
+  }
+  const splitTx = await ev(`(()=>{ const b=JSON.parse(localStorage.getItem('portfolioTracker.ports.v1')||'{}'); return ((b.books&&b.books[0]&&b.books[0].txs)||[]).some(t=>t.type==='split'&&t.symbol==='SPL2'); })()`);
+  ok(`${tag}: C(b): applying the SPL2 suggestion recorded the split transaction`, splitTx === true, String(splitTx));
 
   const savedQ = await ev(`(()=>{ const q=(JSON.parse(localStorage.getItem('portfolioTracker.v2')||'{}').quotes||{}).SOXL; return q ? q.price + '/' + q.prev : 'none'; })()`);
   ok(`${tag}: fixture is deterministic (saved SOXL quote is exactly 22/20 - no live-tick leak)`, savedQ === '22/20', String(savedQ));

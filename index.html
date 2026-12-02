@@ -4013,7 +4013,7 @@ function splitSugClick(e){
   else { (x.evs||[]).forEach(id=>{ const t = state.txs.find(y=>y.id===id); if(t) t.voided = `${I18n.p("ui-0162","הוחלף ב")}${splitLabel(x.ratio)} ${fmtDate(x.date)}`; });
     state.txs.push({id:uid(), ts:Date.now(), type:'split', date:x.date, symbol:x.sym, ratio:x.ratio, note:`${splitLabel(x.ratio)}${I18n.p("ux-0269"," – זוהה בהיסטוריית המחירים")}`, src:'auto', ikey:`split|${x.sym}|${x.date}`});
     toast(`${I18n.p("ui-0163","נרשם ")}${splitLabel(x.ratio)}${I18n.p("ui-0164"," ב-")}${x.sym}`); }
-  splitSug = splitSug.filter(y=>y.key!==key); save(); renderAll(); if(sheetSym===x.sym && $('posSplitSug')) openPosition(x.sym);
+  splitSug = splitSug.filter(y=>y.key!==key); save(); renderAll(); if(sheetSym===x.sym && $('posSplitSug')){ heldSheetBack = instSheet ? {sym:x.sym, range:instSheet.range} : null; openHeldSheet(x.sym); }
 }
 function portfolioFinanceActionHtml(sym){return `<button type="button" class="btn btn-light btn-sm" data-stock-finance="${esc(sym)}"><svg viewBox="0 0 28 28" width="15" height="18" aria-hidden="true"><rect x="2" y="15" width="6" height="11" rx="1" fill="#60a5fa"/><rect x="11" y="8" width="6" height="18" rx="1" fill="#34d399"/><rect x="20" y="2" width="6" height="24" rx="1" fill="#60a5fa"/></svg><span>${I18n.language==='en'?'Finance':'פיננסים'}</span></button>`;}
 function positionInlineBody(p,F){const cur=p.cur,short=p.qty<0,f=(k,tag='b')=>`<${tag} data-f="${k}" class="${F[k][1]}">${F[k][0]}</${tag}>`;return `${I18n.p("ui-0169","        <div class=\"pc-b pc-b2\">\n          <div class=\"pc-sec\"><h4>פוזיציה</h4>")}${f('age','span')}</div>
@@ -4124,7 +4124,7 @@ function removeFlow(sym, afterSale){
     const price = p.price!=null ? (p.price<10 ? Math.round(p.price*10000)/10000 : Math.round(p.price*100)/100) : null;
     openSheet(`${title}${I18n.p("ui-0221","<div class=\"warn red\" id=\"rmBlocked\" style=\"font-size:.95rem\">🔒 אי אפשר להסיר נייר שעדיין ")}${short?`${I18n.p("ui-0211","יש בו <b>שורט</b> של ")}${n}${I18n.p("ui-0212"," יח׳")}`:`${I18n.p("ui-0213","מוחזק בתיק (")}${n}${I18n.p("ui-0214"," יח׳)")}`}${I18n.p("ui-0222",".<br><br>\n        כדי לא לפגוע בנתוני התיק, קודם צריך לרשום ")}${short?I18n.p("ui-0215","<b>קנייה לכיסוי</b> של כל השורט"):I18n.p("ui-0216","<b>מכירה</b> של כל הכמות")}${I18n.p("ui-0223",". אחרי שמירת העסקה תוכלו להסיר את הנייר לגמרי.</div>\n      <div class=\"btn-row\" style=\"margin-top:14px\"><button class=\"btn btn-primary\" id=\"rmClose\">")}${short?`${I18n.p("ui-0217","🛒 רישום קנייה לכיסוי (")}${n}${I18n.p("ui-0218"," יח׳)")}`:`${I18n.p("ui-0219","💰 רישום מכירה של כל ")}${n}${I18n.p("ui-0220"," היח׳")}`}${I18n.p("ui-0224","</button></div>\n      <div class=\"note\">הטופס ייפתח עם הכמות המלאה, המחיר הנוכחי")}${price!=null?` (<span class="num">${fmtPrice(price,p.cur)}</span>)`:''}${I18n.p("ui-0225"," ותאריך היום – אפשר לשנות לפני השמירה.</div>\n      <div class=\"btn-row\" style=\"margin-top:10px\"><button class=\"btn btn-light\" id=\"rmBack\">ביטול</button></div>")}`);
     $('rmClose').onclick = ()=>openTxForm(short?'buy':'sell', {symbol:sym, currency:p.cur, assetType:p.asset.type, qty:Math.abs(p.qty), price, date:today()}, null, sym, 'remove');
-    $('rmBack').onclick = ()=>openPosition(sym);
+    $('rmBack').onclick = ()=>openHeldSheet(sym);
     return;
   }
   const nTx = state.txs.filter(t=>t.symbol===sym).length;
@@ -4134,7 +4134,7 @@ function removeFlow(sym, afterSale){
     state.hiddenClosed = (state.hiddenClosed||[]).filter(x=>x!==sym);
     save(); closeSheet(); renderAll(); toast(`${sym}${I18n.p("ui-0233"," הוסר לגמרי – המספרים לא השתנו")}`);
   };
-  $('rmNo').onclick = ()=>openPosition(sym);
+  $('rmNo').onclick = ()=>openHeldSheet(sym);
 }
 function unhideClosed(sym){ state.hiddenClosed = (state.hiddenClosed||[]).filter(x=>x!==sym); save(); renderAll(); toast(I18n.p("ui-0234","הוחזר לרשימה")); }
 $('closedWrap').addEventListener('click', e=>{
@@ -6417,11 +6417,11 @@ function openInstSheet(it, range){ openSheet(instSheetHtml(it)); instSheet = {it
         save(); renderAll(); openInstSheet(it, instSheet&&instSheet.range); return;
       }
       if(act==='hide'){ if(hideClosed(it.sym)) closeSheet(); return; }
-      if(act==='remove') return removeFlow(it.sym);
+      if(act==='remove'){ heldSheetBack = {sym:it.sym, range:instSheet&&instSheet.range}; return removeFlow(it.sym); }
       if(act==='unhide'){ unhideClosed(it.sym); openInstSheet(it, instSheet&&instSheet.range); return; }
-      if(act==='split') return openTxForm('split', {symbol:it.sym}, null, it.sym);
+      if(act==='split'){ heldSheetBack = {sym:it.sym, range:instSheet&&instSheet.range}; return openTxForm('split', {symbol:it.sym}, null, it.sym); }
     });
-    $('symTx')&&$('symTx').addEventListener('click', e=>{ const b = e.target.closest('[data-tx]'); if(b) openTxForm(null, null, b.dataset.tx, it.sym); });
+    $('symTx')&&$('symTx').addEventListener('click', e=>{ const b = e.target.closest('[data-tx]'); if(b){ heldSheetBack = {sym:it.sym, range:instSheet&&instSheet.range}; openTxForm(null, null, b.dataset.tx, it.sym); } });
     $('posSplitSug')&&$('posSplitSug').addEventListener('click', splitSugClick);
   }
   drawInstChart(); }
@@ -6605,6 +6605,7 @@ $('srchRes').addEventListener('click', e=>{ if(e.target.closest('#srchClr')){ tr
 // ====================== bottom sheet ======================
 let posChart = null, posLive = null;
 let sheetSym = null, sheetPrice = null;   // symbol of the open position sheet (for live updates)
+let heldSheetBack = null;   // set when an editor is launched from the instrument sheet's held block - after save/delete/cancel the user returns to that sheet instead of the position sheet
 // ---- v87: screen stack for the back button ----
 const NAV = []; let navRestoring = false, sheetOpener = null, srchRet = null;
 const backDrafts = new WeakMap();
@@ -6642,15 +6643,15 @@ document.addEventListener('keydown', e=>{ if(e.key==='Escape' && $('sheet').clas
 function openTaxAcct(t, backSym){
   const l = (TAXACCT[t.acct]||{})[t.dir] || TX_LABELS.taxacct;
   openSheet(`<h3><span>📒 ${l}${ib(`${I18n.p("ui-0774","רישום פנימי של הבנק בחשבון המס, <b>בלי תנועת מזומן</b>. רווח הון יוצר \"מס עתידי\" שעובר ל\"מס לשלם\" ונגבה כ\"מס ששולם\"; הפסד הון יוצר \"מגן מס\" שמקזז מס עתידי או מוחזר כ\"זיכוי מס\" באותה שנה. מוצג לצורך מעקב והשוואה – החישוב באפליקציה נעשה מהמכירות עצמן.")}`, I18n.p("ui-0775","מה זה רישום מס"))}${I18n.p("ui-0780","</span><button class=\"x\" data-close aria-label=\"סגירה\">✕</button></h3>\n    <div class=\"kv\"><div><span>תאריך</span><b>")}${fmtDate(t.date)}${I18n.p("ui-0781","</b></div><div><span>סכום</span><b class=\"num\">")}${fmtMoney(num(t.amount)||0,'ILS')}${I18n.p("ui-0782","</b></div>\n      <div><span>חשבון</span><b>")}${t.acct==='shield'?I18n.p("ui-0776","מגן מס"):t.acct==='payable'?I18n.p("ui-0777","מס לשלם"):t.acct==='future'?I18n.p("ui-0778","מס עתידי"):I18n.p("ui-0779","רישום מס")}${I18n.p("ui-0783","</b></div><div><span>בקובץ</span><b>")}${esc(t.bankName||'')}${I18n.p("ui-0784","</b></div></div>\n    <div class=\"btn-row\" style=\"margin-top:14px\"><button class=\"btn btn-danger\" id=\"taDel\">🗑️ מחיקה</button><button class=\"btn btn-light\" data-close>סגירה</button></div>")}`);
-  $('taDel').onclick = ()=>{ if(!confirm(I18n.p("ui-0785","למחוק את הרישום?"))) return; state.txs = state.txs.filter(x=>x.id!==t.id); save(); closeSheet(); renderAll(); toast(I18n.p("ui-0786","הרישום נמחק")); if(backSym) openPosition(backSym); };
+  $('taDel').onclick = ()=>{ if(!confirm(I18n.p("ui-0785","למחוק את הרישום?"))) return; state.txs = state.txs.filter(x=>x.id!==t.id); save(); closeSheet(); renderAll(); toast(I18n.p("ui-0786","הרישום נמחק")); if(backSym) openHeldSheet(backSym); };
 }
 function openShareBonus(t, backSym){
   openSheet(`${I18n.p("ui-0789","<h3><span>🎁 מניות הטבה <span class=\"ltr\">")}${esc(t.symbol)}</span>${ib(`${I18n.p("ui-0787","מניות שהתקבלו בלי תשלום (כך הבנק רושם חלק מהפיצולים). הכמות גדלה והעלות הכוללת לא משתנה – העלות הממוצעת למניה יורדת.")}`, I18n.p("ui-0788","איך מחושבת העלות"))}${I18n.p("ui-0790","</span><button class=\"x\" data-close aria-label=\"סגירה\">✕</button></h3>\n    <div class=\"kv\"><div><span>תאריך</span><b>")}${fmtDate(t.date)}${I18n.p("ui-0791","</b></div><div><span>כמות שנוספה</span><b class=\"num\">")}${fmtQty(num(t.qty))}${I18n.p("ui-0792","</b></div></div>\n    <div class=\"btn-row\" style=\"margin-top:14px\"><button class=\"btn btn-danger\" id=\"sbDel\">🗑️ מחיקה</button><button class=\"btn btn-light\" data-close>סגירה</button></div>")}`);
-  $('sbDel').onclick = ()=>{ if(!confirm(I18n.p("ui-0793","למחוק את הרישום?"))) return; state.txs = state.txs.filter(x=>x.id!==t.id); save(); closeSheet(); renderAll(); toast(I18n.p("ui-0794","הרישום נמחק")); if(backSym) openPosition(backSym); };
+  $('sbDel').onclick = ()=>{ if(!confirm(I18n.p("ui-0793","למחוק את הרישום?"))) return; state.txs = state.txs.filter(x=>x.id!==t.id); save(); closeSheet(); renderAll(); toast(I18n.p("ui-0794","הרישום נמחק")); if(backSym) openHeldSheet(backSym); };
 }
 function openFracZero(t, backSym){
   openSheet(`${I18n.p("ui-0797","<h3><span>🧹 סגירת שבר מניה <span class=\"ltr\">")}${esc(t.symbol)}</span>${ib(`${I18n.p("ui-0795","נשאר שבר של מניה (פחות ממניה אחת) אחרי פיצול/איחוד או מכירה מלאה – שבר כזה לא נסחר, ולכן האפליקציה סגרה אותו אוטומטית בלי מזומן. אם הבנק שילם עליו כסף, שורת התשלום מיובאת כרגיל. ביטול יחזיר את השבר להחזקות ולא ייסגר שוב אוטומטית.")}`, I18n.p("ui-0796","למה נסגר שבר"))}${I18n.p("ui-0798","</span><button class=\"x\" data-close aria-label=\"סגירה\">✕</button></h3>\n    <div class=\"kv\"><div><span>תאריך</span><b>")}${fmtDate(t.date)}${I18n.p("ui-0799","</b></div><div><span>כמות שנסגרה</span><b class=\"num\">")}${fmtQty(num(t.qty))}${I18n.p("ui-0800","</b></div><div><span>עלות שנמחקה (הפסד ממומש)</span><b class=\"num\">")}${fmtMoney(num(t.cost)||0, t.currency||'USD')}${I18n.p("ui-0801","</b></div></div>\n    <div class=\"btn-row\" style=\"margin-top:14px\"><button class=\"btn btn-danger\" id=\"fzDel\">↩️ ביטול הסגירה</button><button class=\"btn btn-light\" data-close>סגירה</button></div>")}`);
-  $('fzDel').onclick = ()=>{ (state.fracDismiss || (state.fracDismiss = {}))[t.ikey] = Date.now(); state.txs = state.txs.filter(x=>x.id!==t.id); save(); closeSheet(); renderAll(); toast(I18n.p("ui-0802","הסגירה בוטלה")); if(backSym) openPosition(backSym); };
+  $('fzDel').onclick = ()=>{ (state.fracDismiss || (state.fracDismiss = {}))[t.ikey] = Date.now(); state.txs = state.txs.filter(x=>x.id!==t.id); save(); closeSheet(); renderAll(); toast(I18n.p("ui-0802","הסגירה בוטלה")); if(backSym) openHeldSheet(backSym); };
 }
 function openTxForm(type, preset, editId, backSym, after){
   if(isAllView()){
@@ -6713,7 +6714,7 @@ function openTxForm(type, preset, editId, backSym, after){
     if($('feeReset')) $('feeReset').onclick = ()=>{ st.feeTouched = false; update(); };
     if($('fRate')) $('fRate').addEventListener('input', ()=>{ st.rateTouched = true; });
     form.querySelectorAll('input,select').forEach(el=>{ el.addEventListener('input', update); el.addEventListener('change', update); });
-    if($('txDel')) $('txDel').onclick = ()=>{ if(!confirm(I18n.p("ui-0856","למחוק את העסקה?"))) return; state.txs = state.txs.filter(x=>x.id!==editId); save(); closeSheet(); renderAll(); toast(I18n.p("ui-0857","העסקה נמחקה")); if(backSym) openPosition(backSym); };
+    if($('txDel')) $('txDel').onclick = ()=>{ if(!confirm(I18n.p("ui-0856","למחוק את העסקה?"))) return; state.txs = state.txs.filter(x=>x.id!==editId); save(); closeSheet(); renderAll(); toast(I18n.p("ui-0857","העסקה נמחקה")); if(backSym) openHeldSheet(backSym); };
     update();
   }
   async function prefillPrice(){
@@ -6844,7 +6845,7 @@ function openTxForm(type, preset, editId, backSym, after){
       state.hiddenClosed = (state.hiddenClosed||[]).filter(x=>x!==tx.symbol); state.removedSymbols = (state.removedSymbols||[]).filter(x=>x!==tx.symbol); }
     save(); closeSheet(); renderAll(); toast(t?I18n.p("ui-0923","העסקה עודכנה ✓"):I18n.p("ui-0924","העסקה נשמרה ✓"));
     if(after==='remove' && tx.symbol===backSym) removeFlow(backSym, true);      // closing trade recorded → offer the full removal
-    else if(backSym && (tx.symbol===backSym || (t && t.symbol===backSym))) openPosition(tx.symbol===backSym ? backSym : t.symbol);
+    else if(backSym && (tx.symbol===backSym || (t && t.symbol===backSym))) openHeldSheet(tx.symbol===backSym ? backSym : t.symbol);
     if(tx.symbol && !(state.quotes[tx.symbol]&&state.quotes[tx.symbol].price!=null)) refreshPrices(true);
   });
   draw();
@@ -6868,7 +6869,10 @@ function lotPreviewHtml(cand, editId, cur){ const base = state.txs.filter(x=>x.i
 let posReturnMode='price';
 function posReturnChoiceSync(){const root=$('isReturnChoice');if(!root||!$('posRange'))return;const en=I18n.language==='en',total=posReturnMode==='total';root.querySelectorAll('[data-return-mode]').forEach(b=>{const on=b.dataset.returnMode===(total?'total':'price');b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});$('isReturnStatus').textContent=total?(en?'No verified total-return data for this range':'אין נתוני תשואה כוללת מאומתים לטווח הזה'):(en?'Split-adjusted price only, excluding distributions':'מחיר בלבד: התאמת ספליטים, בלי להוסיף חלוקות');$('isReturnExplanation').textContent=total?(en?'Total Return is not available yet for this range: distribution data and calculation method have not been verified. No estimated total return is shown. Price candles remain unchanged.':'Total Return אינו זמין עדיין לטווח הזה: נתוני החלוקות ושיטת החישוב טרם אומתו. לא מוצגת תשואה כוללת משוערת. נרות המחיר נשארים ללא שינוי.'):(en?'This is the existing approximate price-return calculation, excluding distributions. Existing data checks still apply. Price candles remain unchanged.':'זהו חישוב תשואת המחיר הקיים בקירוב, ללא הוספת חלוקות. בדיקות הנתונים הקיימות נשמרות. נרות המחיר נשארים ללא שינוי.');if(total){if($('obRchg'))$('obRchg').innerHTML='';if($('posRchg'))$('posRchg').innerHTML='<span class="muted">'+(en?'No verified total return':'אין תשואה כוללת מאומתת')+'</span>';}}
 
-function openPosition(sym){posReturnMode='price';ui.posRange='1D'; ui.posStyle='candle';
+function openHeldSheet(sym){ const back = heldSheetBack; heldSheetBack = null;
+  if(back && String(back.sym).toUpperCase()===String(sym).toUpperCase()){ const a0 = assetOf(sym)||{}; openInstSheet(secInst({sym, type:a0.type||'stock', currency:a0.currency}), back.range); return; }
+  openPosition(sym); }
+function openPosition(sym){ heldSheetBack = null; posReturnMode='price';ui.posRange='1D'; ui.posStyle='candle';
   const S = computeAll(), p = S.positions.find(x=>x.sym===sym) || S.closed.find(x=>x.sym===sym); if(!p) return;
   const cur = p.cur, short = p.qty<0, open = Math.abs(p.qty)>1e-9, q = state.quotes[sym]||{};
   openSheet(`<h3><span>${logoHtml(sym, true)}<span class="ltr">${esc(sym)}</span>${short?I18n.p("ui-0933","<span class=\"tag short\">שורט</span>"):''}${I18n.p("ui-0941","</span><button class=\"x\" data-close aria-label=\"סגירה\">✕</button></h3>\n    <div class=\"muted\" style=\"margin:-8px 0 10px;font-size:.85rem\">")}<div style="position:relative">${esc(p.asset.name||'')}${companyCapHtml(secInst({sym,type:p.asset.type||'stock',currency:cur}),mq[sym]||q)}</div></div>
