@@ -1492,6 +1492,95 @@ html.ext-sess #wlLists .wr[data-continuous="true"]>.pc-d{padding-block:7.5px}
   padding-inline-end:calc(var(--k-w) * 1.4);
 }
 </style>
+<style id="pill-box-restore">
+/* Same daily-pill box in Watchlist, Markets holdings, and Portfolio compact.
+   90px (88 at <=340). Font / padding / letter-spacing match compact. */
+#posList .pcard .pgrid>.pc-d>b:first-child,
+#wlLists .wr.wgrid:not(.egrid)>.pc-d>b:first-child,
+#wlLists .wl-cols.wgrid>.pc-d>b:first-child,
+.wr.egrid .pc-d>b:first-child,
+.pc-d>b:first-child{
+  width:100%;
+  max-width:90px;
+  box-sizing:border-box;
+  font-size:.88rem!important;
+  font-weight:800;
+  line-height:1.2;
+  padding:2px!important;
+  letter-spacing:-.2px;
+}
+@media (max-width:370px){
+  #posList .pcard .pgrid>.pc-d>b:first-child,
+  #wlLists .wr.wgrid:not(.egrid)>.pc-d>b:first-child,
+  #wlLists .wl-cols.wgrid>.pc-d>b:first-child,
+  .wr.egrid .pc-d>b:first-child,
+  .pc-d>b:first-child{
+    font-size:.814rem!important;
+    padding:2px 0!important;
+    letter-spacing:-.45px;
+  }
+}
+@media (max-width:340px){
+  #posList .pcard .pgrid>.pc-d>b:first-child,
+  #wlLists .wr.wgrid:not(.egrid)>.pc-d>b:first-child,
+  #wlLists .wl-cols.wgrid>.pc-d>b:first-child,
+  .wr.egrid .pc-d>b:first-child,
+  .pc-d>b:first-child{
+    max-width:88px;
+    font-size:.737rem!important;
+  }
+}
+/* Column: center the pill like Portfolio compact (not flex-end). */
+#wlLists .wr.wgrid:not(.egrid)>.pc-d,
+#wlLists .wl-cols.wgrid>.pc-d,
+.wr.egrid .pc-d{
+  align-items:center;
+  gap:2px;
+}
+/* Ext/pre line: same typography and shrink-to-content as compact.
+   width:100% + align-self:stretch on .wgrid:not(.egrid) .pc-d .xl must be beaten. */
+#wlLists .wr.wgrid:not(.egrid)>.pc-d .xl,
+#wlLists .wl-cols.wgrid>.pc-d .xl,
+.wr.egrid .pc-d .xl,
+.wgrid:not(.egrid) .pc-d .xl,
+.egrid .pc-d .xl,
+.pcard .pc-d .xl,
+.wgrid .pc-d .xl,
+.pgrid .pc-d .xl,
+#posList .pcard.pc .pgrid>.pc-d>[data-f="he"]:not(:empty):not(.hltx),
+#posList .pcard.pc .pgrid>.pc-d>[data-f=he]:not(:empty):not(.hltx){
+  font-size:.80rem!important;
+  font-weight:600;
+  line-height:1.3!important;
+  width:max-content!important;
+  max-width:100%;
+  align-self:flex-end;
+  text-align:center;
+}
+/* Price under the pill: letter-spacing matches compact (normal).
+   Do not override compact's own .748rem / .605rem at <=340. */
+#wlLists .wr.wgrid:not(.egrid)>.pc-d .wl-p,
+#wlLists .wr.wgrid:not(.egrid)>.pc-d .v,
+.wr.egrid .pc-d .wl-p,
+.wr.egrid .pc-d .v{
+  font-size:.748rem!important;
+  font-weight:700;
+  line-height:1.2;
+  letter-spacing:normal;
+  padding-inline:1px;
+  width:max-content;
+  max-width:100%;
+  text-align:center;
+}
+@media (max-width:340px){
+  #wlLists .wr.wgrid:not(.egrid)>.pc-d .wl-p,
+  #wlLists .wr.wgrid:not(.egrid)>.pc-d .v,
+  .wr.egrid .pc-d .wl-p,
+  .wr.egrid .pc-d .v{
+    font-size:.605rem!important;
+  }
+}
+</style>
 <style>#tnAc [data-free],#pnStockAc [data-free]{display:none}</style><style>body.watch-near-full header.top .tot-wrap,body.watch-near-full header.top .tot-pre,body.watch-near-full header.top .hcash,body.watch-near-full header.top .hmin,body.watch-near-full header.top .upd{display:none!important}body.watch-near-full header.top .hcard{padding-bottom:12px!important}</style><style id="logo-safe-approved-overlays">
 body.overlay-logo-safe{overflow:hidden;--nav-h:64px}
 body.overlay-logo-safe header.top .tot-wrap,body.overlay-logo-safe header.top .tot-pre,body.overlay-logo-safe header.top .hcash,body.overlay-logo-safe header.top .hmin,body.overlay-logo-safe header.top .upd{display:none!important}
