@@ -535,7 +535,7 @@ html.dark .hltb{background:#78350f;color:#fde68a}html.dark .hltb.susp{background
 html.ext-sess .xl{display:block;min-height:1.25em}
 .xl.is-pre::before,.xl.is-after::before,.xl.is-now::before{font-size:.85em;padding:0 3px;margin-inline-end:3px;line-height:1.3}
 .pc-d .xl{align-self:flex-end}.idx .xl{text-align:start}.mc .xl{font-size:.66rem}
-.idx-n:has(.xl){display:flex;align-items:center;justify-content:space-between;gap:4px}html.ext-sess .idx-n .xl{line-height:1}.idx-n .idx-nt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}html.ext-sess .idx-n .xl{display:inline-block;min-height:0;flex:none;font-size:.64rem}
+.idx-n:has(.xl){display:flex;align-items:center;justify-content:space-between;gap:4px}.idx-n:has(.xl:empty){gap:0}html.ext-sess .idx-n .xl{line-height:1}.idx-n .idx-nt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}html.ext-sess .idx-n .xl{display:inline-block;min-height:0;flex:none;font-size:.64rem}
 .pstats{margin:2px 0 10px}.pstats .hst{background:var(--bg-f8fafc);border:1px solid var(--border)}.pstats .hst span{opacity:1;color:var(--muted)}
 .bchips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}.bm-empty{font-size:.82rem}
 .bchip{display:inline-flex;align-items:center;border:1.5px solid var(--c);border-radius:999px;background:color-mix(in srgb,var(--c) 12%,transparent);color:var(--c);max-width:100%}
@@ -4647,6 +4647,11 @@ attachAutocomplete($('idxSearch'), $('idxAc'), it=>{ $('idxSearch').value = ''; 
     if(u && u.price!=null && u.prev){ idxData.q[nk] = {last:u.price, prev:u.prev, sym:qs, etf:false, status:u.status||'', ts:u.ts||null, date:u.date||'', pre:null}; yMergeIdx(nk); idxSave(); idxSpark().catch(e=>console.warn('index sparkline', e.message)); }
     renderIdx(); }).catch(e=>{ console.warn('index tile add', e.message); renderIdx(); }); }, null, true);
 function idxDisplayName(x){ return x.k==='ndx'&&(/^(?:נאסד["'״]?ק\s*100|Nasdaq 100)$/.test(x.n))?I18n.p('ux-0290','נאסד"ק 100'):x.n; }
+function idxTileName(x){ const s = String(x.sym||''), U = s.toUpperCase();
+  try{ const f = FX_DIR.find(r=>r.q===s); if(f) return f.code;
+    const c = COM_CAT.find(r=>String(r.s).toUpperCase()===U); if(c) return I18n.t(c.n);
+    const g = GLB_CAT.find(r=>String(r.s).toUpperCase()===U); if(g) return I18n.t(g.n); }catch(e){}   // tables are defined later in the file; before that, fall back to the symbol
+  return s; }
 function renderIdx(){
   const wrap = $('idxWrap'), row = $('idxRow'); if(!wrap || !row) return; const have = IDX.filter(x=>idxData.q[x.k]);
   const empty = !IDX.length;   // v260: with every tile deleted there is no arrow left to reopen the tools row - keep the search + reset reachable so the row can be rebuilt or reset
@@ -4658,7 +4663,7 @@ function renderIdx(){
   const xb = x=>idxEditing ? `<button type="button" class="idx-x" data-idxdel="${x.k}${I18n.p("ui-0304","\" aria-label=\"הסרת ")}${esc(idxDisplayName(x))}">✕</button>` : '';
   const list = IDX.slice().reverse();   // v259: the row scrolls LTR starting at the left (Nasdaq + arrow) end, so render the saved array reversed - Nasdaq stays leftmost with the arrow, S&P to its right, pushed adds land on the right end
   const ai = (()=>{ const n = list.findIndex(x=>x.k==='ndx'); return n>=0 ? n : 0; })();   // v258 fix: keep the arrow toggle merged with the Nasdaq tile by identity - keying it to the array end parked it on the leftmost tile, which sits off-screen at the initial scroll position once a third tile is saved
-  M(row).h = list.map((x,i)=>{ const ar = i===ai ? `<button type="button" class="idx-arrowbtn${idxEditing?' on':''}" aria-pressed="${idxEditing}${I18n.p("ui-0305","\" aria-label=\"עריכת האריחים\" title=\"עריכת האריחים\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 5l7 7-7 7\"/></svg></button>")}` : ''; const ac = ar ? ' with-arrow' : ''; const q = idxData.q[x.k]; const dn = x.k.indexOf('sec:')===0 && x.sym ? x.sym : idxDisplayName(x); if(!q) return `<div class="idx${ac}" data-idx="${x.k}">${ar}${xb(x)}<div class="idx-n">${esc(dn)}</div><b class="idx-v num">—</b><div class="idx-c num"></div></div>`;
+  M(row).h = list.map((x,i)=>{ const ar = i===ai ? `<button type="button" class="idx-arrowbtn${idxEditing?' on':''}" aria-pressed="${idxEditing}${I18n.p("ui-0305","\" aria-label=\"עריכת האריחים\" title=\"עריכת האריחים\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 5l7 7-7 7\"/></svg></button>")}` : ''; const ac = ar ? ' with-arrow' : ''; const q = idxData.q[x.k]; const dn = x.k.indexOf('sec:')===0 && x.sym ? idxTileName(x) : idxDisplayName(x); if(!q) return `<div class="idx${ac}" data-idx="${x.k}">${ar}${xb(x)}<div class="idx-n">${esc(dn)}</div><b class="idx-v num">—</b><div class="idx-c num"></div></div>`;
     const pr = preOf(q), sp = idxData.sp[x.k], cl = !pr && q.status && q.status!=='REG_MKT';
     // pre-market: implied level = last close × (1 + ETF pre %), change vs that close (badge 'pre'); otherwise the regular session move
     const lvl = q.last, hp = q.prev > 0, c = hp ? lvl - q.prev : null, pc = hp ? c/q.prev*100 : null, up = hp ? c >= 0 : true;   // v343: prev null -> "—"   // v65: regular session level/change; extended move on its own line
@@ -4667,7 +4672,11 @@ function renderIdx(){
     const name = q.etf ? `${esc(dn)} <small>· ${esc(x.alt)}</small>` : esc(dn);   // v257 approved: user-added tiles show the ticker only (e.g. XLK), default indices keep their names
     return `<div class="idx${ac}" data-idx="${x.k}" role="button" tabindex="0" title="${esc(q.etf ? dn+I18n.p("ui-0306"," – לפי תעודת הסל ")+x.alt : dn+' ('+x.s+')')}${cl ? I18n.p("ui-0307"," · שוק סגור") : ''}${pr ? I18n.p("ui-0308"," · טרום מסחר לפי ")+esc(pr.src) : ''}">${ar}${xb(x)}<div class="idx-n"><span class="idx-nt">${name}${cl ? I18n.p("ui-0309"," <small>· סגור</small>") : ''}</span>${extLineHtml(xe, 'idx-e')}</div>`+
       `<b class="idx-v num">${q.etf ? '$' : ''}${fmtLvl(lvl)}</b><div class="idx-c num ${cls(c)}">${hp ? (up?'+':'')+fmtLvl(c)+' ('+fmtPct(pc)+')' : '—'}</div>${futLine(x.k)}${hp ? sparkSvg(pts, q.prev, up) : ''}</div>`; }).join('');
+  idxFitNames();
 }
+// v372: a tile name that does not fit its cell shrinks (down to 68%) instead of ending in an ellipsis; measured after every render, on resize and once fonts are ready
+function idxFitNames(){ try{ const ov=e=>{ const r=document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect().width > e.getBoundingClientRect().width + 0.05; }; document.querySelectorAll('#idxRow .idx').forEach(t=>{ const e=t.querySelector('.idx-nt'), v=t.querySelector('.idx-v'); if(!e) return; e.style.fontSize=''; if(v) v.style.fontSize=''; let f=100; while(ov(e) && f>68){ f-=4; e.style.fontSize=f+'%'; } let g=100; while(v && ov(e) && g>72){ g-=4; v.style.fontSize=g+'%'; } }); }catch(e){} }
+addEventListener('resize',()=>idxFitNames()); try{ document.fonts && document.fonts.ready.then(()=>idxFitNames()); }catch(e){}
 // ---------- per-holding intraday sparkline (collapsed row) ----------
 // Today's regular session only: CNBC 5-minute bars (same free keyless source as the index tiles), kept for 09:30–16:00 New York /
 // 09:59–17:35 Tel Aviv by the bar's own timestamp, dashed line = prior close, green/red vs the prior close. Fetched ≤3 at a time,
