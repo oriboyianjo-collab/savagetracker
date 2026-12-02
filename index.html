@@ -1530,15 +1530,19 @@ html.ext-sess #wlLists .wr[data-continuous="true"]>.pc-d{padding-block:7.5px}
     font-size:.737rem!important;
   }
 }
-/* Column: center the pill like Portfolio compact (not flex-end). */
+/* Hug the end of the daily column (right in LTR, left in RTL).
+   Must override compact-session-price-layout's align-items:center,
+   which was invisible when the pill was width:100% and became a
+   floating/ragged stack after the 90px cap. */
+#posList .pcard.pc .pgrid>.pc-d,
+#posList .pcard .pgrid>.pc-d,
 #wlLists .wr.wgrid:not(.egrid)>.pc-d,
 #wlLists .wl-cols.wgrid>.pc-d,
 .wr.egrid .pc-d{
-  align-items:center;
+  align-items:flex-end!important;
   gap:2px;
 }
-/* Ext/pre line: same typography and shrink-to-content as compact.
-   width:100% + align-self:stretch on .wgrid:not(.egrid) .pc-d .xl must be beaten. */
+/* Ext/pre line: same typography and shrink-to-content as compact. */
 #wlLists .wr.wgrid:not(.egrid)>.pc-d .xl,
 #wlLists .wl-cols.wgrid>.pc-d .xl,
 .wr.egrid .pc-d .xl,
@@ -1555,28 +1559,52 @@ html.ext-sess #wlLists .wr[data-continuous="true"]>.pc-d{padding-block:7.5px}
   width:max-content!important;
   max-width:100%;
   align-self:flex-end;
-  text-align:center;
+  text-align:end;
 }
-/* Price under the pill: letter-spacing matches compact (normal).
-   Do not override compact's own .748rem / .605rem at <=340. */
+/* Watchlist price sits in a .pc-p wrapper inside .pc-d; that wrapper was
+   width 100% and kept the price centered in the 124px track. Shrink it and
+   hug the end so the price lines up with the 90px pill. */
+#wlLists .wr.wgrid:not(.egrid)>.pc-d>.pc-p,
+#wlLists .wr .pc-d>.pc-p,
+.wr.wgrid:not(.egrid) .pc-d>.pc-p{
+  width:max-content!important;
+  max-width:100%;
+  align-self:flex-end!important;
+  text-align:end!important;
+  margin-inline:0;
+}
+/* Price under the pill: typography matches compact, also hugs the end.
+   width/align-self need !important to beat .wgrid:not(.egrid) .pc-d .wl-p
+   {width:100%;text-align:center} and .srow .pc-d>.wl-p{align-self:center}. */
+#posList .pcard.pc .pgrid>.pc-d>[data-f="hp"],
+#posList .pcard.pc .pgrid>.pc-d>[data-f=hp],
 #wlLists .wr.wgrid:not(.egrid)>.pc-d .wl-p,
 #wlLists .wr.wgrid:not(.egrid)>.pc-d .v,
+#wlLists .wr .pc-d>.wl-p,
+#wlLists .wr .pc-d>.v,
 .wr.egrid .pc-d .wl-p,
-.wr.egrid .pc-d .v{
+.wr.egrid .pc-d .v,
+.srow .pc-d>.wl-p{
   font-size:.748rem!important;
   font-weight:700;
   line-height:1.2;
   letter-spacing:normal;
   padding-inline:1px;
-  width:max-content;
+  width:max-content!important;
   max-width:100%;
-  text-align:center;
+  align-self:flex-end!important;
+  text-align:end!important;
 }
 @media (max-width:340px){
+  #posList .pcard.pc .pgrid>.pc-d>[data-f="hp"],
+  #posList .pcard.pc .pgrid>.pc-d>[data-f=hp],
   #wlLists .wr.wgrid:not(.egrid)>.pc-d .wl-p,
   #wlLists .wr.wgrid:not(.egrid)>.pc-d .v,
+  #wlLists .wr .pc-d>.wl-p,
+  #wlLists .wr .pc-d>.v,
   .wr.egrid .pc-d .wl-p,
-  .wr.egrid .pc-d .v{
+  .wr.egrid .pc-d .v,
+  .srow .pc-d>.wl-p{
     font-size:.605rem!important;
   }
 }
