@@ -1530,10 +1530,10 @@ html.ext-sess #wlLists .wr[data-continuous="true"]>.pc-d{padding-block:7.5px}
     font-size:.737rem!important;
   }
 }
-/* Hug the end of the daily column (right in LTR, left in RTL).
-   Must override compact-session-price-layout's align-items:center,
-   which was invisible when the pill was width:100% and became a
-   floating/ragged stack after the 90px cap. */
+/* Pill stays hugged to the end of the daily column (right in LTR, left in RTL).
+   Must override compact-session-price-layout's align-items:center.
+   overflow:visible so an ext line wider than the 90px pill can stay
+   centered on the pill without clipping at the column edge. */
 #posList .pcard.pc .pgrid>.pc-d,
 #posList .pcard .pgrid>.pc-d,
 #wlLists .wr.wgrid:not(.egrid)>.pc-d,
@@ -1541,8 +1541,13 @@ html.ext-sess #wlLists .wr[data-continuous="true"]>.pc-d{padding-block:7.5px}
 .wr.egrid .pc-d{
   align-items:flex-end!important;
   gap:2px;
+  overflow:visible!important;
 }
-/* Ext/pre line: same typography and shrink-to-content as compact. */
+/* Ext/pre line: typography unchanged. Box is the same width as the
+   90px (88 at <=340) pill and sits on the same end edge; badge+percent
+   are centered as one unit under the middle of the green pill.
+   display:flex + justify-content:center keeps a wider extreme
+   (±1234.56%) centered too (text-align alone would overflow one side). */
 #wlLists .wr.wgrid:not(.egrid)>.pc-d .xl,
 #wlLists .wl-cols.wgrid>.pc-d .xl,
 .wr.egrid .pc-d .xl,
@@ -1556,26 +1561,40 @@ html.ext-sess #wlLists .wr[data-continuous="true"]>.pc-d{padding-block:7.5px}
   font-size:.80rem!important;
   font-weight:600;
   line-height:1.3!important;
-  width:max-content!important;
-  max-width:100%;
+  width:100%!important;
+  max-width:90px!important;
+  box-sizing:border-box;
   align-self:flex-end;
-  text-align:end;
+  text-align:center;
+  display:flex!important;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:nowrap;
+  overflow:visible;
+  white-space:nowrap;
+  direction:ltr;
 }
-/* Watchlist price sits in a .pc-p wrapper inside .pc-d; that wrapper was
-   width 100% and kept the price centered in the 124px track. Shrink it and
-   hug the end so the price lines up with the 90px pill. */
+/* Watchlist price sits in a .pc-p wrapper inside .pc-d. Give the
+   wrapper the same 90px (88 at <=340) box as the pill and center
+   the price in it. */
 #wlLists .wr.wgrid:not(.egrid)>.pc-d>.pc-p,
 #wlLists .wr .pc-d>.pc-p,
 .wr.wgrid:not(.egrid) .pc-d>.pc-p{
-  width:max-content!important;
-  max-width:100%;
+  width:100%!important;
+  max-width:90px!important;
+  box-sizing:border-box;
   align-self:flex-end!important;
-  text-align:end!important;
+  text-align:center!important;
   margin-inline:0;
+  overflow:visible;
+  display:flex!important;
+  justify-content:center;
+  align-items:center;
 }
-/* Price under the pill: typography matches compact, also hugs the end.
-   width/align-self need !important to beat .wgrid:not(.egrid) .pc-d .wl-p
-   {width:100%;text-align:center} and .srow .pc-d>.wl-p{align-self:center}. */
+/* Price under the pill: typography matches compact, centered in the
+   same 90px box. !important beats .wgrid:not(.egrid) .pc-d .wl-p
+   {width:100%;text-align:center}, .srow .pc-d>.wl-p{align-self:center},
+   and .pc-d [data-f="hp"]{overflow:hidden;text-overflow:ellipsis}. */
 #posList .pcard.pc .pgrid>.pc-d>[data-f="hp"],
 #posList .pcard.pc .pgrid>.pc-d>[data-f=hp],
 #wlLists .wr.wgrid:not(.egrid)>.pc-d .wl-p,
@@ -1590,12 +1609,40 @@ html.ext-sess #wlLists .wr[data-continuous="true"]>.pc-d{padding-block:7.5px}
   line-height:1.2;
   letter-spacing:normal;
   padding-inline:1px;
-  width:max-content!important;
-  max-width:100%;
+  width:100%!important;
+  max-width:90px!important;
+  box-sizing:border-box;
   align-self:flex-end!important;
-  text-align:end!important;
+  text-align:center!important;
+  overflow:visible!important;
+  text-overflow:clip;
+  white-space:nowrap;
 }
 @media (max-width:340px){
+  #wlLists .wr.wgrid:not(.egrid)>.pc-d .xl,
+  #wlLists .wl-cols.wgrid>.pc-d .xl,
+  .wr.egrid .pc-d .xl,
+  .wgrid:not(.egrid) .pc-d .xl,
+  .egrid .pc-d .xl,
+  .pcard .pc-d .xl,
+  .wgrid .pc-d .xl,
+  .pgrid .pc-d .xl,
+  #posList .pcard.pc .pgrid>.pc-d>[data-f="he"]:not(:empty):not(.hltx),
+  #posList .pcard.pc .pgrid>.pc-d>[data-f=he]:not(:empty):not(.hltx),
+  #wlLists .wr.wgrid:not(.egrid)>.pc-d>.pc-p,
+  #wlLists .wr .pc-d>.pc-p,
+  .wr.wgrid:not(.egrid) .pc-d>.pc-p,
+  #posList .pcard.pc .pgrid>.pc-d>[data-f="hp"],
+  #posList .pcard.pc .pgrid>.pc-d>[data-f=hp],
+  #wlLists .wr.wgrid:not(.egrid)>.pc-d .wl-p,
+  #wlLists .wr.wgrid:not(.egrid)>.pc-d .v,
+  #wlLists .wr .pc-d>.wl-p,
+  #wlLists .wr .pc-d>.v,
+  .wr.egrid .pc-d .wl-p,
+  .wr.egrid .pc-d .v,
+  .srow .pc-d>.wl-p{
+    max-width:88px!important;
+  }
   #posList .pcard.pc .pgrid>.pc-d>[data-f="hp"],
   #posList .pcard.pc .pgrid>.pc-d>[data-f=hp],
   #wlLists .wr.wgrid:not(.egrid)>.pc-d .wl-p,
