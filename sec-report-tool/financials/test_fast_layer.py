@@ -414,7 +414,45 @@ class DailyIndexPeriodic(unittest.TestCase):
 
     def test_missing_index_is_an_empty_day(self):
         from fast_layer import daily_index_periodic
-        self.assertEqual(daily_index_periodic(self.T(RuntimeError('404')), date(2026, 11, 26)), [])
+        self.assertEqual(daily_index_periodic(self.T(RuntimeError('404')), date(2026, 11, 17)), [])
+
+    def test_holiday_index_is_never_requested(self):
+        from fast_layer import daily_index_periodic
+        from transport import AccessHeld
+
+        class T:
+            stopped = False
+
+            def __init__(self):
+                self.urls = []
+
+            def get_text(self, url):
+                self.urls.append(url)
+                if 'form.20261126.idx' in url:
+                    raise AccessHeld('403')
+                return ''
+        t = T()
+        self.assertEqual(daily_index_periodic(t, date(2026, 11, 26)), [])
+        self.assertFalse(any('form.20261126.idx' in u for u in t.urls))
+        self.assertEqual(t.urls, [])
+        self.assertFalse(t.stopped)
+
+    def test_403_on_a_trading_day_still_raises_access_held(self):
+        from fast_layer import daily_index_periodic
+        from transport import AccessHeld
+        with self.assertRaises(AccessHeld):
+            daily_index_periodic(self.T(AccessHeld('403')), date(2026, 11, 17))
+
+    def test_python_holiday_set_matches_window_js(self):
+        import re
+        import fast_layer
+        js = (fast_layer.ROOT.parent / 'scripts' / 'earnings-live-window.cjs')
+        if not js.exists():
+            js = Path(fast_layer.ROOT) / 'scripts' / 'earnings-live-window.cjs'
+        text = js.read_text()
+        m = re.search(r'US_HOLIDAYS\s*=\s*new Set\(\[(.*?)\]\)', text, re.S)
+        self.assertIsNotNone(m)
+        self.assertEqual(frozenset(re.findall(r"'(\d{4}-\d{2}-\d{2})'", m.group(1))), fast_layer.US_FULL_HOLIDAYS)
 
 
 class PeriodicBackfillRun(unittest.TestCase):
@@ -447,7 +485,7 @@ class PeriodicBackfillRun(unittest.TestCase):
                                     '--periodic-out', str(tmp / 'periodic.json'), '--hours', '1'])
 
     def test_flag_set_only_after_every_day_succeeded(self):
-        from fast_layer import PERIODIC_BACKFILL_SINCE
+        from fast_layer import PERIODIC_BACKFILL_SINCE, US_FULL_HOLIDAYS
         with tempfile.TemporaryDirectory() as d:
             tmp = Path(d)
             t = self.fake_transport(DailyIndexPeriodic.IDX)
@@ -457,13 +495,18 @@ class PeriodicBackfillRun(unittest.TestCase):
             self.assertEqual(state.get('periodic_backfill_done'), today.isoformat())
             weekdays = [PERIODIC_BACKFILL_SINCE + timedelta(days=i)
                         for i in range((today - timedelta(days=1) - PERIODIC_BACKFILL_SINCE).days + 1)
-                        if (PERIODIC_BACKFILL_SINCE + timedelta(days=i)).weekday() < 5]
-            self.assertEqual(len(t.idx_urls), len(weekdays))          # every weekday since 2026-11-16, once each
+                        if (PERIODIC_BACKFILL_SINCE + timedelta(days=i)).weekday() < 5
+                        and (PERIODIC_BACKFILL_SINCE + timedelta(days=i)).isoformat() not in US_FULL_HOLIDAYS]
+            self.assertEqual(len(t.idx_urls), len(weekdays))          # every weekday except holidays since 2026-11-16, once each
+            self.assertFalse(any('form.20261126.idx' in u for u in t.idx_urls))
+            self.assertNotIn('periodic_backfill_next', state)
+            self.assertNotIn('periodic_backfill_found', state)
             out = json.loads((tmp / 'periodic.json').read_text())
             self.assertIn('0000001111-26-000001', {f['acc'] for f in out['filings']})
             t2 = self.fake_transport(DailyIndexPeriodic.IDX)
             self.assertEqual(self.run_main(tmp, t2), 0)
             self.assertEqual(t2.idx_urls, [])                         # flag set: the backfill never runs again
+            self.assertTrue((tmp / 'periodic.json').exists())
 
     def test_access_held_leaves_flag_unset_and_nothing_written(self):
         with tempfile.TemporaryDirectory() as d:
@@ -474,6 +517,80 @@ class PeriodicBackfillRun(unittest.TestCase):
             self.assertNotIn('periodic_backfill_done', state)         # retried in full on the next run
             self.assertNotIn('feedp', state)
             self.assertFalse((tmp / 'periodic.json').exists())
+
+    @staticmethod
+    def scripted_transport(raise_on=None):
+        from transport import AccessHeld
+
+        class T:
+            stopped = False
+
+            def __init__(self):
+                self.idx_urls = []
+
+            def get_text(self, url):
+                if 'daily-index' in url:
+                    self.idx_urls.append(url)
+                    if raise_on and raise_on in url:
+                        self.stopped = True
+                        raise AccessHeld('403')
+                    return DailyIndexPeriodic.IDX
+                return ''
+        return T()
+
+    @staticmethod
+    def expected_days(extra_skip=()):
+        from fast_layer import PERIODIC_BACKFILL_SINCE, US_FULL_HOLIDAYS
+        today = datetime.now(timezone.utc).date()
+        out = []
+        d = PERIODIC_BACKFILL_SINCE
+        while d <= today - timedelta(days=1):
+            if d.weekday() < 5 and d.isoformat() not in US_FULL_HOLIDAYS:
+                out.append(d.strftime('%Y%m%d'))
+            d += timedelta(days=1)
+        return out
+
+    def test_holiday_403_does_not_hold_and_writes_periodic(self):
+        with tempfile.TemporaryDirectory() as d:
+            tmp = Path(d)
+            t = self.scripted_transport(raise_on='form.20261126.idx')
+            self.assertEqual(self.run_main(tmp, t), 0)               # NOT 2: the holiday is never requested
+            self.assertFalse(t.stopped)
+            self.assertFalse(any('form.20261126.idx' in u for u in t.idx_urls))
+            got = sorted(u.rsplit('form.', 1)[1][:8] for u in t.idx_urls)
+            self.assertEqual(got, self.expected_days())
+            out = json.loads((tmp / 'periodic.json').read_text())
+            self.assertIn('0000001111-26-000001', {f['acc'] for f in out['filings']})
+            state = json.loads((tmp / 'state.json').read_text())
+            self.assertEqual(state.get('periodic_backfill_done'), datetime.now(timezone.utc).date().isoformat())
+            self.assertNotIn('periodic_backfill_next', state)
+            self.assertNotIn('periodic_backfill_found', state)
+
+    def test_hold_on_trading_day_resumes_next_run_without_refetching_earlier_days(self):
+        with tempfile.TemporaryDirectory() as d:
+            tmp = Path(d)
+            t1 = self.scripted_transport(raise_on='form.20261117.idx')
+            self.assertEqual(self.run_main(tmp, t1), 2)
+            names1 = [u.rsplit('form.', 1)[1][:8] for u in t1.idx_urls]
+            self.assertEqual(names1, ['20261116', '20261117'])       # nothing after the held day
+            state = json.loads((tmp / 'state.json').read_text())
+            self.assertNotIn('periodic_backfill_done', state)
+            self.assertNotIn('feedp', state)
+            self.assertFalse((tmp / 'periodic.json').exists())
+            self.assertEqual(state['periodic_backfill_next'], '2026-11-17')
+            self.assertEqual({r['acc'] for r in state['periodic_backfill_found']},
+                             {'0000001111-26-000001', '0000002222-26-000002'})
+            t2 = self.scripted_transport()
+            self.assertEqual(self.run_main(tmp, t2), 0)
+            names2 = [u.rsplit('form.', 1)[1][:8] for u in t2.idx_urls]
+            self.assertNotIn('20261116', names2)                     # already read, not requested again
+            self.assertEqual(names2, [n for n in self.expected_days() if n != '20261116'])
+            out = json.loads((tmp / 'periodic.json').read_text())
+            self.assertTrue({'0000001111-26-000001', '0000002222-26-000002'} <= {f['acc'] for f in out['filings']})
+            state = json.loads((tmp / 'state.json').read_text())
+            self.assertEqual(state.get('periodic_backfill_done'), datetime.now(timezone.utc).date().isoformat())
+            self.assertNotIn('periodic_backfill_next', state)
+            self.assertNotIn('periodic_backfill_found', state)
 
 
 class EpsSecActuals(unittest.TestCase):

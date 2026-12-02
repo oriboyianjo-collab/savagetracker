@@ -36,6 +36,13 @@ FEED_URL = ('https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type={fo
             '&company=&dateb=&owner=include&start={start}&count=100&output=atom')
 DAILY_IDX = 'https://www.sec.gov/Archives/edgar/daily-index/{y}/QTR{q}/form.{ymd}.idx'
 PERIODIC_BACKFILL_SINCE = date(2026, 11, 16)   # one-time 10-Q/10-K backfill: the universal pass froze at as_of 2026-11-15
+# NYSE full-day holidays: EDGAR publishes no daily index for them and answers 403, which the transport treats as an
+# access hold. Must equal US_HOLIDAYS in scripts/earnings-live-window.cjs (test_python_holiday_set_matches_window_js).
+US_FULL_HOLIDAYS = frozenset({
+    '2026-11-26', '2026-12-25',
+    '2027-01-01', '2027-01-18', '2027-02-15', '2027-03-26', '2027-05-31', '2027-06-18',
+    '2027-07-05', '2027-09-06', '2027-11-25', '2027-12-24',
+})
 FILING_IDX = 'https://www.sec.gov/Archives/edgar/data/{cik}/{accnd}/{acc}-index.htm'
 QUARTERS = ('Q1', 'Q2', 'Q3', 'Q4')
 
@@ -217,7 +224,10 @@ def daily_index_8k(transport, day: date):
 
 def daily_index_periodic(transport, day: date):
     """One day of the EDGAR daily form index, exact 10-Q / 10-K lines only (no 10-Q/A, 10-K/A, 10-K405, NT).
-    Same URL and parsing as daily_index_8k; a missing index (holiday) is an empty day, not an error."""
+    Same URL and parsing as daily_index_8k. A known NYSE full-day holiday is skipped and never requested (EDGAR
+    answers 403 for it). AccessHeld still aborts the backfill; a missing index on a non-holiday is still an empty day."""
+    if day.isoformat() in US_FULL_HOLIDAYS:
+        return []
     q = (day.month - 1) // 3 + 1
     url = DAILY_IDX.format(y=day.year, q=q, ymd=day.strftime('%Y%m%d'))
     try:
@@ -569,16 +579,31 @@ def main(argv=None):
         try:
             found = periodic_filings(transport, sincep)
             if not state.get('periodic_backfill_done'):
-                # one-time backfill of the daily form index since the universal as_of froze (about 12 requests once,
-                # at 1 req/s through this transport). On AccessHeld the flag is not set and the next run retries.
+                # one-time backfill of the daily form index since the universal as_of froze (1 req/s through this
+                # transport). Progress is saved per day: periodic_backfill_next is the next day to read and
+                # periodic_backfill_found the filings of the completed days. On AccessHeld for day D, next stays D
+                # (D is retried, never skipped) and the days already read are not requested again.
                 day = PERIODIC_BACKFILL_SINCE
+                if state.get('periodic_backfill_next'):
+                    day = date.fromisoformat(state['periodic_backfill_next'])
+                acc = list(state.get('periodic_backfill_found') or [])
+                for rec in acc:
+                    found.setdefault(rec['acc'], rec)
                 yesterday = now.date() - timedelta(days=1)
                 while day <= yesterday:
-                    if day.weekday() < 5:
-                        for rec in daily_index_periodic(transport, day):
-                            found.setdefault(rec['acc'], rec)
+                    if day.weekday() >= 5 or day.isoformat() in US_FULL_HOLIDAYS:
+                        day += timedelta(days=1)
+                        state['periodic_backfill_next'] = day.isoformat()
+                        continue
+                    for rec in daily_index_periodic(transport, day):      # may raise AccessHeld
+                        found.setdefault(rec['acc'], rec)
+                        acc.append(rec)
                     day += timedelta(days=1)
+                    state['periodic_backfill_next'] = day.isoformat()
+                    state['periodic_backfill_found'] = acc
                 state['periodic_backfill_done'] = now.date().isoformat()
+                state.pop('periodic_backfill_next', None)
+                state.pop('periodic_backfill_found', None)
             state['feedp'] = now.isoformat()      # saved only when the round succeeded (the shell restores the state if publishing fails)
             filings_sorted = sorted(found.values(), key=lambda r: (r['filed'], r['acc']), reverse=True)   # newest kept if the cap ever cuts
             _atomic_write(Path(args.periodic_out), json.dumps({'generated': now.isoformat(), 'filings': filings_sorted[:2000]}, separators=(',', ':')))
