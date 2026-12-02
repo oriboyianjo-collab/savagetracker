@@ -8148,7 +8148,7 @@ reportYears = function reportYears(sym){
   return merged;
 };
 // Flip to true only in the same release that sets scripts/live-links-mode.txt to "write".
-const LIVE_REPORT_OVERLAY_ENABLED = false;
+const LIVE_REPORT_OVERLAY_ENABLED = true;
 (async function loadLiveReportOverlay(){
   if(!LIVE_REPORT_OVERLAY_ENABLED) return;
   try{

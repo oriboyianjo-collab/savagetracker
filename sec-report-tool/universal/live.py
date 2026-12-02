@@ -258,8 +258,16 @@ def run(a, logger):
     filings = [f for f in det.get('filings', []) if f.get('form') in FORMS and re.fullmatch(r'\d{10}-\d{2}-\d{6}', f.get('acc', ''))]
     st_path = state / 'state.json'
     st = json.loads(st_path.read_text()) if st_path.exists() else {}
-    for k in ('attempts', 'lag', 'parked', 'done'):
+    for k in ('attempts', 'lag', 'parked', 'done', 'backlog'):
         st.setdefault(k, {})
+    if mode == 'write' and st.get('mode') != 'write':
+        # switching from dry (or the first write round): dry rounds marked accessions done without linking them,
+        # so the marks must not survive the switch. merge_live is add-only and skips known slots/URLs, so
+        # reprocessing is safe.
+        for k in ('attempts', 'lag', 'parked', 'done'):
+            st[k] = {}
+        st['backlog'] = {}
+    st['mode'] = mode
     cutoff = date.fromordinal(today.toordinal() - 10).isoformat()
     for k in ('attempts', 'lag', 'parked', 'done'):
         st[k] = {acc: v for acc, v in st[k].items() if (st.get('seen', {}).get(acc) or today.isoformat()) >= cutoff}
@@ -267,6 +275,10 @@ def run(a, logger):
     pending = [f for f in filings if f['acc'] not in st['done'] and f['acc'] not in st['parked']]
     # filings still waiting for the submissions API from earlier rounds
     for acc, rec in st['lag'].items():
+        if acc not in {f['acc'] for f in pending} and acc not in st['done'] and acc not in st['parked']:
+            pending.append(rec)
+    # filings left over from earlier rounds (round ended early or a filing failed below MAX_ATTEMPTS)
+    for acc, rec in st['backlog'].items():
         if acc not in {f['acc'] for f in pending} and acc not in st['done'] and acc not in st['parked']:
             pending.append(rec)
     if not pending:
@@ -284,6 +296,7 @@ def run(a, logger):
         rnd = Round(conn, inventory['rows'], manifest, a.shards, overlay, st, today, logger)
         rnd.stats['detected'] = len(pending)
         code = 0
+        todo = None
         try:
             cmap = rnd.cik_map(state / 'tickers.json')
             todo = []
@@ -335,6 +348,15 @@ def run(a, logger):
         except (TransientDefer, DeadlineExceeded) as e:
             logger(event='deferred', reason=str(e))
             code = 1
+        if todo is not None:
+            # still-unfinished filings (round ended by max-filings, DeadlineExceeded or TransientDefer, or a filing
+            # failed below MAX_ATTEMPTS) are retried next round even after the 3-day feed stops listing them.
+            # This also runs on an access hold (code 2): it is local state only - no extra SEC request, no overlay
+            # write, no retry of a 403/429 - and the overlay is still never written on a hold (see below).
+            st['backlog'] = {f['acc']: f for (_r, f, _s) in todo
+                             if f['acc'] not in st['done'] and f['acc'] not in st['parked'] and f['acc'] not in st['lag']}
+            cutoff30 = date.fromordinal(today.toordinal() - 30).isoformat()
+            st['backlog'] = {acc: f for acc, f in st['backlog'].items() if (f.get('filed') or '') >= cutoff30}
         rnd.stats['requests'] = transport.calls
         summary.update(rnd.stats, reasons=rnd.reasons[:30])
         atomic(st_path, st)

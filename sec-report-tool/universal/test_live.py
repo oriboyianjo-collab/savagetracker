@@ -235,6 +235,114 @@ class RunTests(unittest.TestCase):
         self.assertNotIn(URL, f.urls)                # URL already published: the document is not even fetched
 
 
+class FakeMulti:
+    """Fake SEC transport whose submissions root lists many accessions (backlog drain tests)."""
+    def __init__(self, accs):
+        self.calls, self.stop_reason, self.accs = 0, None, list(accs)
+
+    stopped = property(lambda s: s.stop_reason is not None)
+
+    def get(self, url):
+        self.calls += 1
+        if url.endswith('company_tickers.json'):
+            return json.dumps({'0': {'cik_str': 320193, 'ticker': 'AAPL', 'title': 'Apple Inc.'}}).encode(), {}
+        if 'submissions/CIK0000320193' in url:
+            n = len(self.accs)
+            rec = {'accessionNumber': list(self.accs), 'filingDate': ['2026-11-20'] * n,
+                   'reportDate': ['2026-09-26'] * n, 'form': ['10-K'] * n,
+                   'primaryDocument': ['aapl-20260926.htm'] * n, 'items': [''] * n}
+            return json.dumps({'cik': 320193, 'name': 'Apple Inc.', 'tickers': ['AAPL'], 'exchanges': ['Nasdaq'],
+                               'filings': {'recent': rec, 'files': []}}).encode(), {}
+        return b'<html>doc</html>', {}
+
+
+class BacklogTests(RunTests):
+    """Mode-switch reset and the persistent backlog (offline)."""
+    def test_write_switch_clears_dry_marks_and_readds(self):
+        code, _ = self.run_with('dry', Fake())
+        self.assertEqual(code, 0)
+        self.assertFalse(self.live.exists())
+        st = json.loads((self.state / 'state.json').read_text())
+        self.assertIn(ACC, st['done'])                       # the dry round marked it done without linking it
+        st['lag']['0000320193-26-000099'] = {'cik': CIK, 'acc': '0000320193-26-000099', 'form': '10-K',
+                                             'filed': '2026-11-20', 'n': 2}
+        st['parked']['0000320193-26-000098'] = 'boom'
+        (self.state / 'state.json').write_text(json.dumps(st))
+        code, _ = self.run_with('write', Fake())
+        self.assertEqual(code, 0)
+        st = json.loads((self.state / 'state.json').read_text())
+        self.assertEqual((st['lag'], st['parked']), ({}, {}))
+        self.assertEqual(st['mode'], 'write')
+        o = live.load_overlay(self.live)
+        self.assertEqual(o['symbols']['AAPL']['reports']['2026']['FY'], URL)   # re-linked although dry had it done
+        code, s = self.run_with('write', Fake())
+        self.assertEqual((code, s.get('note')), (0, 'nothing detected'))       # a later write round is NOT reset
+
+    def test_backlog_drains_filings_left_by_max_filings(self):
+        accs = ['0000320193-26-%06d' % i for i in range(10, 55)]               # 45 filings, one symbol
+        self.set_detected([{'cik': CIK, 'acc': a, 'form': '10-K', 'filed': '2026-11-20'} for a in accs])
+        code, s = self.run_with('write', FakeMulti(accs))
+        self.assertEqual((code, s['detected']), (1, 45))                       # round ended by max-filings (40)
+        st = json.loads((self.state / 'state.json').read_text())
+        self.assertEqual(len(st['done']), 40)
+        self.assertEqual(sorted(st['backlog']), sorted(accs[40:]))
+        self.set_detected([])                                                  # the feed no longer lists anything
+        code, s = self.run_with('write', FakeMulti(accs))
+        self.assertEqual((code, s['detected']), (0, 5))                        # the backlog carries the remaining 5
+        st = json.loads((self.state / 'state.json').read_text())
+        self.assertEqual(sorted(st['done']), sorted(accs))
+        self.assertEqual(st['backlog'], {})
+
+    def test_failed_filing_is_retried_from_backlog_without_redetection(self):
+        with mock.patch.object(live, 'make_transport', lambda *a, **k: Fake()), \
+                mock.patch.object(Connector, 'validate_regular', side_effect=ValueError('boom')):
+            code, s = live.run(self.args('write'), lambda **kw: None)
+        self.assertEqual((code, s['failed']), (0, 1))
+        self.assertFalse(self.live.exists())
+        st = json.loads((self.state / 'state.json').read_text())
+        self.assertEqual(st['attempts'][ACC], 1)
+        self.assertIn(ACC, st['backlog'])
+        self.set_detected([])                                                  # next round: the feed no longer lists it
+        code, s = self.run_with('write', Fake())
+        self.assertEqual((code, s['detected']), (0, 1))
+        o = live.load_overlay(self.live)
+        self.assertEqual(o['symbols']['AAPL']['reports']['2026']['FY'], URL)
+
+    def test_access_held_still_persists_backlog_without_overlay(self):
+        accs = ['0000320193-26-%06d' % i for i in range(10, 55)]               # 45 filings, one symbol
+        self.set_detected([{'cik': CIK, 'acc': a, 'form': '10-K', 'filed': '2026-11-20'} for a in accs])
+
+        class HeldAtFirstDoc(FakeMulti):
+            def get(self, url):
+                if url.endswith('.htm'):
+                    self.stop_reason = '403'
+                    raise AccessHeld('HTTP 403')
+                return super().get(url)
+
+        code, _ = self.run_with('write', HeldAtFirstDoc(accs))
+        self.assertEqual(code, 2)
+        self.assertFalse(self.live.exists())                                   # the overlay is never written on a hold
+        st = json.loads((self.state / 'state.json').read_text())
+        self.assertEqual(sorted(st['backlog']), sorted(accs))                  # every unfinished filing survives locally
+        self.assertEqual(st['mode'], 'write')
+        self.set_detected([])                                                  # the feed no longer lists anything
+        code, s = self.run_with('write', FakeMulti(accs))
+        self.assertEqual((code, s['detected']), (1, 45))                       # the backlog feeds the next round
+        st = json.loads((self.state / 'state.json').read_text())
+        self.assertEqual(len(st['done']), 40)
+        self.assertEqual(sorted(st['backlog']), sorted(accs[40:]))
+
+    def test_existing_slots_survive_a_write_round(self):
+        old = overlay({'AAPL': row([entry('2026-FY', URL2, filed='2026-11-18')])}, '2026-11-18')
+        self.live.write_text(json.dumps(old))
+        code, _ = self.run_with('write', Fake())
+        self.assertEqual(code, 0)
+        new = live.load_overlay(self.live)
+        self.assertEqual(new['symbols']['AAPL']['reports']['2026']['FY'], URL2)  # never replaced
+        live.check_no_loss(old, new, {})
+        self.assertEqual(len(new['symbols']['AAPL']['ledger']), 1)
+
+
 class StopFileScope(RunTests):
     """A 403 stops this round and the 24h shell hold applies; the transport's own stop file must not outlive the round."""
     def real_transport(self, status):

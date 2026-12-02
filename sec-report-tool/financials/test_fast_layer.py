@@ -2,9 +2,11 @@
 """Tests for the 8-K press-release fast layer (offline)."""
 import json
 import sys
+import tempfile
 import unittest
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from unittest import mock
 
 DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(DIR))
@@ -381,6 +383,97 @@ class PeriodicFeed(unittest.TestCase):
                 raise AccessHeld('403')
         with self.assertRaises(AccessHeld):
             periodic_filings(Blocked(), datetime(2026, 11, 26, tzinfo=timezone.utc))
+
+
+class DailyIndexPeriodic(unittest.TestCase):
+    """daily_index_periodic: exact 10-Q / 10-K index lines only (backfill source for universal.live)."""
+    IDX = ('10-Q   Alpha Corp   0000001111   20261116   edgar/data/1111/0000001111-26-000001.txt\n'
+           '10-K   Beta Corp   0000002222   20261116   edgar/data/2222/0000002222-26-000002.txt\n'
+           '10-Q/A   Gamma Corp   0000003333   20261116   edgar/data/3333/0000003333-26-000003.txt\n'
+           '10-K/A   Delta Corp   0000004444   20261116   edgar/data/4444/0000004444-26-000004.txt\n'
+           '8-K   Epsilon Corp   0000005555   20261116   edgar/data/5555/0000005555-26-000005.txt\n'
+           '10-K405   Zeta Corp   0000006666   20261116   edgar/data/6666/0000006666-26-000006.txt\n'
+           'NT 10-Q   Eta Corp   0000007777   20261116   edgar/data/7777/0000007777-26-000007.txt\n')
+
+    class T:
+        def __init__(self, body):
+            self.body = body
+
+        def get_text(self, url):
+            if isinstance(self.body, Exception):
+                raise self.body
+            return self.body
+
+    def test_exact_forms_only(self):
+        from fast_layer import daily_index_periodic
+        got = daily_index_periodic(self.T(self.IDX), date(2026, 11, 16))
+        self.assertEqual([r['acc'] for r in got], ['0000001111-26-000001', '0000002222-26-000002'])
+        self.assertEqual(got[0], {'cik': '0000001111', 'acc': '0000001111-26-000001', 'form': '10-Q',
+                                  'filed': '2026-11-16', 'updated': None})
+        self.assertEqual(got[1]['form'], '10-K')
+
+    def test_missing_index_is_an_empty_day(self):
+        from fast_layer import daily_index_periodic
+        self.assertEqual(daily_index_periodic(self.T(RuntimeError('404')), date(2026, 11, 26)), [])
+
+
+class PeriodicBackfillRun(unittest.TestCase):
+    """main(): the one-time backfill flag is set only after every weekday's index was read (offline)."""
+    @staticmethod
+    def fake_transport(idx_body, fail_on_idx=False):
+        from transport import AccessHeld
+
+        class T:
+            stopped = False
+
+            def __init__(self):
+                self.idx_urls = []
+
+            def get_text(self, url):
+                if 'daily-index' in url:
+                    if fail_on_idx:
+                        raise AccessHeld('403')
+                    self.idx_urls.append(url)
+                    return idx_body
+                return ''                                             # feeds: nothing new
+        return T()
+
+    @staticmethod
+    def run_main(tmp, transport):
+        import fast_layer
+        with mock.patch.object(fast_layer, 'SecTransport', lambda **kw: transport), \
+                mock.patch.object(fast_layer, 'load_universe', lambda d: {}):
+            return fast_layer.main(['--fin-dir', str(tmp), '--state', str(tmp / 'state.json'),
+                                    '--periodic-out', str(tmp / 'periodic.json'), '--hours', '1'])
+
+    def test_flag_set_only_after_every_day_succeeded(self):
+        from fast_layer import PERIODIC_BACKFILL_SINCE
+        with tempfile.TemporaryDirectory() as d:
+            tmp = Path(d)
+            t = self.fake_transport(DailyIndexPeriodic.IDX)
+            self.assertEqual(self.run_main(tmp, t), 0)
+            state = json.loads((tmp / 'state.json').read_text())
+            today = datetime.now(timezone.utc).date()
+            self.assertEqual(state.get('periodic_backfill_done'), today.isoformat())
+            weekdays = [PERIODIC_BACKFILL_SINCE + timedelta(days=i)
+                        for i in range((today - timedelta(days=1) - PERIODIC_BACKFILL_SINCE).days + 1)
+                        if (PERIODIC_BACKFILL_SINCE + timedelta(days=i)).weekday() < 5]
+            self.assertEqual(len(t.idx_urls), len(weekdays))          # every weekday since 2026-11-16, once each
+            out = json.loads((tmp / 'periodic.json').read_text())
+            self.assertIn('0000001111-26-000001', {f['acc'] for f in out['filings']})
+            t2 = self.fake_transport(DailyIndexPeriodic.IDX)
+            self.assertEqual(self.run_main(tmp, t2), 0)
+            self.assertEqual(t2.idx_urls, [])                         # flag set: the backfill never runs again
+
+    def test_access_held_leaves_flag_unset_and_nothing_written(self):
+        with tempfile.TemporaryDirectory() as d:
+            tmp = Path(d)
+            t = self.fake_transport(DailyIndexPeriodic.IDX, fail_on_idx=True)
+            self.run_main(tmp, t)
+            state = json.loads((tmp / 'state.json').read_text())
+            self.assertNotIn('periodic_backfill_done', state)         # retried in full on the next run
+            self.assertNotIn('feedp', state)
+            self.assertFalse((tmp / 'periodic.json').exists())
 
 
 class EpsSecActuals(unittest.TestCase):

@@ -35,6 +35,7 @@ ROOT = Path(__file__).resolve().parents[2]
 FEED_URL = ('https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type={form}'
             '&company=&dateb=&owner=include&start={start}&count=100&output=atom')
 DAILY_IDX = 'https://www.sec.gov/Archives/edgar/daily-index/{y}/QTR{q}/form.{ymd}.idx'
+PERIODIC_BACKFILL_SINCE = date(2026, 11, 16)   # one-time 10-Q/10-K backfill: the universal pass froze at as_of 2026-11-15
 FILING_IDX = 'https://www.sec.gov/Archives/edgar/data/{cik}/{accnd}/{acc}-index.htm'
 QUARTERS = ('Q1', 'Q2', 'Q3', 'Q4')
 
@@ -211,6 +212,30 @@ def daily_index_8k(transport, day: date):
         acc = m.group(3).rsplit('/', 1)[-1].replace('.txt', '')
         out.append({'cik': m.group(1).zfill(10), 'acc': acc,
                     'filed': '%s-%s-%s' % (m.group(2)[:4], m.group(2)[4:6], m.group(2)[6:])})
+    return out
+
+
+def daily_index_periodic(transport, day: date):
+    """One day of the EDGAR daily form index, exact 10-Q / 10-K lines only (no 10-Q/A, 10-K/A, 10-K405, NT).
+    Same URL and parsing as daily_index_8k; a missing index (holiday) is an empty day, not an error."""
+    q = (day.month - 1) // 3 + 1
+    url = DAILY_IDX.format(y=day.year, q=q, ymd=day.strftime('%Y%m%d'))
+    try:
+        body = transport.get_text(url)
+    except AccessHeld:
+        raise                                   # a hold aborts the backfill (the caller leaves the flag unset)
+    except RuntimeError:
+        return []
+    out = []
+    for line in (body or '').splitlines():
+        if not (line.startswith('10-Q ') or line.startswith('10-K ')):
+            continue
+        m = re.search(r'\s(\d{3,10})\s+(\d{8})\s+(edgar/data/\S+)', line)
+        if not m:
+            continue
+        acc = m.group(3).rsplit('/', 1)[-1].replace('.txt', '')
+        out.append({'cik': m.group(1).zfill(10), 'acc': acc, 'form': line.split()[0],
+                    'filed': '%s-%s-%s' % (m.group(2)[:4], m.group(2)[4:6], m.group(2)[6:]), 'updated': None})
     return out
 
 
@@ -543,8 +568,20 @@ def main(argv=None):
         sincep = max(sincep, now - timedelta(days=3))
         try:
             found = periodic_filings(transport, sincep)
+            if not state.get('periodic_backfill_done'):
+                # one-time backfill of the daily form index since the universal as_of froze (about 12 requests once,
+                # at 1 req/s through this transport). On AccessHeld the flag is not set and the next run retries.
+                day = PERIODIC_BACKFILL_SINCE
+                yesterday = now.date() - timedelta(days=1)
+                while day <= yesterday:
+                    if day.weekday() < 5:
+                        for rec in daily_index_periodic(transport, day):
+                            found.setdefault(rec['acc'], rec)
+                    day += timedelta(days=1)
+                state['periodic_backfill_done'] = now.date().isoformat()
             state['feedp'] = now.isoformat()      # saved only when the round succeeded (the shell restores the state if publishing fails)
-            _atomic_write(Path(args.periodic_out), json.dumps({'generated': now.isoformat(), 'filings': list(found.values())[:2000]}, separators=(',', ':')))
+            filings_sorted = sorted(found.values(), key=lambda r: (r['filed'], r['acc']), reverse=True)   # newest kept if the cap ever cuts
+            _atomic_write(Path(args.periodic_out), json.dumps({'generated': now.isoformat(), 'filings': filings_sorted[:2000]}, separators=(',', ':')))
             _log('  periodic feed: %d new 10-Q/10-K filings' % len(found))
         except AccessHeld as e:
             _log('ACCESS HELD during 10-Q/10-K watch:', e)
