@@ -4129,7 +4129,7 @@ function removeFlow(sym, afterSale){
   }
   const nTx = state.txs.filter(t=>t.symbol===sym).length;
   openSheet(`${title}${afterSale?I18n.p("ui-0226","<div class=\"warn info\">✓ העסקה נשמרה – הפוזיציה סגורה. עכשיו אפשר להסיר את הנייר לגמרי.</div>"):''}${I18n.p("ui-0229","\n    <div class=\"warn\" id=\"rmConfirm\" style=\"font-size:.95rem\">להסיר את <b class=\"ltr\">")}${esc(sym)}</b>${p.asset.name?` (${esc(p.asset.name)})`:''}${I18n.p("ui-0230"," לגמרי מהרשימות?<br><br>\n      • הנייר ייעלם מהפוזיציות, מהפוזיציות הסגורות ומרשימת המוסתרים.<br>\n      • ")}${nTx}${I18n.p("ui-0231"," העסקאות שלו <b>לא יימחקו</b> ויישארו בלשונית \"עסקאות\", כי הן מסבירות את המזומן.<br>\n      • המזומן, הרווח הממומש (<span class=\"num ")}${cls(p.realized)}">${fmtSigned(p.realized,p.cur)}${I18n.p("ui-0232","</span>), המס, העמלות וגרף הביצועים יישארו בדיוק אותו דבר.<br>\n      • אם תקנו אותו שוב בעתיד – הוא יופיע כפוזיציה חדשה.</div>\n    <div class=\"btn-row\" style=\"margin-top:14px\"><button class=\"btn btn-danger\" id=\"rmYes\">🗑️ כן, להסיר לגמרי</button><button class=\"btn btn-light\" id=\"rmNo\">")}${afterSale?I18n.p("ui-0227","להשאיר ברשימה"):I18n.p("ui-0228","ביטול")}</button></div>`);
-  $('rmYes').onclick = ()=>{
+  $('rmYes').onclick = ()=>{ heldSheetBack = null;
     if(!isRemoved(sym)) state.removedSymbols.push(sym);
     state.hiddenClosed = (state.hiddenClosed||[]).filter(x=>x!==sym);
     save(); closeSheet(); renderAll(); toast(`${sym}${I18n.p("ui-0233"," הוסר לגמרי – המספרים לא השתנו")}`);
@@ -8934,7 +8934,7 @@ $('posList').addEventListener('click', e=>{ if(e.target.closest('.ct-expand')) r
     const a = e.target.closest('[data-cact]'); if(!a) return;
     if(a.dataset.cact==='open'){ const a0=assetOf(sym)||{}; return openInstSheet(secInst({sym, type:a0.type||'stock', currency:a0.currency}), '1D'); }
     const S = computeAll(), p = S.positions.find(x=>x.sym===sym); if(!p) return;
-    return openTxForm(a.dataset.cact, {symbol:sym, currency:p.cur, assetType:p.asset.type, date:today(), ...(p.price!=null ? {price: p.price<10 ? Math.round(p.price*10000)/10000 : Math.round(p.price*100)/100} : {}), ...(a.dataset.cact==='sell' && p.qty>0 ? {qty:p.qty} : {})}, null, sym); } const c = e.target.closest('.pcard'); if(c) openPosition(c.dataset.sym); });
+    heldSheetBack = null; return openTxForm(a.dataset.cact, {symbol:sym, currency:p.cur, assetType:p.asset.type, date:today(), ...(p.price!=null ? {price: p.price<10 ? Math.round(p.price*10000)/10000 : Math.round(p.price*100)/100} : {}), ...(a.dataset.cact==='sell' && p.qty>0 ? {qty:p.qty} : {})}, null, sym); } const c = e.target.closest('.pcard'); if(c) openPosition(c.dataset.sym); });
 $('txList').addEventListener('click', e=>{ const b = e.target.closest('[data-tx]'); if(b) openTxForm(null, null, b.dataset.tx); });
 [['perfRange','perfRange']].forEach(([id,key])=>$(id).addEventListener('click', e=>{
   const b = e.target.closest('button[data-v]'); if(!b) return; ui[key] = b.dataset.v; $(id).querySelectorAll('button').forEach(x=>x.classList.toggle('on', x===b)); if(key==='perfRange') syncRangeChips(); renderPerf(); }));

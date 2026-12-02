@@ -312,7 +312,7 @@ async function runCase(vp, lang, shots) {
   // (a) edit a transaction from the held block and save -> instrument sheet, not the old position sheet
   await ev(`document.querySelector('#symTx [data-tx]').click();1`);
   ok(`${tag}: C: tx editor opens from the held block`, await waitFor(ev, `!!document.querySelector('#txForm [type=submit]')`, 30, 300));
-  await ev(`const p=document.getElementById('fPrice'); p.value='18.50'; p.dispatchEvent(new Event('input',{bubbles:true}));1`);
+  await ev(`(()=>{ const fp=document.getElementById('fPrice'); fp.value='18.50'; fp.dispatchEvent(new Event('input',{bubbles:true})); })()`);
   await ev(`document.querySelector('#txForm [type=submit]').click();1`);
   ok(`${tag}: C(a): tx save from the held block returns to the instrument sheet (isHeldPos+isV, no posChartEl)`, await waitFor(ev, `document.querySelector('#sheet.open #isHeldPos') && !!document.getElementById('isV') && !document.getElementById('posChartEl')`, 50, 300));
 
@@ -354,6 +354,23 @@ async function runCase(vp, lang, shots) {
   }
   const splitTx = await ev(`(()=>{ const b=JSON.parse(localStorage.getItem('portfolioTracker.ports.v1')||'{}'); return ((b.books&&b.books[0]&&b.books[0].txs)||[]).some(t=>t.type==='split'&&t.symbol==='SPL2'); })()`);
   ok(`${tag}: C(b): applying the SPL2 suggestion recorded the split transaction`, splitTx === true, String(splitTx));
+
+  // (g) a held-block editor closed WITHOUT saving must not leak: row Buy/Sell still returns to the old sheet
+  await ev(`document.querySelector('.pcard.pc[data-sym=SOXL] [data-cact=open]').click();1`);
+  ok(`${tag}: C: instrument sheet re-opens for the cancelled-editor test`, await waitFor(ev, `document.querySelector('#sheet.open #isHeldPos')`, 50, 300));
+  await ev(`document.querySelector('#symTx [data-tx]').click();1`);
+  ok(`${tag}: C: tx editor opens from the held block`, await waitFor(ev, `!!document.querySelector('#txForm [type=submit]')`, 30, 300));
+  await ev(`document.querySelector('#sheet [data-close]').click();1`);   // close the editor without saving
+  await sleep(400);
+  await ev(`const c=document.querySelector('#sheet.open [data-close]'); if(c) c.click();1`);   // close the sheet itself (if a layer remained)
+  await sleep(400);
+  await ev(`document.querySelector('.pcard.pc[data-sym=SOXL] [data-cact=buy]').click();1`);
+  ok(`${tag}: C: row Buy opens the tx editor`, await waitFor(ev, `!!document.querySelector('#txForm [type=submit]')`, 30, 300));
+  await ev(`(()=>{ const fq=document.getElementById('fQty'); fq.value='1'; fq.dispatchEvent(new Event('input',{bubbles:true})); })()`);
+  await ev(`document.querySelector('#txForm [type=submit]').click();1`);
+  ok(`${tag}: C(g): row Buy after a cancelled held-block editor returns to the old sheet (posChartEl, no isHeldPos)`, await waitFor(ev, `!!document.getElementById('posChartEl') && !document.getElementById('isHeldPos')`, 50, 300));
+  await ev(`document.querySelector('#sheet [data-close]').click();1`);
+  await sleep(400);
 
   const savedQ = await ev(`(()=>{ const q=(JSON.parse(localStorage.getItem('portfolioTracker.v2')||'{}').quotes||{}).SOXL; return q ? q.price + '/' + q.prev : 'none'; })()`);
   ok(`${tag}: fixture is deterministic (saved SOXL quote is exactly 22/20 - no live-tick leak)`, savedQ === '22/20', String(savedQ));
