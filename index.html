@@ -1439,7 +1439,43 @@ html.ext-sess #wlLists .wr[data-continuous="true"]>.pc-d{padding-block:7.5px}
 .card:has(#posList>.pcard.pc)>.pos-cols.pgrid{--k-d:74px}
 @media (max-width:370px){#posList .pcard.pc .pgrid,.card:has(#posList>.pcard.pc)>.pos-cols.pgrid{--k-d:74px}}
 @media (max-width:340px){#posList .pcard.pc .pgrid,.card:has(#posList>.pcard.pc)>.pos-cols.pgrid{--k-d:72px}}
-</style><style>#tnAc [data-free],#pnStockAc [data-free]{display:none}</style><style>body.watch-near-full header.top .tot-wrap,body.watch-near-full header.top .tot-pre,body.watch-near-full header.top .hcash,body.watch-near-full header.top .hmin,body.watch-near-full header.top .upd{display:none!important}body.watch-near-full header.top .hcard{padding-bottom:12px!important}</style><style id="logo-safe-approved-overlays">
+</style>
+<style id="pre-line-size">
+/* Larger pre/after/night line under the daily % pill. ONE size for every row,
+   including 6-digit extremes. Room comes from a wider --k-d and a slightly
+   narrower spark / weight column, which also shifts the chart left. */
+.wgrid .pc-d .xl,
+.pgrid .pc-d .xl,
+#posList .pcard.pc .pgrid>.pc-d>[data-f="he"]:not(:empty):not(.hltx){
+  font-size:.80rem!important;
+  font-weight:600;
+}
+.pc-d .xl .ext-pct{font-size:inherit;font-weight:600}
+.wgrid .pc-d .xl.is-pre::before,
+.wgrid .pc-d .xl.is-after::before,
+.wgrid .pc-d .xl.is-night::before,
+.pgrid .pc-d .xl.is-pre::before,
+.pgrid .pc-d .xl.is-after::before,
+.pgrid .pc-d .xl.is-night::before,
+.pc-d [data-f="he"]::before{
+  font-size:.70rem!important;
+  padding:0 4px!important;
+  margin-inline-end:3px!important;
+  letter-spacing:0;
+  line-height:1.4;
+}
+/* Pill track 112px (Watchlist is calc(var(--k-d) + 12px) = 124px).
+   Spark: 52→40 at ≥371, 40→28 at ≤370, 34→26 at ≤340 — still a visible chart.
+   Markets weight: 46→40 at ≥371, 40→32 at ≤370. */
+:root{--k-d:112px;--k-sp:40px;--k-ew:40px}
+@media (max-width:370px){:root{--k-d:112px;--k-sp:28px;--k-ew:32px}}
+@media (max-width:340px){:root{--k-d:110px;--k-sp:26px;--k-ew:30px}}
+#posList .pcard.pc .pgrid,
+.card:has(#posList>.pcard.pc)>.pos-cols.pgrid{--k-d:112px}
+@media (max-width:370px){#posList .pcard.pc .pgrid,.card:has(#posList>.pcard.pc)>.pos-cols.pgrid{--k-d:112px}}
+@media (max-width:340px){#posList .pcard.pc .pgrid,.card:has(#posList>.pcard.pc)>.pos-cols.pgrid{--k-d:110px}}
+</style>
+<style>#tnAc [data-free],#pnStockAc [data-free]{display:none}</style><style>body.watch-near-full header.top .tot-wrap,body.watch-near-full header.top .tot-pre,body.watch-near-full header.top .hcash,body.watch-near-full header.top .hmin,body.watch-near-full header.top .upd{display:none!important}body.watch-near-full header.top .hcard{padding-bottom:12px!important}</style><style id="logo-safe-approved-overlays">
 body.overlay-logo-safe{overflow:hidden;--nav-h:64px}
 body.overlay-logo-safe header.top .tot-wrap,body.overlay-logo-safe header.top .tot-pre,body.overlay-logo-safe header.top .hcash,body.overlay-logo-safe header.top .hmin,body.overlay-logo-safe header.top .upd{display:none!important}
 body.overlay-logo-safe header.top .hcard{padding-bottom:12px!important}
