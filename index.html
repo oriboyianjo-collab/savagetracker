@@ -1365,9 +1365,9 @@ html[lang="en"] .fin-grid{direction:ltr;text-align:left}
 @media(max-width:370px){#posList .pcard.pc .pgrid,.card:has(#posList>.pcard.pc)>.pos-cols.pgrid{--k-d:69px}}
 @media(max-width:340px){#posList .pcard.pc .pgrid,.card:has(#posList>.pcard.pc)>.pos-cols.pgrid{--k-d:64px}}
 
-/* Requested additional left displacement from the current no-value layout. */
-#posList .pcard.pc .pgrid>.pc-w,.card:has(#posList>.pcard.pc)>.pos-cols.pgrid>.pc-w{translate:-140% 0!important}
-#posList .pcard.pc .pgrid>.pc-s,.card:has(#posList>.pcard.pc)>.pos-cols.pgrid>.pc-s{translate:-70% 0!important}
+/* ST-PORT-PCT: % and chart sit in their own tracks (no displacement). */
+#posList .pcard.pc .pgrid>.pc-w,.card:has(#posList>.pcard.pc)>.pos-cols.pgrid>.pc-w,
+#posList .pcard.pc .pgrid>.pc-s,.card:has(#posList>.pcard.pc)>.pos-cols.pgrid>.pc-s{translate:none!important;transform:none!important}
 
 #posList .pcard.pc .pgrid>.pc-w>[data-f=hw]{font-size:.684rem}
 @media(max-width:340px){#posList .pcard.pc .pgrid>.pc-w>[data-f=hw]{font-size:.63rem}}
@@ -1489,8 +1489,18 @@ html.ext-sess #wlLists .wr[data-continuous="true"]>.pc-d{padding-block:7.5px}
   overflow:hidden;
   text-overflow:ellipsis;
   white-space:nowrap;
-  padding-inline-end:calc(var(--k-w) * 1.4);
 }
+/* ST-PORT-PCT: compact holdings tracks. % column fits "Portfolio %" / "% בתיק" and 0.1%..100% on one line; chart track fits the spark box from portfolio-watch-spark-size (69.06 / 58.43 / 45.15) plus air. Daily track (--k-d 112/110) unchanged. The name takes the rest and ellipsizes at its real width. */
+#posList .pcard.pc .pgrid,.card:has(#posList>.pcard.pc)>.pos-cols.pgrid{--k-w:54px;--k-sp:74px}
+@media (max-width:370px){#posList .pcard.pc .pgrid,.card:has(#posList>.pcard.pc)>.pos-cols.pgrid{--k-w:48px;--k-sp:63px}}
+@media (max-width:340px){#posList .pcard.pc .pgrid,.card:has(#posList>.pcard.pc)>.pos-cols.pgrid{--k-w:46px;--k-sp:49px}}
+#posList .pcard.pc .pgrid>.pc-w,.card:has(#posList>.pcard.pc)>.pos-cols.pgrid>.pc-w{justify-self:stretch;min-width:0;text-align:right;white-space:nowrap;overflow:visible}
+.card:has(#posList>.pcard.pc)>.pos-cols.pgrid>.pc-w{line-height:1.15}
+#posList .pcard.pc .pgrid>.pc-s,.card:has(#posList>.pcard.pc)>.pos-cols.pgrid>.pc-s{display:flex;justify-content:center;align-items:center;overflow:hidden}
+#posList .pcard.pc .pgrid>.pc-s .spark{transform:none!important}
+/* Full view: same name rule – ellipsis at the column width instead of a 14-character cut. */
+.pcard.full-inline .pgrid>.pc-n{min-width:0;overflow:hidden}
+.pcard.full-inline .pgrid>.pc-n>.pname{width:auto;max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 <style id="pill-box-restore">
 /* Same daily-pill box in Watchlist, Markets holdings, and Portfolio compact.
@@ -4025,7 +4035,7 @@ function renderPortfolio(S){
       return `<div class="pcard pc${open?' open':''}" data-sym="${esc(p.sym)}">
         <button class="pc-h pgrid" data-ctoggle aria-expanded="${open}">
           ${logoHtml(p.sym)}
-          <div class="pc-n"><div class="psym"><span class="ltr">${esc(p.sym)}</span>${tag}</div><div class="pname" title="${esc(p.asset.name||'')}">${esc(Array.from(p.asset.name||'').slice(0,14).join(''))}${Array.from(p.asset.name||'').length>14?'...':''}</div></div>
+          <div class="pc-n"><div class="psym"><span class="ltr">${esc(p.sym)}</span>${tag}</div><div class="pname" title="${esc(p.asset.name||'')}">${esc(p.asset.name||'')}</div></div>
           <div class="pcol pc-s" data-spark="${esc(p.sym)}">${sparkCell(p)}</div>
           <div class="pcol pc-w">${f('hw','span')}</div>
           <div class="pcol pc-v"><span data-f="mvr" class="${F.mvr[1]}">${F.mvr[0]}</span></div><div class="pcol pc-m num" data-mcap>${capT(posCap(p), cur)}</div>
@@ -4044,7 +4054,7 @@ function renderPortfolio(S){
       shownPrice[p.sym] = p.price;
       const f = k=>`<b data-f="${k}" class="${F[k][1]}">${F[k][0]}</b>`;
       return `<div class="pcard full-inline${ui.expanded.has(p.sym)?' open':''}" data-sym="${esc(p.sym)}"><button class="full-inline-head" data-ctoggle aria-expanded="${ui.expanded.has(p.sym)}">
-        <div class="pgrid">${logoHtml(p.sym)}<div class="pc-n" style="min-width:0"><div class="psym"><span class="ltr">${esc(p.sym)}</span>${tags.join('')}</div><div class="pname" title="${esc(p.asset.name||'')}">${esc(Array.from(p.asset.name||'').slice(0,14).join(''))}${Array.from(p.asset.name||'').length>14?'...':''}</div></div>
+        <div class="pgrid">${logoHtml(p.sym)}<div class="pc-n" style="min-width:0"><div class="psym"><span class="ltr">${esc(p.sym)}</span>${tags.join('')}</div><div class="pname" title="${esc(p.asset.name||'')}">${esc(p.asset.name||'')}</div></div>
           <div class="pcol pc-s" data-spark="${esc(p.sym)}">${sparkCell(p)}</div><div class="pcol pc-w"><span data-f="hw" class="${F.hw[1]}">${F.hw[0]}</span></div><div class="pcol pc-v"><span data-f="mvr" class="${F.mvr[1]}">${F.mvr[0]}</span></div><div class="pcol pc-m num" data-mcap>${capT(posCap(p), cur)}</div>
           <div class="pcol pc-p"><span data-f="hp" class="${F.hp[1]}">${F.hp[0]}</span></div><div class="pcol pc-d${showU?' two':''}">${f('hd')}${showU?f('hu'):''}<span data-f="he" class="${F.he[1]}">${F.he[0]}</span></div></div>
         <div class="pmeta">
