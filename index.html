@@ -3223,7 +3223,7 @@ function lotSale(LT, cur, q, pu, date, consume, lifo, hypothetical=false){
 //  gain → tax = max(0, taxable×rate − shield), shield −= used · the shield resets on Jan 1 · imported rows keep the bank's own estimate
 function taxModel(txs){
   const L = newLedger(), rate = taxRate(), Y = {}, sales = {}, lots = {}, list = sortedTxs(txs);
-  const yo = y => Y[y] || (Y[y] = {y, gainTax:0, lossShield:0, used:0, due:0, paid:0, refund:0, refundEst:0, shieldEnd:0, sales:0, complete:true, paidKnown:true, refundKnown:true, b:{future:0, payable:0, shield:0, has:false}});
+  const yo = y => Y[y] || (Y[y] = {y, gainTax:0, lossShield:0, used:0, due:0, paid:0, refund:0, refundEst:0, shieldEnd:0, sales:0, complete:true, saleUnknown:false, pendDate:null, knownDate:null, wiped:false, paidKnown:true, refundKnown:true, b:{future:0, payable:0, shield:0, has:false}});
   const refundable = o => Math.max(0, Math.max(o.paid, o.due) - o.refund - o.refundEst);
   let yr = null, S = 0;
   list.forEach(t=>{
@@ -3257,11 +3257,15 @@ function taxModel(txs){
       }
       if(calc || Math.abs(other) > 1e-9 || hasEst || !otherKnown){
         const appKnown=(!calc||calc.complete)&&otherKnown,known=hasEst||appKnown,taxable=appKnown?(calc ? calc.taxable : 0)+other:null,e=hasEst?num(t.cgtEst):appKnown?rate*taxable:null;
-        if(!known)o.complete=false;
-        const s = {id:t.id, date:t.date, sym:t.symbol, complete:known&&o.complete, plILS:taxable, calc, e, src:hasEst?'bank':'app', appE: taxable==null?null:rate*taxable, before:S, used:0, due:0, added:0, refundEst:0};
-        if(e>0){ s.used = Math.min(S, e); S -= s.used; s.due = e - s.used; o.gainTax += e; o.used += s.used; o.due += s.due; }
+        const frozen = o.saleUnknown;   // a sale after the first unknown one: the running figures stay at the known prefix (order matters for the shield)
+        if(!known){ o.complete=false; if(!o.saleUnknown){ o.saleUnknown = true; o.pendDate = t.date; } }
+        const pend = !known || frozen;
+        const s = {id:t.id, date:t.date, sym:t.symbol, pend, complete:known&&o.complete&&!frozen, plILS:taxable, calc, e, src:hasEst?'bank':'app', appE: taxable==null?null:rate*taxable, before:S, used:0, due:0, added:0, refundEst:0};
+        if(pend){}
+        else if(e>0){ s.used = Math.min(S, e); S -= s.used; s.due = e - s.used; o.gainTax += e; o.used += s.used; o.due += s.due; }
         else if(e<0){ s.added = -e; S += -e; o.lossShield += -e;
           const r = Math.min(S, refundable(o)); if(r > 0.005){ s.refundEst = r; o.refundEst += r; S -= r; } }   // the bank refunds this year's tax from the new shield
+        if(!pend) o.knownDate = t.date;
         s.after = S; o.sales++; sales[t.id] = s;
       }
     }
@@ -3278,11 +3282,12 @@ function taxModel(txs){
   years.forEach(o=>{ const net = o.b.shield - o.refund + o.paid - o.b.payable; o.b.pending = Math.max(0, o.b.future) + Math.max(0, -net); o.b.shieldBal = Math.max(0, net); if(o.b.shieldBal < 0.05) o.b.shieldBal = 0;   // agorot rounding between the shield and the refund
     if(o.refundEst < 0.05) o.refundEst = 0; o.outstanding = Math.max(0, o.due - o.paid); });
   const C = Y[curY] || yo(curY);
-  for(const o of years){if(!o.complete)for(const k of ['gainTax','lossShield','used','due','refundEst','shieldEnd','outstanding'])o[k]=null;if(!o.paidKnown)o.paid=null;if(!o.refundKnown)o.refund=null;}
-  for(const sale of Object.values(sales)){if(!Y[sale.date.slice(0,4)]?.complete){sale.complete=false;for(const k of ['before','used','due','added','refundEst','after'])sale[k]=null;}}
-  const sumKnown=k=>years.every(o=>o[k]!=null)?years.reduce((a,o)=>a+o[k],0):null;
-  return {L, lots, years, Y, sales, curY, cur:C, shieldNow:C.complete?(yr===curY?S:0):null, refundableNow:C.complete?refundable(C):null, refundEstNow:C.refundEst,
-    dueAll:sumKnown('due'), outstanding:sumKnown('outstanding'), approx: !TAXD};
+  // v378: a current-year sale that only waits for its BOI rate keeps the known-prefix totals; a missing CGT cash rate or a past incomplete year still blanks them
+  for(const o of years){if(!o.complete&&(o.y!==curY||!o.paidKnown||!o.refundKnown)){o.wiped=true;for(const k of ['gainTax','lossShield','used','due','refundEst','shieldEnd','outstanding'])o[k]=null;}if(!o.paidKnown)o.paid=null;if(!o.refundKnown)o.refund=null;}
+  for(const sale of Object.values(sales)){const yo_=Y[sale.date.slice(0,4)];if(!yo_?.complete){sale.complete=false;if(yo_?.wiped||sale.pend)for(const k of ['before','used','due','added','refundEst','after'])sale[k]=null;}}
+  const sumKnown=k=>years.every(o=>o[k]!=null)?years.reduce((a,o)=>a+o[k],0):null, sumDone=k=>years.every(o=>o.complete&&o[k]!=null)?years.reduce((a,o)=>a+o[k],0):null;
+  return {L, lots, years, Y, sales, curY, cur:C, shieldNow:C.wiped?null:(yr===curY?S:0), refundableNow:C.wiped?null:refundable(C), refundEstNow:C.refundEst, hypOk:C.complete,
+    dueAll:sumDone('due'), outstanding:sumDone('outstanding'), outstandingKnown:sumKnown('outstanding'), approx: !TAXD};
 }
 function priceOf(sym){
   const a = assetOf(sym);
@@ -3337,7 +3342,7 @@ function computeAll(){
     // has no dated bar / dated FX yet; never stored, never a lock. Null for manual prices and for rows whose pair is unavailable (dayStale).
     row.dayProv = (day!=null && dayILSx!=null && !pr.manual && (P.cur==='USD' || P.cur==='ILS') && !(pr.q && pr.q.dayStale)) ? {ils:dayILSx, prevILS:P.qty*pr.prev*(P.cur==='USD' ? fxP : 1),
       usd: P.cur==='USD' ? day : (fxNow() && fxP ? P.qty*(pr.price/fxNow() - pr.prev/fxP) : null), prevUSD: P.cur==='USD' ? P.qty*pr.prev : (fxP ? P.qty*pr.prev/fxP : null)} : null;
-    if(!hypKnown||TM.shieldNow==null){row.taxGross=hypKnown?eP:null;row.shieldUse=null;row.taxILS=null;row.taxNow=null;row.refundP=null;row.netIfSold=null;}
+    if(!hypKnown||!TM.hypOk){row.taxGross=hypKnown?eP:null;row.shieldUse=null;row.taxILS=null;row.taxNow=null;row.refundP=null;row.netIfSold=null;}
     mvILS += row.mvILS||0; unrealILS += row.unrealILS||0; dayILS += row.dayILS||0; closeFeesILS += toILS(closeFee,P.cur)||0;
     positions.push(row);
   });
@@ -3353,7 +3358,7 @@ function computeAll(){
   const taxRealized = TM.dueAll;                              // tax on realized sales after the yearly shield
   // still owed for realized sales (tax recorded as paid is already out of the cash) + tax if everything open were sold today,
   // where open losses join this year's shield before it offsets the open gains
-  const hypotheticalsKnown=positions.every(p=>p.hypKnown)&&TM.shieldNow!=null&&TM.refundableNow!=null;
+  const hypotheticalsKnown=positions.every(p=>p.hypKnown)&&TM.hypOk&&TM.shieldNow!=null&&TM.refundableNow!=null;
   const hypoTax = hypotheticalsKnown?Math.max(0, gTax - TM.shieldNow - lTax):null;
   const hypoRefund = hypotheticalsKnown?Math.min(Math.max(0, TM.shieldNow + lTax - gTax), TM.refundableNow):null;   // leftover shield → refund of tax paid this year (estimate)
   const netIfSoldAll = hypotheticalsKnown&&TM.outstanding!=null&&TM.refundEstNow!=null?totalPL-closeFeesILS-TM.outstanding-hypoTax+TM.refundEstNow+hypoRefund:null;
@@ -5039,6 +5044,14 @@ function renderPL(S){
   if(note)$('plKv').insertAdjacentHTML('beforeend','<small class="muted currency-note" style="grid-column:1/-1;font-size:12px">'+esc(note)+'</small>');
   renderTaxBox(S);
 }
+// v378: the year has a sale that waits for its BOI rate: one muted line says which date the figures run through (no per-row labels)
+function taxDM(d){ const x = String(d||'').split('-'); return x.length===3 ? (+x[2])+'.'+(+x[1]) : ''; }
+function taxPendNote(C){
+  if(!C || !C.pendDate || C.wiped) return '';
+  const fl = TAXD && TAXD.fxLast, kd = taxDM(fl && addDays(fl,1)===C.pendDate ? fl : (C.knownDate || fl)), pd = taxDM(C.pendDate); if(!kd || !pd) return '';
+  const t = C.pendDate===today() ? I18n.p("ui-1613","המספרים עד {knownDate}. עסקת היום ממתינה לשער היציג של {pendingDate} (בדרך כלל בסביבות 15:30).") : I18n.p("ui-1614","המספרים עד {knownDate}. עסקה מ-{pendingDate} ממתינה לשער היציג של {pendingDate} (בדרך כלל בסביבות 15:30).");
+  return '<p class="muted currency-note" style="font-size:12px;line-height:1.45;margin:4px 0 8px">'+esc(t.split('{knownDate}').join(kd).split('{pendingDate}').join(pd))+'</p>';
+}
 function renderTaxBox(S){
   const TM = S.TM, C = TM.cur, m=(v,hypo=false)=>taxPend(v)?TXP():fmtMoney(taxDisplay(v,dispCur(),hypo),dispCur(),2), yrs = TM.years.filter(o=>o.sales || o.paid || o.refund || o.b.has);
   const kv = [
@@ -5047,13 +5060,14 @@ function renderTaxBox(S){
     [I18n.p("ui-0340","החזרי מס השנה"), m(C.refund), ''],
     [I18n.p("ui-0341","מס משוער על מכירות השנה (אחרי קיזוז)"), m(C.due), ''],
     [I18n.p("ui-0342","קוזז ממגן מס השנה"), m(C.used), ''],
-    [I18n.p("ui-0343","מס שעוד לא שולם (משוער)"), m(TM.outstanding), ''],
+    [I18n.p("ui-0343","מס שעוד לא שולם (משוער)"), m(TM.outstandingKnown), ''],
     [I18n.p("ui-0344","החזר מס צפוי מהבנק (הערכה)"), m(TM.refundEstNow), TM.refundEstNow>0.005?'hl':''],
     [I18n.p("ui-0345","מס אם מוכרים הכול עכשיו"), m(S.hypoTax,true), ''],
     [I18n.p("ui-0346","מתוכו מקוזז ממגן מס"), m(S.hypoTax==null?null:S.hypoShieldUse,true), ''],
     [I18n.p("ui-0347","החזר אם מוכרים הכול עכשיו (הערכה)"), m(S.hypoRefund,true), '']];
   $('taxBox').title=I18n.language==='en'?'Tax basis remains ILS. Display conversion only. Only calculations with missing references are pending. BOI representative USD/ILS reference, not market FX.':'בסיס המס נשאר בשקלים. זו המרת תצוגה בלבד. רק חישוב שתלוי בנתון ייחוס חסר ממתין. יציג דולר/שקל של בנק ישראל, לא שער שוק.';
   $('taxBox').innerHTML = `${I18n.p("ui-0365","<h3>🏛️ מס רווחי הון ומגן מס · ")}${C.y}${ib(`${I18n.p("ui-0349","מגן מס = ההפסד הממומש × שיעור המס (")}${state.settings.taxRate}${I18n.p("ui-0350","%), בשקלים של מס – כמו אצל הבנק. מכירה ברווח משתמשת קודם במגן: מס = רווח × שיעור המס פחות המגן הזמין. הפסד אחרי שכבר שולם מס באותה שנה – הבנק מחזיר את המס מהמגן (החזר צפוי = הערכה). הרווח לצורכי מס: לפי FIFO; בנייר דולרי – עלות בשקלים לפי השער היציג ביום הרכישה של כל קנייה או ביום תשלום מוקדם יותר, והנמוך מבין הרווח הנומינלי בשקלים לרווח הדולרי; בנייר שקלי – רווח ריאלי לפי המדד הידוע.")}${TM.approx?I18n.p("ui-0348"," <b>נתוני שער יציג/מדד לא נטענו – חישוב משוער.</b>"):''}${I18n.p("ui-0351"," המגן מתאפס ב-1 בינואר – הבנק מקזז רק בתוך שנת המס; כדי להעביר הפסד לשנה הבאה צריך להגיש דוח שנתי.")}`, I18n.p("ui-0352","איך מחושבים מס רווחי הון ומגן המס"))}</h3>
+    ${taxPendNote(C)}
     <div class="kv">${kv.map(([l,v,c])=>`<div class="${c}"><span>${l}</span><b class="num">${v}</b></div>`).join('')}</div>
     ${yrs.length ? `${I18n.p("ui-0364","<h3 style=\"margin-top:12px\">לפי שנות מס</h3>")}${yrs.slice().reverse().map(o=>`<div class="taxyr"><div class="yh">${o.y}${o.y===C.y?I18n.p("ui-0353"," · השנה"):''}${I18n.p("ui-0358","</div><div class=\"yg\">\n      <span>מס על רווחים</span><b class=\"num\">")}${m(o.gainTax)}${I18n.p("ui-0359","</b><span>מגן מס שנוצר</span><b class=\"num\">")}${m(o.lossShield)}${I18n.p("ui-0360","</b>\n      <span>קוזז ממגן מס</span><b class=\"num\">")}${m(o.used)}${I18n.p("ui-0361","</b><span>מס אחרי קיזוז</span><b class=\"num\">")}${m(o.due)}${I18n.p("ui-0362","</b>\n      <span>מס ששולם</span><b class=\"num\">")}${m(o.paid)}${I18n.p("ui-0363","</b><span>החזרי מס</span><b class=\"num\">")}${m(o.refund)}</b>
       ${o.refundEst>0.005?`${I18n.p("ui-0354","<span>החזר צפוי (הערכה)</span><b class=\"num\">")}${m(o.refundEst)}</b>`:''}
