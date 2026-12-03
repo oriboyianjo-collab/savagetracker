@@ -302,6 +302,10 @@ TAG = '[tax known prefix] ';
     { id: 'ob', ts: 0, type: 'buy', date: '2025-05-05', symbol: 'OLD', currency: 'USD', qty: 10, price: 5, fee: 0, note: 's' },
     { id: 'os', ts: 0.5, type: 'sell', date: '2025-11-05', symbol: 'OLD', currency: 'USD', qty: 10, price: 9, fee: 0, note: 's' }]))}); const y=TM.Y['2025']; return {y25:{wiped:y.wiped,gainTax:y.gainTax,shieldEnd:y.shieldEnd,complete:y.complete}, cur:TM.shieldNow, curPend:TM.cur.pendDate}; })())`);
   ok('a PAST year that is incomplete is still blanked (not part of this change); the current year is not affected', old.y25.complete === false && old.y25.wiped === true && old.y25.gainTax === null && old.cur > 0, JSON.stringify(old));
+  // a later known sale (bank estimate) after the first unknown one must not leak into the known-prefix totals
+  const LATER_EST = { id: 's4', ts: 8, type: 'sell', date: '2026-12-03', symbol: 'SYN', currency: 'USD', qty: 5, price: 18, fee: 0, cgtEst: 50, note: 's bank est after missing' };
+  const afterKnown = await run(TX([SALE_TODAY, LATER_EST]));
+  ok('a later known sale after the first unknown one does not leak into known totals; shield stays at the first unknown sale', afterKnown.sh === withS.sh && afterKnown.os === withS.os && afterKnown.re === withS.re && ['due', 'used', 'lossShield', 'gainTax', 'shieldEnd'].every((k) => afterKnown.cur[k] === withS.cur[k]) && afterKnown.sales.s4.pend === true && afterKnown.sales.s4.after === null && afterKnown.sales.s4.due === null, JSON.stringify([afterKnown.cur, afterKnown.sales.s4, withS.cur]));
   await finish(c); }
 
 server.close();
