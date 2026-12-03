@@ -9238,8 +9238,8 @@ function yOne(q, kind, o, store){
   q.pre = {price:px, chg:px - q.price, pct:(px / q.price - 1) * 100, ts, kind:yEk(kind), vol:q.pre && q.pre.vol!=null ? q.pre.vol : null};
   return true;
 }
-function yApply(o){
-  const targets = YWS.subs.get(o.id); if(!targets) return;
+function yApply(o, tg){   // tg: optional targets Set (the /ext poller's own map; it does not touch YWS.subs)
+  const targets = tg || YWS.subs.get(o.id); if(!targets) return;
   const now = Date.now(); if(o.t > now + 120000) return;
   { const fu = FUT.find(f=>f.y===o.id); if(fu){ const d = idxData.fut[fu.k] || {}; if(o.t > (d.ts||0)){ d.price = o.p; d.ts = o.t; d.src = 'y'; if(!(d.prev>0) && o.chg!=null){ d.prev = o.p - o.chg; d.prevD = zoned('America/New_York', new Date()).date; d.prevT = o.t; } idxData.fut[fu.k] = d; yDirtyIdx = true; yQueue(); } return; } }   // v342: prevD
   const ss = usSession(); let kind = o.mh === 1 ? 'reg' : o.mh === 0 ? 'pre' : o.mh === 2 ? 'post' : o.mh === 4 ? 'night' : o.mh === 3 ? (ss === 'pre' || ss === 'post' || ss === 'night' ? ss : null) : null;
@@ -9340,7 +9340,7 @@ setInterval(nightPoll, 1000);
 // v375 (Nasdaq pre/after backup): CNBC can lag at pre / after for NYSE names. While the US session is pre or post, symbols that have no current-kind (pre / after) print yet are asked of the
 // existing Worker: GET /ext?s=SN,MDA,SOXL:etf (Nasdaq public quote API behind the Worker's CORS). Applied through yApply (newest wins by ts; never moves the regular last; halted / future ticks refused).
 // A Worker without /ext (404 / wrong shape) -> EXT.ok=false, silent, retry in 10 min. Never at night or in the regular session. Kill switches: portfolioTracker.yws='0' and portfolioTracker.extnasdaq='0'.
-const EXT = {ok:null, fails:0, next:0, at:0, polls:0, applied:0, busy:false, cursor:0, lastUrl:''};
+const EXT = {ok:null, fails:0, next:0, at:0, polls:0, applied:0, busy:false, cursor:0, gap:0, lastUrl:''};
 const extOff = ()=>{ try{ return localStorage.getItem('portfolioTracker.extnasdaq') === '0'; }catch(e){ return false; } };
 function extHas(app){ const want = usSession() === 'post' ? 'after' : 'pre', u = String(app).toUpperCase();
   return [state.quotes[app], mq[u]].some(q=>{ const e = q && preOf(q); return !!e && e.kind === want; }); }   // a carried night / after print is not a current-kind print
@@ -9349,23 +9349,52 @@ async function extFetch(url, ctrl){
   let j; try{ j = await r.json(); }catch(e){ const x = new Error('shape'); x.status = 404; throw x; }
   if(!j || typeof j.quotes !== 'object' || !j.quotes || Array.isArray(j.quotes)){ const x = new Error('shape'); x.status = 404; throw x; }
   const o = {}; for(const k in j.quotes){ const x = j.quotes[k]; if(x && x.price > 0 && x.ts > 0 && (x.kind === 'pre' || x.kind === 'after')) o[String(k).toUpperCase()] = {price:x.price, ts:x.ts, kind:x.kind}; } return o; }
-function extApply(q){
+const EXT_MAX = 20;   // Nasdaq's watchlist API silently answers only the first 20 symbols of a request
+// v377: what /ext should ask for, independent of the live stream (does not use yWanted, never touches YWS.subs): yahoo symbol -> Set(app symbols).
+// Priority: on screen (Markets > Funds: ETFS; other Markets securities; Watchlist tab: the current list), holdings, EVERY watchlist, ETFS. No fund constituents, indices or futures.
+function extWanted(){
+  const keys = [], add = k=>{ if(k) keys.push(k); }, sec = it=>it && !it.der && it.sec ? it.sym : null;
+  if(ui.tab === 'market'){ if(etfUi.mode === 'etf') ETFS.forEach(add); else mktItems().forEach(it=>add(sec(it))); }
+  if(ui.tab === 'watch'){ const c = wlCur(); if(c) c.items.forEach(x=>add(sec(secInst(x)))); }
+  yHoldKeys().forEach(add);
+  wlItems().forEach(it=>add(sec(it)));
+  ETFS.forEach(add);
+  const m = new Map();
+  for(const k of keys){ const y = yOf(k); if(!y || y[0] === '^' || /=F$/.test(y)) continue; if(!m.has(y)){ if(m.size >= 150) continue; m.set(y, new Set()); } m.get(y).add(k); }
+  return m;
+}
+function extIsEtf(set){ const wl = new Set(); wlData.lists.forEach(l=>l.items.forEach(x=>{ if(x.type === 'etf') wl.add(String(x.sym).toUpperCase()); }));
+  return [...set].some(m=>{ const u = String(m).toUpperCase(); return ETFS.includes(u) || (state.assets[m] && state.assets[m].type === 'etf') || wl.has(u); }); }
+// pre session only: a Nasdaq 'after' print from the previous evening (inside the carry window of preOf) is shown as the carried A when nothing newer exists. Never touches q.price.
+function extCarry(tg, x){
+  if(usSession() !== 'pre' || x.kind !== 'after' || !(x.price > 0) || x.ts > Date.now() + 120000) return false;
+  if(!preOf({price:x.price, pre:{price:x.price, ts:x.ts, kind:'after'}})) return false;
+  let any = false;
+  tg.forEach(s=>{ const u = String(s).toUpperCase(), l = yLast[u]; if(l && l.ts >= x.ts) return;
+    const set = (q, store)=>{ if(!q || !(q.price > 0) || haltOf(q) || (q.pre && q.pre.ts >= x.ts)) return false;
+      q.pre = {price:x.price, chg:x.price - q.price, pct:(x.price / q.price - 1) * 100, ts:x.ts, kind:'after', vol:q.pre && q.pre.vol != null ? q.pre.vol : null}; return true; };
+    if(set(state.quotes[s])){ yDirtyH.add(s); any = true; }
+    if(set(mq[u])){ yDirtyQ.add(u); any = true; } });
+  if(any) yQueue(); return any; }
+function extApply(q, W){
   const ss = usSession(); if(ss !== 'pre' && ss !== 'post') return; const want = ss === 'post' ? 'after' : 'pre';
-  for(const k in q){ const x = q[k]; if(x.kind !== want) continue; const id = k.replace('.', '-'), tg = YWS.subs.get(id); if(!tg) continue;
+  for(const k in q){ const x = q[k], id = k.replace('.', '-'), tg = W && W.get(id); if(!tg) continue;
+    if(x.kind !== want){ if(ss === 'pre' && x.kind === 'after' && extCarry(tg, x)) EXT.applied++; continue; }
     const have = Math.max(0, ...[...tg].map(m=>{ const l = yLast[String(m).toUpperCase()]; return l ? l.ts : 0; }));
     if(x.ts <= have || !preOf({price:x.price, pre:{price:x.price, ts:x.ts, kind:want}})) continue;   // inside the current pre / after window only; yApply refuses halted quotes and ticks more than 2 min ahead
-    const n0 = YWS.applied; yApply({id, p:x.price, t:x.ts, mh:ss === 'pre' ? 0 : 2, src:'nasdaq'}); if(YWS.applied > n0) EXT.applied++; } }
+    const n0 = YWS.applied; yApply({id, p:x.price, t:x.ts, mh:ss === 'pre' ? 0 : 2, src:'nasdaq'}, tg); if(YWS.applied > n0) EXT.applied++; } }
 async function extPoll(){
   if(EXT.busy || document.hidden || navigator.onLine === false || !OB_URL || yOff() || extOff()) return;
   const ss = usSession(); if(ss !== 'pre' && ss !== 'post') return;
-  const now = Date.now(); if(now < EXT.next || now - EXT.at < 20000) return;
-  const w = yWanted(); if(!w.size) return; YWS.subs = w;
-  const need = [...w.entries()].filter(([y, set])=>y[0] !== '^' && ![...set].some(extHas));
+  const now = Date.now(); if(now < EXT.next || now - EXT.at < (EXT.gap || 20000)) return;
+  const w = extWanted(); if(!w.size) return;
+  const need = [...w.entries()].filter(([y, set])=>![...set].some(extHas));
   if(!need.length) return;
-  const start = EXT.cursor % need.length, ordered = need.slice(start).concat(need.slice(0, start)).slice(0, 40); EXT.cursor = need.length > 40 ? (start + 40) % need.length : 0;
-  const list = ordered.map(([y, set])=>{ const etf = [...set].some(m=>(state.assets[m] && state.assets[m].type === 'etf') || ETFS.includes(String(m).toUpperCase())); return y.replace('-', '.') + (etf ? ':etf' : ''); });
+  const start = EXT.cursor % need.length, ordered = need.slice(start).concat(need.slice(0, start)).slice(0, EXT_MAX); EXT.cursor = need.length > EXT_MAX ? (start + EXT_MAX) % need.length : 0;
+  EXT.gap = need.length > EXT_MAX ? 10000 : 20000;   // more symbols waiting: 10 s between calls, otherwise 20 s
+  const list = ordered.map(([y, set])=>y.replace('-', '.') + (extIsEtf(set) ? ':etf' : ''));
   EXT.busy = true; EXT.at = now; EXT.polls++; const ctrl = new AbortController(), to = setTimeout(()=>ctrl.abort(), 5000);
-  try{ EXT.lastUrl = OB_URL + '/ext?s=' + encodeURIComponent(list.join(',')).replace(/%3A/g, ':').replace(/%2C/g, ','); const q = await extFetch(EXT.lastUrl, ctrl); EXT.ok = true; EXT.fails = 0; extApply(q); }
+  try{ EXT.lastUrl = OB_URL + '/ext?s=' + encodeURIComponent(list.join(',')).replace(/%3A/g, ':').replace(/%2C/g, ','); const q = await extFetch(EXT.lastUrl, ctrl); EXT.ok = true; EXT.fails = 0; extApply(q, w); }
   catch(e){ EXT.fails++; if((e && (e.status === 404 || e.status === 400 || e.status === 405)) || EXT.fails >= 3){ EXT.ok = false; EXT.fails = 0; EXT.next = Date.now() + 10*60e3; } console.warn('ext backup', e && e.message); }   // not deployed / blocked: stay quiet, retry in 10 min
   finally{ clearTimeout(to); EXT.busy = false; }
 }
