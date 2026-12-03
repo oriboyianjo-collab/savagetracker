@@ -84,7 +84,7 @@ function scoreNewsForPush(items, opts = {}) {
   const now = opts.now != null ? new Date(opts.now) : new Date();
   const scoreFn = opts._score || pushScore.score, buildFn = opts._build || pushScore.build;
   const warnFn = opts.warn || warn;
-  const out = []; let omitted = 0, errors = 0, held = 0, capped = 0, folded = 0, released = 0;
+  const out = []; let omitted = 0, errors = 0, held = 0, capped = 0, folded = 0, released = 0, seen = 0;
   const relIds = new Set();
   const il = pushScore.ilParts(now);
   const st = opts.state === undefined ? undefined : opts.state;
@@ -121,7 +121,7 @@ function scoreNewsForPush(items, opts = {}) {
       continue;
     }
     if (id && relIds.has(id)) continue;                             // just released from the overnight hold; already in the payload
-    if (id && st.ids.includes(id)) { out.push(payload()); continue; }   // already counted today; the Worker dedupes the re-send, never double-count
+    if (id && st.ids.includes(id)) { seen++; continue; }                // v2: already sent in a previous run; only NEW items go in the payload (state is saved only after a successful POST, so a failed run re-sends them)
     if (id && st.holds.some((h) => h.id === id)) continue;              // already held from tonight; it releases in the morning once
     if (item && item.suppress_push === true) { omitted++; continue; }   // read, never write
     if (pushScore.isFollowUp(item || {}) && r.score < pushScore.DUP_BYPASS) { omitted++; continue; }   // one story, one push
@@ -129,7 +129,7 @@ function scoreNewsForPush(items, opts = {}) {
     if (st.count >= p.cap && r.score < pushScore.DUP_BYPASS) { capped++; continue; }   // hard cap: a full stop below 80; score >= 80 still goes (and counts, so the day may close slightly over the cap)
     const T = pushScore.dynamicFloor(st.count, now);
     if (pushScore.isNightIL(il.minutes) && r.score < pushScore.DUP_BYPASS) {
-      const nf = Math.max(T, p.t0 + pushScore.NIGHT_BUMP);              // night bar = max(T, T0 + 4)
+      const nf = Math.max(T, p.nbar);                                    // night bar = max(T, 17 weekday / 19 weekend) = the old T0 + 4
       if (r.score < nf) {
         if (r.score >= T) { st.holds.push({ id, at: now.getTime(), payload: payload() }); held++; }   // cleared the day bar: held for 07:00
         else omitted++;
@@ -144,7 +144,7 @@ function scoreNewsForPush(items, opts = {}) {
     st.count++; if (id) st.ids.push(id);
     if (skey) st.story[skey] = now.getTime();
   }
-  return { news: out, omitted, errors, held, capped, folded, released };
+  return { news: out, omitted, errors, held, capped, folded, released, seen };
 }
 module.exports = { alertReports, scoreNewsForPush, loadPushState, savePushState, freshState, STATE_FILE };
 
@@ -161,29 +161,33 @@ if (require.main === module) (async () => {
     if (Array.isArray(r1) && Array.isArray(r0)) reports = alertReports(r0, r1);   // only rows whose change can raise a new alert
 
   }
-  if (!news.length && !reports.length) { console.log('push-news: nothing to send'); return; }
+  if (!news.length && !reports.length) { console.log('push-news: nothing to send (0 new items; feed unchanged)'); return; }
   const commit=git('rev-parse',after)?.trim();if(!commit)throw new Error('Exact commit unavailable');
   const commitTime=Number(git('show','-s','--format=%ct',after)?.trim())*1000;
+  let st = null;
   if (news.length) {
     try {
-      const st = loadPushState(new Date(commitTime));
+      st = loadPushState(new Date(commitTime));
       const s = scoreNewsForPush(news, { now: new Date(commitTime), state: st });
-      if (st) savePushState(st);   // counted before the POST: a failed run re-sends the same items verbatim (no double count)
+      // v2: state is saved after the POST succeeds (or when there is nothing to POST), so items of a failed run count as new again next run
       const parts = [];
       if (s.omitted) parts.push(s.omitted + ' below the bar');
       if (s.held) parts.push(s.held + ' held for 07:00');
       if (s.released) parts.push(s.released + ' released from overnight');
       if (s.folded) parts.push(s.folded + ' folded by the 6h same-story window');
       if (s.capped) parts.push(s.capped + ' over the daily hard cap');
+      if (s.seen) parts.push(s.seen + ' already sent');
       if (s.errors) parts.push(s.errors + ' scorer failures (pushes skipped)');
       if (parts.length) console.log('push-news: scoring kept ' + s.news.length + ' of ' + news.length + ' items for the push intent (feed unchanged): ' + parts.join(', '));
       news = s.news;
+      const pt = pushScore.targetsFor(pushScore.ilParts(new Date(commitTime)).weekend);
+      console.log('push-news: daily count ' + (st ? st.count : 'n/a (state unreadable)') + ' / target ' + pt.target + ' / cap ' + pt.cap);
     } catch (e) {   // a filter bug mutes pushes; it must never fail the publish path or restore "every item is a push"
       warn('scoring pass failed (' + e.message + '); no news pushes this run (feed unchanged)');
       news = [];
     }
   }
-  if (!news.length && !reports.length) { console.log('push-news: nothing to send (all items below the push floor; feed unchanged)'); return; }
+  if (!news.length && !reports.length) { if (st) savePushState(st); console.log('push-news: nothing to send (0 new items; feed unchanged)'); return; }
   const body = JSON.stringify({ schema:2, commit, commitTime, news, reports });
   if(Buffer.byteLength(body)>1000000)throw new Error('Publication intent exceeds safe request size');
   // Retry transient failures (network, 429, 5xx such as a Cloudflare daily-limit 500) with backoff: ~3.5 min in total.
@@ -193,7 +197,7 @@ if (require.main === module) (async () => {
     try {
       const r = await fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Push-Key': key }, body, signal: AbortSignal.timeout(25000) });
       const t = await r.text();
-      if (r.ok) { console.log('push-news: ok ' + t.slice(0, 300)); return; }
+      if (r.ok) { if (st) savePushState(st); console.log('push-news: ok ' + t.slice(0, 300)); return; }
       let cfg = r.status === 401 || r.status === 404;
       if (r.status === 503) { try { cfg = !!JSON.parse(t).error; } catch (e) {} }
       if (cfg) throw Object.assign(new Error('Worker rejected queue ingest: '+r.status+' '+t.slice(0,120)), { fatal: true });

@@ -134,10 +134,10 @@ for (const withState of [false, true]) {
   console.log('  nobeat -> ' + tNoBeat);
 
   // floor by day
-  ok('4.3: fixed floor 13 on a weekday, 15 on a weekend (fallback when no usable state)',
-    ps.floorFor(new Date('2026-11-30T12:00:00Z')) === 13 && ps.floorFor(new Date('2026-11-28T12:00:00Z')) === 15);
-  ok('4.3: weekday eligibility uses the floor (12 is out, 13 is in)',
-    !ps.pushable({ score: 12, type: 'other' }, {}, MON) && ps.pushable({ score: 13, type: 'other' }, {}, MON));
+  ok('4.3: fixed floor 10 on a weekday, 15 on a weekend (fallback when no usable state; v2: 10)',
+    ps.floorFor(new Date('2026-11-30T12:00:00Z')) === 10 && ps.floorFor(new Date('2026-11-28T12:00:00Z')) === 15);
+  ok('4.3: weekday eligibility uses the floor (9 is out, 10 is in)',
+    !ps.pushable({ score: 9, type: 'other' }, {}, MON) && ps.pushable({ score: 10, type: 'other' }, {}, MON));
 }
 
 // --- 4.4 volume controls (review v1): dynamic floor, hard cap, night hold/release, 6h window ---
@@ -146,7 +146,7 @@ for (const withState of [false, true]) {
   const stub = (score, type) => () => ({ score, type, why: 'stub', d: { dir: 0, size: 0 } });
 
   // dynamic floor: rises toward Tmax as the day's count climbs ahead of pace
-  ok('4.4: floor sits at the bottom (12) when the day is behind pace', ps.dynamicFloor(0, MON) === 12, String(ps.dynamicFloor(0, MON)));
+  ok('4.4: floor sits at the bottom (6) when the day is behind pace', ps.dynamicFloor(0, MON) === 6, String(ps.dynamicFloor(0, MON)));
   ok('4.4: floor reaches Tmax (28) well ahead of pace', ps.dynamicFloor(140, MON) === 28, String(ps.dynamicFloor(140, MON)));
   {
     const mid = pn.scoreNewsForPush([eligible('v1')], { rank: RANK, now: MON, _score: stub(16, 'other'), warn: () => {}, state: st('2026-11-30') });
@@ -157,14 +157,14 @@ for (const withState of [false, true]) {
 
   // hard cap: a full stop below 80; score >= 80 still goes past it (review v2, same bypass as the 6h window)
   {
-    const s1 = st('2026-11-30', { count: 159 });
+    const s1 = st('2026-11-30', { count: 179 });
     const r = pn.scoreNewsForPush([eligible('c1', 'AAA'), eligible('c2', 'BBB'), eligible('c3', 'CCC')], { rank: RANK, now: MON, _score: stub(60, 'other'), warn: () => {}, state: s1 });   // 60: above the max dynamic floor (28), below the cap bypass
-    ok('4.4: the day count stops at the hard cap (1 more in, the rest capped)', r.news.length === 1 && r.capped === 2 && s1.count === 160, JSON.stringify({ n: r.news.length, capped: r.capped, count: s1.count }));
-    const r2 = pn.scoreNewsForPush([eligible('c4', 'DDD')], { rank: RANK, now: MON, _score: stub(16, 'other'), warn: () => {}, state: st('2026-11-30', { count: 160 }) });
+    ok('4.4: the day count stops at the hard cap (1 more in, the rest capped)', r.news.length === 1 && r.capped === 2 && s1.count === 180, JSON.stringify({ n: r.news.length, capped: r.capped, count: s1.count }));
+    const r2 = pn.scoreNewsForPush([eligible('c4', 'DDD')], { rank: RANK, now: MON, _score: stub(16, 'other'), warn: () => {}, state: st('2026-11-30', { count: 180 }) });
     ok('4.4: at the cap a score-16 item is dropped', r2.news.length === 0 && r2.capped === 1);
-    const s3 = st('2026-11-30', { count: 160 });
+    const s3 = st('2026-11-30', { count: 180 });
     const r3 = pn.scoreNewsForPush([eligible('c5', 'EEE')], { rank: RANK, now: MON, _score: stub(80, 'other'), warn: () => {}, state: s3 });
-    ok('4.4: a score-80 item is sent past the cap and counts (no second cap)', r3.news.length === 1 && r3.capped === 0 && s3.count === 161 && r3.news[0].score === 80, JSON.stringify({ n: r3.news.length, capped: r3.capped, count: s3.count }));
+    ok('4.4: a score-80 item is sent past the cap and counts (no second cap)', r3.news.length === 1 && r3.capped === 0 && s3.count === 181 && r3.news[0].score === 80, JSON.stringify({ n: r3.news.length, capped: r3.capped, count: s3.count }));
   }
 
   // 6h same-story window, tight types only
@@ -222,14 +222,14 @@ for (const withState of [false, true]) {
       s.day === '2026-12-01' && s.count === 0 && s.ids.includes('old1') && s.holds.length === 1, JSON.stringify(s));
   }
 
-  // re-send dedup: an id already counted today is included verbatim (Worker dedupes) but never double-counted
+  // re-send dedup (v2): an id already sent is dropped from the payload and never double-counted
   {
     const s = st('2026-11-30');
     pn.scoreNewsForPush([eligible('d1', 'EEE')], { rank: RANK, now: MON, warn: () => {}, state: s });
     const c0 = s.count;
     const r = pn.scoreNewsForPush([eligible('d1', 'EEE')], { rank: RANK, now: MON, warn: () => {}, state: s });
-    ok('4.4: re-sent items keep flowing to the Worker without inflating the day count',
-      r.news.length === 1 && s.count === c0, JSON.stringify({ c0, count: s.count }));
+    ok('4.4: v2: an id already sent is NOT re-sent and does not inflate the day count (nothing to POST)',
+      r.news.length === 0 && r.seen === 1 && s.count === c0, JSON.stringify({ c0, count: s.count }));
   }
 
   // missing / corrupt state file

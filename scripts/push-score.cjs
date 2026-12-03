@@ -272,10 +272,11 @@ function build(a, r) {
 // ---------- volume controls (Part A review v1: daily budget, night bar, same-story window) ----------
 // Notification-only: the day count, (ticker,type) last-push times and the overnight hold list live
 // in a small local state file (push-news.cjs). Never news.json, never the feed, no portfolio data.
+const NIGHT_BAR_WEEKDAY = 17, NIGHT_BAR_WEEKEND = 19;         // v2: the night bar stays at the old T0 + 4 (13 + 4, 15 + 4) now that T0 moved
 const TMAX_WEEKDAY = 28, TMAX_WEEKEND = 30;                  // dynamic-floor ceilings
-const FLOOR_MIN_WEEKDAY = 12, FLOOR_MIN_WEEKEND = 14;        // dynamic-floor bottoms (a thin day still delivers its best)
-const TARGET_WEEKDAY = 140, TARGET_WEEKEND = 40;             // daily targets
-const CAP_WEEKDAY = 160, CAP_WEEKEND = 55;                   // hard caps: a full stop, no bypass
+const FLOOR_MIN_WEEKDAY = 6, FLOOR_MIN_WEEKEND = 14;        // dynamic-floor bottoms (a thin day still delivers its best)
+const TARGET_WEEKDAY = 160, TARGET_WEEKEND = 45;             // daily targets
+const CAP_WEEKDAY = 180, CAP_WEEKEND = 55;                   // hard caps: a full stop, no bypass
 const PACE_K = 0.4;                                          // floor rise per item ahead of pace (v2 formula)
 const DAY_START_MIN = 7 * 60, DAY_END_MIN = 23 * 60;         // publishing day, Israel time (night = 23:00-07:00)
 const NIGHT_BUMP = 4;                                        // night bar = max(T, T0 + 4)
@@ -294,8 +295,8 @@ function ilParts(now) {
 const isNightIL = (minutes) => minutes >= DAY_END_MIN || minutes < DAY_START_MIN;
 function targetsFor(weekend) {
   return weekend
-    ? { t0: FLOOR_WEEKEND, tmin: FLOOR_MIN_WEEKEND, tmax: TMAX_WEEKEND, target: TARGET_WEEKEND, cap: CAP_WEEKEND }
-    : { t0: FLOOR_WEEKDAY, tmin: FLOOR_MIN_WEEKDAY, tmax: TMAX_WEEKDAY, target: TARGET_WEEKDAY, cap: CAP_WEEKDAY };
+    ? { nbar: NIGHT_BAR_WEEKEND, t0: FLOOR_WEEKEND, tmin: FLOOR_MIN_WEEKEND, tmax: TMAX_WEEKEND, target: TARGET_WEEKEND, cap: CAP_WEEKEND }
+    : { nbar: NIGHT_BAR_WEEKDAY, t0: FLOOR_WEEKDAY, tmin: FLOOR_MIN_WEEKDAY, tmax: TMAX_WEEKDAY, target: TARGET_WEEKDAY, cap: CAP_WEEKDAY };
 }
 // Expected count by this minute of the publishing day (linear 07:00 -> 23:00 Israel).
 function expectedByNow(minutes, weekend) {
@@ -311,7 +312,7 @@ function dynamicFloor(sentToday, now) {
 }
 
 // ---------- eligibility (Part A: temporary fixed floor until the Worker budget is approved) ----------
-const FLOOR_WEEKDAY = 13, FLOOR_WEEKEND = 15, DUP_BYPASS = 80;
+const FLOOR_WEEKDAY = 10, FLOOR_WEEKEND = 15, DUP_BYPASS = 80;
 function isWeekendIL(now) {
   const wd = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Jerusalem', weekday: 'short' }).format(now || new Date());
   return wd === 'Sat' || wd === 'Sun';
@@ -331,7 +332,7 @@ module.exports = {
   pushable, floorFor, isWeekendIL,
   ilParts, isNightIL, targetsFor, expectedByNow, dynamicFloor,
   FLOOR_WEEKDAY, FLOOR_WEEKEND, DUP_BYPASS, MAXLEN,
-  TMAX_WEEKDAY, TMAX_WEEKEND, FLOOR_MIN_WEEKDAY, FLOOR_MIN_WEEKEND,
+  NIGHT_BAR_WEEKDAY, NIGHT_BAR_WEEKEND, TMAX_WEEKDAY, TMAX_WEEKEND, FLOOR_MIN_WEEKDAY, FLOOR_MIN_WEEKEND,
   TARGET_WEEKDAY, TARGET_WEEKEND, CAP_WEEKDAY, CAP_WEEKEND,
   PACE_K, DAY_START_MIN, DAY_END_MIN, NIGHT_BUMP, NIGHT_RELEASE_MAX, STORY_WINDOW_MS, TIGHT_TYPES,
 };
