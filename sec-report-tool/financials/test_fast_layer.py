@@ -738,5 +738,63 @@ class EpsSecActuals(unittest.TestCase):
         self.assertEqual(pr.adjusted_eps(html, '2026-09-30', None), (0.88, True))
 
 
+class Dec2Releases(unittest.TestCase):
+    """Real releases of 2.12.2026 that were SEC-confirmed on the board but got no EPS (slimmed copies of the EX-99 exhibits; the
+    prior-year records below are the SEC values printed in the same releases). Currency rule (Ori, 3.12.2026): never convert, never
+    write a number in another currency."""
+    Q = {
+        'ai': [('2026', 'Q2', {'e': '2025-10-31', 'r': 75147000, 'n': -104668000})],
+        'ntsk': [('2026', 'Q3', {'e': '2025-10-31', 'r': 184173000, 'n': -453075000})],
+        'five': [('2025', 'Q3', {'e': '2025-11-01', 'r': 1038293000, 'n': 36505000})],
+        'phr': [('2026', 'Q3', {'e': '2025-10-31', 'r': 120333000, 'n': 4271000})],
+        'tlys': [('2025', 'Q3', {'e': '2025-11-01', 'r': 139587000, 'n': -1407000})],
+        'sig': [('2026', 'Q3', {'e': '2025-11-01', 'r': 1391800000, 'n': 20000000})],
+        'cxm': [('2026', 'Q3', {'e': '2025-10-31', 'r': 219068000, 'n': 2904000})],
+    }
+    FILES = {'ai': 'ai-q2fy27-pr-slim', 'ntsk': 'ntsk-q3fy27-pr-slim', 'five': 'five-q3fy26-pr-slim', 'phr': 'phr-q3fy27-pr-slim',
+             'tlys': 'tlys-q3fy26-pr-slim', 'sig': 'sig-q3fy27-pr-slim', 'cxm': 'cxm-q3fy27-pr-slim'}
+
+    def _pick(self, k):
+        html = fx(self.FILES[k])
+        got = pr.extract(html, self.Q[k], [])
+        self.assertIsNotNone(got, k)
+        adj, mentioned = pr.adjusted_eps(html, got['e'], got.get('eps'))
+        return got.get('eps'), adj, mentioned
+
+    def test_gaap_and_adjusted_per_ticker(self):
+        # share count stated in units while the table is in thousands (FIVE, NTSK, PHR): was rejected by the implied-share check
+        self.assertEqual(self._pick('five'), (1.55, None, False))
+        self.assertEqual(self._pick('phr'), (0.07, None, False))
+        # "Class A and Class B" combined per-share row (AI, TLYS) is the company-wide figure, not a class-specific row
+        self.assertEqual(self._pick('tlys'), (0.10, None, False))
+        # non-GAAP "net loss per share" prose (AI, NTSK) was not recognised as an adjusted EPS
+        self.assertEqual(self._pick('ai'), (-0.52, -0.17, True))
+        self.assertEqual(self._pick('ntsk'), (-0.37, -0.01, True))
+        # "13 weeks ended | 39 weeks ended" header row (SIG)
+        self.assertEqual(self._pick('sig'), (1.30, 1.32, True))
+        # "Non-GAAP net income per share, diluted for the third quarter was $0.11" (CXM): the company does report a non-GAAP EPS
+        self.assertEqual(self._pick('cxm'), (0.03, 0.11, True))
+
+    def test_class_specific_row_is_still_avoided(self):
+        self.assertTrue(pr.EPS_AVOID.search('net income per class b share, diluted'))
+        self.assertFalse(pr.EPS_AVOID.search('diluted net income (loss) per share of class a and class b common stock'))
+
+    def test_6k_non_usd_currency_never_usd(self):
+        import fast_layer as fl
+        import re
+        import html as htmlmod
+        for name, want in (('vfs-6k-q32026-ex991-slim', None), ('wdh-6k-q32026-ex991-slim', None), ('sy-6k-q32026-ex991-slim', None),
+                           ('bns-6k-q42026-ex991-slim', None)):
+            html = fx(name)
+            text = re.sub(r'\s+', ' ', htmlmod.unescape(re.sub(r'<[^>]+>', ' ', html)))
+            self.assertNotEqual(fl._exhibit_currency(text), 'USD', name)       # VND / RMB / CAD issuers with a US$ convenience figure
+        rec = fl._eps_fields(fx('bns-6k-q42026-ex991-slim'), '')
+        self.assertEqual((rec.get('adj_eps'), rec.get('cur')), (2.16, None))      # figure found, currency unconfirmed: the board refuses it
+
+    def test_6k_vnd_code_is_a_non_usd_family(self):
+        import fast_layer as fl
+        self.assertNotEqual(fl._exhibit_currency('Revenues reached VND32,103.1 billion (US$1,253 million); US$ and VND'), 'USD')
+
+
 if __name__ == '__main__':
     unittest.main()

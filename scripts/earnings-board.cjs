@@ -331,8 +331,10 @@ function applyPrEps(row, f, ctx) {
   const est = has(row['צפי_EPS']) ? Number(row['צפי_EPS']) : NaN;
   if (!epsPlausible(p.v)) return false;
   // a 6-K exhibit carries its own currency (foreign issuers): only a known currency that matches the row (default USD) is used
-  if (f.form === '6-K') { const rc = String(row['מטבע_EPS'] || 'USD').toUpperCase(); if (!f.cur || String(f.cur).toUpperCase() === 'OTHER' || String(f.cur).toUpperCase() !== rc) return false; }
-  if (has(row['מטבע_EPS']) && String(row['מטבע_EPS']).toUpperCase() !== String(f.cur || 'USD').toUpperCase()) return false;
+  // Never convert and never write a number in another currency: the release currency must be known and equal the board row's (USD when blank).
+  const skipCur = (why) => { if (ctx && ctx.epsLog) ctx.epsLog.push({ kind: 'eps-skipped-currency', id: row['מזהה'], sym: row['סימול'], date: row['תאריך'], form: f.form || '8-K', releaseCurrency: f.cur || 'unknown', boardCurrency: row['מטבע_EPS'] || 'USD', reason: why }); return false; };
+  if (f.form === '6-K') { const rc = String(row['מטבע_EPS'] || 'USD').toUpperCase(); if (!f.cur || String(f.cur).toUpperCase() === 'OTHER') return skipCur('release currency not confirmed'); if (String(f.cur).toUpperCase() !== rc) return skipCur('release currency differs from the board currency'); }
+  if (has(row['מטבע_EPS']) && String(row['מטבע_EPS']).toUpperCase() !== String(f.cur || 'USD').toUpperCase()) return skipCur('release currency differs from the board currency');
   row['בפועל_EPS'] = epsStr(p.v);
   row['מטבע_EPS'] = row['מטבע_EPS'] || f.cur || 'USD';
   row['בסיס_בפועל_EPS'] = p.basis + (f.slot ? ', ' + f.slot : '');

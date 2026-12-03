@@ -666,5 +666,25 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
   ok('AV queue: input is not mutated', ids(rows) === 'r-1,r-2,r-3,r-4');
 }
 
+// 3.12.2026: currency rule for 6-K EPS (never convert, never write another currency) and the non-GAAP-mentioned rule (synthetic rows).
+{
+  const base = () => ({ 'מזהה': 'r-1', 'סימול': 'TST', 'תאריך': '2026-12-02', 'צפי_EPS': '1.5' });
+  const f6 = (cur) => ({ form: '6-K', adj_eps: 2.16, non_gaap: true, cik: '1', acc: 'a-6k', cur });
+  const log = [], r1 = { ...base(), 'מטבע_EPS': 'USD' };
+  ok('6-K, currency unconfirmed: nothing written, reason logged', eb.applyPrEps(r1, f6(undefined), { epsLog: log }) === false && !r1['בפועל_EPS'] && log[0] && log[0].kind === 'eps-skipped-currency' && log[0].reason === 'release currency not confirmed');
+  const log2 = [], r2 = base();
+  ok('6-K in CNY, board row blank (USD): nothing written, reason logged', eb.applyPrEps(r2, f6('CNY'), { epsLog: log2 }) === false && !r2['בפועל_EPS'] && log2[0].releaseCurrency === 'CNY' && log2[0].boardCurrency === 'USD');
+  const r3 = { ...base(), 'מטבע_EPS': 'CAD' };
+  ok('6-K in CAD, board row already CAD: filled as is, no conversion', eb.applyPrEps(r3, f6('CAD'), {}) === true && r3['בפועל_EPS'] === '2.16' && r3['מטבע_EPS'] === 'CAD');
+  const r4 = base();
+  ok('6-K in USD, board row blank: filled', eb.applyPrEps(r4, f6('USD'), {}) === true && r4['בפועל_EPS'] === '2.16');
+  const r5 = base();
+  ok('non-GAAP EPS reported (CXM): adjusted figure is the EPS, not GAAP', eb.applyPrEps(r5, { form: '8-K', eps: 0.03, adj_eps: 0.11, non_gaap: true, cik: '1', acc: 'a-8k', cur: 'USD' }, {}) === true && r5['בפועל_EPS'] === '0.11');
+  const r6 = base();
+  ok('non-GAAP EPS mentioned but no number: GAAP is not used (rule unchanged)', eb.applyPrEps(r6, { form: '8-K', eps: 0.03, non_gaap: true, cik: '1', acc: 'a-8k', cur: 'USD' }, {}) === false && !r6['בפועל_EPS']);
+  const r7 = base();
+  ok('no non-GAAP EPS in the release: GAAP diluted EPS is used', eb.applyPrEps(r7, { form: '8-K', eps: 1.55, non_gaap: false, cik: '1', acc: 'a-8k', cur: 'USD' }, {}) === true && r7['בפועל_EPS'] === '1.55');
+}
+
 if (failed) { console.log(failed + ' failed'); process.exit(1); }
 console.log('all earnings-board checks passed');

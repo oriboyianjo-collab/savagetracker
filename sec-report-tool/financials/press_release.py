@@ -55,7 +55,8 @@ LOSS_ONLY = re.compile(r'^(net loss|operating loss|loss from operations)')
 # Per-share rows (values are NOT scaled by the table unit).
 EPS_LAB = re.compile(r'dilut')
 EPS_NOT = re.compile(r'shares|weighted|average|number|outstanding|count|basic and diluted share|dilutive (effect|securities)|anti')
-EPS_AVOID = re.compile(r'continuing|discontinued|before|class [b-z]\b|preferred')
+# "class b" alone is a class-specific row; "class a and class b" is the combined (company-wide) per-share row and stays.
+EPS_AVOID = re.compile(r'continuing|discontinued|before|(?<!and )class [b-z]\b|preferred')
 SHARES_LAB = re.compile(r'(weighted|average|shares).*dilut|dilut.*(shares|weighted)|^diluted$')
 ADJ_EPS = re.compile(r'(non[\s-]*gaap|adjusted|core)\b.*(dilut|per share|per ads\b|per american depositary|eps\b|per diluted)|(dilut|eps\b|per share|per ads\b|per american depositary).*(non[\s-]*gaap|adjusted|excluding certain items)')
 ADJ_NOT = re.compile(r'shares|weighted|average|guidance|outlook|basic(?! and dilut)|tax|impact|adjustments?$|excluding (?!certain items)|attributable to non|53\s*rd|week')
@@ -63,8 +64,8 @@ ADJ_NOT = re.compile(r'shares|weighted|average|guidance|outlook|basic(?! and dil
 # e.g. adjusted EBITDA (UTI) reports GAAP diluted EPS as its EPS.
 _NG = r'(?:non[\s\u2010-\u2013-]*gaap|adjusted|core)'
 NON_GAAP_EPS_TEXT = re.compile(
-    _NG + r'\s+(?:diluted\s+)?(?:eps\b|earnings\s+per|net\s+(?:income|earnings)\s+per|(?:net\s+)?(?:income|earnings)\b(?:[^.;]|\.(?=\d)){0,80}?\bper\s+(?:diluted\s+)?(?:share|ADS|American\s+Depositary\s+Share))'
-    r'|' + _NG + r'\s+(?:net\s+)?(?:income|earnings)\s+per\s+(?:diluted\s+)?(?:share|ADS|American\s+Depositary\s+Share)'
+    _NG + r'\s+(?:diluted\s+)?(?:eps\b|earnings\s+per|net\s+(?:income|earnings|loss)\s+per|(?:net\s+)?(?:income|earnings)\b(?:[^.;]|\.(?=\d)){0,80}?\bper\s+(?:diluted\s+)?(?:share|ADS|American\s+Depositary\s+Share))'
+    r'|' + _NG + r'\s+(?:net\s+)?(?:income|earnings|loss)\s+per\s+(?:diluted\s+)?(?:share|ADS|American\s+Depositary\s+Share)'
     r'|\b(?:eps|earnings\s+per\s+(?:diluted\s+)?(?:share|ADS|American\s+Depositary\s+Share))\b[^.;]{0,30}?(?:\(\s*)?(?:non[\s\u2010-\u2013-]*gaap|as\s+adjusted)'
     r'|eps\s+excluding\s+certain\s+items', re.I)
 SUMMARY_Q = re.compile(r'(?:first|second|third|fourth|1st|2nd|3rd|4th)\s+quarter|\bq[1-4]\b|three\s+months|quarter\s+ended', re.I)
@@ -141,8 +142,14 @@ def _mkdate(mon, day, year):
         return None
 
 
+PERIOD_HDR = re.compile(r'^\s*(?:\d{1,2}|[a-z]+)[\s-]+(?:weeks?|months?)\s+ended\b[^\d]*$', re.I)
+
+
 def _is_header_row(r):
     lab = r[0].strip()
+    cells = [c.strip() for c in r if c.strip()]
+    if cells and all(PERIOD_HDR.match(c) for c in cells):         # "13 weeks ended | 39 weeks ended": digits, but a header
+        return True
     if YEAR_RE.fullmatch(lab) or DATE_RE.search(' '.join(r)) or re.match(r'^[\d$(),.\s—–-]+$', lab):
         return True
     rest = [c for c in r[1:] if not YEAR_RE.fullmatch(c.strip())]
@@ -500,6 +507,7 @@ def gaap_eps(d, cur, pri, sc, n, pn):
     if n is None or pn is None:
         return None
     shares = None
+    shares_raw = None
     cands = []
     for lab, rows in d.items():
         if not EPS_LAB.search(lab):
@@ -511,6 +519,7 @@ def gaap_eps(d, cur, pri, sc, n, pn):
             if SHARES_LAB.search(lab) and abs(c) >= 1 and float(c).is_integer() and float(p).is_integer() and abs(c) > 50:
                 if shares is None:
                     shares = (c * sc, p * sc)
+                    shares_raw = (c, p)         # releases that state the share count in units while the table is in thousands/millions
                 continue
             if EPS_NOT.search(lab) or EPS_AVOID.search(lab) or abs(c) >= 1000 or abs(p) >= 1000:
                 continue
@@ -518,7 +527,8 @@ def gaap_eps(d, cur, pri, sc, n, pn):
     good = []
     for lab, c, p in cands:
         if shares:
-            ok = _implied_ok(n, c, shares[0]) and _implied_ok(pn, p, shares[1])
+            ok = (_implied_ok(n, c, shares[0]) and _implied_ok(pn, p, shares[1])) \
+                or (_implied_ok(n, c, shares_raw[0]) and _implied_ok(pn, p, shares_raw[1]))
         else:
             ok = bool(c and p) and n / c > 0 and pn / p > 0 and 0.75 <= (n / c) / (pn / p) <= 1.33
         if ok:
@@ -534,8 +544,8 @@ _D = r'(-?\s?(?:US)?\$\s?-?\(?\d{1,3}\.\d{1,4}\)?|\(\s?(?:US)?\$?\s?\d{1,3}\.\d{
 _SH = r'(?:diluted\s+)?(?:share|ADS|American\s+Depositary\s+Share)'
 PROSE_BOTH = re.compile(r'gaap and (?:non[\s-]*gaap|adjusted) (?:diluted )?(?:earnings|net income|eps)(?: per ' + _SH + r')?'
                         r'(?: for the (?:quarter|period))? (?:were|was) ' + _D + r' and ' + _D + r',? respectively', re.I)
-PROSE_ONE = re.compile(r'(?:non[\s-]*gaap|adjusted) (?:diluted )?(?:eps|earnings per ' + _SH + r'|net income per ' + _SH + r'|'
-                       r'(?:net )?earnings per ' + _SH + r')(?: for the (?:quarter|period))? (?:was|were|of|totaled|came in at) ' + _D + r'(?! (?:to|and|-))(?!\s*(?:-|\u2013|\u2014)\s*(?:US)?\$?\s?\(?\d)', re.I)
+PROSE_ONE = re.compile(r'(?:non[\s-]*gaap|adjusted) (?:diluted )?(?:eps|earnings per ' + _SH + r'|net (?:income|loss) per ' + _SH + r'|'
+                       r'(?:net )?earnings per ' + _SH + r')(?:,? diluted)?(?: for the (?:(?:first|second|third|fourth) )?(?:quarter|period))? (?:was|were|of|totaled|came in at) ' + _D + r'(?! (?:to|and|-))(?!\s*(?:-|\u2013|\u2014)\s*(?:US)?\$?\s?\(?\d)', re.I)
 PROSE_NI = re.compile(r'(?:non[\s-]*gaap|adjusted) net (?:income|earnings) (?:was|of|totaled) \$\s?[\d.,]+ (?:million|billion),? or ' + _D + r' per ' + _SH, re.I)
 PROSE_CTX = re.compile(r'outlook|guidance|expect|anticipat|forecast|full[\s-]+year|year[\s-]+to[\s-]+date|nine[\s-]+months|six[\s-]+months|twelve[\s-]+months|fiscal year|for the year|annual|range', re.I)
 PROSE_SOFT = re.compile(r'fiscal 20\d\d|prior[\s-]+year|last year|a year ago|compared (?:to|with)|versus|vs\.', re.I)
