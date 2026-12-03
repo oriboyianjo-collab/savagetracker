@@ -2213,13 +2213,29 @@ function haltRefine(sym){ try{ const u = String(sym||'').toUpperCase(), r = HALT
   Promise.all([get('/?s='), get('/halt?s=')]).then(([j, hd])=>{ const st = String(j && j.status || ''), d = hd && (hd.code || hd.reason || hd.haltTime) ? hd : null;
     let k = /suspend/i.test(st) ? 'Suspended' : /halt/i.test(st) ? 'Halted' : null; if(d && (haltCodeOf(d)==='H10' || /suspen/i.test(d.reason||''))) k = 'Suspended';
     const ch = k !== r.k || JSON.stringify(d) !== JSON.stringify(r.d); r.k = k; r.d = d; if(ch){ try{ renderAll(); }catch(_){} try{ instSheetLive(); }catch(_){} } }).finally(()=>{ r.busy = false; }); }catch(_){} }
-function preOf(q, now){ if(!q || !q.pre || !q.pre.ts || q.dayStale || haltOf(q)) return null; const ss = usSession(now); if(ss!=='pre' && ss!=='post' && ss!=='night') return null;
-  const kind = q.pre.kind || 'pre'; if(ss==='night' ? kind!=='night' : (ss==='pre') !== (kind==='pre')) return null;
+// v374: carry. The print of the PREVIOUS extended session stays the newest trade until a print of the new session's kind replaces it (q.pre is one slot, the new
+// print overwrites it): night -> pre (04:00), after -> night (20:00), after -> pre. It keeps its original kind (N / A), no new price, no new kind. Halts are never carried.
+// q.dayStale (daily pair not locked yet) does not matter here: the extended print is vs q.price, dayStale only blanks the daily-change cell.
+function usPrevCloseMs(nd){ const z = zoned('America/New_York', nd);
+  for(let i=0;i<8;i++){ const d = addDays(z.date,-i), w = new Date(d+'T12:00:00Z').getUTCDay(); if(w>0 && w<6 && !US_HOLIDAYS.has(d)){ const c = etDate(d, US_EARLY.has(d) ? '13:00' : '16:00'); if(c && c.getTime() <= nd.getTime()) return c.getTime(); } } return 0; }
+function preOf(q, now){ if(!q || !q.pre || !q.pre.ts || haltOf(q)) return null; const ss = usSession(now); if(ss!=='pre' && ss!=='post' && ss!=='night') return null;
+  const kind = q.pre.kind || 'pre', nd = now ? new Date(now) : new Date(); if(!(q.pre.price > 0)) return null;
+  if(!(ss==='night' ? kind==='night' : (ss==='pre') === (kind==='pre')))   // not the current session's kind: carried only from the session right before it
+    return ((kind==='night' && ss==='pre') || (kind==='after' && (ss==='pre' || ss==='night'))) && q.pre.ts >= usPrevCloseMs(nd) && q.pre.ts <= nd.getTime() + 120000 ? Object.assign({kind}, q.pre) : null;
   const z = zoned('America/New_York', now), t = zoned('America/New_York', new Date(q.pre.ts)), close = US_EARLY.has(z.date) ? 13*60 : 16*60;
-  if(!(q.pre.price > 0)) return null;
   // v176: overnight (20:00–04:00 ET, crosses midnight): the tick must belong to THIS night – evening part (≥ 20:00 today) or morning part (< 04:00 today, or ≥ 20:00 yesterday)
   if(ss==='night') return (z.min >= 20*60 ? t.date===z.date && t.min >= 20*60 : (t.date===z.date && t.min < 4*60) || (t.date===addDays(z.date,-1) && t.min >= 20*60)) ? Object.assign({kind}, q.pre) : null;
   return t.date===z.date && (ss==='pre' ? t.min >= 4*60 : t.min >= close) ? Object.assign({kind}, q.pre) : null; }
+// v374: pre -> regular (09:30): the last print before the open stays the shown price until a regular quote stamped >= 09:30 ET arrives (q.ts, or a regular live tick). preOf itself is null in 'reg'.
+function regHoldOf(q, sym, now){ if(!q || !q.pre || !q.pre.ts || !(q.pre.price > 0) || haltOf(q)) return null; const nd = now ? new Date(now) : new Date(); if(usSession(nd)!=='reg') return null;
+  const z = zoned('America/New_York', nd), open = etDate(z.date, '09:30'); if(!open) return null; const o = open.getTime(), p = q.pre;
+  if(p.ts >= o || p.ts < usPrevCloseMs(nd) || (q.ts||0) >= o) return null;
+  const y = sym && yLast[String(sym).toUpperCase()]; if(y && y.kind==='reg' && y.ts >= o) return null;
+  return Object.assign({kind: p.kind || 'pre'}, p); }
+// v374: a poll that replaces a whole quote object must not wipe a newer extended print (CNBC has none at night, lags at pre, only POST_MKT_PREV): newest-wins by ts
+function keepPre(old, q, sym){ try{ if(!old || old===q || !old.pre || !q || !(q.price > 0)) return; const o = old.pre; if(q.pre && q.pre.ts >= o.ts) return;
+  const probe = {pre:o}; if(!preOf(probe) && !regHoldOf(probe, sym)) return;
+  const chg = o.price - q.price; q.pre = Object.assign({}, o, {chg, pct: q.price ? chg/q.price*100 : null}); }catch(e){} }
 // v65: small extended-hours line under a row's price: 'after -0.34 (-0.10%)' (market data – never masked)
 function extLineHtml(e, cls0, full){ if(!e) return `<span class="xl${cls0?' '+cls0:''}"></span>`; if(e.halt) return `<span class="xl hltx ${haltCls(e.halt)}${cls0?' '+cls0:''}">${e.halt}</span>`; const up = e.chg>=0;   // rows: tag + %; wide cards (full): tag + change (%)
   return `<span class="xl num ${e.chg>0?'pos':e.chg<0?'neg':''} is-${e.kind}${cls0?' '+cls0:''}">${full ? (up?'+':'-')+Math.abs(e.chg).toFixed(2)+' (<span class="ext-pct">'+fmtPct(e.pct)+'</span>)' : '<span class="ext-pct">'+fmtPct(e.pct)+'</span>'}</span>`; }
@@ -2819,7 +2835,7 @@ function accountingRate(from,to,date,evidence,purpose){
  // An actual explicitly verified execution pair has priority only on its matching date.
  if(evidence?.verified===true)return datedFx.rate(from,to,date,evidence);
  if(date===today()&&purpose==='equity'){
-  const usd=cur=>cur==='USD'?1:cur==='ILS'?(fxNow()>0&&state.fx.updated&&Date.now()-state.fx.updated<24*3600e3?1/fxNow():null):fxx[cur]>0&&fxxAsOf[cur]&&Date.now()-fxxAsOf[cur]<24*3600e3?fxx[cur]:null;
+  const usd=cur=>cur==='USD'?1:cur==='ILS'?(fxNow()>0?1/fxNow():null):fxx[cur]>0?fxx[cur]:null;   // v374: the last live rate, however old (no dated-rate flash after a long idle); dated FX only when none is stored
   const a=usd(from),b=usd(to);if(a!=null&&b!=null)return {value:a/b,estimated:true,date,source:'Current market FX (valuation only)',rateDates:[date,date]};
  }
  return datedFx.rate(from,to,date,evidence);
@@ -3248,8 +3264,8 @@ function computeAll(){
   const F = L.flows;
   // v49 pre-market: rows/heatmap/sort/detail show the pre-market move vs the prior close; header totals above stay on regular values
   let preILS = 0, preUSD = 0, preN = 0;
-  positions.forEach(r=>{ if(r.manual || marketOf(r.sym)!=='us' || isCrypto(r.sym)) return; const pr = preOf(state.quotes[r.sym]); if(!pr) return;
-    r.pre = pr.kind; r.prePrice = pr.price; r.ext = {kind:pr.kind, price:pr.price, chg:pr.chg, pct:pr.pct}; /* v65: day/dayPct stay regular-session (pill); extended move → its own line */ preUSD += r.qty*pr.chg; preILS += (toILS(r.qty*pr.chg, r.cur)||0); preN++; });
+  positions.forEach(r=>{ if(r.manual || marketOf(r.sym)!=='us' || isCrypto(r.sym)) return; const pe = preOf(state.quotes[r.sym]), pr = pe || regHoldOf(state.quotes[r.sym], r.sym); if(!pr) return;
+    r.pre = pr.kind; r.prePrice = pr.price; r.ext = {kind:pr.kind, price:pr.price, chg:pr.chg, pct:pr.pct}; /* v65: day/dayPct stay regular-session (pill); extended move → its own line */ if(pe){ preUSD += r.qty*pr.chg; preILS += (toILS(r.qty*pr.chg, r.cur)||0); preN++; } /* v374: a held pre print (regHoldOf, after 09:30) feeds the position's Value only, never the header pre strip */ });
   const preMiss = positions.filter(r=>!r.manual && marketOf(r.sym)==='us' && !isCrypto(r.sym) && state.quotes[r.sym]?.dayStale).map(r=>r.sym);   // v339: holdings without a trustworthy pre/after baseline are left out of this total and counted
   const preInfo = preN ? {miss:preMiss, ils:preILS, usd:preUSD, pct: equity > 0 ? preILS/equity*100 : null, pctUSD: equity > 0 && fxNow() ? preUSD/(equity/fxNow())*100 : null, n:preN, kind:extKind()} : null;
   positions.sort((a,b)=>Math.abs(b.mvILS||0)-Math.abs(a.mvILS||0));
@@ -3443,9 +3459,8 @@ function fpLockedPair(sy){   // off hours only: the locked daily pair of the exp
   const dl = dlkGet(sy, E); if(dl) return {price:dl.p, prev:dl.prev, date:E, ts:fpCloseTs(E)};
   return null; }
 function fpRegPrev(sy, d){ return plkGet(sy, d) || yPrevGet(sy, d) || null; }   // regular session: the same-session lock, else the existing provisional Yahoo prior close
-function fpFreshPre(q, price){   // an extended-hours line is kept only while it is recent and of the current extended session; its change is re-based on the shown price
-  const p = q && q.pre; if(!p || !(p.price>0) || !p.ts || Date.now()-p.ts > 20*60e3) return null;
-  const us = usSession(); if(!((p.kind==='pre' && us==='pre') || (p.kind==='after' && us==='post'))) return null;
+function fpFreshPre(q, price){   // v374: the print is kept whatever its kind or age (preOf's session window / carry is the freshness rule); only its change is re-based on the shown price
+  const p = q && q.pre; if(!p || !(p.price>0) || !p.ts) return null;
   const chg = p.price - price; return Object.assign({}, p, {chg, pct: price ? chg/price*100 : null}); }
 function fpApplyPair(q, lp){ q.price = lp.price; q.prev = lp.prev; q.pdc = lp.prev; q.date = lp.date; if(lp.ts) q.ts = lp.ts; q.realTime = false; delete q.dayStale; q.pre = fpFreshPre(q, lp.price); }
 function fpSeedQuotes(){   // before the first renderAll: a saved quote with a missing / stale prev gets the locked pair of this session; a good pair is never overwritten
@@ -3687,7 +3702,7 @@ function applyQuotes(res, syms){
   const now = Date.now(); let errors = 0;
   syms.forEach(s=>{ const q = res.quotes[s];
     if(!q && res.held && res.held.has(s)) return;   // v356: kept on screen with its same-session pair until the lock fill applies the new object
-    if(q){ state.quotes[s] = Object.assign(q, {updated:now, error:null}); yMerge(s, state.quotes[s]);
+    if(q){ keepPre(state.quotes[s], q, s); state.quotes[s] = Object.assign(q, {updated:now, error:null}); yMerge(s, state.quotes[s]);
       if(!state.assets[s]) state.assets[s] = assetOf(s);
       if(!state.assets[s].name && q.name) state.assets[s].name = q.name; }
     else { state.quotes[s] = Object.assign(state.quotes[s]||{}, {error:I18n.p("ux-0259","לא נמצא מחיר")}); if(num(state.manual[s])==null) errors++; } });
@@ -3702,7 +3717,7 @@ function fpOnFill(out, syms){ try{
     delete o.fpPend;   // the fill mutated the object that is already on screen
     if(!(o.price>0 && o.prev>0) || o.dayStale || o.date!==E) continue;   // no same-session pair: the old pair stays
     if(cur && usSession()==='reg' && (cur.ts||0) > (o.ts||0)) continue;   // off hours a valid same-session pair is accepted whatever the saved ts (a post-close quote time must not block the bar-verified pair)
-    yMerge(s, o); state.quotes[s] = Object.assign(o, {updated:now, error:null}); if(state.assets[s] && !state.assets[s].name && o.name) state.assets[s].name = o.name; ch = true; }
+    keepPre(cur, o, s); yMerge(s, o); state.quotes[s] = Object.assign(o, {updated:now, error:null}); if(state.assets[s] && !state.assets[s].name && o.name) state.assets[s].name = o.name; ch = true; }   // v374: a lagging reply without an extended quote must not wipe the saved pre / night print
   const f = out['ILS=']; if(f && f.price>0 && state.fx.ts!==f.ts) state.fx = {rate:f.price, prev:f.prev, updated:now, source:'CNBC', ts:f.ts};
   idxApply(out).catch(e=>console.warn('index tiles', e.message));
   if(ch){ save(); if(ui.tab==='perf' && perfLive && perfChart) livePatch(); else renderAll(); }
@@ -3751,7 +3766,15 @@ function schedulePoll(){
   }
   renderLiveStatus();
 }
-document.addEventListener('visibilitychange', ()=>{ if(document.hidden){ clearTimeout(pollTimer); pollTimer = null; renderLiveStatus(); } else schedulePoll(); });
+// v374: a session change (04:00, 09:30, close, 20:00) re-arms the poll at once: refresh now, resync the stream, night poll, then the new cadence (a night timer must not sit past 04:00)
+let lastUsSess = usSession();
+function sessionBoundaryCheck(){ const s = usSession(); if(s === lastUsSess) return false; lastUsSess = s; if(!pollReady) return true;
+  clearTimeout(pollTimer); pollTimer = null;
+  try{ ySync(); }catch(e){} if(s==='night'){ try{ nightPoll(); }catch(e){} }
+  const go = ()=>refreshPrices(true, true); go().then(r=>r===null ? new Promise(res=>setTimeout(res,1500)).then(go) : r).catch(()=>{}).finally(()=>{ if(!document.hidden) schedulePoll(); }); return true; }
+setInterval(sessionBoundaryCheck, 1000);
+document.addEventListener('visibilitychange', ()=>{ if(document.hidden){ clearTimeout(pollTimer); pollTimer = null; renderLiveStatus(); }
+  else{ if(sessionBoundaryCheck()) return; const d = pollDelayMs(); if(pollReady && d!=null && Date.now()-lastPoll > d){ clearTimeout(pollTimer); pollTimer = null; refreshPrices(true, true).catch(()=>{}).finally(()=>schedulePoll()); } else schedulePoll(); } });
 window.addEventListener('focus', ()=>{ if(!pollTimer && !document.hidden) schedulePoll(); });
 function renderLiveStatus(){
   const iv = num(state.settings.refreshSec)||0, d = pollDelayMs();
@@ -3796,13 +3819,17 @@ function hdrVals(S){
  return {c,eq:E.equity,pl:E.profit,plPct:chosenRet('0000',today(),usd,E.equity)?.pct??null,day:usd?S.dayUSD:S.dayILS,dayPct:usd?S.dayPctUSD:S.dayPct,net};
 }
 function missTxt(n){ return I18n.language==='en' ? (n===1?'1 missing':n+' missing') : (n===1?'חסרה מניה':'חסרות '+n); }   // v339: small coverage marker beside a partial header total
+// v374: the stored live FX is older than 24h at startup: the ILS header total / day figures stay an em dash until the first live ILS= / fetchFX (or 2 s), then the stored live rate shows
+const FXH = {t0: Date.now(), on: !!(state.fx && state.fx.rate && (!state.fx.updated || Date.now()-state.fx.updated > 24*3600e3))};
+function fxHeld(){ if(!FXH.on) return false; if(Date.now()-FXH.t0 >= 2000 || (state.fx.updated||0) > FXH.t0){ FXH.on = false; return false; } return true; }
+setTimeout(()=>{ if(FXH.on){ FXH.on = false; try{ renderAll(); }catch(e){} } }, 2100);
 function renderHeader(S){ extSessMark();
   const has = state.txs.length>0, V = hdrVals(S), C = V.c;
   const bc = $('btnCur'); bc.setAttribute('aria-pressed', C==='USD'); bc.setAttribute('aria-label', C==='USD' ? I18n.p("ui-0130","מוצג בדולרים – החלפה לשקלים") : I18n.p("ui-0131","מוצג בשקלים – החלפה לדולרים"));   // v57: segmented ₪ | $ (CSS highlights the active one)
-  const t = $('hTotal'); t.textContent = fmtMoney(V.eq,C,0);
+  const fxh = fxHeld() && C==='ILS', t = $('hTotal'); t.textContent = fxh ? '—' : fmtMoney(V.eq,C,0);
   if(lastEquityCurrency===C&&lastEquity!=null&&V.eq!=null&&Math.abs(V.eq-lastEquity)>=0.5 && !hidden()) flash(t,V.eq-lastEquity);
   lastEquity=V.eq;lastEquityCurrency=C;
-  const hasDay = V.dayPct!=null;                                 // percentages stay visible with the eye toggle; amounts are masked by fmtSigned
+  const hasDay = V.dayPct!=null && !fxh;                                 // percentages stay visible with the eye toggle; amounts are masked by fmtSigned
   const d = $('hDay'); d.textContent = hasDay ? fmtSigned(V.day,C,0) : '—'; d.className = 'tp-a num '+cls(V.day);
   const dp = $('hDayPct'); dp.textContent = hasDay && V.dayPct!=null ? fmtPct(V.dayPct) : '—'; dp.className = 'tp-v num '+cls(V.day);
   const open = (S.dayMk||[]).some(m=>{ const st = marketState(m).state; return st==='open' || st==='pre' || st==='post'; });
@@ -5109,6 +5136,7 @@ function mqSaveSoon(){ if(!mqTimer) mqTimer = setTimeout(mqSave, 1500); }
 document.addEventListener('visibilitychange', ()=>{ if(document.hidden) mqSave(); }); window.addEventListener('pagehide', mqSave);
 function iqLive(it){ const q = iq(it); if(!q) return null; if(it.der){ const a = mq[it.der.a], b = mq[it.der.b]; return a && b && !a.cached && !b.cached ? q : null; } return q.cached ? null : q; }   // a persisted entry paints at once but still needs a network answer
 async function instQuotes(list,active,fast){ const qs = [...new Set(list.flatMap(i=>i.der ? [i.der.a, i.der.b] : [i.q,...(euCur(i.sym)?[FXQ[euCur(i.sym)][0]]:[])]))].filter(Boolean); if(!qs.length) return;
+  const keepAll=r=>{ for(const k in r) keepPre(mq[k], r[k], k); return r; };
   const fxSync=()=>{for(const c in FXQ){const x=mq[FXQ[c][0]];if(x?.price>0){fxx[c]=FXQ[c][1]?1/x.price:x.price;fxxAsOf[c]=Date.now();}}};
   for(let i=0;i<qs.length;i+=40){if(active&&!active())break; try{
     if(fast){   // speed: Markets paints restQuote prices at once; the daily-bar fill (locks) runs in the background and redraws
@@ -5116,9 +5144,9 @@ async function instQuotes(list,active,fast){ const qs = [...new Set(list.flatMap
         keep:(s,o)=>{ const old=mq[s]; return !!(old && old.price>0 && old.prev>0 && !old.dayStale && old.date===fpExpectedDate()); },   // v356: same-session pair only
         onFill:out=>{ for(const k in out){ const n = out[k], old = mq[k];
           if(!old || old===n || (old.ts||0) <= (n.ts||0)){ if(old && old!==n && old.prev>0 && !old.dayStale && old.date===fpExpectedDate() && !(n.prev>0 && !n.dayStale && n.date===old.date)) continue;   // v356: a fill with no same-session pair never replaces the pair on screen
-            yMerge(k,n); mq[k]=n; } } fxSync(); mqSaveSoon(); mktFillRedraw(); } });
-      fpHoldRegPrev(r, k=>mq[k]); Object.assign(mq, yMergeAll(r)); }
-    } else Object.assign(mq, yMergeAll(await cnbcQuotes(qs.slice(i,i+40))));
+            keepPre(old, n, k); yMerge(k,n); mq[k]=n; } } fxSync(); mqSaveSoon(); mktFillRedraw(); } });
+      fpHoldRegPrev(r, k=>mq[k]); Object.assign(mq, yMergeAll(keepAll(r))); }
+    } else Object.assign(mq, yMergeAll(keepAll(await cnbcQuotes(qs.slice(i,i+40)))));
     fxSync(); mqSaveSoon(); }catch(e){ console.warn('market quotes', e.message); } } }
 function mktFillRedraw(){ if(document.hidden || ui.tab!=='market') return; if(etfUi.mode==='etf') drawEtf(); else if(etfUi.mode==='mk'){ if(etfUi.sub==='com') drawCom(); else if(etfUi.sub==='fx') drawFx(); else drawGlb(); } }
 function iq(it){ if(it.der){ const a = mq[it.der.a], b = mq[it.der.b]; return a && b && a.price && b.price ? {price:a.price/b.price*it.der.m, prev: a.prev && b.prev ? a.prev/b.prev*it.der.m : null} : null; }
