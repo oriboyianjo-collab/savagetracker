@@ -9226,6 +9226,39 @@ async function nightPoll(){
   }finally{ NIGHT.busy = false; }
 }
 setInterval(nightPoll, 1000);
+// v375 (Nasdaq pre/after backup): CNBC can lag at pre / after for NYSE names. While the US session is pre or post, symbols that have no current-kind (pre / after) print yet are asked of the
+// existing Worker: GET /ext?s=SN,MDA,SOXL:etf (Nasdaq public quote API behind the Worker's CORS). Applied through yApply (newest wins by ts; never moves the regular last; halted / future ticks refused).
+// A Worker without /ext (404 / wrong shape) -> EXT.ok=false, silent, retry in 10 min. Never at night or in the regular session. Kill switches: portfolioTracker.yws='0' and portfolioTracker.extnasdaq='0'.
+const EXT = {ok:null, fails:0, next:0, at:0, polls:0, applied:0, busy:false, cursor:0, lastUrl:''};
+const extOff = ()=>{ try{ return localStorage.getItem('portfolioTracker.extnasdaq') === '0'; }catch(e){ return false; } };
+function extHas(app){ const want = usSession() === 'post' ? 'after' : 'pre', u = String(app).toUpperCase();
+  return [state.quotes[app], mq[u]].some(q=>{ const e = q && preOf(q); return !!e && e.kind === want; }); }   // a carried night / after print is not a current-kind print
+async function extFetch(url, ctrl){
+  const r = await fetch(url, {signal:ctrl.signal, cache:'no-store'}); if(!r.ok){ const e = new Error('HTTP ' + r.status); e.status = r.status; throw e; }
+  let j; try{ j = await r.json(); }catch(e){ const x = new Error('shape'); x.status = 404; throw x; }
+  if(!j || typeof j.quotes !== 'object' || !j.quotes || Array.isArray(j.quotes)){ const x = new Error('shape'); x.status = 404; throw x; }
+  const o = {}; for(const k in j.quotes){ const x = j.quotes[k]; if(x && x.price > 0 && x.ts > 0 && (x.kind === 'pre' || x.kind === 'after')) o[String(k).toUpperCase()] = {price:x.price, ts:x.ts, kind:x.kind}; } return o; }
+function extApply(q){
+  const ss = usSession(); if(ss !== 'pre' && ss !== 'post') return; const want = ss === 'post' ? 'after' : 'pre';
+  for(const k in q){ const x = q[k]; if(x.kind !== want) continue; const id = k.replace('.', '-'), tg = YWS.subs.get(id); if(!tg) continue;
+    const have = Math.max(0, ...[...tg].map(m=>{ const l = yLast[String(m).toUpperCase()]; return l ? l.ts : 0; }));
+    if(x.ts <= have || !preOf({price:x.price, pre:{price:x.price, ts:x.ts, kind:want}})) continue;   // inside the current pre / after window only; yApply refuses halted quotes and ticks more than 2 min ahead
+    const n0 = YWS.applied; yApply({id, p:x.price, t:x.ts, mh:ss === 'pre' ? 0 : 2, src:'nasdaq'}); if(YWS.applied > n0) EXT.applied++; } }
+async function extPoll(){
+  if(EXT.busy || document.hidden || navigator.onLine === false || !OB_URL || yOff() || extOff()) return;
+  const ss = usSession(); if(ss !== 'pre' && ss !== 'post') return;
+  const now = Date.now(); if(now < EXT.next || now - EXT.at < 20000) return;
+  const w = yWanted(); if(!w.size) return; YWS.subs = w;
+  const need = [...w.entries()].filter(([y, set])=>y[0] !== '^' && ![...set].some(extHas));
+  if(!need.length) return;
+  const start = EXT.cursor % need.length, ordered = need.slice(start).concat(need.slice(0, start)).slice(0, 40); EXT.cursor = need.length > 40 ? (start + 40) % need.length : 0;
+  const list = ordered.map(([y, set])=>{ const etf = [...set].some(m=>(state.assets[m] && state.assets[m].type === 'etf') || ETFS.includes(String(m).toUpperCase())); return y.replace('-', '.') + (etf ? ':etf' : ''); });
+  EXT.busy = true; EXT.at = now; EXT.polls++; const ctrl = new AbortController(), to = setTimeout(()=>ctrl.abort(), 5000);
+  try{ EXT.lastUrl = OB_URL + '/ext?s=' + encodeURIComponent(list.join(',')).replace(/%3A/g, ':').replace(/%2C/g, ','); const q = await extFetch(EXT.lastUrl, ctrl); EXT.ok = true; EXT.fails = 0; extApply(q); }
+  catch(e){ EXT.fails++; if((e && (e.status === 404 || e.status === 400 || e.status === 405)) || EXT.fails >= 3){ EXT.ok = false; EXT.fails = 0; EXT.next = Date.now() + 10*60e3; } console.warn('ext backup', e && e.message); }   // not deployed / blocked: stay quiet, retry in 10 min
+  finally{ clearTimeout(to); EXT.busy = false; }
+}
+setInterval(extPoll, 1000);
 window.setReturnMethod=setReturnMethod;
 document.addEventListener('toggle',e=>{if(e.target.matches?.('.al-stock-fold'))alertStockOpen=e.target.open},true);
 document.addEventListener('input',e=>{if(e.target.id==='txSecurityQuery'){ui.txQuery=e.target.value;const pos=e.target.selectionStart;renderTxList();const q=$('txSecurityQuery');q.focus();q.setSelectionRange(pos,pos)}});
