@@ -9,7 +9,9 @@
 #   3. commit + push only on a change, then dispatch Pages publication and (only for rows with new results) push-news.
 # SEC fair access: User-Agent "SavageTracker Savtra12@gmail.com", 1 request/second in this job (the universal EDGAR pass uses
 # the other 1/s of the 2/s budget); no SEC request while the financials (2/s), financials-fast or earnings-board jobs run;
-# official sec.gov endpoints only; HTTP 403/429 stops all SEC requests here for 24 hours, no retry.
+# official sec.gov endpoints only; a REAL block (429, or a 403 confirmed by a control request to a known-good file) stops all SEC requests here,
+# no retry: strike 1 of the Israel day holds 1 hour, strike 2+ holds 6 hours (sec-report-tool/financials/sec_hold.py). A 403 on a daily index
+# that does not exist (control request 200) is a missing file, not a block.
 set -uo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd); cd "$ROOT"
 STATE=${EARNINGS_LIVE_STATE:-/tmp/earnings-live}; mkdir -p "$STATE/board"
@@ -21,10 +23,15 @@ log() { echo "[earnings-live] $(date -u +%H:%M:%SZ) $*"; }
 in_window() {   # every US trading day 10:00 -> 02:00 (next night), Israel time (scripts/earnings-live-window.cjs)
   node scripts/earnings-live-window.cjs
 }
-held() {        # a 403/429 in the last 24 hours
+SEC_HOLD_PY=sec-report-tool/financials/sec_hold.py
+held() {        # a real block is still in force (1h / 6h hold; an old plain-epoch hold file counts as 24h from its time)
   [ -f "$STATE/sec-hold" ] || return 1
-  local t; t=$(cat "$STATE/sec-hold" 2>/dev/null | head -1 | tr -cd 0-9); [ -n "$t" ] || t=0
-  [ $(( $(date +%s) - t )) -lt 86400 ]
+  python3 "$SEC_HOLD_PY" check --dir "$STATE" >/dev/null
+}
+sec_block() {   # $1 = where the block was seen; writes the escalating hold and logs the strike line (cause/url from fast_layer's $SEC_BLOCK_OUT)
+  local cause url; cause=$(jq -r '.cause // empty' "$STATE/sec-block.json" 2>/dev/null); url=$(jq -r '.url // empty' "$STATE/sec-block.json" 2>/dev/null)
+  rm -f "$STATE/sec-block.json"
+  python3 "$SEC_HOLD_PY" record --dir "$STATE" --cause "${cause:-403/429}" --url "${url:-$1}"
 }
 busy() {        # other SEC jobs: never overlap them (keeps the project total <= 2 requests/second)
   [ -n "${GITHUB_REPOSITORY:-}" ] || return 1
@@ -83,13 +90,13 @@ iteration() {   # $1 = extra fast_layer args (catch-up), $2 = accessions to (re)
   rm -f "$STATE/periodic.json"; rm -rf "$STATE/live/summary.json" "$STATE/live/added.json"
   local pargs=""; [ "$mode" = off ] || pargs="--periodic-out $STATE/periodic.json"
   for a in $(echo "${2:-}" | tr ',' ' '); do
-    python3 sec-report-tool/financials/fast_layer.py --board-out "$FEED" --accession "$a" || rc=$?
+    SEC_BLOCK_OUT="$STATE/sec-block.json" python3 sec-report-tool/financials/fast_layer.py --board-out "$FEED" --accession "$a" || rc=$?
     [ "$rc" -eq 2 ] && break
     sleep 1
   done
   # shellcheck disable=SC2086
-  [ "$rc" -eq 2 ] || python3 sec-report-tool/financials/fast_layer.py --board-out "$FEED" --board-ciks "$STATE/board/board-ciks.json" --budget-min 7 --max-filings 120 $pargs $1 || rc=$?
-  if [ "$rc" -eq 2 ]; then date +%s > "$STATE/sec-hold"; echo "::warning::earnings-live: SEC access held (403/429) - no SEC requests from this job for 24 hours"; fi
+  [ "$rc" -eq 2 ] || SEC_BLOCK_OUT="$STATE/sec-block.json" python3 sec-report-tool/financials/fast_layer.py --board-out "$FEED" --board-ciks "$STATE/board/board-ciks.json" --budget-min 7 --max-filings 120 $pargs $1 || rc=$?
+  if [ "$rc" -eq 2 ]; then sec_block fast_layer; echo "::warning::earnings-live: SEC access held (real 403/429 block) - no SEC requests from this job until the hold ends"; fi
   # Live 10-Q / 10-K report links (scripts/live-links-mode.txt: off | dry | write). off = no extra SEC request at all.
   if [ "$mode" != off ] && [ "$rc" -ne 2 ] && [ -s "$STATE/periodic.json" ]; then
     local lrc=0
@@ -97,12 +104,12 @@ iteration() {   # $1 = extra fast_layer args (catch-up), $2 = accessions to (re)
     (cd sec-report-tool && python3 -m universal.live --detected "$STATE/periodic.json" --inventory universal/universe.json \
        --manifest ../report-links-all.json --shards ../report-links-all --live ../report-links-live.json \
        --state "$STATE/live" --mode "$mode" --budget-seconds 150 --max-filings 40) || lrc=$?
-    if [ "$lrc" -eq 2 ]; then date +%s > "$STATE/sec-hold"; echo "::warning::earnings-live: SEC access held (403/429) in universal.live - no SEC requests from this job for 24 hours"; fi
+    if [ "$lrc" -eq 2 ]; then sec_block universal.live; echo "::warning::earnings-live: SEC access held (403/429) in universal.live - no SEC requests from this job until the hold ends"; fi
     [ "$lrc" -eq 3 ] && echo "::warning::earnings-live: live report links failed (nothing written)"
   fi
   [ -f "$FEED" ] || { log "no feed file"; return 0; }
   node scripts/earnings-board.cjs --live "$FEED" --state "$STATE/board" || { echo "::warning::earnings-live: board update failed"; return 0; }
-  [ -f "$STATE/board/sec-hold" ] && date +%s > "$STATE/sec-hold"
+  [ -f "$STATE/board/sec-hold" ] && sec_block earnings-board
   if ! publish; then   # not pushed: forget this round's processed filings so the next round redoes them
     [ -f "$STATE/fl-backup.json" ] && cp "$STATE/fl-backup.json" .fast-layer-state.json
     if [ -f "$STATE/live/state.bak" ]; then cp "$STATE/live/state.bak" "$STATE/live/state.json"; else rm -f "$STATE/live/state.json"; fi   # live links redone next round too
@@ -131,7 +138,7 @@ while :; do
   if [ $(( ($(date +%s) - T0) / 60 )) -ge "$MAX_MIN" ]; then echo "handoff=1" >> "${GITHUB_OUTPUT:-/dev/null}"; log "time limit - handing off to a new run"; break; fi
   av_tick
   if [ "${FORCE_ONCE:-}" = "1" ] || in_window; then
-    if held; then log "SEC access held after a 403/429 - no SEC requests until 24 hours have passed"
+    if held; then log "SEC access held after a real 403/429 block - no SEC requests until the hold ends ($(python3 "$SEC_HOLD_PY" check --dir "$STATE"))"
     else
       b=$(busy); w=0
       while [ -n "$b" ] && [ "$w" -lt 4 ]; do sleep 60; w=$((w + 1)); b=$(busy); done   # short jobs: wait a little first

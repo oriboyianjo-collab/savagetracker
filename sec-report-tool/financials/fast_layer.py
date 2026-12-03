@@ -203,6 +203,8 @@ def periodic_filings(transport, since: datetime, max_pages=3):
 
 
 def daily_index_8k(transport, day: date):
+    if day.weekday() >= 5 or day.isoformat() in US_FULL_HOLIDAYS:   # EDGAR publishes no index for these days (the cause of the Dec 2 false hold)
+        return []
     q = (day.month - 1) // 3 + 1
     url = DAILY_IDX.format(y=day.year, q=q, ymd=day.strftime('%Y%m%d'))
     try:
@@ -451,6 +453,16 @@ def process_6k(transport, f):
     return rec
 
 
+def _write_block(transport):
+    """The cause and URL of a real block go to $SEC_BLOCK_OUT so earnings-live.sh can log the strike line (sec_hold.py)."""
+    out = os.environ.get('SEC_BLOCK_OUT')
+    if out and transport.last_block:
+        try:
+            Path(out).write_text(json.dumps({'cause': transport.last_block[0], 'url': transport.last_block[1]}))
+        except OSError:
+            pass
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description='8-K Item 2.02 fast layer for financials/*.json')
     ap.add_argument('--fin-dir', default=str(ROOT / 'financials'))
@@ -480,6 +492,7 @@ def main(argv=None):
     seen_feed = []
     ua = os.environ.get('SEC_UA') or SEC_USER_AGENT
     transport = SecTransport(user_agent=ua, min_interval=1.0)
+    transport.last_ok_index = state.get('last_ok_index')     # control-request target for a 403 on a daily index (kept in the cache state)
     universe = load_universe(fin_dir)
     _log('universe', len(universe), 'companies with shards')
     t0 = time.monotonic()
@@ -510,6 +523,7 @@ def main(argv=None):
                     todo.append((f, False))
     except AccessHeld as e:
         _log('ACCESS HELD during discovery:', e)
+        _write_block(transport)
         return 2
 
     board_ciks = set()
@@ -626,9 +640,13 @@ def main(argv=None):
             if a not in listed and v.get('accepted'):
                 rows.append(dict(v, acc=a))
         _atomic_write(Path(args.board_out), json.dumps({'generated': now.isoformat(), 'filings': rows}, separators=(',', ':')))
+    if transport.last_ok_index:
+        state['last_ok_index'] = transport.last_ok_index
     if not args.dry_run:
         _atomic_write(state_path, json.dumps(state, separators=(',', ':')))
     _log('done: filings checked %d, shards updated %d' % (n, ok))
+    if transport.stopped:
+        _write_block(transport)
     return 2 if transport.stopped else 0
 
 
