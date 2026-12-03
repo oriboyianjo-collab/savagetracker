@@ -664,6 +664,14 @@ function secClient(state) {
     },
   };
 }
+// Order of the Alpha Vantage EARNINGS lookups. A run has only a few of them (AV_PER_RUN minus the calendar call and the estimate
+// reserve), so: rows the company already confirmed on SEC but that still have no EPS come first, then rows for which Alpha Vantage
+// had no reported quarter the longest ago (never asked = first), then market-cap rank. `none` maps row id -> ISO time of the last
+// lookup that returned no reported quarter; it rotates the queue instead of asking the same top-cap rows on every run.
+function orderNeedEps(rows, none, rankOf, isConfirmed) {
+  const t = (x) => (none && none[x['מזהה']] ? Date.parse(none[x['מזהה']]) || 0 : 0);
+  return rows.slice().sort((a, b) => (isConfirmed(b) - isConfirmed(a)) || (t(a) - t(b)) || (rankOf(a) - rankOf(b)));
+}
 // The 25-call quota resets at midnight New York time, so both daily runs (14:00 Israel = morning ET, 02:00 Israel = evening ET
 // of the same New York date) share one counter keyed by the New York date. A run before 13:00 ET keeps `reserve` calls for
 // the evening run, so an extra or late morning run never starves it.
@@ -743,7 +751,9 @@ async function main() {
       const released = (r) => { const d = String(r['תאריך']); return d < today || (d === today && (r['מועד'] === 'before' || secConfirmed(r))); };
       // A try counts only when Alpha Vantage already has the reported quarter (it often posts it a day later), so a row is
       // asked again on every run for 3 days until then, at most 4 counted tries.
-      const needEps = rows.filter((r) => (!has(r['בפועל_EPS']) || (epsMode === 'dry' && prEps(r))) && String(r['תאריך']) >= addDays(today, -3) && String(r['תאריך']) <= today && released(r) && (tried[r['מזהה']] || 0) < AV_TRIES).sort(byRank);
+      const needEps = rows.filter((r) => (!has(r['בפועל_EPS']) || (epsMode === 'dry' && prEps(r))) && String(r['תאריך']) >= addDays(today, -3) && String(r['תאריך']) <= today && released(r) && (tried[r['מזהה']] || 0) < AV_TRIES);
+      const avNone = state.avNone || {};
+      const needEpsOrdered = orderNeedEps(needEps, avNone, (r) => rank[symKey(r['סימול'])] || 1e9, (r) => (secConfirmed(r) ? 1 : 0));
       // upcoming rows missing an EPS or revenue estimate, and rows reported in the last 3 days whose revenue came in
       // without an estimate (so a beat/miss % can show)
       const estTry = state.estTried || {};               // value: { d: 'YYYY-MM-DD', n: tries }
@@ -758,13 +768,14 @@ async function main() {
       // Today (and the last 3 days) first, then tomorrow, then day+2..+7, market-cap order inside each bucket, no fixed cap: EPS actuals use every call of the run except up to AV_EST_RESERVE kept for estimates.
       const revKeep = Math.min(AV_EST_RESERVE, needEst.length);
       fetched.earnFor = [];
-      for (const r of needEps) {
+      for (const r of needEpsOrdered) {
         if (av.left() <= revKeep) break;
         const s = symKey(r['סימול']); if (fetched.earn[s]) { fetched.earnFor.push(r['מזהה']); continue; }
         try {
           fetched.earn[s] = JSON.parse(await av.get('EARNINGS', 'symbol=' + encodeURIComponent(s))); fetched.earnFor.push(r['מזהה']);
           const z = avQuarter(fetched.earn[s], String(r['תאריך']), r['רבעון_מסתיים']);
           if (z && has(z.reportedEPS) && z.reportedEPS !== 'None') tried[r['מזהה']] = (tried[r['מזהה']] || 0) + 1;
+          else avNone[r['מזהה']] = nowIso;      // AV has no reported quarter yet: go to the back of the queue for the next run
         }
         catch (e) { if (e.limit) { warnings.push(e.message); break; } throw e; }
       }
@@ -776,6 +787,7 @@ async function main() {
         catch (e) { if (e.limit) { warnings.push(e.message); break; } throw e; }
       }
       state.avTried = Object.fromEntries(Object.entries(tried).slice(-500));
+      state.avNone = Object.fromEntries(Object.entries(avNone).slice(-500));
       state.estTried = Object.fromEntries(Object.entries(state.estTried).slice(-500));
     } catch (e) { if (e.limit) warnings.push(e.message); else throw e; }
     stats.av = av.calls;
@@ -959,5 +971,5 @@ async function main() {
 
 const parsePreannounce = (text, fn) => parseEarningsPreannounce(text, fn || ilClock);
 const parseCallClock = (text, date, fn) => parseCallTimeFromRelease(text, date, fn || ilClock);
-module.exports = { applyAvResult, epsSecMode, compareAvToSec, markDifferentSources, sameClassRows, liveNewRow, coverageGaps, NEW_ROW_TOP_N, avClient, avReserve, applySec6k, applyLive, applyPrEps, epsPlausible, pickPrEps, prEps, moneyNum, revenuePlausible, applyCalendar, find202, findPreannounceFilings, applySec, applyPreannounce, applyCallTime, revertInvalidPreannounceDates, restorePrunedPreannounceRows, lastGoodScheduledDate, parseEarningsPreannounce: parsePreannounce, parseCallTimeFromRelease: parseCallClock, storedCik, resolveCik, shardRevenue, applyRevenue, avQuarter, applyAvActual, applyRevEstimate, applyEpsEstimate, estBucket, compareEstNeed, sealRow, parseCsv, money, indexBySymbol, CL };
+module.exports = { orderNeedEps, applyAvResult, epsSecMode, compareAvToSec, markDifferentSources, sameClassRows, liveNewRow, coverageGaps, NEW_ROW_TOP_N, avClient, avReserve, applySec6k, applyLive, applyPrEps, epsPlausible, pickPrEps, prEps, moneyNum, revenuePlausible, applyCalendar, find202, findPreannounceFilings, applySec, applyPreannounce, applyCallTime, revertInvalidPreannounceDates, restorePrunedPreannounceRows, lastGoodScheduledDate, parseEarningsPreannounce: parsePreannounce, parseCallTimeFromRelease: parseCallClock, storedCik, resolveCik, shardRevenue, applyRevenue, avQuarter, applyAvActual, applyRevEstimate, applyEpsEstimate, estBucket, compareEstNeed, sealRow, parseCsv, money, indexBySymbol, CL };
 if (require.main === module) main().catch((e) => { console.log('::error::earnings-board: ' + e.message); process.exitCode = 1; });

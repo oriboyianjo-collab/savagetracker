@@ -652,5 +652,19 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
   ok('dry: PANW flip logged, comparison stays legacy כן', pd['השוואה_EPS'] === 'כן' && log4[0].kind === 'comparison-would-flip');
 }
 
+// Alpha Vantage EARNINGS queue order (synthetic rows): SEC-confirmed rows without EPS first, then rows AV had nothing for the longest
+// ago, then market-cap rank.
+{
+  const rk = { AAA: 1, BBB: 2, CCC: 3, DDD: 4 };
+  const mk = (id, sym, conf) => ({ 'מזהה': id, 'סימול': sym, ...(conf ? { 'אימות_פרסום_SEC': 'acc-' + id } : {}) });
+  const rows = [mk('r-1', 'AAA', false), mk('r-2', 'BBB', false), mk('r-3', 'CCC', true), mk('r-4', 'DDD', true)];
+  const rankOf = (r) => rk[r['סימול']] || 1e9, conf = (r) => (r['אימות_פרסום_SEC'] ? 1 : 0);
+  const ids = (a) => a.map((r) => r['מזהה']).join(',');
+  ok('AV queue: confirmed first, then rank', ids(eb.orderNeedEps(rows, {}, rankOf, conf)) === 'r-3,r-4,r-1,r-2');
+  ok('AV queue: a row AV had nothing for goes behind its peers', ids(eb.orderNeedEps(rows, { 'r-3': '2026-12-03T12:01:00Z' }, rankOf, conf)) === 'r-4,r-3,r-1,r-2');
+  ok('AV queue: older none-time first, never asked before asked', ids(eb.orderNeedEps(rows, { 'r-1': '2026-12-03T12:01:00Z', 'r-2': '2026-12-03T00:01:00Z' }, rankOf, conf)) === 'r-3,r-4,r-2,r-1');
+  ok('AV queue: input is not mutated', ids(rows) === 'r-1,r-2,r-3,r-4');
+}
+
 if (failed) { console.log(failed + ' failed'); process.exit(1); }
 console.log('all earnings-board checks passed');
