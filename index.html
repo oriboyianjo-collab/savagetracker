@@ -1193,6 +1193,102 @@ html:not(.dark) .viewtgl3 button.on{background:#1e3a8a}
   .fl-hero.lead .fl-pct,.fl-hero .fl-pct{font-size:13px}
   .fl-hero.lead .fl-sym{font-size:16px}
 }
+/* Option C: split pill (daily | P/A/N + session %) on the fund list.
+   Approved mockup: /workspace/review/sectors-ext/option-c.png
+   Rows without a split keep today's grid and .fl-pct exactly. */
+.fl-row:has(.fl-split){
+  grid-template-columns:52px minmax(0,1fr) minmax(28px,48px) auto;
+  gap:4px;
+}
+.fl-split{
+  display:inline-flex;
+  align-items:stretch;
+  border-radius:999px;
+  overflow:hidden;
+  direction:ltr;
+  justify-self:end;
+  flex:none;
+  line-height:1;
+  box-sizing:border-box;
+  gap:0;
+  flex-wrap:nowrap;
+}
+.fl-split-d, .fl-split-x{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+  font-feature-settings:"tnum" 1;
+  box-sizing:border-box;
+}
+.fl-row .fl-split-d{
+  font-size:11px;
+  font-weight:800;
+  padding:2px 4px 3px 6px;
+}
+.fl-row .fl-split-x{
+  font-size:9px;
+  font-weight:700;
+  padding:2px 5px 3px 3px;
+  gap:1px;
+  background:rgba(76,29,149,.55);
+  color:#ddd6fe;
+  border-inline-start:1px solid rgba(11,18,32,.35);
+}
+.fl-split-d.pos{ background:rgba(93,202,166,.14); color:#5dcaa6; }
+.fl-split-d.neg{ background:rgba(232,150,150,.14); color:#e89696; }
+.fl-split-x.pos{ color:#6ee7b7; }
+.fl-split-x.neg{ color:#fda4af; }
+.fl-n{
+  font-style:normal;
+  font-size:8px;
+  font-weight:800;
+  letter-spacing:0;
+  line-height:1;
+  opacity:.9;
+}
+.fl-hero .fl-split{
+  flex-direction:column;
+  border-radius:10px;
+  min-width:52px;
+  align-items:stretch;
+}
+.fl-hero .fl-split-d{
+  font-size:11px;
+  font-weight:800;
+  padding:3px 6px 2px;
+  justify-content:center;
+}
+.fl-hero.lead .fl-split-d{ font-size:13px; padding:4px 7px 3px; }
+.fl-hero .fl-split-x{
+  font-size:9px;
+  font-weight:700;
+  padding:2px 6px 3px;
+  justify-content:center;
+  gap:1px;
+  background:rgba(76,29,149,.55);
+  color:#ddd6fe;
+  border-inline-start:0;
+  border-top:1px solid rgba(11,18,32,.35);
+}
+.fl-hero.lead .fl-split-x{ padding:2px 7px 4px; }
+.fl-hero .fl-top{ align-items:center; }
+@media (max-width:340px){
+  .fl-row:has(.fl-split){
+    grid-template-columns:54px minmax(0,1fr) minmax(28px,40px) auto;
+    gap:4px;
+  }
+}
+html:not(.dark) .fl-split-d.pos{ color:#047857; }
+html:not(.dark) .fl-split-d.neg{ color:#b91c1c; }
+html:not(.dark) .fl-split-x{
+  background:rgba(76,29,149,.16);
+  color:#5b21b6;
+  border-color:rgba(15,23,42,.12);
+}
+html:not(.dark) .fl-split-x.pos{ color:#047857; }
+html:not(.dark) .fl-split-x.neg{ color:#b91c1c; }
 .ft-rp{display:inline-flex;align-items:center;gap:6px}
 .ft-rp>small{color:var(--muted);font-size:.72rem;font-weight:600}
 
@@ -5754,19 +5850,34 @@ function flParts(){
   const d = rest.filter(f=>f.p<0);    // stays descending (mildest first, as in the mockup)
   return {ups, dns, g, d, missing};
 }
+// Option C: split pill (daily | P/A/N + session %) on the fund list; ranking and bars stay on the daily %. Session segment only when fsExt() (preOf gate) has a finite pct.
+const FL_SESS_LETTER = { pre:'P', after:'A', night:'N' };
+function flPctCell(t, p){
+  if(p==null || !isFinite(p)) return `<div class="fl-pct" dir="ltr">\u2014</div>`;
+  const e = fsExt(t);
+  if(!e || e.halt || e.pct==null || !isFinite(e.pct))
+    return `<div class="fl-pct ${p>=0?'pos':'neg'}" dir="ltr">${flFmt(p)}</div>`;
+  const L = FL_SESS_LETTER[e.kind] || 'N';
+  const xc = e.pct>0?'pos':e.pct<0?'neg':'';
+  return `<div class="fl-split" dir="ltr">
+      <span class="fl-split-d ${p>=0?'pos':'neg'}">${flFmt(p)}</span>
+      <span class="fl-split-x ${xc}"><i class="fl-n">${L}</i><span>${flFmt(e.pct)}</span></span>
+    </div>`;
+}
+function flAria(f){ const e = fsExt(f.s); return `${f.s} ${f.n} ${flFmt(f.p)}` + (e && !e.halt && e.pct!=null && isFinite(e.pct) && f.p!=null && isFinite(f.p) ? ` ${FL_SESS_LETTER[e.kind]||'N'} ${flFmt(e.pct)}` : ''); }
 function flHeroCol(title, arr, kind, sel){
   return `<div class="fl-stage ${kind}">
     <h3><i class="fl-dot"></i>${title}<span class="fl-cnt">${arr.length}</span></h3>
     ${arr.map((f,i)=>`
       <button type="button" class="fl-hero${i===0?' lead':''}${f.s===sel?' sel':''}" data-etf="${f.s}"
-              aria-pressed="${f.s===sel}" aria-label="${f.s} ${f.n} ${flFmt(f.p)}">
+              aria-pressed="${f.s===sel}" aria-label="${flAria(f)}">
         <div class="fl-top">
           <div class="fl-rank">${i+1}</div>
           <div>
             <div class="fl-sym">${f.s}</div>
             <span class="fl-nm" dir="ltr">${esc(f.n)}</span>
           </div>
-          <div class="fl-pct ${f.p>=0?'pos':'neg'}" dir="ltr">${flFmt(f.p)}</div>
+          ${flPctCell(f.s, f.p)}
         </div>
         <div class="fl-ibar"><div class="fl-fill" style="${flFillHero(f.p)}"></div></div>
       </button>`).join('')}
@@ -5776,12 +5887,12 @@ function flRow(f, sel, editOpen){
   const bar = (f.p==null || !isFinite(f.p))
     ? `<div class="fl-track"></div><div class="fl-pct" dir="ltr">\u2014</div>`
     : `<div class="fl-track"><div class="fl-fill" style="${flFillRow(f.p)}"></div></div>
-       <div class="fl-pct ${f.p>=0?'pos':'neg'}" dir="ltr">${flFmt(f.p)}</div>`;
+       ${flPctCell(f.s, f.p)}`;
   const del = editOpen
     ? `<span class="ft-del" data-edel="${f.s}" role="button" aria-label="הסרת ${f.s} מהרשימה">\u2715</span>`
     : '';
   return `<button type="button" class="fl-row${f.s===sel?' sel':''}${editOpen?' fl-ed':''}" data-etf="${f.s}"
-                 aria-pressed="${f.s===sel}" aria-label="${f.s} ${f.n} ${flFmt(f.p)}">
+                 aria-pressed="${f.s===sel}" aria-label="${flAria(f)}">
     <div class="fl-sym">${f.s}</div>
     <div class="fl-nm" dir="ltr">${esc(f.n)}</div>
     ${bar}${del}
