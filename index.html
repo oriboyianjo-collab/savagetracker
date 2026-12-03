@@ -2882,6 +2882,8 @@ function applyCurrencyResult(S){
   if(stale&&!state.quotes[P.sym]?.fpPend&&!i&&!u&&!dayMissing.includes(P.sym))dayMissing.push(P.sym);P.mvILS=c?.marketValue??null;P.unrealILS=c?.unrealized??null;P.weight=P.mvILS!=null&&E.equity>0?P.mvILS/E.equity*100:null;P.dayILS=i?.amount??null;
   if(i){di+=i.amount;pi+=i.previous}else if(!stale)validI=false;if(u){du+=u.amount;pu+=u.previous}else if(!stale)validU=false;
  }
+ {const dl=new Map();let sum=0;for(const P of S.positions){const d=sessionDeltaILS(P);if(d){dl.set(P,d);sum+=d}}   // v373: weights on the session equity: every holding at its own session print (else regular close), cash as is; holdings + cash = 100%
+  if(dl.size&&S.equity>0){const se=S.equity+sum;if(se>0){for(const P of S.positions)P.weight=P.mvILS!=null&&isFinite(P.mvILS)?(P.mvILS+(dl.get(P)||0))/se*100:null;if(S.cashILS!=null)S.cashWeight=S.cashILS/se*100}}}
  S.dayMissing=dayMissing;S.dayILS=validI&&!(dayMissing.length&&!(pi>0))?di:null;S.dayUSD=validU&&!(dayMissing.length&&!(pu>0))?du:null;S.dayPct=validI&&pi>0?di/pi*100:null;S.dayPctUSD=validU&&pu>0?du/pu*100:null;
  return S;
 }
@@ -3932,10 +3934,17 @@ function chgLines(F){ const f = k=>`<b data-f="${k}" class="${F[k][1]}">${F[k][0
 function posExtChange(p){ const e = p && p.ext;
   if(!e || !['pre','after','night'].includes(e.kind) || p.manual || !Number.isFinite(e.chg) || !Number.isFinite(e.pct) || !Number.isFinite(p.qty) || !p.qty) return null;
   return {kind:e.kind, amt:p.qty*e.chg, pct:e.pct*(p.qty<0?-1:1)}; }
+// v373: session-aware figures of a holding that has an active pre/after/night print (p.pre/p.prePrice from computeAll). Only the card/sheet
+// Value, Change from cost and % of portfolio use it; nativeQuote()/priceOf(), tax, net-if-sold, lots, header totals and daily P/L stay regular-close.
+function sessionLast(p){ return p && p.pre && Number.isFinite(p.prePrice) ? p.prePrice : p && p.price; }
+function sessionDeltaILS(p){ if(!p || !p.pre || !Number.isFinite(p.prePrice) || !Number.isFinite(p.price) || !Number.isFinite(p.qty) || !p.qty) return 0;
+  const r = accountingRate(p.cur,'ILS',today(),null,'equity').value; return r==null ? 0 : p.qty*(p.prePrice-p.price)*r; }
 function displayEconomicPosition(p){
  const base=dispCur(),E=currencyEconomic(base),econ=E.positions[p.sym],con=E.contributions[p.sym],cv=v=>{const r=accountingRate(p.cur,base,today(),null,'equity').value;return v==null||r==null?null:v*r},d=economicDaily(p.sym,p.qty,base);
  const unreal=con?.unrealized??(Math.abs(p.qty)<1e-9?0:null),closeFee=cv(p.closeFee),tax=taxDisplay(p.taxILS,base,true),refund=taxDisplay(p.refundP,base,true);
- return {...p,cur:base,price:cv(p.price),prePrice:cv(p.prePrice),mv:con?.marketValue??(Math.abs(p.qty)<1e-9?0:null),unreal,unrealPct:con?.returnPct??null,avg:con?.cost==null||!p.qty?null:con.cost/p.qty,day:d?.amount??null,dayPct:d&&d.previous>0?d.amount/d.previous*100:null,realized:econ?.realized??null,fees:econ?.fees??null,closeFee,netIfSold:unreal==null||closeFee==null||tax==null||refund==null?null:unreal-closeFee-tax+refund};
+ const sd=p.pre&&Number.isFinite(p.prePrice)&&Number.isFinite(p.price)&&p.qty?cv(p.qty*(p.prePrice-p.price)):null,mv0=con?.marketValue??(Math.abs(p.qty)<1e-9?0:null),sess=sd!=null&&mv0!=null&&unreal!=null;
+ const mvS=sess?mv0+sd:mv0,unrealS=sess?unreal+sd:unreal,costAbs=sess?Math.abs(mv0-unreal):0,unrealPctS=sess&&costAbs>0?unrealS/costAbs*100:(con?.returnPct??null);
+ return {...p,cur:base,price:cv(p.price),prePrice:cv(p.prePrice),mv:mvS,unreal:unrealS,unrealPct:unrealPctS,avg:con?.cost==null||!p.qty?null:con.cost/p.qty,day:d?.amount??null,dayPct:d&&d.previous>0?d.amount/d.previous*100:null,realized:econ?.realized??null,fees:econ?.fees??null,closeFee,netIfSold:unreal==null||closeFee==null||tax==null||refund==null?null:unreal-closeFee-tax+refund};
 }
 function cardFields(p){
  const base=dispCur(),original=p;p=displayEconomicPosition(p);
@@ -3944,7 +3953,7 @@ function cardFields(p){
   return {
     hd:[p.dayPct!=null ? fmtPct(p.dayPct) : '—', 'num '+cls(p.dayPct)],
     hu:[p.unrealPct!=null ? fmtPct(p.unrealPct) : '—', 'num '+cls(p.unrealPct)],
-    mv:[fmtMoney(p.mv,cur), 'v num'],
+    mv:[fmtMoney(p.mv,cur), 'v num'+(p.pre?' is-'+p.pre:'')],
     mvr:[fmtMoney(p.mv,cur,0), 'v num'],   // v63: row line under the name – position value, masked by the eye
     hp:[fmtPrice(p.pre ? p.prePrice : p.price,cur), 'v num'],   // the cell's single 'pre' badge sits on the % above
     hw:[fmtW(p.weight), 'pw'],                  // weight column (row)
@@ -3966,7 +3975,7 @@ function cardFields(p){
     exta:[ex ? fmtSigned(ex.amt,cur) : '', 'num '+cls(ex && ex.amt)],
     extp:[ex ? fmtPct(ex.pct) : '', 'num '+cls(ex && ex.pct)],
     mvs:[fmtMoney(p.mv,cur,0), 'num'],
-    unra:[fmtSigned(p.unreal,cur), 'num '+cls(p.unreal)],
+    unra:[fmtSigned(p.unreal,cur), 'num '+cls(p.unreal)+(p.pre?' is-'+p.pre:'')],
     unrp:[fmtPct(p.unrealPct), 'num '+cls(p.unreal)],
     cost:[fmtMoney(Math.abs(p.qty)*p.avg,cur), 'num'],
     costils:[taxPend(p.costILS) ? TXP() : p.costILS>0 ? fmtMoney(taxDisplay(p.costILS),base) : '—', 'num'],
@@ -4020,8 +4029,7 @@ function portfolioFinanceActionHtml(sym){return `<button type="button" class="bt
 function positionInlineBody(p,F){const cur=p.cur,short=p.qty<0,f=(k,tag='b')=>`<${tag} data-f="${k}" class="${F[k][1]}">${F[k][0]}</${tag}>`;return `${I18n.p("ui-0169","        <div class=\"pc-b pc-b2\">\n          <div class=\"pc-sec\"><h4>פוזיציה</h4>")}${f('age','span')}</div>
           <div class="pc-kv">
             <div><span>${short?I18n.p("ui-0165","כמות בשורט"):I18n.p("ui-0166","כמות")}</span><b class="num">${fmtQtyP(Math.abs(p.qty))}${I18n.p("ui-0170","</b></div>\n            <div><span>מחיר</span>")}${f('price')}</div>
-            <div><span>${short?I18n.p("ui-0167","מחיר שורט"):I18n.p("ui-0168","עלות ממוצעת")}</span><b class="num">${fmtMoney(p.avg,cur)}${I18n.p("ui-0171","</b></div>\n            <div><span>עלות</span>")}${f('cost')}${I18n.p("ui-0172","</div>\n            <div class=\"w\"><span>שווי</span><em>")}${f('mv')}${cur==='USD'?'<i class="sep">·</i>'+f('mvils2'):''}${I18n.p("ui-0173","</em></div>\n            <div class=\"w\"><span>% מהתיק</span>")}${f('hwd')}${I18n.p("ui-0174","</div>\n          </div>\n          <div class=\"pc-sec\"><h4>ביצועים</h4></div>\n          <div class=\"pc-kv\">\n            <div class=\"w\"><span>שינוי מעלות</span><em>")}${f('unra')}${f('unrp')}${I18n.p("ui-0175","</em></div>\n            <div class=\"w\"><span>שינוי יומי</span><em>")}${f('daya')}${f('dayp')}</em></div>
-            <div class="w" data-pos-ext${posExtChange(p)?'':' hidden'}>${f('extl','span')}<em>${f('exta')}${f('extp')}${I18n.p("ui-0176","</em></div>\n          </div>\n          <div class=\"pc-sec\"><h4>מס</h4></div>\n          <div class=\"pc-kv\"><div class=\"w\"><span>עלות בשקלים למס</span>")}${f('costils')}${I18n.p("ui-0177","</div></div>\n          <div class=\"pc-sec\"><h4>גרף</h4></div>\n          <div class=\"pc-ch\" data-rch=\"")}${esc(p.sym)}"><div class="pc-ch-t"><button class="btn btn-sm btn-light" data-custom-chart="${esc(p.sym)}${I18n.p("ui-0178","\">טווח תאריכים</button><div class=\"seg sm\" data-rcr>")}${INST_RANGES.map(([v,l])=>`<button data-v="${v}">${l}</button>`).join('')}${I18n.p("ui-0179","</div></div>\n            <div class=\"pc-rchg\"><b data-pc-rchg class=\"num\"></b></div>\n            <div class=\"pc-ch-t\"><div class=\"seg sm ivseg\" data-rci></div><div class=\"seg sm cst\" data-rcs><button data-v=\"line\">קו</button><button data-v=\"candle\">נרות</button></div></div>\n            <div class=\"chart pc-chart\" style=\"height:180px\"><div class=\"chart-msg\">טוען גרף…</div></div><div class=\"note\" data-rccoverage hidden></div></div>\n          <div class=\"pc-btn\"><button class=\"btn btn-light btn-sm\" data-cact=\"open\">📄 פרטים מלאים</button><button class=\"btn btn-light btn-sm\" data-cact=\"buy\">🛒 קנייה</button><button class=\"btn btn-light btn-sm\" data-cact=\"sell\">💰 מכירה</button></div></div>").replace('<div class="pc-btn">',`<div class="pc-btn${secInst({sym:p.sym,type:p.asset.type||'stock',currency:p.cur}).stock?' has-finance':''}">${secInst({sym:p.sym,type:p.asset.type||'stock',currency:p.cur}).stock?portfolioFinanceActionHtml(p.sym):''}`)}`;}
+            <div><span>${short?I18n.p("ui-0167","מחיר שורט"):I18n.p("ui-0168","עלות ממוצעת")}</span><b class="num">${fmtMoney(p.avg,cur)}${I18n.p("ui-0171","</b></div>\n            <div><span>עלות</span>")}${f('cost')}${I18n.p("ui-0172","</div>\n            <div class=\"w\"><span>שווי</span><em>")}${f('mv')}${cur==='USD'?'<i class="sep">·</i>'+f('mvils2'):''}${I18n.p("ui-0173","</em></div>\n            <div class=\"w\"><span>% מהתיק</span>")}${f('hwd')}${I18n.p("ui-0174","</div>\n          </div>\n          <div class=\"pc-sec\"><h4>ביצועים</h4></div>\n          <div class=\"pc-kv\">\n            <div class=\"w\"><span>שינוי מעלות</span><em>")}${f('unra')}${f('unrp')}${I18n.p("ui-0175","</em></div>")}${I18n.p("ui-0176","\n          </div>\n          <div class=\"pc-sec\"><h4>מס</h4></div>\n          <div class=\"pc-kv\"><div class=\"w\"><span>עלות בשקלים למס</span>")}${f('costils')}${I18n.p("ui-0177","</div></div>\n          <div class=\"pc-sec\"><h4>גרף</h4></div>\n          <div class=\"pc-ch\" data-rch=\"")}${esc(p.sym)}"><div class="pc-ch-t"><button class="btn btn-sm btn-light" data-custom-chart="${esc(p.sym)}${I18n.p("ui-0178","\">טווח תאריכים</button><div class=\"seg sm\" data-rcr>")}${INST_RANGES.map(([v,l])=>`<button data-v="${v}">${l}</button>`).join('')}${I18n.p("ui-0179","</div></div>\n            <div class=\"pc-rchg\"><b data-pc-rchg class=\"num\"></b></div>\n            <div class=\"pc-ch-t\"><div class=\"seg sm ivseg\" data-rci></div><div class=\"seg sm cst\" data-rcs><button data-v=\"line\">קו</button><button data-v=\"candle\">נרות</button></div></div>\n            <div class=\"chart pc-chart\" style=\"height:180px\"><div class=\"chart-msg\">טוען גרף…</div></div><div class=\"note\" data-rccoverage hidden></div></div>\n          <div class=\"pc-btn\"><button class=\"btn btn-light btn-sm\" data-cact=\"open\">📄 פרטים מלאים</button><button class=\"btn btn-light btn-sm\" data-cact=\"buy\">🛒 קנייה</button><button class=\"btn btn-light btn-sm\" data-cact=\"sell\">💰 מכירה</button></div></div>").replace('<div class="pc-btn">',`<div class="pc-btn${secInst({sym:p.sym,type:p.asset.type||'stock',currency:p.cur}).stock?' has-finance':''}">${secInst({sym:p.sym,type:p.asset.type||'stock',currency:p.cur}).stock?portfolioFinanceActionHtml(p.sym):''}`)}`;}
 function renderPortfolio(S){
   renderCash(S); renderSplitSug(); renderSortBar(S.positions.length);
   S = Object.assign({}, S, {positions: sortPositions(S.positions)}); sortPending = null;
@@ -4038,7 +4046,7 @@ function renderPortfolio(S){
     // compact: one slim row per holding (value + daily change); tap expands the details inline, state kept in ui.expanded
     $('posList').innerHTML = S.positions.map(p=>{
       const cur = p.cur, F = cardFields(p), f = (k, tag='b')=>`<${tag} data-f="${k}" class="${F[k][1]}">${F[k][0]}</${tag}>`, open = ui.expanded.has(p.sym), short = p.qty < 0;
-      shownPrice[p.sym] = p.price;
+      shownPrice[p.sym] = sessionLast(p);
       const tag = (short ? I18n.p("ui-0185","<span class=\"tag short\">שורט</span>") : p.manual ? I18n.p("ui-0186","<span class=\"tag manual\">ידני</span>") : p.est ? I18n.p("ui-0187","<span class=\"tag err\">אין מחיר</span>") : '') + portPtags(p.sym);
       return `<div class="pcard pc${open?' open':''}" data-sym="${esc(p.sym)}">
         <button class="pc-h pgrid" data-ctoggle aria-expanded="${open}">
@@ -4059,7 +4067,7 @@ function renderPortfolio(S){
       if(short) tags.push(I18n.p("ui-0188","<span class=\"tag short\">שורט</span>"));
       if(p.manual) tags.push(I18n.p("ui-0189","<span class=\"tag manual\">מחיר ידני</span>")); else if(p.est) tags.push(I18n.p("ui-0190","<span class=\"tag err\">אין מחיר</span>"));
       if(isAllView()) portTagsFor(p.sym).forEach(n=>tags.push(`<span class="ptag">${esc(n)}</span>`));
-      shownPrice[p.sym] = p.price;
+      shownPrice[p.sym] = sessionLast(p);
       const f = k=>`<b data-f="${k}" class="${F[k][1]}">${F[k][0]}</b>`;
       return `<div class="pcard full-inline${ui.expanded.has(p.sym)?' open':''}" data-sym="${esc(p.sym)}"><button class="full-inline-head" data-ctoggle aria-expanded="${ui.expanded.has(p.sym)}">
         <div class="pgrid">${logoHtml(p.sym)}<div class="pc-n" style="min-width:0"><div class="psym"><span class="ltr">${esc(p.sym)}</span>${tags.join('')}</div><div class="pname" title="${esc(p.asset.name||'')}">${esc(p.asset.name||'')}</div></div>
@@ -4159,9 +4167,9 @@ function patchPortfolio(S){
     for(const k in F){ const el = c.querySelector(`[data-f="${k}"]`); if(!el) continue; if(el.textContent!==F[k][0]) el.textContent = F[k][0]; el.className = F[k][1]; }
     { const mc = c.querySelector('[data-mcap]'), t = capT(posCap(p), p.cur); if(mc && mc.textContent!==t) mc.textContent = t; }
     const old = shownPrice[p.sym];
-    const exRow = c.querySelector('[data-pos-ext]'); if(exRow) exRow.hidden = !posExtChange(p);
-    if(old!=null && p.price!=null && Math.abs(p.price-old) > 1e-9){ flash(c.querySelector('[data-f="hp"]'), p.price-old); flash(c.querySelector('[data-f="price"]'), p.price-old); if(!hidden()) flash(c.querySelector('[data-f="mv"]'), (p.price-old)*(p.qty<0?-1:1)); }
-    shownPrice[p.sym] = p.price;
+    const shown = sessionLast(p);   // v373: flash from the displayed last (night/pre/after print when active), not the unchanged regular close
+    if(old!=null && shown!=null && Math.abs(shown-old) > 1e-9){ flash(c.querySelector('[data-f="hp"]'), shown-old); flash(c.querySelector('[data-f="price"]'), shown-old); if(!hidden()) flash(c.querySelector('[data-f="mv"]'), (shown-old)*(p.qty<0?-1:1)); }
+    shownPrice[p.sym] = shown;
   });
   reorderCards(order.map(p=>bySym.get(p.sym)));
   return true;
@@ -6935,7 +6943,7 @@ function posKvRows(p){
   const original=p,base=dispCur();p=displayEconomicPosition(p);const taxv=v=>taxDisplay(v,base,true);
   const cur = p.cur, short = p.qty<0, open = Math.abs(p.qty)>1e-9, R = [];
   { const hl = open && !p.manual ? haltOf(state.quotes[p.sym]) : null; if(hl) R.push(['hlt',I18n.p("ui-0964","סטטוס מסחר"), hl, 'hltv '+haltCls(hl)]); }   // v167
-  if(open) R.push(['mv',I18n.p("ui-0965","שווי"), fmtMoney(p.mv,cur), '', 'hl'], ['unreal',I18n.p("ui-0966","שינוי מעלות (ברוטו)"), `${fmtPct(p.unrealPct)} · ${fmtSigned(p.unreal,cur)}`, cls(p.unreal), 'hl'], ['weight',I18n.p("ui-0967","% מהתיק"), fmtW(p.weight), ''], ['price',`${I18n.p("ui-0969","מחיר נוכחי")}${p.manual?I18n.p("ui-0968"," (ידני)"):''}${p.pre?' · '+p.pre:''}`, fmtPrice(p.pre ? p.prePrice : p.price,cur), ''],
+  if(open) R.push(['mv',I18n.p("ui-0965","שווי"), fmtMoney(p.mv,cur), p.pre?'is-'+p.pre:'', 'hl'], ['unreal',I18n.p("ui-0966","שינוי מעלות (ברוטו)"), `${fmtPct(p.unrealPct)} · ${fmtSigned(p.unreal,cur)}`, cls(p.unreal)+(p.pre?' is-'+p.pre:''), 'hl'], ['weight',I18n.p("ui-0967","% מהתיק"), fmtW(p.weight), ''], ['price',`${I18n.p("ui-0969","מחיר נוכחי")}${p.manual?I18n.p("ui-0968"," (ידני)"):''}${p.pre?' · '+p.pre:''}`, fmtPrice(p.pre ? p.prePrice : p.price,cur), ''],
     ['day', I18n.p("ui-0970","שינוי יומי"), p.day!=null?fmtSigned(p.day,cur)+' ('+fmtPct(p.dayPct)+')':'—', cls(p.day)],
     ['qty', short?I18n.p("ui-0971","כמות בשורט"):I18n.p("ui-0972","כמות"), fmtQtyP(Math.abs(p.qty)), ''], ['avg', short?I18n.p("ui-0973","מחיר שורט ממוצע"):I18n.p("ui-0974","עלות ממוצעת"), fmtMoney(p.avg,cur), ''],
     ['open',I18n.p("ui-0975","נפתחה"), fmtDate(p.openDate), 'nonum'],
