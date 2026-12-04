@@ -84,6 +84,7 @@ publish() {     # commit reports.json / financials shards on change; push withou
 iteration() {   # $1 = extra fast_layer args (catch-up), $2 = accessions to (re)process first
   git fetch -q origin main && git reset -q --hard origin/main
   cp .fast-layer-state.json "$STATE/fl-backup.json" 2>/dev/null || rm -f "$STATE/fl-backup.json"
+  cp "$STATE/board/reparse-done.json" "$STATE/board/reparse-done.bak" 2>/dev/null || rm -f "$STATE/board/reparse-done.bak"
   local rc=0 a mode
   mode=$(tr -cd 'a-z' < scripts/live-links-mode.txt 2>/dev/null); [ "$mode" = dry ] || [ "$mode" = write ] || mode=off
   mkdir -p "$STATE/live"; cp "$STATE/live/state.json" "$STATE/live/state.bak" 2>/dev/null || rm -f "$STATE/live/state.bak"
@@ -94,6 +95,25 @@ iteration() {   # $1 = extra fast_layer args (catch-up), $2 = accessions to (re)
     [ "$rc" -eq 2 ] && break
     sleep 1
   done
+  # Board queue (written by earnings-board.cjs --live into $STATE/board/reparse.json): filings whose board row is
+  # SEC-confirmed but still has no company EPS (empty or an Alpha Vantage fallback) are re-parsed once (Ori 4.12.2026).
+  # Same SEC discipline as every call here: 1 request/second, fair-access UA, a real 403/429 stops the round.
+  local rqf="$STATE/board/reparse.json" rqd="$STATE/board/reparse-done.json" acc
+  if [ "$rc" -ne 2 ] && [ -s "$rqf" ]; then
+    local arc
+    for a in $(jq -r '.[]' "$rqf" 2>/dev/null); do
+      arc=0
+      SEC_BLOCK_OUT="$STATE/sec-block.json" python3 sec-report-tool/financials/fast_layer.py --board-out "$FEED" --accession "$a" || arc=$?
+      [ "$arc" -eq 0 ] || rc=$arc
+      [ "$arc" -eq 2 ] && break
+      if [ "$arc" -eq 0 ]; then   # done only on exit 0: a transient failure is retried next round
+        acc=$(echo "$a" | cut -d: -f2)
+        [ -f "$rqd" ] || echo '{}' > "$rqd"
+        jq --arg acc "$acc" --arg d "$(TZ=Asia/Jerusalem date +%F)" '. + {($acc): $d}' "$rqd" > "$rqd.tmp" && mv "$rqd.tmp" "$rqd"
+      fi
+      sleep 1
+    done
+  fi
   # shellcheck disable=SC2086
   [ "$rc" -eq 2 ] || SEC_BLOCK_OUT="$STATE/sec-block.json" python3 sec-report-tool/financials/fast_layer.py --board-out "$FEED" --board-ciks "$STATE/board/board-ciks.json" --budget-min 7 --max-filings 120 $pargs $1 || rc=$?
   if [ "$rc" -eq 2 ]; then sec_block fast_layer; echo "::warning::earnings-live: SEC access held (real 403/429 block) - no SEC requests from this job until the hold ends"; fi
@@ -112,6 +132,7 @@ iteration() {   # $1 = extra fast_layer args (catch-up), $2 = accessions to (re)
   [ -f "$STATE/board/sec-hold" ] && sec_block earnings-board
   if ! publish; then   # not pushed: forget this round's processed filings so the next round redoes them
     [ -f "$STATE/fl-backup.json" ] && cp "$STATE/fl-backup.json" .fast-layer-state.json
+    if [ -f "$STATE/board/reparse-done.bak" ]; then cp "$STATE/board/reparse-done.bak" "$STATE/board/reparse-done.json"; else rm -f "$STATE/board/reparse-done.json"; fi   # re-parse redone with the rest
     if [ -f "$STATE/live/state.bak" ]; then cp "$STATE/live/state.bak" "$STATE/live/state.json"; else rm -f "$STATE/live/state.json"; fi   # live links redone next round too
     git reset -q --hard origin/main
   fi

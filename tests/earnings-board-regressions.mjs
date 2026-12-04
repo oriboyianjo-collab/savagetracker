@@ -167,6 +167,16 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
   const again = clone(rows); eb.applyLive(again, feed, { today, cikOf: (s) => ciks[s] });
   ok('live: second pass is a no-op (no churn, no repeat alert)', JSON.stringify(again) === JSON.stringify(rows));
   ok('live: a new actual raises one alert', alertReports(base(), rows, Date.parse('2026-11-17T22:00:00Z')).some((x) => x['מזהה'] === 'r-10'));
+  // Review 4.12.2026 #5: replacing an AV EPS with the SEC figure is a quiet update; a first EPS (even next to earlier revenue) alerts
+  const nowA = Date.parse('2026-11-17T22:00:00Z');
+  const avBefore = base()[0]; Object.assign(avBefore, { 'אימות_פרסום_SEC': '0000354950-26-000184', 'בפועל_EPS': '3.80', 'בסיס_בפועל_EPS': 'Adjusted EPS, street basis (Alpha Vantage)', 'מקור_בפועל_EPS': 'Alpha Vantage EARNINGS', 'הכנסות_בפועל': '43.4B', 'השוואה_EPS': 'כן', 'השוואה_EPS_en': 'Yes' });
+  const avAfter = clone(avBefore); eb.applyLive([avAfter], feed, { today, cikOf: (s) => ciks[s] });
+  ok('alert: SEC replacing an existing AV EPS is changed on the row but raises no alert', avAfter['בפועל_EPS'] === '3.86' && alertReports([avBefore], [avAfter], nowA).length === 0);
+  const revOnly = base()[0]; Object.assign(revOnly, { 'אימות_פרסום_SEC': '0000354950-26-000184', 'הכנסות_בפועל': '43.4B' });
+  const revFilled = clone(revOnly); eb.applyLive([revFilled], feed, { today, cikOf: (s) => ciks[s] });
+  ok('alert: a row going from revenue-only (no EPS) to EPS alerts as usual', revFilled['בפועל_EPS'] === '3.86' && alertReports([revOnly], [revFilled], nowA).length === 1);
+  const empty0 = base()[0]; const empty1 = clone(empty0); eb.applyLive([empty1], feed, { today, cikOf: (s) => ciks[s] });
+  ok('alert: an empty row going to EPS alerts as usual', alertReports([empty0], [empty1], nowA).length === 1);
   ok('live: press-release EPS is comparable with the consensus (beat/miss % shown)', hd['השוואה_EPS'] === 'כן' && !('הסבר_EPS' in hd));
   ok('live: revenue within 15% is comparable (beat/miss % shown)', hd['השוואה_הכנסות'] === 'כן');
   // EPS sanity guard
@@ -176,11 +186,47 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
   const z = { fiscalDateEnding: '2026-10-31', reportedDate: '2026-11-17', reportedEPS: '3.86', estimatedEPS: '3.86' };
   const hd2 = clone(hd); ok('AV street actual never replaces the press-release EPS (fallback only, 30.11.2026)', !eb.applyAvActual(hd2, z) && JSON.stringify(hd2) === JSON.stringify(hd));
   const man = { 'בפועל_EPS': '1.00', 'בסיס_בפועל_EPS': 'manual' }; ok('a manual EPS is never replaced', !eb.applyAvActual(man, z) && man['בפועל_EPS'] === '1.00');
+  // SEC press-release figure replaces an Alpha Vantage fallback (company figure preferred, 30.11.2026); a non-AV figure is never replaced
+  const av1 = base()[0]; av1['אימות_פרסום_SEC'] = '0000354950-26-000184'; av1['בפועל_EPS'] = '3.80'; av1['בסיס_בפועל_EPS'] = 'Adjusted EPS, street basis (Alpha Vantage)'; av1['מקור_בפועל_EPS'] = 'Alpha Vantage EARNINGS';
+  eb.applyLive([av1], feed, { today, cikOf: (s) => ciks[s] });
+  ok('live: SEC press-release EPS replaces the AV fallback', av1['בפועל_EPS'] === '3.86' && /press release/.test(av1['בסיס_בפועל_EPS']) && /hd_exhibit991/.test(av1['מקור_בפועל_EPS']), JSON.stringify(av1));
+  const sec1 = base()[0]; sec1['אימות_פרסום_SEC'] = '0000354950-26-000184'; sec1['בפועל_EPS'] = '9.99'; sec1['בסיס_בפועל_EPS'] = 'manual';
+  eb.applyLive([sec1], feed, { today, cikOf: (s) => ciks[s] });
+  ok('live: a non-AV EPS is never replaced by the SEC parse', sec1['בפועל_EPS'] === '9.99');
+  // Replacing AV recomputes every dependent field from the SEC figure (Ori 4.12.2026): comparison, explanation, basis, source
+  const av2 = base()[0]; av2['אימות_פרסום_SEC'] = '0000354950-26-000184'; av2['בפועל_EPS'] = '3.80'; av2['בסיס_בפועל_EPS'] = 'Adjusted EPS, street basis (Alpha Vantage)'; av2['מקור_בפועל_EPS'] = 'Alpha Vantage EARNINGS';
+  av2['השוואה_EPS'] = 'לא'; av2['השוואה_EPS_en'] = 'No'; av2['הסבר_EPS'] = 'stale'; av2['הסבר_EPS_en'] = 'stale';
+  eb.applyLive([av2], feed, { today, cikOf: (s) => ciks[s] });
+  ok('live: replacing AV recomputes the comparison and drops the stale explanation', av2['בפועל_EPS'] === '3.86' && av2['השוואה_EPS'] === 'כן' && av2['השוואה_EPS_en'] === 'Yes' && !('הסבר_EPS' in av2) && !('הסבר_EPS_en' in av2) && /press release/.test(av2['בסיס_בפועל_EPS']) && /hd_exhibit991/.test(av2['מקור_בפועל_EPS']), JSON.stringify(av2));
+  // Review 4.12.2026 #1: an AV row whose re-parse yields no usable figure is left exactly as it was (comparison and explanation kept)
+  const mkAv = (idx, extra) => { const r = base()[idx]; Object.assign(r, { 'בפועל_EPS': '2.60', 'בסיס_בפועל_EPS': 'Adjusted EPS, street basis (Alpha Vantage)', 'מקור_בפועל_EPS': 'Alpha Vantage EARNINGS', 'השוואה_EPS': 'כן', 'השוואה_EPS_en': 'Yes', 'הסבר_EPS': 'הסבר ישן', 'הסבר_EPS_en': 'old explanation' }, extra || {}); return r; };
+  const nvAv = mkAv(1, { 'אימות_פרסום_SEC': '0001045810-26-000088' }); const nvAvBefore = clone(nvAv);
+  eb.applyLive([nvAv], feed, { today, cikOf: (s) => ciks[s] });
+  ok('live: AV row + release with no usable EPS -> EPS fields unchanged (revenue may still fill), comparison and explanation still present', ['בפועל_EPS', 'בסיס_בפועל_EPS', 'מקור_בפועל_EPS', 'מטבע_EPS', 'השוואה_EPS', 'השוואה_EPS_en', 'הסבר_EPS', 'הסבר_EPS_en'].every((k) => nvAv[k] === nvAvBefore[k]) && nvAv['השוואה_EPS'] === 'כן' && nvAv['הסבר_EPS'] === 'הסבר ישן', JSON.stringify(nvAv));
+  const hdAv3 = mkAv(0, { 'אימות_פרסום_SEC': '0000354950-26-000184', 'מטבע_EPS': 'CAD' }); const hdBefore3 = clone(hdAv3);
+  eb.applyLive([hdAv3], feed, { today, cikOf: (s) => ciks[s] });
+  ok('live: AV row whose release currency differs is also left unchanged (comparison kept)', hdAv3['בפועל_EPS'] === '2.60' && hdAv3['השוואה_EPS'] === 'כן' && hdAv3['הסבר_EPS'] === 'הסבר ישן' && /Alpha Vantage/.test(hdAv3['מקור_בפועל_EPS']), JSON.stringify(hdAv3));
   // a filing already on the row (hourly job confirmed it) still gets its figures
   const r2 = base()[0]; r2['אימות_פרסום_SEC'] = '0000354950-26-000184'; eb.applyLive([r2], feed, { today, cikOf: (s) => ciks[s] });
   ok('live: figures fill a row the hourly job already confirmed', r2['בפועל_EPS'] === '3.86');
   const r3 = base()[0]; r3['אימות_פרסום_SEC'] = '0000354950-26-000999'; eb.applyLive([r3], feed, { today, cikOf: (s) => ciks[s] });
   ok('live: a row confirmed with a different filing is not filled from this one', !('בפועל_EPS' in r3));
+
+// --- one-time re-parse queue (Ori 4.12.2026): confirmed filing, no company EPS, inside the EPS window, once only ---
+{
+  const rowsQ = [
+    { 'סימול': 'EMP', 'תאריך': '2026-11-17', 'אימות_פרסום_SEC': '0001-26-001' },
+    { 'סימול': 'AVQ', 'תאריך': '2026-11-17', 'אימות_פרסום_SEC': '0001-26-002', 'בפועל_EPS': '1', 'מקור_בפועל_EPS': 'Alpha Vantage EARNINGS' },
+    { 'סימול': 'SECQ', 'תאריך': '2026-11-17', 'אימות_פרסום_SEC': '0001-26-003', 'בפועל_EPS': '1', 'בסיס_בפועל_EPS': 'Non-GAAP (adjusted) diluted EPS as labelled by the company, company press release (SEC 8-K)' },
+    { 'סימול': 'MANQ', 'תאריך': '2026-11-17', 'אימות_פרסום_SEC': '0001-26-004', 'בפועל_EPS': '1', 'בסיס_בפועל_EPS': 'manual' },
+    { 'סימול': 'OLDQ', 'תאריך': '2026-11-10', 'אימות_פרסום_SEC': '0001-26-005' },
+    { 'סימול': 'AVD', 'תאריך': '2026-11-17', 'אימות_פרסום_SEC': '0001-26-006', 'בפועל_EPS': '1', 'מקור_בפועל_EPS': 'Alpha Vantage EARNINGS' },
+    { 'סימול': 'NOQ', 'תאריך': '2026-11-17' },
+  ];
+  const ciksQ = { EMP: '1000', AVQ: '1001', SECQ: '1002', MANQ: '1003', OLDQ: '1004', AVD: '1005' };
+  const q = eb.reparsePending(rowsQ, { today, cikOf: (s) => ciksQ[s], doneAcc: { '0001-26-006': '2026-11-17' } });
+  ok('reparse queue: confirmed rows without a company EPS, in window, not yet re-parsed, CIK-padded', JSON.stringify(q) === JSON.stringify(['0000001000:0001-26-001:2026-11-17', '0000001001:0001-26-002:2026-11-17']), JSON.stringify(q));
+}
 }
 
 

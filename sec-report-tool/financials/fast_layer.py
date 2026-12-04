@@ -533,6 +533,7 @@ def main(argv=None):
         except (OSError, ValueError):
             pass
     ok = n = 0
+    acc_failed = False          # --accession: the one filing errored (transient), so the caller must not mark it done
     seen = set()
     for f, items_known in todo:
         if f['acc'] in seen or (f['acc'] in done and not args.accession and not (board and f['acc'] not in prs and (f['cik'] in universe or f['cik'] in board_ciks))):
@@ -542,7 +543,7 @@ def main(argv=None):
         if not syms and not (board and f['cik'] in board_ciks and (f.get('form') or '8-K').startswith('8-K')):
             continue
         syms = syms or []           # board CIK without a shard: eps_only parse of the exhibit, no shard is written
-        need = board and f['acc'] not in prs
+        need = board and (bool(args.accession) or f['acc'] not in prs)   # an explicit (re)process always re-reads the release, even over a partial record
         if n >= args.max_filings or (args.budget_min and time.monotonic() - t0 > args.budget_min * 60):
             _log('budget reached; remaining filings next run')
             break
@@ -558,6 +559,7 @@ def main(argv=None):
             break
         except Exception as e:  # one bad document never stops the run
             st, detail = 'error', '%s: %s' % (type(e).__name__, e)
+            acc_failed = True
         _log(' ', st, f['acc'], ','.join(syms), detail)
         if st == 'ok':
             ok += 1
@@ -647,6 +649,8 @@ def main(argv=None):
     _log('done: filings checked %d, shards updated %d' % (n, ok))
     if transport.stopped:
         _write_block(transport)
+    if args.accession and acc_failed and not transport.stopped:
+        return 1
     return 2 if transport.stopped else 0
 
 

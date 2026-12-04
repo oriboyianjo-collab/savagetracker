@@ -33,7 +33,9 @@ function alertReports(r0, r1, now = Date.now(), cap = 120) {
     const p = (x['מזהה'] && byId.get(x['מזהה'])) || byKey.get(k(x));
     if (p && JSON.stringify(p) === JSON.stringify(x)) return false;
     const d = String(x['תאריך'] || '').slice(0, 10);
-    if (pubOf(x)) return !(p && pubOf(p)) && d >= old && d <= today;
+    // A first EPS on a row that had none raises the alert even if revenue was published earlier; an EPS that only replaces another EPS
+    // (Alpha Vantage street figure -> company SEC figure) is a quiet update (Ori, 4.12.2026).
+    if (pubOf(x)) return (!(p && pubOf(p)) || (has_(x['בפועל_EPS']) && !has_(p['בפועל_EPS']))) && d >= old && d <= today;
     return (d === today || d === tmr) && !!p && String(p['תאריך'] || '').slice(0, 10) !== d;   // an existing row moved onto today/tomorrow
   });
   out.sort((a, b) => (rank[a['סימול']] || 1e9) - (rank[b['סימול']] || 1e9));

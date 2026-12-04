@@ -310,6 +310,7 @@ function applyEpsEstimate(row, est, fq) {
 // Anything else stays blank (never guessed); Alpha Vantage's street figure may replace it later (applyAvActual).
 const PR_EPS = /company press release \(SEC [86]-K\)/;
 const prEps = (r) => PR_EPS.test(String(r['בסיס_בפועל_EPS'] || ''));
+const avActualEps = (r) => /Alpha Vantage/.test(String(r['מקור_בפועל_EPS'] || ''));   // street figure = fallback only, replaceable by the company's SEC figure
 // The EPS reaching here is the company's own labelled adjusted EPS or a verified GAAP diluted EPS: any distance from the
 // estimate is accepted (Ori, 19.11.2026 - no 100% / sign-flip guard); only a per-share figure that is not a number is refused.
 function epsPlausible(v) {
@@ -326,7 +327,10 @@ function pickPrEps(row, f) {
 }
 // ctx.mode 'dry': the PANW comparability flip below is only logged (ctx.epsLog), not written.
 function applyPrEps(row, f, ctx) {
-  if (has(row['בפועל_EPS'])) return false;
+  // The company's own SEC figure replaces an Alpha Vantage fallback when the release is (re)parsed
+  // (Ori brief 30.11.2026 - company figures preferred). An SEC- or manually-sourced EPS is never replaced here.
+  if (has(row['בפועל_EPS']) && !avActualEps(row)) return false;
+  const replacingAv = has(row['בפועל_EPS']);   // replacing the fallback: the dependent fields are dropped only once a usable SEC figure is certain (below)
   const p = pickPrEps(row, f); if (!p) return false;
   const est = has(row['צפי_EPS']) ? Number(row['צפי_EPS']) : NaN;
   if (!epsPlausible(p.v)) return false;
@@ -335,6 +339,9 @@ function applyPrEps(row, f, ctx) {
   const skipCur = (why) => { if (ctx && ctx.epsLog) ctx.epsLog.push({ kind: 'eps-skipped-currency', id: row['מזהה'], sym: row['סימול'], date: row['תאריך'], form: f.form || '8-K', releaseCurrency: f.cur || 'unknown', boardCurrency: row['מטבע_EPS'] || 'USD', reason: why }); return false; };
   if (f.form === '6-K') { const rc = String(row['מטבע_EPS'] || 'USD').toUpperCase(); if (!f.cur || String(f.cur).toUpperCase() === 'OTHER') return skipCur('release currency not confirmed'); if (String(f.cur).toUpperCase() !== rc) return skipCur('release currency differs from the board currency'); }
   if (has(row['מטבע_EPS']) && String(row['מטבע_EPS']).toUpperCase() !== String(f.cur || 'USD').toUpperCase()) return skipCur('release currency differs from the board currency');
+  if (replacingAv) {   // every check passed: only now drop the comparison and explanation (recomputed below from the SEC figure, Ori 4.12.2026)
+    delete row['השוואה_EPS']; delete row['השוואה_EPS_en']; delete row['הסבר_EPS']; delete row['הסבר_EPS_en'];
+  }
   row['בפועל_EPS'] = epsStr(p.v);
   row['מטבע_EPS'] = row['מטבע_EPS'] || f.cur || 'USD';
   row['בסיס_בפועל_EPS'] = p.basis + (f.slot ? ', ' + f.slot : '');
@@ -563,6 +570,23 @@ function coverageGaps(rows, rank, today, topN = NEW_ROW_TOP_N) {
 }
 
 // Applies the live feed: SEC release confirmation/time/link, EPS and revenue from the press release. Returns stats.
+// One-time re-parse queue (Ori 4.12.2026): a row whose SEC filing is confirmed but that still has no company EPS
+// (empty, or only an Alpha Vantage fallback) gets its filing re-parsed once by the next earnings-live round, inside the
+// existing EPS window (today-3..today, as the AV fallback). doneAcc: {accession: date} of filings already re-parsed.
+function reparsePending(rows, { today, cikOf, doneAcc }) {
+  const done = new Set(Object.keys(doneAcc || {})), out = [], seen = new Set();
+  for (const r of rows) {
+    const acc = String(r['אימות_פרסום_SEC'] || '');
+    if (!acc || done.has(acc) || seen.has(acc)) continue;
+    if (prEps(r)) continue;                                        // already carries the company's figure
+    if (has(r['בפועל_EPS']) && !avActualEps(r)) continue;          // SEC / manual figure: never touched
+    const d = String(r['תאריך']); if (d < addDays(today, -3) || d > today) continue;
+    const cik = cikOf ? cikOf(symKey(r['סימול'])) : null; if (!cik) continue;
+    seen.add(acc); out.push(String(cik).padStart(10, '0') + ':' + acc + ':' + d);
+  }
+  return out;
+}
+
 function applyLive(rows, feed, ctx) {
   const { today, cikOf } = ctx; const st = { secApplied: 0, epsFilled: 0, revFilled: 0 };
   const byCik = new Map();
@@ -595,7 +619,7 @@ function applyLive(rows, feed, ctx) {
       // 6-K: release time + link always; the per-share figures only when the 6-K parse produced them (company-labelled current quarter)
       if (f.adj_eps == null && f.eps == null) continue;
       if (epsSecMode(ctx) === 'dry') {          // dry: log what would be filled (row and same-class rows), write nothing
-        for (const t of [row, ...sameClassRows(list, row, f.acc)]) { if (has(t['בפועל_EPS'])) continue; const tc = JSON.parse(JSON.stringify(t)); if (applyPrEps(tc, f)) logFill(ctx, t, tc, 'SEC 6-K'); }
+        for (const t of [row, ...sameClassRows(list, row, f.acc)]) { if (has(t['בפועל_EPS']) && !avActualEps(t)) continue; const tc = JSON.parse(JSON.stringify(t)); if (applyPrEps(tc, f)) logFill(ctx, t, tc, 'SEC 6-K'); }
         continue;
       }
       if (applyPrEps(row, f, ctx)) st.epsFilled++;
@@ -604,7 +628,7 @@ function applyLive(rows, feed, ctx) {
     }
     if (applyPrEps(row, f, ctx)) st.epsFilled++;
     // Dual-class listings (MOG.A / MOG.B) share one filing: the same company figure goes to every same-CIK, same-date row.
-    if (epsSecMode(ctx) === 'dry') { for (const t of sameClassRows(list, row, f.acc)) { if (has(t['בפועל_EPS'])) continue; const tc = JSON.parse(JSON.stringify(t)); if (applyPrEps(tc, f)) logFill(ctx, t, tc, 'SEC 8-K, same-class row'); } }
+    if (epsSecMode(ctx) === 'dry') { for (const t of sameClassRows(list, row, f.acc)) { if (has(t['בפועל_EPS']) && !avActualEps(t)) continue; const tc = JSON.parse(JSON.stringify(t)); if (applyPrEps(tc, f)) logFill(ctx, t, tc, 'SEC 8-K, same-class row'); } }
     else for (const t of sameClassRows(list, row, f.acc)) { confirmSibling(t, f, iso, et, ctx, st); if (applyPrEps(t, f, ctx)) st.epsFilled++; }
     // r_nv: the SEC prior-year quarter had no revenue (e.g. a Q4 derived from the 10-K), so the release was verified through net
     // income only; that revenue is shown only next to an estimate (15% check), never on its own.
@@ -887,6 +911,14 @@ async function main() {
     // CIKs on the board today/tomorrow: the next round watches their Form 6-K (foreign issuers) too
     const bc = [...new Set(rows.filter((r) => { const d = String(r['תאריך']); return d >= today && d <= addDays(today, 1); }).map((r) => cikOf(symKey(r['סימול']))).filter(Boolean).map((c) => String(c).padStart(10, '0')))];
     fs.writeFileSync(path.join(stateDir, 'board-ciks.json'), JSON.stringify(bc));
+    // Re-parse queue for the next round (read by scripts/earnings-live.sh): confirmed filings whose row has no company EPS.
+    // reparse-done.json ({accession: IL date}) enforces once-only; entries older than 10 days are pruned.
+    const rdFile = path.join(stateDir, 'reparse-done.json');
+    let doneAcc = {}; try { doneAcc = JSON.parse(fs.readFileSync(rdFile, 'utf8')); } catch (e) { doneAcc = {}; }
+    const cutoff = addDays(today, -10);
+    doneAcc = Object.fromEntries(Object.entries(doneAcc).filter(([, d]) => d >= cutoff));
+    fs.writeFileSync(path.join(stateDir, 'reparse.json'), JSON.stringify(reparsePending(rows, { today, cikOf, doneAcc })));
+    fs.writeFileSync(rdFile, JSON.stringify(doneAcc));
     stats.live = live;
   }
   for (const r of rows) {
@@ -973,5 +1005,5 @@ async function main() {
 
 const parsePreannounce = (text, fn) => parseEarningsPreannounce(text, fn || ilClock);
 const parseCallClock = (text, date, fn) => parseCallTimeFromRelease(text, date, fn || ilClock);
-module.exports = { orderNeedEps, applyAvResult, epsSecMode, compareAvToSec, markDifferentSources, sameClassRows, liveNewRow, coverageGaps, NEW_ROW_TOP_N, avClient, avReserve, applySec6k, applyLive, applyPrEps, epsPlausible, pickPrEps, prEps, moneyNum, revenuePlausible, applyCalendar, find202, findPreannounceFilings, applySec, applyPreannounce, applyCallTime, revertInvalidPreannounceDates, restorePrunedPreannounceRows, lastGoodScheduledDate, parseEarningsPreannounce: parsePreannounce, parseCallTimeFromRelease: parseCallClock, storedCik, resolveCik, shardRevenue, applyRevenue, avQuarter, applyAvActual, applyRevEstimate, applyEpsEstimate, estBucket, compareEstNeed, sealRow, parseCsv, money, indexBySymbol, CL };
+module.exports = { reparsePending, avActualEps, orderNeedEps, applyAvResult, epsSecMode, compareAvToSec, markDifferentSources, sameClassRows, liveNewRow, coverageGaps, NEW_ROW_TOP_N, avClient, avReserve, applySec6k, applyLive, applyPrEps, epsPlausible, pickPrEps, prEps, moneyNum, revenuePlausible, applyCalendar, find202, findPreannounceFilings, applySec, applyPreannounce, applyCallTime, revertInvalidPreannounceDates, restorePrunedPreannounceRows, lastGoodScheduledDate, parseEarningsPreannounce: parsePreannounce, parseCallTimeFromRelease: parseCallClock, storedCik, resolveCik, shardRevenue, applyRevenue, avQuarter, applyAvActual, applyRevEstimate, applyEpsEstimate, estBucket, compareEstNeed, sealRow, parseCsv, money, indexBySymbol, CL };
 if (require.main === module) main().catch((e) => { console.log('::error::earnings-board: ' + e.message); process.exitCode = 1; });
