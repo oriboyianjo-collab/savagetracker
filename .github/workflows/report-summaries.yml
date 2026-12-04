@@ -1,0 +1,115 @@
+name: report-summaries
+run-name: report-summaries ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'nightly' }}
+
+# "Report summary" generator (sec-report-tool/summary). Writes only report-summaries.json, report-summaries/ and
+# report-summaries-resume.json. Free: SEC EDGAR only (User-Agent "SavageTracker Savtra12@gmail.com", at least 1 s between
+# requests, enforced in code). No secrets, no paid or AI or translation APIs.
+# Nightly 00:15 UTC (= 02:15 Israel in winter, 03:15 in summer; the cron is fixed, do not shift it for DST).
+# The first backfill chunk is a manual dispatch (mode=backfill, since, until) after 02:00 Israel time.
+
+on:
+  schedule:
+    - cron: '15 0 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'nightly, backfill, enrich or one-symbol'
+        required: true
+        default: 'nightly'
+        type: choice
+        options: [nightly, backfill, enrich, one-symbol]
+      since:
+        description: 'backfill: first report date, YYYY-MM-DD (stored as the backfill window)'
+        required: false
+        default: ''
+        type: string
+      until:
+        description: 'backfill: last report date, YYYY-MM-DD'
+        required: false
+        default: ''
+        type: string
+      symbol:
+        description: 'one-symbol: ticker symbol'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: sec-edgar-shared
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  summaries:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Offline tests (no network)
+        working-directory: sec-report-tool
+        run: python3 -m unittest summary.tests.test_summary -v
+      - name: Leave SEC access to earnings-live (gate and time budget)
+        id: gate
+        run: |
+          set -euo pipefail
+          python3 sec-report-tool/summary/build.py --gate | tee "$RUNNER_TEMP/gate.txt"
+          cat "$RUNNER_TEMP/gate.txt" >> "$GITHUB_OUTPUT"
+          if grep -q '^go=0' "$RUNNER_TEMP/gate.txt"; then
+            echo "::notice::earnings-live window or quiet period or under 5 minutes left - no SEC requests this run"
+          fi
+      - name: Build summaries
+        if: steps.gate.outputs.go == '1'
+        env:
+          MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'nightly' }}
+          SINCE: ${{ github.event_name == 'workflow_dispatch' && inputs.since || '' }}
+          UNTIL: ${{ github.event_name == 'workflow_dispatch' && inputs.until || '' }}
+          SYMBOL: ${{ github.event_name == 'workflow_dispatch' && inputs.symbol || '' }}
+          BUDGET: ${{ steps.gate.outputs.budget }}
+        run: |
+          set -euo pipefail
+          [[ "$MODE" =~ ^(nightly|backfill|enrich|one-symbol)$ ]]
+          [[ "$BUDGET" =~ ^[0-9]{1,3}$ ]]
+          args=(--mode "$MODE" --budget-min "$BUDGET")
+          if [ -n "$SINCE" ]; then [[ "$SINCE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; args+=(--since "$SINCE"); fi
+          if [ -n "$UNTIL" ]; then [[ "$UNTIL" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; args+=(--until "$UNTIL"); fi
+          if [ -n "$SYMBOL" ]; then [[ "$SYMBOL" =~ ^[A-Za-z0-9.-]{1,12}$ ]]; args+=(--symbol "$SYMBOL"); fi
+          python3 sec-report-tool/summary/build.py "${args[@]}"
+      - name: Commit only the summary dataset and its resume state
+        if: always() && steps.gate.outputs.go == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for p in report-summaries.json report-summaries report-summaries-resume.json; do
+            if [ -e "$p" ]; then git add -- "$p"; fi
+          done
+          if git diff --cached --quiet; then
+            echo 'No summary change'
+            exit 0
+          fi
+          git commit -m 'Update automatically generated report summaries'
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then
+              # a push made with GITHUB_TOKEN does not trigger pages-queued.yml, so publish Pages explicitly
+              gh workflow run pages-queued.yml --ref main || echo "::warning::could not dispatch Pages publication"
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
