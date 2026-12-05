@@ -154,6 +154,11 @@ def is_current(existing: dict | None, rec: dict) -> bool:
     # Keep a good description even if the extractor is later bumped.
     if short and not is_boilerplate_text(short):
         return True
+    # A boilerplate-only text stored by the current extractor: refetching the same
+    # filing gives the same text, so do not refetch (and self-chain) forever. It is
+    # retried when EXTRACTOR_VERSION is bumped.
+    if short and int(existing.get("extractor") or 0) >= EXTRACTOR_VERSION:
+        return True
     # Retry empty stubs and preamble-only fills when the extractor is newer.
     if existing.get("empty") and int(existing.get("extractor") or 0) >= EXTRACTOR_VERSION:
         return True

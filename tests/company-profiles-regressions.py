@@ -290,6 +290,17 @@ class InventoryTests(unittest.TestCase):
             items = collect(links, pass_dir=pas)
             self.assertEqual(items[0]["form"], "20-F")
 
+    def test_boilerplate_with_current_extractor_is_current(self):
+        rec = {"url": "https://www.sec.gov/a.htm", "filing_date": "2026-11-03", "form": "10-K", "doc_sha256": "abc"}
+        boiler = "This Annual Report on Form 10-K contains forward-looking statements."
+        self.assertTrue(is_boilerplate_text(boiler))
+        # Same extractor version: a refetch gives the same text, so it counts as current.
+        self.assertTrue(is_current({"short_en": boiler, "doc_sha256": "abc", "extractor": EXTRACTOR_VERSION}, rec))
+        # Older extractor: retried once the extractor is bumped.
+        self.assertFalse(is_current({"short_en": boiler, "doc_sha256": "abc", "extractor": EXTRACTOR_VERSION - 1}, rec))
+        # No stamp at all counts as older.
+        self.assertFalse(is_current({"short_en": boiler, "doc_sha256": "abc"}, rec))
+
     def test_is_current_matches_hash_and_skips_empty_stub(self):
         rec = {"url": "https://www.sec.gov/a.htm", "filing_date": "2026-11-03", "form": "10-K", "doc_sha256": "abc"}
         self.assertFalse(is_current(None, rec))
