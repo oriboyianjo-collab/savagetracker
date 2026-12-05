@@ -1042,6 +1042,16 @@ def _public_row(r):
     return out
 
 
+def _sanitized_head(doc, limit=160):
+    """Diagnostic-only head of a non-JSON body: tags stripped, whitespace collapsed,
+    truncated. Logged, never published."""
+    if isinstance(doc, bytes):
+        doc = doc.decode('utf-8', 'replace')
+    text = re.sub(r'<[^>]*>', ' ', doc or '')
+    text = re.sub(r'\s+', ' ', text).strip()
+    return text[:limit]
+
+
 def run_batch(inventory, prior, transport, *, as_of, deadline_seconds=None, max_issuers=None,
               pass_id=None, generation=None, batch_id=None, clock=None, logger=None,
               max_pages=64, max_documents_per_issuer=90):
@@ -1119,6 +1129,7 @@ def run_batch(inventory, prior, transport, *, as_of, deadline_seconds=None, max_
     defer_reason = None
     stop = False
     processed = 0
+    non_json = 0
     checkpoints = checkpoints if prior else {}
     for row in ordered:
         carried = prior_by_symbol.get(row['symbol'])
@@ -1162,6 +1173,23 @@ def run_batch(inventory, prior, transport, *, as_of, deadline_seconds=None, max_
                                          'reason': 'transient_defer', 'reports': {}, 'ledger': [],
                                          'unresolved_slots': [], 'linked_slots': 0}))
             conn.log(event='transient_defer', reason=str(e), symbol=row['symbol'])
+        except json.JSONDecodeError as e:
+            # A 200-with-non-JSON-body (edge cache, WAF page, empty answer) must not
+            # kill the batch: account the issuer pending, keep its checkpoint, and
+            # stop only when the failure repeats across issuers (systemic, not local).
+            non_json += 1
+            if cp:
+                checkpoints[row['symbol']] = cp
+            conn.log(event='non_json_body', symbol=row['symbol'], bytes=len(e.doc or ''),
+                     head=_sanitized_head(e.doc))
+            out_rows.append(_public_row({'symbol': row['symbol'], 'rank': row.get('rank'), 'status': 'pending',
+                                         'reason': 'non_json_body', 'reports': {}, 'ledger': [],
+                                         'unresolved_slots': [], 'linked_slots': 0}))
+            if non_json >= 3:
+                transient_defer = True
+                defer_reason = 'repeated_non_json_body'
+                stop = True
+            continue
         except IssuerBudgetExhausted as e:
             if cp:
                 checkpoints[row['symbol']] = cp

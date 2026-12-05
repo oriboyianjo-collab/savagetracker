@@ -1038,3 +1038,60 @@ class TestAliases(unittest.TestCase):
         b.commit()
         row = run_batch(inventory([inv_row('TEST', 'Test Corp', 1)]), None, self.replay, as_of=AS_OF)['rows'][0]
         self.assertEqual(row['status'], 'held')
+
+
+class TestNonJsonBody(unittest.TestCase):
+    """A 200-with-non-JSON submissions body must not kill the batch (run 47490127652
+    lost 13 issuers, 7.6 min, to one JSONDecodeError)."""
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.replay, self.sec = make_sec(self.tmp)
+
+    def bad_submissions(self, cik, body):
+        self.replay.add_capture('https://data.sec.gov/submissions/CIK%s.json' % str(cik).zfill(10), body)
+
+    def test_one_bad_issuer_is_pending_others_processed(self):
+        self.sec.add_ticker_map([(Builder.CIK, 'TEST', 'Test Corp'), (1000002, 'BAD', 'Bad Corp')])
+        Builder(self.sec).standard()
+        self.bad_submissions(1000002, b'')
+        events = []
+        r = run_batch(inventory([inv_row('BAD', 'Bad Corp', 1), inv_row('TEST', 'Test Corp', 2)]),
+                      None, self.replay, as_of=AS_OF, logger=lambda **kw: events.append(kw))
+        bad, good = r['rows'][0], r['rows'][1]
+        self.assertEqual(bad['symbol'], 'BAD')
+        self.assertEqual(bad['status'], 'pending')
+        self.assertEqual(bad['reason'], 'non_json_body')
+        self.assertEqual(good['status'], 'connected', good.get('reason'))
+        self.assertFalse(r['transient_defer'])
+        self.assertFalse(r['complete_pass'])
+        hits = [e for e in events if e.get('event') == 'non_json_body']
+        self.assertEqual(len(hits), 1)
+        self.assertEqual(hits[0]['symbol'], 'BAD')
+        self.assertEqual(hits[0]['bytes'], 0)
+        self.assertEqual(hits[0]['head'], '')
+
+    def test_three_bad_issuers_defer_and_stop(self):
+        html = b'<html><body><h1>Bad Gateway</h1></body></html>'
+        self.sec.add_ticker_map([(1000002, 'BAD1', 'Bad One'), (1000003, 'BAD2', 'Bad Two'),
+                                 (1000004, 'BAD3', 'Bad Three'), (Builder.CIK, 'TEST', 'Test Corp')])
+        Builder(self.sec).standard()
+        self.bad_submissions(1000002, html)
+        self.bad_submissions(1000003, b'')
+        self.bad_submissions(1000004, b'not json at all')
+        events = []
+        r = run_batch(inventory([inv_row('BAD1', 'Bad One', 1), inv_row('BAD2', 'Bad Two', 2),
+                                 inv_row('BAD3', 'Bad Three', 3), inv_row('TEST', 'Test Corp', 4)]),
+                      None, self.replay, as_of=AS_OF, logger=lambda **kw: events.append(kw))
+        for i, sym in enumerate(('BAD1', 'BAD2', 'BAD3')):
+            self.assertEqual(r['rows'][i]['status'], 'pending')
+            self.assertEqual(r['rows'][i]['reason'], 'non_json_body')
+        self.assertEqual(r['rows'][3]['symbol'], 'TEST')
+        self.assertEqual(r['rows'][3]['status'], 'pending')
+        self.assertEqual(r['rows'][3]['reason'], 'not_attempted_this_batch')
+        self.assertTrue(r['transient_defer'])
+        self.assertEqual(r['transient_defer_reason'], 'repeated_non_json_body')
+        self.assertFalse(r['complete_pass'])
+        hits = [e for e in events if e.get('event') == 'non_json_body']
+        self.assertEqual(len(hits), 3)
+        self.assertEqual(hits[0]['head'], 'Bad Gateway')  # tags stripped, whitespace collapsed
+        self.assertEqual(hits[0]['bytes'], len(html))
