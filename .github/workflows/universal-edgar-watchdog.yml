@@ -10,6 +10,10 @@ name: universal-edgar-watchdog
 on:
   schedule:
     - cron: '17 * * * *'
+  workflow_run:
+    workflows: [earnings-board, company-profiles, report-summaries, fundamentals]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -33,6 +37,7 @@ jobs:
             report-pass-control.json
             sec-report-tool/universal/controller.py
             sec-report-tool/universal/publication.py
+            scripts/earnings-live-window.cjs
           sparse-checkout-cone-mode: false
       - name: Resume only a crashed or transiently deferred unfinished pass
         env:
@@ -40,6 +45,7 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
+          if node scripts/earnings-live-window.cjs; then echo "earnings-live window - not resuming now"; exit 0; fi
           wf=universal-edgar-reports.yml
           eval "$(python3 sec-report-tool/universal/controller.py --control report-pass-control.json --watchdog-query | python3 -c '
           import json,sys
