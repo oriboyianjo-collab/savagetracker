@@ -32,7 +32,7 @@ concurrency:
 jobs:
   batch:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
         with:
@@ -52,7 +52,24 @@ jobs:
             echo "::notice::earnings-live window (10:00-02:00 Israel) - no SEC requests this run"
             echo "go=0" >> "$GITHUB_OUTPUT"
           else
-            echo "go=1" >> "$GITHUB_OUTPUT"
+            # Seconds until the window next opens (30 s steps on inWindow), minus a 90 s
+            # margin, capped at 1500: the budget this run may spend before yielding.
+            left=$(node -e '
+              const { inWindow } = require("./scripts/earnings-live-window.cjs");
+              const now = Date.now(), CAP = 1500, MARGIN = 90;
+              let open = now + (CAP + MARGIN) * 1000;
+              for (let t = now + 30 * 1000; t <= now + (CAP + MARGIN) * 1000; t += 30 * 1000) {
+                if (inWindow(new Date(t))) { open = t; break; }
+              }
+              console.log(Math.min(CAP, Math.floor((open - now) / 1000) - MARGIN));
+            ')
+            if [ "$left" -lt 120 ]; then
+              echo "::notice::earnings-live window opens in ${left}s - too close, no SEC requests this run"
+              echo "go=0" >> "$GITHUB_OUTPUT"
+            else
+              echo "go=1" >> "$GITHUB_OUTPUT"
+              echo "deadline=$left" >> "$GITHUB_OUTPUT"
+            fi
           fi
       - name: Reopen affected issuers before this repair continuation
         if: steps.gate.outputs.go == '1' && github.event.inputs.repair == 'true'
@@ -101,6 +118,7 @@ jobs:
         env:
           PASS_ID: ${{ inputs.pass_id }}
           GENERATION: ${{ inputs.generation }}
+          DEADLINE: ${{ steps.gate.outputs.deadline }}
         run: |
           set -uo pipefail
           args=()
@@ -109,7 +127,7 @@ jobs:
           python3 -m universal.cli \
             --inventory universal/universe.json --state "$RUNNER_TEMP/universal-state" \
             --result "$RUNNER_TEMP/universal-result.json" --as-of 2026-11-15 \
-            --pass-id "$PASS_ID" --generation "${GENERATION}" --deadline-seconds 480 --max-issuers 50 \
+            --pass-id "$PASS_ID" --generation "${GENERATION}" --deadline-seconds "${DEADLINE}" --max-issuers 100 \
             --live --cache "$RUNNER_TEMP/universal-cache" --log "$RUNNER_TEMP/universal-run.jsonl" "${args[@]}" || code=$?
           echo "code=$code" >> "$GITHUB_OUTPUT"
           # 1 is a normal resumable incomplete pass; 2 stops continuation but saves accounting.
@@ -152,8 +170,15 @@ jobs:
           git add -- report-links-all.json report-links-all report-status-all.json report-pass-resume.json report-pass-state report-pass-control.json
           git diff --cached --quiet && { echo 'Unexpected empty checkpoint'; exit 1; }
           git commit -m 'Advance finite automatically qualified EDGAR report pass'
-          git pull --rebase origin main
-          git push origin HEAD:main
+          for i in 1 2 3 4 5; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              exit 0
+            fi
+            git rebase --abort || true
+            sleep $((i * 8))
+          done
+          echo 'All 5 push attempts failed; regular push only, never force'
+          exit 1
       - name: Publish every saved checkpoint, including protective stops
         if: steps.gate.outputs.go == '1'
         env:
