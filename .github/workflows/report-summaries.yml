@@ -58,6 +58,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: 'Install Python dependencies (free: beautifulsoup4 only)'
+        run: python3 -m pip install beautifulsoup4
       - name: Offline tests (no network)
         working-directory: sec-report-tool
         run: python3 -m unittest summary.tests.test_summary -v
