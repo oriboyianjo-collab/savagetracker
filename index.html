@@ -4710,7 +4710,7 @@ if(!idxData.q) idxData.q = {}; if(!idxData.sp) idxData.sp = {};
 // v188: index futures line on the index tiles – ES=F (S&P 500) / NQ=F (Nasdaq 100), % vs the previous futures settle, all sessions.
 // Live ticks from the Yahoo streamer when it sends them; CNBC (@SP.1 / @ND.1, CORS-open, may be delayed) polled as the fallback / settle source.
 const FUT = [{k:'spx', y:'ES=F', c:'@SP.1', n:'ES'}, {k:'ndx', y:'NQ=F', c:'@ND.1', n:'NQ'}];
-if(!idxData.fut) idxData.fut = {};
+if(!idxData.fut) idxData.fut = {}; if(!idxData.fsp) idxData.fsp = {};
 let futAt = 0, futBusy = false;
 async function futPoll(force){ if(futBusy || (!force && Date.now()-futAt < 20e3)) return; futBusy = true; futAt = Date.now();
   try{ const url = 'https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols='+encodeURIComponent(FUT.map(f=>f.c).join('|'))+'&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json&events=1';
@@ -4724,7 +4724,10 @@ async function futPoll(force){ if(futBusy || (!force && Date.now()-futAt < 20e3)
       if(!stale){ if(!d.ts || t >= d.ts || d.src!=='y'){ d.price = p; if(t) d.ts = t; else if(!d.ts) d.ts = Date.now(); d.src = 'c'; } }
       if(!stale || pvOk){ idxData.fut[f.k] = d; ch = true; } });
     if(ch){ idxSave(); renderIdx(); } }catch(e){} finally{ futBusy = false; } }
-setInterval(()=>{ if(!document.hidden) futPoll(); }, 30e3);
+setInterval(()=>{ if(!document.hidden) futPoll(); }, 30e3); setTimeout(()=>futPoll(), 0);
+// v381 (Ori 2026-12-06): the S&P 500 / Nasdaq 100 tiles show the ES / NQ futures (price + change vs the previous settle), never the SPY / QQQ stand-in; "—" until the futures quote has loaded.
+function idxQ(x){ const f = FUT.find(v=>v.k===x.k); if(!f) return idxData.q[x.k]; const d = idxData.fut[x.k];
+  return d && d.price>0 && d.prev>0 ? {last:d.price, prev:d.prev, sym:f.c, etf:false, status:'', ts:d.ts||null, date:'', pre:null, fut:true} : null; }
 function futLine(k){ const f = FUT.find(x=>x.k===k), d = idxData.fut[k]; if(!f || !d || !(d.price>0) || !(d.prev>0)) return '';
   const pc = (d.price/d.prev-1)*100, ss = usSession(), kind = ss==='pre' ? 'pre' : ss==='post' ? 'after' : ss==='night' ? 'night' : '';
   return `<div class="idx-f num ${pc>0?'pos':pc<0?'neg':''}" title="${f.y}${I18n.p("ui-0301"," · מול סטלמנט קודם ")}${fmtLvl(d.prev)}"><span class="xl ${kind?'is-'+kind:''}">${fmtPct(pc)}</span> <small>${f.n} ${fmtLvl(d.price)}</small></div>`; }
@@ -4744,12 +4747,16 @@ async function idxApply(q){
 }
 async function idxSpark(){
   let ch = false;
-  for(const x of IDX){ const q = idxData.q[x.k]; if(!q || !q.date) continue; const sp = idxData.sp[x.k], open = q.status==='REG_MKT';
-    if(sp && sp.sym===q.sym && sp.date===q.date && (!open || Date.now()-sp.at < 5*60e3)) continue;
-    const st = q.date.replace(/-/g,''), url = `https://ts-api.cnbc.com/harmony/app/bars/${encodeURIComponent(q.sym)}/5M/${st}000000/${addDays(q.date,1).replace(/-/g,'')}000000/adjusted/EST5EDT.json`;
-    try{ const j = await fetchJSON(url, 10000), bars = (j && j.barData && j.barData.priceBars) || [];
-      const pts = bars.filter(b=>{ const t = String(b.tradeTime||''), hm = +t.slice(8,12); return t.slice(0,8)===st && hm>=930 && hm<1600; }).map(b=>+b.close).filter(v=>v>0);
-      idxData.sp[x.k] = {sym:q.sym, date:q.date, at:Date.now(), pts}; ch = true; }catch(e){ console.warn('index bars', x.s, e.message); } }
+  for(const x of IDX){ const f = FUT.find(v=>v.k===x.k), q = f ? {sym:f.c, date:''} : idxData.q[x.k]; if(!q || (!f && !q.date)) continue;
+    const fut = !!f || /^@/.test(q.sym||''), store = f ? idxData.fsp : idxData.sp, sp = store[x.k], open = f ? true : q.status==='REG_MKT';   // v381: futures (index futures, oil) trade almost around the clock: last 24 hours of bars, no 09:30-16:00 filter
+    if(sp && sp.sym===q.sym && sp.date===q.date && (fut ? Date.now()-sp.at < ((sp.pts&&sp.pts.length>1) ? 5*60e3 : 60e3) : (!open || Date.now()-sp.at < 5*60e3))) continue;
+    let url, st = '';
+    if(fut){ const ny = zoned('America/New_York', new Date()).date; url = `https://ts-api.cnbc.com/harmony/app/bars/${encodeURIComponent(q.sym)}/5M/${addDays(ny,-3).replace(/-/g,'')}000000/${addDays(ny,1).replace(/-/g,'')}000000/adjusted/EST5EDT.json`; }
+    else { st = q.date.replace(/-/g,''); url = `https://ts-api.cnbc.com/harmony/app/bars/${encodeURIComponent(q.sym)}/5M/${st}000000/${addDays(q.date,1).replace(/-/g,'')}000000/adjusted/EST5EDT.json`; }
+    try{ const j = await fetchJSON(url, 10000), bars = (j && j.barData && j.barData.priceBars) || []; let pts;
+      if(fut){ const tm = b=>+b.tradeTimeinMills||0, last = bars.reduce((m,b)=>Math.max(m,tm(b)),0); pts = last ? bars.filter(b=>tm(b)>=last-24*3600e3).sort((a,b)=>tm(a)-tm(b)).map(b=>+b.close).filter(v=>v>0) : []; }
+      else pts = bars.filter(b=>{ const t = String(b.tradeTime||''), hm = +t.slice(8,12); return t.slice(0,8)===st && hm>=930 && hm<1600; }).map(b=>+b.close).filter(v=>v>0);
+      store[x.k] = {sym:q.sym, date:q.date, at:Date.now(), pts}; ch = true; }catch(e){ console.warn('index bars', x.s, e.message); } }
   if(ch){ idxSave(); renderIdx(); }
 }
 function sparkSvg(pts, prev, up, W = 58, H = 30){
@@ -4824,7 +4831,7 @@ var idxDrag = null;
 })();
 function renderIdx(){
   if(idxDrag){ idxDrag.late = true; return; }   // v379: no re-render under a finger; the drop re-renders
-  const wrap = $('idxWrap'), row = $('idxRow'); if(!wrap || !row) return; const have = IDX.filter(x=>idxData.q[x.k]);
+  const wrap = $('idxWrap'), row = $('idxRow'); if(!wrap || !row) return; const have = IDX.filter(x=>idxQ(x) || FUT.some(f=>f.k===x.k));
   const empty = !IDX.length;   // v260: with every tile deleted there is no arrow left to reopen the tools row - keep the search + reset reachable so the row can be rebuilt or reset
   wrap.hidden = !(have.length || idxEditing || empty); row.hidden = !have.length;
   const toolsOn = idxEditing || empty;
@@ -4834,15 +4841,15 @@ function renderIdx(){
   const xb = x=>idxEditing ? `<button type="button" class="idx-x" data-idxdel="${x.k}${I18n.p("ui-0304","\" aria-label=\"הסרת ")}${esc(idxDisplayName(x))}">✕</button>` : '';
   const list = IDX.slice().reverse();   // v259: the row scrolls LTR starting at the left (Nasdaq + arrow) end, so render the saved array reversed - Nasdaq stays leftmost with the arrow, S&P to its right, pushed adds land on the right end
   const ai = (()=>{ const n = list.findIndex(x=>x.k==='ndx'); return n>=0 ? n : 0; })();   // v258 fix: keep the arrow toggle merged with the Nasdaq tile by identity - keying it to the array end parked it on the leftmost tile, which sits off-screen at the initial scroll position once a third tile is saved
-  M(row).h = list.map((x,i)=>{ const ar = i===ai ? `<button type="button" class="idx-arrowbtn${idxEditing?' on':''}" aria-pressed="${idxEditing}${I18n.p("ui-0305","\" aria-label=\"עריכת האריחים\" title=\"עריכת האריחים\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 5l7 7-7 7\"/></svg></button>")}` : ''; const ac = ar ? ' with-arrow' : ''; const q = idxData.q[x.k]; const dn = x.k.indexOf('sec:')===0 && x.sym ? idxTileName(x) : idxDisplayName(x); if(!q) return `<div class="idx${ac}" data-idx="${x.k}">${ar}${xb(x)}<div class="idx-n">${esc(dn)}</div><b class="idx-v num">—</b><div class="idx-c num"></div></div>`;
-    const pr = preOf(q), sp = idxData.sp[x.k], cl = !pr && q.status && q.status!=='REG_MKT';
+  M(row).h = list.map((x,i)=>{ const ar = i===ai ? `<button type="button" class="idx-arrowbtn${idxEditing?' on':''}" aria-pressed="${idxEditing}${I18n.p("ui-0305","\" aria-label=\"עריכת האריחים\" title=\"עריכת האריחים\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 5l7 7-7 7\"/></svg></button>")}` : ''; const ac = ar ? ' with-arrow' : ''; const q = idxQ(x); const dn = x.k.indexOf('sec:')===0 && x.sym ? idxTileName(x) : idxDisplayName(x); if(!q) return `<div class="idx${ac}" data-idx="${x.k}">${ar}${xb(x)}<div class="idx-n">${esc(dn)}</div><b class="idx-v num">—</b><div class="idx-c num"></div></div>`;
+    const pr = preOf(q), sp = q.fut ? idxData.fsp[x.k] : idxData.sp[x.k], cl = !pr && q.status && q.status!=='REG_MKT';
     // pre-market: implied level = last close × (1 + ETF pre %), change vs that close (badge 'pre'); otherwise the regular session move
     const lvl = q.last, hp = q.prev > 0, c = hp ? lvl - q.prev : null, pc = hp ? c/q.prev*100 : null, up = hp ? c >= 0 : true;   // v343: prev null -> "—"   // v65: regular session level/change; extended move on its own line
     const xe = pr ? (()=>{ const xl = q.etf ? pr.price : q.last*(1+pr.pct/100); return {kind:pr.kind, price:xl, chg:xl-q.last, pct:pr.pct}; })() : null;
     let pts = sp && sp.sym===q.sym && sp.date===q.date ? sp.pts.slice() : null; if(pts && pts.length && !cl) pts.push(q.last);
     const name = q.etf ? `${esc(dn)} <small>· ${esc(x.alt)}</small>` : esc(dn);   // v257 approved: user-added tiles show the ticker only (e.g. XLK), default indices keep their names
     return `<div class="idx${ac}" data-idx="${x.k}" role="button" tabindex="0" title="${esc(q.etf ? dn+I18n.p("ui-0306"," – לפי תעודת הסל ")+x.alt : dn+' ('+x.s+')')}${pr ? I18n.p("ui-0308"," · טרום מסחר לפי ")+esc(pr.src) : ''}">${ar}${xb(x)}${idxEditing?'<span class="idx-grip" aria-hidden="true">\u22EE\u22EE</span>':''}<div class="idx-n"><span class="idx-nt">${name}</span>${extLineHtml(xe, 'idx-e')}</div>`+
-      `<b class="idx-v num">${q.etf ? '$' : ''}${fmtLvl(lvl)}</b><div class="idx-c num ${cls(c)}">${hp ? (up?'+':'')+fmtLvl(c)+' ('+fmtPct(pc)+')' : '—'}</div>${futLine(x.k)}${hp ? sparkSvg(pts, q.prev, up) : ''}</div>`; }).join('');
+      `<b class="idx-v num">${q.etf ? '$' : ''}${fmtLvl(lvl)}</b><div class="idx-c num ${cls(c)}">${hp ? (up?'+':'')+fmtLvl(c)+' ('+fmtPct(pc)+')' : '—'}</div>${hp ? sparkSvg(pts, q.prev, up) : ''}</div>`; }).join('');
   idxFitNames();
 }
 // v372: a tile name that does not fit its cell shrinks (down to 68%) instead of ending in an ellipsis; measured after every render, on resize and once fonts are ready
