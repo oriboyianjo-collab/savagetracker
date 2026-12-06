@@ -1369,7 +1369,7 @@ html:not(.dark) .fl-split-x.neg{ color:#b91c1c; }
 .idx-tools{display:flex;align-items:center;gap:8px;margin:0 0 8px}.idx-tools[hidden]{display:none}   /* v262: the author display:flex rule overrode the hidden attribute, so the reset row never actually hid (Ori, 2026-11-08: button visible outside edit mode) - same guard pattern as .mk-sub[hidden]. */
 .idx-arrowbtn{position:absolute;left:0;top:0;bottom:0;z-index:1;width:20px;border:none;border-right:1px solid var(--border);border-radius:13px 0 0 13px;background:rgba(148,163,184,.08);color:var(--muted);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;font:inherit}
 .idx-arrowbtn svg{width:10px;height:10px}
-#idxRow{position:relative}.idx-grip{position:absolute;left:6px;bottom:2px;z-index:2;width:34px;height:34px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px;line-height:1;letter-spacing:-3px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.idx:has(.idx-grip){outline:1.5px dashed var(--fg-94a3b8);outline-offset:-1px}.idx.idx-lift{z-index:5;box-shadow:0 12px 24px rgba(15,23,42,.35);outline:2px solid #3b82f6;transition:none;cursor:grabbing}.idx-dropbar{position:absolute;top:9px;bottom:0;width:4px;border-radius:2px;background:#3b82f6;z-index:6;pointer-events:none}
+.idx-grip{position:absolute;left:6px;bottom:2px;z-index:2;width:34px;height:34px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px;line-height:1;letter-spacing:-3px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.idx:has(.idx-grip){outline:1.5px dashed var(--fg-94a3b8);outline-offset:-1px}.idx.idx-lift{z-index:5;box-shadow:0 12px 24px rgba(15,23,42,.35);outline:2px solid #3b82f6;transition:none;cursor:grabbing}.idx-dropbar{position:absolute;width:4px;border-radius:2px;background:#3b82f6;z-index:6;pointer-events:none}
 .idx-arrowbtn.on{color:var(--primary)}
 .idx.with-arrow{padding-left:28px}
 .idx{position:relative}
@@ -4799,13 +4799,14 @@ var idxDrag = null;
     d.tile.style.transform = `translate(${dx}px,-4px) scale(1.04)`;
     const dc = d.c0 + dx, others = d.others; let to = 0; others.forEach(t=>{ if(t.offsetLeft + t.offsetWidth/2 < dc) to++; });
     d.to = to;
-    const bx = to < others.length ? others[to].offsetLeft - 4 : (others.length ? others[others.length-1].offsetLeft + others[others.length-1].offsetWidth + 4 : 0);
-    d.bar.style.left = Math.round(bx - 2) + 'px'; };
+    const wr = $('idxWrap').getBoundingClientRect(), rr = row.getBoundingClientRect(), ref = to < others.length ? others[to].getBoundingClientRect() : (others.length ? others[others.length-1].getBoundingClientRect() : null);
+    const bx = ref ? (to < others.length ? ref.left - 4 : ref.right + 4) : rr.left;
+    d.bar.style.left = Math.round(bx - wr.left - 2) + 'px'; d.bar.style.top = Math.round(rr.top - wr.top + 9) + 'px'; d.bar.style.height = Math.max(0, Math.round(rr.height - 9)) + 'px'; };
   const tick = ()=>{ raf = 0; const d = idxDrag; if(!d || !d.sp) return; row.scrollLeft += d.sp; upd(); raf = requestAnimationFrame(tick); };
   row.addEventListener('pointerdown', e=>{
     const g = e.target.closest && e.target.closest('.idx-grip'); if(!g || !idxEditing || idxDrag) return;
     const tile = g.closest('.idx'); if(!tile) return; e.preventDefault();
-    const bar = document.createElement('div'); bar.className = 'idx-dropbar'; row.appendChild(bar);
+    const bar = document.createElement('div'); bar.className = 'idx-dropbar'; $('idxWrap').appendChild(bar);   // in the wrap: the row must stay unpositioned, the edit arrow is anchored to the wrap
     idxDrag = {tile, bar, others:[...row.querySelectorAll(':scope > .idx')].filter(t=>t!==tile), id:e.pointerId, x0:e.clientX, cx:e.clientX, sl0:row.scrollLeft, c0:tile.offsetLeft + tile.offsetWidth/2, to:0, sp:0, late:false};
     tile.classList.add('idx-lift'); try{ g.setPointerCapture(e.pointerId); }catch(_){} upd(); });
   row.addEventListener('pointermove', e=>{ const d = idxDrag; if(!d || e.pointerId !== d.id) return; d.cx = e.clientX;
@@ -4840,7 +4841,7 @@ function renderIdx(){
     const xe = pr ? (()=>{ const xl = q.etf ? pr.price : q.last*(1+pr.pct/100); return {kind:pr.kind, price:xl, chg:xl-q.last, pct:pr.pct}; })() : null;
     let pts = sp && sp.sym===q.sym && sp.date===q.date ? sp.pts.slice() : null; if(pts && pts.length && !cl) pts.push(q.last);
     const name = q.etf ? `${esc(dn)} <small>· ${esc(x.alt)}</small>` : esc(dn);   // v257 approved: user-added tiles show the ticker only (e.g. XLK), default indices keep their names
-    return `<div class="idx${ac}" data-idx="${x.k}" role="button" tabindex="0" title="${esc(q.etf ? dn+I18n.p("ui-0306"," – לפי תעודת הסל ")+x.alt : dn+' ('+x.s+')')}${cl ? I18n.p("ui-0307"," · שוק סגור") : ''}${pr ? I18n.p("ui-0308"," · טרום מסחר לפי ")+esc(pr.src) : ''}">${ar}${xb(x)}${idxEditing?'<span class="idx-grip" aria-hidden="true">\u22EE\u22EE</span>':''}<div class="idx-n"><span class="idx-nt">${name}${cl ? I18n.p("ui-0309"," <small>· סגור</small>") : ''}</span>${extLineHtml(xe, 'idx-e')}</div>`+
+    return `<div class="idx${ac}" data-idx="${x.k}" role="button" tabindex="0" title="${esc(q.etf ? dn+I18n.p("ui-0306"," – לפי תעודת הסל ")+x.alt : dn+' ('+x.s+')')}${pr ? I18n.p("ui-0308"," · טרום מסחר לפי ")+esc(pr.src) : ''}">${ar}${xb(x)}${idxEditing?'<span class="idx-grip" aria-hidden="true">\u22EE\u22EE</span>':''}<div class="idx-n"><span class="idx-nt">${name}</span>${extLineHtml(xe, 'idx-e')}</div>`+
       `<b class="idx-v num">${q.etf ? '$' : ''}${fmtLvl(lvl)}</b><div class="idx-c num ${cls(c)}">${hp ? (up?'+':'')+fmtLvl(c)+' ('+fmtPct(pc)+')' : '—'}</div>${futLine(x.k)}${hp ? sparkSvg(pts, q.prev, up) : ''}</div>`; }).join('');
   idxFitNames();
 }
