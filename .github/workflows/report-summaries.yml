@@ -7,9 +7,18 @@ run-name: report-summaries ${{ github.event_name == 'workflow_dispatch' && input
 # Nightly 00:15 UTC (= 02:15 Israel in winter, 03:15 in summer; the cron is fixed, do not shift it for DST).
 # The first backfill chunk is a manual dispatch (mode=backfill, since, until) after 02:00 Israel time.
 
+# GitHub delivers this repo's schedules very late or not at all (measured Dec 5-6: hourly crons fired 3-4 times a day, the
+# 00:15 UTC slot never fired on Dec 6, and the Dec 5 run arrived 7.5 h late, inside the 09:45 quiet period). So the nightly pass
+# is also started after the other EDGAR workflows finish (their runs do arrive). The "once" job (no checkout, no SEC queue) lets
+# only the first start inside the night hours (00:15-07:45 UTC) reach the "build" job; every other trigger ends after one short API call.
+# universal-edgar-watchdog is not listed: it already starts from a report-summaries workflow_run, so listing it would make them trigger each other.
 on:
   schedule:
     - cron: '15 0 * * *'
+  workflow_run:
+    workflows: [company-profiles, universal-edgar-reports]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       mode:
@@ -38,15 +47,47 @@ permissions:
   contents: write
   actions: write
 
-concurrency:
-  group: sec-edgar-shared
-  cancel-in-progress: false
-  queue: max
-
 jobs:
-  summaries:
+  once:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    outputs:
+      skip: ${{ steps.once.outputs.skip }}
+    steps:
+      - name: Once per night (schedule and workflow_run starts only)
+        id: once
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.run_id }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = workflow_dispatch ]; then echo "skip=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          skip=
+          hh=$(date -u +%H%M)
+          if [ "$hh" -lt 0015 ] || [ "$hh" -ge 0745 ]; then skip='outside the night hours (00:15-07:45 UTC)'; fi
+          if [ -z "$skip" ]; then
+            day=$(date -u +%Y-%m-%d)
+            ids=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/report-summaries.yml/runs?created=%3E%3D${day}T00:00:00Z&per_page=50" \
+              --jq ".workflow_runs[] | select(.event != \"workflow_dispatch\" and (.id | tostring) != \"$RUN_ID\") | .id")
+            for id in $ids; do
+              n=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs" \
+                --jq '[.jobs[].steps[] | select(.name == "Build summaries" and .conclusion == "success")] | length')
+              if [ "$n" != "0" ]; then skip="tonight's pass already ran (run $id)"; break; fi
+            done
+          fi
+          if [ -n "$skip" ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; echo "::notice::no summary pass: $skip"; else echo "skip=false" >> "$GITHUB_OUTPUT"; fi
+  build:
+    needs: once
+    if: needs.once.outputs.skip != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 110
+    concurrency:
+      group: sec-edgar-shared
+      cancel-in-progress: false
+      queue: max
     steps:
       - uses: actions/checkout@v4
         with:
