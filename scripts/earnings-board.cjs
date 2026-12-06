@@ -143,6 +143,58 @@ function find202(recent, rowDate) {
   hits.sort((a, b) => (a.form === '8-K' ? 0 : 1) - (b.form === '8-K' ? 0 : 1) || Math.abs(a.dd) - Math.abs(b.dd) || a.iso.localeCompare(b.iso));
   return hits[0] || null;
 }
+// Earnings-release filings in submissions.filings.recent from the last 150 days: 8-K Item 2.02, or a 6-K whose document is an
+// earnings/results release. date = SEC filingDate (acceptance date in ET when filingDate is missing).
+function earningsFilings(recent, today) {
+  const out = [];
+  if (!recent || !Array.isArray(recent.form)) return out;
+  const from = addDays(today, -150);
+  for (let i = 0; i < recent.form.length; i++) {
+    const form = String(recent.form[i] || '');
+    const is8k = /^8-K(\/A)?$/.test(form) && /(^|,)\s*2\.02(\s*,|$)/.test(String((recent.items || [])[i] || ''));
+    const is6k = /^6-K(\/A)?$/.test(form) && /(earnings|results|financial)/i.test(String((recent.primaryDocDescription || [])[i] || ''));
+    if (!is8k && !is6k) continue;
+    const date = (recent.filingDate && recent.filingDate[i]) || ((recent.acceptanceDateTime || [])[i] ? etParts(recent.acceptanceDateTime[i]).date : '');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < from || date > today) continue;
+    out.push({ date, acc: recent.accessionNumber[i], form });
+  }
+  return out.sort((a, b) => a.date.localeCompare(b.date));
+}
+
+// A reported row that still sits under a later (future) board date moves to the earlier confirmed date. Confirmation, in order:
+//  a) an SEC earnings filing (8-K 2.02 / 6-K release) with filingDate earlier than the row's date and inside the current quarter
+//     (after the quarter end, not after today); SEC wins over AV;
+//  b) the row already has an actual (EPS or revenue) and the AV calendar gives an earlier date that is not in the future.
+// Never moves a row later, never moves without a confirmation.
+function moveReportedRows(rows, ctx) {
+  const { today, filings = {}, cal = [], ciks = {} } = ctx;
+  const st = { moved: 0, bySec: 0, byAv: 0 };
+  for (const row of rows) {
+    const cur = String(row['תאריך']);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(cur) || cur <= today) continue;
+    const sym = symKey(row['סימול']), fq = row['רבעון_מסתיים'];
+    const qFrom = /^\d{4}-\d{2}-\d{2}$/.test(fq || '') ? addDays(fq, 1) : addDays(cur, -60);
+    let date = null, basis = '', source = '';
+    const hits = (filings[sym] || []).filter((f) => f.date < cur && f.date >= qFrom && f.date <= today);
+    if (hits.length) {
+      const h = hits[0];
+      date = h.date; basis = 'SEC ' + h.form + ' earnings filing date';
+      if (ciks[sym]) source = `https://www.sec.gov/Archives/edgar/data/${+ciks[sym]}/${h.acc.replace(/-/g, '')}/${h.acc}-index.htm`;
+    } else if (isPublished(row)) {
+      const x = cal.find((c) => symKey(c.symbol) === sym && (!fq || c.fiscalDateEnding === fq) && /^\d{4}-\d{2}-\d{2}$/.test(c.reportDate || ''));
+      if (x && x.reportDate < cur && x.reportDate <= today && x.reportDate >= qFrom) { date = x.reportDate; basis = 'Alpha Vantage earnings calendar (actuals present)'; }
+    }
+    if (!date) continue;
+    if (!has(row['תאריך_מקורי'])) row['תאריך_מקורי'] = cur;
+    const h = Array.isArray(row['היסטוריית_מועד']) ? row['היסטוריית_מועד'].slice() : [];
+    if (!h.length) h.push({ scheduled_date: cur, basis: 'Previous board date', preserved_on: today });
+    const entry = { date, basis, verified_on: today }; if (source) entry.source = source;
+    h.push(entry);
+    row['היסטוריית_מועד'] = h; row['תאריך'] = date; row['שינוי_מועד'] = 'advanced';
+    st.moved++; if (source || /^SEC/.test(basis)) st.bySec++; else st.byAv++;
+  }
+  return st;
+}
 function applySec(row, hit, ctx) {
   const { today, cik, link } = ctx; let changed = false;
   const index = `https://www.sec.gov/Archives/edgar/data/${+cik}/${hit.acc.replace(/-/g, '')}/${hit.acc}-index.htm`;
@@ -459,6 +511,7 @@ function revertInvalidPreannounceDates(rows, today) {
       continue;
     }
     // Second pass: a previous revert may have landed on תאריך_מקורי while a later AV/issuer date (>= today) remains in history.
+    if (isPublished(r) || secConfirmed(r)) continue;   // results are in: a confirmed earlier date is history, never rolled back to the old board date
     const good = lastGoodScheduledDate(r, today, hist);
     if (good && r['תאריך'] !== good && r['תאריך'] < today) { r['תאריך'] = good; n++; }
     else if (good && r['תאריך'] !== good && r['תאריך_מקורי'] && r['תאריך'] === r['תאריך_מקורי'] && good !== r['תאריך_מקורי']) {
@@ -826,8 +879,9 @@ async function main() {
       const sec = secClient(state);
       const want202 = rows.filter((r) => { const d = String(r['תאריך']); return d >= addDays(today, -1) && d <= addDays(today, 1) && !secConfirmed(r); });
       const wantPre = rows.filter((r) => { const d = String(r['תאריך']); return d >= addDays(today, -1) && d <= addDays(today, 21) && !secConfirmed(r) && !isPublished(r); });
+      const wantEarlier = rows.filter((r) => { const d = String(r['תאריך']); return d > today && d <= addDays(today, 60) && (isPublished(r) || secConfirmed(r)); });
       const seen = new Set(); const want = [];
-      for (const r of [...want202, ...wantPre].sort(byRank)) {
+      for (const r of [...want202, ...wantPre, ...wantEarlier].sort(byRank)) {
         const s = symKey(r['סימול']); if (seen.has(s)) continue; seen.add(s); want.push(r);
       }
       let tickers = null, n = 0;
@@ -845,7 +899,7 @@ async function main() {
           const recent = sub && sub.filings && sub.filings.recent;
           const in202 = want202.some((x) => symKey(x['סימול']) === s);
           const hit = in202 && recent ? find202(recent, String(r['תאריך'])) : null;
-          const rec = { cik, hit: hit || undefined, none: !hit };
+          const rec = { cik, hit: hit || undefined, none: !hit, filings: earningsFilings(recent, today) };
           if (hit) {
             const ix = await sec.json(`https://www.sec.gov/Archives/edgar/data/${+cik}/${hit.acc.replace(/-/g, '')}/index.json`);
             const items = (ix && ix.directory && ix.directory.item) || [];
@@ -928,6 +982,7 @@ async function main() {
     if (applySec(r, f.hit, { today, cik: f.cik, link: f.link })) secApplied++;
     if (f.prText) applyCallTime(r, f.prText, { today, source: f.link, basis: 'sec-8k-item-2.02-pr', date: r['תאריך'] });
   }
+  stats.movedReported = moveReportedRows(rows, { today, cal: fetched.cal || [], ciks: Object.fromEntries(Object.entries(fetched.sec).filter(([, f]) => f && f.cik).map(([k, f]) => [k, f.cik])), filings: Object.fromEntries(Object.entries(fetched.sec).filter(([, f]) => f && f.filings).map(([k, f]) => [k, f.filings])) });
   let preApplied = 0, callFilled = 0;
   const preBySym = new Map();
   for (const r of rows) {
@@ -1005,5 +1060,5 @@ async function main() {
 
 const parsePreannounce = (text, fn) => parseEarningsPreannounce(text, fn || ilClock);
 const parseCallClock = (text, date, fn) => parseCallTimeFromRelease(text, date, fn || ilClock);
-module.exports = { reparsePending, avActualEps, orderNeedEps, applyAvResult, epsSecMode, compareAvToSec, markDifferentSources, sameClassRows, liveNewRow, coverageGaps, NEW_ROW_TOP_N, avClient, avReserve, applySec6k, applyLive, applyPrEps, epsPlausible, pickPrEps, prEps, moneyNum, revenuePlausible, applyCalendar, find202, findPreannounceFilings, applySec, applyPreannounce, applyCallTime, revertInvalidPreannounceDates, restorePrunedPreannounceRows, lastGoodScheduledDate, parseEarningsPreannounce: parsePreannounce, parseCallTimeFromRelease: parseCallClock, storedCik, resolveCik, shardRevenue, applyRevenue, avQuarter, applyAvActual, applyRevEstimate, applyEpsEstimate, estBucket, compareEstNeed, sealRow, parseCsv, money, indexBySymbol, CL };
+module.exports = { earningsFilings, moveReportedRows, reparsePending, avActualEps, orderNeedEps, applyAvResult, epsSecMode, compareAvToSec, markDifferentSources, sameClassRows, liveNewRow, coverageGaps, NEW_ROW_TOP_N, avClient, avReserve, applySec6k, applyLive, applyPrEps, epsPlausible, pickPrEps, prEps, moneyNum, revenuePlausible, applyCalendar, find202, findPreannounceFilings, applySec, applyPreannounce, applyCallTime, revertInvalidPreannounceDates, restorePrunedPreannounceRows, lastGoodScheduledDate, parseEarningsPreannounce: parsePreannounce, parseCallTimeFromRelease: parseCallClock, storedCik, resolveCik, shardRevenue, applyRevenue, avQuarter, applyAvActual, applyRevEstimate, applyEpsEstimate, estBucket, compareEstNeed, sealRow, parseCsv, money, indexBySymbol, CL };
 if (require.main === module) main().catch((e) => { console.log('::error::earnings-board: ' + e.message); process.exitCode = 1; });

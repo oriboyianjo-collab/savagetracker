@@ -732,5 +732,46 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
   ok('no non-GAAP EPS in the release: GAAP diluted EPS is used', eb.applyPrEps(r7, { form: '8-K', eps: 1.55, non_gaap: false, cik: '1', acc: 'a-8k', cur: 'USD' }, {}) === true && r7['בפועל_EPS'] === '1.55');
 }
 
+// --- reported rows under a future board date (VSTS-like) ---
+{
+  const T = '2026-12-06';
+  const vsts = () => ({ 'חברה': 'Vestis', 'סימול': 'VSTS', 'תאריך': '2026-12-07', 'תאריך_מקורי': '2026-12-07', 'רבעון_מסתיים': '2026-09-30', 'בפועל_EPS': '0.21', 'הכנסות_בפועל': '661.816M', 'אימות_פרסום_SEC': '0001628280-26-076329', 'שינוי_מועד': 'advanced',
+    'היסטוריית_מועד': [{ scheduled_date: '2026-12-07', basis: 'Previous board date', preserved_on: '2026-11-19' }, { date: '2026-12-01', basis: 'Alpha Vantage earnings calendar', verified_on: '2026-11-19' }] });
+  const recent = { form: ['8-K', '10-Q', '8-K'], items: ['2.02,9.01', '', '5.02'], filingDate: ['2026-12-01', '2026-08-05', '2026-11-20'], accessionNumber: ['0001628280-26-076329', 'x-10q', 'x-502'], acceptanceDateTime: ['2026-12-01T08:05:00.000Z', '2026-08-05T10:00:00.000Z', '2026-11-20T10:00:00.000Z'] };
+  const f = eb.earningsFilings(recent, T);
+  ok('earningsFilings keeps only the 2.02 release inside the window', f.length === 1 && f[0].date === '2026-12-01' && f[0].form === '8-K');
+  const a = vsts();
+  const st = eb.moveReportedRows([a], { today: T, filings: { VSTS: f }, ciks: { VSTS: '0001967649' }, cal: [] });
+  ok('VSTS-like row (board 12-07, SEC 2.02 on 12-01, actuals) moves to 12-01', a['תאריך'] === '2026-12-01' && st.moved === 1 && a['שינוי_מועד'] === 'advanced', a['תאריך']);
+  ok('move keeps תאריך_מקורי and appends to the history with the SEC source', a['תאריך_מקורי'] === '2026-12-07' && a['היסטוריית_מועד'].length === 3 && a['היסטוריית_מועד'][2].date === '2026-12-01' && /sec\.gov\/Archives/.test(a['היסטוריית_מועד'][2].source));
+  const again = eb.moveReportedRows([a], { today: T, filings: { VSTS: f }, cal: [] });
+  ok('second run changes nothing', again.moved === 0 && a['היסטוריית_מועד'].length === 3);
+  const stay = eb.revertInvalidPreannounceDates([a], T);
+  ok('the stale-date revert does not roll a reported row back to the old board date', a['תאריך'] === '2026-12-01' && stay === 0, a['תאריך']);
+  const b = vsts(); delete b['אימות_פרסום_SEC']; b['בפועל_EPS'] = '0.21';
+  const calAv = [{ symbol: 'VSTS', reportDate: '2026-12-01', fiscalDateEnding: '2026-09-30' }];
+  eb.moveReportedRows([b], { today: T, filings: {}, cal: calAv });
+  ok('no SEC filing, actuals present, AV earlier date: moves to the AV date', b['תאריך'] === '2026-12-01' && /Alpha Vantage/.test(b['היסטוריית_מועד'].slice(-1)[0].basis));
+  const c = vsts(); c['תאריך'] = '2026-12-07';
+  eb.moveReportedRows([c], { today: T, filings: { VSTS: [{ date: '2026-12-02', acc: 'a', form: '8-K' }] }, cal: [{ symbol: 'VSTS', reportDate: '2026-12-01', fiscalDateEnding: '2026-09-30' }] });
+  ok('SEC filingDate wins over AV when both exist', c['תאריך'] === '2026-12-02', c['תאריך']);
+  const d = { 'סימול': 'AVO', 'תאריך': '2026-12-07', 'תאריך_מקורי': '2026-12-07', 'רבעון_מסתיים': '2026-09-30', 'שינוי_מועד': 'advanced', 'היסטוריית_מועד': [{ scheduled_date: '2026-12-07', basis: 'Previous board date', preserved_on: '2026-11-19' }, { date: '2026-12-01', basis: 'Alpha Vantage earnings calendar', verified_on: '2026-11-19' }] };
+  const d0 = JSON.stringify(d);
+  eb.moveReportedRows([d], { today: T, filings: {}, cal: [{ symbol: 'AVO', reportDate: '2026-12-01', fiscalDateEnding: '2026-09-30' }] });
+  ok('AV-advanced date without SEC filing and without actuals stays put', JSON.stringify(d) === d0);
+  const e = vsts();
+  eb.moveReportedRows([e], { today: T, filings: { VSTS: [{ date: '2026-08-05', acc: 'old', form: '8-K' }] }, cal: [] });
+  ok('SEC filing from the previous quarter stays put (before quarter end + 1)', e['תאריך'] === '2026-12-07');
+  const g = vsts(); g['תאריך'] = '2026-12-01';
+  eb.moveReportedRows([g], { today: T, filings: { VSTS: [{ date: '2026-12-03', acc: 'later', form: '8-K' }] }, cal: [{ symbol: 'VSTS', reportDate: '2026-12-05', fiscalDateEnding: '2026-09-30' }] });
+  ok('never moves a row later', g['תאריך'] === '2026-12-01');
+  const h = vsts(); h['תאריך'] = '2026-12-05';
+  eb.moveReportedRows([h], { today: T, filings: { VSTS: [{ date: '2026-12-01', acc: 'p', form: '8-K' }] }, cal: [] });
+  ok('past rows are not touched by this rule', h['תאריך'] === '2026-12-05');
+  const i = vsts();
+  eb.moveReportedRows([i], { today: T, filings: { VSTS: [{ date: '2026-12-09', acc: 'fut', form: '8-K' }] }, cal: [{ symbol: 'VSTS', reportDate: '2026-12-09', fiscalDateEnding: '2026-09-30' }] });
+  ok('a confirmation date later than the row (or in the future) does not move it', i['תאריך'] === '2026-12-07');
+}
+
 if (failed) { console.log(failed + ' failed'); process.exit(1); }
 console.log('all earnings-board checks passed');
