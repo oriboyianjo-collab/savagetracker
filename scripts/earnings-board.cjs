@@ -177,7 +177,8 @@ function moveReportedRows(rows, ctx) {
     let date = null, basis = '', source = '';
     const hits = (filings[sym] || []).filter((f) => f.date < cur && f.date >= qFrom && f.date <= today);
     if (hits.length) {
-      const h = hits[0];
+      // the filing that confirmed the row's results wins; otherwise the latest one (an earlier 2.02 can be a preliminary release)
+      const h = hits.find((x) => has(row['אימות_פרסום_SEC']) && x.acc === row['אימות_פרסום_SEC']) || hits[hits.length - 1];
       date = h.date; basis = 'SEC ' + h.form + ' earnings filing date';
       if (ciks[sym]) source = `https://www.sec.gov/Archives/edgar/data/${+ciks[sym]}/${h.acc.replace(/-/g, '')}/${h.acc}-index.htm`;
     } else if (isPublished(row)) {
