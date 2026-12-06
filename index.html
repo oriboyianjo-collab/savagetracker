@@ -2276,6 +2276,23 @@ function usSession(now){
   if(z.min < close) return 'reg';
   return z.min < close+4*60 ? 'post' : 'closed';
 }
+
+const CME_IDX_FULL = new Set(['2026-01-01','2026-04-03','2026-12-25','2027-01-01','2027-03-26','2027-12-24']);   // CME equity-index full closes (ET date); a Mon-Thu full close still reopens Globex at 18:00 ET
+const CME_IDX_EARLY = {'2026-01-19':780,'2026-02-16':780,'2026-05-25':780,'2026-06-19':780,'2026-07-03':780,'2026-09-07':780,'2026-11-26':780,'2026-11-27':795,'2026-12-24':795,'2027-01-18':780,'2027-02-15':780,'2027-05-31':780,'2027-06-18':780,'2027-07-05':780,'2027-09-06':780,'2027-11-25':780,'2027-11-26':795,'2027-12-24':795};   // early close, minutes ET (780=13:00, 795=13:15)
+const CME_IDX_NOEVE = new Set(['2026-11-27','2026-12-24','2027-11-26','2027-12-24']);   // early close with no 18:00 evening session
+function etMs(date, minutes){ const want = Date.parse(date+'T00:00:00Z')/60000 + minutes; let t = want*60000; for(let i=0;i<3;i++){ const z = zoned('America/New_York', new Date(t)); const got = Date.parse(z.date+'T00:00:00Z')/60000 + z.min; if(got===want) break; t += (want-got)*60000; } return t; }
+// CME Globex equity-index session clock (ES/NQ): Sun 18:00 ET -> Fri 17:00 ET, daily break 17:00-18:00 Mon-Thu; the 16:15-16:30 halt is NOT a close.
+function cmeIdxFutSession(now){ now = now || new Date(); const z = zoned('America/New_York', now), wd = {Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[z.wd];
+  if(wd===6) return {open:false, openMs:0};
+  if(CME_IDX_FULL.has(z.date)) return (wd>=1 && wd<=4 && z.min>=18*60) ? {open:true, openMs:etMs(z.date,18*60)} : {open:false, openMs:0};
+  const early = CME_IDX_EARLY[z.date]||null;
+  if(wd===0){ const open = z.min >= 18*60; return {open, openMs: open ? etMs(z.date,18*60) : 0}; }
+  if(wd===5){ const lim = early||17*60, open = z.min < lim; return {open, openMs: open ? etMs(addDays(z.date,-1),18*60) : 0}; }
+  if(early && z.min >= early && (CME_IDX_NOEVE.has(z.date) || z.min < 18*60)) return {open:false, openMs:0};
+  if(z.min >= 17*60 && z.min < 18*60) return {open:false, openMs:0};
+  return {open:true, openMs: z.min >= 18*60 ? etMs(z.date,18*60) : etMs(addDays(z.date,-1),18*60)}; }
+// live futures display only while the Globex session is open AND the newest tick belongs to this session and is under 15 min old
+function idxFutLive(k, now){ const d = idxData.fut[k]; if(!d || !(d.price>0) || !(d.prev>0) || !d.ts) return false; const ses = cmeIdxFutSession(now); return ses.open && d.ts >= ses.openMs && (now ? +now : Date.now())-d.ts <= 15*60e3; }
 // usable pre-market quote: only while the US is in pre-market (04:00–09:30 ET, trading days) and stamped today ≥ 04:00 ET
 // v64: also after-hours (close → close+4h ET, same day, stamped after the close). After 20:00 ET the session is night/closed → null → regular close.
 // v167: trading halt / suspension. CNBC EventData.is_halted==='Y' (CORS-open, all US listings) = halted; the Cboe book 'status' from the existing worker
@@ -4724,10 +4741,15 @@ async function futPoll(force){ if(futBusy || (!force && Date.now()-futAt < 20e3)
       if(!stale){ if(!d.ts || t >= d.ts || d.src!=='y'){ d.price = p; if(t) d.ts = t; else if(!d.ts) d.ts = Date.now(); d.src = 'c'; } }
       if(!stale || pvOk){ idxData.fut[f.k] = d; ch = true; } });
     if(ch){ idxSave(); renderIdx(); } }catch(e){} finally{ futBusy = false; } }
-setInterval(()=>{ if(!document.hidden) futPoll(); }, 30e3); setTimeout(()=>futPoll(), 0);
+setInterval(()=>{ if(!document.hidden){ futPoll(); idxFutFlipCheck(); } }, 30e3); setTimeout(()=>futPoll(), 0);
+// session flips (Fri 17:00 ET close, daily break, early closes) arrive with no new ticks: re-render and re-spark when the live/closed state changes
+let idxFutState = null;
+function idxFutFlipCheck(now){ const cur = FUT.map(f=>idxFutLive(f.k, now)).join(','); if(idxFutState===null){ idxFutState = cur; return false; } if(cur!==idxFutState){ idxFutState = cur; renderIdx(); idxSpark().catch(e=>console.warn('index sparkline', e.message)); return true; } return false; }
 // v381 (Ori 2026-12-06): the S&P 500 / Nasdaq 100 tiles show the ES / NQ futures (price + change vs the previous settle), never the SPY / QQQ stand-in; "—" until the futures quote has loaded.
-function idxQ(x){ const f = FUT.find(v=>v.k===x.k); if(!f) return idxData.q[x.k]; const d = idxData.fut[x.k];
-  return d && d.price>0 && d.prev>0 ? {last:d.price, prev:d.prev, sym:f.c, etf:false, status:'', ts:d.ts||null, date:'', pre:null, fut:true} : null; }
+function idxQ(x, now){ const f = FUT.find(v=>v.k===x.k); if(!f) return idxData.q[x.k]; const d = idxData.fut[x.k];
+  if(idxFutLive(x.k, now)) return {last:d.price, prev:d.prev, sym:f.c, etf:false, status:'', ts:d.ts||null, date:'', pre:null, fut:true};
+  const cq = idxData.q[x.k];   // futures closed: the cash index's own last close; its prior close stays the PLK_IDX-locked one (never a rolled CNBC previous_day_closing)
+  return cq && cq.last>0 && cq.prev>0 && cq.sym===x.s ? cq : null; }
 function futLine(k){ const f = FUT.find(x=>x.k===k), d = idxData.fut[k]; if(!f || !d || !(d.price>0) || !(d.prev>0)) return '';
   const pc = (d.price/d.prev-1)*100, ss = usSession(), kind = ss==='pre' ? 'pre' : ss==='post' ? 'after' : ss==='night' ? 'night' : '';
   return `<div class="idx-f num ${pc>0?'pos':pc<0?'neg':''}" title="${f.y}${I18n.p("ui-0301"," · מול סטלמנט קודם ")}${fmtLvl(d.prev)}"><span class="xl ${kind?'is-'+kind:''}">${fmtPct(pc)}</span> <small>${f.n} ${fmtLvl(d.price)}</small></div>`; }
@@ -4747,8 +4769,8 @@ async function idxApply(q){
 }
 async function idxSpark(){
   let ch = false;
-  for(const x of IDX){ const f = FUT.find(v=>v.k===x.k), q = f ? {sym:f.c, date:''} : idxData.q[x.k]; if(!q || (!f && !q.date)) continue;
-    const fut = !!f || /^@/.test(q.sym||''), store = f ? idxData.fsp : idxData.sp, sp = store[x.k], open = f ? true : q.status==='REG_MKT';   // v381: futures (index futures, oil) trade almost around the clock: last 24 hours of bars, no 09:30-16:00 filter
+  for(const x of IDX){ const f = FUT.find(v=>v.k===x.k), useFut = f ? idxFutLive(x.k) : false, q = useFut ? {sym:f.c, date:''} : idxData.q[x.k]; if(!q || (!useFut && !q.date)) continue;
+    const fut = useFut || /^@/.test(q.sym||''), store = useFut ? idxData.fsp : idxData.sp, sp = store[x.k], open = useFut ? true : q.status==='REG_MKT';   // v381: futures (index futures, oil) trade almost around the clock: last 24 hours of bars, no 09:30-16:00 filter
     if(sp && sp.sym===q.sym && sp.date===q.date && (fut ? Date.now()-sp.at < ((sp.pts&&sp.pts.length>1) ? 5*60e3 : 60e3) : (!open || Date.now()-sp.at < 5*60e3))) continue;
     let url, st = '';
     if(fut){ const ny = zoned('America/New_York', new Date()).date; url = `https://ts-api.cnbc.com/harmony/app/bars/${encodeURIComponent(q.sym)}/5M/${addDays(ny,-3).replace(/-/g,'')}000000/${addDays(ny,1).replace(/-/g,'')}000000/adjusted/EST5EDT.json`; }
