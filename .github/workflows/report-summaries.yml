@@ -73,8 +73,11 @@ jobs:
             ids=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/report-summaries.yml/runs?created=%3E%3D${day}T00:00:00Z&per_page=50" \
               --jq ".workflow_runs[] | select(.event != \"workflow_dispatch\" and (.id | tostring) != \"$RUN_ID\") | .id")
             for id in $ids; do
+              busy=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs" \
+                --jq '[.jobs[] | select(.name == "build" and (.status == "queued" or .status == "waiting" or .status == "pending" or .status == "in_progress"))] | length')
+              if [ "$busy" != "0" ]; then skip="a pass is already queued or running (run $id)"; break; fi
               n=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs" \
-                --jq '[.jobs[].steps[] | select(.name == "Build summaries" and .conclusion == "success")] | length')
+                --jq '[.jobs[] | (.steps // [])[] | select(.name == "Build summaries" and .conclusion == "success")] | length')
               if [ "$n" != "0" ]; then skip="tonight's pass already ran (run $id)"; break; fi
             done
           fi
