@@ -4759,9 +4759,9 @@ async function idxSpark(){
       store[x.k] = {sym:q.sym, date:q.date, at:Date.now(), pts}; ch = true; }catch(e){ console.warn('index bars', x.s, e.message); } }
   if(ch){ idxSave(); renderIdx(); }
 }
-function sparkSvg(pts, prev, up, W = 58, H = 30){
+function sparkSvg(pts, prev, up, W = 58, H = 30, plain){
   if(!pts || pts.length < 2) return '';
-  return MiniEMA.spark(pts,prev,up,W,H);
+  return MiniEMA.spark(pts,prev,up,W,H,plain);
 }
 $('idxRow').addEventListener('click', e=>{ if(e.target.closest('.idx-arrowbtn')){ idxEditing = !idxEditing; renderIdx(); return; } const del = e.target.closest('[data-idxdel]');
   if(del){ const k = del.dataset.idxdel, i = IDX.findIndex(x=>x.k===k); if(i>=0){ IDX.splice(i,1); delete idxData.q[k]; delete idxData.sp[k]; idxListSave(); idxSave(); renderIdx(); } return; }
@@ -4849,7 +4849,7 @@ function renderIdx(){
     let pts = sp && sp.sym===q.sym && sp.date===q.date ? sp.pts.slice() : null; if(pts && pts.length && !cl) pts.push(q.last);
     const name = q.etf ? `${esc(dn)} <small>· ${esc(x.alt)}</small>` : esc(dn);   // v257 approved: user-added tiles show the ticker only (e.g. XLK), default indices keep their names
     return `<div class="idx${ac}" data-idx="${x.k}" role="button" tabindex="0" title="${esc(q.etf ? dn+I18n.p("ui-0306"," – לפי תעודת הסל ")+x.alt : dn+' ('+x.s+')')}${pr ? I18n.p("ui-0308"," · טרום מסחר לפי ")+esc(pr.src) : ''}">${ar}${xb(x)}${idxEditing?'<span class="idx-grip" aria-hidden="true">\u22EE\u22EE</span>':''}<div class="idx-n"><span class="idx-nt">${name}</span>${extLineHtml(xe, 'idx-e')}</div>`+
-      `<b class="idx-v num">${q.etf ? '$' : ''}${fmtLvl(lvl)}</b><div class="idx-c num ${cls(c)}">${hp ? (up?'+':'')+fmtLvl(c)+' ('+fmtPct(pc)+')' : '—'}</div>${hp ? sparkSvg(pts, q.prev, up) : ''}</div>`; }).join('');
+      `<b class="idx-v num">${q.etf ? '$' : ''}${fmtLvl(lvl)}</b><div class="idx-c num ${cls(c)}">${hp ? (up?'+':'')+fmtLvl(c)+' ('+fmtPct(pc)+')' : '—'}</div>${hp ? sparkSvg(pts, q.prev, up, 58, 30, true) : ''}</div>`; }).join('');   // v382: top tiles draw the plain price line only, no EMA overlay lines (Ori 2026-12-06)
   idxFitNames();
 }
 // v372: a tile name that does not fit its cell shrinks (down to 68%) instead of ending in an ellipsis; measured after every render, on resize and once fonts are ready
