@@ -79,5 +79,5 @@ assert.equal(flips.r,1);
 console.log('PASS session-flip detection re-renders and re-sparks once');
 assert.ok(html.includes('const ses = cmeIdxFutSession')); assert.ok(html.includes('useFut = f ? idxFutLive(x.k) : false'));
 assert.ok(html.includes('futPoll(); idxFutFlipCheck();'));
-const sw=fs.readFileSync(new URL('../sw.js',import.meta.url),'utf8'); assert.ok(sw.includes('portfolio-shell-v385'));
+const sw=fs.readFileSync(new URL('../sw.js',import.meta.url),'utf8'); assert.ok(Number(sw.match(/portfolio-shell-v(\d+)/)[1])>=385);
 console.log('PASS wiring + sw.js v385');

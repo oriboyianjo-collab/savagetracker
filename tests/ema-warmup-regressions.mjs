@@ -126,7 +126,7 @@ fetchLog=[];await WS.workspaceInstrument(stk,'1D','5M','candle');assert.equal(fe
 setCfg([50,0,0,0]);delete T.instCache[ikey];fetchLog=[];await T.instBars(stk,'1D','5M',0,{warm:true});assert.equal(fetchLog.length,1);
 await WS.workspaceInstrument(stk,'1D','5M','candle');assert.equal(fetchLog.length,1,'MiniEMA-on compact warm fetch (150 bars) already covers tools (105): no second fetch');
 // expand handler wiring
-assert.ok(/ct-expand[\s\S]{0,900}workspaceInstrument\(c\.it,c\.range,c\.iv,c\.style\)/.test(html.replace(/\n/g,' ')),'.ct-expand opens through workspaceInstrument');
+assert.ok(/function expandChart[\s\S]{0,900}workspaceInstrument\(c\.it,c\.range,c\.iv,c\.style\)/.test(html.replace(/\n/g,' ')),'expandChart (pill and mini expand chip) opens through workspaceInstrument');
 assert.ok(/open\(s\)\}else if\(typeof toast/.test(html),'snap() fallback kept for portfolio/performance charts');
 const sw=fs.readFileSync(new URL('../sw.js',import.meta.url),'utf8');assert.ok(sw.includes("const CACHE = 'portfolio-shell-v358';"));
 console.log('PASS K Expand & tools: MiniEMA-off compact fetch is upgraded with warm-up, EMA20/MACD defined at first visible bar, warm cache reused, handler wired, SW cache v358');

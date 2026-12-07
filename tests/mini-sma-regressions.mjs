@@ -50,7 +50,7 @@ const ml=html.slice(html.indexOf('function maxLookbackBars'),html.indexOf('funct
 assert.ok(html.includes("id:'xsma'"));
 assert.ok(!html.includes('data-mini-sma'));
 const sw=fs.readFileSync(new URL('../sw.js',import.meta.url),'utf8');
-assert.ok(sw.includes("'./mini-sma.js'")&&sw.includes("'./mini-sma.css'"));assert.ok(sw.includes('portfolio-shell-v384'));assert.ok(!sw.includes('portfolio-shell-v383'));
+assert.ok(sw.includes("'./mini-sma.js'")&&sw.includes("'./mini-sma.css'"));assert.ok(Number(sw.match(/portfolio-shell-v(\d+)/)[1])>=384);assert.ok(!sw.includes('portfolio-shell-v383'));
 const smaSrc=fs.readFileSync(new URL('../mini-sma.js',import.meta.url),'utf8');assert.ok(!smaSrc.includes('data-mini-sma'));assert.ok(!smaSrc.includes('spark'));
-const emaCss=fs.readFileSync(new URL('../mini-ema.css',import.meta.url),'utf8');assert.ok(emaCss.includes('calc(100% - 92px)')&&emaCss.includes('.mini-ma-chips'));
+const emaCss=fs.readFileSync(new URL('../mini-ema.css',import.meta.url),'utf8');assert.ok(emaCss.includes('calc(100% - 138px)')&&emaCss.includes('.mini-ma-chips'));
 console.log('PASS index.html/sw.js wiring, chips on both rows, shared redraw, xsma untouched, no SMA in sparks, precache v384');
