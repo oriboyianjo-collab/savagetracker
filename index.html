@@ -4732,6 +4732,7 @@ if(!idxData.q) idxData.q = {}; if(!idxData.sp) idxData.sp = {};
 // Live ticks from the Yahoo streamer when it sends them; CNBC (@SP.1 / @ND.1, CORS-open, may be delayed) polled as the fallback / settle source.
 const FUT = [{k:'spx', y:'ES=F', c:'@SP.1', n:'ES'}, {k:'ndx', y:'NQ=F', c:'@ND.1', n:'NQ'}];
 if(!idxData.fut) idxData.fut = {}; if(!idxData.fsp) idxData.fsp = {};
+idxPurgeBad();   // v390: saved SPY/QQQ pairs on the futures tiles are removed at load
 let futAt = 0, futBusy = false;
 async function futPoll(force){ if(futBusy || (!force && Date.now()-futAt < 20e3)) return; futBusy = true; futAt = Date.now();
   try{ const url = 'https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols='+encodeURIComponent(FUT.map(f=>f.c).join('|'))+'&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json&events=1';
@@ -4762,10 +4763,14 @@ function futLine(k, now){ const f = FUT.find(x=>x.k===k), d = idxData.fut[k]; if
   return `<div class="idx-f num ${pc>0?'pos':pc<0?'neg':''}" title="${f.y}${I18n.p("ui-0301"," · מול סטלמנט קודם ")}${fmtLvl(d.prev)}"><span class="xl ${kind?'is-'+kind:''}">${fmtPct(pc)}</span> <small>${f.n} ${fmtLvl(d.price)}</small></div>`; }
 function idxSave(){ try{ localStorage.setItem(IDX_KEY, JSON.stringify(idxData)); }catch(e){} }
 const fmtLvl = v=>v==null ? '—' : v.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2});
+// v390: drop saved SPY/QQQ (or any non-index) pairs for the futures tiles; the tile shows the futures fallback until the cash pair arrives
+function idxPurgeBad(){ let ch = false; for(const f of FUT){ const x = IDX.find(v=>v.k===f.k), o = idxData.q[f.k]; if(x && o && (o.etf===true || o.sym!==x.s)){ delete idxData.q[f.k]; delete idxData.sp[f.k]; ch = true; } } return ch; }
 async function idxApply(q){
+  idxPurgeBad();
   const miss = IDX.filter(x=>!(q[x.s] && q[x.s].price!=null && q[x.s].prev));
   // v50: indices have no pre-market quote – during US pre-market the ETF's (SPY/QQQ) pre % vs its prior close is the proxy
-  const need = miss;   // v188: the SPY/QQQ pre/after stand-in is gone – the futures line (ES=F / NQ=F) shows the extended move
+  const need = miss.filter(x=>!FUT.some(f=>f.k===x.k));   // v390: the S&P 500 / Nasdaq 100 tiles never fetch or store the SPY/QQQ stand-in as the index close (a slow alt reply used to overwrite the cash pair)
+  // v188: the SPY/QQQ pre/after stand-in is gone – the futures line (ES=F / NQ=F) shows the extended move
   let alt = {}; const alts = need.map(x=>x.alt).filter(Boolean); if(alts.length){ try{ alt = await cnbcQuotes(alts); }catch(e){} }
   IDX.forEach(x=>{ const a = q[x.s], b = x.alt ? alt[x.alt] : null, u = a && a.price!=null && a.prev ? a : b && b.price!=null && b.prev ? b : null;
     if(!u){ if(a && a.price!=null){ const o = idxData.q[x.k]; idxData.q[x.k] = {last:a.price, prev:(o && o.sym===x.s && o.prev>0) ? o.prev : null, sym:x.s, etf:false, status:a.status||'', ts:a.ts||null, date:a.date||'', pre:null}; yMergeIdx(x.k); } return; }   // v343: price without a prior close -> keep the tile, change shows "—" (no vanishing card)
