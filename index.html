@@ -6484,7 +6484,7 @@ I18n.bind(()=>{ if($('isAbout')) renderAbout(); });
 function detHtml(){ return `<div class="det" id="isDet"><button class="det-t" data-det aria-expanded="${detOpen}${I18n.p("ui-0626","\"><span>📊 פרטים</span><i aria-hidden=\"true\">")}${detOpen?'▴':'▾'}</i></button><div class="det-g" id="isDetG"${detOpen?'':' hidden'}></div></div>`; }
 function detFmtN(v, d){ return v==null || !isFinite(v) ? DET_DASH : v.toLocaleString('en-US', {minimumFractionDigits:d, maximumFractionDigits:d}); }
 function detFmtBig(v){ if(v==null || !isFinite(v) || v<=0) return DET_DASH; const [d,u] = v>=1e12 ? [1e12,'T'] : v>=1e9 ? [1e9,'B'] : v>=1e6 ? [1e6,'M'] : v>=1e3 ? [1e3,'K'] : [1,'']; const x = v/d; return (x>=100 ? x.toFixed(0) : x>=10 ? x.toFixed(1) : x.toFixed(2)) + u; }
-function detFmtDate(v){ const m = String(v||'').match(/^(\d{2})\/(\d{2})\/(\d{4})$/); return m ? `${m[2]}.${m[1]}.${m[3]}` : DET_DASH; }
+function detFmtDate(v){ const m = String(v||'').trim().match(/^(\d{2})\/(\d{2})\/(\d{4})(?:\s*\(est\))?$/i); return m ? `${m[2]}.${m[1]}.${m[3]}` : DET_DASH; }
 
 // ---- v112: הון עצמי למניה (BVPS) / מכפיל הון (P/B, live) / Free Float / ווליום / בטא – cells of the 'פרטים' grid, each with ⓘ + as-of ----
 // fundamentals.json (same origin) is written daily by the GitHub Action scripts/fetch-fundamentals.cjs from PUBLIC data only (SEC EDGAR 10-Q/10-K equity + cover-page shares incl. multi-class,
