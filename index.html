@@ -4748,14 +4748,17 @@ async function futPoll(force){ if(futBusy || (!force && Date.now()-futAt < 20e3)
 setInterval(()=>{ if(!document.hidden){ futPoll(); idxFutFlipCheck(); } }, 30e3); setTimeout(()=>futPoll(), 0);
 // session flips (Fri 17:00 ET close, daily break, early closes) arrive with no new ticks: re-render and re-spark when the live/closed state changes
 let idxFutState = null;
-function idxFutFlipCheck(now){ const cur = FUT.map(f=>idxFutLive(f.k, now)).join(','); if(idxFutState===null){ idxFutState = cur; return false; } if(cur!==idxFutState){ idxFutState = cur; renderIdx(); idxSpark().catch(e=>console.warn('index sparkline', e.message)); return true; } return false; }
+function idxFutFlipCheck(now){ const cur = FUT.map(f=>idxFutLive(f.k, now)).join(',')+'|'+(usSession(now)==='reg'); if(idxFutState===null){ idxFutState = cur; return false; } if(cur!==idxFutState){ idxFutState = cur; renderIdx(); idxSpark().catch(e=>console.warn('index sparkline', e.message)); return true; } return false; }
 // v381 (Ori 2026-12-06): the S&P 500 / Nasdaq 100 tiles show the ES / NQ futures (price + change vs the previous settle), never the SPY / QQQ stand-in; "—" until the futures quote has loaded.
+function idxCashOk(x){ const cq = idxData.q[x.k]; return !!(cq && cq.last>0 && cq.prev>0 && cq.sym===x.s); }
 function idxQ(x, now){ const f = FUT.find(v=>v.k===x.k); if(!f) return idxData.q[x.k]; const d = idxData.fut[x.k];
-  if(idxFutLive(x.k, now)) return {last:d.price, prev:d.prev, sym:f.c, etf:false, status:'', ts:d.ts||null, date:'', pre:null, fut:true};
-  const cq = idxData.q[x.k];   // futures closed: the cash index's own last close; its prior close stays the PLK_IDX-locked one (never a rolled CNBC previous_day_closing)
-  return cq && cq.last>0 && cq.prev>0 && cq.sym===x.s ? cq : null; }
-function futLine(k){ const f = FUT.find(x=>x.k===k), d = idxData.fut[k]; if(!f || !d || !(d.price>0) || !(d.prev>0)) return '';
-  const pc = (d.price/d.prev-1)*100, ss = usSession(), kind = ss==='pre' ? 'pre' : ss==='post' ? 'after' : ss==='night' ? 'night' : '';
+  const cq = idxData.q[x.k];   // v389 (Ori 2026-12-07): the cash index wins whenever it is usable (futures live or not, regular hours too); its prior close stays the PLK_IDX-locked one
+  if(cq && cq.last>0 && cq.prev>0 && cq.sym===x.s) return cq;
+  if(idxFutLive(x.k, now)) return {last:d.price, prev:d.prev, sym:f.c, etf:false, status:'', ts:d.ts||null, date:'', pre:null, fut:true};   // no cash quote yet: futures as before
+  return null; }
+function futSessKind(now){ const ss = usSession(now); if(ss==='pre') return 'pre'; if(ss==='post') return 'after'; if(ss==='night') return 'night'; if(cmeIdxFutSession(now).open) return 'night'; return ''; }   // v389: Sun 18:00-20:00 ET and holiday eves count as the night session
+function futLine(k, now){ const f = FUT.find(x=>x.k===k), d = idxData.fut[k]; if(!f || !d || !(d.price>0) || !(d.prev>0)) return '';
+  const pc = (d.price/d.prev-1)*100, kind = futSessKind(now);
   return `<div class="idx-f num ${pc>0?'pos':pc<0?'neg':''}" title="${f.y}${I18n.p("ui-0301"," · מול סטלמנט קודם ")}${fmtLvl(d.prev)}"><span class="xl ${kind?'is-'+kind:''}">${fmtPct(pc)}</span> <small>${f.n} ${fmtLvl(d.price)}</small></div>`; }
 function idxSave(){ try{ localStorage.setItem(IDX_KEY, JSON.stringify(idxData)); }catch(e){} }
 const fmtLvl = v=>v==null ? '—' : v.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2});
@@ -4773,7 +4776,7 @@ async function idxApply(q){
 }
 async function idxSpark(){
   let ch = false;
-  for(const x of IDX){ const f = FUT.find(v=>v.k===x.k), useFut = f ? idxFutLive(x.k) : false, q = useFut ? {sym:f.c, date:''} : idxData.q[x.k]; if(!q || (!useFut && !q.date)) continue;
+  for(const x of IDX){ const f = FUT.find(v=>v.k===x.k), useFut = f ? idxFutLive(x.k) && (usSession()!=='reg' || !idxCashOk(x)) : false, q = useFut ? {sym:f.c, date:''} : idxData.q[x.k]; if(!q || (!useFut && !q.date)) continue;
     const fut = useFut || /^@/.test(q.sym||''), store = useFut ? idxData.fsp : idxData.sp, sp = store[x.k], open = useFut ? true : q.status==='REG_MKT';   // v381: futures (index futures, oil) trade almost around the clock: last 24 hours of bars, no 09:30-16:00 filter
     if(sp && sp.sym===q.sym && sp.date===q.date && (fut ? Date.now()-sp.at < ((sp.pts&&sp.pts.length>1) ? 5*60e3 : 60e3) : (!open || Date.now()-sp.at < 5*60e3))) continue;
     let url, st = '';
@@ -4867,15 +4870,16 @@ function renderIdx(){
   const xb = x=>idxEditing ? `<button type="button" class="idx-x" data-idxdel="${x.k}${I18n.p("ui-0304","\" aria-label=\"הסרת ")}${esc(idxDisplayName(x))}">✕</button>` : '';
   const list = IDX.slice().reverse();   // v259: the row scrolls LTR starting at the left (Nasdaq + arrow) end, so render the saved array reversed - Nasdaq stays leftmost with the arrow, S&P to its right, pushed adds land on the right end
   const ai = (()=>{ const n = list.findIndex(x=>x.k==='ndx'); return n>=0 ? n : 0; })();   // v258 fix: keep the arrow toggle merged with the Nasdaq tile by identity - keying it to the array end parked it on the leftmost tile, which sits off-screen at the initial scroll position once a third tile is saved
-  M(row).h = list.map((x,i)=>{ const ar = i===ai ? `<button type="button" class="idx-arrowbtn${idxEditing?' on':''}" aria-pressed="${idxEditing}${I18n.p("ui-0305","\" aria-label=\"עריכת האריחים\" title=\"עריכת האריחים\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 5l7 7-7 7\"/></svg></button>")}` : ''; const ac = ar ? ' with-arrow' : ''; const q = idxQ(x); const dn = x.k.indexOf('sec:')===0 && x.sym ? idxTileName(x) : idxDisplayName(x); if(!q) return `<div class="idx${ac}" data-idx="${x.k}">${ar}${xb(x)}<div class="idx-n">${esc(dn)}</div><b class="idx-v num">—</b><div class="idx-c num"></div></div>`;
-    const pr = preOf(q), sp = q.fut ? idxData.fsp[x.k] : idxData.sp[x.k], cl = !pr && q.status && q.status!=='REG_MKT';
+  M(row).h = list.map((x,i)=>{ const ar = i===ai ? `<button type="button" class="idx-arrowbtn${idxEditing?' on':''}" aria-pressed="${idxEditing}${I18n.p("ui-0305","\" aria-label=\"עריכת האריחים\" title=\"עריכת האריחים\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 5l7 7-7 7\"/></svg></button>")}` : ''; const ac = ar ? ' with-arrow' : ''; const q = idxQ(x); const futLive = idxFutLive(x.k), sessionLine = !!q && !q.fut && futLive && usSession()!=='reg'; const dn = x.k.indexOf('sec:')===0 && x.sym ? idxTileName(x) : idxDisplayName(x); if(!q) return `<div class="idx${ac}" data-idx="${x.k}">${ar}${xb(x)}<div class="idx-n">${esc(dn)}</div><b class="idx-v num">—</b><div class="idx-c num"></div></div>`;
+    const pr = preOf(q), sp = q.fut || sessionLine ? idxData.fsp[x.k] : idxData.sp[x.k], cl = !pr && q.status && q.status!=='REG_MKT';
     // pre-market: implied level = last close × (1 + ETF pre %), change vs that close (badge 'pre'); otherwise the regular session move
     const lvl = q.last, hp = q.prev > 0, c = hp ? lvl - q.prev : null, pc = hp ? c/q.prev*100 : null, up = hp ? c >= 0 : true;   // v343: prev null -> "—"   // v65: regular session level/change; extended move on its own line
     const xe = pr ? (()=>{ const xl = q.etf ? pr.price : q.last*(1+pr.pct/100); return {kind:pr.kind, price:xl, chg:xl-q.last, pct:pr.pct}; })() : null;
     let pts = sp && sp.sym===q.sym && sp.date===q.date ? sp.pts.slice() : null; if(pts && pts.length && !cl) pts.push(q.last);
+    let sPrev = q.prev, sUp = up; if(sessionLine){ const fd = idxData.fut[x.k], ff = FUT.find(v=>v.k===x.k); pts = sp && ff && sp.sym===ff.c && sp.pts ? sp.pts.slice() : null; if(pts && pts.length) pts.push(fd.price); sPrev = fd.prev; sUp = fd.price >= fd.prev; }   // v389: session line -> the 24h futures spark, colored by futures vs settle
     const name = q.etf ? `${esc(dn)} <small>· ${esc(x.alt)}</small>` : esc(dn);   // v257 approved: user-added tiles show the ticker only (e.g. XLK), default indices keep their names
     return `<div class="idx${ac}" data-idx="${x.k}" role="button" tabindex="0" title="${esc(q.etf ? dn+I18n.p("ui-0306"," – לפי תעודת הסל ")+x.alt : dn+' ('+x.s+')')}${pr ? I18n.p("ui-0308"," · טרום מסחר לפי ")+esc(pr.src) : ''}">${ar}${xb(x)}${idxEditing?'<span class="idx-grip" aria-hidden="true">\u22EE\u22EE</span>':''}<div class="idx-n"><span class="idx-nt">${name}</span>${extLineHtml(xe, 'idx-e')}</div>`+
-      `<b class="idx-v num">${q.etf ? '$' : ''}${fmtLvl(lvl)}</b><div class="idx-c num ${cls(c)}">${hp ? (up?'+':'')+fmtLvl(c)+' ('+fmtPct(pc)+')' : '—'}</div>${hp ? sparkSvg(pts, q.prev, up, 58, 30, true) : ''}</div>`; }).join('');   // v382: top tiles draw the plain price line only, no EMA overlay lines (Ori 2026-12-06)
+      `<b class="idx-v num">${q.etf ? '$' : ''}${fmtLvl(lvl)}</b><div class="idx-c num ${cls(c)}">${hp ? (up?'+':'')+fmtLvl(c)+' ('+fmtPct(pc)+')' : '—'}</div>${hp ? sparkSvg(pts, sPrev, sUp, 58, 30, true) : ''}${sessionLine ? futLine(x.k) : ''}</div>`; }).join('');   // v382: top tiles draw the plain price line only, no EMA overlay lines (Ori 2026-12-06)
   idxFitNames();
 }
 // v372: a tile name that does not fit its cell shrinks (down to 68%) instead of ending in an ellipsis; measured after every render, on resize and once fonts are ready

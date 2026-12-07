@@ -6,11 +6,15 @@ const src=[
  cut('function zoned(tz, now){','min:(+p.hour%24)*60 + +p.minute};\n}'),
  cut('const CME_IDX_FULL','15*60e3; }'),
  cut("const FUT = [{k:'spx'",';'),
- cut('function idxQ(x, now){','? cq : null; }'),
+ cut('const US_HOLIDAYS',"']);"),cut('const US_EARLY',"']);"),
+ cut('function usSession(now){',"'post' : 'closed';\n}"),
+ cut('function futSessKind(now){','return \'\'; }'),
+ cut('function idxCashOk(x){','}'),
+ cut('function idxQ(x, now){','return null; }'),
 ].join('\n');
 const sandbox={idxData:{q:{},fut:{}},tzFmt:{},Intl,Date,console};
 vm.runInNewContext(src,sandbox);
-const {cmeIdxFutSession,idxFutLive,idxQ}=sandbox;
+const {cmeIdxFutSession,idxFutLive,idxQ,usSession,futSessKind}=sandbox;
 const ET=(s,off)=>new Date(s+(off||'-05:00'));   // EST for the winter dates; pass '-04:00' for EDT dates
 const O=t=>cmeIdxFutSession(ET(t)).open;
 assert.equal(O('2026-12-04T16:59:00'),true);   // Fri 16:59 futures
@@ -58,8 +62,12 @@ const cash={last:7297.07,prev:7405.98,sym:'.SPX',etf:false,status:'',ts:null,dat
 sandbox.idxData.q.spx=cash; sandbox.idxData.q.xlf={last:52,prev:51,sym:'XLF'};
 let q=idxQ({k:'spx',s:'.SPX'},ET('2026-12-04T17:00:00'));          // closed -> the stored cash close pair (PLK-locked prev)
 assert.equal(q,cash);
-q=idxQ({k:'spx',s:'.SPX'},ET('2026-12-08T12:00:00'));              // open + fresh -> v381 futures object
+q=idxQ({k:'spx',s:'.SPX'},ET('2026-12-08T12:00:00'));              // v389: open + fresh futures AND a usable cash quote -> the cash pair wins
+assert.equal(q,cash);
+const cashSave=sandbox.idxData.q.spx; delete sandbox.idxData.q.spx;
+q=idxQ({k:'spx',s:'.SPX'},ET('2026-12-08T12:00:00'));              // no cash yet + futures live -> futures fallback
 assert.equal(q.fut,true); assert.equal(q.last,7300);
+sandbox.idxData.q.spx=cashSave;
 delete sandbox.idxData.q.spx;
 assert.equal(idxQ({k:'spx',s:'.SPX'},ET('2026-12-04T17:00:00')),null);   // closed, no cash pair -> "—"
 sandbox.idxData.q.spx=Object.assign({},cash,{sym:'SPY'});          // an ETF stand-in is never the "index close"
@@ -69,7 +77,7 @@ console.log('PASS idxQ: futures-live vs cash-close vs dash fallback, ETF stand-i
 // session-flip re-render: Fri 16:59 -> 17:00 with an unchanged ts must be detected
 const flipSrc=html.slice(html.indexOf('let idxFutState'), html.indexOf("return true; } return false; }")+"return true; } return false; }".length);
 let flips={r:0,s:0};
-const sb2={idxData:{q:{},fut:{spx:{price:7300,prev:7290,ts:ET('2026-12-04T16:59:00').getTime()},ndx:{price:26900,prev:26800,ts:ET('2026-12-04T16:59:00').getTime()}}},FUT:[{k:'spx'},{k:'ndx'}],idxFutLive:sandbox.idxFutLive,renderIdx(){flips.r++},idxSpark(){flips.s++;return Promise.resolve();},console};
+const sb2={usSession:sandbox.usSession,idxData:{q:{},fut:{spx:{price:7300,prev:7290,ts:ET('2026-12-04T16:59:00').getTime()},ndx:{price:26900,prev:26800,ts:ET('2026-12-04T16:59:00').getTime()}}},FUT:[{k:'spx'},{k:'ndx'}],idxFutLive:sandbox.idxFutLive,renderIdx(){flips.r++},idxSpark(){flips.s++;return Promise.resolve();},console};
 vm.runInNewContext(flipSrc,sb2);
 assert.equal(sb2.idxFutFlipCheck(ET('2026-12-04T16:59:00')),false);  // init, live
 assert.equal(sb2.idxFutFlipCheck(ET('2026-12-04T17:00:00')),true);   // flip to closed detected
@@ -77,7 +85,72 @@ assert.equal(flips.r,1); assert.equal(flips.s,1);                    // renderId
 assert.equal(sb2.idxFutFlipCheck(ET('2026-12-04T17:00:30')),false);  // steady state: no repeat
 assert.equal(flips.r,1);
 console.log('PASS session-flip detection re-renders and re-sparks once');
-assert.ok(html.includes('const ses = cmeIdxFutSession')); assert.ok(html.includes('useFut = f ? idxFutLive(x.k) : false'));
+assert.ok(html.includes('const ses = cmeIdxFutSession')); assert.ok(html.includes("useFut = f ? idxFutLive(x.k) && (usSession()!=='reg' || !idxCashOk(x)) : false"));
 assert.ok(html.includes('futPoll(); idxFutFlipCheck();'));
 const sw=fs.readFileSync(new URL('../sw.js',import.meta.url),'utf8'); assert.ok(Number(sw.match(/portfolio-shell-v(\d+)/)[1])>=385);
 console.log('PASS wiring + sw.js v385');
+
+// ---- v389 Change D: cash close + session line ----
+assert.equal(futSessKind(ET('2026-12-07T05:16:00')),'pre');
+assert.equal(futSessKind(ET('2026-12-07T18:30:00')),'after');      // Mon 18:30 ET: after-hours cash window
+assert.equal(futSessKind(ET('2026-12-06T18:30:00')),'night');      // Sun evening: cash clock says closed, Globex open -> night
+assert.equal(futSessKind(ET('2026-12-04T17:30:00')),'after');      // kind only; the line itself needs live futures (tested in renderIdx below)
+console.log('PASS futSessKind: pre, after, Sunday evening night');
+
+// renderIdx with the real function: cash main number, session line, spark source
+const rsrc=html.slice(html.indexOf('function renderIdx(){'),html.indexOf('// v372: a tile name that does not fit'));
+function mkRender(nowIso,data){
+  const Real=Date, fixed=new Real(nowIso).getTime();
+  class FD extends Real{constructor(...a){ if(a.length) super(...a); else super(fixed); } static now(){return fixed;}}
+  const sparks=[]; const out={html:''};
+  const fsrc=[cut('function addDays(ds, n){','}'),cut('function zoned(tz, now){','min:(+p.hour%24)*60 + +p.minute};\n}'),cut('const US_HOLIDAYS',"']);"),cut('const US_EARLY',"']);"),cut('const CME_IDX_FULL','15*60e3; }'),cut("const FUT = [{k:'spx'",';'),
+   cut('function usSession(now){',"'post' : 'closed';\n}"),cut('function futSessKind(now){','return \'\'; }'),cut('function idxCashOk(x){','}'),cut('function idxQ(x, now){','return null; }'),cut('function futLine(k, now){',"</div>`; }"),rsrc].join('\n');
+  const sb={Date:FD,Intl,console,idxData:data,tzFmt:{},idxDrag:null,idxEditing:false,
+   IDX:[{k:'spx',s:'.SPX',n:'S&P 500'},{k:'ndx',s:'.NDX',n:'Nasdaq 100'}],
+   $:id=>({hidden:false,addEventListener(){}}),M:el=>({set h(v){out.html=v;}}),
+   idxDisplayName:x=>x.n,idxTileName:x=>x.n,esc:v=>String(v),I18n:{p:(k,t)=>t},preOf:()=>null,extLineHtml:()=>'',
+   fmtLvl:v=>v==null?'—':v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),
+   fmtPct:v=>(v>0?'+':'')+v.toFixed(2)+'%',cls:v=>v>0?'pos':v<0?'neg':'',
+   sparkSvg:(pts,prev,up)=>{sparks.push({pts,prev,up});return '<svg class="spark"></svg>';},idxFitNames(){}};
+  vm.runInNewContext(fsrc+';this.renderIdx=renderIdx',sb);
+  sb.renderIdx(); return {html:out.html,sparks};
+}
+const T=(ts)=>new Date(ts).getTime();
+function dat(nowIso,futTsIso){ const t=new Date(futTsIso).getTime(); return {q:{spx:{last:7297.07,prev:7405.98,sym:'.SPX',etf:false,status:'',date:'2026-12-04'},ndx:{last:26895.39,prev:27611.00,sym:'.NDX',etf:false,status:'',date:'2026-12-04'}},
+  fut:{spx:{price:7300.75,prev:7305.00,ts:t},ndx:{price:26814.25,prev:26938.25,ts:t}},sp:{spx:{sym:'.SPX',date:'2026-12-07',pts:[1,2,3]}},fsp:{spx:{sym:'@SP.1',date:'',pts:[7290,7295]},ndx:{sym:'@ND.1',date:'',pts:[26800,26810]}}}; }
+// Mon 05:16 ET: cash close main number, session line with pre pill, futures spark vs settle
+let r=mkRender('2026-12-07T05:16:00-05:00',dat(0,'2026-12-07T05:15:00-05:00'));
+assert.ok(r.html.includes('<b class="idx-v num">26,895.39</b>')&&r.html.includes('<b class="idx-v num">7,297.07</b>'));
+assert.ok(r.html.includes('-108.91 (-1.47%)'));
+assert.equal((r.html.match(/class="idx-f num/g)||[]).length,2);
+assert.ok(r.html.includes('<span class="xl is-pre">-0.46%</span> <small>NQ 26,814.25</small>'));
+assert.ok(r.html.includes('<span class="xl is-pre">-0.06%</span> <small>ES 7,300.75</small>'));
+assert.deepEqual(r.sparks.map(x=>x.prev),[26938.25,7305]);          // ndx first (rendered reversed), prev = futures settle
+assert.deepEqual(r.sparks.map(x=>x.up),[false,false]);              // colored by futures vs settle
+assert.deepEqual(r.sparks[0].pts,[26800,26810,26814.25]);
+console.log('PASS Mon 05:16 ET: cash close + change vs locked prior close, pre session line with futures % and price, 24h futures spark vs settle');
+// no cash yet + futures live -> futures main number, no second line
+let d2=dat(0,'2026-12-07T05:15:00-05:00'); d2.q={}; r=mkRender('2026-12-07T05:16:00-05:00',d2);
+assert.ok(r.html.includes('<b class="idx-v num">26,814.25</b>')); assert.ok(!r.html.includes('idx-f'));
+console.log('PASS no cash quote yet: futures fallback, no session line');
+// Mon 12:00 ET regular hours: live cash, no session line, same-day cash bars
+let d3=dat(0,'2026-12-07T11:59:00-05:00'); d3.q.spx.date='2026-12-07'; r=mkRender('2026-12-07T12:00:00-05:00',d3);
+assert.ok(!r.html.includes('idx-f')); assert.ok(r.html.includes('<b class="idx-v num">7,297.07</b>'));
+assert.deepEqual(r.sparks[1].pts,[1,2,3,7297.07]);               // spx = idxData.sp cash bars + live last
+console.log('PASS regular hours: live cash, no session line, cash session spark');
+// Fri 17:00 ET closed: cash close only
+r=mkRender('2026-12-04T17:30:00-05:00',dat(0,'2026-12-04T16:59:00-05:00'));
+assert.ok(!r.html.includes('idx-f')); assert.ok(r.html.includes('<b class="idx-v num">26,895.39</b>'));
+// CME daily break Mon 17:30 ET: no line
+r=mkRender('2026-12-07T17:30:00-05:00',dat(0,'2026-12-07T16:59:00-05:00')); assert.ok(!r.html.includes('idx-f'));
+console.log('PASS futures closed (Fri close, daily break): cash close only, no session line');
+// Mon 18:30 ET: after pill; Sun 18:30 ET: night pill
+r=mkRender('2026-12-07T18:30:00-05:00',dat(0,'2026-12-07T18:29:00-05:00')); assert.ok(r.html.includes('xl is-after'));
+r=mkRender('2026-12-06T18:30:00-05:00',dat(0,'2026-12-06T18:29:00-05:00')); assert.ok(r.html.includes('xl is-night'));
+console.log('PASS Mon 18:30 ET after pill, Sun 18:30 ET night pill');
+// wiring
+assert.ok(html.includes("sessionLine ? futLine(x.k) : ''"));
+assert.ok(html.includes("usSession(now)==='reg'"));
+assert.ok(!html.includes('Object.assign(window,{renderIdx'));
+assert.ok(Number(sw.match(/portfolio-shell-v(\d+)/)[1])>=389);
+console.log('PASS wiring + sw.js v389');
