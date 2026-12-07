@@ -46,7 +46,9 @@ function createChart(el,o){
     if(!isFinite(lo)){lo=0;hi=1;}if(hi===lo){hi=lo+1;}
     group.forEach(x=>{const f=x.o&&x.o.autoscaleInfoProvider;if(typeof f==='function'){try{const base=()=>({priceRange:{minValue:lo,maxValue:hi}});const info=f(base);if(info&&info.priceRange&&Number.isFinite(info.priceRange.minValue)&&Number.isFinite(info.priceRange.maxValue)){lo=info.priceRange.minValue;hi=info.priceRange.maxValue;}}catch(e){}}});
     if(hi===lo)hi=lo+1;
+    const ex=scaleExt[s.scaleId];if(ex){if(ex.hi>hi)hi=ex.hi;if(ex.lo<lo)lo=ex.lo;}   /* v391: main-scale extension so the axis has a label at/above the data max and at/below the data min */
     return {lo,hi};}
+  let scaleExt={};
   const x_hist=s=>s.kind==='hist';
   function yOf(s,v){const sc=s._sc||(s._sc=scaleOf(s));const h=plotH();const m=s.margins||{top:.1,bottom:.08};const top=h*m.top,bot=h*(1-m.bottom);return bot-(v-sc.lo)/(sc.hi-sc.lo)*(bot-top);}
   function pOfY(s,y){const sc=s._sc||(s._sc=scaleOf(s));const h=plotH();const m=s.margins||{top:.1,bottom:.08};const top=h*m.top,bot=h*(1-m.bottom);return sc.lo+(bot-y)/(bot-top)*(sc.hi-sc.lo);}
@@ -54,16 +56,32 @@ function createChart(el,o){
   function lastVal(s){for(let k=s.data.length-1;k>=0;k--){const d=s.data[k];if(hasV(s.kind,d))return d.value!==undefined?d.value:d.close;}return null;}
   function draw(){if(destroyed||!W||!range)return;const d=DPR();cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
     ctx.fillStyle=opt.bg;ctx.fillRect(0,0,W,H);ctx.font=opt.fs+'px '+opt.font;
-    series.forEach(s=>s._sc=null);
+    scaleExt={};series.forEach(s=>s._sc=null);
     const main=series.find(s=>s.scaleId==='right')||series[0];
     const fmtM=fmtFor(main);
-    if(opt.priceVisible&&main){const sc0=scaleOf(main);const wv=Math.max(ctx.measureText(fmtM(sc0.hi)).width,ctx.measureText(fmtM(sc0.lo)).width)+16;const nw=Math.ceil(Math.max(opt.minW,wv));if(nw!==PWv){PWv=nw;series.forEach(s=>s._sc=null);}}
+    let axTop=null,axBot=null;   // lowest/highest drawn tick values, used for the price-axis width
+    if(main){const ph0=plotH();
+      for(let pass=0;pass<3;pass++){
+        const e0=scaleExt[main.scaleId];delete scaleExt[main.scaleId];main._sc=null;const raw=scaleOf(main);if(e0)scaleExt[main.scaleId]=e0;main._sc=null;
+        const vTop=pOfY(main,0),vBot=pOfY(main,ph0);const st=niceStep(vTop-vBot,Math.max(ph0/52,2));
+        let tH=null,tL=null;
+        for(let v=Math.ceil(vBot/st)*st;v<=vTop+st*1e-9;v+=st){const y=yOf(main,v);if(y<7||y>ph0-7)continue;if(tL===null)tL=v;tH=v;}
+        axTop=tH;axBot=tL;
+        if(main.scaleId!=='right')break;
+        let ch=false;const ex=scaleExt.right||{lo:-Infinity,hi:Infinity};const nx={lo:Infinity,hi:-Infinity};
+        if(tH===null||tH<raw.hi-st*1e-9){nx.hi=Math.ceil(raw.hi/st-1e-9)*st;ch=true;}
+        if(tL===null||tL>raw.lo+st*1e-9){nx.lo=Math.floor(raw.lo/st+1e-9)*st;ch=true;}
+        if(!ch)break;
+        const cur=scaleExt.right||{lo:Infinity,hi:-Infinity};scaleExt.right={lo:Math.min(cur.lo,nx.lo),hi:Math.max(cur.hi,nx.hi)};
+        series.forEach(s=>s._sc=null);
+      }}
+    if(opt.priceVisible&&main){const sc0=scaleOf(main);const wv=Math.max(ctx.measureText(fmtM(sc0.hi)).width,ctx.measureText(fmtM(sc0.lo)).width,axTop===null?0:ctx.measureText(fmtM(axTop)).width,axBot===null?0:ctx.measureText(fmtM(axBot)).width)+16;const nw=Math.ceil(Math.max(opt.minW,wv));if(nw!==PWv){PWv=nw;series.forEach(s=>s._sc=null);}}
     const pw=plotW(),ph=plotH();
     if(opt.border){ctx.strokeStyle=opt.grid;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,ph+.5);ctx.lineTo(W,ph+.5);ctx.stroke();}
     if(opt.pBorder&&opt.priceVisible){ctx.strokeStyle=opt.grid;ctx.beginPath();ctx.moveTo(pw+.5,0);ctx.lineTo(pw+.5,ph);ctx.stroke();}
     // grid + price axis
-    if(main){const sc=scaleOf(main);const st=niceStep(sc.hi-sc.lo,Math.max(ph/52,2));ctx.textAlign='right';ctx.textBaseline='middle';
-      for(let v=Math.ceil(sc.lo/st)*st;v<=sc.hi;v+=st){const y=Math.round(yOf(main,v))+.5;if(y<4||y>ph-4)continue;if(opt.gridH){ctx.strokeStyle=opt.grid;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(pw,y);ctx.stroke();}
+    if(main){const vTop=pOfY(main,0),vBot=pOfY(main,ph);const st=niceStep(vTop-vBot,Math.max(ph/52,2));ctx.textAlign='right';ctx.textBaseline='middle';
+      for(let v=Math.ceil(vBot/st)*st;v<=vTop+st*1e-9;v+=st){const y=Math.round(yOf(main,v))+.5;if(y<7||y>ph-7)continue;if(opt.gridH){ctx.strokeStyle=opt.grid;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(pw,y);ctx.stroke();}
         if(opt.priceVisible){ctx.fillStyle=opt.text;ctx.fillText(fmtM(v),W-8,y);}}}
     // time axis
     if(times.length){ctx.fillStyle=opt.text;ctx.textAlign='center';ctx.textBaseline='middle';const every=Math.max(1,Math.ceil(90/bw()));let last=-1e9;
