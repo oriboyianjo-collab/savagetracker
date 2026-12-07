@@ -2349,7 +2349,9 @@ function regHoldOf(q, sym, now){ if(!q || !q.pre || !q.pre.ts || !(q.pre.price >
   const y = sym && yLast[String(sym).toUpperCase()]; if(y && y.kind==='reg' && y.ts >= o) return null;
   return Object.assign({kind: p.kind || 'pre'}, p); }
 // v374: a poll that replaces a whole quote object must not wipe a newer extended print (CNBC has none at night, lags at pre, only POST_MKT_PREV): newest-wins by ts
-function keepPre(old, q, sym){ try{ if(!old || old===q || !old.pre || !q || !(q.price > 0)) return; const o = old.pre; if(q.pre && q.pre.ts >= o.ts) return;
+// v386: at night CNBC's PRE_MKT print (kind 'pre', stamped ~now) is not a night print: it must never replace or hide a same-night print
+function nightDropPre(q){ try{ if(q && q.pre && (q.pre.kind||'pre')==='pre' && usSession()==='night') delete q.pre; }catch(e){} }
+function keepPre(old, q, sym){ try{ nightDropPre(q); if(!old || old===q || !old.pre || !q || !(q.price > 0)) return; const o = old.pre; if(q.pre && q.pre.ts >= o.ts) return;
   const probe = {pre:o}; if(!preOf(probe) && !regHoldOf(probe, sym)) return;
   const chg = o.price - q.price; q.pre = Object.assign({}, o, {chg, pct: q.price ? chg/q.price*100 : null}); }catch(e){} }
 // v65: small extended-hours line under a row's price: 'after -0.34 (-0.10%)' (market data – never masked)
@@ -9315,7 +9317,9 @@ function yOne(q, kind, o, store){
     const x = q.x; if(x){ if(x.high != null && px > x.high) x.high = px; if(x.low != null && px < x.low) x.low = px; if(o.vol > 0) x.vol = o.vol; }
     if(store === 'H') q.updated = Date.now();
     return true; }
-  if(!(q.price > 0) || (q.pre && q.pre.ts > ts)) return false;
+  if(!(q.price > 0)) return false;
+  nightDropPre(q);   // v386: at night a leftover CNBC 'pre' (stamped ~now) must not refuse a night print; no-op outside the night session, an existing night pre stays
+  if(q.pre && q.pre.ts > ts) return false;
   q.pre = {price:px, chg:px - q.price, pct:(px / q.price - 1) * 100, ts, kind:yEk(kind), vol:q.pre && q.pre.vol!=null ? q.pre.vol : null};
   return true;
 }
@@ -9337,7 +9341,7 @@ function yApply(o, tg){   // tg: optional targets Set (the /ext poller's own map
   if(any){ YWS.applied++; yQueue(); }
 }
 // a CNBC poll must not step a price back behind a newer tick
-function yMerge(key, q){ const y = yLast[String(key).toUpperCase()]; if(!y || !q || q.price == null || haltOf(q)) return;
+function yMerge(key, q){ const y = yLast[String(key).toUpperCase()]; if(!y || !q || q.price == null || haltOf(q)) return; nightDropPre(q);
   if(y.kind === 'reg'){ if(usSession() === 'reg' && y.ts > (q.ts || 0)){ q.price = y.price; q.ts = y.ts; q.realTime = true; } }   // v176: only inside the regular session
   else if(q.price > 0 && y.kind === usSession() && y.ts > ((q.pre && q.pre.ts) || 0)) q.pre = {price:y.price, chg:y.price - q.price, pct:(y.price / q.price - 1) * 100, ts:y.ts, kind:yEk(y.kind), vol:q.pre && q.pre.vol!=null ? q.pre.vol : null}; }
 function yMergeAll(r){ for(const k in r) yMerge(k, r[k]); return r; }
@@ -9390,13 +9394,29 @@ async function nightFetch(url, ctrl, relay){
 function nightApply(q, S){
   if(usSession() !== 'night') return;
   for(const k in q){ const x = q[k], id = k.replace('.', '-'), tg = YWS.subs.get(id); if(!tg) continue;
-    const have = Math.max(0, ...[...tg].map(m=>{ const l = yLast[String(m).toUpperCase()]; return l ? l.ts : 0; }));
-    if(x.ts <= have || !preOf({price:x.price,pre:{price:x.price,ts:x.ts,kind:'night'}})) continue;                                 // the stream (or an earlier poll) already has this or something newer
-    const n0 = YWS.applied; yApply({id, p:x.price, t:x.ts, mh:4, src:'night'}); if(YWS.applied > n0) S.applied++; } }
-async function nightPoll(){
+    // v386: skip only when every row of this symbol already holds a night print at least as new; a row without one gets the Worker print even if the stream / CNBC ts is newer or equal
+    const held = [...tg].every(m=>{ const rows = [state.quotes[m], mq[String(m).toUpperCase()]].filter(Boolean); return rows.length && rows.every(r=>r.pre && r.pre.kind==='night' && r.pre.ts >= x.ts); });
+    if(held || !preOf({price:x.price,pre:{price:x.price,ts:x.ts,kind:'night'}})) continue;
+    const n0 = YWS.applied; yApply({id, p:x.price, t:x.ts, mh:4, src:'night'}); if(YWS.applied > n0) S.applied++; }
+  npSave(false); }
+// v386: night prints survive a reload. Separate small key (symbol -> {price, prev, ts}), written throttled (30 s) and on pagehide / hidden; at boot they are painted through preOf (another night's print is refused).
+const NP_KEY = 'portfolioTracker.nightPrints.v1', NP = {at:0};
+function npSyms(){ const o = new Set(), add = k=>{ if(k) o.add(String(k)); }; try{ yHoldKeys().forEach(add); }catch(e){} try{ wlData.lists.forEach(l=>l.items.forEach(x=>add(x && x.sym))); }catch(e){} return o; }   // holdings + watchlists only, never the rest of mq
+function npSave(force){ try{ if(usSession() !== 'night') return; const now = Date.now(); if(!force && now - NP.at < 30000) return; NP.at = now;
+  let o = {}; try{ o = JSON.parse(localStorage.getItem(NP_KEY) || '{}') || {}; }catch(e){}
+  for(const k in o) if(!o[k] || !(o[k].ts > now - 36*3600e3)) delete o[k];
+  const take = (k, q)=>{ const p = q && preOf(q); if(p && p.kind === 'night') o[String(k).toUpperCase()] = {price:p.price, prev:q.price > 0 ? q.price : null, ts:p.ts}; };
+  for(const s of npSyms()){ const u = s.toUpperCase(); take(u, state.quotes[s]); take(u, mq[u]); }
+  localStorage.setItem(NP_KEY, JSON.stringify(o)); }catch(e){} }
+function npRestore(){ try{ if(usSession() !== 'night') return; const o = JSON.parse(localStorage.getItem(NP_KEY) || 'null'); if(!o) return;
+  const ap = (q, u)=>{ const e = o[u]; if(!q || !(q.price > 0) || !e || !(e.price > 0) || !(e.ts > 0)) return; if(q.pre && q.pre.kind === 'night' && q.pre.ts >= e.ts) return;
+    const pre = {price:e.price, chg:e.price - q.price, pct:(e.price / q.price - 1) * 100, ts:e.ts, kind:'night', vol:q.pre && q.pre.vol != null ? q.pre.vol : null};
+    if(preOf(Object.assign({}, q, {pre}))) q.pre = pre; };
+  for(const s of npSyms()){ const u = s.toUpperCase(); ap(state.quotes[s], u); ap(mq[u], u); } }catch(e){} }
+async function nightPoll(force){
   if(NIGHT.busy || document.hidden || navigator.onLine === false || !OB_URL || yOff() || usSession() !== 'night') return;
   const now = Date.now(), useW = NW.ok !== false || now >= NW.next, useR = !nrOff() && (NR.ok !== false || now >= NR.next);
-  const wOk = useW && now >= NW.next && now - NW.at >= 3000, rOk = useR && now >= NR.next && now - NR.at >= 5000 && !(NW.ok === true && now - NW.lastAt < 15000);   // the relay rests while the Worker answers
+  const wOk = useW && now >= NW.next && now - NW.at >= (force ? 0 : 3000), rOk = useR && now >= NR.next && now - NR.at >= 5000 && !(NW.ok === true && now - NW.lastAt < 15000);   // the relay rests while the Worker answers
   if(!wOk && !rOk) return;
   const w = yWanted(); if(!w.size) return; YWS.subs = w;
   const all = [...w.keys()].filter(y=>y[0] !== '^'); if(!all.length) return;
@@ -9417,7 +9437,8 @@ async function nightPoll(){
       finally{ clearTimeout(to); } }
   }finally{ NIGHT.busy = false; }
 }
-setInterval(nightPoll, 1000);
+setInterval(()=>nightPoll(), 1000);
+document.addEventListener('visibilitychange', ()=>{ if(document.hidden) npSave(true); else { try{ nightPoll(true); }catch(e){} } }); window.addEventListener('pagehide', ()=>npSave(true));
 // v375 (Nasdaq pre/after backup): CNBC can lag at pre / after for NYSE names. While the US session is pre or post, symbols that have no current-kind (pre / after) print yet are asked of the
 // existing Worker: GET /ext?s=SN,MDA,SOXL:etf (Nasdaq public quote API behind the Worker's CORS). Applied through yApply (newest wins by ts; never moves the regular last; halted / future ticks refused).
 // A Worker without /ext (404 / wrong shape) -> EXT.ok=false, silent, retry in 10 min. Never at night or in the regular session. Kill switches: portfolioTracker.yws='0' and portfolioTracker.extnasdaq='0'.
@@ -9484,8 +9505,10 @@ window.setReturnMethod=setReturnMethod;
 document.addEventListener('toggle',e=>{if(e.target.matches?.('.al-stock-fold'))alertStockOpen=e.target.open},true);
 document.addEventListener('input',e=>{if(e.target.id==='txSecurityQuery'){ui.txQuery=e.target.value;const pos=e.target.selectionStart;renderTxList();const q=$('txSecurityQuery');q.focus();q.setSelectionRange(pos,pos)}});
 // ====================== init ======================
-try{ fpSeedQuotes(); }catch(e){ console.warn('first-paint seed', e.message); }   // v356: saved quotes with a missing / stale prev get this session's locked pair before the first paint
+try{ fpSeedQuotes(); }catch(e){ console.warn('first-paint seed', e.message); }
+try{ npRestore(); }catch(e){}   // v356: saved quotes with a missing / stale prev get this session's locked pair before the first paint
 renderAll();
+try{ nightPoll(true); }catch(e){}   // v386: first night poll right after the first paint, no wait for the 1 s timer
 if(dispCur()==='USD' || state.txs.some(t=>t.type==='sell' || (t.type==='buy' && t.currency==='USD'))) loadTaxData().then(D=>{ if(D) renderAll(); });   // ~14 KB, cached by the service worker
 refreshPrices(true).then(()=>{ pollReady = true; schedulePoll(); });          // always fetch fresh quotes on open, then start the live loop
 setInterval(ySync, 1500); ySync();                                                 // v174: live US ticks over WebSocket (CNBC polling keeps running underneath)
