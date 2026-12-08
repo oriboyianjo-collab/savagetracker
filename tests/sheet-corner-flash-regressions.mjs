@@ -7,7 +7,7 @@ assert.ok(sheetRules.length>0);
 for(const [sel,body] of sheetRules) assert.ok(!/clip-path/.test(body),'clip-path on #sheet rule: '+sel.trim().slice(-60));
 assert.ok(!/clip-path:inset\(0 round 22px/.test(html),'rounded clip-path still present');
 assert.ok(/\.sheet\{[^}]*border-radius:22px 22px 0 0/.test(html),'.sheet radius');
-assert.ok(/body\.overlay-stock-card #sheet\{[^}]*border-radius:22px 22px 0 0/.test(html),'overlay-stock-card #sheet radius');
+assert.ok(/body\.overlay-stock-card #sheet\{border-radius:0\}/.test(html),'overlay-stock-card #sheet square (CHANGE M paints the corners)');
 assert.ok(html.includes('html{background:var(--bg)}'),'html background');
 assert.ok(html.includes('#sheet .sc-chart{background:var(--bg-fff)}'),'sc-chart wrapper background');
 assert.ok(/if\(cv\.width!==cw\)cv\.width=cw;if\(cv\.height!==chh\)cv\.height=chh;/.test(sc),'draw resize guard');
@@ -53,10 +53,10 @@ try{
  const r=await ev(`(()=>{const s=document.getElementById('sheet');const q=s.getBoundingClientRect();return {l:q.left,t:q.top,w:q.width,h:q.height,cp:getComputedStyle(s).clipPath,br:getComputedStyle(s).borderRadius,open:s.className}})()`);
  console.log('sheet',JSON.stringify(r));
  assert.ok(r.cp==='none'||r.cp==='','computed clip-path on #sheet: '+r.cp);
- assert.ok(/22px 22px 0px 0px|22px 22px 0 0/.test(r.br),'computed border-radius '+r.br);
+ assert.ok(/^0px$|^0px 0px 0px 0px$/.test(r.br),'computed border-radius (CHANGE M: square, corners painted by caps) '+r.br);
  const shot=await cdp('Page.captureScreenshot',{format:'png'});fs.writeFileSync('/tmp/scf-sheet.png',Buffer.from(shot.data,'base64'));
- const png=fs.readFileSync('/tmp/scf-sheet.png');let off=8,W,H,idat=[];while(off<png.length){const len=png.readUInt32BE(off),type=png.toString('latin1',off+4,off+8);const d=png.subarray(off+8,off+8+len);if(type==='IHDR'){W=d.readUInt32BE(0);H=d.readUInt32BE(4);}if(type==='IDAT')idat.push(d);off+=12+len;}
- const raw=zlib.inflateSync(Buffer.concat(idat));const bpp=4,st=W*bpp;const px=Buffer.alloc(H*st);for(let y=0;y<H;y++){const f=raw[y*(st+1)];for(let x=0;x<st;x++){const v=raw[y*(st+1)+1+x],a=x>=bpp?px[y*st+x-bpp]:0,b=y>0?px[(y-1)*st+x]:0,c=x>=bpp&&y>0?px[(y-1)*st+x-bpp]:0;let p=f===0?v:f===1?v+a:f===2?v+b:f===3?v+((a+b)>>1):v+(()=>{const pp=a+b-c,pa=Math.abs(pp-a),pb=Math.abs(pp-b),pc=Math.abs(pp-c);return pa<=pb&&pa<=pc?a:pb<=pc?b:c;})();px[y*st+x]=p&255;}}
+ const png=fs.readFileSync('/tmp/scf-sheet.png');let off=8,W,H,CT=6,idat=[];while(off<png.length){const len=png.readUInt32BE(off),type=png.toString('latin1',off+4,off+8);const d=png.subarray(off+8,off+8+len);if(type==='IHDR'){W=d.readUInt32BE(0);H=d.readUInt32BE(4);CT=d[9];}if(type==='IDAT')idat.push(d);off+=12+len;}
+ const raw=zlib.inflateSync(Buffer.concat(idat));const bpp=CT===2?3:4,st=W*bpp;const px=Buffer.alloc(H*st);for(let y=0;y<H;y++){const f=raw[y*(st+1)];for(let x=0;x<st;x++){const v=raw[y*(st+1)+1+x],a=x>=bpp?px[y*st+x-bpp]:0,b=y>0?px[(y-1)*st+x]:0,c=x>=bpp&&y>0?px[(y-1)*st+x-bpp]:0;let p=f===0?v:f===1?v+a:f===2?v+b:f===3?v+((a+b)>>1):v+(()=>{const pp=a+b-c,pa=Math.abs(pp-a),pb=Math.abs(pp-b),pc=Math.abs(pp-c);return pa<=pb&&pa<=pc?a:pb<=pc?b:c;})();px[y*st+x]=p&255;}}
  const k=2.625,get=(cx,cy)=>{const x=Math.round(cx*k),y=Math.round(cy*k),i=y*st+x*bpp;return [px[i],px[i+1],px[i+2]];};
  const out=get(r.l+1,r.t+1),inn=get(r.l+40,r.t+40);const diff=Math.abs(out[0]-inn[0])+Math.abs(out[1]-inn[1])+Math.abs(out[2]-inn[2]);
  console.log('corner outside',out,'inside',inn,'diff',diff);

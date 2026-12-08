@@ -1782,7 +1782,17 @@ body.overlay-logo-safe nav.bottom{display:block!important;bottom:var(--ov-bottom
 body.overlay-logo-safe nav.bottom .nav-srch{display:flex!important}
 body.overlay-stock-card nav.bottom{z-index:42}
 body.overlay-logo-safe #srchOv,body.overlay-stock-card #sheet,body.overlay-stock-card #sheetBg,body.overlay-logo-safe .ct-shell{top:var(--ov-top,80px);bottom:var(--ov-end,64px);max-height:none;height:auto}
-body.overlay-stock-card #sheet{border-radius:22px 22px 0 0}
+body.overlay-stock-card #sheet{border-radius:0}
+/* CHANGE M: white at the stock-card sheet's rounded top corners (Android Chrome, constant since CHANGE J).
+   On Android the opaque, composited, scrolling #sheet is treated as covering its whole rectangle, so the scrim and page behind
+   its top corners are not drawn; the rounded corners then cut holes that show the bare white window background.
+   Fix: the sheet is square (border-radius:0 above), so it really covers its rectangle, and the rounded look is painted ON the sheet
+   by two corner caps in the colour the corners show today (sticky inside the sheet, so they slide, scroll and stay with it). No clip needed. */
+body.overlay-stock-card{--sheet-under:#818591}
+html.dark body.overlay-stock-card{--sheet-under:#0b1221}
+body.overlay-stock-card #sheet::before{content:'';display:block;position:sticky;top:-8px;z-index:3;height:22px;margin:-8px -16px -14px;pointer-events:none;
+  background:radial-gradient(circle at 22px 22px,transparent 21.75px,var(--sheet-under) 22.25px) left top/22px 22px no-repeat,
+             radial-gradient(circle at 0 22px,transparent 21.75px,var(--sheet-under) 22.25px) right top/22px 22px no-repeat}
 body.overlay-logo-safe .ct-shell{overflow:hidden}
 body.overlay-logo-safe .ct-work:not(.ct-rotated){width:100%!important;height:100%!important}
 body.overlay-logo-safe .ct-work.ct-rotated{width:var(--ov-height)!important;height:var(--ov-width)!important}
