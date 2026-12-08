@@ -1811,6 +1811,37 @@ html[lang=en] .hcard>.hctl{grid-column:1;grid-row:1}
 .fin-control-label{color:var(--muted);font-size:.72rem;line-height:1.4;text-align:end;margin-left:auto;white-space:nowrap}
 .fin-data-row{padding-bottom:8px;margin-bottom:7px;border-bottom:1px solid var(--border)}
 </style>
+<style id="markets-holdings-columns">
+/* CHANGE K: Markets tab > fund holdings table (header .ecols.egrid + rows .wr.egrid) - the spark ("Today" / "היום") column is removed.
+   One 5-track grid for the header and the rows: logo | Stock (name + mcap) | Weight | Price | Daily.
+   Tracks: logo var(--k-lg) | name minmax(0,1fr) (gets the freed spark track) | Weight 54px | Price 66px | Daily 100px (90px pill + air).
+   Every numeric column is centred: header label centre = value centre (Weight %, weight bar, Price, Daily pill, pre/after/night line).
+   Stock: header label and ticker/name share the left edge of the name track. */
+#etfBody .ecols.egrid,
+#etfBody .wr.egrid{grid-template-columns:var(--k-lg) minmax(0,1fr) 54px 66px 100px;column-gap:6px}
+#etfBody .wr.egrid{grid-template-areas:"lg nm ew p d" "lg cp ew p d"}
+/* header labels: centred over their column, never ellipsized */
+#etfBody .ecols.egrid>.pcol,
+#etfBody .ecols.egrid>.pcol:nth-last-child(2){text-align:center;justify-self:stretch;overflow:visible;text-overflow:clip}
+/* Weight column */
+#etfBody .wr.egrid>.ew{align-items:center;justify-self:stretch}
+#etfBody .wr.egrid>.ew>b{display:block;width:100%;text-align:center}
+/* Price column (was right-aligned) */
+#etfBody .wr.egrid>.pc-p{text-align:center;justify-self:stretch}
+#etfBody .wr.egrid>.pc-p>.wl-p{display:block;width:100%;max-width:none;text-align:center;padding-inline:0}
+/* Daily column: pill + ext line centred (was hugged to the end edge: right in LTR, left in RTL) */
+#etfBody .wr.egrid>.pc-d{align-items:center!important}
+#etfBody .wr.egrid>.pc-d>b:first-child,
+#etfBody .wr.egrid>.pc-d>.xl{align-self:center!important}
+@media (max-width:370px){
+  #etfBody .ecols.egrid,
+  #etfBody .wr.egrid{grid-template-columns:var(--k-lg) minmax(0,1fr) 46px 60px 96px;column-gap:5px}
+}
+@media (max-width:340px){
+  #etfBody .ecols.egrid,
+  #etfBody .wr.egrid{grid-template-columns:var(--k-lg) minmax(0,1fr) 42px 56px 92px;column-gap:4px}
+}
+</style>
 </head>
 <body><dialog id="wlOrderDialog" aria-labelledby="wlOrderTitle"><h3 id="wlOrderTitle">סדר הרשימות</h3><p>גררו את הידית כדי לשנות את סדר הרשימות</p><div id="wlOrderRows"></div><div class="wl-orderactions"><button type="button" id="wlOrderSave">שמירה</button><button type="button" id="wlOrderCancel">ביטול</button></div></dialog>
 <header class="top">
@@ -5736,7 +5767,7 @@ const etfRebuild = ()=>{ ETFS = [...ETFS_BASE.filter(t=>!etfHidden.includes(t)),
 let ETFS; etfRebuild();
 const saveEtfCust = ()=>{ try{ localStorage.setItem(ETF_CUST_KEY, JSON.stringify(etfCust)); }catch(e){} etfRebuild(); };
 const saveEtfHidden = ()=>{ try{ localStorage.setItem(ETF_HIDE_KEY, JSON.stringify(etfHidden)); }catch(e){} etfRebuild(); };
-const ETF_UI_KEY = 'portfolioTracker.etfUi.v1', ETF_KEY = 'portfolioTracker.etfHold.v1', ETF_TTL = 6*3600e3, ETF_SPARK = 30, ETF_SCHEMA = 3;
+const ETF_UI_KEY = 'portfolioTracker.etfUi.v1', ETF_KEY = 'portfolioTracker.etfHold.v1', ETF_TTL = 6*3600e3, ETF_SCHEMA = 3;
 let etfUi = Object.assign({mode:'mk', sub:'glob', sel:'XLI', view:'list'}, loadJ(ETF_UI_KEY)||{}); if(!ETFS.includes(etfUi.sel)) etfUi.sel = ETFS[0];   // v111: first visible fund, not a possibly-hidden one
 let etfData = loadJ(ETF_KEY) || {}, etfErr = {}, etfSeq = 0, etfHeatKey = '';
 const saveEtfUi = ()=>{ try{ localStorage.setItem(ETF_UI_KEY, JSON.stringify(etfUi)); }catch(e){} };
@@ -5849,12 +5880,12 @@ function etfEstimateHtml(e){
 }
 const etfInst = r=>r[3] ? {k:'etfnq:'+r[0], sec:true, sym:r[0], q:'', n:r[1]||'', type:'stock', cur:'USD', nq:1, stock:false} : secInst({sym:r[0], name:r[1]||'', type:'stock', currency:'USD'});   // v110: nq = name-only position (no ticker)
 function etfItems(d){ return d ? d.rows.map(etfInst) : []; }
-function etfRowHtml(it, w, mx){ const q = iq(it), c = instCache[it.q+'|1D'], pts = c ? withLive(it, '1D', c.pts) : null, pct = q && q.prev ? (q.price/q.prev-1)*100 : null;
+function etfRowHtml(it, w, mx){ const q = iq(it), pct = q && q.prev ? (q.price/q.prev-1)*100 : null;
   const nm = (q && q.name) || (it.n!==it.sym ? it.n : '');
-  if(it.nq) return `<div class="wr wgrid egrid etf-nq">${logoHtml('', false, (it.n||'?').trim().charAt(0).toUpperCase(), '#64748b')}<div class="pc-n"><div class="psym"><span>${esc(it.n)}${I18n.p("ui-0484","</span></div><div class=\"pname\">ללא סימול נסחר</div></div><div class=\"pcol pc-s\"></div><div class=\"pcol pc-m num\"></div>")}`+
+  if(it.nq) return `<div class="wr wgrid egrid etf-nq">${logoHtml('', false, (it.n||'?').trim().charAt(0).toUpperCase(), '#64748b')}<div class="pc-n"><div class="psym"><span>${esc(it.n)}${I18n.p("ui-0484","</span></div><div class=\"pname\">ללא סימול נסחר</div></div><div class=\"pcol pc-m num\"></div>")}`+
     `<div class="ew"><b class="num">${w < 1 ? w.toFixed(2) : w.toFixed(1)}%</b><span class="wbar"><i style="width:${Math.max(4, w/mx*100).toFixed(0)}%"></i></span></div><div class="pcol pc-p"><span class="wl-p v num">—</span></div><div class="pcol pc-d"><b class="num">—</b></div></div>`;
   return `<div class="wr wgrid egrid" role="button" tabindex="0" data-es="${esc(it.sym)}">${logoHtml(it.sym)}<div class="pc-n"><div class="psym"><span class="ltr">${esc(it.sym)}</span></div><div class="pname">${esc(nm)}</div></div>`+
-    `<div class="pcol pc-s">${pts && pts.length > 1 ? sparkSvg(pts.map(p=>p[1]), q && q.prev, pct==null || pct >= 0, 48, 24) : ''}</div><div class="pcol pc-m num">${capT(q && q.mcap, it.cur)}</div>`+
+    `<div class="pcol pc-m num">${capT(q && q.mcap, it.cur)}</div>`+
     `<div class="ew"><b class="num">${w < 1 ? w.toFixed(2) : w.toFixed(1)}%</b><span class="wbar"><i style="width:${Math.max(4, w/mx*100).toFixed(0)}%"></i></span></div>`+
     `<div class="pcol pc-p"><span class="wl-p v num">${q ? fmtPrice(q.ext ? q.ext.price : q.price, q.cur||it.cur) : '—'}</span></div><div class="pcol pc-d"><b class="num ${cls(pct)}">${pct!=null ? fmtPct(pct) : '—'}</b>${extLineHtml(q && (q.hlt ? {halt:q.hlt} : q.ext))}</div></div>`; }
 // v110: add / remove a fund. State is local to this view; the list is re-drawn by drawEtf().
@@ -6067,7 +6098,7 @@ function drawEtf(){ const t = etfUi.sel, d = etfData[t], ei = secInst({sym:t, ty
     items.forEach(it=>{ const e = geo[it.sym]; if(!e) return; it.w = parseFloat(e.style.width); it.h = parseFloat(e.style.height); const bg = heatColor(it.p); if(e.style.backgroundColor!==bg) e.style.backgroundColor = bg; const h = heatTileInner(it); if(e.dataset.h!==h){ morph(e, h); e.dataset.h = h; } });
     return; }
   etfHeatKey = '';
-  const html = `${I18n.p("ui-0542","<div class=\"ecols egrid\" aria-hidden=\"true\"><span></span><span>מניה</span><span class=\"pcol\">היום</span><span class=\"pcol\">משקל</span><span class=\"pcol\">מחיר</span><span class=\"pcol\">יומי</span></div><div class=\"etf-rows\">")}${etfOrder(its, LW).map(i=>etfRowHtml(its[i], LW[i], mx)).join('')}</div>`;
+  const html = `${I18n.p("ui-0542","<div class=\"ecols egrid\" aria-hidden=\"true\"><span></span><span>מניה</span><span class=\"pcol\">משקל</span><span class=\"pcol\">מחיר</span><span class=\"pcol\">יומי</span></div><div class=\"etf-rows\">")}${etfOrder(its, LW).map(i=>etfRowHtml(its[i], LW[i], mx)).join('')}</div>`;
   M(body).h = html; logoReveal(body); }
 
 // ---- v104: sort the holdings list of the selected fund (weight = default; tap the same option again to flip; saved) ----
@@ -6089,7 +6120,6 @@ async function renderEtf(){ const seq = ++etfSeq, t = etfUi.sel; drawEtf(); etfI
   instQuotes(ETFS.map(x=>secInst({sym:x, type:'etf'})),null,true).then(()=>{ if(seq===etfSeq) drawEtf(); });
   await instQuotes(its,null,true); if(seq!==etfSeq) return; drawEtf();
   if(d && d.rows.length) etfLoadP0(t, d).then(()=>{ if(seq===etfSeq && ui.tab==='market' && etfUi.mode==='etf') drawEtf(); }).catch(()=>{});
-  if(etfUi.view==='list') void Promise.all(etfItems(d).filter(it=>!it.nq).slice(0, ETF_SPARK).map(it=>instBars(it, '1D').catch(()=>{}))).then(()=>{ if(seq===etfSeq && ui.tab==='market' && etfUi.mode==='etf') drawEtf(); });
 }
 function applyMktMode(){ if(etfUi.mode!=='etf') etfUi.mode = 'mk'; if(etfUi.sub!=='com' && etfUi.sub!=='fx') etfUi.sub = 'glob'; const etf = etfUi.mode==='etf', com = !etf && etfUi.sub==='com', fxs = !etf && etfUi.sub==='fx', glb = !etf && !com && !fxs;
   $('mktMode').querySelectorAll('button').forEach(b=>{ const on = (b.dataset.mm==='etf') === etf; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
