@@ -26,6 +26,7 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
+html{background:var(--bg)}   /* CHANGE J: root follows the theme, never default white */
 body{font-family:system-ui,"Segoe UI",Roboto,"Rubik","Heebo",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.45;-webkit-font-smoothing:antialiased;padding-bottom:calc(var(--nav-h) + var(--safe-b) + 16px);font-size:16px}
 .ltr{direction:ltr;unicode-bidi:isolate}
 .num{direction:ltr;unicode-bidi:isolate;display:inline-block}
@@ -331,8 +332,10 @@ html.dark .hcard{box-shadow:0 14px 34px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,2
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--bg-fff);border-radius:22px 22px 0 0;max-height:92vh;max-height:92dvh;overflow:auto;transform:translateY(105%);transition:transform .25s ease;padding:8px 16px calc(16px + var(--safe-b));max-width:820px;margin:0 auto;overscroll-behavior:contain;visibility:hidden}
 .sheet.open{transform:translateY(0);visibility:visible}
 .stock-finance-row{margin-top:8px}#sheet .wl-add-box>.wl-pick[hidden]{display:none}#sheet .stock-finance{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;border-radius:12px}
-/* Clip the stock-sheet scroll/animation surface to its existing rounded silhouette, including composited child layers. */
-#sheet:has(#isChart),#sheet:has(#posChartEl){clip-path:inset(0 round 22px 22px 0 0);isolation:isolate}
+/* CHANGE J: rounded corners come from border-radius only; the extra rounded clip-path caused a white corner flash on Android. */
+#sheet:has(#isChart),#sheet:has(#posChartEl){isolation:isolate}
+/* CHANGE J: a just-cleared chart canvas is transparent; give its wrapper the sheet colour. */
+#sheet .sc-chart{background:var(--bg-fff)}
 .sheet .grab{width:44px;height:5px;border-radius:99px;background:var(--bg-cbd5e1);margin:4px auto 10px}
 .sheet h3{margin:0 0 12px;font-size:1.15rem;display:flex;justify-content:space-between;align-items:center}
 .sheet h3 .x{border:0;background:var(--bg-f1f5f9);border-radius:12px;width:44px;height:44px;font-size:1.1rem;cursor:pointer}

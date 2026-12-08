@@ -54,7 +54,9 @@ function createChart(el,o){
   function pOfY(s,y){const sc=s._sc||(s._sc=scaleOf(s));const h=plotH();const m=s.margins||{top:.1,bottom:.08};const top=h*m.top,bot=h*(1-m.bottom);return sc.lo+(bot-y)/(bot-top)*(sc.hi-sc.lo);}
   const seriesColor=s=>s.o.color||s.o.lineColor||(s.kind==='candle'||s.kind==='bar'?(s.o.upColor||SC_COLORS.up):'#94a3b8');
   function lastVal(s){for(let k=s.data.length-1;k>=0;k--){const d=s.data[k];if(hasV(s.kind,d))return d.value!==undefined?d.value:d.close;}return null;}
-  function draw(){if(destroyed||!W||!range)return;const d=DPR();cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+  function draw(){if(destroyed||!W||!range)return;const d=DPR();
+  // CHANGE J: assigning canvas.width/height always clears the bitmap; resize only when the pixel size really changed, otherwise clear in place.
+  const cw=Math.floor(W*d),chh=Math.floor(H*d);if(cv.width!==cw)cv.width=cw;if(cv.height!==chh)cv.height=chh;ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,W,H);
     ctx.fillStyle=opt.bg;ctx.fillRect(0,0,W,H);ctx.font=opt.fs+'px '+opt.font;
     scaleExt={};series.forEach(s=>s._sc=null);
     const main=series.find(s=>s.scaleId==='right')||series[0];
