@@ -40,7 +40,8 @@ function createChart(el,o){
     return sp<80000&&opt.timeVisible?d.toLocaleTimeString('en-GB',opt.secondsVisible?{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'UTC'}:{hour:'2-digit',minute:'2-digit',timeZone:'UTC'}):d.toLocaleDateString('en-US',{day:'numeric',month:'short',timeZone:'UTC'});}
   function vis(s){const a=Math.max(0,Math.floor(range.from)),b=Math.min(times.length-1,Math.ceil(range.to));const out=[];for(let k=0;k<s.idx.length;k++){const i=s.idx[k];if(i>=a&&i<=b)out.push(k);}return out;}
   function scaleOf(s){ // autoscale: price scale shared by non-overlay series
-    const group=series.filter(x=>x.scaleId===s.scaleId);let lo=Infinity,hi=-Infinity;
+    let group=series.filter(x=>x.scaleId===s.scaleId);let lo=Infinity,hi=-Infinity;
+    if(s.scaleId==='right'){const price=group.filter(x=>!isMaOverlay(x));if(price.length&&price.length<group.length)group=price;}   /* CHANGE I: EMA/SMA overlay lines never widen the main right price scale; they are clipped at the plot edge */
     group.forEach(x=>{vis(x).forEach(k=>{const d=x.data[k];if(!hasV(x.kind,d))return;const vals=x.kind==='candle'||x.kind==='bar'?[d.low,d.high]:[d.value];vals.forEach(v=>{if(v<lo)lo=v;if(v>hi)hi=v;});});});   /* v0.3.1: price lines never widen autoscale (lwc 4.2.3 behaviour); an off-range line just pins its axis label to the edge */
     if(group.some(x_hist)&&lo>0)lo=0;
     if(!isFinite(lo)){lo=0;hi=1;}if(hi===lo){hi=lo+1;}
@@ -50,10 +51,17 @@ function createChart(el,o){
     return {lo,hi};}
   let scaleExt={};
   const x_hist=s=>s.kind==='hist';
+  const isMaOverlay=x=>x.kind==='line'&&!!(x.api&&/^(EMA|SMA) \d+$/.test(String(x.api.__ctName||'')));   /* CHANGE I: MiniEMA/MiniSMA tag their overlay series with __ctName 'EMA <n>' / 'SMA <n>' */
   function yOf(s,v){const sc=s._sc||(s._sc=scaleOf(s));const h=plotH();const m=s.margins||{top:.1,bottom:.08};const top=h*m.top,bot=h*(1-m.bottom);return bot-(v-sc.lo)/(sc.hi-sc.lo)*(bot-top);}
   function pOfY(s,y){const sc=s._sc||(s._sc=scaleOf(s));const h=plotH();const m=s.margins||{top:.1,bottom:.08};const top=h*m.top,bot=h*(1-m.bottom);return sc.lo+(bot-y)/(bot-top)*(sc.hi-sc.lo);}
   const seriesColor=s=>s.o.color||s.o.lineColor||(s.kind==='candle'||s.kind==='bar'?(s.o.upColor||SC_COLORS.up):'#94a3b8');
   function lastVal(s){for(let k=s.data.length-1;k>=0;k--){const d=s.data[k];if(hasV(s.kind,d))return d.value!==undefined?d.value:d.close;}return null;}
+  // CHANGE I: right-axis pills (price-line tags such as Cost, last-value labels). Returns pill centres yc; pill box = [yc-8, yc+8].
+  function axisPillsFor(ph){const out=[];if(!opt.priceVisible)return out;
+    series.forEach(s=>s.lines.forEach(l=>{if(l.o.axisLabelVisible===false)return;out.push(Math.min(Math.max(yOf(s,l.o.price),8),ph-8));}));
+    series.forEach(s=>{if(s.scaleId!=='right'||s.o.lastValueVisible===false)return;const v=lastVal(s);if(v==null)return;out.push(Math.min(Math.max(yOf(s,v),8),ph-8));});
+    return out;}
+  const pillCoversY=(pills,y)=>{const h2=opt.fs/2;return pills.some(yc=>y+h2>yc-8-2&&y-h2<yc+8+2);};   /* pill box expanded by 2px vs label box [y-fs/2, y+fs/2] */
   function draw(){if(destroyed||!W||!range)return;const d=DPR();
   // CHANGE J: assigning canvas.width/height always clears the bitmap; resize only when the pixel size really changed, otherwise clear in place.
   const cw=Math.floor(W*d),chh=Math.floor(H*d);if(cv.width!==cw)cv.width=cw;if(cv.height!==chh)cv.height=chh;ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,W,H);
@@ -62,29 +70,58 @@ function createChart(el,o){
     const main=series.find(s=>s.scaleId==='right')||series[0];
     const fmtM=fmtFor(main);
     let axTop=null,axBot=null;   // lowest/highest drawn tick values, used for the price-axis width
+    let stLock=null;   /* CHANGE I: nice tick step of the CHANGE H scale; kept while padding */
     if(main){const ph0=plotH();
+      const sid=main.scaleId;
+      const setExt=(lo,hi)=>{if(lo===null&&hi===null)delete scaleExt[sid];else scaleExt[sid]={lo:lo===null?Infinity:lo,hi:hi===null?-Infinity:hi};main._sc=null;};
       for(let pass=0;pass<3;pass++){
-        const e0=scaleExt[main.scaleId];delete scaleExt[main.scaleId];main._sc=null;const raw=scaleOf(main);if(e0)scaleExt[main.scaleId]=e0;main._sc=null;
+        const e0=scaleExt[sid];delete scaleExt[sid];main._sc=null;const raw=scaleOf(main);if(e0)scaleExt[sid]=e0;main._sc=null;
         const vTop=pOfY(main,0),vBot=pOfY(main,ph0);const st=niceStep(vTop-vBot,Math.max(ph0/52,2));
         let tH=null,tL=null;
         for(let v=Math.ceil(vBot/st)*st;v<=vTop+st*1e-9;v+=st){const y=yOf(main,v);if(y<7||y>ph0-7)continue;if(tL===null)tL=v;tH=v;}
         axTop=tH;axBot=tL;
-        if(main.scaleId!=='right')break;
-        let ch=false;const ex=scaleExt.right||{lo:-Infinity,hi:Infinity};const nx={lo:Infinity,hi:-Infinity};
+        if(sid!=='right')break;
+        let ch=false;const nx={lo:Infinity,hi:-Infinity};
         if(tH===null||tH<raw.hi-st*1e-9){nx.hi=Math.ceil(raw.hi/st-1e-9)*st;ch=true;}
         if(tL===null||tL>raw.lo+st*1e-9){nx.lo=Math.floor(raw.lo/st+1e-9)*st;ch=true;}
         if(!ch)break;
-        const cur=scaleExt.right||{lo:Infinity,hi:-Infinity};scaleExt.right={lo:Math.min(cur.lo,nx.lo),hi:Math.max(cur.hi,nx.hi)};
+        const cur=scaleExt[sid]||{lo:Infinity,hi:-Infinity};scaleExt[sid]={lo:Math.min(cur.lo,nx.lo),hi:Math.max(cur.hi,nx.hi)};
         series.forEach(s=>s._sc=null);
+      }
+      // CHANGE I: pill-covered ticks are not labeled ticks; pad the failing side until a drawn label exists above max and below min.
+      if(sid==='right'&&axisPillsFor(ph0).length){
+        const e0=scaleExt[sid];delete scaleExt[sid];main._sc=null;const raw=scaleOf(main);if(e0)scaleExt[sid]=e0;main._sc=null;
+        const base=scaleOf(main);const baseSpan=base.hi-base.lo;
+        const stBase=niceStep(pOfY(main,0)-pOfY(main,ph0),Math.max(ph0/52,2));
+        let padded=false;
+        let elo=e0&&isFinite(e0.lo)?e0.lo:null,ehi=e0&&isFinite(e0.hi)?e0.hi:null;
+        for(let it=0;it<2000;it++){
+          const vTop=pOfY(main,0),vBot=pOfY(main,ph0);let st=niceStep(vTop-vBot,Math.max(ph0/52,2));
+          if(padded&&stBase<st)st=stBase;
+          const pillsP=axisPillsFor(ph0);
+          let tH=null,tL=null;
+          for(let v=Math.ceil(vBot/st)*st;v<=vTop+st*1e-9;v+=st){const y=yOf(main,v);if(y<7||y>ph0-7)continue;if(pillCoversY(pillsP,Math.round(y)+.5))continue;if(tL===null)tL=v;tH=v;}
+          axTop=tH;axBot=tL;
+          const topOk=tH!==null&&tH>=raw.hi-st*1e-9,botOk=tL!==null&&tL<=raw.lo+st*1e-9;
+          if(topOk&&botOk)break;
+          const cur=scaleOf(main);const d=Math.max((cur.hi-cur.lo)*0.003,1e-12);
+          if(!botOk){const n=cur.lo-d;if(base.lo-n>3*baseSpan)break;elo=n;}
+          if(!topOk){const n=cur.hi+d;if(n-base.hi>3*baseSpan)break;ehi=n;}
+          setExt(elo,ehi);padded=true;
+        }
+        if(padded)stLock=stBase;
       }}
     if(opt.priceVisible&&main){const sc0=scaleOf(main);const wv=Math.max(ctx.measureText(fmtM(sc0.hi)).width,ctx.measureText(fmtM(sc0.lo)).width,axTop===null?0:ctx.measureText(fmtM(axTop)).width,axBot===null?0:ctx.measureText(fmtM(axBot)).width)+16;const nw=Math.ceil(Math.max(opt.minW,wv));if(nw!==PWv){PWv=nw;series.forEach(s=>s._sc=null);}}
     const pw=plotW(),ph=plotH();
     if(opt.border){ctx.strokeStyle=opt.grid;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,ph+.5);ctx.lineTo(W,ph+.5);ctx.stroke();}
     if(opt.pBorder&&opt.priceVisible){ctx.strokeStyle=opt.grid;ctx.beginPath();ctx.moveTo(pw+.5,0);ctx.lineTo(pw+.5,ph);ctx.stroke();}
+    // CHANGE I: axis pills collected before the axis labels are drawn
+    const axisPills=axisPillsFor(ph);
+    const pillCovers=y=>pillCoversY(axisPills,y);
     // grid + price axis
-    if(main){const vTop=pOfY(main,0),vBot=pOfY(main,ph);const st=niceStep(vTop-vBot,Math.max(ph/52,2));ctx.textAlign='right';ctx.textBaseline='middle';
+    if(main){const vTop=pOfY(main,0),vBot=pOfY(main,ph);let st=niceStep(vTop-vBot,Math.max(ph/52,2));if(stLock!==null&&stLock<st)st=stLock;ctx.textAlign='right';ctx.textBaseline='middle';
       for(let v=Math.ceil(vBot/st)*st;v<=vTop+st*1e-9;v+=st){const y=Math.round(yOf(main,v))+.5;if(y<7||y>ph-7)continue;if(opt.gridH){ctx.strokeStyle=opt.grid;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(pw,y);ctx.stroke();}
-        if(opt.priceVisible){ctx.fillStyle=opt.text;ctx.fillText(fmtM(v),W-8,y);}}}
+        if(opt.priceVisible&&!pillCovers(y)){ctx.fillStyle=opt.text;ctx.fillText(fmtM(v),W-8,y);}}}   /* CHANGE I: label under an axis pill is not drawn; grid line stays */
     // time axis
     if(times.length){ctx.fillStyle=opt.text;ctx.textAlign='center';ctx.textBaseline='middle';const every=Math.max(1,Math.ceil(90/bw()));let last=-1e9;
       for(let i=Math.max(0,Math.ceil(range.from));i<=Math.min(times.length-1,range.to);i++){if(i%every)continue;const x=xOf(i);if(x<24||x>pw-24||x-last<80)continue;last=x;if(opt.gridV){ctx.strokeStyle=opt.gridVc;ctx.beginPath();ctx.moveTo(Math.round(x)+.5,0);ctx.lineTo(Math.round(x)+.5,ph);ctx.stroke();}ctx.fillText(fmtT(times[i]),x,ph+AH/2+1);}}
