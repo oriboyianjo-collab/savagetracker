@@ -6220,7 +6220,7 @@ const saveOvUi = ()=>{ try{ localStorage.setItem(OV_KEY, JSON.stringify({open:!!
 const ovSides = ()=>{ ovUi.a = String(ovUi.a||'').toUpperCase(); ovUi.b = String(ovUi.b||'').toUpperCase(); if(ovUi.b && ovUi.b===ovUi.a) ovUi.b = ''; };   // default entry: no fund picked on either side (Ori 2026-12-10)
 const OV_MAG = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>';
 const OV_SECT = {technology:['טכנולוגיה','Technology'],industrials:['תעשייה','Industrials'],communication_services:['תקשורת','Communication'],consumer_discretionary:['צריכה מחזורית','Consumer Disc.'],consumer_staples:['צריכה בסיסית','Consumer Staples'],health_care:['בריאות','Health Care'],utilities:['תשתיות','Utilities'],materials:['חומרי גלם','Materials'],energy:['אנרגיה','Energy'],financials:['פיננסים','Financials'],real_estate:['נדל״ן','Real Estate']};
-const ovSectName = k=>{ const s = OV_SECT[k]; return s ? s[I18n.language==='en'?1:0] : k; };
+const ovSectName = k=>{ if(k==='unclassified') return I18n.language==='en' ? 'Unclassified' : 'ללא סיווג'; const s = OV_SECT[k]; return s ? s[I18n.language==='en'?1:0] : k; };
 // rows: [symbol, name, wA, wB, min] sorted by the shared weight; the overlap % = Σ min, never more than either fund's listed weight
 function ovCalc(rowsA, rowsB){ const m = new Map((rowsB||[]).map(r=>[r[0],r])); const out = []; let ov = 0;
   (rowsA||[]).forEach(r=>{ const o = m.get(r[0]); if(!o) return; const wa = +r[2]||0, wb = +o[2]||0, mn = Math.min(wa,wb); ov += mn; out.push([r[0], r[1]||o[1]||'', wa, wb, mn]); });
@@ -6309,7 +6309,7 @@ function renderOv(){ const head = $('etfPick'), body = $('etfTiles'); if(!head |
     else { const smx = S.rows.length ? Math.max(...S.rows.map(r=>Math.max(r[2],r[3])), 1) : 1;
       h += `<div class="ov-list ov-sec${dim}"><div class="ov-lh"><b>${I18n.p("ui-1627","חפיפה סקטוריאלית")} · ${S.ov.toFixed(0)}%</b><span class="ltr ov-colh"><span>${esc(a)}</span><span>${esc(b)}</span></span></div>`
         + S.rows.map(r=>ovRow(r, smx, 1)).join('')
-        + ((S.noA>0 || S.noB>0) ? `<div class="ov-uncl">${I18n.p("ui-1630","ללא סיווג סקטור: ")}<span class="ltr">${esc(a)} ${S.noA.toFixed(1)}% · ${esc(b)} ${S.noB.toFixed(1)}%</span></div>` : '') + `</div>`; }
+        + ((S.noA>0 || S.noB>0) ? ovRow(['unclassified','',S.noA,S.noB,Math.min(S.noA,S.noB)], smx, 1) : '') + `</div>`; }
   }
   const top=issData?.topTenOnly?.DRNZ;
   if((a==='DRNZ'||b==='DRNZ') && top?.rows?.length===10 && /^\d{4}-\d{2}-\d{2}$/.test(top.asOf||'')){
