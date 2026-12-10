@@ -1,0 +1,62 @@
+// Fund Overlap regressions (approved by Ori 2026-12-10): shared holdings, overlap %, sector overlap.
+// Pure functions are cut from index.html and run in a vm; the rest are source invariants.
+import fs from 'node:fs'; import vm from 'node:vm'; import assert from 'node:assert/strict';
+const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const en = fs.readFileSync(new URL('../i18n-en.js', import.meta.url), 'utf8');
+
+// ---------- cut the pure functions from the app source ----------
+const cut = (start, end) => {
+  const i = html.indexOf(start), j = html.indexOf(end, i);
+  assert.ok(i >= 0 && j > i, 'source anchor missing: ' + start.slice(0, 40));
+  return html.slice(i, j);
+};
+const src = cut('function ovCalc(', 'const ovHave =');
+const sandbox = {};
+vm.createContext(sandbox);
+vm.runInContext(src + '; this.ovCalc = ovCalc; this.ovSector = ovSector;', sandbox);
+const { ovCalc, ovSector } = sandbox;
+
+// ---------- fixtures: BUG/HACK-like rows ([sym, name, w]) ----------
+const A = [['PANW','Palo Alto Networks',6.7],['NET','Cloudflare',6.9],['CRWD','CrowdStrike',5.3],['FTNT','Fortinet',6.7],['ONLY_A','Only In A',10]];
+const B = [['PANW','Palo Alto',5.9],['NET','',5.6],['CRWD','CrowdStrike Holdings',6.3],['FTNT','Fortinet Inc',5.2],['ONLY_B','Only In B',20]];
+
+const R = ovCalc(A, B);
+assert.equal(R.rows.length, 4, 'only the 4 shared names, never one-sided rows');
+assert.ok(Math.abs(R.ov - (Math.min(6.7,5.9)+Math.min(6.9,5.6)+Math.min(5.3,6.3)+Math.min(6.7,5.2))) < 1e-9, 'overlap = sum of min weights');
+assert.ok(R.ov <= 100 && R.ov > 0);
+for (let i = 1; i < R.rows.length; i++) assert.ok(R.rows[i-1][4] >= R.rows[i][4], 'sorted by shared weight desc');
+assert.equal(R.rows[1][1], 'Cloudflare', 'name from A wins when present');
+const empty = ovCalc(A, [['ZZZ','None',50]]);
+assert.equal(empty.rows.length, 0); assert.equal(empty.ov, 0, 'no shared companies = 0%, never an error');
+
+// ---------- sector overlap ----------
+const SA = { technology: 92.84, industrials: 1.03 }, SB = { technology: 84.72, industrials: 11.41 };
+const S = ovSector({ sectors: SA, noSector: 6.1 }, { sectors: SB, noSector: 3.8 });
+assert.ok(Math.abs(S.ov - (84.72 + 1.03)) < 1e-9, 'sector overlap = sum of per-sector min');
+assert.equal(S.rows.length, 2);
+assert.equal(S.noA, 6.1); assert.equal(S.noB, 3.8, 'unclassified shares pass through for the footer line');
+const oneSided = ovSector({ sectors: SA }, { sectors: { energy: 30 } });
+assert.equal(oneSided.rows.length, 3, 'sectors present in only one fund still listed (min 0)');
+assert.equal(ovSector({ sectors: SA }, {}), null, 'missing sector data -> null -> honest "no data" note, never 0%');
+assert.equal(ovSector(null, { sectors: SB }), null);
+
+// ---------- source invariants ----------
+assert.ok(/ETF_SCHEMA = 4;/.test(html), 'schema bumped so cached holdings refetch and gain the sector split');
+assert.ok(html.includes('d.sectors = a.j.breakdown.sectors_pct'), 'etfLoad keeps the TickerInside sector split (same response, no new request)');
+assert.ok(html.includes("d.noSector = +a.j.breakdown.no_sector_pct||0"), 'unclassified share kept');
+const drawSel = cut('function drawEtfSel(){', 'function drawEtf(){');
+assert.ok(drawSel.includes('if(ovUi.open){ renderOv(); return; }'), 'drawEtfSel hands the card to the overlap screen while open');
+const drawF = cut('function drawEtf(){', '// ---- Fund overlap');
+assert.ok(drawF.includes('if(ovUi.open){ renderOv(); return; }'), 'live refreshes (drawEtf) never clobber the overlap screen');
+assert.ok(html.includes("if(e.target.closest('[data-ovopen]')){ ovEnter(); return; }"), 'entry button wired');
+assert.ok(html.includes("if(ovUi.open) return; const r = e.target.closest('[data-es]')"), 'instrument-sheet taps disabled while the overlap screen owns the card');
+assert.ok(html.includes('data-ovopen'), 'overlap entry in the funds bar');
+assert.ok(html.includes('attachAutocomplete(inp'), 'fund search reuses the existing autocomplete');
+assert.ok(html.includes("it.type==='etf' || it.type==='fund'"), 'search offers funds only, not stocks');
+assert.ok(html.includes("portfolioTracker.etfOv.v1"), 'the chosen pair persists on the device');
+
+// ---------- i18n: every new id registered in English ----------
+for (const k of ['ui-1615','ui-1616','ui-1617','ui-1618','ui-1619','ui-1620','ui-1623','ui-1624','ui-1625','ui-1627','ui-1628','ui-1629','ui-1630','ui-1631','ui-1632','ui-1633','ui-1634'])
+  assert.ok(en.includes(`"${k}":`), 'i18n-en.js registers ' + k);
+
+console.log('etf-overlap regressions: all assertions passed');
