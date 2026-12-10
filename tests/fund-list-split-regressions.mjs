@@ -1,4 +1,5 @@
 // ST-FUND-LIST-SPLIT regressions (Option C): split pill (daily | P/A/N + session %) on the Markets List - Funds screen.
+// v357 (Ori 2026-12-10): the Leaders/Laggards cards ARE the tables - all funds, 10 rows visible + scroll; the Other gainers/losers sections are gone.
 // Synthetic quotes only, injected into mq[]; no SEC/CNBC/Yahoo. The page clock is shifted (Date shim) to a fixed New York time per session so the real
 // preOf()/usSession() gates decide, and index.html is served with an in-memory test hook (the repo file is untouched).
 // stubbed (CNBC quotes/bars -> synthetic fixtures) or blocked, and the demo holding is a fake
@@ -218,7 +219,7 @@ async function runCase(vp, lang, sess) {
   await sleep(700);
   const info = JSON.parse(await ev(`(()=>{ const T=window.__flTest, q=s=>[...document.querySelectorAll(s)];
     const rect=e=>{const r=e.getBoundingClientRect();return {l:r.left,r:r.right,t:r.top,b:r.bottom,w:r.width,h:r.height}};
-    const fp=T.flParts(), order=[...fp.ups,...fp.dns].map(f=>f.s).concat(fp.g.map(f=>f.s),fp.d.map(f=>f.s));
+    const fp=T.flParts(), order=[...fp.ups,...fp.dns].map(f=>f.s);
     const domOrder=[...q('.fl-stage.up .fl-hero'),...q('.fl-stage.dn .fl-hero'),...q('.fl-row')].map(e=>e.dataset.etf);
     const byDaily=T.ETFS.map(t=>({t,p:T.fsPct(t)})).sort((a,b)=>b.p-a.p).map(x=>x.t);
     const splits=q('.fl-split').map(e=>{const d=e.querySelector('.fl-split-d'),x=e.querySelector('.fl-split-x'),par=e.closest('.fl-hero')||e.closest('.fl-row'),stage=e.closest('.fl-stage')||e.closest('.fl-rows');
@@ -226,15 +227,19 @@ async function runCase(vp, lang, sess) {
         rS:rect(e),rD:rect(d),rX:rect(x),rP:rect(par),rSt:rect(stage),dClip:d.scrollWidth>d.clientWidth+0.5,xClip:x.scrollWidth>x.clientWidth+0.5,ariaOk:(par.getAttribute('aria-label')||'')}});
     const plain=q('.fl-pct').map(e=>({sym:(e.closest('.fl-hero')||e.closest('.fl-row')).dataset.etf,t:e.textContent.trim(),c:e.className}));
     const rows=q('.fl-row').map(e=>({sym:e.dataset.etf,h:e.getBoundingClientRect().height,gc:getComputedStyle(e).gridTemplateColumns,overflow:e.scrollWidth>e.clientWidth+0.5}));
-    return JSON.stringify({order,domOrder,byDaily,splits,plain,rows,nSplit:q('.fl-split').length,sw:document.scrollingElement.scrollWidth,iw:innerWidth, fmt:Object.fromEntries(T.ETFS.map(t=>[t,[T.flFmt(T.fsPct(t)),T.fsExt(t)?T.flFmt(T.fsExt(t).pct):null,T.fsExt(t)?T.fsExt(t).kind:null]]))}); })()`));
+    const stages=q('.fl-stage').map(st=>{const sc=st.querySelector('.fl-scroll');return {cls:st.className,n:st.querySelectorAll('.fl-hero').length,mh:(sc&&sc.style.maxHeight)||'',scrollable:sc?sc.scrollHeight>sc.clientHeight+1:false}});
+    return JSON.stringify({order,domOrder,byDaily,splits,plain,rows,stages,nSplit:q('.fl-split').length,sw:document.scrollingElement.scrollWidth,iw:innerWidth, fmt:Object.fromEntries(T.ETFS.map(t=>[t,[T.flFmt(T.fsPct(t)),T.fsExt(t)?T.flFmt(T.fsExt(t).pct):null,T.fsExt(t)?T.fsExt(t).kind:null]]))}); })()`));
   ok('rank order in the DOM = flParts order', JSON.stringify(info.domOrder) === JSON.stringify(info.order), info.domOrder.join() + ' vs ' + info.order.join());
-  const sortedHeroOrder = info.byDaily; const gainers = info.order.slice(); 
-  ok('ranking is by the regular daily % only (leaders = top 3 daily, losers = bottom 3 daily)', info.order.slice(0, 3).join() === sortedHeroOrder.slice(0, 3).join() && info.order.slice(3, 6).join() === sortedHeroOrder.slice(-3).reverse().join(), info.order.slice(0, 6).join());
+  const expOrder = info.byDaily.filter((t) => DAILY[t] >= 0).concat(info.byDaily.filter((t) => DAILY[t] < 0).reverse());
+  ok('ranking is by the regular daily % only (Leaders = all gainers best-first, Laggards = all losers worst-first)', info.order.join() === expOrder.join(), info.order.join() + ' vs ' + expOrder.join());
+  const upSt = info.stages.find((s) => /\bup\b/.test(s.cls)), dnSt = info.stages.find((s) => /\bdn\b/.test(s.cls));
+  ok('all 19 funds render as hero rows in the two tables', info.stages.reduce((a, s) => a + s.n, 0) === 19, JSON.stringify(info.stages.map((s) => s.n)));
+  ok('Leaders table: all 12 gainers, capped at 10 visible rows with scroll', upSt && upSt.n === 12 && !!upSt.mh && upSt.scrollable, JSON.stringify(upSt));
+  ok('Laggards table: all 7 losers, no scroll cap', dnSt && dnSt.n === 7 && !dnSt.mh, JSON.stringify(dnSt));
   const withPrint = Object.entries(info.fmt).filter(([, v]) => v[1] != null).map(([k]) => k);
   if (!kind) {
     ok('regular: zero .fl-split, .fl-pct present on every card/row', info.nSplit === 0 && info.plain.length === 19, `${info.nSplit} splits, ${info.plain.length} pills`);
-    ok('regular: every list row is 32px high', info.rows.every((r) => Math.abs(r.h - 32) <= 0.6), JSON.stringify(info.rows.map((r) => r.h)));
-    ok('regular: rows keep the original 4-column grid (4 columns, unchanged)', info.rows.every((r) => r.gc.split(' ').length === 4), info.rows[0].gc);
+    ok('regular: no Other gainers/losers sections remain (no .fl-row)', info.rows.length === 0, `${info.rows.length} rows`);
   } else {
     const L = { pre: 'P', after: 'A', night: 'N' }[kind];
     const expected = Object.keys(SESS_PCT).filter((t) => info.fmt[t][1] != null);
@@ -242,9 +247,7 @@ async function runCase(vp, lang, sess) {
     ok(`letter is ${L} on every split (Latin, not translated)`, info.splits.every((s) => s.letter === L), info.splits.map((s) => s.letter).join());
     ok('both sides use flFmt (daily, then session % vs regular last)', info.splits.every((s) => s.dTxt === info.fmt[s.sym][0] && s.xTxt === L + info.fmt[s.sym][1]), info.splits.map((s) => `${s.sym}:${s.dTxt}|${s.xTxt}`).join(' '));
     ok('funds with no print stay a plain .fl-pct (no split)', ['XLC', 'NECK'].every((t) => info.plain.some((p) => p.sym === t) && !info.splits.some((s) => s.sym === t)), info.plain.map((p) => p.sym).join());
-    ok('list split is horizontal; hero split is a column', info.splits.filter((s) => !s.hero).every((s) => s.fd === 'row') && info.splits.filter((s) => s.hero).every((s) => s.fd === 'column') && info.splits.some((s) => s.hero) && info.splits.some((s) => !s.hero), JSON.stringify(info.splits.map((s) => s.fd)));
-    ok('list-row height stays 32px with a split', info.rows.every((r) => Math.abs(r.h - 32) <= 0.6), JSON.stringify(info.rows.map((r) => r.h)));
-    ok('split rows get a wider last grid column (>60px, computed); no row overflows', info.rows.filter((r) => info.splits.some((s) => s.sym === r.sym)).every((r) => !r.overflow && parseFloat(r.gc.split(' ')[3]) > 60), info.rows.map((r) => r.gc)[0]);
+    ok('every split is a hero split (column layout); no .fl-row splits remain', info.splits.every((s) => s.hero && s.fd === 'column') && info.rows.length === 0, JSON.stringify(info.splits.map((s) => s.fd)) + ` rows=${info.rows.length}`);
     ok('no clipping: capsule inside its row/card, halves not text-clipped, no horizontal page overflow', info.splits.every((s) => s.rS.r <= s.rSt.r + 0.5 && s.rS.l >= s.rSt.l - 0.5 && s.rS.r <= s.rP.r + 0.5 && s.rS.b <= s.rP.b + 0.5 && s.rS.t >= s.rP.t - 0.5 && !s.dClip && !s.xClip) && info.sw <= info.iw + 1, JSON.stringify(info.splits.filter((s) => !(s.rS.r <= s.rSt.r + 0.5 && s.rS.r <= s.rP.r + 0.5)).slice(0, 2)) + ` sw=${info.sw}/${info.iw}`);
     ok('capsule internals are LTR in both languages (daily left / top, session right / below)', info.splits.every((s) => s.dir === 'ltr' && (s.hero ? s.rD.t < s.rX.t && Math.abs(s.rD.l - s.rX.l) < 1 : s.rD.l < s.rX.l)), `${lang}`);
     const zero = info.splits.find((s) => s.sym === 'XLI');

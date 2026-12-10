@@ -1184,6 +1184,14 @@ html:not(.dark) .viewtgl3 button.on{background:#1e3a8a}
 .fl-ibar{margin-top:3px;margin-inline-start:18px;height:3px}
 .fl-row.fl-ed{padding-inline-start:24px}
 .fl-row .ft-del{width:16px;height:16px;font-size:10px;inset-inline-start:4px}
+/* v357 (Ori 2026-12-10): the two cards are the full tables - 10 rows visible, the rest scroll; names stay on one line */
+.fl-scroll{overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(148,163,184,.5) transparent;padding-inline-end:2px}
+.fl-scroll::-webkit-scrollbar{width:5px}
+.fl-scroll::-webkit-scrollbar-thumb{background:rgba(148,163,184,.45);border-radius:99px}
+.fl-scroll::-webkit-scrollbar-track{background:transparent}
+.fl-scroll .fl-hero .fl-nm{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl-hero.fl-ed{padding-inline-start:26px}
+.fl-hero .ft-del{position:absolute;top:50%;inset-inline-start:3px;transform:translateY(-50%);z-index:2;width:20px;height:20px;border-radius:50%;background:#ef4444;color:#fff;font-size:12px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 5px rgba(0,0,0,.45)}
 /* v353: Leaders/Losers selected row (option D): neutral soft fill, side padding so the rank badge is not clipped, no blue box. .fl-row.sel (Other gainers) is untouched. */
 .fl-hero,
 .fl-hero.lead{ padding: 6px 8px; margin: 2px 0; border-radius: 12px; outline: none; border: 0; -webkit-tap-highlight-color: transparent; }
@@ -5987,13 +5995,9 @@ function flParts(){
     if(p==null || !isFinite(p)) missing.push(f); else priced.push(f);
   });
   const sorted = priced.slice().sort((a,b)=>b.p-a.p);
-  const ups = sorted.filter(f=>f.p>=0).slice(0,3);                 // 0.00% counts as up
-  const dns = sorted.filter(f=>f.p<0).slice(-3).reverse();         // most negative, worst first
-  const hero = new Set([...ups, ...dns].map(f=>f.s));
-  const rest = sorted.filter(f=>!hero.has(f.s));
-  const g = rest.filter(f=>f.p>=0);   // stays descending
-  const d = rest.filter(f=>f.p<0);    // stays descending (mildest first, as in the mockup)
-  return {ups, dns, g, d, missing};
+  const ups = sorted.filter(f=>f.p>=0);            // v357 (Ori 2026-12-10): the Leaders card IS the gainers table - all gainers, best first
+  const dns = sorted.filter(f=>f.p<0).reverse();   // the Laggards card IS the losers table - all losers, worst first
+  return {ups, dns, missing};
 }
 // Option C: split pill (daily | P/A/N + session %) on the fund list; ranking and bars stay on the daily %. Session segment only when fsExt() (preOf gate) has a finite pct.
 const FL_SESS_LETTER = { pre:'P', after:'A', night:'N' };
@@ -6010,11 +6014,11 @@ function flPctCell(t, p){
     </div>`;
 }
 function flAria(f){ const e = fsExt(f.s); return `${f.s} ${f.n} ${flFmt(f.p)}` + (e && !e.halt && e.pct!=null && isFinite(e.pct) && f.p!=null && isFinite(f.p) ? ` ${FL_SESS_LETTER[e.kind]||'N'} ${flFmt(e.pct)}` : ''); }
-function flHeroCol(title, arr, kind, sel){
+function flHeroCol(title, arr, kind, sel, editOpen){
   return `<div class="fl-stage ${kind}">
     <h3><i class="fl-dot"></i>${title}<span class="fl-cnt">${arr.length}</span></h3>
-    ${arr.map((f,i)=>`
-      <button type="button" class="fl-hero${i===0?' lead':''}${f.s===sel?' sel':''}" data-etf="${f.s}"
+    <div class="fl-scroll">${arr.map((f,i)=>`
+      <button type="button" class="fl-hero${i===0?' lead':''}${f.s===sel?' sel':''}${editOpen?' fl-ed':''}" data-etf="${f.s}"
               aria-pressed="${f.s===sel}" aria-label="${flAria(f)}">
         <div class="fl-top">
           <div class="fl-rank">${i+1}</div>
@@ -6025,7 +6029,8 @@ function flHeroCol(title, arr, kind, sel){
           ${flPctCell(f.s, f.p)}
         </div>
         <div class="fl-ibar"><div class="fl-fill" style="${flFillHero(f.p)}"></div></div>
-      </button>`).join('')}
+        ${editOpen ? `<span class="ft-del" data-edel="${f.s}" role="button" aria-label="הסרת ${f.s} מהרשימה">\u2715</span>` : ''}
+      </button>`).join('')}</div>
   </div>`;
 }
 function flRow(f, sel, editOpen){
@@ -6045,10 +6050,10 @@ function flRow(f, sel, editOpen){
 }
 function renderFundList(){
   const sel = etfUi.sel;
-  const {ups,dns,g,d,missing} = flParts();
+  const {ups,dns,missing} = flParts();
   const stages = [
-    ups.length ? flHeroCol(I18n.p('ui-1527','מובילות'), ups, 'up', sel) : '',
-    dns.length ? flHeroCol(I18n.p('ui-1528','מושכות למטה'), dns, 'dn', sel) : ''
+    ups.length ? flHeroCol(I18n.p('ui-1527','מובילות'), ups, 'up', sel, etfEditOpen) : '',
+    dns.length ? flHeroCol(I18n.p('ui-1528','לאגארדס'), dns, 'dn', sel, etfEditOpen) : ''
   ].filter(Boolean).join('');
   const block = (cls, title, rows)=> rows.length ? `
     <div class="fl-sec ${cls}"><span class="fl-lab"><i class="fl-dot"></i>${title}</span>
@@ -6056,13 +6061,20 @@ function renderFundList(){
     <div class="fl-rows ${cls}">${rows.map(f=>flRow(f,sel,etfEditOpen)).join('')}</div>` : '';
   return `<div class="fl-wrap">
     ${stages ? `<div class="fl-stages">${stages}</div>` : ''}
-    <div class="fl-field">
-      ${block('up', I18n.p('ui-1529','שאר העולות'), g)}
-      ${g.length && d.length ? '<div class="fl-divline"></div>' : ''}
-      ${block('dn', I18n.p('ui-1530','שאר היורדות'), d)}
+    ${missing.length ? `<div class="fl-field">
       ${block('na', I18n.p('ui-1531','ללא ציטוט'), missing)}
-    </div>
+    </div>` : ''}
   </div>`;
+}
+// v357: cap each stage at 10 visible rows, the rest scroll; measured step so the 11th row peeks below the cut.
+function flCapScroll(root){
+  root.querySelectorAll('.fl-scroll').forEach(sc=>{
+    const rows = [...sc.children];
+    if(rows.length > 10){
+      const step = rows.length > 1 ? rows[1].offsetTop - rows[0].offsetTop : rows[0].offsetHeight;
+      sc.style.maxHeight = Math.round(step*10 + step*0.55) + 'px';
+    } else sc.style.maxHeight = '';
+  });
 }
 function drawEtfSel(){ const el = $('etfPick'); if(!el) return; const t = etfUi.sel;
   const ord = [...ETFS].sort((a,b)=>{ const pa = fsPct(a), pb = fsPct(b); return (pa==null)-(pb==null) || (pb||0)-(pa||0); });
@@ -6074,10 +6086,10 @@ function drawEtfSel(){ const el = $('etfPick'); if(!el) return; const t = etfUi.
   const rowsH = []; if(bub) for(let i = 0; i < ord.length; i += perRow) rowsH.push(`<div class="ft-row">${ord.slice(i, i+perRow).map(btile).join('')}</div>`);
   const cfg = !etfEditOpen ? '' : `<div class="ft-cfg"><div class="viewtgl3" role="group" aria-label="${I18n.p("ui-1538","סוג התצוגה")}"><button type="button" data-mapt="bub" class="${mode==='bub'?'on':''}" aria-pressed="${mode==='bub'}">${I18n.p("ui-1533","בועות")}</button><button type="button" data-mapt="heat" class="${mode==='heat'?'on':''}" aria-pressed="${mode==='heat'}">${I18n.p("ui-0512","מפת חום")}</button><button type="button" data-mapt="list" class="${list?'on':''}" aria-pressed="${list}">${I18n.p("ui-1532","רשימה")}</button></div><div class="fl-cfg-row"><span class="fl-cfg-note">${I18n.p("ui-1534","הבחירה נשמרת במכשיר")}</span><button type="button" class="btn btn-light btn-sm" data-ereset>${I18n.p("ui-0510","↺ איפוס לברירת מחדל")}</button></div>${bub ? `${I18n.p("ui-0507","<span class=\"ft-rp\"><small>עיגולים בשורה</small><span class=\"viewtgl\" role=\"group\" aria-label=\"מספר עיגולים בשורה\">")}${[2,3,4,5,6].map(n=>`<button type="button" data-rows="${n}" class="${n===perRow?'on':''}" aria-pressed="${n===perRow}">${n}</button>`).join('')}</span></span>` : ''}</div>`;
   const mapTitle = list ? `<b>${I18n.p("ui-1535","רשימה · קרנות")}</b>` : `<b>${bub ? I18n.p("ui-0511","מפת עיגולים") : I18n.p("ui-0512","מפת חום")}${I18n.p("ui-0516"," · הקרנות</b>")}`;
-  const mapInfo = list ? ib(I18n.p("ui-1537","שלוש המובילות ושלוש המושכות למטה בראש, ואחריהן שאר העולות והיורדות לפי השינוי היומי"), I18n.p("ui-1536","איך מסודרת רשימת הקרנות")) : ib(bub ? I18n.p("ui-0513","ממוין מהעולה ביותר ליורד ביותר · גודל הבועה = עוצמת השינוי היומי · צבע = כיוון") : I18n.p("ui-0514","ממוין מהעולה ביותר ליורד ביותר · צבע = שינוי יומי"), I18n.p("ui-0515","איך ממופה מפת הקרנות"));
+  const mapInfo = list ? ib(I18n.p("ui-1537","כל הקרנות בטבלאות המובילות והלאגארדס – עד 10 ניירות בכל טבלה, והשאר בגלילה"), I18n.p("ui-1536","איך מסודרת רשימת הקרנות")) : ib(bub ? I18n.p("ui-0513","ממוין מהעולה ביותר ליורד ביותר · גודל הבועה = עוצמת השינוי היומי · צבע = כיוון") : I18n.p("ui-0514","ממוין מהעולה ביותר ליורד ביותר · צבע = שינוי יומי"), I18n.p("ui-0515","איך ממופה מפת הקרנות"));
   const h = `<div class="fs-bar">${mapTitle}${mapInfo}<small>${ETFS.length}${I18n.p("ui-0517"," קרנות</small><button type=\"button\" class=\"fs-add fs-gear")}${etfEditOpen ? ' on' : ''}" data-eedit aria-expanded="${etfEditOpen}${I18n.p("ui-0518","\" aria-label=\"הגדרות המפה\" title=\"הגדרות\">⚙️</button></div>")}${cfg}`;
   if(el.innerHTML!==h) el.innerHTML = h;
-  const tiles = $('etfTiles'); let grid; if(list) grid = renderFundList(); else if(bub) grid = `<div class="ft-g bub">${rowsH.join('')}</div>`; else grid = `<div class="ft-g">${ord.map(htile).join('')}</div>`; if(tiles.innerHTML!==grid) tiles.innerHTML = grid; }
+  const tiles = $('etfTiles'); let grid; if(list) grid = renderFundList(); else if(bub) grid = `<div class="ft-g bub">${rowsH.join('')}</div>`; else grid = `<div class="ft-g">${ord.map(htile).join('')}</div>`; if(tiles.innerHTML!==grid) tiles.innerHTML = grid; if(list) flCapScroll(tiles); }
 function drawEtf(){ const t = etfUi.sel, d = etfData[t], ei = secInst({sym:t, type:'etf'}), q = iq(ei), pct = q && q.prev ? (q.price/q.prev-1)*100 : null;
   drawEtfSel(); $('etfView').querySelectorAll('button').forEach(b=>{ const on = b.dataset.ev===etfUi.view; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
   const isCust = etfCust.some(x=>x.t===t), hdH = `<div class="etfhd" role="button" tabindex="0" data-es="${t}">${logoHtml(t)}<div class="t"><b class="ltr">${ETF_LBL[t]||t}</b><small>${esc((d && d.name) || (q && q.name) || '')}</small></div><div class="r"><b class="num ${cls(pct)}">${pct!=null ? fmtPct(pct) : '—'}</b><span class="num muted">${q ? fmtPrice(q.ext ? q.ext.price : q.price, q.cur||'USD') : ''}</span>${extLineHtml(q && q.ext, 'etfx')}</div></div>`;
