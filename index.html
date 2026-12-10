@@ -4598,7 +4598,7 @@ function paintRowRchg(box, it, range, pts){
   el.innerHTML = ch.t;
   el.className = 'num '+cls(ch.c);
 }
-async function drawRowChart(box){ const sym = box.dataset.rch, a = assetOf(sym) || {}, it = secInst({sym, type:a.type||'stock', currency:a.currency}), R = rowRange[sym] || '1D', iv = ivOf(R), el = box.querySelector('.pc-chart');
+async function drawRowChart(box){ const sym = box.dataset.rch, a = assetOf(sym) || {}, it = secInst({sym, type:a.type||'stock', currency:a.currency}), R = rowRange[sym] || 'YTD', iv = ivOf(R), el = box.querySelector('.pc-chart');
   const seq = (box.__seq = (box.__seq||0) + 1), cnd = (rowStyle[sym] || 'candle')==='candle';
   box.querySelectorAll('[data-rcr] button').forEach(b=>b.classList.toggle('on', b.dataset.v===R)); box.querySelectorAll('[data-rcs] button').forEach(b=>b.classList.toggle('on', b.dataset.v===(cnd?'candle':'line')));
   box.querySelector('[data-rci]').innerHTML = IV_OPT[R].map(v=>`<button data-v="${v}" class="${v===iv?'on':''}">${IV_LBL[v]}</button>`).join(''); MiniEMA.mountControls(box.querySelector('[data-rci]')); MiniSMA.mountControls(box.querySelector('[data-rci]')); ChartTools.mountExpand(box.querySelector('[data-rci]'));
@@ -6945,7 +6945,7 @@ async function drawInstChart(){ const S = instSheet; if(!S) return; const it = S
   const q = iq(it); if(S.range==='1D' && q && q.prev) s.createPriceLine({price:q.prev, color:'#94a3b8', lineWidth:1, lineStyle:2, axisLabelVisible:false, title:I18n.p("ux-0579","סגירה")});
   { const P = computeAll().positions.find(x=>x.sym===it.sym); if(P && Math.abs(P.qty)>1e-9 && P.avg) s.createPriceLine({price:convertCur(P.avg, P.cur, it.cur||P.cur), color:'#f59e0b', lineWidth:1, lineStyle:2, axisLabelVisible:!hidden(), title:P.qty<0?I18n.p("ux-0611","מחיר שורט"):I18n.p("ux-0612","עלות")}); }
   posChart.timeScale().fitContent(); }
-function openInstSheet(it, range){ openSheet(instSheetHtml(it)); instSheet = {it, range:israelIndexMeta(it.sym)?(range||'1M'):'1D', style:'candle', seq:0}; if(it.sec&&!israelIndexMeta(it.sym)&&it.type!=='crypto') loadAbout(it.sym); if(it.sec&&!israelIndexMeta(it.sym)) obMount(it.sym);   // Non-index opens retain daily+candles; Israeli search opens verified daily-history month. v175: the order-book mount had been swallowed by this comment since v172
+function openInstSheet(it, range){ openSheet(instSheetHtml(it)); instSheet = {it, range:israelIndexMeta(it.sym)?(range||'1M'):'YTD', style:'candle', seq:0}; if(it.sec&&!israelIndexMeta(it.sym)&&it.type!=='crypto') loadAbout(it.sym); if(it.sec&&!israelIndexMeta(it.sym)) obMount(it.sym);   // Instrument sheets open on YTD except Israeli indices, which retain the verified month of daily history. v175: the order-book mount had been swallowed by this comment since v172
   // v84: buy / sell straight from any instrument screen (search, watchlist, market, news, reports) – pre-filled symbol, currency and live price
   $('sheetBody').querySelectorAll('[data-istx]').forEach(b=>b.onclick = ()=>{ const q = iq(it), bookingCur=isEuSec(it.sym)?'USD':it.cur, pr = q && q.price!=null ? convertCur(q.price,q.cur,bookingCur) : null, ty = b.dataset.istx, h = computeAll().positions.find(p=>p.sym===it.sym);
     openTxForm(ty, {symbol:it.sym, currency:bookingCur, assetType:it.type, date:today(), ...(ty==='sell' && h && h.qty>0 ? {qty:h.qty} : {}), ...(pr!=null ? {price: pr<10 ? Math.round(pr*10000)/10000 : Math.round(pr*100)/100} : {})}, null, null); });
@@ -7422,7 +7422,7 @@ function posReturnChoiceSync(){const root=$('isReturnChoice');if(!root||!$('posR
 function openHeldSheet(sym){ const back = heldSheetBack; heldSheetBack = null;
   if(back && String(back.sym).toUpperCase()===String(sym).toUpperCase()){ const a0 = assetOf(sym)||{}; openInstSheet(secInst({sym, type:a0.type||'stock', currency:a0.currency}), back.range); return; }
   openPosition(sym); }
-function openPosition(sym){ heldSheetBack = null; posReturnMode='price';ui.posRange='1D'; ui.posStyle='candle';
+function openPosition(sym){ heldSheetBack = null; posReturnMode='price';ui.posRange='YTD'; ui.posStyle='candle';
   const S = computeAll(), p = S.positions.find(x=>x.sym===sym) || S.closed.find(x=>x.sym===sym); if(!p) return;
   const cur = p.cur, short = p.qty<0, open = Math.abs(p.qty)>1e-9, q = state.quotes[sym]||{};
   openSheet(`<h3><span>${logoHtml(sym, true)}<span class="ltr">${esc(sym)}</span>${short?I18n.p("ui-0933","<span class=\"tag short\">שורט</span>"):''}${I18n.p("ui-0941","</span><button class=\"x\" data-close aria-label=\"סגירה\">✕</button></h3>\n    <div class=\"muted\" style=\"margin:-8px 0 10px;font-size:.85rem\">")}<div style="position:relative">${esc(p.asset.name||'')}${companyCapHtml(secInst({sym,type:p.asset.type||'stock',currency:cur}),mq[sym]||q)}</div></div>
@@ -9483,9 +9483,9 @@ $('posList').addEventListener('pointerdown', ()=>{ listTouch = true; });
 $('posList').addEventListener('click', e=>{ if(e.target.closest('.ct-expand')) return; const n = e.target.closest('[data-new]'); if(n) return openTxForm(n.dataset.new);
   const cm = e.target.closest('.pcard.pc,.pcard.full-inline');
   if(cm){ const sym = cm.dataset.sym;
-    if(e.target.closest('[data-ctoggle]')){ const o = !cm.classList.contains('open'); cm.classList.toggle('open', o); cm.querySelector('[data-ctoggle]').setAttribute('aria-expanded', o); if(o){rowRange[sym]='1D';rowStyle[sym]='candle';const el=cm.querySelector('.pc-chart'),old=rowCharts.get(el);if(old){old.remove();rowCharts.delete(el)}ui.expanded.add(sym)} else ui.expanded.delete(sym); rowChartsSync(); return; }
+    if(e.target.closest('[data-ctoggle]')){ const o = !cm.classList.contains('open'); cm.classList.toggle('open', o); cm.querySelector('[data-ctoggle]').setAttribute('aria-expanded', o); if(o){rowRange[sym]='YTD';rowStyle[sym]='candle';const el=cm.querySelector('.pc-chart'),old=rowCharts.get(el);if(old){old.remove();rowCharts.delete(el)}ui.expanded.add(sym)} else ui.expanded.delete(sym); rowChartsSync(); return; }
     const rb = e.target.closest('.pc-ch button'); if(rb){ const box = rb.closest('.pc-ch'), g = rb.parentElement.dataset;
-      if('rcr' in g) rowRange[sym] = rb.dataset.v; else if('rci' in g) ivSet(rowRange[sym] || '1D', rb.dataset.v); else if('rcs' in g) rowStyle[sym] = rb.dataset.v; drawRowChart(box); return; }
+      if('rcr' in g) rowRange[sym] = rb.dataset.v; else if('rci' in g) ivSet(rowRange[sym] || 'YTD', rb.dataset.v); else if('rcs' in g) rowStyle[sym] = rb.dataset.v; drawRowChart(box); return; }
     const a = e.target.closest('[data-cact]'); if(!a) return;
     if(a.dataset.cact==='open'){ const a0=assetOf(sym)||{}; return openInstSheet(secInst({sym, type:a0.type||'stock', currency:a0.currency}), '1D'); }
     const S = computeAll(), p = S.positions.find(x=>x.sym===sym); if(!p) return;
