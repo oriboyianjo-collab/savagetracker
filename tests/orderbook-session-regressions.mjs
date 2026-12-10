@@ -24,8 +24,32 @@ ctx.renderPosRchg(49.26);assert.match(els.obRchg.innerHTML,/\$49\.26/);assert.ma
 // an iq() quote that already carries .ext is used as-is (instrument sheet path)
 r=ctx.obSessQuote({price:10,prev:9,ext:{kind:'pre',price:11,chg:1,pct:10}});assert.deepEqual([r.kind,r.price,r.pct],['pre',11,10]);
 assert.equal(ctx.obSessQuote(null),null);
-// both writers of the header go through obSessQuote; the volume keeps its session tag (pre/after volume from CNBC ExtendedMktQuote, else 'last trading day')
+// Both writers of the price header go through obSessQuote independently of volume.
 assert.match(cut("{ const _oh = $('obRchg');",'v165:'),/obSessQuote\(q\)/);
 assert.match(cut('function renderPosRchg(','function updatePosLive('),/obSessQuote\(state\.quotes\[L\.sym\]\)/);
-assert.match(cut('function obVolDraw(','function obDraw('),/q\.ext\.kind==='pre'/);
-console.log('PASS order book header follows the current session: pre/after price + change, regular fallback, live re-render paths');
+
+// The current phase must never display regular or carry-over extended volume.
+const vEls={obVol:{innerHTML:''},obVph:{textContent:''}}, volState={quotes:{}};
+const now=Date.now(), samePhaseStart=now-600e3;
+let vSession='pre', vQ={x:{vol:220412577}}, vItem={sym:'SOXL'}, detailsDrawn=0;
+const vCtx={state:volState,document:{getElementById:id=>vEls[id]},detItem:()=>vItem,iq:()=>vQ,usSession:()=>vSession,marketOf:()=>'us',av3m:{},av3mWin:{},I18n:{p:(k,t)=>k,locale:'en-US'},detFmtBig:String,fmtTime:String,ib:()=>'',preOf:({pre})=>pre.ts>=samePhaseStart ? pre : null};
+vm.createContext(vCtx); vm.runInContext(cut('function obVolDraw()','function obDraw('),vCtx);
+const shown=(value,tag)=>{assert.match(vEls.obVol.innerHTML,value);assert.equal(vEls.obVph.textContent,tag);};
+vCtx.obVolDraw(); shown(/—/,'ui-0585');
+vQ.extVol={kind:'after',vol:553791,ts:now-2000}; vCtx.obVolDraw(); shown(/—/,'ui-0585');
+vQ.extVol={kind:'pre',vol:22157377,ts:now-86400e3}; vCtx.obVolDraw(); shown(/—/,'ui-0585');
+vQ.extVol={kind:'pre',vol:22157377,ts:now+600e3}; vCtx.obVolDraw(); shown(/—/,'ui-0585');
+volState.quotes.SOXL={extVol:{kind:'pre',vol:20000000,ts:now-4000}}; vCtx.obVolDraw(); shown(/20000000/,'ui-0585');
+// Exercise the actual portfolio callback from index.html, with no second tick or average callback.
+const fetchCallback=s.match(/instQuotes\(\[posDet\]\)\.then\(\(\)=>\{ if\(sheetSym===sym && posDet\?\.sym===sym\)\{ drawDet\(\); obVolDraw\(\); \} \}\)/)?.[0];
+assert.ok(fetchCallback, 'portfolio quote completion redraws the correct sheet volume');
+Object.assign(vCtx,{instQuotes:()=>{vQ.extVol={kind:'pre',vol:22157377,ts:now-2000};return Promise.resolve();}, posDet:vItem,sheetSym:vItem.sym,sym:vItem.sym,drawDet:()=>detailsDrawn++});
+await vm.runInContext(fetchCallback,vCtx); assert.equal(detailsDrawn,1); shown(/22157377/,'ui-0585');
+vQ.ext={kind:'pre',ts:now,price:35.02,vol:null}; vCtx.obVolDraw(); shown(/22157377/,'ui-0585');
+vSession='post'; vCtx.obVolDraw(); shown(/—/,'ui-0586');
+vQ.extVol={kind:'after',vol:120000,ts:now-1000}; vCtx.obVolDraw(); shown(/120000/,'ui-0586');
+vSession='night'; vCtx.obVolDraw(); shown(/—/,'ui-1637');
+vSession='reg'; vCtx.obVolDraw(); shown(/220412577/,'');
+vSession='closed'; vCtx.obVolDraw(); shown(/220412577/,'ui-0587');
+assert.ok(s.includes('extVol:pre && pre.vol!=null ? {kind:pre.kind, ts:pre.ts, vol:pre.vol} : null'));
+console.log('PASS order book current-session price, phase-specific CNBC volume, date/phase checks and portfolio fetch repaint');
