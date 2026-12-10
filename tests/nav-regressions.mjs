@@ -10,12 +10,14 @@ assert.ok(html.includes('d.ghost.style.top=(y-d.offset)'),'row follows the held 
 const fn=html.match(/function swipeTarget\(dx\)\{[^\n]+\}/)?.[0];assert.ok(fn);
 let buttons=[];
 const ctx=vm.createContext({ui:{tab:'b'},document:{querySelectorAll:()=>buttons}});vm.runInContext(fn,ctx);
-const set=(rows,current)=>{buttons=rows.map(([tab,left,width=40])=>({dataset:{tab},getBoundingClientRect:()=>({left,width})}));ctx.ui.tab=current;};
+const set=(rows,current)=>{buttons=rows.map(([tab,left,width=40])=>({dataset:{tab},classList:{contains:k=>k==='on'&&tab===current},getBoundingClientRect:()=>({left,width})}));ctx.ui.tab=current;};
 set([['a',0],['b',50],['c',100]],'b');assert.equal(ctx.swipeTarget(-120),'c');assert.equal(ctx.swipeTarget(120),'a');
 set([['a',100],['b',50],['c',0]],'b');assert.equal(ctx.swipeTarget(-120),'a');assert.equal(ctx.swipeTarget(120),'c');
 set([['a',75],['b',0],['c',150]],'a');assert.equal(ctx.swipeTarget(-120),'c');assert.equal(ctx.swipeTarget(120),'b');
 set([['a',0],['b',50,0],['c',100]],'a');assert.equal(ctx.swipeTarget(-120),'c');assert.equal(ctx.swipeTarget(120),null);
 set([['a',0]],'a');assert.equal(ctx.swipeTarget(-120),null);assert.equal(ctx.swipeTarget(120),null);
 set([['a',0],['b',50]],'perf');assert.equal(ctx.swipeTarget(-120),null);
+// Overlap uses the Markets content section but moves relative to its own active button.
+set([['watch',0],['market',50],['news',110],['fin',150],['ov',200]],'ov');ctx.ui.tab='market';assert.equal(ctx.swipeTarget(120),'fin');assert.equal(ctx.swipeTarget(-120),null);
 assert.equal((html.match(/const target=swipeTarget\(dx\)/g)||[]).length,2,'both ordinary and rapid second watch swipes must use physical positions');
 console.log('PASS stable drag capture/cleanup/finger geometry and physical LTR/RTL/reordered/hidden/edge/no-wrap swipe targets');

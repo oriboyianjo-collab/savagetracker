@@ -328,6 +328,8 @@ html.dark .hcard{box-shadow:0 14px 34px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,2
 .set-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 2px 10px}.set-bar h2{margin:0;font-size:1.1rem}.set-back{padding:6px 12px;border-radius:10px}
 @media (max-width:370px){.brand span{font-size:1.28rem}.brand img{width:40px;height:40px}.top .tot-val{font-size:2rem}.hst{padding:5px 6px}.hst b{font-size:.72rem}.hb .ic{width:19px;height:19px}}
 @keyframes swl{from{transform:translateX(-28px);opacity:.4}to{transform:none;opacity:1}}@keyframes swr{from{transform:translateX(28px);opacity:.4}to{transform:none;opacity:1}}.tab.sw-l{animation:swl .22s ease-out}.tab.sw-r{animation:swr .22s ease-out}
+/* Keep sliding content inside the viewport; the fixed bottom bar is outside main. */
+main:has(.tab.sw-l,.tab.sw-r,#wlLists.wl-sw-l,#wlLists.wl-sw-r){overflow-x:clip}
 .sheet-bg{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
 .sheet-bg.open{opacity:1;pointer-events:auto}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--bg-fff);border-radius:22px 22px 0 0;max-height:92vh;max-height:92dvh;overflow:auto;transform:translateY(105%);transition:transform .25s ease;padding:8px 16px calc(16px + var(--safe-b));max-width:820px;margin:0 auto;overscroll-behavior:contain;visibility:hidden}
@@ -9289,26 +9291,26 @@ function imgvHide(){ if(!IV.el || IV.el.hidden) return; IV.inNav = false; IV.el.
 function imgvClose(){ navDrop('imgv'); imgvHide(); }
 document.addEventListener('keydown', e=>{ if(IV.el && !IV.el.hidden && e.key==='Escape') imgvClose(); });
 // ---- swipe between tabs (v42) ----
-(function(){ let sx=0, sy=0, st=0, ok=false, watchDir=0, watchAt=0, watchExpiry=null;
+(function(){ let sx=0, sy=0, st=0, ok=false, fromBar=false, watchDir=0, watchAt=0, watchExpiry=null;
   const WATCH_PAIR_GAP=400; // Only a rapid consecutive pair, measured from first lift to second touch.
-  function swipeTarget(dx){const tabs=[...document.querySelectorAll('nav.bottom button[data-tab]:not([hidden])')].map(b=>({tab:b.dataset.tab,rect:b.getBoundingClientRect()})).filter(b=>b.rect.width>0).sort((a,b)=>a.rect.left-b.rect.left).map(b=>b.tab),i=tabs.indexOf(ui.tab),j=i+(dx<0?1:-1);return i>=0&&j>=0&&j<tabs.length?tabs[j]:null}
+  function swipeTarget(dx){const tabs=[...document.querySelectorAll('nav.bottom button[data-tab]:not([hidden])')].map(b=>({tab:b.dataset.tab,active:b.classList.contains('on'),rect:b.getBoundingClientRect()})).filter(b=>b.rect.width>0).sort((a,b)=>a.rect.left-b.rect.left),i=tabs.findIndex(b=>b.active),j=i+(dx<0?1:-1);return i>=0&&j>=0&&j<tabs.length?tabs[j].tab:null}
   const watchReset = ()=>{ watchDir=0; watchAt=0;if(watchExpiry!==null)clearTimeout(watchExpiry);watchExpiry=null; };
   document.addEventListener('click',watchReset,{passive:true});
   const NOSW = 'input,textarea,select,[contenteditable],.editing,.imgv,.sheet,.sheet-bg,.ct-work,.chart.xh,.chart.zoomed,.rpills,.dcards,.rpop';   // v44: charts/cards/nav swipe too; chip rows only if they really scroll (scrollsX)
   function scrollsX(el){ for(; el && el !== document.body; el = el.parentElement){ if(el.scrollWidth > el.clientWidth + 2){ const o = getComputedStyle(el).overflowX; if(o==='auto' || o==='scroll') return true; } } return false; }
   function blocked(t){ if(!(t instanceof Element)) return true; if(t.closest(NOSW)) return true; if($('sheetBg').classList.contains('open') || document.querySelector('dialog[open],.modal.open,.modal-bg.open')) return true; return scrollsX(t); }
-  document.addEventListener('touchstart', e=>{ ok = e.touches.length===1 && !blocked(e.target); if(!ok){ watchReset(); return; } sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now();if(watchAt&&st-watchAt>WATCH_PAIR_GAP)watchReset(); }, {passive:true});
+  document.addEventListener('touchstart', e=>{ ok = e.touches.length===1 && !blocked(e.target); if(!ok){ watchReset(); return; } fromBar=!!e.target.closest('nav.bottom'); sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now();if(watchAt&&st-watchAt>WATCH_PAIR_GAP)watchReset(); }, {passive:true});
   document.addEventListener('touchmove', e=>{ if(ok && e.touches.length > 1){ ok = false; watchReset(); } }, {passive:true});
   document.addEventListener('touchend', e=>{ if(!ok) return; ok = false; const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
     if(Math.abs(dx) < 60 || Math.abs(dx) < 1.5*Math.abs(dy) || Date.now() - st > 900){ watchReset(); return; }
-    if(ui.tab==='watch'){ const direction = dx>0 ? 1 : -1, now = Date.now();
+    if(ui.tab==='watch' && !fromBar){ const direction = dx>0 ? 1 : -1, now = Date.now();
       if(watchDir===direction && st>=watchAt&&st-watchAt<=WATCH_PAIR_GAP){ watchReset(); const target=swipeTarget(dx);if(target)setTab(target);return; }
       watchReset();watchDir=direction; watchAt=now;watchExpiry=setTimeout(()=>{if(!ok)watchReset();},WATCH_PAIR_GAP);
       const wl = wlData.lists, wi = wl.findIndex(l=>l.id===wlCur().id), wj = wi + (dx < 0 ? 1 : -1);   // v124: first swipe moves between lists; a rapid second same-direction swipe begun within 400ms follows adjacent main-tab order; an older swipe expires
       if(wl.length > 1 && wi >= 0 && wj >= 0 && wj < wl.length){ wlData.cur = wl[wj].id; saveWl(); wlMenu = null; renderWatch(); }   // v113: drawWatch animates the list body only - the section no longer translates (in RTL it scrolled the whole shell sideways)
       return; }
     watchReset();const target=swipeTarget(dx);if(!target)return; // The next screen is opposite the finger, using physical bar positions; no wrap.
-    setTab(target); const sec = $('tab-'+target); if(sec && !matchMedia('(prefers-reduced-motion: reduce)').matches){ sec.classList.remove('sw-l','sw-r'); void sec.offsetWidth; sec.classList.add(dx > 0 ? 'sw-l' : 'sw-r'); setTimeout(()=>sec.classList.remove('sw-l','sw-r'), 260); }
+    setTab(target); const sec = document.querySelector('main > section.tab.on'); if(sec && !matchMedia('(prefers-reduced-motion: reduce)').matches){ sec.classList.remove('sw-l','sw-r'); void sec.offsetWidth; sec.classList.add(dx > 0 ? 'sw-l' : 'sw-r'); setTimeout(()=>sec.classList.remove('sw-l','sw-r'), 260); }
   }, {passive:true});
   document.addEventListener('touchcancel', ()=>{ ok = false; watchReset(); }, {passive:true});
 })();
