@@ -1514,11 +1514,13 @@ html[dir=ltr] .ib-bg.ov-info .irr-pop-close{left:auto;right:8px}
 .ov-hh{display:flex;justify-content:center;gap:12px;font-size:.8rem;font-weight:800;color:var(--text)}.ov-hh small{display:block;font-size:.53rem;color:var(--muted);font-weight:500;margin-top:1px}
 .ov-list{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:4px 10px 2px;margin:0 0 10px}.ov-lh{display:flex;justify-content:space-between;gap:8px;font-size:.6rem;color:var(--muted);padding:6px 2px 2px;border-bottom:1px solid var(--border)}.ov-lh b{font-weight:600}
 .ov-top-ten summary{cursor:pointer}.ov-top-ten summary b::before{content:"▸ ";color:var(--muted)}.ov-top-ten[open] summary b::before{content:"▾ "}.ov-top-ten .ov-uncl a{color:inherit}.ov-top-ten .ov-row{margin-inline:8px}
+button.ov-company-row{display:block;width:100%;text-align:start;background:none;border:0;color:inherit;font:inherit;margin:0;cursor:pointer;padding:7px 2px 5px;border-bottom:1px solid var(--border)}button.ov-company-row:focus-visible{outline:2px solid var(--primary-d);outline-offset:-2px;border-radius:5px}.ov-company-row .ov-nm{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--border)}
+.ov-about-dialog{width:min(420px, calc(100% - 30px));max-height:65dvh;padding:0;border:1px solid var(--border);border-radius:16px;background:var(--card);color:var(--text);box-shadow:0 18px 60px #0008;font:inherit;overflow:auto}.ov-about-dialog::backdrop{background:#050a13b8}.ov-about-head{display:flex;justify-content:space-between;gap:14px;padding:16px 17px 10px}.ov-about-head small{display:block;color:var(--muted);margin-bottom:5px}.ov-about-head h2{margin:0;font-size:1.12rem}.ov-about-close{align-self:flex-start;width:36px;height:36px;flex:none;border:1px solid var(--border);border-radius:50%;color:var(--text);background:transparent;font-size:1.25rem;cursor:pointer}.ov-about-copy{padding:4px 17px 18px}.ov-about-copy .about-txt{line-height:1.55}.ov-about-copy .about-src{margin-top:14px}
 .ov-row{padding:7px 2px 5px;border-bottom:1px solid var(--border)}.ov-row:last-of-type{border-bottom:0}.ov-r1{display:flex;align-items:center;gap:7px}
 .ov-tk{font-size:.8rem;font-weight:800;color:var(--text);width:52px;flex:none;letter-spacing:.15px;text-align:start}.ov-sec .ov-tk{width:auto;min-width:0;font-size:.72rem}
 .ov-nm{flex:1;min-width:0;font-size:.6rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:start;direction:ltr}
 .ov-wts,.ov-colh{display:grid;grid-template-columns:2.85rem 2.85rem;column-gap:.35rem;text-align:end;flex:none;white-space:nowrap}.ov-wts{font-size:.64rem;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
-.ov-barline{height:4px;border-radius:99px;background:rgba(127,127,127,.12);margin-top:5px;direction:ltr}.ov-barline div{height:4px;border-radius:99px;min-width:6px;background:linear-gradient(to left,rgba(52,211,153,.3),rgba(52,211,153,.7) 50%,rgba(52,211,153,.92) 85%,rgba(255,255,255,.4));box-shadow:0 0 8px rgba(52,211,153,.3)}
+.ov-barline{display:block;height:4px;border-radius:99px;background:rgba(127,127,127,.12);margin-top:5px;direction:ltr}.ov-barline span{display:block;height:4px;border-radius:99px;min-width:6px;background:linear-gradient(to left,rgba(52,211,153,.3),rgba(52,211,153,.7) 50%,rgba(52,211,153,.92) 85%,rgba(255,255,255,.4));box-shadow:0 0 8px rgba(52,211,153,.3)}
 .ov-fold{display:flex;align-items:center;gap:6px;color:inherit;font:inherit;font-weight:600;text-align:start;padding:0;background:none;border:0;border-radius:4px;cursor:pointer;scroll-margin-block-start:90px}.ov-fold span{color:var(--muted);font-size:14px;line-height:.7}
 .ov-more{display:block;width:100%;background:none;border:0;font:inherit;font-size:.62rem;color:var(--muted);padding:7px;cursor:pointer}
 .ov-uncl{font-size:.58rem;color:var(--muted);padding:6px 2px 4px;text-align:center}
@@ -6175,7 +6177,39 @@ function ovSector(A, B){ const sa = A && A.sectors, sb = B && B.sectors; if(!sa 
   out.sort((x,y)=>y[4]-x[4]); return {rows:out, ov, noA:+A.noSector||0, noB:+B.noSector||0}; }
 const ovHave = t=>{ const d = etfData[t]; return !!(d && Array.isArray(d.rows) && d.rows.length); };
 const ovName = t=>{ const d = etfData[t], c = etfCust.find(x=>x.t===t); return (d && d.name) || (c && c.name) || ''; };
-function ovRow(r, mx, sec){ return `<div class="ov-row"><div class="ov-r1"><span class="ov-tk${sec?'':' ltr'}">${esc(sec ? ovSectName(r[0]) : r[0])}</span><span class="ov-nm">${esc(sec ? '' : r[1])}</span><span class="ov-wts ltr"><span>${r[2].toFixed(2)}%</span><span>${r[3].toFixed(2)}%</span></span></div><div class="ov-barline"><div style="width:${Math.max(6, r[4]/mx*100).toFixed(0)}%"></div></div></div>`; }
+function ovRow(r, mx, sec){ const body=`<span class="ov-r1"><span class="ov-tk${sec?'':' ltr'}">${esc(sec ? ovSectName(r[0]) : r[0])}</span><span class="ov-nm">${esc(sec ? '' : r[1])}</span><span class="ov-wts ltr"><span>${r[2].toFixed(2)}%</span><span>${r[3].toFixed(2)}%</span></span></span><span class="ov-barline"><span style="width:${Math.max(6, r[4]/mx*100).toFixed(0)}%"></span></span>`;
+  return sec || !/^[A-Z0-9][A-Z0-9.\-]{0,14}$/.test(r[0]) ? `<div class="ov-row">${body}</div>` : `<button type="button" class="ov-row ov-company-row" data-ovcompany="${esc(r[0])}" data-ovname="${esc(r[1])}" aria-haspopup="dialog">${body}</button>`; }
+function ovCompanyCopy(profile,sym,en){
+  if(profile?.symbol!==sym || !/^https:\/\/(www\.|data\.)?sec\.gov\//i.test(profile.url||'') ||
+     !/^(10-K|20-F|40-F)(?:\/A)?$/.test(profile.form||'') || !/^\d{4}-\d{2}-\d{2}$/.test(profile.filing_date||'')) return null;
+  const he=!en && (profile.full_he || profile.short_he);
+  const text=v=>typeof v==='string'?v.trim():'';
+  const full=text(he?profile.full_he:profile.full_en), short=text(he?profile.short_he:profile.short_en);
+  const pattern=he?/(?:הפלטפורמ(?:ה|ות)(?: והשירותים)?|המוצרים|השירותים|הפתרונות) שלנו[^.!?]{35,350}[.!?]/:/(?:Our|The company’s) (?:platforms?|products?|services?|solutions?)\b[^.!?]{35,350}[.!?]/i;
+  return {body:full.match(pattern)?.[0]||short, lang:he?'he':'en'};
+}
+function ovCompanyOpen(btn){
+  const sym=btn.dataset.ovcompany, en=I18n.language==='en', n=btn.dataset.ovname||sym, d=document.createElement('dialog');
+  const name=SECDIR?.bySym.get(sym)?.[1] || n;
+  d.className='ov-about-dialog'; d.dir=en?'ltr':'rtl'; d.setAttribute('aria-labelledby','ovAboutTitle');
+  d.innerHTML=`<div class="ov-about-head"><div><small>${en?'What the company does':'מה החברה עושה'} · <bdi>${esc(sym)}</bdi></small><h2 id="ovAboutTitle" dir="auto">${esc(name)}</h2></div><button type="button" class="ov-about-close" aria-label="${en?'Close':'סגירה'}" autofocus>×</button></div><div class="ov-about-copy"><p class="about-txt" aria-live="polite"></p><p class="about-src"></p></div>`;
+  const txt=d.querySelector('.about-txt'), src=d.querySelector('.about-src');
+  txt.textContent=en?'Loading company description…':'טוען את תיאור החברה…';
+  d.querySelector('button').onclick=()=>d.close();
+  d.addEventListener('click',e=>{if(e.target===d)d.close()});
+  d.addEventListener('close',()=>{d.remove(); const restore=btn.isConnected?btn:document.querySelector(`[data-ovcompany="${CSS.escape(sym)}"]`); restore?.focus({preventScroll:true});},{once:true});
+  document.body.append(d);d.showModal();
+  if(name===sym) loadSecDir().then(dir=>{const row=dir?.bySym.get(sym);if(row&&!row[2]&&d.isConnected)d.querySelector('h2').textContent=row[1];}).catch(()=>{});
+  fetch('company-profiles/'+encodeURIComponent(sym)+'.json?h='+Math.floor(Date.now()/36e5),{cache:'no-store',signal:AbortSignal.timeout(8000)})
+    .then(r=>r.ok?r.json():null).catch(()=>null).then(p=>{
+      if(!d.isConnected)return;
+      const copy=ovCompanyCopy(p,sym,en);
+      txt.dir='auto';txt.lang=copy?.body?copy.lang:(en?'en':'he');
+      txt.textContent=copy?.body||(en?'No verified company description is available yet.':'עדיין אין תיאור מאומת של החברה.');
+      if(copy) src.innerHTML=aboutSourceHtml(p);
+    });
+}
+
 function ovEnter(){ ovSides(); ovUi.open = true; ovPick = null; ovAll = false; saveOvUi();
   etfAddOpen = false; drawEtfAdd();
   ['etfHd','etfInfo','etfSortWrap','etfBody','etfNote'].forEach(id=>{ const x = $(id); if(x) x.innerHTML = ''; });
@@ -6241,6 +6275,7 @@ function renderOv(){ const head = $('etfPick'), body = $('etfTiles'); if(!head |
       ovUi[ovPick] = s; delete ovErr[s]; delete ovRefetch[s]; ovPick = null; ovAll = false; saveOvUi(); renderOv(); }, it=>it.type==='etf' || it.type==='fund'); } }
 }
 function ovClick(e){
+  const company=e.target.closest('[data-ovcompany]'); if(company){ovCompanyOpen(company);return;}
   const fold = e.target.closest('[data-ovfold],[data-ovmore]');
   if(fold){ const fromEnd = fold.hasAttribute('data-ovmore'), keyboard = e.detail===0;
     ovAll = !ovAll; renderOv(); const heading = $('ovFold');

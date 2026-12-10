@@ -89,4 +89,20 @@ assert.ok(html.includes("e.target.closest('[data-ovfold],[data-ovmore]')"), 'hea
 assert.ok(html.includes('aria-controls="ovSharedRows"'), 'both buttons reference the controlled rows');
 assert.ok(en.includes('"ui-1642":"Show fewer"'), 'expanded footer is localized');
 
+// ---------- company profile from a holding, never from a sector ----------
+vm.runInContext(cut('function ovCompanyCopy(', 'function ovCompanyOpen(') + '; this.ovCompanyCopy = ovCompanyCopy;', sandbox);
+const company=sandbox.ovCompanyCopy;
+const filing={symbol:'PANW',url:'https://www.sec.gov/Archives/example',form:'10-K',filing_date:'2026-09-10',
+  short_en:'We supply cybersecurity services.',short_he:'ספקית שירותי אבטחת מידע.',
+  full_en:'Intro. Our platforms and services help secure computers, applications, and cloud networks worldwide.'};
+assert.match(company(filing,'PANW',true).body,/^Our platforms and services/);
+assert.equal(company(filing,'PANW',false).lang,'he');
+assert.equal(company({...filing,short_he:''},'PANW',false).lang,'en');
+assert.equal(company({...filing,short_en:'',full_en:''},'PANW',true).body,'');
+assert.equal(company(filing,'OTHER',true),null);
+assert.equal(company({...filing,url:'https://www.sec.gov.example.com/fake'},'PANW',true),null);
+assert.equal(company({...filing,form:'8-K'},'PANW',true),null);
+assert.match(html,/return sec \|\| .*data-ovcompany=/,'holding links do not alter sector rows');
+assert.match(html,/txt\.textContent=copy\?\.body/,'filing text is treated as text, never markup');
+
 console.log('etf-overlap regressions: all assertions passed');
