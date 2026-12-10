@@ -4826,17 +4826,18 @@ async function idxApply(q){
 async function idxSpark(){
   let ch = false;
   for(const x of IDX){ const f = FUT.find(v=>v.k===x.k), useFut = f ? idxFutLive(x.k) && (usSession()!=='reg' || !idxCashOk(x)) : false, q = useFut ? {sym:f.c, date:''} : idxData.q[x.k]; if(!q || (!useFut && !q.date)) continue;
-    const fut = useFut || /^@/.test(q.sym||''), store = useFut ? idxData.fsp : idxData.sp, sp = store[x.k], open = useFut ? true : q.status==='REG_MKT';   // v381: futures (index futures, oil) trade almost around the clock: last 24 hours of bars, no 09:30-16:00 filter
+    const fut = useFut || /^@/.test(q.sym||'') || idxIsFx(q.sym), store = useFut ? idxData.fsp : idxData.sp, sp = store[x.k], open = useFut ? true : q.status==='REG_MKT';   // v381: futures (index futures, oil) trade almost around the clock: last 24 hours of bars, no 09:30-16:00 filter
     if(sp && sp.sym===q.sym && sp.date===q.date && (fut ? Date.now()-sp.at < ((sp.pts&&sp.pts.length>1) ? 5*60e3 : 60e3) : (!open || Date.now()-sp.at < 5*60e3))) continue;
     let url, st = '';
     if(fut){ const ny = zoned('America/New_York', new Date()).date; url = `https://ts-api.cnbc.com/harmony/app/bars/${encodeURIComponent(q.sym)}/5M/${addDays(ny,-3).replace(/-/g,'')}000000/${addDays(ny,1).replace(/-/g,'')}000000/adjusted/EST5EDT.json`; }
     else { st = q.date.replace(/-/g,''); url = `https://ts-api.cnbc.com/harmony/app/bars/${encodeURIComponent(q.sym)}/5M/${st}000000/${addDays(q.date,1).replace(/-/g,'')}000000/adjusted/EST5EDT.json`; }
     try{ const j = await fetchJSON(url, 10000), bars = (j && j.barData && j.barData.priceBars) || []; let pts;
-      if(fut){ const tm = b=>+b.tradeTimeinMills||0, last = bars.reduce((m,b)=>Math.max(m,tm(b)),0); pts = last ? bars.filter(b=>tm(b)>=last-24*3600e3).sort((a,b)=>tm(a)-tm(b)).map(b=>+b.close).filter(v=>v>0) : []; }
+      if(fut){ const tm = b=>+b.tradeTimeinMills||0, last = bars.reduce((m,b)=>Math.max(m,tm(b)),0); pts = last ? bars.filter(b=>tm(b)>=last-(idxIsFx(q.sym)?12:24)*3600e3).sort((a,b)=>tm(a)-tm(b)).map(b=>+b.close).filter(v=>v>0) : []; }
       else pts = bars.filter(b=>{ const t = String(b.tradeTime||''), hm = +t.slice(8,12); return t.slice(0,8)===st && hm>=930 && hm<1600; }).map(b=>+b.close).filter(v=>v>0);
       store[x.k] = {sym:q.sym, date:q.date, at:Date.now(), pts}; ch = true; }catch(e){ console.warn('index bars', x.s, e.message); } }
   if(ch){ idxSave(); renderIdx(); }
 }
+function idxIsFx(sym){ const u = String(sym||'').toUpperCase(); return u==='.DXY' || /^[A-Z]{3,6}=$/.test(u); }   // v397 (Ori 2026-12-10 approved): currency pairs and DXY trade around the clock -> rolling last-12-hours chart
 function sparkSvg(pts, prev, up, W = 58, H = 30, plain){
   if(!pts || pts.length < 2) return '';
   return MiniEMA.spark(pts,prev,up,W,H,plain);
@@ -4867,7 +4868,15 @@ attachAutocomplete($('idxSearch'), $('idxAc'), it=>{ $('idxSearch').value = ''; 
   const qs = cr ? sym+'.CM=' : sym, nk = 'sec:'+sym;
   cnbcQuotes([qs]).then(q=>{ const u = q && q[qs];
     if(u && u.price!=null && u.prev){ idxData.q[nk] = {last:u.price, prev:u.prev, sym:qs, etf:false, status:u.status||'', ts:u.ts||null, date:u.date||'', pre:null}; yMergeIdx(nk); idxSave(); idxSpark().catch(e=>console.warn('index sparkline', e.message)); }
-    renderIdx(); }).catch(e=>{ console.warn('index tile add', e.message); renderIdx(); }); }, null, true);
+    renderIdx(); }).catch(e=>{ console.warn('index tile add', e.message); renderIdx(); }); }, null, true, q=>idxDbSearch(q));
+// v397: the tile search also lists the app's own database: every currency pair with a CNBC symbol (+DXY), commodities, yields and world indices
+function idxDbSearch(q){ const raw=String(q||'').trim().toLowerCase(); if(!raw) return []; const out=[], add=(sym,name,ex)=>{ if(sym&&!out.some(o=>o.sym===sym)) out.push({sym,name,type:'index',currency:'USD',ex,dbx:1}); };
+  try{ fxSearch(q).filter(f=>f.q&&!f.der).forEach(f=>add(f.q,f.code+' · '+f.n,'מט״ח'));
+    const hit=(c,extra)=>[c.s,c.k,c.n,I18n.t(c.n),extra||''].some(v=>String(v||'').toLowerCase().includes(raw));
+    COM_CAT.filter(c=>hit(c)).forEach(c=>add(c.s,I18n.t(c.n),'סחורות'));
+    MKT_CAT.filter(c=>hit(c)).forEach(c=>add(c.s,c.n,c.g));
+    GLB_CAT.filter(c=>hit(c,c.e+' '+c.c)).forEach(c=>add(c.s,c.n+' · '+c.c,'מדד'));
+  }catch(e){} return out.slice(0,40); }
 function idxDisplayName(x){ return x.k==='ndx'&&(/^(?:נאסד["'״]?ק\s*100|Nasdaq 100)$/.test(x.n))?I18n.p('ux-0290','נאסד"ק 100'):x.n; }
 function idxTileName(x){ const s = String(x.sym||''), U = s.toUpperCase();
   try{ const f = FX_DIR.find(r=>r.q===s); if(f) return f.code;
@@ -5266,7 +5275,7 @@ async function searchSymbols(q, onUpdate){
   await Promise.all([dirP,cnP,cgP]);
   return (searchCache[q]=snapshot());
 }
-function attachAutocomplete(input, list, onPick, typeFilter, progressive){
+function attachAutocomplete(input, list, onPick, typeFilter, progressive, extra){
   let timer, items = [], hl = -1, seq = 0;
   const close = ()=>{ list.classList.remove('open'); hl=-1; };
   const draw = ()=>{
@@ -5280,7 +5289,7 @@ function attachAutocomplete(input, list, onPick, typeFilter, progressive){
     clearTimeout(timer); const q = input.value, request = ++seq;
     if(!q.trim()){ items=[]; close(); return; }
     items = items.filter(it=>it.sym.startsWith(q.trim().toUpperCase())); draw();
-    timer = setTimeout(async()=>{ const apply=r=>{if(request!==seq || input.value!==q || document.activeElement!==input) return; const selected=items[hl]; items=typeFilter?r.filter(typeFilter):r; hl=selected?items.findIndex(it=>it.sym===selected.sym && it.type===selected.type):-1; draw();}; const r=await searchSymbols(q,progressive?apply:null); apply(r); }, 280);
+    timer = setTimeout(async()=>{ const apply=r0=>{const r=extra&&r0&&!r0.some(o=>o.dbx)?[...extra(q),...r0.filter(o=>!extra(q).some(e=>e.sym===o.sym))]:r0; if(request!==seq || input.value!==q || document.activeElement!==input) return; const selected=items[hl]; items=typeFilter?r.filter(typeFilter):r; hl=selected?items.findIndex(it=>it.sym===selected.sym && it.type===selected.type):-1; draw();}; const ex=extra?extra(q):[]; const r=await searchSymbols(q,progressive?apply:null); apply(ex.length?[...ex,...r.filter(o=>!ex.some(e=>e.sym===o.sym))]:r); }, 280);
   });
   input.addEventListener('keydown', e=>{
     if(e.key==='Enter'){ e.preventDefault(); if(hl>=0 && items[hl]) pick(items[hl]); else if(input.value.trim()) pick(items.find(i=>i.sym===input.value.trim().toUpperCase())||null); return; }

@@ -1,0 +1,14 @@
+import fs from 'fs';import vm from 'vm';import assert from 'assert';
+const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const cut=(a,b)=>{const i=html.indexOf(a);assert.ok(i>=0,a);const j=html.indexOf(b,i);assert.ok(j>=0,b);return html.slice(i,j+b.length);};
+const sb={};vm.runInNewContext(cut('function idxIsFx(sym){',"around the clock -> rolling last-12-hours chart"),sb);
+const f=sb.idxIsFx;
+for(const s of ['ILS=','.DXY','EUR=','EURILS=','ZAR=','JPY='])assert.equal(f(s),true,s);
+for(const s of ['SOXX','.SPX','@GC.1','BTC.CM=','US10Y','AAPL','.NDX'])assert.equal(f(s),false,s);
+console.log('PASS idxIsFx: currency pairs and DXY only');
+assert.ok(/idxIsFx\(q\.sym\)\?12:24/.test(html),'12h window for FX, 24h for futures');
+assert.ok(/fut = useFut \|\| \/\^@\/\.test\(q\.sym\|\|''\) \|\| idxIsFx\(q\.sym\)/.test(html),'FX uses the rolling bars path');
+assert.ok(/true, q=>idxDbSearch\(q\)\);/.test(html),'tile search wired to the app database');
+const fx=cut('function idxDbSearch(q){','return out.slice(0,40); }');
+assert.ok(/fxSearch\(q\)\.filter\(f=>f\.q&&!f\.der\)/.test(fx)&&/COM_CAT/.test(fx)&&/MKT_CAT/.test(fx)&&/GLB_CAT/.test(fx));
+console.log('PASS wiring: 12h FX window, futures stay 24h, tile search reads currencies, commodities, market catalog, world indices');
