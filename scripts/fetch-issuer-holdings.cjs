@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Fetches PUBLIC ETF holdings straight from each issuer's official daily file / fund page and writes holdings/issuer.json.
  * Public fund data only – never portfolio data. Zero cost: runs in a scheduled GitHub Action (no keys, no paid services).
- * Funds = built-in list (below) + tickers in holdings/extra-funds.json. Per ticker the adapters are tried until one returns holdings:
+ * Funds = built-ins, the Python issuer batches and the explicit extras registry. Per ticker the selected adapter returns holdings:
  *   ishares (all iShares ETFs via the public product screener), roundhill (daily CSV, all Roundhill funds), ssga (SPDR daily xlsx),
  *   ark (daily CSV), direxion (daily CSV), defiance (full-holdings page), firsttrust (holdings page), nuxt (Range / xETFs fund pages).
  * Usage: node scripts/fetch-issuer-holdings.cjs [--out holdings/issuer.json] [--only XLI,NCLD]

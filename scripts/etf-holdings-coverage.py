@@ -29,6 +29,14 @@ INVS = {"QQQ": "46090E103", "QQQM": "46138G649"}
 # an issuer, ticker identity, publication window, or supported exposure model.
 FIRST_WAVE = {"QQQ": "invesco", "QQQM": "invesco", "SPY": "ssga",
               "ARKK": "ark", "VOO": "vanguard-monthly", "SMH": "vaneck"}
+# Explicit, tested direct-equity issuer batches. Bond/derivative/multi-asset ETFs
+# are not admitted by product-directory membership alone.
+WAVE_TWO = {**dict.fromkeys(('ARKG','ARKQ','ARKX'),'ark'),
+            **dict.fromkeys(('DIA','MDY','SPYM','SPYG','SPYV','SPSM'),'ssga'),
+            **dict.fromkeys(('IVV','IWM','IWF','IWD','IJR','IJH','IWB','IWR'),'ishares')}
+# Floors leave room for portfolio changes but reject previews at rollout.
+WAVE_TWO_MIN = {"ARKG":20,"ARKQ":20,"ARKX":20,"DIA":28,"MDY":350,"SPYM":470,"SPYG":110,"SPYV":350,"SPSM":500,
+                "IVV":470,"IWM":1200,"IWF":240,"IWD":650,"IJR":500,"IJH":350,"IWB":750,"IWR":650}
 NAMES = {"QQQ": "Invesco QQQ Trust, Series 1", "QQQM": "Invesco NASDAQ 100 ETF"}
 HOLD = {"DRNZ": "complete-daily-issuer-source-unverified", "PRAM": "derivative-exposure-not-mapped"}
 # Conservative: only verified daily families are judged on a daily date.
@@ -89,7 +97,7 @@ def plan(root, builtin, extras):
     for ticker in ("DRNZ", "PRAM"):
         if ticker in roster:
             roster[ticker] = None  # known access/exposure gaps, not blind vendor probes
-    roster.update({t: a for t, a in FIRST_WAVE.items() if t in us})
+    roster.update({t: a for t, a in {**FIRST_WAVE, **WAVE_TWO}.items() if t in us})
     return {"catalogAsOf": dates, "catalog": etfs, "roster": roster}
 
 
@@ -326,12 +334,25 @@ def validate(candidate, old, today):
     return None
 
 
+def wave_two_fault(ticker, candidate, today):
+    if ticker not in WAVE_TWO or not candidate:
+        return None
+    if candidate["adapter"] != WAVE_TWO[ticker]:
+        return "wrong-issuer-batch-adapter"
+    if (today-date(candidate["asOf"])).days > 7:
+        return "outside-issuer-batch-max-age"
+    rows = candidate["rows"]
+    if len(rows) < WAVE_TWO_MIN[ticker] or not 95 <= sum(r[2] for r in rows) <= 103:
+        return "incomplete-issuer-batch-file"
+    return None
+
+
 def finalize(p, previous, candidates, attempted, expected, today, details=None, partial=None):
     funds = dict(previous)
     errors = dict(details or {})
     for ticker in attempted:
         candidate = candidates.get(ticker)
-        fault = validate(candidate, previous.get(ticker), today)
+        fault = validate(candidate, previous.get(ticker), today) or wave_two_fault(ticker, candidate, today)
         if fault:
             errors.setdefault(ticker, fault)
             if ticker == "NCLD" and errors[ticker] == "swap-mapping-rejected" and ticker in funds:

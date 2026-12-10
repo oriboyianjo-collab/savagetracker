@@ -83,6 +83,22 @@ class CoverageTests(unittest.TestCase):
         for bad in (head.replace('DRNZ','MSTZ')+cols+''.join(holdings)+'</div>', head+cols+''.join(holdings[:9])+'</div>'):
             with self.assertRaises(ValueError): C.rex_top_ten_parse(bad)
 
+    def test_wave_two_rejects_stale_partial_or_wrong_issuer_files(self):
+        p = C.plan(ROOT, {}, [])
+        self.assertEqual(p['roster']['IVV'], 'ishares')
+        self.assertNotIn('ARKF',p['roster'])
+        self.assertNotIn('ARKW',p['roster'])
+        self.assertEqual(set(C.WAVE_TWO),set(C.WAVE_TWO_MIN))
+        asof = C.date('2026-12-10')
+        rows = [[f'T{i}',f'Company {i}',0.2] for i in range(500)]
+        valid = {'adapter':'ishares','issuer':'iShares','src':'https://www.ishares.com/us/products/239726/x/latest-holdings.csv','asOf':'2026-12-09','rows':rows,'n':len(rows)}
+        for fixture,expected in ((valid,None),({**valid,'adapter':'ssga'},'wrong-issuer-batch-adapter'),
+            ({**valid,'asOf':'2026-11-30'},'outside-issuer-batch-max-age'),
+            ({**valid,'rows':rows[:10],'n':10},'incomplete-issuer-batch-file')):
+            r = C.finalize(p, {}, {'IVV':fixture}, ['IVV'], C.date('2026-12-09'), asof)
+            self.assertEqual(r['errors'].get('IVV'),expected)
+            self.assertEqual('IVV' in r['funds'],expected is None)
+
     def test_vanguard_full_pagination_and_monthly_status(self):
         pages = vanguard()
         out = C.vanguard_parse(pages)
