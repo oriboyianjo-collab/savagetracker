@@ -53,10 +53,29 @@ assert.ok(html.includes("if(ovUi.open) return; const r = e.target.closest('[data
 assert.ok(html.includes('data-ovopen'), 'overlap entry in the funds bar');
 assert.ok(html.includes('attachAutocomplete(inp'), 'fund search reuses the existing autocomplete');
 assert.ok(html.includes("it.type==='etf' || it.type==='fund'"), 'search offers funds only, not stocks');
-assert.ok(html.includes("portfolioTracker.etfOv.v1"), 'the chosen pair persists on the device');
+assert.ok(html.includes("portfolioTracker.etfOv.v2"), 'the chosen pair persists on the device (v2 key: the v405 auto-saved BUG/HACK default does not carry over)');
+assert.ok(!html.includes("portfolioTracker.etfOv.v1"), 'v1 storage key retired');
+
+// ---------- keyboard-close fix: redraws never destroy the focused search input ----------
+assert.ok(html.includes("if(!$('ovChipsWrap'))"), 'stable wrappers guard');
+assert.ok(html.includes('id="ovChipsWrap"') && html.includes('id="ovSearchWrap"') && html.includes('id="ovResWrap"'), 'chips/search/results render into stable wrappers');
+assert.ok(html.includes("const searchH = ovPick ?"), 'search markup built separately from results');
+assert.ok(html.includes("if(!$('ovSearchIn')) ovSw.innerHTML = searchH;"), 'the search input is created once and then left alone');
+assert.ok(!html.includes('body.innerHTML = h;'), 'no wholesale rewrite of the overlap body while open');
+
+// ---------- empty default entry state (Ori 2026-12-10) ----------
+assert.ok(html.includes("String(ovUi.a||'').toUpperCase()"), 'no fund preselected by default');
+assert.ok(html.includes("if(!t) return;"), 'no data fetch for an empty side');
+assert.ok(html.includes('ui-1635') && html.includes('ui-1636'), 'empty-state + placeholder strings present');
+
+// ---------- numbered columns and bottom-tab navigation ----------
+assert.match(html, /\.ov-wts,\.ov-colh\{display:grid;grid-template-columns:/, 'weights and labels use the same grid');
+assert.equal((html.match(/class="ltr ov-colh"/g)||[]).length, 2, 'Shared and Sector use the same labels');
+assert.ok(html.includes('${r[2].toFixed(2)}%</span><span>${r[3].toFixed(2)}%'), 'both columns use the same percent format');
+assert.ok(!html.includes('data-ovclose'), 'standalone Overlap tab has no Back button');
 
 // ---------- i18n: every new id registered in English ----------
-for (const k of ['ui-1615','ui-1616','ui-1617','ui-1618','ui-1619','ui-1620','ui-1623','ui-1624','ui-1625','ui-1627','ui-1628','ui-1629','ui-1630','ui-1631','ui-1632','ui-1633','ui-1634'])
+for (const k of ['ui-1615','ui-1616','ui-1617','ui-1618','ui-1619','ui-1620','ui-1623','ui-1624','ui-1625','ui-1627','ui-1628','ui-1629','ui-1630','ui-1631','ui-1632','ui-1633','ui-1634','ui-1635','ui-1636'])
   assert.ok(en.includes(`"${k}":`), 'i18n-en.js registers ' + k);
 
 console.log('etf-overlap regressions: all assertions passed');
