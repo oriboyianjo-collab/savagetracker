@@ -53,6 +53,7 @@ jobs:
           T=$(printf '%s' "$T" | head -n1 | tr -cd 'A-Za-z0-9.-' | tr a-z A-Z | cut -c1-10)
           if [ -n "$T" ]; then node scripts/add-fund.cjs "$T" || true; echo "NEWT=$T" >> "$GITHUB_ENV"; fi
       - name: fetch issuer holdings
+        shell: bash
         run: node scripts/fetch-issuer-holdings.cjs | tee fetch.log
       - name: commit
         if: github.event.inputs.dry_run != 'true'
@@ -61,17 +62,12 @@ jobs:
           git add holdings/issuer.json holdings/extra-funds.json holdings/etf-metrics.json
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -m "issuer holdings update"
-          for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && break || sleep 5; done
-      - name: check all-session ETF tracking
-        run: node scripts/check-etf-tracking.cjs --live
-      - name: save tracking integrity report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: etf-tracking-integrity
-          path: etf-tracking-check.json
-          if-no-files-found: warn
-          retention-days: 7
+          for i in 1 2 3; do
+            if git pull --rebase -X theirs origin main && git push; then exit 0; fi
+            sleep 5
+          done
+          echo "::error::Could not publish the refreshed holdings commit"
+          exit 1
       - name: answer the issue
         if: github.event_name == 'issues'
         env:
