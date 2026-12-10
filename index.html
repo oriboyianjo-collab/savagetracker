@@ -1516,6 +1516,7 @@ html[dir=ltr] .ib-bg.ov-info .irr-pop-close{left:auto;right:8px}
 .ov-nm{flex:1;min-width:0;font-size:.6rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:start;direction:ltr}
 .ov-wts,.ov-colh{display:grid;grid-template-columns:2.85rem 2.85rem;column-gap:.35rem;text-align:end;flex:none;white-space:nowrap}.ov-wts{font-size:.64rem;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
 .ov-barline{height:4px;border-radius:99px;background:rgba(127,127,127,.12);margin-top:5px;direction:ltr}.ov-barline div{height:4px;border-radius:99px;min-width:6px;background:linear-gradient(to left,rgba(52,211,153,.3),rgba(52,211,153,.7) 50%,rgba(52,211,153,.92) 85%,rgba(255,255,255,.4));box-shadow:0 0 8px rgba(52,211,153,.3)}
+.ov-fold{display:flex;align-items:center;gap:6px;color:inherit;font:inherit;font-weight:600;text-align:start;padding:0;background:none;border:0;border-radius:4px;cursor:pointer;scroll-margin-block-start:90px}.ov-fold span{color:var(--muted);font-size:14px;line-height:.7}
 .ov-more{display:block;width:100%;background:none;border:0;font:inherit;font-size:.62rem;color:var(--muted);padding:7px;cursor:pointer}
 .ov-uncl{font-size:.58rem;color:var(--muted);padding:6px 2px 4px;text-align:center}
 .ov-src{font-size:.58rem;color:var(--muted);text-align:center;line-height:1.6;margin:2px 0 8px}</style>
@@ -6179,9 +6180,11 @@ function renderOv(){ const head = $('etfPick'), body = $('etfTiles'); if(!head |
     const A = etfData[a], B = etfData[b], R = ovCalc(A.rows, B.rows), rows = R.rows;
     const mx = rows.length ? Math.max(...rows.map(r=>Math.max(r[2],r[3])), 1) : 1, shown = ovAll ? rows : rows.slice(0,8);
     h += `<div class="ov-cards${dim}"><div class="ov-card"><div class="ov-l">${I18n.p("ui-1615","חפיפה")}</div><div class="ov-v gr">${R.ov.toFixed(0)}%</div></div><div class="ov-card"><div class="ov-l">${I18n.p("ui-1623","משותפות")}</div><div class="ov-v">${rows.length}</div></div><div class="ov-card"><div class="ov-l">${I18n.p("ui-1624","אחזקות")}</div><div class="ov-hh"><div>${A.rows.length}<small class="ltr">${esc(a)}</small></div><div>${B.rows.length}<small class="ltr">${esc(b)}</small></div></div></div></div>`;
-    h += `<div class="ov-list${dim}"><div class="ov-lh"><b>${I18n.p("ui-1623","משותפות")} · ${rows.length}</b><span class="ltr ov-colh"><span>${esc(a)}</span><span>${esc(b)}</span></span></div>`
+    const sharedLabel = `${I18n.p("ui-1623","משותפות")} · ${rows.length}`, canFold = rows.length>8;
+    const foldTitle = canFold ? `<button type="button" class="ov-fold" id="ovFold" data-ovfold aria-expanded="${ovAll}" aria-controls="ovSharedRows">${sharedLabel}<span aria-hidden="true">${ovAll?'⌃':'⌄'}</span></button>` : `<b>${sharedLabel}</b>`;
+    h += `<div class="ov-list${dim}"><div class="ov-lh">${foldTitle}<span class="ltr ov-colh"><span>${esc(a)}</span><span>${esc(b)}</span></span></div><div id="ovSharedRows">`
       + (rows.length ? shown.map(r=>ovRow(r, mx)).join('') : `<div class="ov-uncl">${I18n.p("ui-1633","אין חברות משותפות לשתי הקרנות.")}</div>`)
-      + (rows.length>8 && !ovAll ? `<button type="button" class="ov-more" data-ovmore>${I18n.p("ui-1625","ועוד N משותפות נוספות").replace('N', rows.length-8)}</button>` : '') + `</div>`;
+      + `</div>` + (canFold ? `<button type="button" class="ov-more" data-ovmore aria-expanded="${ovAll}" aria-controls="ovSharedRows">${ovAll ? I18n.p("ui-1642","הצג פחות") : I18n.p("ui-1625","ועוד N משותפות נוספות").replace('N', rows.length-8)}</button>` : '') + `</div>`;
     const S = ovSector(A, B);
     if(!S) h += `<div class="ov-list ov-sec${dim}"><div class="ov-lh"><b>${I18n.p("ui-1627","חפיפה סקטוריאלית")}</b></div><div class="ov-uncl">${I18n.p("ui-1628","אין נתוני סקטורים לאחת הקרנות.")}</div></div>`;
     else { const smx = S.rows.length ? Math.max(...S.rows.map(r=>Math.max(r[2],r[3])), 1) : 1;
@@ -6201,7 +6204,14 @@ function renderOv(){ const head = $('etfPick'), body = $('etfTiles'); if(!head |
       if(s===ovUi[ovPick==='a'?'b':'a']){ toast(`${s}${I18n.p("ui-1634"," כבר בצד השני – בחרו קרן אחרת.")}`); return; }
       ovUi[ovPick] = s; delete ovErr[s]; delete ovRefetch[s]; ovPick = null; ovAll = false; saveOvUi(); renderOv(); }, it=>it.type==='etf' || it.type==='fund'); } }
 }
-function ovClick(e){ if(e.target.closest('[data-ovmore]')){ ovAll = true; renderOv(); return; }
+function ovClick(e){
+  const fold = e.target.closest('[data-ovfold],[data-ovmore]');
+  if(fold){ const fromEnd = fold.hasAttribute('data-ovmore'), keyboard = e.detail===0;
+    ovAll = !ovAll; renderOv(); const heading = $('ovFold');
+    if(fromEnd && !ovAll) heading?.scrollIntoView({block:'nearest'});
+    if(keyboard) (fromEnd && ovAll ? document.querySelector('[data-ovmore]') : heading)?.focus({preventScroll:true});
+    return;
+  }
   const s = e.target.closest('[data-ovside]'); if(!s) return; const side = s.dataset.ovside;
   ovPick = ovPick===side ? null : side; renderOv();
   if(ovPick){ const i = $('ovSearchIn'); if(i) i.focus(); } }

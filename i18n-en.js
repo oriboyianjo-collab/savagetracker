@@ -43,3 +43,4 @@ I18n.registerIds({"ui-1635":"Pick two funds to see the overlap between them.","u
 
 I18n.registerIds({"ui-1637":"Overnight","ui-1638":"Volume unavailable"});
 I18n.registerIds({"ui-1639":"How fund overlap works","ui-1640":"Choose two funds to see which holdings they share and how much they overlap by sector.","ui-1641":"The overall overlap adds the smaller of the two weights for each shared holding."});
+I18n.registerIds({"ui-1642":"Show fewer"});

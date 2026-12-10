@@ -83,4 +83,10 @@ assert.ok(html.includes('body.overlap-route #mktMode{display:none}'), 'only Over
 assert.ok(html.includes('const info = ib(explanation, I18n.p("ui-1639"'), 'the heading uses the shared accessible info popup');
 for (const key of ['ui-1639','ui-1640','ui-1641']) assert.ok(en.includes(`"${key}"`), `missing English string ${key}`);
 
+assert.ok(html.includes('canFold = rows.length>8'), 'only show toggles when more than eight shared holdings exist');
+assert.ok(html.includes("ovAll ? rows : rows.slice(0,8)"), 'collapsed view shows only the top eight');
+assert.ok(html.includes("e.target.closest('[data-ovfold],[data-ovmore]')"), 'heading and footer both toggle the list');
+assert.ok(html.includes('aria-controls="ovSharedRows"'), 'both buttons reference the controlled rows');
+assert.ok(en.includes('"ui-1642":"Show fewer"'), 'expanded footer is localized');
+
 console.log('etf-overlap regressions: all assertions passed');
