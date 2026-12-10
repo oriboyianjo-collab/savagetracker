@@ -1041,7 +1041,10 @@ html:not(.dark) .pchg .chg:has(.pos){background:#ecfdf5;border-color:#a7f3d0}htm
 .fl-hero{position:relative;display:block;width:100%;border:0;background:none;color:inherit;font:inherit;text-align:start;padding:2px 0 3px;cursor:pointer}
 .fl-hero.lead{padding-top:1px;padding-bottom:4px}
 .fl-hero.sel{border-radius:10px;background:rgba(59,130,246,.22);box-shadow:inset 0 0 0 1.5px rgba(59,130,246,.6)}
-.fl-top{display:grid;grid-template-columns:16px minmax(0,1fr) auto;align-items:center;gap:4px}
+.fl-top{display:grid;grid-template-columns:16px minmax(0,1fr);align-items:flex-start;gap:4px}
+.fl-line1{display:flex;align-items:center;justify-content:space-between;gap:6px}   /* v359 (Ori 2026-12-10): the % capsule sits level with the ticker; the fund name gets the full row width under it */
+.fl-line1 .fl-sym{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fl-line1 .fl-pct,.fl-line1 .fl-split{flex-shrink:0}
 .fl-rank{
   width:16px;height:16px;border-radius:50%;
   display:flex;align-items:center;justify-content:center;
@@ -1175,7 +1178,7 @@ html:not(.dark) .viewtgl3 button.on{background:#1e3a8a}
 .fl-stage h3{font-size:11px;margin-bottom:3px}
 .fl-hero{padding:1px 0 2px}
 .fl-hero.lead{padding-top:1px;padding-bottom:2px}
-.fl-top{grid-template-columns:14px minmax(0,1fr) auto}
+.fl-top{grid-template-columns:14px minmax(0,1fr)}
 .fl-rank{width:14px;height:14px;font-size:9px}
 .fl-hero .fl-sym{font-size:14px}
 .fl-hero.lead .fl-sym{font-size:16px}
@@ -1284,7 +1287,8 @@ html:not(.dark) .viewtgl3 button.on{background:#1e3a8a}
   border-top:1px solid rgba(11,18,32,.35);
 }
 .fl-hero.lead .fl-split-x{ padding:2px 7px 4px; }
-.fl-hero .fl-top{ align-items:center; }
+.fl-hero .fl-top{ align-items:flex-start; }
+.fl-hero .fl-rank{ margin-top:3px; }
 @media (max-width:340px){
   .fl-row:has(.fl-split){
     grid-template-columns:54px minmax(0,1fr) minmax(28px,40px) auto;
@@ -6022,11 +6026,13 @@ function flHeroCol(title, arr, kind, sel, editOpen){
               aria-pressed="${f.s===sel}" aria-label="${flAria(f)}">
         <div class="fl-top">
           <div class="fl-rank">${i+1}</div>
-          <div>
-            <div class="fl-sym">${f.s}</div>
+          <div class="fl-idcol">
+            <div class="fl-line1">
+              <div class="fl-sym">${f.s}</div>
+              ${flPctCell(f.s, f.p)}
+            </div>
             <span class="fl-nm" dir="ltr">${esc(f.n)}</span>
           </div>
-          ${flPctCell(f.s, f.p)}
         </div>
         <div class="fl-ibar"><div class="fl-fill" style="${flFillHero(f.p)}"></div></div>
         ${editOpen ? `<span class="ft-del" data-edel="${f.s}" role="button" aria-label="הסרת ${f.s} מהרשימה">\u2715</span>` : ''}
