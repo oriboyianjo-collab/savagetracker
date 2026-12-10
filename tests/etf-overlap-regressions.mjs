@@ -41,7 +41,7 @@ assert.equal(ovSector({ sectors: SA }, {}), null, 'missing sector data -> null -
 assert.equal(ovSector(null, { sectors: SB }), null);
 
 // ---------- source invariants ----------
-assert.ok(/ETF_SCHEMA = 4;/.test(html), 'schema bumped so cached holdings refetch and gain the sector split');
+assert.ok(/ETF_SCHEMA = (?:[5-9]|[1-9]\d+);/.test(html), 'schema bumped so cached holdings refetch and gain cadence metadata');
 assert.ok(html.includes('d.sectors = a.j.breakdown.sectors_pct'), 'etfLoad keeps the TickerInside sector split (same response, no new request)');
 assert.ok(html.includes("d.noSector = +a.j.breakdown.no_sector_pct||0"), 'unclassified share kept');
 const drawSel = cut('function drawEtfSel(){', 'function drawEtf(){');

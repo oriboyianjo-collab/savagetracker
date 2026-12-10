@@ -1513,6 +1513,7 @@ html[dir=ltr] .ib-bg.ov-info .irr-pop-close{left:auto;right:8px}
 .ov-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:0 0 10px}.ov-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:9px 6px;text-align:center}.ov-l{font-size:.6rem;color:var(--muted);margin-bottom:3px}.ov-v{font-size:1.15rem;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}.ov-v.gr{color:var(--green)}
 .ov-hh{display:flex;justify-content:center;gap:12px;font-size:.8rem;font-weight:800;color:var(--text)}.ov-hh small{display:block;font-size:.53rem;color:var(--muted);font-weight:500;margin-top:1px}
 .ov-list{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:4px 10px 2px;margin:0 0 10px}.ov-lh{display:flex;justify-content:space-between;gap:8px;font-size:.6rem;color:var(--muted);padding:6px 2px 2px;border-bottom:1px solid var(--border)}.ov-lh b{font-weight:600}
+.ov-top-ten summary{cursor:pointer}.ov-top-ten summary b::before{content:"▸ ";color:var(--muted)}.ov-top-ten[open] summary b::before{content:"▾ "}.ov-top-ten .ov-uncl a{color:inherit}.ov-top-ten .ov-row{margin-inline:8px}
 .ov-row{padding:7px 2px 5px;border-bottom:1px solid var(--border)}.ov-row:last-of-type{border-bottom:0}.ov-r1{display:flex;align-items:center;gap:7px}
 .ov-tk{font-size:.8rem;font-weight:800;color:var(--text);width:52px;flex:none;letter-spacing:.15px;text-align:start}.ov-sec .ov-tk{width:auto;min-width:0;font-size:.72rem}
 .ov-nm{flex:1;min-width:0;font-size:.6rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:start;direction:ltr}
@@ -5788,7 +5789,7 @@ const etfRebuild = ()=>{ ETFS = [...ETFS_BASE.filter(t=>!etfHidden.includes(t)),
 let ETFS; etfRebuild();
 const saveEtfCust = ()=>{ try{ localStorage.setItem(ETF_CUST_KEY, JSON.stringify(etfCust)); }catch(e){} etfRebuild(); };
 const saveEtfHidden = ()=>{ try{ localStorage.setItem(ETF_HIDE_KEY, JSON.stringify(etfHidden)); }catch(e){} etfRebuild(); };
-const ETF_UI_KEY = 'portfolioTracker.etfUi.v1', ETF_KEY = 'portfolioTracker.etfHold.v1', ETF_TTL = 6*3600e3, ETF_SCHEMA = 4;
+const ETF_UI_KEY = 'portfolioTracker.etfUi.v1', ETF_KEY = 'portfolioTracker.etfHold.v1', ETF_TTL = 6*3600e3, ETF_SCHEMA = 5;
 let etfUi = Object.assign({mode:'mk', sub:'glob', sel:'XLI', view:'list'}, loadJ(ETF_UI_KEY)||{}); if(!ETFS.includes(etfUi.sel)) etfUi.sel = ETFS[0];   // v111: first visible fund, not a possibly-hidden one
 let etfData = loadJ(ETF_KEY) || {}, etfErr = {}, etfSeq = 0, etfHeatKey = '';
 const saveEtfUi = ()=>{ try{ localStorage.setItem(ETF_UI_KEY, JSON.stringify(etfUi)); }catch(e){} };
@@ -5830,10 +5831,25 @@ function detFundDataEnsure(it){ if(!it || marketOf(it.sym)!=='us') return;
   if(!emData && !emDetLoad){ emDetLoad = true; etfMetrics().then(()=>{ if(emData && detItem()) drawDet(); }); }
   if(!issData && !issDetLoad){ issDetLoad = true; etfIssuer().then(()=>{ if(issData && detItem()) drawDet(); }); }
 }
+function etfHoldingsLabel(d){
+  const en=I18n.language==='en';
+  const stamp=Date.parse(d?.asOf?.slice(0,10)||'');
+  if(!Number.isFinite(stamp)) return en?'Holdings date unknown':'תאריך האחזקות לא ידוע';
+  if(d.iss && d.holdingsCadence==='monthly'){
+    const overdue=d.holdingsStale || Math.floor((Date.now()-stamp)/864e5)>40;
+    return overdue ? (en?'Older monthly issuer snapshot':'נתוני מנפיק חודשיים ישנים') : (en?'Monthly issuer snapshot':'נתוני מנפיק חודשיים');
+  }
+  const old=d.holdingsStale || Date.now()-stamp>7*864e5;
+  if(!d.iss) return old ? (en?'Older third-party holdings snapshot':'נתוני אחזקות ישנים ממקור חיצוני') : (en?'Third-party holdings source':'מקור אחזקות חיצוני');
+  return old ? (en?'Older holdings snapshot':'נתוני אחזקות ישנים') : '';
+}
 async function etfLoad(t, force){ const c = etfData[t]; if(!force && c && c.v===ETF_SCHEMA && Date.now()-c.at < ETF_TTL && (t!=='NCLD' || (c.exposureVersion===1 && c.baselineVersion===1))) return c;
   const lo = encodeURIComponent(t.toLowerCase()), h = Math.floor(Date.now()/36e5);
   const [a, b, iss] = await Promise.all([etfFetch(`https://tickerinside.com/api/v1/fund/${lo}.json?h=${h}`), etfFetch(`https://etfiq.com/data/books/${lo}.json?h=${h}`), etfIssuer(!!force).catch(()=>null)]);
-  const I = iss && iss.funds && iss.funds[t] && Array.isArray(iss.funds[t].rows) && iss.funds[t].rows.length && /^\d{4}-\d{2}-\d{2}$/.test(iss.funds[t].asOf||'') && (Date.now()-Date.parse(iss.funds[t].asOf)) < 12*864e5 ? iss.funds[t] : null;
+  const coverage = iss?.coverage?.tracked?.['US:'+t];
+  const snap=iss?.funds?.[t], stamp=Date.parse(snap?.asOf||'');
+  const age=(Date.now()-stamp)/864e5;
+  const I=Array.isArray(snap?.rows) && snap.rows.length && Number.isFinite(age) && age>=-1 && (snap.cadence==='monthly' || age<12) ? snap : null;
   const ti = a.j && typeof a.j==='object' ? etfParseTI(a.j) : null, eq = b.j && Array.isArray(b.j.h) ? etfParseEQ(b.j) : null;
   if(!ti && !eq && !I){ etfLoad.err = a.err==='net' || b.err==='net' ? 'net' : 'nf'; return c || null; }
   etfLoad.err = '';
@@ -5843,13 +5859,19 @@ async function etfLoad(t, force){ const c = etfData[t]; if(!force && c && c.v===
     if(!ti.rows.length || (etfDays(eq.asOf, ti.asOf) >= 3 && lab >= 0.8*tot)) d = Object.assign(eq, {name: ti.name || eq.name, kind: ti.kind || eq.kind});
     else if(ti.rows.length){ const nmap = {}; eq.rows.forEach(r=>{ if(r[0] && r[1]) nmap[r[0]] = r[1]; }); ti.rows.forEach(r=>{ if(!r[1] && nmap[r[0]]) r[1] = nmap[r[0]]; }); } }
   let useIss = false;
-  if(I && (!d.asOf || etfDays(I.asOf, d.asOf) >= 0 || !d.rows.length)){   // the issuer's own file wins when it is at least as new as TickerInside / ETFIQ
+  // A newer dated fallback wins over a periodic issuer file, but never an undated or future one.
+  const newerPeriodicFallback=I?.cadence==='monthly' && [ti,eq]
+    .filter(x=>x?.rows.length && etfDays(x.asOf,I.asOf)>0 && (Date.now()-Date.parse(x.asOf))/864e5>=-1)
+    .sort((x,y)=>etfDays(y.asOf,x.asOf))[0];
+  if(newerPeriodicFallback) d=newerPeriodicFallback;
+  if(I && (I.cadence==='monthly' ? !newerPeriodicFallback : (!Number.isFinite(Date.parse(d.asOf)) || etfDays(I.asOf, d.asOf)>=0 || !d.rows.length))){   // the issuer's own file wins when it is at least as new as TickerInside / ETFIQ
     d = {name: d.name || I.name || '', asOf: I.asOf, kind: d.kind || '', listed: d.listed, src: I.issuer + I18n.p("ux-0530"," (קובץ המנפיק)"), rows: I.rows.map(r=>[etfSymFix(r[0]), r[1], +r[2]])}; useIss = true; }
   let rows = d.rows.slice(), partial = 0;
   if(!useIss && d.src==='TickerInside' && a.j && d.layer==='sponsor_files' && d.unm > 0){   // sponsor-file fund (e.g. NCLD): add the stock lines that have no ticker in the file
     const e = await etfFetch(`https://tickerinside.com/api/v1/etf/${lo}.json?h=${h}`); const lines = e.j && Array.isArray(e.j.lines) ? e.j.lines.filter(l=>l && l.kind==='stock' && l.pct > 0) : [];
     if(lines.length) rows = rows.concat(await etfNameLines(lines)); else partial = d.unm; }
-  d = {name:d.name||'', asOf:d.asOf||'', kind:d.kind||'', listed:d.listed, src:d.src, rows: etfFinish(rows), v:ETF_SCHEMA, at:Date.now()}; if(useIss){ d.iss = 1; if(t==='NCLD' && I.exposureVersion===1){ d.exposureVersion=1; if(I.baselineVersion===1 && I.basePrices && d.rows.every(r=>Number.isFinite(+I.basePrices[r[0]]) && +I.basePrices[r[0]]>0)){ d.baselineVersion=1; d.basePrices=Object.fromEntries(d.rows.map(r=>[r[0],+I.basePrices[r[0]]])); } d.weightBasis=I.weightBasis; d.directWeight=I.directWeight; d.swapWeight=I.swapWeight; d.sourceFileAsOf=I.sourceFileAsOf||''; d.listed=I.directWeight; if(I.stale || I.mappingIssue) d.partial=Math.max(+d.partial||0,+I.swapWeight||0.001); } }
+  d = {name:d.name||'', asOf:d.asOf||'', kind:d.kind||'', listed:d.listed, src:d.src, rows: etfFinish(rows), v:ETF_SCHEMA, at:Date.now()}; if(useIss){ d.iss = 1; if(I.cadence==='monthly') d.holdingsCadence=I.cadence; if(t==='NCLD' && I.exposureVersion===1){ d.exposureVersion=1; if(I.baselineVersion===1 && I.basePrices && d.rows.every(r=>Number.isFinite(+I.basePrices[r[0]]) && +I.basePrices[r[0]]>0)){ d.baselineVersion=1; d.basePrices=Object.fromEntries(d.rows.map(r=>[r[0],+I.basePrices[r[0]]])); } d.weightBasis=I.weightBasis; d.directWeight=I.directWeight; d.swapWeight=I.swapWeight; d.sourceFileAsOf=I.sourceFileAsOf||''; d.listed=I.directWeight; if(I.stale || I.mappingIssue) d.partial=Math.max(+d.partial||0,+I.swapWeight||0.001); } }
+  if(useIss && (I.stale || (coverage?.status==='stale' && coverage.asOf===d.asOf))) d.holdingsStale = true;
   if(partial) d.partial = partial; if(d.kind==='derivative' && !(t==='NCLD' && d.exposureVersion===1)) d.listed = d.rows.reduce((s,r)=>s+r[2],0);
   if(a.j && typeof a.j==='object' && a.j.breakdown && a.j.breakdown.sectors_pct && typeof a.j.breakdown.sectors_pct==='object' && Object.keys(a.j.breakdown.sectors_pct).length){ d.sectors = a.j.breakdown.sectors_pct; d.secCov = +a.j.breakdown.sector_coverage_pct||0; d.noSector = +a.j.breakdown.no_sector_pct||0; }
   etfData[t] = d;
@@ -6120,6 +6142,7 @@ function drawEtf(){ if(ovUi.open){ renderOv(); return; } const t = etfUi.sel, d 
       ? `Holdings source: ${d.src}. Economic equity exposure combines direct stock (${direct}%) and total return swaps (${swaps}%) on the same underlying: ${total}% in total. Cash and collateral are not counted again. CSV row date: ${d.asOf}; source filename date: ${d.sourceFileAsOf||'unavailable'}. These are separate source dates, not an agreed valuation date. NCLD baseline prices are the issuer file prices and remain fixed until the next holdings file. Displayed weights are live estimates, not the issuer snapshot weights.`
       : `מקור ההרכב: ${d.src}. החשיפה לכל חברה כוללת מניות ישירות (${direct}%) וחוזי החלף (${swaps}%): סך הכול ${total}% חשיפה מנייתית. מזומן וביטחונות אינם נספרים שוב. תאריך השורות בקובץ: ${d.asOf}; תאריך שם קובץ המקור: ${d.sourceFileAsOf||'לא זמין'}. אלה תאריכי מקור נפרדים, לא תאריך שווי מוסכם. מחירי הבסיס של NCLD נלקחים מקובץ המנפיק ונשארים קבועים עד קובץ ההחזקות הבא. המשקל המוצג הוא אומדן חי, לא משקל המנפיק במועד ההרכב.`;
   }
+  const dataLabel=etfHoldingsLabel(d); if(dataLabel) note.textContent += ' · '+dataLabel;
   drawEtfSort(etfUi.view==='list', its);
   if(etfUi.view==='heat'){ let map = body.querySelector('.heat-map.etf-heat'); if(!map){ body.innerHTML = I18n.p("ui-0541","<div class=\"heat-map etf-heat\" role=\"list\" aria-label=\"מפת חום – גודל לפי משקל בקרן, צבע לפי השינוי היומי\"></div>"); map = body.firstChild; etfHeatKey = ''; }
     const items = d.rows.map((r,i)=>{ const qq = iq(its[i]); return {sym:r[0], lbl: r[3] ? (String(r[1]).split(/[\s,]+/)[0]||'?').slice(0,9) : undefined, v:r[2], wt:LW[i], p: qq && qq.prev ? (qq.price/qq.prev-1)*100 : null, pre:null}; });
@@ -6136,7 +6159,7 @@ function drawEtf(){ if(ovUi.open){ renderOv(); return; } const t = etfUi.sel, d 
 // Data: the holdings the fund screens already fetch (etfLoad); the sector split rides the same TickerInside response, no new source.
 const OV_KEY = 'portfolioTracker.etfOv.v2';
 let ovUi = Object.assign({open:false, a:'', b:''}, loadJ(OV_KEY)||{});
-let ovPick = null, ovAll = false, ovBusy = {}, ovErr = {}, ovRefetch = {};
+let ovPick = null, ovAll = false, ovTopOpen = false, ovBusy = {}, ovErr = {}, ovRefetch = {};
 const saveOvUi = ()=>{ try{ localStorage.setItem(OV_KEY, JSON.stringify({open:!!ovUi.open, a:ovUi.a, b:ovUi.b})); }catch(e){} };
 const ovSides = ()=>{ ovUi.a = String(ovUi.a||'').toUpperCase(); ovUi.b = String(ovUi.b||'').toUpperCase(); if(ovUi.b && ovUi.b===ovUi.a) ovUi.b = ''; };   // default entry: no fund picked on either side (Ori 2026-12-10)
 const OV_MAG = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>';
@@ -6163,7 +6186,7 @@ function ovExit(){ ovUi.open = false; ovPick = null; saveOvUi();
   etfHeatKey = ''; renderEtf(); }
 function renderOv(){ const head = $('etfPick'), body = $('etfTiles'); if(!head || !body) return;
   ovSides(); const a = ovUi.a, b = ovUi.b;
-  [a,b].forEach(t=>{ if(!t) return; if(!ovBusy[t] && !ovRefetch[t] && (!ovHave(t) || etfData[t].v!==ETF_SCHEMA)){ ovRefetch[t] = 1; ovBusy[t] = 1;
+  [a,b].forEach(t=>{ if(!t) return; if(!ovBusy[t] && !ovRefetch[t] && (!ovHave(t) || etfData[t].v!==ETF_SCHEMA || Date.now()-etfData[t].at>=ETF_TTL)){ ovRefetch[t] = 1; ovBusy[t] = 1;
     etfLoad(t).then(d=>{ ovBusy[t] = 0; if(!d || !d.rows || !d.rows.length) ovErr[t] = 1; if(ovUi.open) renderOv(); })
              .catch(()=>{ ovBusy[t] = 0; ovErr[t] = 1; if(ovUi.open) renderOv(); }); } });
   const chip = (side,t)=>`<button type="button" class="ov-chip${ovPick===side?' editing':''}" data-ovside="${side}" aria-pressed="${ovPick===side}">${t ? `<span class="ov-ct"><b class="ltr">${esc(t)}</b><span>${esc(ovName(t))}</span></span>` : `<span class="ov-ct"><b>${I18n.p("ui-1636","בחירת קרן")}</b></span>`}${OV_MAG}</button>`;
@@ -6194,12 +6217,23 @@ function renderOv(){ const head = $('etfPick'), body = $('etfTiles'); if(!head |
         + S.rows.map(r=>ovRow(r, smx, 1)).join('')
         + ((S.noA>0 || S.noB>0) ? `<div class="ov-uncl">${I18n.p("ui-1630","ללא סיווג סקטור: ")}<span class="ltr">${esc(a)} ${S.noA.toFixed(1)}% · ${esc(b)} ${S.noB.toFixed(1)}%</span></div>` : '') + `</div>`; }
     const da = String(A.asOf||'').slice(0,10), db = String(B.asOf||'').slice(0,10);
-    h += `<div class="ov-src${dim}">${I18n.p("ui-1631","אחוז החפיפה = סכום המשקל המשותף של כל חברה בשתי הקרנות")}<br>${I18n.p("ui-1632","מקור: נתוני האחזקות שכבר קיימים באפליקציה")}${/^\d{4}-/.test(da) ? ` · <span class="ltr">${esc(a)}</span> ${I18n.p("ui-0644","נכון ל־")}${fmtDate(da)}` : ''}${/^\d{4}-/.test(db) ? ` · <span class="ltr">${esc(b)}</span> ${I18n.p("ui-0644","נכון ל־")}${fmtDate(db)}` : ''}</div>`;
+    const freshness = [[a,A],[b,B]].map(([sym,d])=>[sym,etfHoldingsLabel(d)]).filter(([,label])=>label);
+    const labels = freshness.map(([sym,label])=>`<span class="ltr">${esc(sym)}</span>: ${esc(label)}`).join(' · ');
+    h += `<div class="ov-src${dim}">${I18n.p("ui-1631","אחוז החפיפה = סכום המשקל המשותף של כל חברה בשתי הקרנות")}<br>${I18n.p("ui-1632","מקור: נתוני האחזקות שכבר קיימים באפליקציה")}${/^\d{4}-/.test(da) ? ` · <span class="ltr">${esc(a)}</span> ${I18n.p("ui-0644","נכון ל־")}${fmtDate(da)}` : ''}${/^\d{4}-/.test(db) ? ` · <span class="ltr">${esc(b)}</span> ${I18n.p("ui-0644","נכון ל־")}${fmtDate(db)}` : ''}${labels ? `<br>${labels}` : ''}</div>`;
+  }
+  const top=issData?.topTenOnly?.DRNZ;
+  if((a==='DRNZ'||b==='DRNZ') && top?.rows?.length===10 && /^\d{4}-\d{2}-\d{2}$/.test(top.asOf||'')){
+    const en=I18n.language==='en';
+    const title=en?'DRNZ: Top 10 holdings':'DRNZ: עשר האחזקות הגדולות';
+    const note=en?'Issuer disclosure only. These ten rows are not used to calculate overlap.':'נתוני המנפיק בלבד. עשר האחזקות האלה אינן משמשות לחישוב החפיפה.';
+    h += `<details class="ov-list ov-top-ten${dim}"${ovTopOpen?' open':''}><summary class="ov-lh"><b>${esc(title)}</b><bdi dir="ltr">${fmtDate(top.asOf)}</bdi></summary><div class="ov-uncl">${esc(note)} · <a href="https://www.rexshares.com/drnz/" target="_blank" rel="noopener">REX Shares</a></div>${top.rows.map(r=>`<div class="ov-row"><div class="ov-r1"><span class="ov-tk ltr">${esc(r[0])}</span><span class="ov-nm" title="${esc(r[1])}">${esc(r[1])}</span><span class="ov-wts ltr">${r[2].toFixed(2)}%</span></div></div>`).join('')}</details>`;
   }
   if(!$('ovChipsWrap')) body.innerHTML = '<div id="ovChipsWrap"></div><div id="ovSearchWrap"></div><div id="ovResWrap"></div>';   // stable wrappers: a redraw must not destroy the focused search input (keyboard-close fix, Ori 2026-12-10)
   $('ovChipsWrap').innerHTML = chips;
   const ovSw = $('ovSearchWrap'); if(ovPick){ if(!$('ovSearchIn')) ovSw.innerHTML = searchH; } else if(ovSw.innerHTML) ovSw.innerHTML = '';
   $('ovResWrap').innerHTML = h;
+  const topPanel=$('ovResWrap').querySelector('.ov-top-ten');
+  if(topPanel) topPanel.addEventListener('toggle',()=>{ if(topPanel.isConnected) ovTopOpen=topPanel.open; });
   if(ovPick){ const inp = $('ovSearchIn'); if(inp && !inp.dataset.ac){ inp.dataset.ac = 1;
     attachAutocomplete(inp, $('ovSearchAc'), it=>{ const s = String(it && it.sym || '').trim().toUpperCase().replace(/\s+/g,'');
       if(!ETF_SYM_RE.test(s)){ toast(I18n.p("ui-0487","סימול לא תקין – אותיות באנגלית ומספרים בלבד.")); return; }

@@ -7,8 +7,10 @@
  * Usage: node scripts/fetch-issuer-holdings.cjs [--out holdings/issuer.json] [--only XLI,NCLD]
  */
 const fs = require('fs'), path = require('path');
+const {spawnSync} = require('node:child_process');
 const ROOT = path.resolve(__dirname, '..');
 const OUT = argv('--out') || path.join(ROOT, 'holdings', 'issuer.json');
+const HOLDINGS_ONLY = process.argv.includes('--holdings-only');
 const ONLY = (argv('--only') || '').split(',').map(s => s.trim().toUpperCase()).filter(Boolean);
 function argv(k){ const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : ''; }
 // built-in = the app's 20 heat-map funds (hint = adapter to try first; funds without a working adapter just stay on TickerInside / ETFIQ in the app)
@@ -117,19 +119,40 @@ const ORDER = ['ishares', 'roundhill', 'ssga', 'ark', 'direxion', 'defiance', 'f
 (async () => {
   let prev = {}; try{ prev = JSON.parse(fs.readFileSync(OUT, 'utf8')); }catch(e){}
   let extra = []; try{ const j = JSON.parse(fs.readFileSync(path.join(ROOT, 'holdings', 'extra-funds.json'), 'utf8')); extra = (j.tickers || j.funds || []).map(x => String(x).toUpperCase().trim()).filter(x => /^[A-Z][A-Z0-9.\-]{0,9}$/.test(x)); }catch(e){}
-  const list = [...new Set([...Object.keys(BUILTIN), ...extra])].filter(t => !ONLY.length || ONLY.includes(t)), ctx = {}, funds = Object.assign({}, prev.funds || {}), missing = [];
-  for(const t of list){ const hint = BUILTIN[t], order = hint ? [hint, ...ORDER.filter(a => a !== hint)] : ORDER; let e = null, tried = [];
-    for(const a of order){ try{ e = await adapters[a](t, ctx); }catch(err){ log('  ', t, a, 'error', err.message); e = null; if(t==='NCLD' && a==='roundhill'){ if(funds[t]) funds[t] = Object.assign({},funds[t],{stale:true,mappingIssue:'NCLD swap mapping rejected'}); break; } } tried.push(a); if(e) break; }
-    if(e){ funds[t] = e; log(`OK   ${t.padEnd(6)} ${e.adapter.padEnd(10)} ${String(e.n).padStart(4)} rows  asOf ${e.asOf}  ${e.issuer}`); }
-    else { missing.push(t); log(`MISS ${t.padEnd(6)} (tried ${tried.join(',')})${funds[t] ? ' – keeping previous ' + funds[t].asOf : ''}`); } }
-  Object.keys(funds).forEach(t => { if(!BUILTIN.hasOwnProperty(t) && !extra.includes(t)) delete funds[t]; });
-  const out = {version: 1, generated: prev.generated || new Date().toISOString(), note: 'Public ETF holdings from each issuer\'s official file – see holdings/README.md. rows = [symbol, name, weight % of net assets]', funds, missing: missing.filter(t => !funds[t] || funds[t].stale)};
+  const coverage = (mode, data)=>{
+    const r = spawnSync('python3', [path.join(__dirname, 'etf-holdings-coverage.py'), mode],
+      {input: JSON.stringify(Object.assign({builtin:BUILTIN, extras:extra},data)), encoding:'utf8', maxBuffer:16*1024*1024});
+    if(r.error || r.status!==0) throw new Error('ETF coverage '+mode+': '+(r.error?.message || r.stderr.trim().slice(0,1000)));
+    if(r.stderr.trim()) log(r.stderr.trim());
+    return JSON.parse(r.stdout);
+  };
+  const {roster, pythonAdapters} = coverage('plan'), previous = prev.funds || {}, ctx = {}, candidates = {}, attempted = [], failures = {};
+  for(const [t,hint] of Object.entries(roster)){
+    if(ONLY.length && !ONLY.includes(t)) continue;
+    if(hint == null) continue; // assigned a catalog status but no verified complete-file adapter yet
+    attempted.push(t);
+    if(pythonAdapters.includes(hint)) continue; // Python fetches and validates the complete issuer file
+    const order = hint ? [hint] : ORDER;
+    for(const a of order){
+      try{ const e = await adapters[a](t, ctx); if(e){ candidates[t] = e; break; } }
+      catch(err){ log('  ', t, a, 'error', err.message); if(t==='NCLD' && a==='roundhill'){ failures[t] = 'swap-mapping-rejected'; break; } }
+    }
+  }
+  const holidays = fs.readFileSync(path.join(ROOT,'index.html'),'utf8').match(/const US_HOLIDAYS = new Set\(\[([^\]]*)\]/)?.[1].match(/\d{4}-\d{2}-\d{2}/g) || [];
+  const {funds, report, errors, topTenOnly} = coverage('finalize',{previous,candidates,attempted,legacyErrors:failures,usHolidays:holidays,previousTopTen:prev.topTenOnly,fetchTopTen:!ONLY.length||ONLY.includes('DRNZ')});
+  if(topTenOnly.DRNZ) log(`TOP  DRNZ   10 issuer holdings (display only), asOf ${topTenOnly.DRNZ.asOf}`);
+  for(const t of attempted){ const e=funds[t]; const fault=errors[t];
+    if(!fault && e) log(`OK   ${t.padEnd(6)} ${e.adapter.padEnd(10)} ${String(e.n).padStart(4)} rows  asOf ${e.asOf}  ${e.issuer}`);
+    else log(`MISS ${t.padEnd(6)} (${fault || 'no-file'})${e ? ' – keeping previous '+e.asOf : ''}`);
+  }
+  const missing=Object.keys(roster).filter(t=>!funds[t]||funds[t].stale);
+  const out = {version: 1, generated: prev.generated || new Date().toISOString(), note: 'Public ETF holdings from each issuer\'s official file – see holdings/README.md. rows = [symbol, name, weight % of net assets]', funds, missing, topTenOnly, coverage:report};
   // total net assets (AUM) with as-of date from the issuers' own public data (scripts/net-assets.cjs); previous values stay when an issuer is unreachable
-  let na = prev.netAssets || {}; try{ const fresh = await require('./net-assets.cjs')(ROOT, log); if(Object.keys(fresh).length) na = Object.assign({}, na, fresh); }catch(e){ log('net assets error', e.message); }
+  let na = prev.netAssets || {}; if(!HOLDINGS_ONLY) try{ const fresh = await require('./net-assets.cjs')(ROOT, log); if(Object.keys(fresh).length) na = Object.assign({}, na, fresh); }catch(e){ log('net assets error', e.message); }
   // official issuer fund metrics (scripts/fetch-etf-metrics.cjs) -> holdings/etf-metrics.json; QQQ/VOO AUM merge into netAssets. Failures keep last good rows.
-  try{ const em = await require('./fetch-etf-metrics.cjs')(ROOT, log); const emNa = em && em.netAssets || {}; if(Object.keys(emNa).length) na = Object.assign({}, na, emNa); }catch(e){ log('etf metrics error', e.message); }
+  if(!HOLDINGS_ONLY) try{ const em = await require('./fetch-etf-metrics.cjs')(ROOT, log); const emNa = em && em.netAssets || {}; if(Object.keys(emNa).length) na = Object.assign({}, na, emNa); }catch(e){ log('etf metrics error', e.message); }
   out.netAssets = na;
-  const same = JSON.stringify(prev.funds || {}) === JSON.stringify(funds) && JSON.stringify(prev.missing || []) === JSON.stringify(out.missing) && JSON.stringify(prev.netAssets || {}) === JSON.stringify(na);
+  const same = JSON.stringify(prev.funds || {}) === JSON.stringify(funds) && JSON.stringify(prev.missing || []) === JSON.stringify(out.missing) && JSON.stringify(prev.netAssets || {}) === JSON.stringify(na) && JSON.stringify(prev.coverage || {}) === JSON.stringify(report) && JSON.stringify(prev.topTenOnly || {}) === JSON.stringify(topTenOnly);
   if(!same) out.generated = new Date().toISOString();
-  fs.mkdirSync(path.dirname(OUT), {recursive: true}); fs.writeFileSync(OUT, JSON.stringify(out) + '\n'); log(same ? 'no change' : 'written', OUT, Object.keys(funds).length, 'funds');
+  fs.mkdirSync(path.dirname(OUT), {recursive: true}); const tmp=OUT+'.tmp-'+process.pid; fs.writeFileSync(tmp, JSON.stringify(out) + '\n'); fs.renameSync(tmp,OUT); log(same ? 'no change' : 'written', OUT, Object.keys(funds).length, 'funds');
 })();
