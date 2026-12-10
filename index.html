@@ -6310,10 +6310,6 @@ function renderOv(){ const head = $('etfPick'), body = $('etfTiles'); if(!head |
       h += `<div class="ov-list ov-sec${dim}"><div class="ov-lh"><b>${I18n.p("ui-1627","חפיפה סקטוריאלית")} · ${S.ov.toFixed(0)}%</b><span class="ltr ov-colh"><span>${esc(a)}</span><span>${esc(b)}</span></span></div>`
         + S.rows.map(r=>ovRow(r, smx, 1)).join('')
         + ((S.noA>0 || S.noB>0) ? `<div class="ov-uncl">${I18n.p("ui-1630","ללא סיווג סקטור: ")}<span class="ltr">${esc(a)} ${S.noA.toFixed(1)}% · ${esc(b)} ${S.noB.toFixed(1)}%</span></div>` : '') + `</div>`; }
-    const da = String(A.asOf||'').slice(0,10), db = String(B.asOf||'').slice(0,10);
-    const freshness = [[a,A],[b,B]].map(([sym,d])=>[sym,etfHoldingsLabel(d)]).filter(([,label])=>label);
-    const labels = freshness.map(([sym,label])=>`<span class="ltr">${esc(sym)}</span>: ${esc(label)}`).join(' · ');
-    h += `<div class="ov-src${dim}">${I18n.p("ui-1631","אחוז החפיפה = סכום המשקל המשותף של כל חברה בשתי הקרנות")}<br>${I18n.p("ui-1632","מקור: נתוני האחזקות שכבר קיימים באפליקציה")}${/^\d{4}-/.test(da) ? ` · <span class="ltr">${esc(a)}</span> ${I18n.p("ui-0644","נכון ל־")}${fmtDate(da)}` : ''}${/^\d{4}-/.test(db) ? ` · <span class="ltr">${esc(b)}</span> ${I18n.p("ui-0644","נכון ל־")}${fmtDate(db)}` : ''}${labels ? `<br>${labels}` : ''}</div>`;
   }
   const top=issData?.topTenOnly?.DRNZ;
   if((a==='DRNZ'||b==='DRNZ') && top?.rows?.length===10 && /^\d{4}-\d{2}-\d{2}$/.test(top.asOf||'')){
@@ -6741,7 +6737,7 @@ function instSheetHtml(it){ const held = it.sec && computeAll().positions.some(p
     ${it.sec ? wlAddHtml(it.sym, it.n, it.type, it.cur) : it.fx ? wlAddHtml(it.sym, it.n, 'fx', '') : ''}
     ${it.stock ? stockFinanceButtonHtml(it.sym) : ''}
     ${held ? `${I18n.p("ui-0620","<div class=\"btn-row\" style=\"margin-top:8px\"><button class=\"btn btn-light\" id=\"isPos\">💼 פתיחת הפוזיציה בתיק</button></div>")}` : ''}
-    ${it.stock ? I18n.p("ui-0621","<div class=\"note\">מניות ותעודות סל בארה״ב: מסחר רגיל בלבד (09:30–16:00 ניו יורק).</div>") : ''}${held ? instHeldPosHtml(it) : ''}`; }
+    ${held ? instHeldPosHtml(it) : ''}`; }
 
 // ---- v102: 'פרטים' – Webull-style key stats (3 columns, label above value). Only CNBC data the app already requests (+ 3M avg volume from the CNBC daily bars); '--' when missing ----
 const DET_KEY = 'portfolioTracker.detOpen.v1'; let detOpen = localStorage.getItem(DET_KEY)!=='0';
