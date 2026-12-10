@@ -5,7 +5,7 @@ import re
 from html import unescape
 
 # Bump when the extractor changes so stored stubs and weak fills are retried once.
-EXTRACTOR_VERSION = 6
+EXTRACTOR_VERSION = 7
 
 FOOTER_RE = re.compile(
     r"^(Table of Contents|TABLE OF CONTENTS|"
@@ -27,13 +27,13 @@ ITEM1A_START = re.compile(r"Item\s+1A(?:\s|\.|:)+Risk Factors\b", re.I)
 ITEM1B_START = re.compile(r"Item\s+1B\b", re.I)
 ITEM2_START = re.compile(r"Item\s+2(?:\s|\.|:)+(Properties|Unregistered)\b", re.I)
 ITEM4_START = re.compile(
-    r"Item\s+4(?:\s|\.|:|–|—|-)+(Information on\b|Business(?: and General Information)?)\b",
-    re.I,
+    r"^Item\s+4(?:\s|\.|:|–|—|-)+(Information on\b|Business(?: and General Information)?)\b",
+    re.I | re.M,
 )
-ITEM4A_OR_5 = re.compile(r"Item\s+(4A|5)(?:\s|\.|:)+", re.I)
+ITEM4A_OR_5 = re.compile(r"^Item[ \t]+(4A|5)(?:\s|\.|:)+", re.I | re.M)
 # Some 20-Fs use "ITEM 4." alone as a heading.
-ITEM4_BARE = re.compile(r"Item\s+4\.(?:\s|$)", re.I)
-ITEM5_BARE = re.compile(r"Item\s+5\.(?:\s|$)", re.I)
+ITEM4_BARE = re.compile(r"(?im)^Item[ \t]+4[ \t]*\.(?:[ \t]*$|[ \t]+(?:Information|Business)\b)")
+ITEM5_BARE = re.compile(r"^Item[ \t]+5[ \t]*\.(?:\s|$)", re.I | re.M)
 
 _IX_DROP = re.compile(
     r"(?is)<(?:ix:header|ix:hidden|ix:references|ix:resources|ix:exclude)\b[^>]*>.*?"
@@ -484,7 +484,58 @@ def short_and_full(paras: list[str], short_max=520, full_max=1800) -> tuple[str,
     return short, full
 
 
+_Q_BUSINESS = re.compile(r"^(?:About [^:]{2,100}|(?:Description|Nature) of (?:the )?Business|Business (?:Overview|Description)|Organization and (?:Nature of )?(?:Business|Operations)|Organization and Basis of Presentation|Company Overview|Overview of (?:the )?Business)[.:]?\s*$", re.I)
+_Q_SUBJECT = re.compile(r"\b(?:we|company|provider|business|platform|architecture)\b", re.I)
+_Q_ACTIVITY = re.compile(r"\b(?:provid\w*|develop\w*|design\w*|manufactur\w*|operat\w*|sell\w*|offer\w*|delivers?|specializ\w*|simplif\w*|helps?|assists?|protects?)\b", re.I)
+_Q_STOP = re.compile(r"(?:founded|investor relations|forward-looking|media contact|for more information|visit (?:our|www))",re.I)
+_Q_DISALLOW = re.compile(r"\b(?:leading|trusted|award-winning|world-class|premier|best-in-class|largest|only [a-z]+ provider|global (?:[a-z]+ ){0,3}leader|superior|unrivaled|industry-leading|first and only)\b",re.I)
+
+
+def quarterly_description(raw, form):
+    # Source HTML paragraphs must be kept intact: SEC HTML wraps ordinary prose across input lines.
+    source = raw.decode('utf-8','replace') if isinstance(raw,bytes) else raw
+    lines = [line.strip() for line in html_to_text(re.sub(r"\s+", " ", source)).splitlines() if line.strip()]
+    allowed = re.compile(r"^About [^:]{2,100}:?$",re.I) if form.startswith('6-K') else _Q_BUSINESS
+    for i, line in enumerate(lines[:-1]):
+        if not allowed.fullmatch(line) or re.search(r"\b(?:forward-looking|conference|earnings call|investor|non-gaap|release)\b", line,re.I):
+            continue
+        body = lines[i+1]
+        if len(body)<60 or (form.startswith('10-Q') and body.startswith(('As of', 'The accompanying'))):
+            continue
+        name = re.sub(r'^About\s+', '', line, flags=re.I).strip('.: ')
+        subject = re.compile(r'\b'+re.escape(' '.join(name.split()[:2]))+r'\b',re.I) if line.lower().startswith('about ') else _Q_SUBJECT
+        sentences=[]
+        for sentence in re.split(r'(?<=[.!?])\s+(?=[A-Z])', body):
+            if _Q_STOP.search(sentence):
+                break
+            if (60 <= len(sentence) <= 420 and (_Q_SUBJECT.search(sentence) or subject.search(sentence)) and _Q_ACTIVITY.search(sentence)
+                and not _Q_DISALLOW.search(sentence) and not re.search(r"[$%]|\d{3,}|\b(?:revenues?|net income|earnings per share|quarter ended)\b",sentence,re.I)):
+                sentences.append(sentence.strip())
+        if sentences:
+            return {"item_text":"", "paragraphs":sentences, "short_en":" ".join(sentences[:2]), "full_en":" ".join(sentences[:2])}
+    return {"item_text":"", "paragraphs":[], "short_en":"", "full_en":""}
+
+
+def report_profile_text(raw, form):
+    profile = extract_profile_text(raw, form)
+    if form in {"10-Q", "10-Q/A", "6-K", "6-K/A"}:
+        return profile
+    # Favor explicit statements of business over patents, legal boilerplate and marketing.
+    selected=[]
+    for sentence in (s.strip() for p in profile['paragraphs'][:14] for s in re.split(r'(?<=[.!?])\s+(?=[A-Z])',p)):
+        if (55 <= len(sentence)<=450 and _Q_ACTIVITY.search(sentence) and not re.match(r'^(?:Applying|Exploring|Securing|Regularly|Deeply)\b',sentence)
+            and not _Q_DISALLOW.search(sentence) and not is_boilerplate_text(sentence)
+            and not re.search(r'\b(?:pending patent|cannot assure|risk factor|third-party claims|as of|headquartered|founded|filed with|fiscal year|most sophisticated)\b',sentence,re.I)):
+            selected.append(sentence.strip())
+    if not selected:
+        return {**profile, "short_en":"", "full_en":""}
+    short=' '.join(selected[:2]); full=' '.join(selected[:5]);
+    return {**profile,"short_en":short,"full_en":full}
+
+
 def extract_profile_text(raw, form="10-K"):
+    if form in {"10-Q", "10-Q/A", "6-K", "6-K/A"}:
+        return quarterly_description(raw, form)
     text = html_to_text(raw)
     body = item_body(text, form)
     paras = _start_at_business(paragraphs(body))

@@ -399,6 +399,43 @@ class HttpTests(unittest.TestCase):
         self.assertEqual(c.get("https://www.sec.gov/x.htm"), b"<html>ok</html>")
 
 
+class DiscoveryTests(unittest.TestCase):
+    def test_catalog_aliases_group_by_cik_and_do_not_guess(self):
+        from discovery import catalog_groups, ticker_map
+        data={'fields':['cik','name','ticker','exchange'],'data':[[7,'Foo','FOO','Nasdaq'],[7,'Foo','FOO-A','Nasdaq'],[9,'Conflict','DUP','NYSE'],[10,'Conflict','DUP','NYSE'],[11,'Over counter','OTCX','OTC']]}
+        catalog={'d':[['FOO','Foo',0],['FOO.A','Foo A',0],['DUP','Dup',0],['OTCX','OTC',0],['FOO-W','Warrant',0],['FOO','fund',1]]}
+        self.assertEqual(catalog_groups(catalog,ticker_map(data)),({'7':['FOO','FOO.A']},3))
+
+    def run_lookup(self, annual, quarterly, rejected=False, corrupt=False):
+        from datetime import date
+        from discovery import resolve_profile
+        from extract import report_profile_text
+        a='https://www.sec.gov/Archives/edgar/data/7/000000000726000001/'
+        q='https://www.sec.gov/Archives/edgar/data/7/000000000726000002/'
+        sub='https://data.sec.gov/submissions/CIK0000000007.json'
+        payload={sub:json.dumps({'cik':8 if corrupt else 7,'filings':{'recent':{'form':['6-K','10-K'],'filingDate':['2026-11-02','2026-03-20'],'reportDate':['2026-09-30','2025-12-31'],'primaryDocument':['q.htm','a.htm'],'accessionNumber':['0000000007-26-000002','0000000007-26-000001']}}}).encode()}
+        payload.update({a+'a.htm':annual,q+'q.htm':quarterly, q+'0000000007-26-000002-index.html':b'<tr><td><a href="/unneeded/e.htm">e.htm</a></td><td>EX-99.1</td></tr>',q+'e.htm':b'<p>Investor conference announcement only.</p>' if rejected else quarterly})
+        class Client:
+            def get(self,url): return payload[url]
+        return resolve_profile(Client(),'7',None,date(2026,12,10),report_profile_text)
+
+    def test_annual_first_quarterly_fallback_and_reject_non_earnings(self):
+        annual=(FIXT/'aapl-item1-snippet.html').read_bytes()
+        q=b'<h1>Company reports its third quarter financial results</h1><p>The announcement reports revenue and net income.</p><h2>About Sample Corporation</h2><p>Sample Corporation develops cybersecurity software for enterprise networks and workspaces.</p>'
+        self.assertEqual(self.run_lookup(annual,q)['source_kind'],'annual')
+        fallback=self.run_lookup(b'<p>Unusable annual report.</p>',q)
+        self.assertEqual(fallback['source_kind'],'quarterly')
+        self.assertIn('cybersecurity',fallback['short_en'])
+        self.assertIsNone(self.run_lookup(b'',q.replace(b'third quarter financial results',b'investor conference'),rejected=True))
+        with self.assertRaises(TransientDefer): self.run_lookup(annual,q,corrupt=True)
+
+    def test_quarterly_10q_uses_explicit_business_section(self):
+        q=b'<p>Forward-Looking Statements</p><p>We operate under uncertainties about future results.</p><h2>Nature of Business</h2><p>The Company manufactures medical testing devices for hospitals and research laboratories.</p>'
+        result=extract_profile_text(q,'10-Q')
+        self.assertIn('medical testing devices',result['short_en'])
+        self.assertEqual(extract_profile_text(q.replace(b'Nature of Business',b'Other information'),'10-Q')['short_en'],'')
+
+
 if __name__ == "__main__":
     r = unittest.main(verbosity=2, exit=False)
     sys.exit(0 if r.result.wasSuccessful() else 1)

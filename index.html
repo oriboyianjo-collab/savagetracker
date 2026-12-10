@@ -6227,14 +6227,21 @@ const ovHave = t=>{ const d = etfData[t]; return !!(d && Array.isArray(d.rows) &
 const ovName = t=>{ const d = etfData[t], c = etfCust.find(x=>x.t===t); return (d && d.name) || (c && c.name) || ''; };
 function ovRow(r, mx, sec){ const body=`<span class="ov-r1"><span class="ov-tk${sec?'':' ltr'}">${esc(sec ? ovSectName(r[0]) : r[0])}</span><span class="ov-nm">${esc(sec ? '' : r[1])}</span><span class="ov-wts ltr"><span>${r[2].toFixed(2)}%</span><span>${r[3].toFixed(2)}%</span></span></span><span class="ov-barline"><span style="width:${Math.max(6, r[4]/mx*100).toFixed(0)}%"></span></span>`;
   return sec || !/^[A-Z0-9][A-Z0-9.\-]{0,14}$/.test(r[0]) ? `<div class="ov-row">${body}</div>` : `<button type="button" class="ov-row ov-company-row" data-ovcompany="${esc(r[0])}" data-ovname="${esc(r[1])}" aria-haspopup="dialog">${body}</button>`; }
-function ovCompanyCopy(profile,sym,en){
-  if(profile?.symbol!==sym || !/^https:\/\/(www\.|data\.)?sec\.gov\//i.test(profile.url||'') ||
-     !/^(10-K|20-F|40-F)(?:\/A)?$/.test(profile.form||'') || !/^\d{4}-\d{2}-\d{2}$/.test(profile.filing_date||'')) return null;
-  const he=!en && (profile.full_he || profile.short_he);
-  const text=v=>typeof v==='string'?v.trim():'';
-  const full=text(he?profile.full_he:profile.full_en), short=text(he?profile.short_he:profile.short_en);
-  const pattern=he?/(?:הפלטפורמ(?:ה|ות)(?: והשירותים)?|המוצרים|השירותים|הפתרונות) שלנו[^.!?]{35,350}[.!?]/:/(?:Our|The company’s) (?:platforms?|products?|services?|solutions?)\b[^.!?]{35,350}[.!?]/i;
-  return {body:full.match(pattern)?.[0]||short, lang:he?'he':'en'};
+function verifiedCompanyProfile(p,sym){
+  if(p?.symbol!==sym || p.empty || !/^https:\/\/(www\.)?sec\.gov\/Archives\/edgar\/data\/\d+\/\d{18}\/[a-z0-9_.-]+\.html?$/i.test(p.url||'') || !/^\d{4}-\d{2}-\d{2}$/.test(p.filing_date||'')) return null;
+  const annual=/^(10-K|20-F|40-F)(?:\/A)?$/.test(p.form||''), quarter=/^(10-Q|6-K)(?:\/A)?$/.test(p.form||'');
+  if(!annual && !(quarter && p.source_kind==='quarterly' && /^\d{10}-\d{2}-\d{6}$/.test(p.accession||'') && p.url.includes('/'+p.accession.replaceAll('-','')+'/'))) return null;
+  if(typeof p.short_en!=='string' || !p.short_en.trim()) return null;
+  return p;
+}
+function companyProfileCopy(p,en){
+  const he=!en && typeof p.short_he==='string' && p.short_he.trim();
+  const short=(he ? p.short_he : p.short_en).trim(), f=he ? p.full_he : p.full_en;
+  return {short,full:typeof f==='string'&&f.trim()?f.trim():short,lang:he?'he':'en'};
+}
+function getCompanyProfile(sym){
+  return fetch('company-profiles/'+encodeURIComponent(sym)+'.json?h='+Math.floor(Date.now()/36e5),{cache:'no-store',signal:AbortSignal.timeout(8000)})
+    .then(r=>r.ok?r.json():null).then(p=>verifiedCompanyProfile(p,sym)).catch(()=>null);
 }
 function ovCompanyOpen(btn){
   const sym=btn.dataset.ovcompany, en=I18n.language==='en', n=btn.dataset.ovname||sym, d=document.createElement('dialog');
@@ -6248,12 +6255,11 @@ function ovCompanyOpen(btn){
   d.addEventListener('close',()=>{d.remove(); const restore=btn.isConnected?btn:document.querySelector(`[data-ovcompany="${CSS.escape(sym)}"]`); restore?.focus({preventScroll:true});},{once:true});
   document.body.append(d);d.showModal();
   if(name===sym) loadSecDir().then(dir=>{const row=dir?.bySym.get(sym);if(row&&!row[2]&&d.isConnected)d.querySelector('h2').textContent=row[1];}).catch(()=>{});
-  fetch('company-profiles/'+encodeURIComponent(sym)+'.json?h='+Math.floor(Date.now()/36e5),{cache:'no-store',signal:AbortSignal.timeout(8000)})
-    .then(r=>r.ok?r.json():null).catch(()=>null).then(p=>{
+  getCompanyProfile(sym).then(p=>{
       if(!d.isConnected)return;
-      const copy=ovCompanyCopy(p,sym,en);
-      txt.dir='auto';txt.lang=copy?.body?copy.lang:(en?'en':'he');
-      txt.textContent=copy?.body||(en?'No verified company description is available yet.':'עדיין אין תיאור מאומת של החברה.');
+      const copy=p?companyProfileCopy(p,en):null;
+      txt.dir='auto';txt.lang=copy?.short?copy.lang:(en?'en':'he');
+      txt.textContent=copy?.short||(en?'No verified company description is available yet.':'עדיין אין תיאור מאומת של החברה.');
       if(copy) src.innerHTML=aboutSourceHtml(p);
     });
 }
@@ -6741,7 +6747,8 @@ function aboutSourceHtml(p){
   const en = I18n.language==='en', form = esc(p.form || '10-K');
   const date = String(p.filing_date||'').replace(/^(\d{4})-(\d{2})-(\d{2})$/, '$3.$2.$1') || '';
   const meta = `<bdi dir="ltr">${form}${date ? ' · '+date : ''}</bdi>`;
-  const label = en ? `Source: Annual report ${meta}` : `מקור: דוח שנתי ${meta}`;
+  const quarterly = p.source_kind==='quarterly';
+  const label = en ? `Source: ${quarterly?'Quarterly report':'Annual report'} ${meta}` : `מקור: ${quarterly?'דוח רבעוני':'דוח שנתי'} ${meta}`;
   const url = String(p.url||'');
   if(!/^https:\/\/(www\.|data\.)?sec\.gov\//i.test(url)) return `<span>${label}</span>`;
   return `<a href="${esc(url)}" target="_blank" rel="noopener">${label}</a>`;
@@ -6752,11 +6759,10 @@ function renderAbout(){
   const title = box.querySelector('.about-t span');
   if(title) title.textContent = '🏢 ' + I18n.p("ui-1523","על החברה");
   if(!aboutData){ box.hidden = true; return; }
-  const short = ((en ? aboutData.short_en : (aboutData.short_he || aboutData.short_en)) || '').trim();
-  const full = ((en ? aboutData.full_en : (aboutData.full_he || aboutData.full_en)) || short).trim();
-  if(!short){ box.hidden = true; return; }
+  const {short,full,lang} = companyProfileCopy(aboutData,en);
   box.hidden = false;
   const txt = $('isAboutTxt'), more = $('isAboutMore'), src = $('isAboutSrc');
+  if(txt) { txt.dir='auto'; txt.lang=lang; }
   const canMore = !!(full && full !== short);
   const showFull = aboutOpen && canMore;
   if(txt) txt.textContent = showFull ? full : short;
@@ -6767,10 +6773,8 @@ function loadAbout(sym){
   aboutOpen = false; aboutData = null; aboutSym = String(sym||'').toUpperCase();
   renderAbout();
   if(!/^[A-Z0-9][A-Z0-9.\-]{0,14}$/.test(aboutSym)) return;
-  fetch('company-profiles/'+encodeURIComponent(aboutSym)+'.json?h='+Math.floor(Date.now()/36e5), {cache:'no-store'})
-    .then(r => r.ok ? r.json() : null)
-    .then(j => { if(aboutSym !== String(sym||'').toUpperCase()) return; aboutData = (j && (j.short_en||j.short_he)) ? j : null; renderAbout(); })
-    .catch(()=>{});
+  const key=aboutSym;
+  return getCompanyProfile(key).then(p=>{ if(aboutSym!==key) return; aboutData=p; renderAbout(); });
 }
 I18n.bind(()=>{ if($('isAbout')) renderAbout(); });
 

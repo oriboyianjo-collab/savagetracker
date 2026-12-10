@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Fill company-profiles/ from stored annual-report links. SEC rules as in the workflow comment."""
+"""Fill company-profiles/ from official issuer submissions. SEC rules as in the workflow comment."""
 from __future__ import annotations
 
 import argparse
 import hashlib
+from urllib.error import HTTPError
 import json
 import os
 import sys
@@ -16,12 +17,12 @@ ROOT = HERE.parents[1]
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
-from extract import EXTRACTOR_VERSION, extract_profile_text  # noqa: E402
+from extract import EXTRACTOR_VERSION, report_profile_text  # noqa: E402
 from sec_http import HardStop, SecClient, TransientDefer  # noqa: E402
-from inventory import collect, is_current, profile_path  # noqa: E402
+from inventory import load_rank_order, profile_path
+from discovery import TICKERS, catalog_groups, get_json, resolve_profile, ticker_map  # noqa: E402
 from translate import Translator  # noqa: E402
 
-SAFE_SYM = __import__("re").compile(r"^[A-Z0-9][A-Z0-9.\-]{0,14}$")
 
 
 def now_iso():
@@ -64,187 +65,121 @@ def main(argv=None):
     args = parse_args(argv)
     root = Path(args.root)
     out_dir = Path(args.out) if args.out else root / "company-profiles"
-    links_dir = root / "report-links-all"
-    rank_path = root / "mcap-rank.json"
     status = load_json(status_path(out_dir)) or {}
-    report = {
-        "filled_this_run": 0,
-        "skipped_current": 0,
-        "pending_after": 0,
-        "hard_stop": False,
-        "transient_defer": False,
-        "remaining": 0,
-        "total_with_link": 0,
-        "already_filled": 0,
-        "errors": [],
-    }
-
-    pause_until = status.get("hard_stop_until") or ""
-    if pause_until:
-        try:
-            until = datetime.strptime(pause_until, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
-            if datetime.now(timezone.utc) < until:
-                report["hard_stop"] = True
-                report["errors"].append(f"SEC pause until {pause_until}")
-                print(json.dumps(report, ensure_ascii=False))
-                return 20
-        except ValueError:
-            pass
-
-    items = collect(links_dir, rank_path, pass_dir=root / "report-pass-state")
-    if args.symbols:
-        want = {s.strip().upper() for s in args.symbols.split(",") if s.strip()}
-        items = [x for x in items if x["symbol"] in want]
-    report["total_with_link"] = len(items)
-
-    todo = []
-    filled = 0
-    for rec in items:
-        if not SAFE_SYM.match(rec["symbol"]):
-            continue
-        existing = load_json(profile_path(out_dir, rec["symbol"]))
-        if is_current(existing, rec):
-            filled += 1
-            report["skipped_current"] += 1
-            continue
-        todo.append(rec)
-    report["already_filled"] = filled
-    report["remaining"] = len(todo)
-
-    if not todo:
-        write_json(status_path(out_dir), {
-            "updated": now_iso(),
-            "filled": filled,
-            "pending": 0,
-            "hard_stop_until": None,
-            "last_error": "",
-        })
-        print(json.dumps(report, ensure_ascii=False))
-        return 0
-
-    translator = None
-    if not args.no_translate and not args.dry_run:
-        translator = Translator()
-        try:
-            translator.load()
-            print(f"translator={translator.backend}", file=sys.stderr)
-        except Exception as e:
-            print(f"translator unavailable ({e}); Hebrew will be filled on a later run", file=sys.stderr)
-            translator = None
-
-    client = SecClient()
+    now = datetime.now(timezone.utc)
+    if (status.get("hard_stop_until") or "") > now_iso():
+        print(json.dumps({"hard_stop": True, "until": status["hard_stop_until"]}))
+        return 20
+    catalog = load_json(root / "securities-us.json")
+    if not catalog or catalog.get("f") != ["sym", "name", "etf"] or not catalog.get("d"):
+        print("Missing or invalid US catalog", file=sys.stderr)
+        return 21
+    state_path = out_dir / "_discovery.json"
+    state = load_json(state_path) or {}
+    checks = state.get("checks", {})
+    report = {"filled_this_run":0,"pending":0,"unmatched_symbols":0,"last_error":""}
     deadline = time.monotonic() + max(30, args.budget_sec)
-    fetched = 0
-    exit_code = 0
-    body_cache = {}
 
-    def translate_pair(short_en, full_en, existing=None):
-        if not translator:
-            return (existing or {}).get("short_he") or "", (existing or {}).get("full_he") or ""
-        try:
-            short_he = translator.translate(short_en) if short_en else ""
-            full_he = translator.translate(full_en) if full_en and full_en != short_en else short_he
-            return short_he, full_he
-        except Exception as e:
-            report["errors"].append(f"translate: {e}")
-            return (existing or {}).get("short_he") or "", (existing or {}).get("full_he") or ""
+    class BudgetClient(SecClient):
+        def get(self,url,timeout=45):
+            remaining = deadline-time.monotonic()
+            if remaining < 3:
+                raise TransientDefer("profile run budget",url)
+            return super().get(url,timeout=min(timeout,remaining-1))
 
-    for rec in todo:
-        if fetched >= args.max_fetch or time.monotonic() >= deadline:
-            break
-        existing = load_json(profile_path(out_dir, rec["symbol"]))
-        try:
-            if rec["url"] in body_cache:
-                body = body_cache[rec["url"]]
-            else:
-                body = client.get(rec["url"])
-                body_cache[rec["url"]] = body
-        except HardStop as e:
-            report["hard_stop"] = True
-            report["errors"].append(str(e))
-            exit_code = 20
-            until = (datetime.now(timezone.utc) + timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ")
-            status_update = {
-                "updated": now_iso(),
-                "filled": filled + report["filled_this_run"],
-                "pending": len(todo) - fetched,
-                "hard_stop_until": until,
-                "last_error": str(e),
-            }
-            if not args.dry_run:
-                write_json(status_path(out_dir), status_update)
-            break
-        except TransientDefer as e:
-            report["transient_defer"] = True
-            report["errors"].append(str(e))
-            exit_code = 10
-            break
-        fetched += 1
-        try:
-            text = extract_profile_text(body, rec["form"])
-        except Exception as e:
-            report["errors"].append(f"{rec['symbol']} extract: {e}")
-            continue
-        if not text["short_en"]:
-            report["errors"].append(f"{rec['symbol']}: no Item 1/4 text")
-            # Record a stub so we don't refetch the same empty doc every run.
-            if not args.dry_run:
-                write_json(profile_path(out_dir, rec["symbol"]), {
-                    "symbol": rec["symbol"],
-                    "form": rec["form"],
-                    "url": rec["url"],
-                    "filing_date": rec["filing_date"],
-                    "period_end": rec["period_end"],
-                    "doc_sha256": rec["doc_sha256"] or hashlib.sha256(body).hexdigest(),
-                    "short_en": "",
-                    "full_en": "",
-                    "short_he": "",
-                    "full_he": "",
-                    "empty": True,
-                    "extractor": EXTRACTOR_VERSION,
-                    "extracted_at": now_iso(),
-                })
-            continue
-        sha = rec["doc_sha256"] or hashlib.sha256(body).hexdigest()
-        short_he, full_he = translate_pair(text["short_en"], text["full_en"], existing)
-        profile = {
-            "symbol": rec["symbol"],
-            "form": rec["form"],
-            "url": rec["url"],
-            "filing_date": rec["filing_date"],
-            "period_end": rec["period_end"],
-            "doc_sha256": sha,
-            "short_en": text["short_en"],
-            "full_en": text["full_en"],
-            "short_he": short_he,
-            "full_he": full_he,
-            "extractor": EXTRACTOR_VERSION,
-            "extracted_at": now_iso(),
-        }
-        if not args.dry_run:
-            write_json(profile_path(out_dir, rec["symbol"]), profile)
-        report["filled_this_run"] += 1
+    client = BudgetClient()
+    translator = None
+    pause = None
+    rc = 0
+    want = {s.strip().upper() for s in args.symbols.split(",") if s.strip()}
+    done = 0
 
-    remaining = 0
-    for rec in todo:
-        existing = load_json(profile_path(out_dir, rec["symbol"]))
-        if not is_current(existing, rec):
-            remaining += 1
-    # also count items not yet reached
-    report["remaining"] = remaining
-    report["already_filled"] = filled + report["filled_this_run"]
+    try:
+        stamp = state.get("map_date")
+        raw = state.get("map")
+        if not raw or stamp != now.date().isoformat():
+            raw = get_json(client,TICKERS)
+            mapping = ticker_map(raw)
+            state.update(map=raw,map_date=now.date().isoformat())
+        else:
+            mapping = ticker_map(raw)
+        groups, report["unmatched_symbols"] = catalog_groups(catalog,mapping)
+        checks = {cik: obs for cik,obs in checks.items() if cik in groups}
+        rank = {sym:i for i,sym in enumerate(load_rank_order(root / "mcap-rank.json"))}
+        due = []
+        for cik, syms in groups.items():
+            if want and not want.intersection(syms):
+                continue
+            rec = checks.get(cik,{})
+            # Recheck weekly. New issuers and not-yet-migrated aliases are always eligible.
+            if not want and (rec.get("date") or "") > (now.date()-timedelta(days=1 if rec.get("state")=="translation_pending" else 7)).isoformat() and sorted(syms)==rec.get("symbols") and rec.get("state") in {"ready","no_usable_filing","translation_pending"}:
+                continue
+            due.append((cik,syms))
+        due.sort(key=lambda x:(checks.get(x[0],{}).get("date",""),min(rank.get(s,10**9) for s in x[1]),x[0]))
+        report["pending"] = len(due)
+        if due and not args.no_translate and not args.dry_run:
+            translator=Translator()
+            try:
+                translator.load()
+            except Exception as e:
+                report["last_error"] = f"Translator unavailable: {e}"
+                translator=None
+        # Existing schedule supplies this budget and the EDGAR shared lock. No workflow edits.
+        for cik, syms in due:
+            if done >= max(0,args.max_fetch) or time.monotonic()>=deadline:
+                break
+            keys = sorted(syms)
+            files = {sym: load_json(profile_path(out_dir,sym)) for sym in keys}
+            old = next((obj for obj in files.values() if obj and obj.get("short_en") and obj.get("short_he") and str(obj.get("cik") or cik)==cik),None)
+            result = resolve_profile(client,cik,old,now.date(),report_profile_text)
+            ready = False
+            if result:
+                body=result.pop("body",None)
+                if body is not None:
+                    result["doc_sha256"] = hashlib.sha256(body).hexdigest()
+                    result["extracted_at"] = now_iso()
+                    result["extractor"] = EXTRACTOR_VERSION
+                    if translator:
+                        try:
+                            result["short_he"] = translator.translate(result["short_en"])
+                            result["full_he"] = translator.translate(result["full_en"]) if result["full_en"] != result["short_en"] else result["short_he"]
+                        except Exception as e:
+                            report["last_error"] = f"{cik} translation: {e}"
+                ready = bool(result.get("short_he") and result.get("full_he"))
+                result.pop("index",None)
+                result.pop("item_text",None)
+                result.pop("paragraphs",None)
+                if ready and not args.dry_run:
+                    for sym in keys:
+                        obj={**result,"symbol":sym}
+                        if obj != files[sym]:
+                            write_json(profile_path(out_dir,sym),obj)
+                            report["filled_this_run"] += 1
+            checks[cik]={"date":now.date().isoformat(),"symbols":keys,"ready":ready,
+                         "state":"ready" if ready else "translation_pending" if result else "no_usable_filing"}
+            done += 1
+            report["pending"] -= 1
+            if not ready and result:
+                # Retry translation on a future scheduled run; avoid a chain solely for an unavailable model.
+                report["last_error"] = report["last_error"] or f"{cik}: translation pending"
+    except HardStop as e:
+        pause=(datetime.now(timezone.utc)+timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        report["last_error"]=str(e)
+        rc=20
+    except (HTTPError,TransientDefer) as e:
+        report["last_error"]=str(e)
+        # Leave the unfinished issuer for the next cron, rather than an immediate retry loop.
+        rc=10
+        report["deferred"]=report["pending"]
+        report["pending"]=0
     if not args.dry_run:
-        prev_stop = status.get("hard_stop_until") if report["hard_stop"] else None
-        write_json(status_path(out_dir), {
-            "updated": now_iso(),
-            "filled": report["already_filled"],
-            "pending": remaining,
-            "hard_stop_until": prev_stop if report["hard_stop"] else None,
-            "last_error": (report["errors"][-1] if report["errors"] else ""),
-            "translator": getattr(translator, "backend", None),
-        })
-    print(json.dumps(report, ensure_ascii=False))
-    return exit_code
+        state["checks"]=checks
+        if state != (load_json(state_path) or {}):
+            write_json(state_path,state)
+        report["filled"] = sum(1 for p in out_dir.glob("*.json") if not p.name.startswith("_") and (load_json(p) or {}).get("short_en"))
+        write_json(status_path(out_dir), {"updated":now_iso(),"hard_stop_until":pause,**report})
+    print(json.dumps(report,ensure_ascii=False))
+    return rc
 
 
 if __name__ == "__main__":
