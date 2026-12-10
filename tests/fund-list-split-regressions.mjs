@@ -256,6 +256,14 @@ async function runCase(vp, lang, sess) {
     ok('aria-label carries the session segment', info.splits.every((s) => s.ariaOk.endsWith(` ${L} ${info.fmt[s.sym][1]}`)), info.splits[0].ariaOk);
   }
   ok('no horizontal page overflow', info.sw <= info.iw + 1, `${info.sw}/${info.iw}`);
+  // v358: a live quote refresh redraws the tiles (innerHTML swap) - the table scroll must survive it.
+  const scrl = JSON.parse(await ev(`(()=>{ const T=window.__flTest, sc=document.querySelector('.fl-stage.up .fl-scroll');
+    if(!sc) return JSON.stringify({skip:1});
+    sc.scrollTop = sc.scrollHeight; const before = sc.scrollTop;
+    const o = T.mq['XLI']; o.price = +(o.price*1.004).toFixed(4); T.drawEtf();   // visible text change, ranking unchanged
+    const sc2 = document.querySelector('.fl-stage.up .fl-scroll');
+    return JSON.stringify({before, after: sc2 ? sc2.scrollTop : -1}); })()`));
+  ok('table scroll survives a live-refresh redraw', scrl.skip || (scrl.before > 0 && Math.abs(scrl.after - scrl.before) < 2), JSON.stringify(scrl));
   if (process.env.SHOT_DIR) { await ev(`document.querySelector('#etfCard').scrollIntoView({block:'start'});1`); await sleep(500); const s = await send('Page.captureScreenshot', { format: 'png' }); fs.writeFileSync(`${OUT}/fund-list-${lang}-${vp.w}-${sess}.png`, Buffer.from(s.data, 'base64')); }
   // markup guard for the "no quote" row: flPctCell for a missing daily % is the plain dash, never a split
   const dash = await ev(`window.__flTest.flPctCell('XLI', null)`);
