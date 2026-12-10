@@ -17,7 +17,7 @@ ROOT = HERE.parents[1]
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
-from extract import EXTRACTOR_VERSION, report_profile_text  # noqa: E402
+from extract import EXTRACTOR_VERSION, QUARTERLY_EXTRACTOR_VERSION, report_profile_text  # noqa: E402
 from sec_http import HardStop, SecClient, TransientDefer  # noqa: E402
 from inventory import load_rank_order, profile_path
 from discovery import TICKERS, catalog_groups, get_json, resolve_profile, ticker_map  # noqa: E402
@@ -138,7 +138,7 @@ def main(argv=None):
                 if body is not None:
                     result["doc_sha256"] = hashlib.sha256(body).hexdigest()
                     result["extracted_at"] = now_iso()
-                    result["extractor"] = EXTRACTOR_VERSION
+                    result["extractor"] = EXTRACTOR_VERSION if result["source_kind"] == "annual" else QUARTERLY_EXTRACTOR_VERSION
                     if translator:
                         try:
                             result["short_he"] = translator.translate(result["short_en"])

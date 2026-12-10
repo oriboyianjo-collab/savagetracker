@@ -21,6 +21,29 @@ from sec_http import HardStop, SecClient, TransientDefer  # noqa: E402
 
 
 class ExtractTests(unittest.TestCase):
+    def test_annual_first_substantive_paragraph_preserves_source_boundary(self):
+        from extract import report_profile_text
+        filing = b"""<h2>Item 1. Business</h2><h3>Business Overview</h3>
+        <div>Our mission is to improve outcomes. Our solutions deliver value.</div>
+        <div>Example Labs operates hospital imaging clinics.
+        It also supplies equipment to independent hospitals.</div>
+        <div>Example Labs develops software for its suppliers and distributors.</div>
+        <h2>Item 1A. Risk Factors</h2><div>Our results may vary.</div>"""
+        text = report_profile_text(filing, '10-K')
+        expected = 'Example Labs operates hospital imaging clinics. It also supplies equipment to independent hospitals.'
+        self.assertEqual(text['short_en'], expected)
+        self.assertEqual(text['full_en'], expected)
+
+    def test_annual_length_cap_keeps_complete_sentences_within_paragraph(self):
+        from extract import report_profile_text
+        first = 'Example Labs is a provider of medical imaging equipment.'
+        second = 'Example Labs develops software for its suppliers and distributors.'
+        third = 'Markets ' + 'and equipment ' * 48 + 'need testing.'
+        filing = f'<h2>Item 1. Business</h2><p>{first} {second} {third}</p>'
+        text = report_profile_text(filing, '10-K')
+        self.assertEqual(text['short_en'], first+' '+second)
+        self.assertEqual(text['full_en'], first+' '+second+' '+third)
+
     def test_aapl_item1_opening(self):
         raw = (FIXT / "aapl-item1-snippet.html").read_text(encoding="utf-8")
         out = extract_profile_text(raw, "10-K")

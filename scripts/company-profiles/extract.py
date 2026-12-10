@@ -5,7 +5,8 @@ import re
 from html import unescape
 
 # Bump when the extractor changes so stored stubs and weak fills are retried once.
-EXTRACTOR_VERSION = 7
+EXTRACTOR_VERSION = 8
+QUARTERLY_EXTRACTOR_VERSION = 7
 
 FOOTER_RE = re.compile(
     r"^(Table of Contents|TABLE OF CONTENTS|"
@@ -516,21 +517,58 @@ def quarterly_description(raw, form):
     return {"item_text":"", "paragraphs":[], "short_en":"", "full_en":""}
 
 
+_ANNUAL_ACTIVITY = re.compile(
+    r"^(?:We|The (?:Company|Group)|[A-Z][A-Za-z0-9&.\-’]*(?: [A-Z][A-Za-z0-9&.\-’]*){0,6}),? (?:designs?|develops?|manufactures?|markets?|sells?|licenses?|provides?|offers?|operates?|produces?|"
+    r"supplies|supply|specializes?|distributes?|delivers?|helps?|assists?|builds?|makes?|serves?)\b")
+_ANNUAL_ROLE = re.compile(
+    r"\b(?:is|are) (?:an?|the)\b[^.!?]{0,110}\b(?:company|manufacturer|supplier|provider|"
+    r"operator|developer|retailer|distributor|bank|insurer|foundry|platform)\b", re.I)
+_ANNUAL_SKIP = re.compile(
+    r"(?i)^(?:Applying|Exploring|Securing|Regularly|Deeply|This|These|Those|It|Our solutions|Our mission)\b"
+    r"|\b(?:pending patent|cannot assure|risk factors?|third-party claims|most sophisticated)\b")
+
+
+def annual_paragraphs(raw, form):
+    text = raw.decode('utf-8', 'replace') if isinstance(raw, bytes) else raw
+    if re.search(r"<\s*(?:html|body|p|div|h[1-6])\b", text, re.I):
+        # Source wrapping is not a paragraph break. Preserve block boundaries,
+        # but keep inline markup and wrapped lines in the source paragraph.
+        text = re.sub(r"\s+", " ", text)
+        text = re.sub(r"(?i)<br\s*/?>", " ", text)
+        text = re.sub(r"(?i)(</(?:p|div|li|tr|h[1-6]|section|article)\s*>)", r"\1\n\n", text)
+    body = item_body(html_to_text(text), form)
+    paras = []
+    for chunk in re.split(r"\n\s*\n", body):
+        p = re.sub(r"\s+", " ", chunk).strip()
+        p = re.sub(r"^(?:[bB]\.\s+)?(?:Business Overview(?: of the Company)?|Company Overview|Overview|Our Business)\s+", "", p, flags=re.I)
+        if _is_prose(p) and not is_boilerplate_text(p):
+            paras.append(p)
+    return body, paras
+
+
+def _annual_sentence_prefix(paragraph, limit):
+    if len(paragraph) <= limit:
+        return paragraph
+    ends = [m.end() for m in re.finditer(r"[.!?](?=\s+[A-Z]|$)", paragraph)
+            if m.end() <= limit
+            and not re.search(r"\b(?:Inc|Ltd|Co|Corp|Dr|Mr|Ms|U\.S)$", paragraph[:m.start()], re.I)]
+    return paragraph[:ends[-1]].strip() if ends else ""
+
+
 def report_profile_text(raw, form):
-    profile = extract_profile_text(raw, form)
     if form in {"10-Q", "10-Q/A", "6-K", "6-K/A"}:
-        return profile
-    # Favor explicit statements of business over patents, legal boilerplate and marketing.
-    selected=[]
-    for sentence in (s.strip() for p in profile['paragraphs'][:14] for s in re.split(r'(?<=[.!?])\s+(?=[A-Z])',p)):
-        if (55 <= len(sentence)<=450 and _Q_ACTIVITY.search(sentence) and not re.match(r'^(?:Applying|Exploring|Securing|Regularly|Deeply)\b',sentence)
-            and not _Q_DISALLOW.search(sentence) and not is_boilerplate_text(sentence)
-            and not re.search(r'\b(?:pending patent|cannot assure|risk factor|third-party claims|as of|headquartered|founded|filed with|fiscal year|most sophisticated)\b',sentence,re.I)):
-            selected.append(sentence.strip())
-    if not selected:
-        return {**profile, "short_en":"", "full_en":""}
-    short=' '.join(selected[:2]); full=' '.join(selected[:5]);
-    return {**profile,"short_en":short,"full_en":full}
+        return quarterly_description(raw, form)
+    body, paras = annual_paragraphs(raw, form)
+    for paragraph in paras:
+        first = _annual_sentence_prefix(paragraph, 520)
+        if not first or _ANNUAL_SKIP.search(first):
+            continue
+        if not (_ANNUAL_ACTIVITY.search(first) or _ANNUAL_ROLE.search(first)) or not re.search(r"[.!?]$", first):
+            continue
+        # Clip only at sentence boundaries; never join excerpts from different paragraphs.
+        return {"item_text":body, "paragraphs":paras, "short_en":first,
+                "full_en":_annual_sentence_prefix(paragraph, 1800) or first}
+    return {"item_text":body, "paragraphs":paras, "short_en":"", "full_en":""}
 
 
 def extract_profile_text(raw, form="10-K"):
