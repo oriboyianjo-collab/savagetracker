@@ -1,7 +1,7 @@
 // Simple service worker: caches the app shell for offline use. Price APIs are never cached.
 // Company logos (Parqet / FMP image URLs – only a ticker in the URL) go to their own runtime cache, cache-first, capped at
 // LOGO_MAX entries (oldest dropped). It survives app updates (not tied to the shell version).
-const CACHE = 'portfolio-shell-v397';
+const CACHE = 'portfolio-shell-v398';
 const LOGO_CACHE = 'portfolio-logos-v1', LOGO_MAX = 120;
 const NEWS_ARCH_CACHE = 'savage-news-archive-v1';   // v350: closed archive pages (immutable), kept across shell updates
 const AL_CACHE = 'savage-alerts-v1', AL_CFG = './__alerts/cfg';   // v187: alerts state shared with the page (prefs, ticker lists, seen keys, pending items) – on this device only
@@ -65,7 +65,8 @@ try{ importScripts('./alerts-core.js?v=272','./content-language.js'); }catch(e){
 const alGet = () => caches.open(AL_CACHE).then(c=>c.match(AL_CFG)).then(r=>r ? r.json() : null).catch(()=>null);
 const alPut = cfg => caches.open(AL_CACHE).then(c=>c.put(AL_CFG, new Response(JSON.stringify(cfg), {headers:{'Content-Type':'application/json'}}))).catch(()=>null);
 const alNotifyText = (s, lang) => (self.AlertsCore && self.AlertsCore.notifyText) ? self.AlertsCore.notifyText(s, lang) : (s||'');
-const alShow = it => self.registration.showNotification(alNotifyText(it.title, it.lang), {body: alNotifyText(it.body||'', it.lang), icon:'icon-192.png', badge:'badge-mono-96.png', tag: it.key, lang:it.lang==='en'?'en':'he', dir:it.lang==='en'?'ltr':'rtl',
+// Ori 2026-12-10: no title line on any alert, only the body text
+const alShow = it => self.registration.showNotification('', {body: alNotifyText(it.body||'', it.lang), icon:'icon-192.png', badge:'badge-mono-96.png', tag: it.key, lang:it.lang==='en'?'en':'he', dir:it.lang==='en'?'ltr':'rtl',
   data:{url: self.registration.scope + '?al=' + encodeURIComponent(it.kind||'') + '&s=' + encodeURIComponent(it.sym||'') + '&k=' + encodeURIComponent(it.key||'')}});
 async function alAdd(items, fromPush){   // record in the shared state (the page merges “pending” into its in-app list) and notify
   const cfg = (await alGet()) || {}; cfg.seen = cfg.seen||[]; cfg.pending = cfg.pending||[];
