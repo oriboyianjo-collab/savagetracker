@@ -6154,6 +6154,10 @@ function flCapScroll(root){
     } else sc.style.maxHeight = '';
   });
 }
+// Live quote redraws replace the two lists with innerHTML; while a finger or fling is on a list that kills the scroll, so hold the redraw until the list is idle.
+let flBusyUntil = 0, flRetryT = 0;
+['touchstart','touchmove','touchend','scroll'].forEach(ev=>document.addEventListener(ev, e=>{ if(e.target instanceof Element && e.target.closest('#etfTiles .fl-scroll')) flBusyUntil = Date.now() + 700; }, {capture:true, passive:true}));
+function flDefer(){ const w = flBusyUntil - Date.now(); if(w <= 0) return false; clearTimeout(flRetryT); flRetryT = setTimeout(drawEtfSel, w + 30); return true; }
 function drawEtfSel(){ const el = $('etfPick'); if(!el) return; if(ovUi.open){ renderOv(); return; } const t = etfUi.sel;
   const ord = [...ETFS].sort((a,b)=>{ const pa = fsPct(a), pb = fsPct(b); return (pa==null)-(pb==null) || (pb||0)-(pa||0); });
   const mode = etfMap.t, bub = mode==='bub', list = mode==='list', perRow = etfMap.n;   // v344: third map mode 'list' (fund leaders list)
@@ -6167,7 +6171,7 @@ function drawEtfSel(){ const el = $('etfPick'); if(!el) return; if(ovUi.open){ r
   const mapInfo = list ? ib(I18n.p("ui-1537","כל הקרנות בטבלאות המובילות והלאגארדס – עד 10 ניירות בכל טבלה, והשאר בגלילה"), I18n.p("ui-1536","איך מסודרת רשימת הקרנות")) : ib(bub ? I18n.p("ui-0513","ממוין מהעולה ביותר ליורד ביותר · גודל הבועה = עוצמת השינוי היומי · צבע = כיוון") : I18n.p("ui-0514","ממוין מהעולה ביותר ליורד ביותר · צבע = שינוי יומי"), I18n.p("ui-0515","איך ממופה מפת הקרנות"));
   const h = `<div class="fs-bar">${mapTitle}${mapInfo}<button type="button" class="fs-ov" data-ovopen aria-label="${I18n.p("ui-1616","חפיפה · קרנות")}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg>${I18n.p("ui-1615","חפיפה")}</button><small>${ETFS.length}${I18n.p("ui-0517"," קרנות</small><button type=\"button\" class=\"fs-add fs-gear")}${etfEditOpen ? ' on' : ''}" data-eedit aria-expanded="${etfEditOpen}${I18n.p("ui-0518","\" aria-label=\"הגדרות המפה\" title=\"הגדרות\">⚙️</button></div>")}${cfg}`;
   if(el.innerHTML!==h) el.innerHTML = h;
-  const tiles = $('etfTiles'); let grid; if(list) grid = renderFundList(); else if(bub) grid = `<div class="ft-g bub">${rowsH.join('')}</div>`; else grid = `<div class="ft-g">${ord.map(htile).join('')}</div>`; if(tiles.innerHTML!==grid){
+  const tiles = $('etfTiles'); let grid; if(list) grid = renderFundList(); else if(bub) grid = `<div class="ft-g bub">${rowsH.join('')}</div>`; else grid = `<div class="ft-g">${ord.map(htile).join('')}</div>`; if(list && tiles.innerHTML!==grid && flDefer()){ /* redraw held until the list is idle */ } else if(tiles.innerHTML!==grid){
     const scrl = list ? [...tiles.querySelectorAll('.fl-scroll')].map(s=>s.scrollTop) : null;   // v358: a live refresh redraw must not reset the table scroll (Ori 2026-12-10)
     tiles.innerHTML = grid;
     if(list){ flCapScroll(tiles); if(scrl) [...tiles.querySelectorAll('.fl-scroll')].forEach((s,i)=>{ if(scrl[i]!=null) s.scrollTop = scrl[i]; }); }   // cap first: the box only takes a scrollTop once its max-height is on
