@@ -1356,6 +1356,8 @@ html:not(.dark) .fl-split-x.neg{ color:#b91c1c; }
 .pgrid>.pc-w{transform:translateX(-9px)}
 /* v248 approved: same sparkline enlargement in the watchlist (x1.2075 wider, proportional height; columns untouched). */
 .wr.wgrid .pc-s .spark{transform:scaleX(1.2075);transform-origin:center}
+/* Watchlists only: +40% width, keeping the original left edge fixed. */
+#wlLists .wr.wgrid:not(.egrid)>.pc-s .spark{transform:translateX(24.15%) scaleX(1.6905)}
 .wr.wgrid:not(.egrid) .pc-s .spark{height:28px}
 .wr.egrid .pc-s .spark{height:32.3px}
 /* v250 approved: editable index tiles - one small magnifier toggles edit mode (remove badges on tiles + add-search bar). */
