@@ -78,4 +78,9 @@ assert.ok(!html.includes('data-ovclose'), 'standalone Overlap tab has no Back bu
 for (const k of ['ui-1615','ui-1616','ui-1617','ui-1618','ui-1619','ui-1620','ui-1623','ui-1624','ui-1625','ui-1627','ui-1628','ui-1629','ui-1630','ui-1631','ui-1632','ui-1633','ui-1634','ui-1635','ui-1636'])
   assert.ok(en.includes(`"${k}":`), 'i18n-en.js registers ' + k);
 
+assert.ok(html.includes("classList.toggle('overlap-route', tab==='ov')"), 'route styling uses the real Overlap selection, not the shared market section');
+assert.ok(html.includes('body.overlap-route #mktMode{display:none}'), 'only Overlap hides the Markets mode switcher');
+assert.ok(html.includes('const info = ib(explanation, I18n.p("ui-1639"'), 'the heading uses the shared accessible info popup');
+for (const key of ['ui-1639','ui-1640','ui-1641']) assert.ok(en.includes(`"${key}"`), `missing English string ${key}`);
+
 console.log('etf-overlap regressions: all assertions passed');
