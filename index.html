@@ -7653,9 +7653,8 @@ ${I18n.p("ui-1033","\n    <div class=\"set-sec al-row\" id=\"alRow\" role=\"butt
 function renderFeeInfer(){ const sec = $('feeInferSec'); if(!sec) return; const I = inferFees(state.txs), curs = Object.keys(I);
   if(!curs.length){ sec.hidden = true; return; }
   const c = state.settings.commission, same = cur => ['fixed','pct','min','perShare','max','smallBelow','smallFee'].every(k=>Math.abs((num(c[cur][k])||0) - (num(I[cur].sched[k])||0)) < 1e-9);
-  const allSame = curs.every(same), nm = {USD:I18n.p("ux-0615","ניירות בדולר"), ILS:I18n.p("ux-0616","ניירות בשקל")};
-  sec.hidden = false; sec.innerHTML = `${I18n.p("ui-1044","<h4>🔎 עמלות לפי העסקאות שיובאו")}${ib(I18n.p("ui-1042","משנה רק את הגדרות העמלה לעסקאות חדשות – לא עסקאות שכבר נשמרו."), I18n.p("ui-1043","החלת מבנה העמלות"))}</h4>` + curs.map(cur=>{ const x = I[cur];
-    return `<div class="note" style="margin-top:4px"><b>${nm[cur]}:</b> ${esc(feeSchedText(cur, x.sched))} <span class="muted">· ${x.n}${I18n.p("ui-1046"," עסקאות (")}${fmtDate(x.from)}–${fmtDate(x.to)}), ${x.nMin}${I18n.p("ui-1047"," במינימום")}${x.nAbove ? `, ${x.fitAbove}/${x.nAbove}${I18n.p("ui-1045"," מעליו תואמות")}` : ''}</span>${same(cur) ? ' ✓' : ''}</div>`; }).join('') +
+  const allSame = curs.every(same);
+  sec.hidden = false; sec.innerHTML =
     (allSame ? `${I18n.p("ui-1048","<div class=\"note\">✓ ההגדרות למטה כבר תואמות.</div>")}` : `${I18n.p("ui-1049","<button class=\"btn btn-light btn-block\" id=\"btnFeeApply\" style=\"margin-top:8px\">החלת מבנה העמלות מקובץ הבנק</button>")}`);
   const b = $('btnFeeApply'); if(b) b.onclick = ()=>{ curs.forEach(cur=>{ state.settings.commission[cur] = Object.assign({}, I[cur].sched); }); save(); renderSettings(); toast(I18n.p("ui-1050","מבנה העמלות עודכן")); }; }
 // ---- delete the whole portfolio: backup offer → type 'מחק' → wipe (settings kept unless checked) ----
