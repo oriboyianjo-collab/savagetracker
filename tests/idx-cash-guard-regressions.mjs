@@ -9,6 +9,7 @@ const src=[
  cut('function idxCashOk(x){','}'),
  cut('function idxQ(x, now){','return null; }'),
  cut('function idxPurgeBad(){','return ch; }'),
+ cut('function idxStockTile(x){',"!/^US\\d+Y$/.test(s); }"),
  cut('async function idxApply(q){','\n}\nasync function idxSpark'). replace(/\nasync function idxSpark$/,''),
 ].join('\n');
 function mk(){

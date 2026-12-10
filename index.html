@@ -4831,7 +4831,7 @@ async function idxApply(q){
   IDX.forEach(x=>{ const a = q[x.s], b = x.alt ? alt[x.alt] : null, u = a && a.price!=null && a.prev ? a : b && b.price!=null && b.prev ? b : null;
     if(!u){ if(a && a.price!=null){ const o = idxData.q[x.k]; idxData.q[x.k] = {last:a.price, prev:(o && o.sym===x.s && o.prev>0) ? o.prev : null, sym:x.s, etf:false, status:a.status||'', ts:a.ts||null, date:a.date||'', pre:null}; yMergeIdx(x.k); } return; }   // v343: price without a prior close -> keep the tile, change shows "—" (no vanishing card)
 
-    const ep = null;
+    const ep = idxStockTile(x) && u===a && a.pre && a.pre.price>0 ? {price:a.pre.price, chg:a.pre.chg, pct:a.pre.pct, ts:a.pre.ts, kind:a.pre.kind} : null;   // v398: stock and fund tiles keep the extended quote (pre / after) from the same batched CNBC reply
     idxData.q[x.k] = {last:u.price, prev:u.prev, sym: u===a ? x.s : x.alt, etf: u!==a, status:u.status||'', ts:u.ts||null, date:u.date||'', pre:ep}; yMergeIdx(x.k); });
   futPoll(); idxSave(); renderIdx(); idxSpark().catch(e=>console.warn('index sparkline', e.message));
 }
@@ -4850,6 +4850,10 @@ async function idxSpark(){
   if(ch){ idxSave(); renderIdx(); }
 }
 function idxIsFx(sym){ const u = String(sym||'').toUpperCase(); return u==='.DXY' || /^[A-Z]{3,6}=$/.test(u); }   // v397 (Ori 2026-12-10 approved): currency pairs and DXY trade around the clock -> rolling last-12-hours chart
+// v398 (Ori 2026-12-10 approved preview): only stock and fund tiles (not indices, currencies, futures, crypto, yields) show the pre-market / after-hours line
+function idxStockTile(x){ const s=String(x.s||x.sym||''), t=x.type||'stock'; return String(x.k||'').indexOf('sec:')===0 && (t==='stock'||t==='etf'||t==='fund') && !/^[.@]/.test(s) && !/=$/.test(s) && !/\.CM=$/.test(s) && !/\.TA$/i.test(s) && !/^US\d+Y$/.test(s); }
+function idxExtLine(x,q){ const pr = idxStockTile(x) ? preOf(q) : null; if(!pr || !(pr.pct!=null) || !(pr.price>0)) return ''; const pc = pr.pct;
+  return `<div class="idx-f idx-xp num ${pc>0?'pos':pc<0?'neg':''}"><span class="xl is-${pr.kind}">${fmtPct(pc)}</span> <small>${fmtLvl(pr.price)}</small></div>`; }
 function sparkSvg(pts, prev, up, W = 58, H = 30, plain){
   if(!pts || pts.length < 2) return '';
   return MiniEMA.spark(pts,prev,up,W,H,plain);
@@ -4879,7 +4883,7 @@ attachAutocomplete($('idxSearch'), $('idxAc'), it=>{ $('idxSearch').value = ''; 
   idxListSave(); renderIdx();
   const qs = cr ? sym+'.CM=' : sym, nk = 'sec:'+sym;
   cnbcQuotes([qs]).then(q=>{ const u = q && q[qs];
-    if(u && u.price!=null && u.prev){ idxData.q[nk] = {last:u.price, prev:u.prev, sym:qs, etf:false, status:u.status||'', ts:u.ts||null, date:u.date||'', pre:null}; yMergeIdx(nk); idxSave(); idxSpark().catch(e=>console.warn('index sparkline', e.message)); }
+    if(u && u.price!=null && u.prev){ idxData.q[nk] = {last:u.price, prev:u.prev, sym:qs, etf:false, status:u.status||'', ts:u.ts||null, date:u.date||'', pre:(u.pre && u.pre.price>0 && idxStockTile({k:nk,s:qs,sym:qs,type:it.type})) ? {price:u.pre.price, chg:u.pre.chg, pct:u.pre.pct, ts:u.pre.ts, kind:u.pre.kind} : null}; yMergeIdx(nk); idxSave(); idxSpark().catch(e=>console.warn('index sparkline', e.message)); }
     renderIdx(); }).catch(e=>{ console.warn('index tile add', e.message); renderIdx(); }); }, null, true, q=>idxDbSearch(q));
 // v397: the tile search also lists the app's own database: every currency pair with a CNBC symbol (+DXY), commodities, yields and world indices
 function idxDbSearch(q){ const raw=String(q||'').trim().toLowerCase(); if(!raw) return []; const out=[], add=(sym,name,ex)=>{ if(sym&&!out.some(o=>o.sym===sym)) out.push({sym,name,type:'index',currency:'USD',ex,dbx:1}); };
@@ -4944,12 +4948,12 @@ function renderIdx(){
     const pr = preOf(q), sp = q.fut || sessionLine ? idxData.fsp[x.k] : idxData.sp[x.k], cl = !pr && q.status && q.status!=='REG_MKT';
     // pre-market: implied level = last close × (1 + ETF pre %), change vs that close (badge 'pre'); otherwise the regular session move
     const lvl = q.last, hp = q.prev > 0, c = hp ? lvl - q.prev : null, pc = hp ? c/q.prev*100 : null, up = hp ? c >= 0 : true;   // v343: prev null -> "—"   // v65: regular session level/change; extended move on its own line
-    const xe = pr ? (()=>{ const xl = q.etf ? pr.price : q.last*(1+pr.pct/100); return {kind:pr.kind, price:xl, chg:xl-q.last, pct:pr.pct}; })() : null;
+    const xe = pr && !idxStockTile(x) ? (()=>{ const xl = q.etf ? pr.price : q.last*(1+pr.pct/100); return {kind:pr.kind, price:xl, chg:xl-q.last, pct:pr.pct}; })() : null;
     let pts = sp && sp.sym===q.sym && sp.date===q.date ? sp.pts.slice() : null; if(pts && pts.length && !cl) pts.push(q.last);
     let sPrev = q.prev, sUp = up; if(sessionLine){ const fd = idxData.fut[x.k], ff = FUT.find(v=>v.k===x.k); pts = sp && ff && sp.sym===ff.c && sp.pts ? sp.pts.slice() : null; if(pts && pts.length) pts.push(fd.price); sPrev = fd.prev; sUp = fd.price >= fd.prev; }   // v389: session line -> the 24h futures spark, colored by futures vs settle
     const name = q.etf ? `${esc(dn)} <small>· ${esc(x.alt)}</small>` : esc(dn);   // v257 approved: user-added tiles show the ticker only (e.g. XLK), default indices keep their names
     return `<div class="idx${ac}" data-idx="${x.k}" role="button" tabindex="0" title="${esc(q.etf ? dn+I18n.p("ui-0306"," – לפי תעודת הסל ")+x.alt : dn+' ('+x.s+')')}${pr ? I18n.p("ui-0308"," · טרום מסחר לפי ")+esc(pr.src) : ''}">${ar}${xb(x)}${idxEditing?'<span class="idx-grip" aria-hidden="true">\u22EE\u22EE</span>':''}<div class="idx-n"><span class="idx-nt">${name}</span>${extLineHtml(xe, 'idx-e')}</div>`+
-      `<b class="idx-v num">${q.etf ? '$' : ''}${fmtLvl(lvl)}</b><div class="idx-c num ${cls(c)}">${hp ? (up?'+':'')+fmtLvl(c)+' ('+fmtPct(pc)+')' : '—'}</div>${hp ? sparkSvg(pts, sPrev, sUp, 58, 30, true) : ''}${sessionLine ? futLine(x.k) : ''}</div>`; }).join('');   // v382: top tiles draw the plain price line only, no EMA overlay lines (Ori 2026-12-06)
+      `<b class="idx-v num">${q.etf ? '$' : ''}${fmtLvl(lvl)}</b><div class="idx-c num ${cls(c)}">${hp ? (up?'+':'')+fmtLvl(c)+' ('+fmtPct(pc)+')' : '—'}</div>${hp ? sparkSvg(pts, sPrev, sUp, 58, 30, true) : ''}${sessionLine ? futLine(x.k) : idxExtLine(x,q)}</div>`; }).join('');   // v382: top tiles draw the plain price line only, no EMA overlay lines (Ori 2026-12-06)
   idxFitNames();
 }
 // v372: a tile name that does not fit its cell shrinks (down to 68%) instead of ending in an ellipsis; measured after every render, on resize and once fonts are ready

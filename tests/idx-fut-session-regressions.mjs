@@ -108,7 +108,7 @@ function mkRender(nowIso,data){
   const sb={Date:FD,Intl,console,idxData:data,tzFmt:{},idxDrag:null,idxEditing:false,
    IDX:[{k:'spx',s:'.SPX',n:'S&P 500'},{k:'ndx',s:'.NDX',n:'Nasdaq 100'}],
    $:id=>({hidden:false,addEventListener(){}}),M:el=>({set h(v){out.html=v;}}),
-   idxDisplayName:x=>x.n,idxTileName:x=>x.n,esc:v=>String(v),I18n:{p:(k,t)=>t},preOf:()=>null,extLineHtml:()=>'',
+   idxDisplayName:x=>x.n,idxTileName:x=>x.n,esc:v=>String(v),I18n:{p:(k,t)=>t},preOf:()=>null,extLineHtml:()=>'',idxExtLine:()=>'',
    fmtLvl:v=>v==null?'—':v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),
    fmtPct:v=>(v>0?'+':'')+v.toFixed(2)+'%',cls:v=>v>0?'pos':v<0?'neg':'',
    sparkSvg:(pts,prev,up)=>{sparks.push({pts,prev,up});return '<svg class="spark"></svg>';},idxFitNames(){}};
@@ -149,7 +149,7 @@ r=mkRender('2026-12-07T18:30:00-05:00',dat(0,'2026-12-07T18:29:00-05:00')); asse
 r=mkRender('2026-12-06T18:30:00-05:00',dat(0,'2026-12-06T18:29:00-05:00')); assert.ok(r.html.includes('xl is-night'));
 console.log('PASS Mon 18:30 ET after pill, Sun 18:30 ET night pill');
 // wiring
-assert.ok(html.includes("sessionLine ? futLine(x.k) : ''"));
+assert.ok(html.includes("sessionLine ? futLine(x.k) : idxExtLine(x,q)"));
 assert.ok(html.includes("usSession(now)==='reg'"));
 assert.ok(!html.includes('Object.assign(window,{renderIdx'));
 assert.ok(Number(sw.match(/portfolio-shell-v(\d+)/)[1])>=389);
