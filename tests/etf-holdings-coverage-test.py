@@ -1,3 +1,4 @@
+import csv
 import datetime as dt
 import io
 import zipfile
@@ -98,6 +99,28 @@ class CoverageTests(unittest.TestCase):
             r = C.finalize(p, {}, {'IVV':fixture}, ['IVV'], C.date('2026-12-09'), asof)
             self.assertEqual(r['errors'].get('IVV'),expected)
             self.assertEqual('IVV' in r['funds'],expected is None)
+
+    def test_ishares_domestic_complete_and_known_us_listings(self):
+        ticker = 'HDV'
+        names = ['Ticker','Name','Asset Class','Exchange','Market Currency','Market Weight','Notional Weight']
+        rows = [[f'T{i}', f'Company {i}', 'Equity', 'NASDAQ', 'USD', '1.65','1.64'] for i in range(60)]
+        rows[0][0] = 'BRK B'
+        known = {r[0] for r in rows[1:]} | {'BRK.B'}
+        def file(lines, cols=names, name=C.ISHARES_DOMESTIC[ticker][1]):
+            buf = io.StringIO()
+            csv.writer(buf).writerows([[name], ['Fund Holdings as of','Dec 09, 2026'], cols, *lines, [], ['disclaimer']])
+            return buf.getvalue().encode()
+        raw = file(rows + [['CASH','US Dollar','Cash','-','USD','1','1']])
+        got = C.ishares_domestic_parse(ticker, raw, known)
+        self.assertEqual((got['n'], got['asOf'], got['adapter']), (60,'2026-12-09','ishares-domestic'))
+        self.assertEqual(got['rows'][0], ['BRK.B','Company 0',1.65])
+        self.assertEqual(C.plan(ROOT,{},[])['roster'][ticker], 'ishares-domestic')
+        for bad in (file(rows[:12]), file(rows,name='Wrong ETF'), file(rows,cols=[*names[:-2],'Notional Weight','Other']),
+                    file([['OTHER',*rows[0][1:]],*rows[1:]]), file([[*rows[0][:3],'XETRA',*rows[0][4:]],*rows[1:]]),
+                    file([[*rows[0][:4],'CAD',*rows[0][5:]],*rows[1:]]), file([[*rows[0][:5],'-','1'],*rows[1:]]),
+                    file([rows[1],*rows[1:]]), file([rows[0][:4],*rows[1:]])):
+            with self.assertRaises(ValueError):
+                C.ishares_domestic_parse(ticker, bad, known)
 
     def test_vanguard_full_pagination_and_monthly_status(self):
         pages = vanguard()

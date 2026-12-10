@@ -5,6 +5,7 @@ The existing scheduled job calls this from its legacy adapter entry point.
 New fetch/validation and reporting are Python, without account or portfolio data.
 """
 import argparse
+import csv
 import datetime as dt
 import json
 import http.cookiejar
@@ -37,10 +38,24 @@ WAVE_TWO = {**dict.fromkeys(('ARKG','ARKQ','ARKX'),'ark'),
 # Floors leave room for portfolio changes but reject previews at rollout.
 WAVE_TWO_MIN = {"ARKG":20,"ARKQ":20,"ARKX":20,"DIA":28,"MDY":350,"SPYM":470,"SPYG":110,"SPYV":350,"SPSM":500,
                 "IVV":470,"IWM":1200,"IWF":240,"IWD":650,"IJR":500,"IJH":350,"IWB":750,"IWR":650}
+# Only domestic sleeves that passed full-file and all-row security checks.
+ISHARES_DOMESTIC = {
+    'HDV': ('239563', 'iShares Core High Dividend ETF', 55),
+    'ILCG': ('239580', 'iShares Morningstar Growth ETF', 270),
+    'ILCV': ('239581', 'iShares Morningstar Value ETF', 310),
+    'IMCG': ('239583', 'iShares Morningstar Mid-Cap Growth ETF', 210),
+    'IMCV': ('239584', 'iShares Morningstar Mid-Cap Value ETF', 220),
+    'IVW': ('239725', 'iShares S&P 500 Growth ETF', 120),
+    'MTUM': ('251614', 'iShares MSCI USA Momentum Factor ETF', 100),
+    'QUAL': ('256101', 'iShares MSCI USA Quality Factor ETF', 100),
+    'SUSA': ('239692', 'iShares ESG Optimized MSCI USA ETF', 160),
+    'USMV': ('239695', 'iShares MSCI USA Min Vol Factor ETF', 140),
+}
+ISHARES_MARKETS = {'NASDAQ', 'NYSE', 'TXE', 'Nyse Mkt Llc', 'Cboe BZX'}
 NAMES = {"QQQ": "Invesco QQQ Trust, Series 1", "QQQM": "Invesco NASDAQ 100 ETF"}
 HOLD = {"DRNZ": "complete-daily-issuer-source-unverified", "PRAM": "derivative-exposure-not-mapped"}
 # Conservative: only verified daily families are judged on a daily date.
-DAILY = {"invesco", "ssga", "ishares", "roundhill", "defiance", "ark", "vaneck"}
+DAILY = {"invesco", "ssga", "ishares", "ishares-domestic", "roundhill", "defiance", "ark", "vaneck"}
 SEC_TYPES = {"COM", "ADR", "DRNY"}
 MONTHLY = {"vanguard-monthly"}
 VANGUARD = "https://investor.vanguard.com/vmf/api/VOO/portfolio-holding/stock"
@@ -98,6 +113,7 @@ def plan(root, builtin, extras):
         if ticker in roster:
             roster[ticker] = None  # known access/exposure gaps, not blind vendor probes
     roster.update({t: a for t, a in {**FIRST_WAVE, **WAVE_TWO}.items() if t in us})
+    roster.update({t: "ishares-domestic" for t in ISHARES_DOMESTIC if t in us})
     return {"catalogAsOf": dates, "catalog": etfs, "roster": roster}
 
 
@@ -163,6 +179,58 @@ def issuer_snapshot(adapter, issuer, source, name, asof, rows):
     if adapter in MONTHLY:
         snapshot["cadence"] = "monthly"
     return snapshot
+
+
+def equity_symbols(root):
+    rows = read(root / "securities-us.json")["d"]
+    counts = Counter(str(r[0]).replace("-", ".") for r in rows)
+    return {str(r[0]).replace("-", ".") for r in rows
+            if r[2] == 0 and counts[str(r[0]).replace("-", ".")] == 1}
+
+
+def ishares_domestic_url(ticker):
+    return f"https://www.ishares.com/us/products/{ISHARES_DOMESTIC[ticker][0]}/x/latest-holdings.csv"
+
+
+def ishares_domestic_parse(ticker, raw, known):
+    _, name, minimum = ISHARES_DOMESTIC[ticker]
+    sheet = list(csv.reader(io.StringIO(raw.decode("utf-8-sig"))))
+    if not sheet or len(sheet[0]) != 1 or sheet[0][0].strip() != name:
+        raise ValueError("iShares fund identity mismatch")
+    hi = next((i for i, row in enumerate(sheet) if row and row[0] == "Ticker"), -1)
+    if hi < 2:
+        raise ValueError("missing iShares holdings header")
+    headers = sheet[hi]
+    if len(set(headers)) != len(headers):
+        raise ValueError("ambiguous iShares holdings header")
+    fields = {k:headers.index(k) for k in ("Ticker", "Name", "Asset Class", "Exchange", "Market Currency")}
+    w = next((headers.index(k) for k in ("Weight (%)", "Market Weight") if k in headers), None)
+    if w is None:
+        raise ValueError("missing iShares portfolio weight")
+    stamps = [r[1] for r in sheet[:hi] if len(r) == 2 and r[0] == "Fund Holdings as of"]
+    if len(stamps) != 1:
+        raise ValueError("missing or ambiguous iShares holdings date")
+    day = dt.datetime.strptime(stamps[0], "%b %d, %Y").date().isoformat()
+    out = []
+    for r in sheet[hi+1:]:
+        if not r or not any(r):
+            break
+        if len(r) != len(headers):
+            raise ValueError("truncated iShares holdings row")
+        if r[fields["Asset Class"]] != "Equity":
+            continue
+        n = r[fields["Name"]].strip()
+        value = float(r[w].replace(",", ""))
+        if value == 0:
+            continue
+        sym = re.sub(r"[ -]", ".", r[fields["Ticker"]].strip())
+        if (not n or not weight(value) or not TICKER.fullmatch(sym) or sym not in known
+            or r[fields["Exchange"]] not in ISHARES_MARKETS or r[fields["Market Currency"]] != "USD"):
+            raise ValueError("unmapped iShares equity identity or weight")
+        out.append([sym, n, value])
+    if len(out) < minimum or not 95 <= sum(r[2] for r in out) <= 103:
+        raise ValueError("incomplete iShares equity file")
+    return issuer_snapshot("ishares-domestic", "iShares", ishares_domestic_url(ticker), name, day, out)
 
 
 def vanguard_parse(pages):
@@ -335,14 +403,16 @@ def validate(candidate, old, today):
 
 
 def wave_two_fault(ticker, candidate, today):
-    if ticker not in WAVE_TWO or not candidate:
+    if not candidate or ticker not in WAVE_TWO and ticker not in ISHARES_DOMESTIC:
         return None
-    if candidate["adapter"] != WAVE_TWO[ticker]:
+    adapter = WAVE_TWO.get(ticker, "ishares-domestic")
+    if candidate["adapter"] != adapter:
         return "wrong-issuer-batch-adapter"
     if (today-date(candidate["asOf"])).days > 7:
         return "outside-issuer-batch-max-age"
     rows = candidate["rows"]
-    if len(rows) < WAVE_TWO_MIN[ticker] or not 95 <= sum(r[2] for r in rows) <= 103:
+    minimum = WAVE_TWO_MIN[ticker] if ticker in WAVE_TWO_MIN else ISHARES_DOMESTIC[ticker][2]
+    if len(rows) < minimum or not 95 <= sum(r[2] for r in rows) <= 103:
         return "incomplete-issuer-batch-file"
     return None
 
@@ -402,16 +472,20 @@ def main():
     request = json.load(sys.stdin)
     p = plan(args.root, request["builtin"], request["extras"])
     if args.mode == "plan":
-        json.dump({"roster": p["roster"], "pythonAdapters": list(PY_ADAPTERS)}, sys.stdout, separators=(",", ":"))
+        json.dump({"roster": p["roster"], "pythonAdapters": [*PY_ADAPTERS, "ishares-domestic"]}, sys.stdout, separators=(",", ":"))
         return
     attempted = request["attempted"]
     candidates = request["candidates"]
     detail = dict(request.get("legacyErrors", {}))
     if not args.without_network:
-        targets = [t for t in attempted if p["roster"].get(t) in PY_ADAPTERS]
+        adapters = dict(PY_ADAPTERS)
+        if any(p["roster"].get(t) == "ishares-domestic" for t in attempted):
+            known = equity_symbols(args.root)
+            adapters["ishares-domestic"] = lambda t: ishares_domestic_parse(t, read_url(ishares_domestic_url(t)), known)
+        targets = [t for t in attempted if p["roster"].get(t) in adapters]
         def load(t):
             try:
-                return t, PY_ADAPTERS[p["roster"][t]](t), None
+                return t, adapters[p["roster"][t]](t), None
             except (OSError, ValueError, TypeError, KeyError, IndexError, ET.ParseError, zipfile.BadZipFile) as exc:
                 return t, None, str(exc)[:120]
         with ThreadPoolExecutor(max_workers=2) as jobs:
