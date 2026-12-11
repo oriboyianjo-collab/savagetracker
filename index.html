@@ -6311,7 +6311,8 @@ function ovCatalogSectorBooks(a,b){
   return ovSectorBooks({version:1,funds:{[a]:da,[b]:db}},a,b);
 }
 function ovSecHolding(r){ const w = v=>v>0 ? v.toFixed(2)+'%' : '–';
-  return `<div class="ov-row"><span class="ov-r1"><span class="ov-tk ltr">${esc(r[0])}</span><span class="ov-nm">${esc(r[1])}</span><span class="ov-wts ltr"><span>${w(r[2])}</span><span>${w(r[3])}</span></span></span></div>`;
+  const body = `<span class="ov-r1"><span class="ov-tk ltr">${esc(r[0])}</span><span class="ov-nm">${esc(r[1])}</span><span class="ov-wts ltr"><span>${w(r[2])}</span><span>${w(r[3])}</span></span></span>`;
+  return ovCompanyRow(r, body);
 }
 function ovSecDatedPanel(S,a,b,dim){
   const bookTitle=I18n.p("ui-1627","חפיפה סקטוריאלית");
@@ -6323,7 +6324,9 @@ function ovSecDatedPanel(S,a,b,dim){
 const ovHave = t=>{ const d = etfData[t]; return !!(d && Array.isArray(d.rows) && d.rows.length); };
 const ovName = t=>{ const d = etfData[t], c = etfCust.find(x=>x.t===t); return (d && d.name) || (c && c.name) || ''; };
 function ovRow(r, mx, sec){ const body=`<span class="ov-r1"><span class="ov-tk${sec?'':' ltr'}">${esc(sec ? ovSectName(r[0]) : r[0])}</span><span class="ov-nm">${esc(sec ? '' : r[1])}</span><span class="ov-wts ltr"><span>${r[2].toFixed(2)}%</span><span>${r[3].toFixed(2)}%</span></span></span><span class="ov-barline"><span style="width:${Math.max(6, r[4]/mx*100).toFixed(0)}%"></span></span>`;
-  return sec || !/^[A-Z0-9][A-Z0-9.\-]{0,14}$/.test(r[0]) ? `<div class="ov-row">${body}</div>` : `<button type="button" class="ov-row ov-company-row" data-ovcompany="${esc(r[0])}" data-ovname="${esc(r[1])}" aria-haspopup="dialog">${body}</button>`; }
+  return sec ? `<div class="ov-row">${body}</div>` : ovCompanyRow(r, body); }
+function ovCompanyRow(r, body){
+  return !/^[A-Z0-9][A-Z0-9.\-]{0,14}$/.test(r[0]) ? `<div class="ov-row">${body}</div>` : `<button type="button" class="ov-row ov-company-row" data-ovcompany="${esc(r[0])}" data-ovname="${esc(r[1])}" aria-haspopup="dialog">${body}</button>`; }
 function verifiedCompanyProfile(p,sym){
   if(p?.symbol!==sym || p.empty || !/^https:\/\/(www\.)?sec\.gov\/Archives\/edgar\/data\/\d+\/\d{18}\/[a-z0-9_.-]+\.html?$/i.test(p.url||'') || !/^\d{4}-\d{2}-\d{2}$/.test(p.filing_date||'')) return null;
   const annual=/^(10-K|20-F|40-F)(?:\/A)?$/.test(p.form||''), quarter=/^(10-Q|6-K)(?:\/A)?$/.test(p.form||'');
