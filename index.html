@@ -1535,7 +1535,7 @@ html[dir=ltr] .ib-bg.ov-info .irr-pop-close{left:auto;right:8px}
 .ov-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:0 0 10px}.ov-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:9px 6px;text-align:center}.ov-l{font-size:.6rem;color:var(--muted);margin-bottom:3px}.ov-v{font-size:1.15rem;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}.ov-v.gr{color:var(--green)}
 .ov-hh{display:flex;justify-content:center;gap:12px;font-size:.8rem;font-weight:800;color:var(--text)}.ov-hh small{display:block;font-size:.53rem;color:var(--muted);font-weight:500;margin-top:1px}
 .ov-list{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:4px 10px 2px;margin:0 0 10px}.ov-lh{display:flex;justify-content:space-between;gap:8px;font-size:.6rem;color:var(--muted);padding:6px 2px 2px;border-bottom:1px solid var(--border)}.ov-lh b{font-weight:600}
-.ov-sector-date{display:block;font-size:.52rem;color:var(--muted);white-space:nowrap;letter-spacing:-.015em}.ov-sec details[data-ov-sector]+details[data-ov-sector]{border-top:1px solid var(--border)}.ov-sec details[data-ov-sector]>summary{list-style:none;cursor:pointer}.ov-sec details[data-ov-sector]>summary::-webkit-details-marker{display:none}.ov-sec details[open][data-ov-sector]>summary .ov-nm{transform:rotate(180deg);transform-origin:center}.ov-sector-holdings{padding-inline-start:8px}.ov-sec .ov-uncl a{color:inherit}.ov-top-ten summary{cursor:pointer}.ov-top-ten summary b::before{content:"▸ ";color:var(--muted)}.ov-top-ten[open] summary b::before{content:"▾ "}.ov-top-ten .ov-uncl a{color:inherit}.ov-top-ten .ov-row{margin-inline:8px}
+.ov-sector-date{display:block;font-size:.52rem;color:var(--muted);white-space:nowrap;letter-spacing:-.015em}.ov-sec details[data-ov-sector]+details[data-ov-sector]{border-top:1px solid var(--border)}.ov-sec details[data-ov-sector]>summary{list-style:none;cursor:pointer}.ov-sec details[data-ov-sector]>summary::-webkit-details-marker{display:none}.ov-sec details[open][data-ov-sector]>summary .ov-nm{transform:rotate(180deg);transform-origin:center}.ov-sector-holdings{padding-inline-start:8px}.ov-sec .ov-uncl a{color:inherit}
 button.ov-company-row{display:block;width:100%;text-align:start;background:none;border:0;color:inherit;font:inherit;margin:0;cursor:pointer;padding:7px 2px 5px;border-bottom:1px solid var(--border)}button.ov-company-row:focus-visible{outline:2px solid var(--primary-d);outline-offset:-2px;border-radius:5px}.ov-company-row .ov-nm{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--border)}
 .ov-about-dialog{width:min(420px, calc(100% - 30px));max-height:65dvh;padding:0;border:1px solid var(--border);border-radius:16px;background:var(--card);color:var(--text);box-shadow:0 18px 60px #0008;font:inherit;overflow:auto}.ov-about-dialog::backdrop{background:#050a13b8}.ov-about-head{display:flex;justify-content:space-between;gap:14px;padding:16px 17px 10px}.ov-about-head small{display:block;color:var(--muted);margin-bottom:5px}.ov-about-head h2{margin:0;font-size:1.12rem}.ov-about-close{align-self:flex-start;width:36px;height:36px;flex:none;border:1px solid var(--border);border-radius:50%;color:var(--text);background:transparent;font-size:1.25rem;cursor:pointer}.ov-about-copy{padding:4px 17px 18px}.ov-about-copy .about-txt{line-height:1.55}.ov-about-copy .about-src{margin-top:14px}
 .ov-row{padding:7px 2px 5px;border-bottom:1px solid var(--border)}.ov-row:last-of-type{border-bottom:0}.ov-r1{display:flex;align-items:center;gap:7px}
@@ -6235,7 +6235,7 @@ function drawEtf(){ if(ovUi.open){ renderOv(); return; } const t = etfUi.sel, d 
 // Data: the holdings the fund screens already fetch (etfLoad); the sector split rides the same TickerInside response, no new source.
 const OV_KEY = 'portfolioTracker.etfOv.v2';
 let ovUi = Object.assign({open:false, a:'', b:''}, loadJ(OV_KEY)||{});
-let ovPick = null, ovAll = false, ovTopOpen = false, ovBusy = {}, ovErr = {}, ovRefetch = {};
+let ovPick = null, ovAll = false, ovBusy = {}, ovErr = {}, ovRefetch = {};
 let ovSecBook, ovSecFetch, ovSecOpen = new Set();
 let ovSectorIndex, ovSectorIndexFetch;
 const ovSectorFiles = new Map();
@@ -6417,20 +6417,11 @@ function renderOv(){ const head = $('etfPick'), body = $('etfTiles'); if(!head |
         + S.rows.map(r=>ovRow(r, smx, 1)).join('')
         + ((S.noA>0 || S.noB>0) ? ovRow(['unclassified','',S.noA,S.noB,Math.min(S.noA,S.noB)], smx, 1) : '') + `</div>`; }
   }
-  const top=issData?.topTenOnly?.DRNZ;
-  if((a==='DRNZ'||b==='DRNZ') && top?.rows?.length===10 && /^\d{4}-\d{2}-\d{2}$/.test(top.asOf||'')){
-    const en=I18n.language==='en';
-    const title=en?'DRNZ: Top 10 holdings':'DRNZ: עשר האחזקות הגדולות';
-    const note=en?'Issuer disclosure only. These ten rows are not used to calculate overlap.':'נתוני המנפיק בלבד. עשר האחזקות האלה אינן משמשות לחישוב החפיפה.';
-    h += `<details class="ov-list ov-top-ten${dim}"${ovTopOpen?' open':''}><summary class="ov-lh"><b>${esc(title)}</b><bdi dir="ltr">${fmtDate(top.asOf)}</bdi></summary><div class="ov-uncl">${esc(note)} · <a href="https://www.rexshares.com/drnz/" target="_blank" rel="noopener">REX Shares</a></div>${top.rows.map(r=>`<div class="ov-row"><div class="ov-r1"><span class="ov-tk ltr">${esc(r[0])}</span><span class="ov-nm" title="${esc(r[1])}">${esc(r[1])}</span><span class="ov-wts ltr">${r[2].toFixed(2)}%</span></div></div>`).join('')}</details>`;
-  }
   if(!$('ovChipsWrap')) body.innerHTML = '<div id="ovChipsWrap"></div><div id="ovSearchWrap"></div><div id="ovResWrap"></div>';   // stable wrappers: a redraw must not destroy the focused search input (keyboard-close fix, Ori 2026-12-10)
   $('ovChipsWrap').innerHTML = chips;
   const ovSw = $('ovSearchWrap'); if(ovPick){ if(!$('ovSearchIn')) ovSw.innerHTML = searchH; } else if(ovSw.innerHTML) ovSw.innerHTML = '';
   $('ovResWrap').innerHTML = h;
   $('ovResWrap').querySelectorAll('details[data-ov-sector]').forEach(panel=>panel.addEventListener('toggle',()=>{ if(panel.isConnected){ if(panel.open)ovSecOpen.add(panel.dataset.ovSector); else ovSecOpen.delete(panel.dataset.ovSector); } }));
-  const topPanel=$('ovResWrap').querySelector('.ov-top-ten');
-  if(topPanel) topPanel.addEventListener('toggle',()=>{ if(topPanel.isConnected) ovTopOpen=topPanel.open; });
   if(ovPick){ const inp = $('ovSearchIn'); if(inp && !inp.dataset.ac){ inp.dataset.ac = 1;
     attachAutocomplete(inp, $('ovSearchAc'), it=>{ const s = String(it && it.sym || '').trim().toUpperCase().replace(/\s+/g,'');
       if(!ETF_SYM_RE.test(s)){ toast(I18n.p("ui-0487","סימול לא תקין – אותיות באנגלית ומספרים בלבד.")); return; }
