@@ -185,7 +185,7 @@ const DAILY = { XLI: 0.28, XLY: -0.31, XLF: 0.67, XLE: 0.81, XAR: 0.94, XLU: 1.3
 const SESS_PCT = { XLV: 0.18, DRNZ: -0.45, NCLD: 0.55, PRAM: -0.38, SOXX: 0.71, DRAM: 0.22, XLU: -0.12, XLP: 0.08, NUKZ: 0.92, XAR: 0.31, XLE: -0.27, XLF: 0.14, IGV: 0.48, JEDI: -0.19, XLI: 0.0, XLB: 9.99, XLY: -9.99 };   // XLC and NECK: no print; big prints on low-ranked funds would re-rank by session
 const NOQUOTE = '';   // every fund above has a daily quote; the "no quote" row is covered by the markup test below
 
-const HOOK = 'window.__flTest={mq,etfMap,etfUi,ui,drawEtf,applyMktMode,saveEtfMap,saveEtfUi,flParts,flFmt,fsExt,fsPct,ETFS,flPctCell};window.__portfolio = {';
+const HOOK = 'window.__flTest={mq,etfMap,etfUi,ui,drawEtf,applyMktMode,saveEtfMap,saveEtfUi,flParts,flFmt,fsExt,fsPct,ETFS,flPctCell,clearFundScrollDefer:()=>{clearTimeout(flRetryT);flBusyUntil=0}};window.__portfolio = {';
 function serveHooked(port) {
   return new Promise((res) => { const sv = http.createServer((req, resp) => {
     let p = decodeURIComponent(req.url.split('?')[0]); if (p === '/' || p === '') p = '/index.html'; let f = ROOT + p; if (p.startsWith('/fonts/')) f = FONTS + p.slice(7);
@@ -264,7 +264,24 @@ async function runCase(vp, lang, sess) {
     const sc2 = document.querySelector('.fl-stage.up .fl-scroll');
     return JSON.stringify({before, after: sc2 ? sc2.scrollTop : -1}); })()`));
   ok('table scroll survives a live-refresh redraw', scrl.skip || (scrl.before > 0 && Math.abs(scrl.after - scrl.before) < 2), JSON.stringify(scrl));
-  if (process.env.SHOT_DIR) { await ev(`document.querySelector('#etfCard').scrollIntoView({block:'start'});1`); await sleep(500); const s = await send('Page.captureScreenshot', { format: 'png' }); fs.writeFileSync(`${OUT}/fund-list-${lang}-${vp.w}-${sess}.png`, Buffer.from(s.data, 'base64')); }
+  if (process.env.SHOT_DIR) { await ev(`document.querySelectorAll('.fl-scroll').forEach(e=>e.scrollTop=0);window.scrollTo(0,0);1`); await sleep(500); const s = await send('Page.captureScreenshot', { format: 'png' }); fs.writeFileSync(`${OUT}/fund-list-${lang}-${vp.w}-${sess}.png`, Buffer.from(s.data, 'base64')); }
+  const placement = `(()=>{ const g=document.querySelector('.fl-stages'), measure=c=>{const e=g?.querySelector(c);return e?e.getBoundingClientRect().x+e.getBoundingClientRect().width/2:null};
+    const r=g?.getBoundingClientRect();return {up:measure('.up'),dn:measure('.dn'),mid:r?r.x+r.width/2:null,dir:getComputedStyle(document.documentElement).direction}; })()`;
+  const both = await ev(placement);
+  ok('both groups: Leaders physical left and Laggards physical right', both.up < both.mid && both.dn > both.mid && both.dir === (lang === 'he' ? 'rtl' : 'ltr'), JSON.stringify(both));
+  const setDailySign = (sign) => ev(`(()=>{const T=window.__flTest;
+    T.ETFS.forEach(t=>{const o=T.mq[t];o.price=o.prev*(1+${sign}*Math.abs(o.price/o.prev-1));});T.clearFundScrollDefer();T.drawEtf();return 1;})()`);
+  await setDailySign(-1);
+  const onlyDown = await ev(placement);
+  ok('no Leaders: Laggards stays in its physical right slot', onlyDown.up === null && Math.abs(onlyDown.dn-both.dn)<1, JSON.stringify(onlyDown));
+  if (process.env.SHOT_DIR) { await ev(`document.querySelectorAll('.fl-scroll').forEach(e=>e.scrollTop=0);window.scrollTo(0,0);1`); await sleep(500); const s = await send('Page.captureScreenshot', { format: 'png' }); fs.writeFileSync(`${OUT}/fund-laggards-only-${lang}-${vp.w}-${sess}.png`, Buffer.from(s.data, 'base64')); }
+  await setDailySign(1);
+  const onlyUp = await ev(placement);
+  ok('no Laggards: Leaders stays in its physical left slot', onlyUp.dn === null && Math.abs(onlyUp.up-both.up)<1, JSON.stringify(onlyUp));
+  const noQuotes = await ev(`(()=>{const T=window.__flTest;
+    T.ETFS.forEach(t=>{delete T.mq[t];});T.clearFundScrollDefer();T.drawEtf();
+    return {stage:!!document.querySelector('.fl-stages'),missing:document.querySelectorAll('.fl-rows.na .fl-row').length,total:T.ETFS.length};})()`);
+  ok('no quotes: no stage or placeholder, existing missing-quote rows remain', !noQuotes.stage && noQuotes.missing === noQuotes.total, JSON.stringify(noQuotes));
   // markup guard for the "no quote" row: flPctCell for a missing daily % is the plain dash, never a split
   const dash = await ev(`window.__flTest.flPctCell('XLI', null)`);
   ok('no-quote cell is an em dash, no split', /fl-pct/.test(dash) && !/fl-split/.test(dash) && dash.includes('\u2014'), dash);

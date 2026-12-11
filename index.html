@@ -1011,6 +1011,11 @@ html:not(.dark) .pchg .chg:has(.pos){background:#ecfdf5;border-color:#a7f3d0}htm
 
 .fl-wrap{display:flex;flex-direction:column;padding:4px 2px 2px;gap:6px;color:var(--text)}
 .fl-stages{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+/* Keep the physical left/right slots even if either group has no rows. */
+.fl-stages>.fl-stage.up{grid-column:1;grid-row:1}
+.fl-stages>.fl-stage.dn{grid-column:2;grid-row:1}
+.fl-stages:dir(rtl)>.fl-stage.up{grid-column:2}
+.fl-stages:dir(rtl)>.fl-stage.dn{grid-column:1}
 .fl-stage{position:relative;overflow:hidden;border-radius:12px;padding:6px 8px 5px;text-align:start}
 .fl-stage::after{
   content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
