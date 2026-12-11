@@ -133,7 +133,7 @@ def resolve_profile(client, cik, existing, today, extract):
     for group, batch in (('annual',annual[:4]),('quarterly',quarterly[:24])):
         version = EXTRACTOR_VERSION if group == 'annual' else QUARTERLY_EXTRACTOR_VERSION
         for r in batch:
-            if existing and existing.get('source_kind')==group and existing.get('extractor')==version and not is_boilerplate_text(existing.get('short_en','')) and (existing.get('url')==r['url'] or (r['form'].startswith('6-K') and existing.get('accession')==r['accession'] and str(existing.get('url','')).startswith(r['url'].rsplit('/',1)[0]+'/'))) and existing.get('form')==r['form'] and existing.get('filing_date')==r['filing_date'] and existing.get('short_en') and existing.get('short_he'):
+            if existing and existing.get('source_kind')==group and existing.get('extractor')==version and (group == 'annual' or not is_boilerplate_text(existing.get('short_en',''))) and (existing.get('url')==r['url'] or (r['form'].startswith('6-K') and existing.get('accession')==r['accession'] and str(existing.get('url','')).startswith(r['url'].rsplit('/',1)[0]+'/'))) and existing.get('form')==r['form'] and existing.get('filing_date')==r['filing_date'] and existing.get('short_en') and existing.get('full_en'):
                 return {**existing,'cik':cik,'source_kind':group,'accession':r['accession']}
             body=sec_body(client,r['url']); urls=[(r['url'],body)]
             if r['form'].startswith('6-K'):

@@ -1,0 +1,151 @@
+"""Read visible filing blocks, keeping the actual document order and HTML roles."""
+from html.parser import HTMLParser
+import re
+
+ROLE = re.compile(r'^(?:i\s*t\s*e\s*m\s*s?)\s*(\d+)([a-z]?)(?:\s+(?:and|&)\s+2(?=\s*[.:]))?\s*[.:\-–—]*\s*(.*)$', re.I)
+BUSINESS = re.compile(r'^(?:(?:description of (?:the )?)?b\s*u\s*s\s*i\s*n\s*e\s*s\s*s|business and general information|business and properties)[.:]?$',re.I)
+INFORMATION = re.compile(r'^information on (?:the company|[a-z0-9][a-z0-9 ,.&#’’-]{2,65})[.:]?$',re.I)
+OVERVIEW = re.compile(r'^(?:(?:(?:item\s*)?4\s*[.]?\s*)?b\s*[.:-]?\s*)?(?:business overview(?: of (?:the|our) company)?|overview(?: of (?:the|our) business)?|company overview|company background|intro(?:duction)?|our business|our company|general|business description|description of (?:the )?business)[.:]?$',re.I)
+NEXT_SECTION = re.compile(r'^(?:[CD]\s*[.:]\s+)?(?:organizational structure|property, plants and equipment|business segments|our segments|sales and marketing|competition|research and development|human capital(?: management)?|intellectual property|available information|government regulation|our strategy|products(?: and services)?|risk factors|recent developments|operating and financial review)(?:[.:])?$',re.I)
+NOISE = re.compile(r'^(?:part\s+[ivx]+[.:]?|(?:\d+|[ivxlcdm]{1,8})|table of contents|continued|page\s+\d+|back to contents)$',re.I)
+META = re.compile(r'^(?:our \d{4} (?:annual|integrated) report|this (?:annual report|report on form)|cautionary (?:note|statement)|(?:all|these|such) forward[- ]looking statements|forward[- ]looking(?: statements)?|the information (?:required|called for)|the following (?:discussion|information).*incorporated|see (?:part|item|note|pages?)\b|for (?:more|additional) information[, ]|documents incorporated by reference|references (?:herein|in this report)|unless otherwise (?:stated|indicated)|as used (?:in this report|herein))',re.I)
+HIDDEN={'script','style','head','ix:header','ix:hidden','ix:references','ix:resources','ix:exclude'}
+BLOCK={'p','div','h1','h2','h3','h4','h5','h6','td','th','tr','li','section','article','caption','pre','center'}
+EMPH={'b','strong','h1','h2','h3','h4','h5','h6'}
+
+def clean(t): return ' '.join(t.replace('\u200b','').replace('\ufeff','').split())
+
+class VisibleBlocks(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True);self.stack=[];self.text=[];self.out=[];self.layout=[];self.coords=None;self.anchor_at={};self.links=[];self.link=None
+    def flush(self):
+        if self.text:
+            t=clean(''.join(a for a,*_ in self.text))
+            if t:
+                total=max(1,sum(len(a.strip()) for a,*_ in self.text)); weights=[sum(len(a.strip()) for a,*flags in self.text if flags[i])/total for i in range(4)]
+                self.out.append((t,*weights)); self.layout.append(self.coords)
+            self.text=[];self.coords=None
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs);style=(a.get('style') or '').lower();hidden=tag in HIDDEN or 'hidden' in a or bool(re.search(r'display\s*:\s*none|visibility\s*:\s*hidden',style)); link=tag=='a' and (a.get('href') or '').startswith('#'); strong=tag in EMPH or bool(re.search(r'font-weight\s*:\s*(?:bold|[6-9]00)',style));
+        if tag in BLOCK and not any(x[1] for x in self.stack):self.flush()
+        if not any(x[1] for x in self.stack):
+            for key in ('id','name'):
+                if a.get(key) and (tag in BLOCK or tag=='a'): self.anchor_at.setdefault(a[key],len(self.out))
+            if link:self.link=((a.get('href') or '')[1:],[])
+        if tag=='br':self.text.append((' ',False,False,False,False))
+        xy=lambda key: (float(m[1]) if (m:=re.search(r'(?:^|;)\s*'+key+r':\s*(-?[0-9.]+)pt',style)) else None) if ('position:' in style or 'position :' in style) else None
+        if tag not in {'br','hr','img','meta','input','link','area','col','source','wbr','base'}:self.stack.append((tag,hidden,link,strong,tag in ('table','td','th'),tag in ('sup',),xy('top') if tag=='div' and 'line-height' in style else None,xy('left') if tag=='span' else None))
+    def handle_startendtag(self,tag,attrs):
+        self.handle_starttag(tag,attrs);self.handle_endtag(tag)
+    def handle_endtag(self,tag):
+        if tag=='a' and self.link:
+            ref,chars=self.link;self.links.append((clean(''.join(chars)),ref));self.link=None
+        if tag in BLOCK and not any(x[1] for x in self.stack):self.flush()
+        for i in range(len(self.stack)-1,-1,-1):
+            if self.stack[i][0]==tag:del self.stack[i:];break
+    def handle_data(self,s):
+        if any(x[1] for x in self.stack):return
+        if not self.text or all(not a.strip() for a,*_ in self.text):
+            top=next((x[6] for x in reversed(self.stack) if x[6] is not None),None)
+            left=next((x[7] for x in reversed(self.stack) if x[7] is not None),None)
+            if top is not None and left is not None:self.coords=(top,left)
+        flags=tuple(any(x[i] for x in self.stack) for i in (2,3,4,5))
+        self.text.append((s,*flags))
+        if self.link:self.link[1].append(s)
+
+def document_blocks(raw, with_refs=False):
+    if isinstance(raw,bytes):raw=raw.decode('utf-8','replace')
+    if not re.search(r'<(?:html|body|div|p|table|h\d)\b',raw,re.I):
+        out=[(clean(l),0,0,0,0) for l in raw.splitlines() if clean(l)]
+        return (out,[],{}) if with_refs else out
+    reader=VisibleBlocks();reader.feed(raw);reader.close();reader.flush()
+    out=[]; coords=[]; indices=[]
+    for b,xy in zip(reader.out,reader.layout):
+        if out and xy and coords[-1] and not (b[1]>.3 or b[2]>.5 or out[-1][2]>.5 or NOISE.fullmatch(b[0])):
+            old=coords[-1]; dy=xy[0]-old[0]
+            if 7<=dy<=15 and xy[1]<=old[1]+1.2:
+                prior=out[-1]; out[-1]=(prior[0]+' '+b[0],*prior[1:]);coords[-1]=xy;indices.append(len(out)-1);continue
+        out.append(b); coords.append(xy);indices.append(len(out)-1)
+    targets={k:indices[v] for k,v in reader.anchor_at.items() if v<len(indices)}
+    return (out,reader.links,targets) if with_refs else out
+
+def heading(blocks,j,foreign):
+    t,links,strong,table,_=blocks[j]
+    if links>.45 or len(t)>100:return None
+    m=ROLE.fullmatch(t)
+    if not m or m[1]!=('4' if foreign else '1') or m[2]:return None
+    target=INFORMATION if foreign else BUSINESS
+    if target.fullmatch(m[3]):return j+1
+    if not m[3] and j+1<len(blocks) and target.fullmatch(blocks[j+1][0]) and blocks[j+1][1]<.45:return j+2
+    return None
+
+def end_heading(b,foreign):
+    t,links,strong,table,_=b
+    if len(t)>120 or links>.45:return False
+    m=ROLE.fullmatch(t)
+    if not m:return False
+    if foreign:return (m[1],m[2].lower()) in {('4','a'),('5','')} and (strong>.4 or re.search(r'operating|unresolved',m[3],re.I))
+    return (m[1],m[2].lower()) in {('1','a'),('1','b'),('2','')} and (strong>.4 or re.search(r'risk factors|properties|staff comments',m[3],re.I))
+
+def is_body(b):
+    t,links,strong,table,sup=b
+    if links>.4 or sup>.4 or len(t)<15 or not re.match(r'^[A-Z“\"(]',t) or t[:1].isdigit() or NOISE.fullmatch(t) or META.search(t) or re.fullmatch(r'.{1,100}\s+\d{1,4}',t):return False
+    if re.match(r'(?i)^(?:in this (?:annual |quarterly )?report(?: on form [\w-]+)?|when used in this report)\s*[,;:]\s*(?:\(i\)\s*)?(?:references? to|the terms? |unless otherwise (?:stated|indicated))',t):return False
+    if re.match(r'(?i)^references (?:in this (?:annual |quarterly )?report|herein)\b',t):return False
+    if re.fullmatch(r'(?is)(?:the terms?|in this (?:report|filing)|references?)\b[^.!?]{5,260}\b(?:refer to|mean|include)\b[^.!?]{4,180}[.!?]', t):return False
+    if re.search(r'(?i)^(?:see|refer to|as discussed in|the following table|for the year|item \d|description of business pages?\s)',t):return False
+    if strong>.85 and not re.search(r'[.!?][”"\')]*$',t):return False
+    return bool(re.search(r'[.!?][”"\')]*(?:\s|$)',t) or (len(t)>105 and strong<.8))
+
+def locate(raw,form):
+    blocks,links,anchors=document_blocks(raw,with_refs=True);foreign=form.startswith(('20-F','40-F')); results=[]
+    for j in range(len(blocks)):
+        k=heading(blocks,j,foreign)
+        if k is None:continue
+        stop=next((n for n in range(k,min(k+2500,len(blocks))) if end_heading(blocks[n],foreign) or heading(blocks,n,foreign) is not None), min(k+2500,len(blocks)))
+        cut=min(stop,k+(340 if foreign else 32)); choices=[]; first_prose=None
+        for n in range(k,cut):
+            t,*_=blocks[n]
+            if OVERVIEW.fullmatch(t) and blocks[n][1]<.4:choices.append(n+1)
+            if first_prose is None and is_body(blocks[n]):first_prose=n
+            if not foreign and (NEXT_SECTION.fullmatch(t) or n>=k+16):break
+            if foreign and re.match(r'(?i)^[CD]\s*[.]\s*(?:organizational|property)',t):break
+        if foreign and not choices:continue
+        if foreign:
+            formal=[n for n in choices if re.match(r'(?i)^(?:(?:item\s*)?4\s*[.]?\s*)?b[.:-]?\s*business overview\b',blocks[n-1][0]) or (n>=k+2 and re.fullmatch(r'(?i)(?:4[.]?)?b[.]?',blocks[n-2][0]))]
+            labeled=[n for n in choices if re.search(r'(?i)business overview',blocks[n-1][0])]
+            begin=(formal or labeled or choices)[0]
+        else:
+            primary=[n for n in choices if not re.fullmatch(r'(?i)(?:our business|general)[.:]?',blocks[n-1][0]) or first_prose is None or n<=first_prose]
+            begin=primary[0] if primary else k
+            if first_prose is not None and first_prose < begin and re.match(r'(?i)^(?:we (?:were )?incorporated|[a-z][a-z0-9 &.,-]{2,90} was incorporated)\b',blocks[first_prose][0]):
+                begin=first_prose
+        end=min(stop,begin+14); pick=None
+        for n in range(begin,end):
+            t,*_=blocks[n]
+            if foreign and re.match(r'(?i)^(?:(?:4\s*[.]?\s*)?[cd]\s*[.:]\s*)?(?:organizational structure|property, plants? and equipment)\b',t):break
+            if not foreign and NEXT_SECTION.fullmatch(t) and not (not choices and re.fullmatch(r"(?i)products[.:]?",t)):break
+            if is_body(blocks[n]):pick=n;break
+        if pick is not None and blocks[j][3]>.8 and blocks[pick][3]>.8 and not re.match(r'^[A-Za-z]',blocks[pick][0]):continue
+        if pick is None:continue
+        # A short span ending immediately in another report item is almost always an unlinked TOC.
+        score=(int(bool(choices)),int(blocks[j][3]<.8),-j,int(bool(stop<len(blocks) and end_heading(blocks[stop],foreign))))
+        results.append((score,j,begin,pick,stop))
+    if not results and not foreign:
+        # A same-document target and an explicit Business heading are both required.
+        # Ignore page numbers, an About link by itself, a general Overview link,
+        # or a link to any exhibit, other company, financial note, or external page.
+        candidates=set()
+        for label,ref in links:
+            if ref not in anchors or not BUSINESS.fullmatch(label):continue
+            at=anchors[ref]
+            for j in range(at,min(at+9,len(blocks)-1)):
+                t,linked,weight,table,_=blocks[j]
+                if not BUSINESS.fullmatch(t) or linked>.25 or weight<.4 or table>.8:continue
+                if not OVERVIEW.fullmatch(blocks[j+1][0]) or blocks[j+1][1]>.25:continue
+                if j+2<len(blocks) and is_body(blocks[j+2]) and blocks[j+2][3]<.8:candidates.add(j+2)
+        if len(candidates)==1:
+            i=candidates.pop();return '\n\n'.join(v[0] for v in blocks[i-2:i+2]),[blocks[i][0]]
+    if not results:return '',[]
+    _,j,b,i,z=max(results); text=blocks[i][0]
+    return '\n\n'.join(x[0] for x in blocks[j:min(z,i+8)]),[text]

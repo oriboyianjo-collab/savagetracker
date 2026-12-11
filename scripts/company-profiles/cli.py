@@ -7,10 +7,12 @@ import hashlib
 from urllib.error import HTTPError
 import json
 import os
+import re
 import sys
 import time
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
+from itertools import zip_longest
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -21,7 +23,6 @@ from extract import EXTRACTOR_VERSION, QUARTERLY_EXTRACTOR_VERSION, report_profi
 from sec_http import HardStop, SecClient, TransientDefer  # noqa: E402
 from inventory import load_rank_order, profile_path
 from discovery import TICKERS, catalog_groups, get_json, resolve_profile, ticker_map  # noqa: E402
-from translate import Translator  # noqa: E402
 
 
 
@@ -56,9 +57,48 @@ def parse_args(argv=None):
     p.add_argument("--budget-sec", type=int, default=int(os.environ.get("COMPANY_PROFILES_BUDGET_SEC", "1500")))
     p.add_argument("--max-fetch", type=int, default=int(os.environ.get("COMPANY_PROFILES_MAX_FETCH", "250")))
     p.add_argument("--dry-run", action="store_true")
-    p.add_argument("--no-translate", action="store_true")
+    p.add_argument("--no-translate", action="store_true", help=argparse.SUPPRESS)  # compatibility; all output is English
     p.add_argument("--symbols", default="", help="Comma-separated symbol list (test/manual)")
     return p.parse_args(argv)
+
+
+class BudgetReached(Exception):
+    """The local time budget expired, not a signal that SEC is unavailable."""
+
+
+def filing_hints(root, groups, today):
+    """Use new verified app links to prioritize discovery; SEC still verifies each source."""
+    data = load_json(root / "report-links-live.json") or {}
+    rows = data.get("symbols") if data.get("schema_version") == 1 else None
+    if not isinstance(rows, dict):
+        return {}
+    hints = {}
+    slots = {f"{y}-{x}" for y in (today.year-1,today.year,today.year+1) for x in ("FY","Q1","Q2","Q3","Q4")}
+    for sym, row in rows.items():
+        if not isinstance(row, dict):
+            continue
+        cik = str(row.get("cik", "")).lstrip("0")
+        if sym not in groups.get(cik, ()):
+            continue
+        entries = row.get("ledger")
+        if not isinstance(entries, list):
+            continue
+        for entry in entries:
+            if not isinstance(entry, dict):
+                continue
+            url, filed = entry.get("url", ""), entry.get("filing_date", "")
+            if not isinstance(url, str) or not isinstance(filed, str):
+                continue
+            m = re.fullmatch(r"https://www[.]sec[.]gov/Archives/edgar/data/([0-9]+)/([0-9]{18})/[a-zA-Z0-9_.-]+[.]html?", url)
+            if not m or m[1] != cik or entry.get("slot") not in slots:
+                continue
+            try:
+                age = (today - datetime.fromisoformat(filed).date()).days
+            except ValueError:
+                continue
+            if 0 <= age <= 220 and re.fullmatch(r"\d{4}-\d{2}-\d{2}", filed):
+                hints.setdefault(cik, set()).add(f"{filed}:{m[2]}")
+    return {cik: sorted(entries) for cik, entries in hints.items()}
 
 
 def main(argv=None):
@@ -84,15 +124,15 @@ def main(argv=None):
         def get(self,url,timeout=45):
             remaining = deadline-time.monotonic()
             if remaining < 3:
-                raise TransientDefer("profile run budget",url)
+                raise BudgetReached(url)
             return super().get(url,timeout=min(timeout,remaining-1))
 
     client = BudgetClient()
-    translator = None
     pause = None
     rc = 0
     want = {s.strip().upper() for s in args.symbols.split(",") if s.strip()}
     done = 0
+    remaining = None
 
     try:
         stamp = state.get("map_date")
@@ -106,31 +146,40 @@ def main(argv=None):
         groups, report["unmatched_symbols"] = catalog_groups(catalog,mapping)
         checks = {cik: obs for cik,obs in checks.items() if cik in groups}
         rank = {sym:i for i,sym in enumerate(load_rank_order(root / "mcap-rank.json"))}
-        due = []
+        hints = filing_hints(root, groups, now.date())
+        fresh, backlog = [], []
         for cik, syms in groups.items():
             if want and not want.intersection(syms):
                 continue
             rec = checks.get(cik,{})
-            # Recheck weekly. New issuers and not-yet-migrated aliases are always eligible.
-            if not want and (rec.get("date") or "") > (now.date()-timedelta(days=1 if rec.get("state")=="translation_pending" else 7)).isoformat() and sorted(syms)==rec.get("symbols") and rec.get("state") in {"ready","no_usable_filing","translation_pending"}:
+            token = hints.get(cik, [])
+            newly_linked = bool(set(token) - set(rec.get("filings") or ()))
+            migrated = rec.get("annual_extractor") == EXTRACTOR_VERSION and rec.get("language") == "en"
+            recently_checked = (rec.get("date") or "") > (now.date()-timedelta(days=7)).isoformat()
+            if not want and recently_checked and migrated and not newly_linked and sorted(syms)==rec.get("symbols") and rec.get("state") in {"ready","no_usable_filing"}:
                 continue
-            due.append((cik,syms))
-        due.sort(key=lambda x:(checks.get(x[0],{}).get("date",""),min(rank.get(s,10**9) for s in x[1]),x[0]))
+            (fresh if newly_linked else backlog).append((cik,syms))
+        order = lambda x:(checks.get(x[0],{}).get("date",""),min(rank.get(s,10**9) for s in x[1]),x[0])
+        fresh.sort(key=order)
+        backlog.sort(key=order)
+        # Interleave newly linked filings with the backlog so neither can starve.
+        due = [item for pair in zip_longest(fresh, backlog) for item in pair if item is not None]
+        # If a one-issuer budget paused a run, begin with its first remaining issuer.
+        resume = state.get("resume_cik") if not want else None
+        if resume:
+            i = next((i for i, item in enumerate(due) if item[0] == resume), None)
+            if i is not None:
+                due.insert(0, due.pop(i))
+        remaining = 0
         report["pending"] = len(due)
-        if due and not args.no_translate and not args.dry_run:
-            translator=Translator()
-            try:
-                translator.load()
-            except Exception as e:
-                report["last_error"] = f"Translator unavailable: {e}"
-                translator=None
-        # Existing schedule supplies this budget and the EDGAR shared lock. No workflow edits.
-        for cik, syms in due:
+        # Existing schedule supplies this budget and the EDGAR shared lock.
+        for i, (cik, syms) in enumerate(due):
+            remaining = i
             if done >= max(0,args.max_fetch) or time.monotonic()>=deadline:
                 break
             keys = sorted(syms)
             files = {sym: load_json(profile_path(out_dir,sym)) for sym in keys}
-            old = next((obj for obj in files.values() if obj and obj.get("short_en") and obj.get("short_he") and str(obj.get("cik") or cik)==cik),None)
+            old = next((obj for obj in files.values() if obj and obj.get("short_en") and str(obj.get("cik") or cik)==cik),None)
             result = resolve_profile(client,cik,old,now.date(),report_profile_text)
             ready = False
             if result:
@@ -139,13 +188,10 @@ def main(argv=None):
                     result["doc_sha256"] = hashlib.sha256(body).hexdigest()
                     result["extracted_at"] = now_iso()
                     result["extractor"] = EXTRACTOR_VERSION if result["source_kind"] == "annual" else QUARTERLY_EXTRACTOR_VERSION
-                    if translator:
-                        try:
-                            result["short_he"] = translator.translate(result["short_en"])
-                            result["full_he"] = translator.translate(result["full_en"]) if result["full_en"] != result["short_en"] else result["short_he"]
-                        except Exception as e:
-                            report["last_error"] = f"{cik} translation: {e}"
-                ready = bool(result.get("short_he") and result.get("full_he"))
+                result["language"] = "en"
+                result.pop("short_he", None)
+                result.pop("full_he", None)
+                ready = bool(result.get("short_en", "").strip() and result.get("full_en", "").strip())
                 result.pop("index",None)
                 result.pop("item_text",None)
                 result.pop("paragraphs",None)
@@ -156,12 +202,19 @@ def main(argv=None):
                             write_json(profile_path(out_dir,sym),obj)
                             report["filled_this_run"] += 1
             checks[cik]={"date":now.date().isoformat(),"symbols":keys,"ready":ready,
-                         "state":"ready" if ready else "translation_pending" if result else "no_usable_filing"}
+                         "annual_extractor":EXTRACTOR_VERSION,"language":"en","filings":hints.get(cik, []),
+                         "state":"ready" if ready else "no_usable_filing"}
+            remaining = i+1
             done += 1
             report["pending"] -= 1
-            if not ready and result:
-                # Retry translation on a future scheduled run; avoid a chain solely for an unavailable model.
-                report["last_error"] = report["last_error"] or f"{cik}: translation pending"
+            if args.dry_run and result:
+                report["extractable_this_run"] = report.get("extractable_this_run", 0) + len(keys)
+        if report["pending"]:
+            report["deferred"] = report["pending"]
+    except BudgetReached as e:
+        report["last_error"] = f"Local profile budget exhausted before {e}"
+        report["deferred"] = report["pending"]
+        # Keep pending positive for the existing automatic self-chain.
     except HardStop as e:
         pause=(datetime.now(timezone.utc)+timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ")
         report["last_error"]=str(e)
@@ -171,9 +224,10 @@ def main(argv=None):
         # Leave the unfinished issuer for the next cron, rather than an immediate retry loop.
         rc=10
         report["deferred"]=report["pending"]
-        report["pending"]=0
     if not args.dry_run:
         state["checks"]=checks
+        if not want and remaining is not None:
+            state["resume_cik"] = due[remaining][0] if remaining < len(due) else None
         if state != (load_json(state_path) or {}):
             write_json(state_path,state)
         report["filled"] = sum(1 for p in out_dir.glob("*.json") if not p.name.startswith("_") and (load_json(p) or {}).get("short_en"))

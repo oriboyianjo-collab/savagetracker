@@ -21,7 +21,7 @@ from sec_http import HardStop, SecClient, TransientDefer  # noqa: E402
 
 
 class ExtractTests(unittest.TestCase):
-    def test_annual_first_substantive_paragraph_preserves_source_boundary(self):
+    def test_annual_first_actual_paragraph_is_not_filtered(self):
         from extract import report_profile_text
         filing = b"""<h2>Item 1. Business</h2><h3>Business Overview</h3>
         <div>Our mission is to improve outcomes. Our solutions deliver value.</div>
@@ -30,19 +30,97 @@ class ExtractTests(unittest.TestCase):
         <div>Example Labs develops software for its suppliers and distributors.</div>
         <h2>Item 1A. Risk Factors</h2><div>Our results may vary.</div>"""
         text = report_profile_text(filing, '10-K')
-        expected = 'Example Labs operates hospital imaging clinics. It also supplies equipment to independent hospitals.'
+        expected = 'Our mission is to improve outcomes. Our solutions deliver value.'
         self.assertEqual(text['short_en'], expected)
         self.assertEqual(text['full_en'], expected)
 
-    def test_annual_length_cap_keeps_complete_sentences_within_paragraph(self):
+    def test_annual_keeps_complete_first_paragraph(self):
         from extract import report_profile_text
         first = 'Example Labs is a provider of medical imaging equipment.'
         second = 'Example Labs develops software for its suppliers and distributors.'
         third = 'Markets ' + 'and equipment ' * 48 + 'need testing.'
         filing = f'<h2>Item 1. Business</h2><p>{first} {second} {third}</p>'
         text = report_profile_text(filing, '10-K')
-        self.assertEqual(text['short_en'], first+' '+second)
+        self.assertEqual(text['short_en'], first+' '+second+' '+third)
         self.assertEqual(text['full_en'], first+' '+second+' '+third)
+
+    def test_split_real_heading_and_one_sentence_overview(self):
+        from extract import report_profile_text
+        raw = b"""<html><table><tr><td>Item 1.</td><td>Business</td><td>1</td></tr>
+        <tr><td>Item 1A.</td><td>Risk Factors</td><td>3</td></tr></table>
+        <h2><b>It</b><b>em 1. Business.</b></h2><p>Text before the overview.</p>
+        <h3>Overview</h3><div style='font-weight: bold'>A Long Structural Subheading Does Not Become the Company Description</div>
+        <p>We serve hospitals.</p><p>We build a different product for clinics.</p>
+        <h2>It <b>em</b> 1A. Risk Factors.</h2><p>Never extract this.</p></html>"""
+        body = report_profile_text(raw, '10-K')
+        self.assertEqual(body['short_en'], 'We serve hospitals.')
+        self.assertEqual(body['short_en'], body['full_en'])
+        self.assertNotIn('Never extract', body['item_text'])
+
+    def test_running_business_header_does_not_override_actual_opening(self):
+        from extract import report_profile_text
+        raw = b"""<table><tr><td><a href='#body'>Item 1. Business</a></td><td>10</td></tr></table>
+        <ix:hidden><h2>Item 1. Business</h2><p>Hidden filing text is not a description.</p></ix:hidden>
+        <h2 id='body'>Item 1. Business</h2><h3>Overview</h3><p>We serve hospitals.</p>
+        <h2>Item 1. Business</h2><p>We sell a different product.</p><h2>Item 1A. Risk Factors</h2>"""
+        self.assertEqual(report_profile_text(raw,'10-K')['short_en'], 'We serve hospitals.')
+
+    def test_positioned_line_wraps_preserve_the_whole_paragraph(self):
+        from extract import report_profile_text
+        def line(top,left,text):
+            return f'<div style="position:var(--p);line-height:10pt;top:{top}pt"><span style="position:var(--p);left:{left}pt">{text}</span></div>'
+        raw='<h2>Item 4. Information on the Company</h2><h3>4.B Business Overview</h3>'
+        raw+=line(10,85,'We help hospitals with their')+line(22,58,'equipment. We also train clinicians.')+line(34,85,'This is a second paragraph.')
+        self.assertEqual(report_profile_text(raw,'20-F')['short_en'],'We help hospitals with their equipment. We also train clinicians.')
+
+    def test_crossreference_is_not_itself_an_annual_description(self):
+        from extract import report_profile_text
+        raw='<table><tr><td>Item 4.</td><td>Information on the Company</td></tr><tr><td>B. Business Overview</td><td>2; 3.4 - 3.14; see Notes to the Consolidated Statements.</td></tr></table>'
+        self.assertEqual(report_profile_text(raw,'20-F')['short_en'],'')
+        extra='<tr><td>C. Organizational Structure</td><td>Company subsidiary tables and disclosures are provided here.</td></tr>'
+        self.assertEqual(report_profile_text(raw.replace('</table>',extra+'</table>'),'20-F')['short_en'],'')
+
+    def test_only_in_document_business_target_can_supply_an_opening(self):
+        from extract import report_profile_text
+        body='<div id="actual"></div><h2>Business</h2><h3>Overview</h3><p>We serve hospitals.</p>'
+        toc='<table><tr><td><a href="#actual">Business</a></td></tr></table>'
+        self.assertEqual(report_profile_text(toc+body,'10-K')['short_en'],'We serve hospitals.')
+        self.assertEqual(report_profile_text(toc.replace('#actual','archive.htm#actual')+body,'10-K')['short_en'],'')
+        self.assertEqual(report_profile_text(toc+body.replace('<h2>Business</h2>','<h2>Financial Notes</h2>'),'10-K')['short_en'],'')
+        duplicate=body.replace('id="actual"','id="other"').replace('serve hospitals','sell products')
+        self.assertEqual(report_profile_text(toc+toc.replace('#actual','#other')+body+duplicate,'10-K')['short_en'],'')
+
+    def test_combined_business_and_properties_is_valid(self):
+        from extract import report_profile_text
+        raw='<h2>Items 1 and 2. Business and Properties</h2><h3>Corporate Structure</h3><p>We serve hospitals.</p><h2>Item 1A. Risk Factors</h2>'
+        self.assertEqual(report_profile_text(raw,'10-K')['short_en'],'We serve hospitals.')
+
+    def test_earlier_business_intro_wins_over_later_strategy_or_products(self):
+        from extract import report_profile_text
+        raw='<h2>Item 1. Business</h2><h3>Introduction</h3><p>We serve hospitals.</p><h3>Our Business</h3><h4>Our strategy</h4><p>Our longer strategy is to buy more factories and expand distribution.</p>'
+        self.assertEqual(report_profile_text(raw,'10-K')['short_en'],'We serve hospitals.')
+        raw='<h2>Item 1. Business</h2><p>We make medical devices.</p><h3>Our Business</h3><h4>Products</h4><p>Here is a later product detail.</p>'
+        self.assertEqual(report_profile_text(raw,'10-K')['short_en'],'We make medical devices.')
+
+    def test_glossary_not_selected_as_business_prose(self):
+        from extract import report_profile_text
+        raw='<h2>Item 1. Business</h2><p>In this Annual Report, (i) references to “we” refer to Company and its subsidiaries, and (ii) references to “acquisition” refer to our acquisition of all outstanding shares of a third party.</p><h3>General</h3><p>We serve hospitals.</p>'
+        self.assertEqual(report_profile_text(raw,'10-K')['short_en'],'We serve hospitals.')
+
+    def test_first_incorporation_paragraph_before_overview_is_retained(self):
+        from extract import report_profile_text
+        raw='<h2>Item 1. Business</h2><p>We incorporated in California in 1985. Our fiscal year ends in September.</p><h3>Overview</h3><p>We serve hospitals.</p>'
+        self.assertEqual(report_profile_text(raw,'10-K')['short_en'],'We incorporated in California in 1985. Our fiscal year ends in September.')
+
+    def test_foreign_b_takes_precedence_over_history_overview(self):
+        from extract import report_profile_text
+        raw='<h2>Item 4. Information on the Company</h2><h3>A. History and Development</h3><h4>Overview</h4><p>We were founded in 1950.</p><h3>B. Business Overview</h3><p>We serve hospitals.</p><h3>C. Organizational Structure</h3>'
+        self.assertEqual(report_profile_text(raw,'20-F')['short_en'],'We serve hospitals.')
+
+    def test_toc_only_and_item4_mine_safety_do_not_count(self):
+        from extract import report_profile_text
+        raw = 'Item 1. Business\n\n1\n\nItem 1A. Risk Factors\n\n4\n\nItem 4.\n\nMine Safety Disclosures\n\nWe operate a dangerous mine.'
+        self.assertEqual(report_profile_text(raw, '10-K')['short_en'], '')
 
     def test_aapl_item1_opening(self):
         raw = (FIXT / "aapl-item1-snippet.html").read_text(encoding="utf-8")
@@ -457,6 +535,67 @@ class DiscoveryTests(unittest.TestCase):
         result=extract_profile_text(q,'10-Q')
         self.assertIn('medical testing devices',result['short_en'])
         self.assertEqual(extract_profile_text(q.replace(b'Nature of Business',b'Other information'),'10-Q')['short_en'],'')
+
+
+class AutomaticProfileTests(unittest.TestCase):
+    def test_new_link_requeues_recent_issuer_and_budget_resumes(self):
+        import cli
+        from unittest.mock import patch
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from datetime import datetime, timezone
+
+        class Clock(datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return cls(2026, 12, 11, 7, tzinfo=timezone.utc)
+
+        def result(cik):
+            return dict(cik=cik, form='10-K', filing_date='2026-03-10', accession='0000000007-26-000007',
+                        url='https://www.sec.gov/Archives/edgar/data/7/000000000726000007/a.htm',
+                        source_kind='annual', short_en='We make widgets.', full_en='We make widgets.', body=b'fixture')
+
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            out = root/'company-profiles'
+            out.mkdir()
+            cli.write_json(root/'securities-us.json', {'f':['sym','name','etf'], 'd':[['FRESH','New link',0],['WAIT','Backlog',0]]})
+            cli.write_json(out/'_discovery.json', {'map_date':'2026-12-11', 'map':{'fields':['cik','name','ticker','exchange'],
+                'data':[[7,'New link','FRESH','Nasdaq'],[8,'Backlog','WAIT','Nasdaq']]}, 'checks':{
+                '7':{'date':'2026-12-11','annual_extractor':EXTRACTOR_VERSION,'symbols':['FRESH'],'state':'ready'}}})
+            cli.write_json(root/'report-links-live.json', {'schema_version':1,'symbols':{'FRESH':{'cik':'0000000007', 'ledger':[
+                {'slot':'2026-Q3', 'filing_date':'2026-12-02','url':'https://www.sec.gov/Archives/edgar/data/7/000000000726000007/q.htm'},
+                {'slot':'2026-Q4', 'filing_date':'2026-12-02','url':'https://www.sec.gov/Archives/edgar/data/9/000000000926000009/q.htm'}]}}})
+            calls = []
+            def resolve(client, cik, old, today, extract):
+                calls.append(cik)
+                if cik == '8' and calls.count('8') == 1:
+                    raise cli.BudgetReached('fixture midway through issuer')
+                return result(cik)
+
+            def run():
+                with redirect_stdout(StringIO()):
+                    rc = cli.main(['--root',d])
+                return rc, cli.load_json(out/'status.json'), cli.load_json(out/'_discovery.json')
+
+            with patch.object(cli,'datetime',Clock), patch.object(cli,'resolve_profile',resolve):
+                rc, status, state = run()
+                self.assertEqual(calls, ['7','8'])
+                self.assertEqual((rc,status['pending'],status['deferred'],state['resume_cik']), (0,1,1,'8'))
+                self.assertEqual(state['checks']['7']['filings'], ['2026-12-02:000000000726000007'])
+                self.assertNotIn('8',state['checks'])
+                record=cli.load_json(out/'FRESH.json')
+                self.assertEqual((record['language'],record['short_en'],record['full_en']), ('en','We make widgets.','We make widgets.'))
+                self.assertNotIn('short_he',record)
+                self.assertNotIn('full_he',record)
+                self.assertEqual(state['checks']['7']['language'],'en')
+                self.assertFalse((out/'WAIT.json').is_file())
+                rc, status, state = run()
+                self.assertEqual(calls, ['7','8','8'])
+                self.assertEqual((rc,status['pending'],state['resume_cik']), (0,0,None))
+                self.assertTrue((out/'WAIT.json').is_file())
+                run()
+                self.assertEqual(calls, ['7','8','8'])
 
 
 if __name__ == "__main__":

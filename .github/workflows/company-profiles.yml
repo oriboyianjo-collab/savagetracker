@@ -55,38 +55,6 @@ jobs:
             exit 0
           fi
           echo "go=1" >> "$GITHUB_OUTPUT"
-      - name: cache translation models
-        if: steps.gate.outputs.go == '1'
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.local/share/argos-translate
-            ~/.local/cache/argos-translate
-            ~/.cache/huggingface
-          key: company-profiles-translate-v1
-          restore-keys: company-profiles-translate-
-      - name: install offline translator (Argos en-he)
-        if: steps.gate.outputs.go == '1'
-        run: |
-          set -euo pipefail
-          pip install --quiet 'argostranslate==1.9.6'
-          python3 - << 'PY'
-          import argostranslate.package as pkg
-          import argostranslate.translate as tr
-          langs = tr.get_installed_languages()
-          en = next((l for l in langs if l.code == "en"), None)
-          he = next((l for l in langs if l.code == "he"), None)
-          if en and he and en.get_translation(he):
-              print("argos en-he already installed")
-              raise SystemExit(0)
-          pkg.update_package_index()
-          cands = [p for p in pkg.get_available_packages() if p.from_code == "en" and p.to_code == "he"]
-          if not cands:
-              raise SystemExit("no Argos en-he package in the index")
-          path = cands[0].download()
-          pkg.install_from_path(path)
-          print("installed", path)
-          PY
       - name: fill descriptions from stored annual-report links
         if: steps.gate.outputs.go == '1'
         id: fill
@@ -104,7 +72,7 @@ jobs:
           python3 scripts/company-profiles/cli.py --root . --out company-profiles "${extra[@]}" || code=$?
           echo "code=$code" >> "$GITHUB_OUTPUT"
           if [ "$code" -gt 20 ]; then exit "$code"; fi
-          # 0 ok, 10 transient defer (commit + resume), 20 hard stop (commit, do not chain)
+          # 0 ok/local budget (may chain), 10 upstream transient (next cron), 20 hard stop
           python3 - << 'PY' > "$RUNNER_TEMP/cp-report.env"
           import json, pathlib, os
           # re-read status written by the CLI
@@ -147,7 +115,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run pages-queued.yml --ref main || echo "::warning::could not dispatch Pages publication"
       - name: self-chain if work remains
-        if: steps.gate.outputs.go == '1' && steps.fill.outputs.code != '20'
+        if: steps.gate.outputs.go == '1' && steps.fill.outputs.code == '0'
         env:
           GH_TOKEN: ${{ github.token }}
           REMAINING: ${{ steps.fill.outputs.remaining }}
