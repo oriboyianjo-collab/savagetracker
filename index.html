@@ -1527,7 +1527,7 @@ html[dir=ltr] .ib-bg.ov-info .irr-pop-close{left:auto;right:8px}
 .ov-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:0 0 10px}.ov-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:9px 6px;text-align:center}.ov-l{font-size:.6rem;color:var(--muted);margin-bottom:3px}.ov-v{font-size:1.15rem;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}.ov-v.gr{color:var(--green)}
 .ov-hh{display:flex;justify-content:center;gap:12px;font-size:.8rem;font-weight:800;color:var(--text)}.ov-hh small{display:block;font-size:.53rem;color:var(--muted);font-weight:500;margin-top:1px}
 .ov-list{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:4px 10px 2px;margin:0 0 10px}.ov-lh{display:flex;justify-content:space-between;gap:8px;font-size:.6rem;color:var(--muted);padding:6px 2px 2px;border-bottom:1px solid var(--border)}.ov-lh b{font-weight:600}
-.ov-sec details[data-ov-sector]+details[data-ov-sector]{border-top:1px solid var(--border)}.ov-sec details[data-ov-sector]>summary{list-style:none;cursor:pointer}.ov-sec details[data-ov-sector]>summary::-webkit-details-marker{display:none}.ov-sec details[open][data-ov-sector]>summary .ov-nm{transform:rotate(180deg);transform-origin:center}.ov-sector-holdings{padding-inline-start:8px}.ov-sec .ov-uncl a{color:inherit}.ov-top-ten summary{cursor:pointer}.ov-top-ten summary b::before{content:"▸ ";color:var(--muted)}.ov-top-ten[open] summary b::before{content:"▾ "}.ov-top-ten .ov-uncl a{color:inherit}.ov-top-ten .ov-row{margin-inline:8px}
+.ov-sector-date{display:block;font-size:.52rem;color:var(--muted);white-space:nowrap;letter-spacing:-.015em}.ov-sec details[data-ov-sector]+details[data-ov-sector]{border-top:1px solid var(--border)}.ov-sec details[data-ov-sector]>summary{list-style:none;cursor:pointer}.ov-sec details[data-ov-sector]>summary::-webkit-details-marker{display:none}.ov-sec details[open][data-ov-sector]>summary .ov-nm{transform:rotate(180deg);transform-origin:center}.ov-sector-holdings{padding-inline-start:8px}.ov-sec .ov-uncl a{color:inherit}.ov-top-ten summary{cursor:pointer}.ov-top-ten summary b::before{content:"▸ ";color:var(--muted)}.ov-top-ten[open] summary b::before{content:"▾ "}.ov-top-ten .ov-uncl a{color:inherit}.ov-top-ten .ov-row{margin-inline:8px}
 button.ov-company-row{display:block;width:100%;text-align:start;background:none;border:0;color:inherit;font:inherit;margin:0;cursor:pointer;padding:7px 2px 5px;border-bottom:1px solid var(--border)}button.ov-company-row:focus-visible{outline:2px solid var(--primary-d);outline-offset:-2px;border-radius:5px}.ov-company-row .ov-nm{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--border)}
 .ov-about-dialog{width:min(420px, calc(100% - 30px));max-height:65dvh;padding:0;border:1px solid var(--border);border-radius:16px;background:var(--card);color:var(--text);box-shadow:0 18px 60px #0008;font:inherit;overflow:auto}.ov-about-dialog::backdrop{background:#050a13b8}.ov-about-head{display:flex;justify-content:space-between;gap:14px;padding:16px 17px 10px}.ov-about-head small{display:block;color:var(--muted);margin-bottom:5px}.ov-about-head h2{margin:0;font-size:1.12rem}.ov-about-close{align-self:flex-start;width:36px;height:36px;flex:none;border:1px solid var(--border);border-radius:50%;color:var(--text);background:transparent;font-size:1.25rem;cursor:pointer}.ov-about-copy{padding:4px 17px 18px}.ov-about-copy .about-txt{line-height:1.55}.ov-about-copy .about-src{margin-top:14px}
 .ov-row{padding:7px 2px 5px;border-bottom:1px solid var(--border)}.ov-row:last-of-type{border-bottom:0}.ov-r1{display:flex;align-items:center;gap:7px}
@@ -6222,6 +6222,8 @@ const OV_KEY = 'portfolioTracker.etfOv.v2';
 let ovUi = Object.assign({open:false, a:'', b:''}, loadJ(OV_KEY)||{});
 let ovPick = null, ovAll = false, ovTopOpen = false, ovBusy = {}, ovErr = {}, ovRefetch = {};
 let ovSecBook, ovSecFetch, ovSecOpen = new Set();
+let ovSectorIndex, ovSectorIndexFetch;
+const ovSectorFiles = new Map();
 const saveOvUi = ()=>{ try{ localStorage.setItem(OV_KEY, JSON.stringify({open:!!ovUi.open, a:ovUi.a, b:ovUi.b})); }catch(e){} };
 const ovSides = ()=>{ ovUi.a = String(ovUi.a||'').toUpperCase(); ovUi.b = String(ovUi.b||'').toUpperCase(); if(ovUi.b && ovUi.b===ovUi.a) ovUi.b = ''; };   // default entry: no fund picked on either side (Ori 2026-12-10)
 const OV_MAG = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>';
@@ -6237,7 +6239,7 @@ function ovSector(A, B){ const sa = A && A.sectors, sb = B && B.sectors; if(!sa 
   out.sort((x,y)=>y[4]-x[4]); return {rows:out, ov, noA:+A.noSector||0, noB:+B.noSector||0}; }
 const ovIsSecPair = (a,b) => (a==='HACK' && b==='BUG') || (a==='BUG' && b==='HACK');
 function ovSectorBooks(book, a, b){
-  if(book?.version!==1 || !ovIsSecPair(a,b)) return null;
+  if(book?.version!==1 || !a || !b || a===b) return null;
   const nums = r => Number(r[2]);
   const valid = d => d && /^\d{4}-\d{2}-\d{2}$/.test(d.asOf||'') && /^https:\/\/www\.sec\.gov\/Archives\/edgar\/data\/\d+\/\d{18}\/primary_doc\.xml$/.test(d.url||'') && Array.isArray(d.rows) && d.rows.length &&
     new Set(d.rows.map(r=>r?.[0])).size===d.rows.length && d.rows.every(r=>Array.isArray(r) && /^[A-Z0-9][A-Z0-9.-]{0,14}$/.test(r[0]) && r[1] && Number.isFinite(nums(r)) && nums(r)>0 && (Object.hasOwn(OV_SECT,r[3]) || r[3]==='unclassified'));
@@ -6256,15 +6258,52 @@ function ovSectorBooks(book, a, b){
 function ovLoadSectorBooks(){
   if(!ovSecFetch)ovSecFetch=fetchJSON('./holdings/overlap-sector-sec-pair.json',8000).then(j=>{ovSecBook=j;}).catch(()=>{ovSecBook=null;}).finally(()=>{if(ovUi.open)renderOv();});
 }
+// Separate publication lanes: provider summary percentages never become drilldown data.
+function ovSectorCatalogEntry(t, row){
+  if(!/^[A-Z][A-Z0-9.-]{0,14}$/.test(t) || t==='DRNZ' || !row || row.status!=='ready' || row.basis!=='sec-direct-equity') return null;
+  const calendar = /^\d{4}-\d{2}-\d{2}$/;
+  const stamp = Date.parse(row.asOf||'');
+  if(typeof row.asOf!=='string' || !calendar.test(row.asOf) || !Number.isFinite(stamp) || new Date(stamp).toISOString().slice(0,10)!==row.asOf || stamp>Date.now() || Date.now()-stamp>180*864e5) return null;
+  if(!/^\d{18}$/.test(row.accession||'') || !/^[a-z0-9.-]{1,50}$/.test(row.taxonomy||'')) return null;
+  return row;
+}
+function ovSectorCatalogSnapshot(t, listing, raw){
+  const meta=ovSectorCatalogEntry(t,listing);
+  if(!meta || raw?.version!==1 || raw.symbol!==t || raw.asOf!==meta.asOf || raw.basis!==meta.basis || raw.taxonomy!==meta.taxonomy || raw.full!==true || raw.weightBasis!=='net-assets') return null;
+  if(typeof raw.url!=='string' || !new RegExp('^https://www[.]sec[.]gov/Archives/edgar/data/[0-9]+/'+meta.accession+'/primary_doc[.]xml$').test(raw.url)) return null;
+  if(!Array.isArray(raw.rows) || raw.rows.length>10000 || raw.rows.length<1) return null;
+  if(!raw.rows.every(r=>Array.isArray(r) && (typeof r[2]==='number' || /^\d+(?:[.]\d+)?$/.test(String(r[2])))))return null;
+  const total=raw.rows.reduce((sum,r)=>sum+Number(r[2]),0);
+  if(!Number.isFinite(total) || !Number.isFinite(raw.reportedEquityPct) || total<90 || total>105 || Math.abs(total-raw.reportedEquityPct)>.25) return null;
+  return {asOf:raw.asOf,url:raw.url,rows:raw.rows};
+}
+function ovCatalogSectorBooks(a,b){
+  if(!a || !b || a===b || ovIsSecPair(a,b)) return null;
+  if(ovSectorIndex===undefined && !ovSectorIndexFetch){
+    ovSectorIndexFetch=fetchJSON('./holdings/sectors/index.json',5000).then(x=>{ovSectorIndex=x?.version===1 && x.funds && typeof x.funds==='object'?x.funds:null;}).catch(()=>{ovSectorIndex=null;}).finally(()=>{if(ovUi.open)renderOv();});
+  }
+  const A=ovSectorCatalogEntry(a,ovSectorIndex?.[a]), B=ovSectorCatalogEntry(b,ovSectorIndex?.[b]);
+  if(!A || !B || A.taxonomy!==B.taxonomy)return null;
+  for(const [sym,meta] of [[a,A],[b,B]]){
+    if(ovSectorFiles.has(sym))continue;
+    ovSectorFiles.set(sym,null);
+    fetchJSON('./holdings/sectors/'+encodeURIComponent(sym)+'.'+meta.accession+'.'+meta.taxonomy+'.json',5000).then(x=>{ovSectorFiles.set(sym,ovSectorCatalogSnapshot(sym,meta,x));}).catch(()=>{}).finally(()=>{if(ovUi.open)renderOv();});
+  }
+  const da=ovSectorFiles.get(a), db=ovSectorFiles.get(b);
+  if(!da || !db)return null;
+  const sectors=new Map(da.rows.map(r=>[r[0],r[3]]));
+  if(db.rows.some(r=>sectors.has(r[0]) && sectors.get(r[0])!==r[3]))return null;
+  return ovSectorBooks({version:1,funds:{[a]:da,[b]:db}},a,b);
+}
 function ovSecHolding(r){ const w = v=>v>0 ? v.toFixed(2)+'%' : '–';
   return `<div class="ov-row"><span class="ov-r1"><span class="ov-tk ltr">${esc(r[0])}</span><span class="ov-nm">${esc(r[1])}</span><span class="ov-wts ltr"><span>${w(r[2])}</span><span>${w(r[3])}</span></span></span></div>`;
 }
 function ovSecDatedPanel(S,a,b,dim){
-  const en=I18n.language==='en', bookTitle=I18n.p("ui-1627","חפיפה סקטוריאלית"), asOf=(t,d)=>`<a href="${esc(d.url)}" target="_blank" rel="noopener"><bdi dir="ltr">${esc(t)} · ${esc(d.asOf)}</bdi></a>`;
-  const note=en?'Dated SEC filings for this sector section only. The holdings above may use newer data. Cash and other non-stock positions are excluded.':'הסקטורים כאן מבוססים על דיווחי SEC לתאריכים שלהלן. האחזקות למעלה עשויות להיות עדכניות יותר. מזומן ופוזיציות שאינן מניות לא נכללים.';
+  const bookTitle=I18n.p("ui-1627","חפיפה סקטוריאלית");
+  const heading=(t,d)=>`<span>${esc(t)}<small class="ov-sector-date">${esc(d.asOf)}</small></span>`;
   const max=Math.max(1,...S.rows.map(r=>Math.max(r.head[2],r.head[3])));
   const row=({head:r,list})=>`<details data-ov-sector="${esc(r[0])}"${ovSecOpen.has(r[0])?' open':''}><summary class="ov-row"><span class="ov-r1"><span class="ov-tk">${esc(ovSectName(r[0]))}</span><span class="ov-nm" aria-hidden="true">⌄</span><span class="ov-wts ltr"><span>${r[2].toFixed(2)}%</span><span>${r[3].toFixed(2)}%</span></span></span>${r[4]>0?`<span class="ov-barline"><span style="width:${(r[4]/max*100).toFixed(0)}%"></span></span>`:''}</summary><div class="ov-sector-holdings">${list.map(ovSecHolding).join('')}</div></details>`;
-  return `<div class="ov-list ov-sec${dim}"><div class="ov-lh"><b>${bookTitle} · ${S.ov.toFixed(2)}%</b><span class="ltr ov-colh"><span>${esc(a)}</span><span>${esc(b)}</span></span></div><div class="ov-uncl">${esc(note)}<br>${asOf(a,S.da)} · ${asOf(b,S.db)} · <a href="https://disclosure2.edinet-fsa.go.jp/weee0020.aspx" target="_blank" rel="noopener">EDINET</a> (<a href="https://www.digital.go.jp/en/resources/open_data/public_data_license_v1.0" target="_blank" rel="noopener">PDL 1.0</a>) · <a href="https://github.com/zhuy9/security-master" target="_blank" rel="noopener">Security Master</a>${en?' · App sector mapping':' · שיוך סקטורים של האפליקציה'}</div>${S.rows.map(row).join('')}</div>`;
+  return `<div class="ov-list ov-sec${dim}"><div class="ov-lh"><b>${bookTitle} · ${S.ov.toFixed(2)}%</b><span class="ltr ov-colh">${heading(a,S.da)}${heading(b,S.db)}</span></div>${S.rows.map(row).join('')}</div>`;
 }
 const ovHave = t=>{ const d = etfData[t]; return !!(d && Array.isArray(d.rows) && d.rows.length); };
 const ovName = t=>{ const d = etfData[t], c = etfCust.find(x=>x.t===t); return (d && d.name) || (c && c.name) || ''; };
@@ -6329,9 +6368,16 @@ function renderOv(){ const head = $('etfPick'), body = $('etfTiles'); if(!head |
   const chips = `<div class="ov-pair">${chip('a',a)}${chip('b',b)}</div>`; let h = '';
   const searchH = ovPick ? `<div class="ov-search"><div class="ac"><input id="ovSearchIn" type="text" dir="ltr" inputmode="text" maxlength="10" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="${I18n.p("ui-1617","חיפוש קרן…")}" aria-label="${I18n.p("ui-1617","חיפוש קרן…")}"><div class="ac-list" id="ovSearchAc"></div></div></div>${a && b ? `<div class="ov-cap">${I18n.p("ui-1618","מוצג כעת: ")}<span class="ltr">${esc(a)} ${I18n.p("ui-1619","מול")} ${esc(b)}</span>${I18n.p("ui-1620"," · יתעדכן אחרי בחירת קרן")}</div>` : ''}` : '';
   const dim = ovPick ? ' ov-dim' : '';
+  const pilot=ovIsSecPair(a,b);
+  if(pilot && ovSecBook===undefined)ovLoadSectorBooks();
+  const dated=pilot ? ovSectorBooks(ovSecBook,a,b) : null;
+  const matched = dated || ovCatalogSectorBooks(a,b);
   if(!a || !b){ h += `<div class="wl-empty">${I18n.p("ui-1635","בחרו שתי קרנות כדי לראות את החפיפה ביניהן.")}</div>`; }
   else if(!ovHave(a) || !ovHave(b)){
-    h += `<div class="wl-empty">${(ovErr[a]||ovErr[b]) ? I18n.p("ui-0525","לא ניתן לטעון את הרכב הקרן כרגע – נסו שוב מאוחר יותר.") : I18n.p("ui-0526","טוען הרכב…")}</div>`;
+    const failed=ovErr[a]||ovErr[b], en=I18n.language==='en';
+    const holdingStatus=matched ? (failed ? (en?'Current company holdings are unavailable.':'האחזקות העדכניות לפי חברה אינן זמינות.') : (en?'Loading current company holdings…':'טוען אחזקות עדכניות לפי חברה…')) : (failed ? I18n.p("ui-0525","לא ניתן לטעון את הרכב הקרן כרגע – נסו שוב מאוחר יותר.") : I18n.p("ui-0526","טוען הרכב…"));
+    h += `<div class="wl-empty">${esc(holdingStatus)}</div>`;
+    if(matched)h+=ovSecDatedPanel(matched,a,b,dim);
   } else {
     const A = etfData[a], B = etfData[b], R = ovCalc(A.rows, B.rows), rows = R.rows;
     const mx = rows.length ? Math.max(...rows.map(r=>Math.max(r[2],r[3])), 1) : 1, shown = ovAll ? rows : rows.slice(0,8);
@@ -6341,12 +6387,11 @@ function renderOv(){ const head = $('etfPick'), body = $('etfTiles'); if(!head |
     h += `<div class="ov-list${dim}"><div class="ov-lh">${foldTitle}<span class="ltr ov-colh"><span>${esc(a)}</span><span>${esc(b)}</span></span></div><div id="ovSharedRows">`
       + (rows.length ? shown.map(r=>ovRow(r, mx)).join('') : `<div class="ov-uncl">${I18n.p("ui-1633","אין חברות משותפות לשתי הקרנות.")}</div>`)
       + `</div>` + (canFold ? `<button type="button" class="ov-more" data-ovmore aria-expanded="${ovAll}" aria-controls="ovSharedRows">${ovAll ? I18n.p("ui-1642","הצג פחות") : I18n.p("ui-1625","ועוד N משותפות נוספות").replace('N', rows.length-8)}</button>` : '') + `</div>`;
-    const pilot=ovIsSecPair(a,b), dated=pilot ? ovSectorBooks(ovSecBook,a,b) : null;
     const S = pilot ? null : ovSector(A, B);
-    if(pilot && dated) h+=ovSecDatedPanel(dated,a,b,dim);
+    if(matched) h+=ovSecDatedPanel(matched,a,b,dim);
     else if(pilot){ if(ovSecBook===undefined)ovLoadSectorBooks();
       const pending=ovSecBook===undefined, en=I18n.language==='en';
-      const text=pending ? (en?'Loading SEC sector holdings…':'טוען אחזקות לפי סקטור מדיווחי SEC…') : (en?'SEC sector holdings unavailable.':'אחזקות לפי סקטור מדיווחי SEC אינן זמינות.');
+      const text=pending ? (en?'Loading sector holdings…':'טוען אחזקות לפי סקטור…') : (en?'Sector holdings unavailable.':'אחזקות לפי סקטור אינן זמינות.');
       h+=`<div class="ov-list ov-sec${dim}"><div class="ov-lh"><b>${I18n.p("ui-1627","חפיפה סקטוריאלית")}</b></div><div class="ov-uncl">${esc(text)}</div></div>`; }
     else if(!S) h += `<div class="ov-list ov-sec${dim}"><div class="ov-lh"><b>${I18n.p("ui-1627","חפיפה סקטוריאלית")}</b></div><div class="ov-uncl">${I18n.p("ui-1628","אין נתוני סקטורים לאחת הקרנות.")}</div></div>`;
     else { const smx = S.rows.length ? Math.max(...S.rows.map(r=>Math.max(r[2],r[3])), 1) : 1;

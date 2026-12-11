@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "symbol": "SMH",
+  "basis": "sec-direct-equity",
+  "asOf": "2026-09-30",
+  "url": "https://www.sec.gov/Archives/edgar/data/1137360/000141036826116439/primary_doc.xml",
+  "taxonomy": "sec-figi-sm-v1",
+  "full": true,
+  "weightBasis": "net-assets",
+  "reportedEquityPct": 99.941364941959,
+  "rows": [
+    [
+      "NVDA",
+      "NVIDIA Corp",
+      "19.36517138",
+      "technology"
+    ],
+    [
+      "TSM",
+      "Taiwan Semiconductor Manufacturing Co Ltd",
+      "9.24297664",
+      "technology"
+    ],
+    [
+      "AMD",
+      "Advanced Micro Devices Inc",
+      "5.56641013",
+      "technology"
+    ],
+    [
+      "AVGO",
+      "Broadcom Inc",
+      "5.19576573",
+      "technology"
+    ],
+    [
+      "MU",
+      "Micron Technology Inc",
+      "4.91372354",
+      "technology"
+    ],
+    [
+      "INTC",
+      "Intel Corp",
+      "4.81806157",
+      "technology"
+    ],
+    [
+      "AMAT",
+      "Applied Materials Inc",
+      "4.64363320",
+      "technology"
+    ],
+    [
+      "TXN",
+      "Texas Instruments Inc",
+      "4.55851927",
+      "technology"
+    ],
+    [
+      "KLAC",
+      "KLA Corp",
+      "4.53721516",
+      "technology"
+    ],
+    [
+      "ASML",
+      "ASML Holding NV",
+      "4.46997855",
+      "industrials"
+    ],
+    [
+      "MRVL",
+      "Marvell Technology Inc",
+      "4.46964840",
+      "technology"
+    ],
+    [
+      "LRCX",
+      "Lam Research Corp",
+      "4.42822633",
+      "industrials"
+    ],
+    [
+      "SKHY",
+      "SK hynix Inc",
+      "4.39579620",
+      "technology"
+    ],
+    [
+      "ADI",
+      "Analog Devices Inc",
+      "4.04993449",
+      "technology"
+    ],
+    [
+      "QCOM",
+      "QUALCOMM Inc",
+      "3.71937442",
+      "technology"
+    ],
+    [
+      "CDNS",
+      "Cadence Design Systems Inc",
+      "1.91573804",
+      "technology"
+    ],
+    [
+      "SNPS",
+      "Synopsys Inc",
+      "1.77769554",
+      "technology"
+    ],
+    [
+      "TER",
+      "Teradyne Inc",
+      "1.25529480",
+      "technology"
+    ],
+    [
+      "MPWR",
+      "Monolithic Power Systems Inc",
+      "1.18820449",
+      "technology"
+    ],
+    [
+      "ARM",
+      "ARM Holdings PLC",
+      "1.12648231",
+      "technology"
+    ],
+    [
+      "ALAB",
+      "Astera Labs Inc",
+      "1.12435891",
+      "technology"
+    ],
+    [
+      "NXPI",
+      "NXP Semiconductors NV",
+      "1.01386761",
+      "technology"
+    ],
+    [
+      "STM",
+      "STMicroelectronics NV",
+      "0.91062139",
+      "technology"
+    ],
+    [
+      "MCHP",
+      "Microchip Technology Inc",
+      "0.77985663",
+      "technology"
+    ],
+    [
+      "ON",
+      "ON Semiconductor Corp",
+      "0.47481020",
+      "technology"
+    ]
+  ]
+}

@@ -1,0 +1,2105 @@
+{
+  "version": 1,
+  "funds": {
+    "ABFL": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000119312526399487",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "ABOT": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000119312526399483",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "ACGO": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000141036826101352",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "ACLC": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000119312526438924",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "ACSI": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000200032426006351",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "ACTS": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000089418926030394",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "ACVF": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000100472626009289",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "ADPV": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000119312526404153",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "AFGR": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000094040026040944",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "AFLG": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000094040026040916",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "AGIQ": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000200032426005865",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "AGRW": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000141036826097424",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "AIEQ": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000119312526480016",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "AIFD": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000100371526003510",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "AIPI": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000100472626010552",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "AIRR": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026046098",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "AIUP": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000200032426006357",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "AIX": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000119312526481789",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "ALRG": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000141036826097414",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "ALTL": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000089418926029025",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "AMOM": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000091047226015171",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "ANGU": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000204825126010740",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "ASLV": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000141036826097436",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "AVLV": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000119312526439345",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "AVMV": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000119312526439347",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "BAFE": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000204825126010758",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "BASG": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000204825126010759",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "BASV": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000204825126010757",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "BBH": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000141036826116432",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "BBLU": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000159290026005116",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "BBUS": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000207169126023533",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "BCFN": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000141036826123423",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "BCSM": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000141036826123427",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "BCUS": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000091047226016528",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "BDIV": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000119312526407061",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "BESF": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000159290026004831",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "BGDV": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000119312526479709",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "BGIG": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000119312526479708",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "BGUS": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026047096",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "BIBL": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000091047226016578",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "BIGY": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000200032426004954",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "BKDV": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000094040026038308",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "BKLC": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000094040026038310",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "BMVP": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000120946626001324",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "BRCE": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000141036826108170",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "BREW": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000207826526000856",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "BRIF": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000089418926030395",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "BROL": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000141036826123426",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "BUIL": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000119312526480328",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "BUL": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000089418926029017",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "BUSA": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026049350",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "BUYB": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000207169126025237",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "BUZZ": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000141036826116420",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "CARK": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000204825126008078",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "CBSE": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000193615726000480",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "CCOR": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000119312526394049",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "CDC": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000100472626012496",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "CDEI": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000207169126027963",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "CDL": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000100472626012505",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "CEPI": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000119312526398890",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "CFA": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000100472626012489",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "CFO": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000100472626012491",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "CHPY": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000200032426004976",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "CNAV": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000100472626012206",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "COWG": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000089418926028995",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "COWS": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000119312526480010",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "COWZ": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000089418926029012",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "CPAI": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000091047226017597",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "CSB": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000100472626012515",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "CSD": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000120946626001316",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "CSMD": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000119312526406375",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "CTEF": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000159290026004845",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "CVRD": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000119312526471589",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "CWS": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026046237",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "DDIV": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026046079",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "DEMZ": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000204825126010338",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "DESK": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000141036826125175",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "DEUS": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000094040026041128",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "DFVX": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000100472626009185",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "DGRW": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026048688",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "DIA": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000141036826095867",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "DIVE": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000200032426005877",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "DIVL": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000119312526471588",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "DIVN": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000119312526440936",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "DIVY": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000200032426005880",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "DJD": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000120946626001300",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "DRES": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000141036826110042",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "DRLL": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000159290026005142",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "DSPY": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000119312526441395",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "DSTL": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000119312526477720",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "DUHP": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000100472626009181",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "DUNK": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000200032426005883",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "DURA": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000141036826116416",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "DUTY": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000200032426006505",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "DVAL": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026047343",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "DVLU": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026046088",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "DVND": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000119312526478439",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "DVOL": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026046076",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "EDOW": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026046842",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "EGGS": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000200032426005789",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "EGGY": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000200032426005792",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "ELCV": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000100472626009416",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "EMOT": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026046427",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "EPMB": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000141036826099272",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "EPMV": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000141036826099266",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "EPS": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026048695",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "EQAL": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000137887226001866",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "EQIN": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000141036826100625",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "EQL": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000104916926002763",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "EQRR": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000207169126025323",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "EQWL": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000120946626001308",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "ESG": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000207169126023460",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "ESLG": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000100472626009412",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "ESLV": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000100472626009415",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "ESN": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000091047226016339",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "ESUM": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000100472626009410",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FBT": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026046845",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FBUF": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000003540226006150",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FCFY": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026046830",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FCG": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026046824",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FCPI": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000003540226006284",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FCTE": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000100472626011264",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FCTR": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026046843",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FCUS": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000200032426005823",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FDLO": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000003540226006178",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FDLS": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000091047226016573",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FDMO": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000003540226006203",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FDN": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026046849",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FDND": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000094040026038383",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FDV": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000184999826000216",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FELG": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000003540226007482",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FELV": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000003540226007512",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FEMV": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000003540226007546",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FEUS": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000207169126023458",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FEX": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000094040026037836",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FFF": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000089418926030456",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FFOX": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000119312526472599",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FGSI": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000094040026038377",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FITZ": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000200032426006420",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FIW": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026046868",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FIZY": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000200032426006422",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FLCC": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000184999826000268",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FLCG": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000184999826000269",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FLCV": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000184999826000270",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FLQL": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026047327",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FLQM": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026047345",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FLRG": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000003540226006303",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FLV": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000119312526438922",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FMAG": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000003540226006180",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FMAT": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000141036826097235",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FPX": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026046833",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FQAL": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000003540226006204",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FSCS": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026046082",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FSGS": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026046095",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FTA": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000094040026037848",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FTC": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000094040026037842",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FTCE": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026046416",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FTCS": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026046851",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FTDS": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026046826",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FTG": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000091047226018449",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FTGS": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026046846",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FTHI": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026046853",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FTIF": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026046852",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FTQI": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026046859",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FTXG": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026046084",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FTXH": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026046077",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FTXL": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026046090",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FTXN": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026046081",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FTXR": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026046102",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FVAL": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000003540226006312",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FXD": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000094040026037830",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FXG": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000094040026037833",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FXH": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000094040026037829",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FXL": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000094040026037860",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FXN": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000094040026037831",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FXO": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000094040026037845",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FXR": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000094040026037858",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FXU": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000094040026037857",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FXZ": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000094040026037850",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "FYEE": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000003540226006306",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "GDIV": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000141036826099258",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "GEEQ": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000094040026041788",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "GENZ": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000141036826116447",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "GFLW": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000100472626012490",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "GGRW": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026049213",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "GGUS": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000094040026041474",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "GK": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026046222",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "GLRY": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000091047226016579",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "GPIQ": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026046972",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "GPTY": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000200032426005040",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "GQGU": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000204825126010378",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "GRNI": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000200032426005374",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "GRNJ": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000200032426005377",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "GRNY": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000200032426005380",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "GROZ": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000091047226016479",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "GRPM": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000120946626001323",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "GSEW": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000094040026041497",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "GSGO": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000094040026041484",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "GSLC": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000094040026041553",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "GSPY": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000200032426006366",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "GSUS": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000094040026041499",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "GTOP": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000094040026041481",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "GUSE": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000094040026041489",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "GVIP": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000094040026041501",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "GVLE": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000094040026041494",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "GVUS": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000094040026041478",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "HBTA": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000119312526440938",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "HDUS": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000141036826101346",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "HELO": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000207169126023551",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "HEMI": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000141036826101362",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "HEQQ": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000207169126023569",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "HFGO": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000141036826101390",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "HGRO": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000119312526398954",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "HIDV": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000141036826108311",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "HLAL": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000119312526427557",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "HQGO": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000141036826101353",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "HUSV": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000094040026037839",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "HVAC": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026046250",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "HWMV": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000089418926031615",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "HYP": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000100472626011262",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "INFO": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000141036826099261",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "INVN": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026047235",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "IPO": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000141036826120331",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "IQSM": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000094040026038573",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "IQSU": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000094040026038560",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "IUS": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000165720126000787",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "IVES": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000094040026038152",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "IVV": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000207169126029094",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "IWF": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000100472626011067",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "IWFG": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000094040026038579",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "IWLG": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000094040026038564",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "IYRI": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000089418926030668",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "JAVA": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000207169126029221",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "JDVL": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000147848226000405",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "JGRO": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000207169126029248",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "JGRW": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000119312526423508",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "JHAC": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000147848226000403",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "JHDV": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000147848226000415",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "JMID": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000207169126023372",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "JOET": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000094040026038966",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "JOYT": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000207169126023528",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "JPEF": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000207169126029241",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "JPRE": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000207169126025376",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "JPSV": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000207169126029268",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "JTEK": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000207169126029250",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "JUDO": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000207169126023365",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "JUSA": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000207169126029208",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "JUST": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000094040026041480",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "JXX": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000207169126023362",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "KBWB": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000137887226001970",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "KBWP": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000137887226001853",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "KBWY": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000137887226001869",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "KDVD": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026049211",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "KMID": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000094040026039065",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "KNG": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000094040026038371",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "KNGZ": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026046086",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "KONG": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000100472626011267",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "KVLE": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000204825126010355",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "KWIN": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000204825126010360",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "LCAP": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000141036826119851",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "LCDS": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000207169126029211",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "LCF": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000119312526478454",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "LCLG": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000119312526406568",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "LCOW": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000089418926029002",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "LDRX": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000119312526438402",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "LGDS": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000207169126029267",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "LGDX": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000200032426005383",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "LGRO": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000104916926002769",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "LRGE": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000094040026046509",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "LRGG": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000207169126026613",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "LRNZ": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000193615726000557",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "LSGR": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000141036826126466",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "LSVD": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000204825126008374",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "LVDS": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000207169126029234",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "LYLD": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000089418926026614",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "MCOW": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000089418926029054",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "MDPL": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000091047226016383",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "MEDI": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000141036826099302",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "MEME": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000089418926031403",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "MFIG": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000119312526438391",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "MFMO": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000119312526438393",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "MFSV": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000141036826108152",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "MFVL": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000119312526438396",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "MGC": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000005284826001193",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "MGK": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000005284826001282",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "NELS": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-06-30",
+      "accession": "000100472626007580",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "QQQ": {
+      "asOf": "2026-09-30",
+      "basis": "sec-direct-equity",
+      "taxonomy": "sec-figi-sm-v1",
+      "status": "ready",
+      "accession": "000106783926000035"
+    },
+    "QQQM": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-08-31",
+      "accession": "000137887226001969",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "SMH": {
+      "asOf": "2026-09-30",
+      "basis": "sec-direct-equity",
+      "taxonomy": "sec-figi-sm-v1",
+      "status": "ready",
+      "accession": "000141036826116439"
+    },
+    "SOVF": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-07-31",
+      "accession": "000193615726000487",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "SPY": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000141036826123764",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "TSIC": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000119312526476024",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "TSNF": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000119312526476026",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "TSRS": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000119312526476023",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "TSSD": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000119312526476025",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "USMD": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000200032426006467",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "VOO": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000003640526000657",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "VTV": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000003640526000660",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "VUG": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-09-30",
+      "accession": "000003640526000654",
+      "taxonomy": "sec-figi-sm-v1"
+    },
+    "XLK": {
+      "status": "ready",
+      "basis": "sec-direct-equity",
+      "asOf": "2026-06-30",
+      "accession": "000141036826089672",
+      "taxonomy": "sec-figi-sm-v1"
+    }
+  }
+}

@@ -1,0 +1,619 @@
+{
+  "version": 1,
+  "symbol": "QQQ",
+  "basis": "sec-direct-equity",
+  "asOf": "2026-09-30",
+  "url": "https://www.sec.gov/Archives/edgar/data/1067839/000106783926000035/primary_doc.xml",
+  "taxonomy": "sec-figi-sm-v1",
+  "full": true,
+  "weightBasis": "net-assets",
+  "reportedEquityPct": 99.848153716272,
+  "rows": [
+    [
+      "NVDA",
+      "NVIDIA Corp.",
+      "8.34625072",
+      "technology"
+    ],
+    [
+      "AAPL",
+      "Apple Inc.",
+      "7.36997749",
+      "technology"
+    ],
+    [
+      "MSFT",
+      "Microsoft Corp.",
+      "5.77533489",
+      "technology"
+    ],
+    [
+      "MU",
+      "Micron Technology, Inc.",
+      "5.03584185",
+      "technology"
+    ],
+    [
+      "AMD",
+      "Advanced Micro Devices, Inc.",
+      "4.18081194",
+      "technology"
+    ],
+    [
+      "AMZN",
+      "Amazon.com, Inc.",
+      "4.07521369",
+      "consumer_discretionary"
+    ],
+    [
+      "META",
+      "Meta Platforms, Inc.",
+      "3.26995363",
+      "communication_services"
+    ],
+    [
+      "GOOGL",
+      "Alphabet Inc.",
+      "3.06172509",
+      "communication_services"
+    ],
+    [
+      "GOOG",
+      "Alphabet Inc.",
+      "2.85580143",
+      "communication_services"
+    ],
+    [
+      "TSLA",
+      "Tesla, Inc.",
+      "2.82645656",
+      "consumer_discretionary"
+    ],
+    [
+      "SPCX",
+      "Space Exploration Technologies Corp.",
+      "2.70926540",
+      "communication_services"
+    ],
+    [
+      "INTC",
+      "Intel Corp.",
+      "2.64472414",
+      "technology"
+    ],
+    [
+      "AVGO",
+      "Broadcom Inc.",
+      "2.53363858",
+      "technology"
+    ],
+    [
+      "WMT",
+      "Walmart Inc.",
+      "2.11573300",
+      "consumer_staples"
+    ],
+    [
+      "PLTR",
+      "Palantir Technologies Inc.",
+      "1.80158251",
+      "technology"
+    ],
+    [
+      "CSCO",
+      "Cisco Systems, Inc.",
+      "1.77591238",
+      "technology"
+    ],
+    [
+      "LRCX",
+      "Lam Research Corp.",
+      "1.72087903",
+      "industrials"
+    ],
+    [
+      "AMAT",
+      "Applied Materials, Inc.",
+      "1.69894590",
+      "technology"
+    ],
+    [
+      "COST",
+      "Costco Wholesale Corp.",
+      "1.69010561",
+      "consumer_staples"
+    ],
+    [
+      "PANW",
+      "Palo Alto Networks, Inc.",
+      "1.35557073",
+      "technology"
+    ],
+    [
+      "NFLX",
+      "Netflix, Inc.",
+      "1.21289282",
+      "consumer_discretionary"
+    ],
+    [
+      "CRWD",
+      "CrowdStrike Holdings, Inc.",
+      "1.13485734",
+      "technology"
+    ],
+    [
+      "TXN",
+      "Texas Instruments Inc.",
+      "1.07083075",
+      "technology"
+    ],
+    [
+      "SNDK",
+      "Sandisk Corp.",
+      "1.06649296",
+      "technology"
+    ],
+    [
+      "KLAC",
+      "KLA Corp.",
+      "1.06619869",
+      "technology"
+    ],
+    [
+      "MRVL",
+      "Marvell Technology, Inc.",
+      "0.96991742",
+      "technology"
+    ],
+    [
+      "AMGN",
+      "Amgen Inc.",
+      "0.95398865",
+      "health_care"
+    ],
+    [
+      "LIN",
+      "Linde PLC",
+      "0.91599357",
+      "materials"
+    ],
+    [
+      "STX",
+      "Seagate Technology Holdings PLC",
+      "0.87512680",
+      "technology"
+    ],
+    [
+      "QCOM",
+      "QUALCOMM Inc.",
+      "0.80915658",
+      "technology"
+    ],
+    [
+      "ADI",
+      "Analog Devices, Inc.",
+      "0.80474480",
+      "technology"
+    ],
+    [
+      "GILD",
+      "Gilead Sciences, Inc.",
+      "0.77370019",
+      "health_care"
+    ],
+    [
+      "SHOP",
+      "Shopify Inc.",
+      "0.75032089",
+      "technology"
+    ],
+    [
+      "TMUS",
+      "T-Mobile US, Inc.",
+      "0.73232251",
+      "communication_services"
+    ],
+    [
+      "PEP",
+      "PepsiCo, Inc.",
+      "0.72406439",
+      "consumer_staples"
+    ],
+    [
+      "ASML",
+      "ASML Holding N.V.",
+      "0.71306008",
+      "industrials"
+    ],
+    [
+      "WDC",
+      "Western Digital Corp.",
+      "0.68593443",
+      "technology"
+    ],
+    [
+      "ISRG",
+      "Intuitive Surgical, Inc.",
+      "0.60138146",
+      "health_care"
+    ],
+    [
+      "VRTX",
+      "Vertex Pharmaceuticals Inc.",
+      "0.55473379",
+      "health_care"
+    ],
+    [
+      "FTNT",
+      "Fortinet, Inc.",
+      "0.54907383",
+      "technology"
+    ],
+    [
+      "ARM",
+      "ARM Holdings PLC",
+      "0.52883673",
+      "technology"
+    ],
+    [
+      "BKNG",
+      "Booking Holdings Inc.",
+      "0.51243682",
+      "consumer_discretionary"
+    ],
+    [
+      "SBUX",
+      "Starbucks Corp.",
+      "0.44841710",
+      "consumer_discretionary"
+    ],
+    [
+      "ADP",
+      "Automatic Data Processing, Inc.",
+      "0.42917246",
+      "technology"
+    ],
+    [
+      "ADBE",
+      "Adobe Inc.",
+      "0.39927385",
+      "technology"
+    ],
+    [
+      "MAR",
+      "Marriott International, Inc.",
+      "0.38827094",
+      "consumer_discretionary"
+    ],
+    [
+      "DDOG",
+      "Datadog, Inc.",
+      "0.38394045",
+      "technology"
+    ],
+    [
+      "CDNS",
+      "Cadence Design Systems, Inc.",
+      "0.38066298",
+      "technology"
+    ],
+    [
+      "CEG",
+      "Constellation Energy Corp.",
+      "0.37677911",
+      "utilities"
+    ],
+    [
+      "APP",
+      "AppLovin Corp.",
+      "0.37015049",
+      "communication_services"
+    ],
+    [
+      "MELI",
+      "MercadoLibre, Inc.",
+      "0.36683238",
+      "financials"
+    ],
+    [
+      "LITE",
+      "Lumentum Holdings Inc.",
+      "0.36472444",
+      "industrials"
+    ],
+    [
+      "CSX",
+      "CSX Corp.",
+      "0.36068879",
+      "industrials"
+    ],
+    [
+      "SNPS",
+      "Synopsys, Inc.",
+      "0.34893574",
+      "technology"
+    ],
+    [
+      "MNST",
+      "Monster Beverage Corp.",
+      "0.34080668",
+      "consumer_staples"
+    ],
+    [
+      "CTAS",
+      "Cintas Corp.",
+      "0.32677615",
+      "consumer_discretionary"
+    ],
+    [
+      "WBD",
+      "Warner Bros. Discovery, Inc.",
+      "0.32530434",
+      "unclassified"
+    ],
+    [
+      "CMCSA",
+      "Comcast Corp.",
+      "0.32240114",
+      "communication_services"
+    ],
+    [
+      "REGN",
+      "Regeneron Pharmaceuticals, Inc.",
+      "0.32105633",
+      "health_care"
+    ],
+    [
+      "INTU",
+      "Intuit Inc.",
+      "0.31571692",
+      "technology"
+    ],
+    [
+      "DASH",
+      "DoorDash, Inc.",
+      "0.31433827",
+      "financials"
+    ],
+    [
+      "ROST",
+      "Ross Stores, Inc.",
+      "0.31343544",
+      "consumer_discretionary"
+    ],
+    [
+      "MDLZ",
+      "Mondelez International, Inc.",
+      "0.30893546",
+      "consumer_staples"
+    ],
+    [
+      "ORLY",
+      "O'Reilly Automotive, Inc.",
+      "0.28924675",
+      "consumer_discretionary"
+    ],
+    [
+      "ABNB",
+      "Airbnb, Inc.",
+      "0.28214600",
+      "consumer_discretionary"
+    ],
+    [
+      "HON",
+      "Honeywell International Inc.",
+      "0.27988008",
+      "industrials"
+    ],
+    [
+      "MPWR",
+      "Monolithic Power Systems, Inc.",
+      "0.27717043",
+      "technology"
+    ],
+    [
+      "AEP",
+      "American Electric Power Co., Inc.",
+      "0.27038431",
+      "utilities"
+    ],
+    [
+      "TER",
+      "Teradyne, Inc.",
+      "0.26240142",
+      "technology"
+    ],
+    [
+      "ALAB",
+      "Astera Labs, Inc.",
+      "0.25854067",
+      "technology"
+    ],
+    [
+      "NXPI",
+      "NXP Semiconductors N.V.",
+      "0.25075571",
+      "technology"
+    ],
+    [
+      "PCAR",
+      "PACCAR Inc.",
+      "0.24197575",
+      "consumer_discretionary"
+    ],
+    [
+      "FAST",
+      "Fastenal Co.",
+      "0.23794486",
+      "consumer_discretionary"
+    ],
+    [
+      "NBIS",
+      "Nebius Group N.V.",
+      "0.23541665",
+      "communication_services"
+    ],
+    [
+      "MSTR",
+      "Strategy Inc.",
+      "0.23366726",
+      "financials"
+    ],
+    [
+      "BKR",
+      "Baker Hughes Co.",
+      "0.22815653",
+      "industrials"
+    ],
+    [
+      "PDD",
+      "PDD Holdings Inc.",
+      "0.21793692",
+      "financials"
+    ],
+    [
+      "FANG",
+      "Diamondback Energy, Inc.",
+      "0.21548106",
+      "energy"
+    ],
+    [
+      "HONA",
+      "Honeywell Aerospace Inc.",
+      "0.20555051",
+      "industrials"
+    ],
+    [
+      "PYPL",
+      "PayPal Holdings, Inc.",
+      "0.18806583",
+      "financials"
+    ],
+    [
+      "CCEP",
+      "Coca-Cola Europacific Partners PLC",
+      "0.18517941",
+      "consumer_staples"
+    ],
+    [
+      "XEL",
+      "Xcel Energy Inc.",
+      "0.18424514",
+      "utilities"
+    ],
+    [
+      "ADSK",
+      "Autodesk, Inc.",
+      "0.18280641",
+      "technology"
+    ],
+    [
+      "MCHP",
+      "Microchip Technology Inc.",
+      "0.17673365",
+      "technology"
+    ],
+    [
+      "EXC",
+      "Exelon Corp.",
+      "0.17453058",
+      "utilities"
+    ],
+    [
+      "RKLB",
+      "Rocket Lab Corp.",
+      "0.17451971",
+      "consumer_discretionary"
+    ],
+    [
+      "KDP",
+      "Keurig Dr Pepper Inc.",
+      "0.17279079",
+      "consumer_staples"
+    ],
+    [
+      "IDXX",
+      "IDEXX Laboratories, Inc.",
+      "0.17217044",
+      "health_care"
+    ],
+    [
+      "CRWV",
+      "CoreWeave, Inc.",
+      "0.16730584",
+      "technology"
+    ],
+    [
+      "FER",
+      "Ferrovial N.V.",
+      "0.16518024",
+      "industrials"
+    ],
+    [
+      "TTWO",
+      "Take-Two Interactive Software, Inc.",
+      "0.16237264",
+      "technology"
+    ],
+    [
+      "WDAY",
+      "Workday, Inc.",
+      "0.15622808",
+      "technology"
+    ],
+    [
+      "TRI",
+      "Thomson Reuters Corp.",
+      "0.15348353",
+      "communication_services"
+    ],
+    [
+      "ODFL",
+      "Old Dominion Freight Line, Inc.",
+      "0.15085869",
+      "industrials"
+    ],
+    [
+      "PAYX",
+      "Paychex, Inc.",
+      "0.14662179",
+      "industrials"
+    ],
+    [
+      "ROP",
+      "Roper Technologies, Inc.",
+      "0.14462427",
+      "industrials"
+    ],
+    [
+      "AXON",
+      "Axon Enterprise, Inc.",
+      "0.14365313",
+      "materials"
+    ],
+    [
+      "ALNY",
+      "Alnylam Pharmaceuticals, Inc.",
+      "0.13817323",
+      "health_care"
+    ],
+    [
+      "DXCM",
+      "DexCom, Inc.",
+      "0.13627581",
+      "health_care"
+    ],
+    [
+      "GEHC",
+      "GE HealthCare Technologies Inc.",
+      "0.12357132",
+      "health_care"
+    ],
+    [
+      "CPRT",
+      "Copart, Inc.",
+      "0.10569873",
+      "consumer_discretionary"
+    ]
+  ]
+}
