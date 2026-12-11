@@ -6159,10 +6159,17 @@ function renderFundList(){
     </div>` : ''}
   </div>`;
 }
-// v357: cap each stage at 10 visible rows, the rest scroll; measured step so the 11th row peeks below the cut.
+// Show seven complete Laggards rows before scrolling; Leaders keeps its existing cap.
 function flCapScroll(root){
   root.querySelectorAll('.fl-scroll').forEach(sc=>{
     const rows = [...sc.children];
+    if(sc.closest('.fl-stage.dn')){
+      if(rows.length > 7){
+        const bottom = rows[6].getBoundingClientRect().bottom;
+        sc.style.maxHeight = Math.ceil(bottom - sc.getBoundingClientRect().top + sc.scrollTop) + 'px';
+      } else sc.style.maxHeight = '';
+      return;
+    }
     if(rows.length > 10){
       const step = rows.length > 1 ? rows[1].offsetTop - rows[0].offsetTop : rows[0].offsetHeight;
       sc.style.maxHeight = Math.round(step*10 + step*0.55) + 'px';
@@ -6183,7 +6190,7 @@ function drawEtfSel(){ const el = $('etfPick'); if(!el) return; if(ovUi.open){ r
   const rowsH = []; if(bub) for(let i = 0; i < ord.length; i += perRow) rowsH.push(`<div class="ft-row">${ord.slice(i, i+perRow).map(btile).join('')}</div>`);
   const cfg = !etfEditOpen ? '' : `<div class="ft-cfg"><div class="viewtgl3" role="group" aria-label="${I18n.p("ui-1538","סוג התצוגה")}"><button type="button" data-mapt="bub" class="${mode==='bub'?'on':''}" aria-pressed="${mode==='bub'}">${I18n.p("ui-1533","בועות")}</button><button type="button" data-mapt="heat" class="${mode==='heat'?'on':''}" aria-pressed="${mode==='heat'}">${I18n.p("ui-0512","מפת חום")}</button><button type="button" data-mapt="list" class="${list?'on':''}" aria-pressed="${list}">${I18n.p("ui-1532","רשימה")}</button></div><div class="fl-cfg-row"><span class="fl-cfg-note">${I18n.p("ui-1534","הבחירה נשמרת במכשיר")}</span><button type="button" class="btn btn-light btn-sm" data-ereset>${I18n.p("ui-0510","↺ איפוס לברירת מחדל")}</button></div>${bub ? `${I18n.p("ui-0507","<span class=\"ft-rp\"><small>עיגולים בשורה</small><span class=\"viewtgl\" role=\"group\" aria-label=\"מספר עיגולים בשורה\">")}${[2,3,4,5,6].map(n=>`<button type="button" data-rows="${n}" class="${n===perRow?'on':''}" aria-pressed="${n===perRow}">${n}</button>`).join('')}</span></span>` : ''}</div>`;
   const mapTitle = list ? `<b>${I18n.p("ui-1535","רשימה · קרנות")}</b>` : `<b>${bub ? I18n.p("ui-0511","מפת עיגולים") : I18n.p("ui-0512","מפת חום")}${I18n.p("ui-0516"," · הקרנות</b>")}`;
-  const mapInfo = list ? ib(I18n.p("ui-1537","כל הקרנות בטבלאות המובילות והלאגארדס – עד 10 ניירות בכל טבלה, והשאר בגלילה"), I18n.p("ui-1536","איך מסודרת רשימת הקרנות")) : ib(bub ? I18n.p("ui-0513","ממוין מהעולה ביותר ליורד ביותר · גודל הבועה = עוצמת השינוי היומי · צבע = כיוון") : I18n.p("ui-0514","ממוין מהעולה ביותר ליורד ביותר · צבע = שינוי יומי"), I18n.p("ui-0515","איך ממופה מפת הקרנות"));
+  const mapInfo = list ? ib(I18n.p("ui-1537","כל הקרנות בטבלאות המובילות והלאגארדס. עד 10 מובילות ועד 7 לאגארדס מוצגות לפני גלילה."), I18n.p("ui-1536","איך מסודרת רשימת הקרנות")) : ib(bub ? I18n.p("ui-0513","ממוין מהעולה ביותר ליורד ביותר · גודל הבועה = עוצמת השינוי היומי · צבע = כיוון") : I18n.p("ui-0514","ממוין מהעולה ביותר ליורד ביותר · צבע = שינוי יומי"), I18n.p("ui-0515","איך ממופה מפת הקרנות"));
   const h = `<div class="fs-bar">${mapTitle}${mapInfo}<button type="button" class="fs-ov" data-ovopen aria-label="${I18n.p("ui-1616","חפיפה · קרנות")}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg>${I18n.p("ui-1615","חפיפה")}</button><small>${ETFS.length}${I18n.p("ui-0517"," קרנות</small><button type=\"button\" class=\"fs-add fs-gear")}${etfEditOpen ? ' on' : ''}" data-eedit aria-expanded="${etfEditOpen}${I18n.p("ui-0518","\" aria-label=\"הגדרות המפה\" title=\"הגדרות\">⚙️</button></div>")}${cfg}`;
   if(el.innerHTML!==h) el.innerHTML = h;
   const tiles = $('etfTiles'); let grid; if(list) grid = renderFundList(); else if(bub) grid = `<div class="ft-g bub">${rowsH.join('')}</div>`; else grid = `<div class="ft-g">${ord.map(htile).join('')}</div>`; if(list && tiles.innerHTML!==grid && flDefer()){ /* redraw held until the list is idle */ } else if(tiles.innerHTML!==grid){
