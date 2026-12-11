@@ -1503,10 +1503,18 @@ html.ext-sess #wlLists .wr[data-continuous="true"]>.pc-d{padding-block:7.5px}
 #wlLists .wr.wgrid>.pc-s{overflow:visible}
 #wlLists .wr.wgrid>.pc-s .spark{width:110%!important;max-width:none!important;flex:none}
 </style><style>.report-year{position:relative;display:inline-flex;min-width:76px;direction:ltr}.report-year>select[hidden]{display:none}.report-year>.wl-pick{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;margin:0;width:100%;height:38px;min-height:38px;border-radius:999px;gap:10px}.report-year .wl-pm{min-width:76px;text-align:start}.report-year .wl-pm button{display:flex;width:100%;justify-content:space-between;border:0;border-radius:0;background:none;padding:9px 10px;font-size:.85rem}.report-year .wl-pm button.on{background:var(--bg-f8fafc);color:var(--primary)}</style><style id="portfolio-watch-spark-size">/* Match the watchlist's rendered spark box without moving any column. */
-#posList .pcard.pc .pgrid>.pc-s .spark{width:69.06px!important;max-width:none!important;height:28px;flex:none;transform:translateX(-5%)!important}
-#posList .pcard.pc .pgrid>.pc-s .spark path{stroke-width:1.2903}
-@media(max-width:370px){#posList .pcard.pc .pgrid>.pc-s .spark{width:58.43px!important}}
-@media(max-width:340px){#posList .pcard.pc .pgrid>.pc-s .spark{width:45.15px!important}}
+/* Watchlist mini-charts use the compact Portfolio plot dimensions at every breakpoint. */
+:root{--holding-spark-w:69.06px}
+@media(max-width:370px){:root{--holding-spark-w:58.43px}}
+@media(max-width:340px){:root{--holding-spark-w:45.15px}}
+#posList .pcard.pc .pgrid>.pc-s .spark,
+#wlLists .wr.wgrid:not(.egrid)>.pc-s .spark{width:var(--holding-spark-w)!important;max-width:none!important;height:28px;flex:none}
+#posList .pcard.pc .pgrid>.pc-s .spark{transform:translateX(-5%)!important}
+#wlLists .wr.wgrid:not(.egrid)>.pc-s .spark{transform:translateX(17px)}
+@media(max-width:370px){html[lang=he] #wlLists .wr.wgrid:not(.egrid)>.pc-s .spark{transform:translateX(6px)}}
+@media(max-width:340px){html[lang=he] #wlLists .wr.wgrid:not(.egrid)>.pc-s .spark{transform:translateX(8px)}}
+#posList .pcard.pc .pgrid>.pc-s .spark path,
+#wlLists .wr.wgrid:not(.egrid)>.pc-s .spark path{stroke-width:1.2903}
 </style><style>
 /* Dedicated watchlist sorting control, same row and dimensions as the list picker. */
 .wl-fld-sort{flex:1 1 0}
