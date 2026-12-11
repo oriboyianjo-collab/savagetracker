@@ -1,0 +1,335 @@
+{
+  "version": 1,
+  "funds": {
+    "HACK": {
+      "asOf": "2026-09-30",
+      "url": "https://www.sec.gov/Archives/edgar/data/1633061/000119312526479997/primary_doc.xml",
+      "rows": [
+        [
+          "AVGO",
+          "Broadcom Inc",
+          "6.65075956",
+          "technology"
+        ],
+        [
+          "CRWD",
+          "Crowdstrike Holdings Inc",
+          "6.26632469",
+          "technology"
+        ],
+        [
+          "PANW",
+          "Palo Alto Networks Inc",
+          "5.88196263",
+          "technology"
+        ],
+        [
+          "CSCO",
+          "Cisco Systems Inc",
+          "5.74500676",
+          "technology"
+        ],
+        [
+          "NET",
+          "Cloudflare Inc",
+          "5.57414853",
+          "technology"
+        ],
+        [
+          "FTNT",
+          "Fortinet Inc",
+          "5.15549320",
+          "technology"
+        ],
+        [
+          "OKTA",
+          "Okta Inc",
+          "4.99973503",
+          "technology"
+        ],
+        [
+          "RBRK",
+          "Rubrik Inc",
+          "4.84644045",
+          "technology"
+        ],
+        [
+          "FFIV",
+          "F5 Inc",
+          "4.46642597",
+          "technology"
+        ],
+        [
+          "ZS",
+          "Zscaler Inc",
+          "4.34411919",
+          "technology"
+        ],
+        [
+          "GD",
+          "General Dynamics Corp",
+          "4.33515944",
+          "industrials"
+        ],
+        [
+          "NOC",
+          "Northrop Grumman Corp",
+          "4.25923314",
+          "industrials"
+        ],
+        [
+          "S",
+          "SentinelOne Inc",
+          "3.84100577",
+          "technology"
+        ],
+        [
+          "4704.JP",
+          "Trend Micro Inc/Japan",
+          "3.78900008",
+          "technology"
+        ],
+        [
+          "NTSK",
+          "Netskope Inc",
+          "3.69186413",
+          "technology"
+        ],
+        [
+          "VRNS",
+          "Varonis Systems Inc",
+          "3.65554886",
+          "technology"
+        ],
+        [
+          "FSLY",
+          "Fastly Inc",
+          "3.59101170",
+          "technology"
+        ],
+        [
+          "CHKP",
+          "Check Point Software Technolog",
+          "3.49952728",
+          "technology"
+        ],
+        [
+          "QLYS",
+          "Qualys Inc",
+          "3.46493041",
+          "technology"
+        ],
+        [
+          "ATEN",
+          "A10 Networks Inc",
+          "3.17458837",
+          "technology"
+        ],
+        [
+          "TENB",
+          "Tenable Holdings Inc",
+          "3.13156156",
+          "technology"
+        ],
+        [
+          "RDWR",
+          "Radware Ltd",
+          "2.81643150",
+          "financials"
+        ],
+        [
+          "GEN",
+          "Gen Digital Inc",
+          "2.74342894",
+          "technology"
+        ]
+      ]
+    },
+    "BUG": {
+      "asOf": "2026-08-31",
+      "url": "https://www.sec.gov/Archives/edgar/data/1432353/000204825126009610/primary_doc.xml",
+      "rows": [
+        [
+          "OKTA",
+          "OKTA, INC.",
+          "8.69623075",
+          "technology"
+        ],
+        [
+          "PANW",
+          "PALO ALTO NETWORKS, INC.",
+          "7.88465868",
+          "technology"
+        ],
+        [
+          "CRWD",
+          "CROWDSTRIKE HOLDINGS, INC.",
+          "7.67051441",
+          "technology"
+        ],
+        [
+          "FTNT",
+          "FORTINET, INC.",
+          "7.50337024",
+          "technology"
+        ],
+        [
+          "QLYS",
+          "Qualys, Inc.",
+          "5.94493602",
+          "technology"
+        ],
+        [
+          "ZS",
+          "ZSCALER, INC.",
+          "5.33394167",
+          "technology"
+        ],
+        [
+          "TENB",
+          "TENABLE HOLDINGS, INC.",
+          "5.06900963",
+          "technology"
+        ],
+        [
+          "SAIL",
+          "SAILPOINT, INC.",
+          "4.99378975",
+          "technology"
+        ],
+        [
+          "RBRK",
+          "RUBRIK, INC.",
+          "4.85566268",
+          "technology"
+        ],
+        [
+          "VRNS",
+          "VARONIS SYSTEMS, INC.",
+          "4.61632593",
+          "technology"
+        ],
+        [
+          "GEN",
+          "GEN DIGITAL INC.",
+          "4.45790850",
+          "technology"
+        ],
+        [
+          "S",
+          "SentinelOne Inc",
+          "4.32920628",
+          "technology"
+        ],
+        [
+          "NTSK",
+          "Netskope, Inc.",
+          "4.26377221",
+          "technology"
+        ],
+        [
+          "AKAM",
+          "AKAMAI TECHNOLOGIES, INC.",
+          "3.90175008",
+          "technology"
+        ],
+        [
+          "CVLT",
+          "COMMVAULT SYSTEMS, INC.",
+          "3.86109557",
+          "technology"
+        ],
+        [
+          "CHKP",
+          "CHECK POINT SOFTWARE TECHNOLOGIES LTD.",
+          "3.42680043",
+          "technology"
+        ],
+        [
+          "4704.JP",
+          "Trend Micro Incorporated",
+          "2.98100419",
+          "technology"
+        ],
+        [
+          "ATEN",
+          "A10 NETWORKS, INC.",
+          "2.39015761",
+          "technology"
+        ],
+        [
+          "RDWR",
+          "RADWARE LTD.",
+          "1.63531930",
+          "financials"
+        ],
+        [
+          "RPD",
+          "RAPID7, INC.",
+          "1.18041533",
+          "technology"
+        ],
+        [
+          "OSPN",
+          "ONESPAN INC.",
+          "0.81295844",
+          "technology"
+        ],
+        [
+          "NCC.GB",
+          "NCC GROUP PLC",
+          "0.72595100",
+          "unclassified"
+        ],
+        [
+          "053800.KR",
+          "AHNLAB,INC.",
+          "0.63114214",
+          "unclassified"
+        ],
+        [
+          "GRRR",
+          "Gorilla Technology Group Inc.",
+          "0.54637786",
+          "technology"
+        ],
+        [
+          "2326.JP",
+          "Digital Arts Inc.",
+          "0.53381125",
+          "technology"
+        ],
+        [
+          "TLS",
+          "TELOS CORPORATION",
+          "0.49619980",
+          "technology"
+        ],
+        [
+          "3692.JP",
+          "FFRI Security Inc",
+          "0.37955388",
+          "technology"
+        ],
+        [
+          "4475.JP",
+          "Hennge KK",
+          "0.33152391",
+          "technology"
+        ],
+        [
+          "4258.JP",
+          "AMIYA Corporation",
+          "0.27981736",
+          "technology"
+        ],
+        [
+          "ARQQ",
+          "Arqit Quantum Inc",
+          "0.25609671",
+          "technology"
+        ]
+      ]
+    }
+  }
+}

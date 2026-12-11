@@ -70,7 +70,7 @@ assert.ok(html.includes('ui-1635') && html.includes('ui-1636'), 'empty-state + p
 
 // ---------- numbered columns and bottom-tab navigation ----------
 assert.match(html, /\.ov-wts,\.ov-colh\{display:grid;grid-template-columns:/, 'weights and labels use the same grid');
-assert.equal((html.match(/class="ltr ov-colh"/g)||[]).length, 2, 'Shared and Sector use the same labels');
+assert.equal((html.match(/class="ltr ov-colh"/g)||[]).length, 3, 'Shared, existing sector and SEC sector sections use the same labels');
 assert.ok(html.includes('${r[2].toFixed(2)}%</span><span>${r[3].toFixed(2)}%'), 'both columns use the same percent format');
 assert.ok(!html.includes('data-ovclose'), 'standalone Overlap tab has no Back button');
 

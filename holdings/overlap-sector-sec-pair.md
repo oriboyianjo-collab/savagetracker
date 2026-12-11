@@ -1,0 +1,12 @@
+# HACK and BUG dated SEC sector pilot
+
+This fixed review fixture covers one pair in the sector panel only. It is not an automatic data feed or a substitute for current holdings. The app's existing holdings and company overlap stay unchanged. Every sector percentage is computed from its expansion rows; the two dates differ. Weights use each filing's net assets, with no normalization. Positive `EC` (equity) holdings only. No cash, money-market fund, collateral, or futures positions in the table. `Unclassified` is outside the sector overlap score.
+
+| Fund | Period | Source | Positive equity rows |
+| --- | --- | --- | ---: |
+| HACK | 2026-09-30 | [SEC N-PORT](https://www.sec.gov/Archives/edgar/data/1633061/000119312526479997/primary_doc.xml) | 23 |
+| BUG | 2026-08-31 | [SEC N-PORT](https://www.sec.gov/Archives/edgar/data/1432353/000204825126009610/primary_doc.xml) | 30 |
+
+The SEC [reuse FAQ](https://www.sec.gov/about/webmaster-frequently-asked-questions) permits reuse of public EDGAR filings. Only reported equity names and weights were used (from SEC, not ETFIQ, TickerInside, or sponsor CSVs). Holding names are from the filing and percentage-of-net-assets values are rounded to eight decimal places before storage. Current per-fund files from the other providers are not included in this fixture.
+
+Identity was matched using the reported CUSIP or LEI when available; use exact issuer and market for the otherwise unambiguous foreign names. Each US-listed equity retains its [CC0 Security Master](https://github.com/zhuy9/security-master) category (including Radware as Financials; no override). For Japanese equities, the Japan Financial Services Agency [EDINET code list](https://disclosure2.edinet-fsa.go.jp/weee0020.aspx), [PDL 1.0](https://www.digital.go.jp/en/resources/open_data/public_data_license_v1.0), provides the locally assigned Information & Communications classification. Savage Tracker maps that local category to Technology here only for an exact issuer with a verified security software business: [Trend Micro](https://cybersecurity.trendmicro.com/), [HENNGE](https://hennge.com/global/service/one/), [Amiya](https://www.amiya.co.jp/english/corporate/profile/), [Digital Arts](https://www.daj.jp/en/about/outline/), and [FFRI](https://www.ffri.jp/en). There is no blanket category mapping. AhnLab and NCC Group have no sector assignment from the vetted sources used here and stay Unclassified. No Taiwan holding occurs in these two filings.
