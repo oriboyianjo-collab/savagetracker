@@ -8262,6 +8262,49 @@ function bankFinal(){
       src: t.type==='sharebonus' ? (t.src==='bank' ? (num(t.qty)<0 ? I18n.p("ux-0647","שורת הפחתה בלי מזומן בקובץ הבנק (למשל \"הפחתת הון\" באיחוד)") : I18n.p("ux-0648","שורת \"הטבה\" בקובץ הבנק")) : I18n.p("ux-0649","מניות הטבה שהוזנו ידנית")) : (t.note==='נוסף בייבוא' || /^split\|/.test(t.ikey||'') ? I18n.p("ux-0651","זוהה אוטומטית בהיסטוריית המחירים") : I18n.p("ux-0652","פיצול שהוזן ידנית"))}); });
   return {B, review, add:add.filter(t=>!dupIn.has(t)), recl, reclOld, splits, splitTx, held, ever, splitSum, final: base.concat(splitTx), dup: review.exact};
 }
+// Cockpit ledger recognition is intentionally separate from the bank replay.
+// The transaction export is not a holdings snapshot or a complete corporate-action ledger.
+const COCKPIT_HEADERS = ['Date','Transaction type','Symbol','Description','Quantity','Execution price','Fees','Net amount','Currency'];
+function parseCockpitSheet(aoa, rowOffset=0){
+  const key = v => String(v??'').trim().replace(/\s+/g,' ').toLowerCase();
+  for(let i=0;i<Math.min(aoa.length,20);i++){
+    const row = (aoa[i]||[]).map(key), cols = COCKPIT_HEADERS.map(h=>row.indexOf(key(h)));
+    if(cols.some(c=>c<0) || COCKPIT_HEADERS.some(h=>row.indexOf(key(h))!==row.lastIndexOf(key(h)))) continue;
+    const rows = aoa.slice(i+1).map((r,j)=>({line:rowOffset+i+j+2, values:cols.map(c=>r[c]??null)}))
+      .filter(r=>r.values.some(v=>v!==null && String(v).trim()!==''));
+    return {rows};
+  }
+  return null;
+}
+function openCockpitPreview(fileName, ledger){
+  $('toast').classList.remove('show');
+  const T = bankReviewText, rows = ledger.rows, pageSize = 25, pages = Math.max(1, Math.ceil(rows.length/pageSize));
+  let page = 0;
+  const title = T('תצוגה מקדימה: Cockpit','Cockpit preview');
+  const note = T('הקובץ נקרא במכשיר בלבד ולא נשלח. לא נוצרו עסקאות ולא בוצע שינוי בתיק.','The file is read on this device and is not sent anywhere. No transactions were created and no portfolio was changed.');
+  const boundary = T('זהו דוח תנועות, לא תמונת מצב של התיק. בשלב זה אפשר לקרוא את השורות, אך לא לשמור אותן לתיק. אין חישוב החזקות או בסיס עלות מהקובץ.','This is a transaction report, not a holdings snapshot. You can read its rows here, but cannot save them to a portfolio. Holdings and cost basis are not calculated from this file.');
+  const counts = new Map();
+  for(const r of rows){ const label = String(r.values[1]??'').trim() || T('ללא סוג','No type'); counts.set(label,(counts.get(label)||0)+1); }
+  openSheet(`<h3>${title}<button type="button" class="x" data-close aria-label="${T('סגירה','Close')}">✕</button></h3>
+    <div class="note" id="cockpitFile"><bdi>${esc(fileName)}</bdi> · ${rows.length} ${T('שורות','rows')}<br>${note}</div>
+    <div class="warn info" id="cockpitBoundary">${boundary}</div>
+    <details class="set-sec"><summary>${T('סיכום לפי סוג תנועה','Transaction types')}</summary>${[...counts].map(([k,n])=>`<div class="irow"><bdi>${esc(k)}</bdi><b class="num r">${n}</b></div>`).join('')}</details>
+    <div class="set-sec"><h4>${T('שורות מהקובץ','Workbook rows')}</h4>
+    <div class="btn-row" style="align-items:center"><button type="button" class="btn btn-light btn-sm" id="cockpitPrev">${T('הקודם','Previous')}</button><span id="cockpitPage" aria-live="polite" class="num"></span><button type="button" class="btn btn-light btn-sm" id="cockpitNext">${T('הבא','Next')}</button></div>
+    <div id="cockpitRows"></div></div>
+    <div class="btn-row"><button type="button" class="btn btn-light" data-close>${T('סגירה','Close')}</button></div>`);
+  const draw = ()=>{
+    $('cockpitPage').textContent = `${page+1} / ${pages}`;
+    $('cockpitPrev').disabled = page===0; $('cockpitNext').disabled = page+1===pages;
+    $('cockpitRows').innerHTML = rows.slice(page*pageSize,(page+1)*pageSize).map(({line,values})=>{
+      const date = bankDate(values[0]) || values[0], summary = [date,values[1],values[2]].filter(v=>v!==null && v!=='').map(v=>`<bdi style="display:inline-block;max-width:100%;vertical-align:top;overflow-wrap:anywhere">${esc(v)}</bdi>`).join(' · ');
+      return `<details class="isec"><summary>#${line}${summary ? ' · '+summary : ''}</summary>${COCKPIT_HEADERS.map((label,i)=>`<div class="irow"><span>${label}</span><bdi class="r" style="overflow-wrap:anywhere">${esc((i===0?date:values[i])??'')}</bdi></div>`).join('')}</details>`;
+    }).join('') || `<div class="note">${T('לא נמצאו שורות תנועה.','No transaction rows found.')}</div>`;
+  };
+  $('cockpitPrev').onclick = ()=>{ if(page>0){ page--; draw(); } };
+  $('cockpitNext').onclick = ()=>{ if(page+1<pages){ page++; draw(); } };
+  draw();
+}
 function bankSecs(){
   const secs = {}; IMP.P.rows.forEach(r=>{ const c = bankClassify(r); if(!c.sec) return; const k = bankSecKey(r);
     if(!secs[k]) secs[k] = {key:k, name:r.name, num:r.secNum, cur:r.cur, n:0}; secs[k].n++; });
@@ -8280,11 +8323,23 @@ $('fileBank').addEventListener('change', async e=>{
       wb = X.read(txt, {type:'string', raw:true});
     } else wb = X.read(new Uint8Array(await file.arrayBuffer()), {type:'array'});
     let P = null;
-    for(const n of [...wb.SheetNames].sort((a,b)=>(b==='Data')-(a==='Data'))){
+    const sheets = [...wb.SheetNames].sort((a,b)=>(b==='Data')-(a==='Data'));
+    for(const n of sheets){
       const aoa = X.utils.sheet_to_json(wb.Sheets[n], {header:1, raw:true, defval:null, blankrows:false});
       P = parseBankSheet(aoa); if(P && P.rows.length) break;
     }
-    if(!P || !P.rows.length) return toast(I18n.p("ui-1113","לא נמצאה בקובץ טבלת תנועות (צריכות להיות עמודות \"פעולה\" ו\"תאריך\")"));
+    if(!P || !P.rows.length){
+      for(const n of sheets){
+        const sheet = wb.Sheets[n]; if(!sheet['!ref']) continue;
+        const offset = X.utils.decode_range(sheet['!ref']).s.r;
+        const cockpit = parseCockpitSheet(X.utils.sheet_to_json(sheet, {header:1, raw:true, defval:null, blankrows:true}), offset);
+        if(!cockpit) continue;
+        if(isAllView()) return toast(I18n.p('ui-1522','בחרו תיק כדי לייבא קובץ מהבנק'));
+        IMP = null;
+        return openCockpitPreview(file.name, cockpit);
+      }
+      return toast(bankReviewText('לא נמצאה טבלת תנועות בפורמט בנק או Cockpit.','No bank or Cockpit transaction table found.'));
+    }
     await loadSecDir().catch(()=>null);
     IMP = {file:file.name, P, map:{}, match:{}, ok:{}, mode: state.txs.length ? 'merge' : 'replace', splitOff:{}, scan:{}, dir: !!SECDIR};
     P.rows.forEach(r=>{ if(!bankClassify(r).sec) return; const k = bankSecKey(r); if(k in IMP.map) return;
