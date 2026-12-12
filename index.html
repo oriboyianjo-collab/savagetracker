@@ -8349,7 +8349,11 @@ function parseCockpitSheet(aoa, rowOffset=0){
   for(let i=0;i<Math.min(aoa.length,20);i++){
     const row = (aoa[i]||[]).map(key), cols = COCKPIT_HEADERS.map(h=>row.indexOf(key(h)));
     if(cols.some(c=>c<0) || COCKPIT_HEADERS.some(h=>row.indexOf(key(h))!==row.lastIndexOf(key(h)))) continue;
-    const rows = aoa.slice(i+1).map((r,j)=>({line:rowOffset+i+j+2, values:cols.map(c=>r[c]??null)}))
+    const symbolCol = cols[2];
+    const rows = aoa.slice(i+1).map((r,j)=>({line:rowOffset+i+j+2, values:cols.map(c=>{
+      const v = r[c];
+      return c===symbolCol && typeof v==='string' && v.trim()==='' ? null : v??null;
+    })}))
       .filter(r=>r.values.some(v=>v!==null && String(v).trim()!==''));
     return {rows};
   }
