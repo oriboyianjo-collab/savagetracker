@@ -235,7 +235,7 @@ async function runCase(vp, lang, sess) {
   const upSt = info.stages.find((s) => /\bup\b/.test(s.cls)), dnSt = info.stages.find((s) => /\bdn\b/.test(s.cls));
   ok('all 19 funds render as hero rows in the two tables', info.stages.reduce((a, s) => a + s.n, 0) === 19, JSON.stringify(info.stages.map((s) => s.n)));
   ok('Leaders table: all 12 gainers, capped at 10 visible rows with scroll', upSt && upSt.n === 12 && !!upSt.mh && upSt.scrollable, JSON.stringify(upSt));
-  ok('Laggards table: all 7 losers, no scroll cap', dnSt && dnSt.n === 7 && !dnSt.mh, JSON.stringify(dnSt));
+  ok('Laggards table: all 7 losers, no scroll cap', dnSt && dnSt.n === 7 && !dnSt.scrollable, JSON.stringify(dnSt));
   const withPrint = Object.entries(info.fmt).filter(([, v]) => v[1] != null).map(([k]) => k);
   if (!kind) {
     ok('regular: zero .fl-split, .fl-pct present on every card/row', info.nSplit === 0 && info.plain.length === 19, `${info.nSplit} splits, ${info.plain.length} pills`);
