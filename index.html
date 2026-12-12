@@ -70,6 +70,9 @@ h2 small{font-weight:500;color:var(--muted);font-size:.78rem}
 .pos-list{display:flex;flex-direction:column;gap:8px}
 .pos-list.compact{gap:6px}
 #positionsCard>.h2row:has(>#portCashActions:not([hidden])){display:grid;grid-template-columns:auto minmax(0,max-content)}
+/* Use the existing count row without making the Positions header taller. */
+#positionsCard>.h2row:has(+ #heatSum:not([hidden])){display:flex;position:relative}
+#positionsCard>.h2row:has(+ #heatSum:not([hidden]))>#portCashActions{position:absolute;inset-block-start:calc(100% + 4px);inset-inline-end:max(0px,calc(var(--cash-toggle-offset,0px) + (var(--cash-toggle-width,0px) - 115px)/2));margin:0;z-index:1}
 #portCashActions{display:grid;grid-column:2;justify-self:center;grid-template-columns:1fr 1fr;width:min(100%,115px);margin:6px 0 0;border:1px solid var(--border);border-radius:999px;background:var(--card);overflow:hidden}#portCashActions[hidden]{display:none}
 #portCashActions .btn{min-height:19px;min-width:0;border:0;border-radius:0;background:transparent;padding:0 6px;line-height:19px}#portCashActions [data-cash-entry="deposit"]{color:var(--green)}#portCashActions [data-cash-entry="withdraw"]{color:var(--red)}#portCashActions .btn+.btn{border-inline-start:1px solid var(--border)}#portCashActions .btn:focus-visible{outline:2px solid var(--primary);outline-offset:-3px}
 .splitsug{border:1.5px solid var(--bd-c4b5fd);background:var(--bg-f5f3ff)}.splitsug h2{font-size:1rem}.ss-row{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--bd-e9e5ff);font-size:.9rem}.ss-row:first-of-type{border-top:0}.ss-row .muted{font-size:.8rem;margin-top:2px}.ss-b{display:flex;gap:6px;flex:0 0 auto}.btn.sm{padding:6px 10px;font-size:.85rem;min-height:0}
@@ -4374,6 +4377,7 @@ function renderPortfolio(S){
   }
   $('posList').classList.toggle('compact', posView()==='compact');
   document.documentElement.classList.toggle('pv-heat', posView()==='heat');
+  syncCashPill();
   $('posView').querySelectorAll('[data-view]').forEach(b=>{ const on = b.dataset.view===posView(); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   renderClosed(S);
 }
@@ -10012,6 +10016,15 @@ $('btnCur').onclick = ()=>{ const u = dispCur()!=='USD'; try{ localStorage.setIt
   renderAll(); toast(u ? I18n.p("ui-1430","התיק מוצג בדולרים 💵") : I18n.p("ui-1431","התיק מוצג בשקלים")); };
 $('btnEye').onclick = ()=>{ state.settings.hideAmounts = !hidden(); save(); renderAll(); toast(hidden() ? I18n.p("ui-1432","הסכומים מוסתרים 🙈") : I18n.p("ui-1433","הסכומים מוצגים 👁")); };
 $('cashHead').addEventListener('click', ()=>{ if(posView()!=='compact') return; try{ localStorage.setItem(CASH_KEY, cashOpen() ? '0' : '1'); }catch(_){} renderCash(computeAll()); });
+function syncCashPill(){
+  const toggle=$('posView'), row=toggle.parentElement, r=row.getBoundingClientRect(), t=toggle.getBoundingClientRect();
+  if(!r.width||!t.width)return;
+  row.style.setProperty('--cash-toggle-width',t.width+'px');
+  row.style.setProperty('--cash-toggle-offset',(getComputedStyle(row).direction==='rtl'?t.left-r.left:r.right-t.right)+'px');
+}
+const cashPillObserver=new ResizeObserver(syncCashPill);
+cashPillObserver.observe($('posView'));
+cashPillObserver.observe($('posView').parentElement);
 $('portCashActions').addEventListener('click', e=>{ const b=e.target.closest('[data-cash-entry]'); if(b) openTxForm(b.dataset.cashEntry); });
 $('posView').addEventListener('click', e=>{ const b = e.target.closest('[data-view]'); if(!b) return; try{ localStorage.setItem(VIEW_KEY, b.dataset.view); }catch(_){} heatKey = ''; const S = computeAll(); renderPortfolio(S); renderHeat(S); });
 $('splitSug').addEventListener('click', splitSugClick);
