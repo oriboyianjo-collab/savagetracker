@@ -69,6 +69,9 @@ h2 small{font-weight:500;color:var(--muted);font-size:.78rem}
 .cash-row .c.negc{border-color:var(--bd-fecaca);background:var(--bg-fef2f2)}
 .pos-list{display:flex;flex-direction:column;gap:8px}
 .pos-list.compact{gap:6px}
+#positionsCard>.h2row:has(>#portCashActions:not([hidden])){display:grid;grid-template-columns:auto minmax(0,max-content)}
+#portCashActions{display:grid;grid-column:2;justify-self:center;grid-template-columns:1fr 1fr;width:min(100%,115px);margin:6px 0 0;border:1px solid var(--border);border-radius:999px;background:var(--card);overflow:hidden}#portCashActions[hidden]{display:none}
+#portCashActions .btn{min-height:19px;min-width:0;border:0;border-radius:0;background:transparent;padding:0 6px;line-height:19px}#portCashActions [data-cash-entry="deposit"]{color:var(--green)}#portCashActions [data-cash-entry="withdraw"]{color:var(--red)}#portCashActions .btn+.btn{border-inline-start:1px solid var(--border)}#portCashActions .btn:focus-visible{outline:2px solid var(--primary);outline-offset:-3px}
 .splitsug{border:1.5px solid var(--bd-c4b5fd);background:var(--bg-f5f3ff)}.splitsug h2{font-size:1rem}.ss-row{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--bd-e9e5ff);font-size:.9rem}.ss-row:first-of-type{border-top:0}.ss-row .muted{font-size:.8rem;margin-top:2px}.ss-b{display:flex;gap:6px;flex:0 0 auto}.btn.sm{padding:6px 10px;font-size:.85rem;min-height:0}
 #cashHead{display:flex;align-items:baseline;gap:6px}#cashHead .chev{margin-inline-start:auto;color:var(--muted);font-size:.9rem}
 #cashCard.collapsible #cashHead{cursor:pointer;-webkit-tap-highlight-color:transparent}#cashCard.collapsed{padding-top:11px;padding-bottom:11px}#cashCard.collapsed #cashHead{margin:0}
@@ -1896,7 +1899,7 @@ html[lang=en] .hcard>.hctl{grid-column:1;grid-row:1}
     </div>
     <div id="splitSug"></div>
     <div class="card" id="cashCard"><h2 id="cashHead"><span class="logo" style="--lc:#0f766e" aria-hidden="true"><span>₪$</span></span><span>מזומן</span> <small id="fxSmall"></small><span class="chev" id="cashChev" aria-hidden="true"></span></h2><div class="cash-row" id="cashRow"></div></div>
-    <div class="card" id="positionsCard"><div class="h2row"><h2>פוזיציות <small id="posCount"></small></h2><div class="viewtgl" id="posView" role="group" aria-label="תצוגת פוזיציות"><button data-view="compact">☰ מקוצר</button><button data-view="full">▦ מלא</button><button data-view="heat">🔥 מפת חום</button></div></div><div class="heat-sum" id="heatSum" hidden></div><div class="pos-toolbar"><div class="port-tools" id="portTools"><span class="wl-to port-switch"><button type="button" class="wl-pick" id="portPick" aria-haspopup="listbox" aria-expanded="false" aria-label="בחירת תיק"><span id="psName">התיק הראשי</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="wl-pm" id="portMenu" role="listbox" aria-label="בחירת תיק" hidden></div></span><button type="button" id="btnPerfTop" aria-label="מעבר למסך הביצועים" title="ביצועי התיק">📊 ביצועים</button></div><div class="pos-sort" id="posSort" hidden></div></div><div class="pos-cols pgrid" id="posCols" aria-hidden="true" hidden><span class="hlg"></span><span class="pc-n">נייר</span><span class="pcol pc-s">גרף</span><span class="pcol pc-w" title="אחוז מהתיק">% בתיק</span><span class="pcol pc-m" title="שווי פוזיציה">שווי</span><span class="pcol pc-v" title="שווי פוזיציה">שווי</span><span class="pcol pc-p">מחיר</span><span class="pcol pc-d" id="posColD"><span>יומי</span></span></div><div class="heat-map pos-heat" id="heatMap" role="list" aria-label="מפת חום – גודל לפי אחוז מהתיק, צבע לפי השינוי היומי" hidden></div><div class="pos-list" id="posList"></div><div id="closedWrap"></div></div>
+    <div class="card" id="positionsCard"><div class="h2row"><h2>פוזיציות <small id="posCount"></small></h2><div class="viewtgl" id="posView" role="group" aria-label="תצוגת פוזיציות"><button data-view="compact">☰ מקוצר</button><button data-view="full">▦ מלא</button><button data-view="heat">🔥 מפת חום</button></div><div role="group" id="portCashActions" hidden><button type="button" class="btn btn-light btn-sm" data-cash-entry="deposit">+</button><button type="button" class="btn btn-light btn-sm" data-cash-entry="withdraw">−</button></div></div><div class="heat-sum" id="heatSum" hidden></div><div class="pos-toolbar"><div class="port-tools" id="portTools"><span class="wl-to port-switch"><button type="button" class="wl-pick" id="portPick" aria-haspopup="listbox" aria-expanded="false" aria-label="בחירת תיק"><span id="psName">התיק הראשי</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="wl-pm" id="portMenu" role="listbox" aria-label="בחירת תיק" hidden></div></span><button type="button" id="btnPerfTop" aria-label="מעבר למסך הביצועים" title="ביצועי התיק">📊 ביצועים</button></div><div class="pos-sort" id="posSort" hidden></div></div><div class="pos-cols pgrid" id="posCols" aria-hidden="true" hidden><span class="hlg"></span><span class="pc-n">נייר</span><span class="pcol pc-s">גרף</span><span class="pcol pc-w" title="אחוז מהתיק">% בתיק</span><span class="pcol pc-m" title="שווי פוזיציה">שווי</span><span class="pcol pc-v" title="שווי פוזיציה">שווי</span><span class="pcol pc-p">מחיר</span><span class="pcol pc-d" id="posColD"><span>יומי</span></span></div><div class="heat-map pos-heat" id="heatMap" role="list" aria-label="מפת חום – גודל לפי אחוז מהתיק, צבע לפי השינוי היומי" hidden></div><div class="pos-list" id="posList"></div><div id="closedWrap"></div></div>
   </section>
   <section class="tab" id="tab-perf">
     <div class="card">
@@ -2724,6 +2727,10 @@ function renderPortSwitch(){
   const nameEl = $('psName'); if(nameEl) nameEl.textContent = activePortName();
   const pick = $('portPick'); if(pick){ pick.setAttribute('aria-expanded', portMenuOpen?'true':'false'); pick.setAttribute('aria-label', I18n.p('ui-1508','בחירת תיק')); }
   const menu = $('portMenu'); if(menu){ menu.innerHTML = portMenuRows(ports.activeId); menu.hidden = !portMenuOpen; }
+  const cashActions = $('portCashActions'); cashActions.hidden = isAllView();
+  cashActions.setAttribute('aria-label',bankReviewText('תנועות מזומן','Cash transactions'));
+  cashActions.querySelector('[data-cash-entry="deposit"]').setAttribute('aria-label',I18n.p('ux-0141','הפקדה'));
+  cashActions.querySelector('[data-cash-entry="withdraw"]').setAttribute('aria-label',I18n.p('ux-0142','משיכה'));
   renderPerfPortLbl();
 }
 function renderPerfPortLbl(){
@@ -7499,7 +7506,7 @@ function openTxForm(type, preset, editId, backSym, after){
     } else if(ty==='deposit'||ty==='withdraw'){
       const cur = $('fCur').value, a = num($('fAmt').value)||0, L = ledgerWithout(), after = (L.cash[cur]||0)+(ty==='deposit'?a:-a);
       sum.innerHTML = `${I18n.p("ui-0896","<div><span>יתרת מזומן ")}${CUR_SYM[cur]}${I18n.p("ui-0897"," אחרי</span><b class=\"num ")}${after<-0.005?'neg':''}">${fmtMoney(after,cur)}</b></div>`;
-      if(after < -0.005) W.push(I18n.p("ui-0898","<div class=\"warn red\">⚠️ המשיכה גדולה מיתרת המזומן – היתרה תהיה שלילית.</div>"));
+      if(after < -0.005) W.push(ty==='withdraw'?I18n.p("ui-0898","<div class=\"warn red\">⚠️ המשיכה גדולה מיתרת המזומן – היתרה תהיה שלילית.</div>"):`<div class="warn info">${bankReviewText('לאחר ההפקדה היתרה תישאר שלילית.','Cash will still be negative after this deposit.')}</div>`);
     } else if(CASH_FLOW[ty]){
       const cur = $('fCur').value, a = num($('fAmt').value)||0, L = ledgerWithout(), after = (L.cash[cur]||0)+CASH_FLOW[ty]*a;
       sum.innerHTML = `${I18n.p("ui-0899","<div><span>יתרת מזומן ")}${CUR_SYM[cur]}${I18n.p("ui-0900"," אחרי</span><b class=\"num ")}${after<-0.005?'neg':''}">${fmtMoney(after,cur)}</b></div>`;
@@ -8530,7 +8537,6 @@ function cockpitReplay(rows, E, existing, plan, fileKey, corrections=new Map()){
       if(symbol!=null){ if(!symOK(symbol)) return unresolved(); t.symbol=symbol; }
     }
     txs.push(t); applyTx(L,t);
-    if(!E.checked&&L.cash[currency]<-0.005) return fail('חסר מימון לתנועה בתאריך שלה. יש להזין הפקדה היסטורית רק אם היא לא נמצאת בקובץ.', 'There is not enough cash on the transaction date. Enter a historical deposit only if it is missing from the file.');
   }
   const history=sortedTxs(retained.concat(txs));
   const sameDayAmbiguous=txs.some(t=>t.symbol && retained.some(x=>x.date===t.date&&x.symbol===t.symbol&&(['split','sell','symchange','cockpitLots'].includes(x.type)||['split','sell','symchange','cockpitLots'].includes(t.type))));
@@ -8652,19 +8658,21 @@ async function openCockpitPreview(fileName, ledger, wb, X){
     if(b.opening.length && E) return {error:T('דוח בקרה עם יתרת פתיחה אפס מחייב תיק ריק.','Zero-opening checks require an empty portfolio.')};
     return {...cockpitReplay(rows,evidence,b.opening,plan,fileKey,corrections),plan};
   };
+  const negativeCash=R=>Object.values(R.L?.cash||{}).some(v=>v<-.005);
+  const negativeNote=T('אפשר לייבא עם יתרת מזומן שלילית ולהפקיד אחר כך אם תרצו.','You can import with a negative cash balance and deposit later if you choose.');
   const refresh=()=>{
     const b=target(),R=review();
     $('cockpitBoundary').textContent=!b?boundary:R?.error?T('הייבוא נעצר. לא נשמרו תנועות.','Import stopped. No transactions were saved.'):R&&!R.pending&&!R.txs.length?T('אין תנועות חדשות לשמירה.','No new transactions to save.'):R&&!R.pending?(E?T('הסכומים תואמים לנתוני הבקרה שסופקו.','The totals match the supplied reconciliation data.'):T('הסכומים חושבו מהתנועות. לא סופקו יתרות להשוואה.','Totals calculated from activity. No closing balances were supplied for comparison.')):T('בחרו מה לעשות בכל עסקה תואמת לפני השמירה.','Choose what to do with each matching trade before saving.');
     matchBox.innerHTML=(R?.plan?.conflicts||[]).map(x=>`<div class="isec"><bdi>${esc(x.symbol)} · ${esc(x.date)} · ${esc(x.side)} · ${x.qty} × ${esc(fmtMoneyRaw(x.price,x.currency))}</bdi><label class="f"><span>${T('שורה ','Row ')}${x.line} · ${T('עסקה תואמת','Matching trade')}</span><select data-cockpit-match="${x.line}"><option value="">${T('בחרו פעולה','Choose action')}</option><option value="keep" ${decisions.get(x.line)==='keep'?'selected':''}>${T('להשאיר את הקיימת ולדלג על השורה','Keep existing and skip file row')}</option><option value="replace" ${decisions.get(x.line)==='replace'?'selected':''}>${T('להחליף את העסקה התואמת בלבד','Replace only this matching trade')}</option></select></label></div>`).join('');
     cockpitFixUI(fixBox,R?.need,corrections,refresh);
     load.disabled=!R||!!R.error||R.pending||!R.txs?.length;load.style.opacity=load.disabled?'.45':'';load.textContent=R?.error?T('הייבוא חסום','Import blocked'):b?T('ייבוא לתיק ','Import into ')+b.name:T('ייבוא','Import');
-    $('cockpitResult').innerHTML=!R||R.pending?'':R.error?`<div class="warn red">${esc(R.error)}</div>`:`<h4>${E?T('התאמה ליתרות ולהחזקות שסופקו','Matches supplied cash and positions'):T('יתרות והחזקות מחושבות, ללא השוואה','Calculated cash and positions, no comparison')}</h4>${Object.entries(R.L.cash).map(([cur,v])=>`<div class="irow"><bdi>${cur}</bdi><b class="num r">${fmtMoneyRaw(v,cur)}</b></div>`).join('')}${R.actual.map(([sym,p])=>`<div class="irow"><bdi>${esc(sym)}</bdi><span class="num r">${fmtQtyP(p.qty)} · ${fmtMoneyRaw(p.qty*p.avg,p.cur)}</span></div>`).join('')}`;
+    $('cockpitResult').innerHTML=!R||R.pending?'':R.error?`<div class="warn red">${esc(R.error)}</div>`:`<h4>${E?T('התאמה ליתרות ולהחזקות שסופקו','Matches supplied cash and positions'):T('יתרות והחזקות מחושבות, ללא השוואה','Calculated cash and positions, no comparison')}</h4>${Object.entries(R.L.cash).map(([cur,v])=>`<div class="irow"><bdi>${cur}</bdi><b class="num r">${fmtMoneyRaw(v,cur)}</b></div>`).join('')}${R.txs.length&&negativeCash(R)?`<div class="note" id="cockpitNegativeCash">${negativeNote}</div>`:''}${R.actual.map(([sym,p])=>`<div class="irow"><bdi>${esc(sym)}</bdi><span class="num r">${fmtQtyP(p.qty)} · ${fmtMoneyRaw(p.qty*p.avg,p.cur)}</span></div>`).join('')}`;
   };
   dest.onchange=()=>{decisions.clear();corrections.clear();refresh();};
   matchBox.onchange=e=>{const row=Number(e.target.dataset.cockpitMatch);if(!row)return;if(e.target.value)decisions.set(row,e.target.value);else decisions.delete(row);refresh();}; refresh();
   load.onclick=()=>{
     const b=target(),R=review(); if(!b||!R||R.error||R.pending||!R.txs?.length) return;
-    const caveat=E?'':T('\nהיתרות מחושבות מהקובץ ומהפקדות הפתיחה, ללא השוואה ליתרות סגירה.','\nBalances are calculated from the file and opening deposits, not checked against closing balances.');
+    const caveat=(E?'':T('\nהיתרות חושבו מהתנועות בתיק ובקובץ, ללא השוואה ליתרות סגירה.','\nBalances are calculated from portfolio and workbook activity, not checked against closing balances.'))+(negativeCash(R)?'\n'+negativeNote:'');
     if(!confirm(T('לייבא לתיק ','Import into ')+b.name+'?\n'+R.txs.length+T(' תנועות',' transactions')+(R.remove.size?T('\nעסקאות קיימות שיוחלפו: ','\nExisting trades to replace: ')+R.remove.size:'')+caveat)) return;
     if(!cockpitSaveTo(b,R.txs,R.remove)){toast(T('התיק השתנה או לא ניתן לשמור. לא בוצע ייבוא.','The destination changed or could not be saved. Nothing was imported.'));return;}
     closeSheet();renderAll();toast(T('הייבוא הושלם לתיק ','Imported into ')+b.name);
@@ -10004,6 +10012,7 @@ $('btnCur').onclick = ()=>{ const u = dispCur()!=='USD'; try{ localStorage.setIt
   renderAll(); toast(u ? I18n.p("ui-1430","התיק מוצג בדולרים 💵") : I18n.p("ui-1431","התיק מוצג בשקלים")); };
 $('btnEye').onclick = ()=>{ state.settings.hideAmounts = !hidden(); save(); renderAll(); toast(hidden() ? I18n.p("ui-1432","הסכומים מוסתרים 🙈") : I18n.p("ui-1433","הסכומים מוצגים 👁")); };
 $('cashHead').addEventListener('click', ()=>{ if(posView()!=='compact') return; try{ localStorage.setItem(CASH_KEY, cashOpen() ? '0' : '1'); }catch(_){} renderCash(computeAll()); });
+$('portCashActions').addEventListener('click', e=>{ const b=e.target.closest('[data-cash-entry]'); if(b) openTxForm(b.dataset.cashEntry); });
 $('posView').addEventListener('click', e=>{ const b = e.target.closest('[data-view]'); if(!b) return; try{ localStorage.setItem(VIEW_KEY, b.dataset.view); }catch(_){} heatKey = ''; const S = computeAll(); renderPortfolio(S); renderHeat(S); });
 $('splitSug').addEventListener('click', splitSugClick);
 $('posSort').addEventListener('click', e=>{ e.stopPropagation(); if(e.target.closest('[data-possortmenu]')){ posSortMenu = !posSortMenu; renderSortBar(computeAll().positions.length); return; } const b = e.target.closest('[data-sort]'); if(!b) return; const cur = effSort();

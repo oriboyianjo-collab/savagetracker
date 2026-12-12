@@ -23,7 +23,7 @@ let browser;
 try {
   browser = await chromium.launch({executablePath:process.env.CHROME_PATH || '/usr/bin/google-chrome',args:['--no-sandbox']});
   const base = `http://127.0.0.1:${server.address().port}`;
-  const context = await browser.newContext({viewport:{width:412,height:915},deviceScaleFactor:2,serviceWorkers:'block'});
+  const context = await browser.newContext({viewport:{width:412,height:915},deviceScaleFactor:2,hasTouch:true,serviceWorkers:'block'});
   await context.addInitScript(lang=>{localStorage.setItem('portfolioTracker.theme','dark');localStorage.setItem('portfolioTracker.language.v1',lang);},process.env.COCKPIT_LANG || 'he');
   await context.addInitScript(()=>{
     if(!localStorage.getItem('portfolioTracker.ports.v1')) localStorage.setItem('portfolioTracker.ports.v1',JSON.stringify({version:1,activeId:'demo-a',alertId:'demo-a',books:[{id:'demo-a',name:'Demo untouched',txs:[]},{id:'demo-b',name:'Demo destination',txs:[]},{id:'demo-m',name:'Demo multiple',txs:[{id:'m-cash',type:'deposit',amount:530,currency:'USD',date:'2026-12-10',ts:1},{id:'m-first',type:'buy',symbol:'DEMOQQ',currency:'USD',qty:2,price:31,fee:1,date:'2026-12-12',ts:2},{id:'m-second',type:'buy',symbol:'DEMOQQ',currency:'USD',qty:2,price:31,fee:1,date:'2026-12-12',ts:3}]},{id:'demo-d',name:'Demo populated',txs:[{id:'demo-existing-cash',type:'deposit',amount:530,currency:'USD',date:'2026-12-10',ts:1},{id:'demo-existing-buy',type:'buy',symbol:'DEMOQQ',currency:'USD',qty:2,price:31,fee:1,date:'2026-12-12',ts:2}]},{id:'demo-c',name:'Demo opening cash',txs:[{id:'demo-funding',type:'deposit',amount:75,currency:'USD',date:'2026-12-11',ts:1}]}]}));
@@ -31,7 +31,7 @@ try {
   const unexpectedWrites=[];
   await context.route('**/*', route=>{
     const request = route.request(), url = request.url();
-    if(!['GET','HEAD'].includes(request.method())) unexpectedWrites.push([url,request.method()]);
+    if(!['GET','HEAD'].includes(request.method())) {unexpectedWrites.push([url,request.method()]);return route.abort();}
     if(process.env.COCKPIT_OLD_ASSET && url.includes('/portfolio-currency.js?')) return route.fulfill({path:process.env.COCKPIT_OLD_ASSET,contentType:'application/javascript'});
     if(url.startsWith(base+'/')) return route.continue();
     if(url==='https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js') return route.fulfill({path:xlsxPath,headers:{'access-control-allow-origin':'*','content-type':'application/javascript'}});
@@ -86,7 +86,7 @@ try {
   await page.locator('#cockpitDest').selectOption({label:'Demo destination'});assert.equal(await loadBtn.isEnabled(),false);await close();
   const cashRows=[[d,'Deposit',null,'Synthetic cash',null,null,null,100,'USD'],[d,'Buy','DEMOXX','Synthetic buy',3,40,1,-121,'USD']];
   await load('Cockpit-synthetic-cash.xlsx',wb([['Transactions',[heading,...cashRows]]]));
-  await page.locator('#cockpitDest').selectOption({label:'Demo untouched'});assert.equal(await loadBtn.isEnabled(),false);
+  await page.locator('#cockpitDest').selectOption({label:'Demo untouched'});assert.equal(await loadBtn.isEnabled(),true);assert.match(await page.locator('#cockpitResult').innerText(),/-[^\d]*21\.00/);
   await page.locator('#cockpitDest').selectOption({label:'Demo opening cash'});assert.equal(await loadBtn.isEnabled(),true);assert.match(await page.locator('#cockpitResult').innerText(),/54\.00/);
   dialog=page.waitForEvent('dialog');const cashAccepted=loadBtn.click();const cashDialog=await dialog;assert.match(cashDialog.message(),/Demo opening cash/);await cashDialog.accept();await cashAccepted;
   const funded=await page.evaluate(()=>window.__portfolio.ports.books.find(b=>b.id==='demo-c').txs.map(t=>t.type));assert.deepEqual(funded,['deposit','deposit','buy']);
@@ -109,7 +109,7 @@ try {
   const feeHistory=[...cashRows,[d,'Fee',null,'Synthetic fee',null,null,3,-3,'USD'],[extraDate,'Stock Split','DEMOXX','Synthetic 2-for-1 split',null,null,null,0,'USD']];
   const feeFile=wb([['Transactions',[heading,...feeHistory]]]);
   await load('Cash-fee-split-overlap.xlsx',feeFile);
-  await page.locator('#cockpitDest').selectOption({label:'Demo untouched'});assert.equal(await loadBtn.isEnabled(),false);await close();
+  await page.locator('#cockpitDest').selectOption({label:'Demo untouched'});assert.equal(await loadBtn.isEnabled(),true);assert.match(await page.locator('#cockpitResult').innerText(),/-[^\d]*24\.00/);await close();
   const partialFee=wb([['Transactions',[heading,...feeHistory.slice(2)]]]);
   await load('Cash-fee-split.xlsx',partialFee);await page.locator('#cockpitDest').selectOption({label:'Demo opening cash'});assert.equal(await loadBtn.isEnabled(),true);
   dialog=page.waitForEvent('dialog');const wrote=loadBtn.click();await (await dialog).accept();await wrote;
@@ -185,6 +185,67 @@ try {
   await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>!!window.__portfolio?.ports);assert.deepEqual(await lotRead(),lotExpected);
   const multiBackup=await page.evaluate(()=>window.__portfolio.exportPayload());await page.evaluate(x=>window.__portfolio.importPayload(x,{force:true}),multiBackup);assert.deepEqual(await lotRead(),lotExpected);assert.deepEqual(await inboundRead(),inboundValue);
   await page.locator('#btnSet').click();await page.locator('#btnBank').evaluate(el=>{for(let p=el.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;});
+  // A populated target can save an unfunded buy, reload in the red, and record optional cash independently.
+  const otherBooks=()=>page.evaluate(()=>JSON.stringify(window.__portfolio.ports.books.filter(b=>b.id!=='demo-m')));
+  const others=await otherBooks();
+  const cashState=()=>page.evaluate(()=>{const txs=window.__portfolio.ports.books.find(b=>b.id==='demo-m').txs;const L=window.__portfolio.computeLedger(txs);return {balance:L.cash.USD,entries:txs.map(t=>[t.type,t.src||null,t.amount||null]),qty:L.pos.DEMOLOW?.qty};});
+  const initialCash=(await cashState()).entries;
+  const unfunded=wb([['Transactions',[heading,[d,'Buy','DEMOLOW','Unfunded synthetic purchase',10,60,1,-601,'USD']]]]);
+  await load('Cockpit-unfunded-synthetic.xlsx',unfunded);await page.locator('#cockpitDest').selectOption({label:'Demo multiple'});
+  assert.equal(await loadBtn.isEnabled(),true);assert.match(await page.locator('#cockpitResult').innerText(),/-[^\d]*197\.00/);
+  assert.match(await page.locator('#cockpitNegativeCash').innerText(),/להפקיד אחר כך|deposit later/);
+  if(process.env.COCKPIT_NEGATIVE) await page.screenshot({path:process.env.COCKPIT_NEGATIVE,animations:'disabled'});
+  dialog=page.waitForEvent('dialog');const unfundedSaved=loadBtn.click();const negativeDialog=await dialog;
+  assert.match(negativeDialog.message(),/להפקיד אחר כך|deposit later/);await negativeDialog.accept();await unfundedSaved;
+  const afterImport={balance:-197,entries:[...initialCash,['buy','cockpit',null]],qty:10};
+  assert.deepEqual(await cashState(),afterImport);assert.equal(await otherBooks(),others);
+  const selectPort=async id=>{await page.locator('#portPick').click();await page.locator(`[data-port="${id}"]`).click();};
+  const cashActions=page.locator('#portCashActions');
+  await page.locator('nav.bottom [data-tab="portfolio"]').click();
+  await selectPort(await page.evaluate(()=>window.__portfolio.PORT_ALL));assert.equal(await cashActions.isVisible(),false);
+  await selectPort('demo-m');assert.equal(await cashActions.isVisible(),true);
+  await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>!!window.__portfolio?.ports);
+  assert.deepEqual(await cashState(),afterImport);assert.match(await page.locator('#hCash .neg').textContent(),/-[^\d]*197/);
+  assert.match(await page.locator('#psName').innerText(),/Demo multiple/);
+  for(const width of [340,360,412]){
+    await page.setViewportSize({width,height:915});
+    const pillBox=await cashActions.boundingBox();assert.equal(pillBox.height,21);assert.equal(pillBox.width,115);
+    const viewBox=await page.locator('#posView').boundingBox();
+    assert.ok(Math.abs(pillBox.x+pillBox.width/2-viewBox.x-viewBox.width/2)<1,'cash pill centered under view controls');
+    assert.ok(pillBox.y>=viewBox.y+viewBox.height,'cash pill is below view controls');
+    for(const type of ['deposit','withdraw']){
+      const button=cashActions.locator(`[data-cash-entry="${type}"]`), box=await button.boundingBox();
+      assert.ok(box&&box.x>=0&&box.x+box.width<=width&&box.height===19,type+' at '+width);
+      const label=type==='deposit'?/^(Deposit|הפקדה)$/:/^(Withdrawal|Withdraw|משיכה)$/;
+      assert.match(await button.getAttribute('aria-label'),label);
+      assert.equal(await button.innerText(),type==='deposit'?'+':'−');
+      assert.ok(await button.evaluate((el,isDeposit)=>{const [r,g]=getComputedStyle(el).color.match(/\d+/g).map(Number);return isDeposit?g>r:r>g;},type==='deposit'));
+      await button.tap();assert.equal(await page.locator('#txType button.on').getAttribute('data-type'),type);await close();
+    }
+  }
+  if(process.env.COCKPIT_CASH_TOOLS) await page.screenshot({path:process.env.COCKPIT_CASH_TOOLS,animations:'disabled'});
+  const recordCash=async (type,amount,image)=>{
+    await cashActions.locator(`[data-cash-entry="${type}"]`).tap();
+    assert.equal(await page.locator('#txType button.on').getAttribute('data-type'),type);
+    await page.locator('#fCur').selectOption('USD');await page.locator('#fAmt').fill(String(amount));
+    if(type==='deposit')assert.match(await page.locator('#txForm').innerText(),/לאחר ההפקדה היתרה תישאר שלילית|still be negative after this deposit/);
+    if(image) await page.screenshot({path:image,animations:'disabled'});
+    await page.locator('#txForm button[type="submit"]').click();await page.locator('#txForm').waitFor({state:'hidden'});
+  };
+  await recordCash('deposit',60,process.env.COCKPIT_CASH_FORM);
+  const afterDeposit={balance:-137,entries:[...afterImport.entries,['deposit',null,60]],qty:10};
+  assert.deepEqual(await cashState(),afterDeposit);assert.equal(await otherBooks(),others);
+  await recordCash('withdraw',10);
+  const afterWithdrawal={balance:-147,entries:[...afterDeposit.entries,['withdraw',null,10]],qty:10};
+  assert.deepEqual(await cashState(),afterWithdrawal);assert.equal(await otherBooks(),others);
+  await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>!!window.__portfolio?.ports);
+  assert.deepEqual(await cashState(),afterWithdrawal);assert.equal(await otherBooks(),others);
+  await page.locator('#btnSet').click();await page.locator('#btnBank').evaluate(el=>{for(let p=el.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;});
+  await load('Cockpit-unfunded-synthetic-renamed.xlsx',unfunded);await page.locator('#cockpitDest').selectOption({label:'Demo multiple'});
+  await page.locator('[data-cockpit-match="2"]').selectOption('keep');assert.equal(await loadBtn.isEnabled(),false);
+  assert.deepEqual(await cashState(),afterWithdrawal);await close();
+  await page.locator('nav.bottom [data-tab="portfolio"]').click();await selectPort('demo-a');await page.locator('#btnSet').click();await page.locator('#btnBank').evaluate(el=>{for(let p=el.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;});
+  console.log('PASS Cockpit saves a populated portfolio with USD -197 and no forced deposit; persists after reload, then deposit +60 and withdrawal -10 reach USD -147 in that portfolio only. Reimport protection and aggregate read-only maintained.');
   await load('Meitav-synthetic.xlsx',wb([['Data',[['תאריך','פעולה','תמורה בשקל','מטבע','יתרה'],[d,'הפקדה',137,'ILS',137]]]]));
   await page.locator('#bankGo').waitFor(); assert.equal(await page.locator('#bankGo').isEnabled(),true);
   assert.deepEqual(await verify(),expected);assert.deepEqual(unexpectedWrites,[]);
