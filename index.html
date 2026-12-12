@@ -8467,7 +8467,10 @@ function cockpitReplay(rows, E, existing, plan, fileKey, corrections=new Map()){
   for(const {line,values:r} of rows){
     const [rawDate,rawAct,symbol,description,qty,price,rawFee,net,currency]=r;
     const date=bankDate(rawDate), act=String(rawAct??'').trim().toLowerCase();
-    const unresolved=()=>fail('לא ניתן לאמת שורה '+line+'. שום תנועה לא תישמר.','Could not verify row '+line+'. No transactions will be saved.');
+    // Only a known cash-only row may be explicitly excluded. Share events and
+    // reconciliation statements retain their existing all-or-nothing checks.
+    const unresolved=()=>({...fail('לא ניתן לאמת שורה '+line+'. שום תנועה לא תישמר.','Could not verify row '+line+'. No transactions will be saved.'),
+      excludable:!E.checked&&Object.hasOwn(COCKPIT_CASH_TYPES,act)?line:null});
     if(!dateOK(date)||date<prior||date>E.end||!E.cash.has(currency)||!n(net)) return unresolved();
     if(date!==prior) priorTS=-Infinity;prior=date;
     if(plan.skip.has(line)){ if(E.splits.has(line)) used.add(line); continue; }
@@ -8632,13 +8635,13 @@ async function openCockpitPreview(fileName, ledger, wb, X){
   if(typeof window.PortfolioCurrency?.cockpitLotPlan!=='function') return toast(T('רעננו את האתר לפני הייבוא.','Refresh the site before importing.'));
   const E = cockpitEvidence(X,wb), invalidEvidence=!!wb.Sheets['Reconciliation']&&!E;
   const fileKey=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(rows))))].map(b=>b.toString(16).padStart(2,'0')).join('');
-  const decisions=new Map(), corrections=new Map();
+  const decisions=new Map(), corrections=new Map(), excluded=new Set();
   const books=ports.books.map(b=>({id:b.id,name:b.name,opening:b.txs.slice(),before:JSON.stringify(b.txs)}));
   const options=books.map((b,i)=>`<option value="${i}">${esc(b.name)}</option>`).join('');
   const boundary=E?T('בחרו תיק יעד כדי לבדוק את ההתאמה.', 'Choose a destination to check reconciliation.'):T('אין יתרות להשוואה. פעולות חסרות יעצרו את הייבוא; היתרות יחושבו מהתנועות בלבד.', 'No closing balances supplied. Missing actions stop import; balances are calculated from the entries only.');
   const result=`<div class="set-sec"><label class="f"><span>${T('תיק יעד','Destination portfolio')}</span><select id="cockpitDest"><option value="">${T('בחרו תיק','Choose a portfolio')}</option>${options}</select></label>${books.length?'':`<div class="note">${T('בחרו תיק כדי להוסיף את התנועות.','Choose a portfolio to add transactions.')}</div>`}
     <div class="note">${T('הייבוא מתווסף לתיק שנבחר. עסקאות תואמות דורשות החלטה לפני שמירה.','This file adds to the selected portfolio. Matching trades require a decision before saving.')}</div>
-    <div id="cockpitMatches"></div><div id="cockpitFix"></div>
+    <div id="cockpitMatches"></div><div id="cockpitFix"></div><div id="cockpitExcluded"></div>
     <div id="cockpitResult"></div><button type="button" id="cockpitLoad" class="btn btn-primary" disabled>${T('ייבוא','Import')}</button></div>`;
   const counts = new Map();
   for(const r of rows){ const label = String(r.values[1]??'').trim() || T('ללא סוג','No type'); counts.set(label,(counts.get(label)||0)+1); }
@@ -8658,35 +8661,42 @@ async function openCockpitPreview(fileName, ledger, wb, X){
       return `<details class="isec"><summary>#${line}${summary ? ' · '+summary : ''}</summary>${COCKPIT_HEADERS.map((label,i)=>`<div class="irow"><span>${label}</span><bdi class="r" style="overflow-wrap:anywhere">${esc((i===0?date:values[i])??'')}</bdi></div>`).join('')}</details>`;
     }).join('') || `<div class="note">${T('לא נמצאו שורות תנועה.','No transaction rows found.')}</div>`;
   };
-  const dest=$('cockpitDest'), load=$('cockpitLoad'), matchBox=$('cockpitMatches'), fixBox=$('cockpitFix');
+  const dest=$('cockpitDest'), load=$('cockpitLoad'), matchBox=$('cockpitMatches'), fixBox=$('cockpitFix'), exclusionBox=$('cockpitExcluded');
   const target=()=>dest.value===''?null:books[Number(dest.value)];
   const review=()=>{
     const b=target(); if(!b) return null;
     if(books.filter(x=>x.name===b.name).length!==1) return {error:T('יש יותר מתיק אחד בשם הזה. שנו את שם התיק לפני הייבוא.','More than one portfolio has this name. Rename the destination before import.')};
     if(invalidEvidence) return {error:T('פורמט דוח הבקרה לא תקין. שום תנועה לא תישמר.','The reconciliation sheet is invalid. No transactions will be saved.')};
-    const plan=cockpitMerge(rows,b.opening,decisions,fileKey);
+    const remaining=rows.filter(r=>!excluded.has(r.line));
+    if(!remaining.length){const L=computeLedger(b.opening);return {txs:[],L,actual:Object.entries(L.pos).filter(([,p])=>Math.abs(p.qty)>1e-8)};}
+    const plan=cockpitMerge(remaining,b.opening,decisions,fileKey);
     if(plan.errors.length) return {error:plan.errors.join(' '),plan};
     if(plan.pending) return {plan,pending:true};
-    const evidence=E||{checked:false,cash:new Map([['USD',0],['ILS',0]]),positions:new Map(),splits:new Map(),end:bankDate(rows.at(-1)?.values[0])};
+    const evidence=E||{checked:false,cash:new Map([['USD',0],['ILS',0]]),positions:new Map(),splits:new Map(),end:bankDate(remaining.at(-1)?.values[0])};
     if(b.opening.length && E) return {error:T('דוח בקרה עם יתרת פתיחה אפס מחייב תיק ריק.','Zero-opening checks require an empty portfolio.')};
-    return {...cockpitReplay(rows,evidence,b.opening,plan,fileKey,corrections),plan};
+    return {...cockpitReplay(remaining,evidence,b.opening,plan,fileKey,corrections),plan};
   };
   const negativeCash=R=>Object.values(R.L?.cash||{}).some(v=>v<-.005);
   const negativeNote=T('אפשר לייבא עם יתרת מזומן שלילית ולהפקיד אחר כך אם תרצו.','You can import with a negative cash balance and deposit later if you choose.');
+  const lineLabel=line=>{const r=rows.find(r=>r.line===line)?.values;return T('שורה ','Row ')+line+(r?' · '+[bankDate(r[0])||r[0],r[1],r[7],r[8]].filter(v=>v!=null&&String(v).trim()!=='').join(' · '):'');};
+  const omission=T('תנועת המזומן הזו לא תירשם. היתרה והחישובים לא יכללו אותה. יתר השורות ייבדקו מחדש לפני השמירה.','This cash entry will not be recorded or included in balances and calculations. The remaining rows will be checked again before saving.');
   const refresh=()=>{
     const b=target(),R=review();
     $('cockpitBoundary').textContent=!b?boundary:R?.error?T('הייבוא נעצר. לא נשמרו תנועות.','Import stopped. No transactions were saved.'):R&&!R.pending&&!R.txs.length?T('אין תנועות חדשות לשמירה.','No new transactions to save.'):R&&!R.pending?(E?T('הסכומים תואמים לנתוני הבקרה שסופקו.','The totals match the supplied reconciliation data.'):T('הסכומים חושבו מהתנועות. לא סופקו יתרות להשוואה.','Totals calculated from activity. No closing balances were supplied for comparison.')):T('בחרו מה לעשות בכל עסקה תואמת לפני השמירה.','Choose what to do with each matching trade before saving.');
     matchBox.innerHTML=(R?.plan?.conflicts||[]).map(x=>`<div class="isec"><bdi>${esc(x.symbol)} · ${esc(x.date)} · ${esc(x.side)} · ${x.qty} × ${esc(fmtMoneyRaw(x.price,x.currency))}</bdi><label class="f"><span>${T('שורה ','Row ')}${x.line} · ${T('עסקה תואמת','Matching trade')}</span><select data-cockpit-match="${x.line}"><option value="">${T('בחרו פעולה','Choose action')}</option><option value="keep" ${decisions.get(x.line)==='keep'?'selected':''}>${T('להשאיר את הקיימת ולדלג על השורה','Keep existing and skip file row')}</option><option value="replace" ${decisions.get(x.line)==='replace'?'selected':''}>${T('להחליף את העסקה התואמת בלבד','Replace only this matching trade')}</option></select></label></div>`).join('');
     cockpitFixUI(fixBox,R?.need,corrections,refresh);
+    exclusionBox.innerHTML=[...excluded].map(line=>`<div class="isec"><strong>${T('לא תיובא: ','Excluded: ')}</strong><bdi>${esc(lineLabel(line))}</bdi><div class="note">${omission}</div><button type="button" class="btn btn-light btn-sm" data-cockpit-restore="${line}">${T('להחזיר לבדיקה','Restore row')}</button></div>`).join('');
     load.disabled=!R||!!R.error||R.pending||!R.txs?.length;load.style.opacity=load.disabled?'.45':'';load.textContent=R?.error?T('הייבוא חסום','Import blocked'):b?T('ייבוא לתיק ','Import into ')+b.name:T('ייבוא','Import');
-    $('cockpitResult').innerHTML=!R||R.pending?'':R.error?`<div class="warn red">${esc(R.error)}</div>`:`<h4>${E?T('התאמה ליתרות ולהחזקות שסופקו','Matches supplied cash and positions'):T('יתרות והחזקות מחושבות, ללא השוואה','Calculated cash and positions, no comparison')}</h4>${Object.entries(R.L.cash).map(([cur,v])=>`<div class="irow"><bdi>${cur}</bdi><b class="num r">${fmtMoneyRaw(v,cur)}</b></div>`).join('')}${R.txs.length&&negativeCash(R)?`<div class="note" id="cockpitNegativeCash">${negativeNote}</div>`:''}${R.actual.map(([sym,p])=>`<div class="irow"><bdi>${esc(sym)}</bdi><span class="num r">${fmtQtyP(p.qty)} · ${fmtMoneyRaw(p.qty*p.avg,p.cur)}</span></div>`).join('')}`;
+    $('cockpitResult').innerHTML=!R||R.pending?'':R.error?`<div class="warn red">${esc(R.error)}</div>${R.excludable?`<div class="isec"><bdi>${esc(lineLabel(R.excludable))}</bdi><div class="note">${omission}</div><button type="button" class="btn btn-light btn-sm" data-cockpit-exclude="${R.excludable}">${T('לא לייבא את השורה הזו ולבדוק שוב','Exclude this row and check again')}</button></div>`:''}`:`<h4>${E?T('התאמה ליתרות ולהחזקות שסופקו','Matches supplied cash and positions'):T('יתרות והחזקות מחושבות, ללא השוואה','Calculated cash and positions, no comparison')}</h4>${Object.entries(R.L.cash).map(([cur,v])=>`<div class="irow"><bdi>${cur}</bdi><b class="num r">${fmtMoneyRaw(v,cur)}</b></div>`).join('')}${R.txs.length&&negativeCash(R)?`<div class="note" id="cockpitNegativeCash">${negativeNote}</div>`:''}${R.actual.map(([sym,p])=>`<div class="irow"><bdi>${esc(sym)}</bdi><span class="num r">${fmtQtyP(p.qty)} · ${fmtMoneyRaw(p.qty*p.avg,p.cur)}</span></div>`).join('')}`;
   };
-  dest.onchange=()=>{decisions.clear();corrections.clear();refresh();};
+  dest.onchange=()=>{decisions.clear();corrections.clear();excluded.clear();refresh();};
+  $('cockpitResult').onclick=e=>{const button=e.target.closest('[data-cockpit-exclude]');if(!button)return;const line=Number(button.dataset.cockpitExclude);if(!line||review()?.excludable!==line)return;excluded.add(line);refresh();};
+  exclusionBox.onclick=e=>{const button=e.target.closest('[data-cockpit-restore]');if(button&&excluded.delete(Number(button.dataset.cockpitRestore)))refresh();};
   matchBox.onchange=e=>{const row=Number(e.target.dataset.cockpitMatch);if(!row)return;if(e.target.value)decisions.set(row,e.target.value);else decisions.delete(row);refresh();}; refresh();
   load.onclick=()=>{
     const b=target(),R=review(); if(!b||!R||R.error||R.pending||!R.txs?.length) return;
     const caveat=(E?'':T('\nהיתרות חושבו מהתנועות בתיק ובקובץ, ללא השוואה ליתרות סגירה.','\nBalances are calculated from portfolio and workbook activity, not checked against closing balances.'))+(negativeCash(R)?'\n'+negativeNote:'');
-    if(!confirm(T('לייבא לתיק ','Import into ')+b.name+'?\n'+R.txs.length+T(' תנועות',' transactions')+(R.remove.size?T('\nעסקאות קיימות שיוחלפו: ','\nExisting trades to replace: ')+R.remove.size:'')+caveat)) return;
+    if(!confirm(T('לייבא לתיק ','Import into ')+b.name+'?\n'+R.txs.length+T(' תנועות',' transactions')+(R.remove.size?T('\nעסקאות קיימות שיוחלפו: ','\nExisting trades to replace: ')+R.remove.size:'')+(excluded.size?'\n'+T('שורות שלא ייובאו: ','Rows excluded: ')+[...excluded].sort((a,b)=>a-b).join(', ')+'\n'+omission:'')+caveat)) return;
     if(!cockpitSaveTo(b,R.txs,R.remove)){toast(T('התיק השתנה או לא ניתן לשמור. לא בוצע ייבוא.','The destination changed or could not be saved. Nothing was imported.'));return;}
     closeSheet();renderAll();toast(T('הייבוא הושלם לתיק ','Imported into ')+b.name);
   };
