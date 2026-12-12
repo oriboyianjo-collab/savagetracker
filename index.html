@@ -6275,7 +6275,7 @@ function ovLoadSectorBooks(){
 }
 // Separate publication lanes: provider summary percentages never become drilldown data.
 function ovSectorCatalogEntry(t, row){
-  if(!/^[A-Z][A-Z0-9.-]{0,14}$/.test(t) || t==='DRNZ' || !row || row.status!=='ready' || row.basis!=='sec-direct-equity') return null;
+  if(!/^[A-Z][A-Z0-9.-]{0,14}$/.test(t) || t==='DRNZ' || !row || row.status!=='ready' || !['sec-direct-equity','sec-reconciled-stock-sleeve'].includes(row.basis)) return null;
   const calendar = /^\d{4}-\d{2}-\d{2}$/;
   const stamp = Date.parse(row.asOf||'');
   if(typeof row.asOf!=='string' || !calendar.test(row.asOf) || !Number.isFinite(stamp) || new Date(stamp).toISOString().slice(0,10)!==row.asOf || stamp>Date.now() || Date.now()-stamp>180*864e5) return null;
@@ -6289,7 +6289,17 @@ function ovSectorCatalogSnapshot(t, listing, raw){
   if(!Array.isArray(raw.rows) || raw.rows.length>10000 || raw.rows.length<1) return null;
   if(!raw.rows.every(r=>Array.isArray(r) && (typeof r[2]==='number' || /^\d+(?:[.]\d+)?$/.test(String(r[2])))))return null;
   const total=raw.rows.reduce((sum,r)=>sum+Number(r[2]),0);
-  if(!Number.isFinite(total) || !Number.isFinite(raw.reportedEquityPct) || total<90 || total>105 || Math.abs(total-raw.reportedEquityPct)>.25) return null;
+  if(!Number.isFinite(total) || !Number.isFinite(raw.reportedEquityPct)) return null;
+  if(meta.basis==='sec-direct-equity'){
+    if(total<90 || total>105 || Math.abs(total-raw.reportedEquityPct)>.25) return null;
+  } else {
+    // Separately reviewed SEC stock sleeve. Do not weaken the ordinary catalog's coverage gate.
+    const w=raw.filedStockWeights, count=raw.filedStockPositionCount;
+    if(!w || !Number.isFinite(w.common) || !Number.isFinite(w.preferred) || w.common<=0 || w.preferred<0 ||
+       !Number.isInteger(count) || count!==raw.rows.length || raw.rows.some(r=>Number(r[2])<=0) ||
+       total<=0 || total>=90 || Math.abs(w.common+w.preferred-raw.reportedEquityPct)>1e-6 ||
+       Math.abs(total-raw.reportedEquityPct)>1e-6) return null;
+  }
   return {asOf:raw.asOf,url:raw.url,rows:raw.rows};
 }
 function ovCatalogSectorBooks(a,b){
@@ -6309,6 +6319,12 @@ function ovCatalogSectorBooks(a,b){
   const sectors=new Map(da.rows.map(r=>[r[0],r[3]]));
   if(db.rows.some(r=>sectors.has(r[0]) && sectors.get(r[0])!==r[3]))return null;
   return ovSectorBooks({version:1,funds:{[a]:da,[b]:db}},a,b);
+}
+function ovSectorFallbackRow(r,mx,missing){
+  const en=I18n.language==='en', key=esc(r[0]);
+  const status=missing.length ? (en?`Verified sector stock detail is unavailable for ${missing.join(' / ')}.`:`פירוט מניות מאומת לפי סקטור אינו זמין עבור ${missing.join(' / ')}.`)
+    : (en?'The available stock details cannot be matched to this sector percentage.':'אי אפשר להתאים את פירוט המניות הזמין לאחוז הסקטור הזה.');
+  return `<details data-ov-sector="${key}"${ovSecOpen.has(r[0])?' open':''}><summary class="ov-row"><span class="ov-r1"><span class="ov-tk">${esc(ovSectName(r[0]))}</span><span class="ov-nm" aria-hidden="true">⌄</span><span class="ov-wts ltr"><span>${r[2].toFixed(2)}%</span><span>${r[3].toFixed(2)}%</span></span></span><span class="ov-barline"><span style="width:${Math.max(6,r[4]/mx*100).toFixed(0)}%"></span></span></summary><div class="ov-sector-holdings"><p class="ov-uncl">${esc(status)}</p></div></details>`;
 }
 function ovSecHolding(r){ const w = v=>v>0 ? v.toFixed(2)+'%' : '–';
   const body = `<span class="ov-r1"><span class="ov-tk ltr">${esc(r[0])}</span><span class="ov-nm">${esc(r[1])}</span><span class="ov-wts ltr"><span>${w(r[2])}</span><span>${w(r[3])}</span></span></span>`;
@@ -6413,9 +6429,10 @@ function renderOv(){ const head = $('etfPick'), body = $('etfTiles'); if(!head |
       h+=`<div class="ov-list ov-sec${dim}"><div class="ov-lh"><b>${I18n.p("ui-1627","חפיפה סקטוריאלית")}</b></div><div class="ov-uncl">${esc(text)}</div></div>`; }
     else if(!S) h += `<div class="ov-list ov-sec${dim}"><div class="ov-lh"><b>${I18n.p("ui-1627","חפיפה סקטוריאלית")}</b></div><div class="ov-uncl">${I18n.p("ui-1628","אין נתוני סקטורים לאחת הקרנות.")}</div></div>`;
     else { const smx = S.rows.length ? Math.max(...S.rows.map(r=>Math.max(r[2],r[3])), 1) : 1;
+      const missing=[a,b].filter(t=>ovSectorIndex===null || (ovSectorIndex && !ovSectorCatalogEntry(t,ovSectorIndex[t])));
       h += `<div class="ov-list ov-sec${dim}"><div class="ov-lh"><b>${I18n.p("ui-1627","חפיפה סקטוריאלית")} · ${S.ov.toFixed(0)}%</b><span class="ltr ov-colh"><span>${esc(a)}</span><span>${esc(b)}</span></span></div>`
-        + S.rows.map(r=>ovRow(r, smx, 1)).join('')
-        + ((S.noA>0 || S.noB>0) ? ovRow(['unclassified','',S.noA,S.noB,Math.min(S.noA,S.noB)], smx, 1) : '') + `</div>`; }
+        + S.rows.map(r=>ovSectorFallbackRow(r,smx,missing)).join('')
+        + ((S.noA>0 || S.noB>0) ? ovSectorFallbackRow(['unclassified','',S.noA,S.noB,Math.min(S.noA,S.noB)],smx,missing) : '') + `</div>`; }
   }
   if(!$('ovChipsWrap')) body.innerHTML = '<div id="ovChipsWrap"></div><div id="ovSearchWrap"></div><div id="ovResWrap"></div>';   // stable wrappers: a redraw must not destroy the focused search input (keyboard-close fix, Ori 2026-12-10)
   $('ovChipsWrap').innerHTML = chips;

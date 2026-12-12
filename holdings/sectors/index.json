@@ -603,6 +603,13 @@
       "accession": "000120946626001300",
       "taxonomy": "sec-figi-sm-v1"
     },
+    "DRAM": {
+      "asOf": "2026-09-30",
+      "basis": "sec-reconciled-stock-sleeve",
+      "taxonomy": "sec-figi-sm-v1",
+      "status": "ready",
+      "accession": "000089418926031428"
+    },
     "DRES": {
       "status": "ready",
       "basis": "sec-direct-equity",

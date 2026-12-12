@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "symbol": "DRAM",
+  "asOf": "2026-09-30",
+  "basis": "sec-reconciled-stock-sleeve",
+  "taxonomy": "sec-figi-sm-v1",
+  "url": "https://www.sec.gov/Archives/edgar/data/1976517/000089418926031428/primary_doc.xml",
+  "full": true,
+  "weightBasis": "net-assets",
+  "reportedEquityPct": 56.8156776462,
+  "filedStockWeights": {
+    "common": 56.711458068,
+    "preferred": 0.1042195782
+  },
+  "filedStockPositionCount": 12,
+  "rows": [
+    [
+      "MU",
+      "Micron Technology Inc",
+      "0.0061821753",
+      "technology"
+    ],
+    [
+      "603986.CN",
+      "GigaDevice Semiconductor Class A",
+      "0.9368501209",
+      "technology"
+    ],
+    [
+      "285A.JP",
+      "Kioxia Holdings Corp",
+      "3.2443191890",
+      "technology"
+    ],
+    [
+      "005930.KR",
+      "Samsung Electronics (common)",
+      "18.6828015190",
+      "technology"
+    ],
+    [
+      "005935.KR",
+      "Samsung Electronics (preferred)",
+      "0.1042195782",
+      "technology"
+    ],
+    [
+      "SNDK",
+      "Sandisk Corp",
+      "4.7172777241",
+      "technology"
+    ],
+    [
+      "STX",
+      "Seagate Technology Holdings",
+      "4.7557490560",
+      "technology"
+    ],
+    [
+      "2408.TW",
+      "Nanya Technology Corp",
+      "2.4777977215",
+      "technology"
+    ],
+    [
+      "000660.KR",
+      "SK hynix (ordinary)",
+      "16.5153759294",
+      "technology"
+    ],
+    [
+      "2344.TW",
+      "Winbond Electronics Corp",
+      "1.1451077469",
+      "technology"
+    ],
+    [
+      "SKHY",
+      "SK hynix (ADR)",
+      "0.6016730478",
+      "technology"
+    ],
+    [
+      "WDC",
+      "Western Digital Corp",
+      "3.6283238381",
+      "technology"
+    ]
+  ]
+}
