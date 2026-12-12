@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-<script src="./i18n-runtime.js"></script><script src="./i18n-en.js"></script><script src="./content-language.js"></script><script src="./mini-ema.js"></script><script src="./mini-sma.js"></script><script src="./portfolio-currency.js"></script><script src="./portfolio-fx.js"></script><script src="./portfolio-tax-fx.js"></script><link rel="stylesheet" href="./mini-ema.css"><link rel="stylesheet" href="./mini-sma.css">
+<script src="./i18n-runtime.js"></script><script src="./i18n-en.js"></script><script src="./content-language.js"></script><script src="./mini-ema.js"></script><script src="./mini-sma.js"></script><script src="./portfolio-currency.js?v=cockpit-lots-1"></script><script src="./portfolio-fx.js"></script><script src="./portfolio-tax-fx.js"></script><link rel="stylesheet" href="./mini-ema.css"><link rel="stylesheet" href="./mini-sma.css">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#1e3a8a">
@@ -2233,6 +2233,7 @@ const TX_LABELS = {buy:I18n.p("ux-0139","קנייה"), sell:I18n.p("ux-0140","מ
 const TX_ICONS = {symchange:'🔁', fraczero:'🧹', buy:'🛒', sell:'💰', deposit:'⬇️', withdraw:'⬆️', convert:'💱', dividend:'💵', interest:'🏦', bonus:'🎁', tax:'🏛️', taxrefund:'↩️', split:'✂️', taxacct:'📒', fee:'🧾', sharebonus:'🎁'};
 const TX_SHORT = {dividend:I18n.p("ux-0155","דיבידנד"), interest:I18n.p("ux-0156","ריבית"), tax:I18n.p("ux-0157","מס"), taxrefund:I18n.p("ux-0158","החזר מס"), fee:I18n.p("ux-0159","עמלה"), split:I18n.p("ux-0160","פיצול")};
 // cash-only income/expense rows (sign applied to amount; amount may be negative for a reversal). Not deposits → they count in P/L.
+TX_LABELS.cockpitLots='Cockpit'; TX_LABELS.cockpitNote='Cockpit';
 const CASH_FLOW = {dividend:1, interest:1, bonus:1, tax:-1, taxrefund:1, fee:-1};
 // broker tax-account bookkeeping rows (no cash): מס עתידי → מס לשלם → מס ששולם for gains; מגן מס for losses (in tax shekels)
 const TAXACCT = {future:{in:I18n.p("ux-0161","מס עתידי שוחרר"), out:I18n.p("ux-0162","מס עתידי נרשם (על רווח הון)")}, payable:{in:I18n.p("ux-0163","מס לשלם בוטל"), out:I18n.p("ux-0164","מס לשלם נרשם")}, shield:{in:I18n.p("ux-0165","מגן מס נוצר (מהפסד הון)"), out:I18n.p("ux-0166","מגן מס נוצל")}, note:{in:I18n.p("ux-0167","רישום מס של הבנק"), out:I18n.p("ux-0168","רישום מס של הבנק")}};
@@ -2672,7 +2673,8 @@ function alertPortName(){
   return (b && b.name) || portNameMain();
 }
 function bookEquity(id){
-  const txs = id===PORT_ALL ? allBookTxs() : ((ports.books.find(x=>x.id===id)||{}).txs||[]);
+  const all=id===PORT_ALL?allBookTxs():null;
+  const txs=id===PORT_ALL?(all.some(t=>t.type==='cockpitLots'&&t.src==='cockpit')?ports.books.flatMap(b=>b.txs.map(t=>({...t,_pid:b.id}))):all):((ports.books.find(x=>x.id===id)||{}).txs||[]);
   try{ return withBookTxs(txs, ()=> hdrVals(computeAll()).eq); }catch(e){ return null; }
 }
 function fmtPortVal(v){
@@ -2974,7 +2976,7 @@ function fracCandidates(txs){
   const L = newLedger(), last = {}, out = [], sorted = sortedTxs(txs), dis = state.fracDismiss || {};
   sorted.forEach(t=>{ applyTx(L, t); [t.symbol, t.toSymbol].forEach(s=>{ if(s) last[s] = t; }); });
   Object.values(L.pos).forEach(P=>{ const sym = P.sym, q = P.qty, lt = last[sym];
-    if(!(q > 1e-9 && q < 1 - 1e-9) || !lt || isCrypto(sym)) return;
+    if(!(q > 1e-9 && q < 1 - 1e-9) || !lt || lt.src==='cockpit' || isCrypto(sym)) return;
     const own = sorted.filter(t=>t.symbol===sym || t.toSymbol===sym);
     if(own.some(t=>(t.type==='buy' || t.type==='sell') && Math.abs(num(t.qty) - Math.round(num(t.qty))) > 1e-9)) return;   // traded in fractions → a genuine fractional holding
     const fromEvent = own.some(t=>(t.type==='split' && !t.dupSkip && !t.voided) || (t.type==='sharebonus' && !t.voided) || t.type==='symchange');
@@ -3049,10 +3051,11 @@ function withholdingCashRate(t){
  const e=cashExecutionEvidence(t);if(e)return e.from===t.currency?num(e.rate):1/num(e.rate);
  return t.currency==='USD'?boiRate(t.date):null;
 }
+function cockpitSeparateBooks(txs){return txs.some(t=>t._pid!=null&&t.type==='cockpitLots'&&t.src==='cockpit');}
 function currencyEconomic(base=dispCur()){
  const key=JSON.stringify([state.txs,state.quotes,state.manual,state.manualCurrency,state.fx,fxx,fxxAsOf,Math.floor(Date.now()/60000),datedFx.version,today()]);
  if(key!==currencySnapshotKey){currencySnapshotKey=key;currencySnapshots={}}
- return currencySnapshots[base]||(currencySnapshots[base]=PortfolioCurrency.evaluate(state.txs.map(t=>{const e=cashExecutionEvidence(t);return e?{...t,fxEvidence:e}:t}),nativeQuote,accountingRate,base,today()));
+ return currencySnapshots[base]||(currencySnapshots[base]=(cockpitSeparateBooks(state.txs)?PortfolioCurrency.evaluateBooks:PortfolioCurrency.evaluate)(state.txs.map(t=>{const e=cashExecutionEvidence(t);return e?{...t,fxEvidence:e}:t}),nativeQuote,accountingRate,base,today()));
 }
 function extendDatedTaxFx(){
  // Only BOI-labelled observations extend the statutory ledger. Independent from economic FX.
@@ -3141,11 +3144,47 @@ function newLedger(){ return {cash:{ILS:0,USD:0}, pos:{}, netDepILS:0, netDepUSD
 function lotsQty(P){ return (P.lots||[]).reduce((a,l)=>a+l.q, 0); }
 function syncAvg(P){ const q = lotsQty(P); if(P.qty > 1e-9 && q > 1e-9) P.avg = P.lots.reduce((a,l)=>a+l.q*l.c, 0)/q; if(Math.abs(P.qty) < 1e-9){ P.qty = 0; P.avg = 0; P.lots = []; } }
 function takeLots(P, q, lifo){ let cost = 0, out = []; const LT = P.lots || (P.lots = []);   // removes q units FIFO (or LIFO = newest first); returns their cost and the pieces
-  while(q > 1e-9 && LT.length){ const l = lifo ? LT[LT.length-1] : LT[0], d = Math.min(l.q, q); cost += d*l.c; out.push({q:d, c:l.c, date:l.date}); l.q -= d; q -= d; if(l.q <= 1e-9){ if(lifo) LT.pop(); else LT.shift(); } }
+  while(q > 1e-9 && LT.length){ const l = lifo ? LT[LT.length-1] : LT[0], d = Math.min(l.q, q); cost += d*l.c; out.push({q:d, c:l.c, date:l.date,currency:l.currency,cockpitId:l.cockpitId,cockpitBook:l.cockpitBook}); l.q -= d; q -= d; if(l.q <= 1e-9){ if(lifo) LT.pop(); else LT.shift(); } }
   if(q > 1e-9){ cost += q*(P.avg||0); out.push({q, c:P.avg||0, date:null}); }          // no lot left (data gap): fall back to the average
   return {cost, out}; }
 function scaleLots(P, r){ if(r > 0) (P.lots||[]).forEach(l=>{ l.q *= r; l.c /= r; }); }
+function cockpitApplyLots(t, getLots, createLots, sync, tax=false){
+  const wrap=s=>(getLots(s)||[]).map(l=>({lot:l,qty:l.q,native:l.c,currency:l.currency,cockpitBook:l.cockpitBook}));
+  const changes=PortfolioCurrency.cockpitLotPlan(t,wrap,l=>l.lot.cockpitId);
+  if(!changes) return false;
+  if(t.lotOps.some(o=>o.kind==='in'&&getLots(o.symbol)?.some(l=>l.q<0))) return false;
+  const affected=new Set();
+  for(const [i,{o,lot:w}] of changes.entries()){
+    const lot=w?.lot, src=createLots(o.symbol), id=t.id+'|'+i, cur=t.currency;
+    const replace=(...next)=>src.splice(src.indexOf(lot),1,...next.filter(l=>l.q>1e-9));
+    affected.add(o.symbol);
+    if(o.kind==='in'){
+      const c=o.basis/o.qty, taxBasis=cur==='ILS'?o.basis:o.taxILS;
+      src.push({q:o.qty,c,date:o.acquired,currency:cur,cockpitId:id,cockpitBook:t._pid,...(tax?{ils:Number.isFinite(taxBasis)?taxBasis/o.qty:null,taxKnown:Number.isFinite(taxBasis),cpi:cur==='ILS'?cpiKnown(o.acquired):null}:{})});
+    }else if(o.kind==='out') replace({...lot,q:lot.q-o.qty});
+    else if(o.kind==='basis'){
+      const delta=o.basis/o.qty;
+      replace({...lot,q:o.qty,c:lot.c+delta,cockpitId:id,...(tax?{ils:lot.ils==null||!Number.isFinite(o.taxILS)?null:lot.ils+o.taxILS/o.qty,taxKnown:lot.taxKnown&&Number.isFinite(o.taxILS)}:{})},{...lot,q:lot.q-o.qty});
+    }else if(o.kind==='allocate'){
+      const f=o.fraction, child=lot.q*f/o.childQty; affected.add(o.to);
+      createLots(o.to).push({...lot,q:o.childQty,c:lot.c*child,cockpitId:id,...(tax?{ils:lot.ils==null?null:lot.ils*child}:{})});
+      replace({...lot,c:lot.c*(1-f),...(tax?{ils:lot.ils==null?null:lot.ils*(1-f)}:{})});
+    }
+  }
+  if(t.lotOps[0].kind==='in'||t.lotOps[0].kind==='allocate') affected.forEach(s=>createLots(s).sort((a,b)=>String(a.date).localeCompare(String(b.date))));
+  affected.forEach(sync);
+  return true;
+}
 function applyTx(L, t, fxForDeposit){
+  if(t.type==='cockpitNote'&&t.src==='cockpit') return;
+  if(t.type==='cockpitLots'){
+    if([t.symbol,t.toSymbol].filter(Boolean).some(s=>L.pos[s]?.qty<0||L.pos[s]?.qty>0&&L.pos[s].cur!==t.currency)){L.cockpitInvalid=true;return;}
+    const create=s=>(L.pos[s]||(L.pos[s]={sym:s,cur:t.currency,qty:0,avg:0,realized:0,fees:0,lots:[]})).lots;
+    const ok=cockpitApplyLots(t,s=>L.pos[s]?.lots,create,s=>{const P=L.pos[s];P.qty=lotsQty(P);P.openDate=P.lots[0]?.date;syncAvg(P);});
+    if(!ok){L.cockpitInvalid=true;return;}
+    if(t.assetFlow){const rate=t.currency==='USD'?(num(t.fx)||fxForDeposit||fxNow()||0):1;L.netDepILS+=t.assetFlow*rate;const usdRate=t.currency==='ILS'?(boiRate(t.date)||fxForDeposit||rateOn(t.date)||fxNow()):1;if(usdRate)L.netDepUSD+=t.assetFlow/usdRate;}
+    return;
+  }
   if(t.type==='taxacct') return;                              // broker tax bookkeeping: informational, never moves cash
   const amt = num(t.amount)||0, fee = num(t.fee)||0;
   if(t.currency){ if(!Object.hasOwn(L.cash,t.currency)) L.cash[t.currency]=0; if(!Object.hasOwn(L.fees,t.currency)) L.fees[t.currency]=0; }
@@ -3180,7 +3219,7 @@ function applyTx(L, t, fxForDeposit){
     const mv = Math.min(P.qty, num(t.qty) || P.qty), tk = takeLots(P, mv), cost = tk.cost;
     const Q = L.pos[t.toSymbol] || (L.pos[t.toSymbol] = {sym:t.toSymbol, cur:P.cur, qty:0, avg:0, realized:0, fees:0, openDate:P.openDate, lots:[]});
     const nq = Q.qty + mv*r; Q.avg = nq > 1e-9 ? (Math.max(0,Q.qty)*Q.avg + cost)/nq : 0; Q.qty = nq; if(!Q.openDate) Q.openDate = P.openDate;
-    if(!Q.lots) Q.lots = []; tk.out.forEach(l=>Q.lots.push({q:l.q*r, c:l.c/r, date:l.date})); syncAvg(Q);
+    if(!Q.lots) Q.lots = []; tk.out.forEach(l=>Q.lots.push({...l,q:l.q*r,c:l.c/r})); syncAvg(Q);
     P.qty -= mv; syncAvg(P); return; }
   if((t.type==='sharebonus' || t.type==='split') && t.voided) return;   // replaced by a corrected split (kept visible)
   if(t.type==='sharebonus' && num(t.qty) < 0){                // bank removed shares without cash (part of a reverse split): same total cost, fewer units
@@ -3218,10 +3257,10 @@ function applyTx(L, t, fxForDeposit){
       P.realized += cover*(P.avg - p) - fee*cover/q;
       P.qty += cover; if(Math.abs(P.qty)<1e-9){ P.qty=0; P.avg=0; }
       const rem = q - cover;
-      if(rem > 1e-9){ P.qty = rem; P.avg = p + (fee*rem/q)/rem; P.openDate = t.date; P.lots = [{q:rem, c:p + fee/q, date:t.date}]; }
+      if(rem > 1e-9){ P.qty = rem; P.avg = p + (fee*rem/q)/rem; P.openDate = t.date; P.lots = [{q:rem, c:p + fee/q,date:t.date,currency:cur,cockpitId:t.id,cockpitBook:t._pid}]; }
     } else {
       if(P.qty===0){ P.openDate = t.date; P.lots = []; }
-      P.lots.push({q, c:p + fee/q, date:t.date});              // new FIFO lot, cost incl. the buy fee
+      P.lots.push({q, c:p + fee/q,date:t.date,currency:cur,cockpitId:t.id,cockpitBook:t._pid});              // new FIFO lot, cost incl. the buy fee
       P.qty += q; syncAvg(P);
     }
   } else if(t.type==='sell'){
@@ -3320,17 +3359,22 @@ function lotSale(LT, cur, q, pu, date, consume, lifo, hypothetical=false){
 //  taxable result per sale = original lot method, ILS cost at each buy's trade-date BOI rate; USD: lower of nominal-ILS and dollar gain; ILS: real (CPI) vs nominal
 //  loss → shield += |taxable|×rate, and if tax was already paid this year the bank refunds it (estimated until the refund row appears)
 //  gain → tax = max(0, taxable×rate − shield), shield −= used · the shield resets on Jan 1 · imported rows keep the bank's own estimate
+function cockpitTaxSaleKey(t){return t._pid==null?t.id:JSON.stringify([t._pid,t.id]);}
 function taxModel(txs){
-  const L = newLedger(), rate = taxRate(), Y = {}, sales = {}, lots = {}, list = sortedTxs(txs);
+  const summaryLedger=newLedger(), summaryLots={}, perBook=new Map(), separate=cockpitSeparateBooks(txs), rate = taxRate(), Y = {}, sales = {}, list = sortedTxs(txs);
   const yo = y => Y[y] || (Y[y] = {y, gainTax:0, lossShield:0, used:0, due:0, paid:0, refund:0, refundEst:0, shieldEnd:0, sales:0, complete:true, saleUnknown:false, pendDate:null, knownDate:null, wiped:false, paidKnown:true, refundKnown:true, b:{future:0, payable:0, shield:0, has:false}});
   const refundable = o => Math.max(0, Math.max(o.paid, o.due) - o.refund - o.refundEst);
   let yr = null, S = 0;
   list.forEach(t=>{
+    const key=t._pid??'';
+    if(separate&&!perBook.has(key))perBook.set(key,{L:newLedger(),lots:{}});
+    const {L,lots}=separate?perBook.get(key):{L:summaryLedger,lots:summaryLots};
     const y = String(t.date||'').slice(0,4); if(!y) return;
     if(y!==yr){ if(yr) yo(yr).shieldEnd = S; S = 0; yr = y; }
     const o = yo(y), trade = (t.type==='sell'||t.type==='buy') && t.symbol;
     const P0 = trade ? L.pos[t.symbol] : null, held0 = P0 ? P0.qty : 0, before = P0 ? P0.realized : 0;
     applyTx(L, t);
+    if(t.type==='cockpitLots'&&!cockpitApplyLots(t,s=>lots[s],s=>lots[s]||(lots[s]=[]),()=>{},true)){o.complete=false;o.saleUnknown=true;if(!o.pendDate)o.pendDate=t.date;}
     if(t.type==='split' && !t.dupSkip && !t.voided && lots[t.symbol]){ const r = num(t.ratio); if(r>0) lots[t.symbol].forEach(l=>{ l.q *= r; l.c /= r; if(l.ils!=null)l.ils /= r; }); }
     if(t.type==='fraczero' && lots[t.symbol]){ let q = num(t.qty)||0; while(q > 1e-9 && lots[t.symbol].length){ const l = lots[t.symbol][0], d = Math.min(l.q, q); l.q -= d; q -= d; if(l.q <= 1e-9) lots[t.symbol].shift(); } }
     if(t.type==='symchange' && lots[t.symbol] && t.toSymbol){ let mv = Math.min(lots[t.symbol].reduce((a,l)=>a+l.q,0), num(t.qty) || Infinity); const r = num(t.ratio)||1, D = lots[t.toSymbol] || (lots[t.toSymbol] = []);
@@ -3346,7 +3390,7 @@ function taxModel(txs){
       let calc = null, other = 0, otherKnown=true;
       if(t.type==='buy' && q>0){
         const longQ = held0 < 0 ? Math.max(0, q + held0) : q, c = (q*p + fee)/q;
-        if(longQ > 1e-9) LT.push({q:longQ, c, ils: cur==='USD' ? (taxFx(t.date)==null?null:c*taxFx(t.date)) : cur==='ILS'?c:null, cpi: cur==='USD' ? null : cpiKnown(t.date), taxKnown:cur==='USD'?taxFx(t.date)!=null:cur==='ILS', date:t.date});
+        if(longQ > 1e-9) LT.push({q:longQ, c, ils: cur==='USD' ? (taxFx(t.date)==null?null:c*taxFx(t.date)) : cur==='ILS'?c:null, cpi: cur==='USD' ? null : cpiKnown(t.date), taxKnown:cur==='USD'?taxFx(t.date)!=null:cur==='ILS', date:t.date,currency:cur,cockpitId:t.id,cockpitBook:t._pid});
         if(held0 < -1e-9){other = d * (cur==='USD' ? taxFx(t.date) : 1);otherKnown=['USD','ILS'].includes(cur)&&(cur!=='USD'||taxFx(t.date)!=null);}         // covering a short: plain P/L in ILS
       }
       if(t.type==='sell' && q>0){
@@ -3365,7 +3409,7 @@ function taxModel(txs){
         else if(e<0){ s.added = -e; S += -e; o.lossShield += -e;
           const r = Math.min(S, refundable(o)); if(r > 0.005){ s.refundEst = r; o.refundEst += r; S -= r; } }   // the bank refunds this year's tax from the new shield
         if(!pend) o.knownDate = t.date;
-        s.after = S; o.sales++; sales[t.id] = s;
+        s.after = S; o.sales++; sales[separate?cockpitTaxSaleKey(t):t.id] = s;
       }
     }
     if((t.type==='tax'||t.type==='taxrefund') && t.taxKind==='cgt'){
@@ -3385,7 +3429,19 @@ function taxModel(txs){
   for(const o of years){if(!o.complete&&(o.y!==curY||!o.paidKnown||!o.refundKnown)){o.wiped=true;for(const k of ['gainTax','lossShield','used','due','refundEst','shieldEnd','outstanding'])o[k]=null;}if(!o.paidKnown)o.paid=null;if(!o.refundKnown)o.refund=null;}
   for(const sale of Object.values(sales)){const yo_=Y[sale.date.slice(0,4)];if(!yo_?.complete){sale.complete=false;if(yo_?.wiped||sale.pend)for(const k of ['before','used','due','added','refundEst','after'])sale[k]=null;}}
   const sumKnown=k=>years.every(o=>o[k]!=null)?years.reduce((a,o)=>a+o[k],0):null, sumDone=k=>years.every(o=>o.complete&&o[k]!=null)?years.reduce((a,o)=>a+o[k],0):null;
-  return {L, lots, years, Y, sales, curY, cur:C, shieldNow:C.wiped?null:(yr===curY?S:0), refundableNow:C.wiped?null:refundable(C), refundEstNow:C.refundEst, hypOk:C.complete,
+  if(separate)for(const {L,lots} of perBook.values()){
+    for(const part of ['cash','fees','flows'])for(const [key,v] of Object.entries(L[part]))summaryLedger[part][key]=(summaryLedger[part][key]||0)+v;
+    for(const part of ['netDepILS','netDepUSD','cgtILS'])summaryLedger[part]+=L[part];
+    for(const [sym,list] of Object.entries(lots))summaryLots[sym]=(summaryLots[sym]||[]).concat(list);
+    for(const [sym,p] of Object.entries(L.pos)){
+      if(!summaryLedger.pos[sym])summaryLedger.pos[sym]={...p,lots:p.lots.slice()};else{
+        const q=summaryLedger.pos[sym], total=q.qty+p.qty, cost=q.qty*q.avg+p.qty*p.avg;
+        q.qty=total;q.avg=Math.abs(total)>1e-9?cost/total:0;q.realized+=p.realized;q.fees+=p.fees;q.lots.push(...p.lots);
+        if(p.openDate&&(!q.openDate||p.openDate<q.openDate))q.openDate=p.openDate;
+      }
+    }
+  }
+  return {L:summaryLedger, lots:summaryLots, years, Y, sales, curY, cur:C, shieldNow:C.wiped?null:(yr===curY?S:0), refundableNow:C.wiped?null:refundable(C), refundEstNow:C.refundEst, hypOk:C.complete,
     dueAll:sumDone('due'), outstanding:sumDone('outstanding'), outstandingKnown:sumKnown('outstanding'), approx: !TAXD};
 }
 function priceOf(sym){
@@ -3868,6 +3924,7 @@ function setReturnMethod(m){if(!['IRR','TWR'].includes(m))return;returnMethod=m;
 
 // Reconstruct daily portfolio value (OHLC) + time-weighted return from the transaction log and historical prices
 async function buildPerformance(){
+ const evaluate=cockpitSeparateBooks(state.txs)?PortfolioCurrency.evaluateBooks:PortfolioCurrency.evaluate;
  const transactionSignature=JSON.stringify(state.txs),txs=sortedTxs();if(!txs.length){returnPerf=null;return null}
  const start=txs[0].date,end=today(),syms=[...new Set(txs.flatMap(t=>[t.symbol,t.toSymbol]).filter(Boolean))],H={};
  await Promise.all([ensureCurrencyData(),...syms.map(async sym=>{const first=txs.find(t=>t.symbol===sym||t.toSymbol===sym).date;H[sym]=await getHistory(sym,addDays(first,-7))})]);
@@ -3881,7 +3938,7 @@ async function buildPerformance(){
    if(d===end&&nativeQuote(sym))quotes[sym]=nativeQuote(sym);
   }
   const r=(from,to,date,ev,purpose)=>date===end?accountingRate(from,to,date,ev,purpose):datedFx.rate(from,to,date,ev);
-  const I=PortfolioCurrency.evaluate(dayTx,quotes,r,'ILS',d,sessionI),U=PortfolioCurrency.evaluate(dayTx,quotes,r,'USD',d,sessionU);
+  const I=evaluate(dayTx,quotes,r,'ILS',d,sessionI),U=evaluate(dayTx,quotes,r,'USD',d,sessionU);
   for(const issue of [...I.issues,...U.issues])if(issue.reason==='missing-native-quote')noHist.add(issue.symbol);
   const fields={o:I.equity,h:I.equity,l:I.equity}; // close-only valuation; no synthetic intraday portfolio candles
   const valid=I.equity!=null&&U.equity!=null;const fx=r('USD','ILS',d).value;
@@ -4434,7 +4491,7 @@ function livePatch(){
 function txDesc(t){
   if(CASH_FLOW[t.type]){
     const cur=t.currency,v=CASH_FLOW[t.type]*(num(t.amount)||0), k = t.taxKind;
-    let l = TX_LABELS[t.type];
+    let l = t.src==='cockpit'&&t.cockpitAction==='capital gain distribution'?bankReviewText('חלוקת רווח הון','Capital gain distribution'):TX_LABELS[t.type];
     if(t.type==='tax') l = k==='cgt' ? I18n.p("ui-0235","מס רווחי הון ששולם") : k==='foreign' ? I18n.p("ui-0236","מס במקור בחו״ל") : k==='il' ? I18n.p("ui-0237","מס ישראלי על דיבידנד") : k==='int' ? I18n.p("ui-0238","מס על ריבית/תקבולים") : I18n.p("ui-0239","מס ששולם");
     else if(t.type==='taxrefund') l = k==='cgt' ? I18n.p("ui-0240","זיכוי מס רווחי הון") : k==='foreign' ? I18n.p("ui-0241","החזר מס במקור (חו״ל)") : k==='il' ? I18n.p("ui-0242","החזר מס ישראלי") : k==='int' ? I18n.p("ui-0243","החזר מס על ריבית/תקבולים") : I18n.p("ui-0244","החזר מס");
     else if(t.type==='interest' && v<0) l = I18n.p("ui-0245","ריבית חובה");
@@ -4442,6 +4499,7 @@ function txDesc(t){
     if(t.type==='dividend' && v<0) l = I18n.p("ui-0247","ביטול דיבידנד");
     return {t1:`${l}${t.symbol?` <span class="ltr">${esc(t.symbol)}</span>`:''}${cur==='USD'?I18n.p("ux-0270"," <span class=\"muted\">· דולרים</span>"):''}`, amt:fmtSigned(v, cur), c:cls(v)};
   }
+  if(t.type==='cockpitLots'||t.type==='cockpitNote') return {t1:`Cockpit · ${esc(t.note||'')}`,amt:'',c:''};
   if(t.type==='taxacct'){ const l = (TAXACCT[t.acct]||{})[t.dir] || TX_LABELS.taxacct, d = taxAcctDelta(t);
     return {t1:`${l}${I18n.p("ux-0271"," <span class=\"tag taxi\">ללא תנועת מזומן</span>")}`, amt:fmtMoney(num(t.amount)||0,'ILS'), c:''}; }
   const vd = t.voided ? `${I18n.p("ui-0248"," · <b class=\"neg\">בוטל – הוחלף בפיצול מתוקן</b>")}` : '';
@@ -4456,7 +4514,7 @@ function txDesc(t){
   return {t1:`${TX_LABELS[t.type]}${t.type==='sell' && t.lotMethod==='lifo' ? '<span class="tag lifo">LIFO</span>' : ''} <span class="ltr">${esc(t.symbol)}</span> · <span class="num">${hidden() ? MASK : fmtQty(t.qty)+' × '+fmtPrice(t.price,t.currency)}</span>`,
     amt: fmtSigned((t.type==='buy'?-1:1)*t.qty*t.price - (t.fee||0), t.currency), c: t.type==='buy'?'neg':'pos'};
 }
-function isAssetTrade(t){ return t.type==='buy'||t.type==='sell'||t.type==='convert'; }
+function isAssetTrade(t){ return t.type==='buy'||t.type==='sell'||t.type==='convert'||(t.src==='cockpit'&&['cockpitLots','cockpitNote','symchange','split'].includes(t.type)); }
 function paidCommissionTotals(txs){
   const totals = {};
   for(const t of txs){
@@ -7325,6 +7383,7 @@ function openTxForm(type, preset, editId, backSym, after){
     } else { toast(I18n.p("ui-1521","בחרו תיק כדי לערוך או להוסיף עסקה")); return; }
   }
   const t = editId ? state.txs.find(x=>x.id===editId) : null;
+  if(t && (t.type==='cockpitLots'||t.type==='cockpitNote'||t.src==='cockpit'&&['symchange','split'].includes(t.type))) return toast(bankReviewText('פעולת Cockpit ניתנת לעיון בלבד.','This Cockpit entry is read-only.'));
   if(t && t.type==='taxacct') return openTaxAcct(t, backSym);
   if(t && t.type==='sharebonus') return openShareBonus(t, backSym);
   if(t && t.type==='fraczero') return openFracZero(t, backSym);
@@ -7575,7 +7634,7 @@ function openPosition(sym){ heldSheetBack = null; posReturnMode='price';ui.posRa
   drawPosChart(sym); scanHeldSplits([sym]);
 }
 let TXTAX = null;                                  // per-render cache of the tax model (shield after each sale)
-function saleTaxNote(t){ if(t.type!=='sell' && t.type!=='buy') return ''; const s = TXTAX && TXTAX.sales[t.id]; if(!s || hidden()) return '';
+function saleTaxNote(t){ if(t.type!=='sell' && t.type!=='buy') return ''; const s = TXTAX && (TXTAX.sales[cockpitTaxSaleKey(t)]||TXTAX.sales[t.id]); if(!s || hidden()) return '';
   return s.e>0 ? `${I18n.p("ui-0955"," · מס משוער <span class=\"num\">")}${fmtMoney(s.due,'ILS')}</span>${s.used>0.005?`${I18n.p("ui-0954"," (קוזז <span class=\"num\">")}${fmtMoney(s.used,'ILS')}</span>)`:''}${I18n.p("ui-0956"," · מגן מס <span class=\"num\">")}${fmtMoney(s.after,'ILS')}</span>`
     : s.e<0 ? ` · +<span class="num">${fmtMoney(s.added,'ILS')}${I18n.p("ui-0958","</span> למגן מס")}${s.refundEst>0.005?`${I18n.p("ui-0957"," · החזר צפוי <span class=\"num\">")}${fmtMoney(s.refundEst,'ILS')}</span>`:''}${I18n.p("ui-0959"," (מגן <span class=\"num\">")}${fmtMoney(s.after,'ILS')}</span>)` : ''; }
 function txRowHtml(t){ const d = txDesc(t);
@@ -8276,18 +8335,297 @@ function parseCockpitSheet(aoa, rowOffset=0){
   }
   return null;
 }
-function openCockpitPreview(fileName, ledger){
+// Proposal: a user-supplied reconciliation sheet, not a native Cockpit export.
+// A control sheet with zero opening applies only to empty portfolios.
+function cockpitEvidence(X,wb){
+  const sheet=wb.Sheets['Reconciliation']; if(!sheet) return null;
+  const a=X.utils.sheet_to_json(sheet,{header:1,raw:true,defval:null,blankrows:false});
+  const [label,version,opening,end]=a.shift()||[];
+  if(label!=='Cockpit reconciliation' || version!==1 || opening!=='Zero opening') return null;
+  const cash=new Map(), positions=new Map(), splits=new Map();
+  for(const [type,key,v,b,c] of a){
+    const dest=type==='Cash'?cash:type==='Position'?positions:type==='Split'?splits:null;
+    if(!dest || key==null || dest.has(key)) return null;
+    dest.set(key,type==='Cash'?v:type==='Position'?{qty:v,basis:b,cur:c}:{ratio:v,date:b,symbol:c});
+  }
+  return {end,cash,positions,splits,checked:true};
+}
+// Description is parsed locally as data. These narrow patterns surface evidence,
+// not permission to invent fractional settlement, a lot allocation or transfer scope.
+function cockpitAction(rawAct, description){
+  const act=String(rawAct??'').trim().toLowerCase(), text=String(description??'').trim();
+  const value=s=>Number(s.replaceAll(',',''));
+  const qty='(\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?|\\d+(?:\\.\\d+)?)', sym='([A-Za-z][A-Za-z0-9.\\-/]{0,15})';
+  if(act==='stock split'){
+    const ratios=[...text.matchAll(new RegExp('\\b'+qty+'\\s*(?:-\\s*for\\s*-|\\s+for\\s+|:)\\s*'+qty+'\\s+split\\b','gi'))];
+    if(ratios.length===1){ const [,a,b]=ratios[0], ratio=value(a)/value(b); if(Number.isFinite(ratio)&&ratio>1) return {kind:'forward',ratio}; }
+    return {kind:'unresolved'};
+  }
+  if(['reverse split','merger','mandatory exchange','name change'].includes(act)){
+    const m=text.match(new RegExp('(?:^|\\s)'+qty+'\\s+'+sym+'\\s*(?:→|->)\\s*'+qty+'\\s+'+sym+'$','i'));
+    if(!m||[...text.matchAll(/→|->/g)].length!==1) return {kind:'unresolved'};
+    const [,a,from,b,to]=m, oldQty=value(a), newQty=value(b);
+    if(!Number.isFinite(oldQty+newQty)||!(oldQty>0&&newQty>0)) return {kind:'unresolved'};
+    return {kind:act==='reverse split'?'reverse':'exchange',from:from.toUpperCase(),to:to.toUpperCase(),oldQty,newQty,ratio:newQty/oldQty};
+  }
+  if(act.startsWith('cost-basis adjustment')){
+    const m=text.match(new RegExp('\\bcost basis\\s+([+-])\\s*'+qty+'(?=\\s|$)','i'));
+    return {kind:'basis',delta:m?value(m[2])*(m[1]==='-'?-1:1):null};
+  }
+  if(act==='spin-off') return {kind:'spinoff'};
+  if(act==='cash in lieu') return {kind:'cashInLieu'};
+  if(act==='transfer (between account types)') return {kind:'transfer'};
+  return null;
+}
+const COCKPIT_CASH_TYPES=Object.freeze({deposit:'deposit',withdrawal:'withdraw',dividend:'dividend','dividend adjustment':'dividend','capital gain distribution':'dividend',interest:'interest',fee:'fee','fee (margin interest)':'fee','withholding tax':'withholding'});
+function cockpitCashEffect(type, net){
+  if(type==='withholding') type=net<0?'tax':'taxrefund';
+  return {type,amount:['dividend','interest'].includes(type)?net:type==='fee'?-net:Math.abs(net)};
+}
+function cockpitMerge(rows, existing, decisions, fileKey){
+  const T=bankReviewText, errors=[], conflicts=[], remove=new Set(), skip=new Set(), matched=new Set();
+  const seenKeys=new Set(existing.filter(t=>t.src==='cockpit').map(t=>t.ikey));
+  const dateKey=x=>bankDate(x), isTrade=t=>t.type==='buy'||t.type==='sell';
+  for(const {line,values:r} of rows){
+    const date=dateKey(r[0]), a=String(r[1]??'').trim().toLowerCase(), side=['buy','buy (dividend reinvestment)'].includes(a)?'buy':['sell','sell (cash in lieu)'].includes(a)?'sell':null;
+    const key='cockpit|'+fileKey+'|'+line;
+    if(!side){
+      if(seenKeys.has(key)) skip.add(line);
+      else if(cockpitAction(a,r[3])&&existing.some(t=>t.src==='cockpit'&&t.date===date&&t.cockpitAction===a&&t.cockpitSymbol===r[2]))
+        errors.push(T('פעולה תאגידית בשורה '+line+' עשויה כבר להופיע בתיק. לא נשמר דבר.','Corporate action on row '+line+' may already exist in the portfolio. Nothing saved.'));
+      else if(Object.hasOwn(COCKPIT_CASH_TYPES,a)&&typeof r[7]==='number'){
+        const effect=cockpitCashEffect(COCKPIT_CASH_TYPES[a],r[7]);
+        if(existing.some(t=>t.type===effect.type&&t.date===date&&t.currency===r[8]&&Math.abs(t.amount-effect.amount)<1e-8))
+          errors.push(T('תנועת מזומן או עמלה בשורה '+line+' עשויה כבר להופיע בתיק. לא נשמר דבר.','Cash or fee on row '+line+' may already exist in the portfolio. Nothing saved.'));
+      }
+      continue;
+    }
+    const hits=existing.filter(t=>isTrade(t)&&t.symbol===r[2]&&t.date===date&&t.price===r[5]&&typeof r[4]==='number'&&t.qty===Math.abs(r[4]));
+    if(!hits.length) continue;
+    if(hits.length!==1||hits[0].type!==side||hits[0].currency!==r[8]||!hits[0].id||matched.has(hits[0].id)){
+      errors.push(T('יותר מהתאמה אפשרית או סוג תנועה שונה בשורה '+line+'. לא נשמר דבר.','Ambiguous match or different trade side on row '+line+'. Nothing saved.'));continue;
+    }
+    const t=hits[0]; matched.add(t.id); conflicts.push({line,date,symbol:r[2],side,qty:Math.abs(r[4]),price:r[5],currency:r[8],old:t});
+    if(decisions.get(line)==='replace') remove.add(t.id); else skip.add(line);
+  }
+  return {conflicts,errors,remove,skip,pending:conflicts.some(x=>!decisions.has(x.line))};
+}
+function cockpitPairedTransferLines(rows){
+  const groups=new Map(), paired=new Set();
+  for(const {line,values:[rawDate,rawAct,symbol,,qty,price,fee,net,currency]} of rows){
+    if(String(rawAct||'').trim().toLowerCase()!=='transfer (between account types)'||!symbol||!Number.isFinite(qty)||!qty||price!=null||fee!=null||net!==0) continue;
+    const key=JSON.stringify([bankDate(rawDate),symbol,currency,Math.abs(qty)]);
+    if(!groups.has(key))groups.set(key,[]);groups.get(key).push({qty,line});
+  }
+  for(const g of groups.values())if(g.length===2&&g[0].qty===-g[1].qty)g.forEach(r=>paired.add(r.line));
+  return paired;
+}
+function cockpitAllocations(entries,lots,kind,total){
+  if(!Array.isArray(entries)||!entries.length)return null;
+  const available=new Map(lots.filter(l=>l.cockpitId).map(l=>[l.cockpitId,l.q])),seen=new Set();
+  let sum=0;
+  for(const x of entries){
+    if(!available.has(x.lot)||seen.has(x.lot)||!Number.isFinite(x.qty)||x.qty<=0||x.qty>available.get(x.lot)+1e-9)return null;
+    if(kind==='basis'&&(!Number.isFinite(x.basis)||(x.taxILS!=null&&!Number.isFinite(x.taxILS))))return null;
+    seen.add(x.lot);sum+=kind==='basis'?x.basis:x.qty;
+  }
+  return Math.abs(sum-total)<=1e-8?entries:null;
+}
+function cockpitReplay(rows, E, existing, plan, fileKey, corrections=new Map()){
+  const fail=(he,en)=>({error:bankReviewText(he,en)}), mismatch=()=>fail('התנועות לא תואמות לדוח הסגירה.','Transactions do not reconcile to the closing statement.');
+  const missing=()=>fail('נדרשים נתוני בקרה תקינים לאותה תקופה.','Valid reconciliation data for the same period is required.');
+  const curOK=x=>x==='USD'||x==='ILS', symOK=x=>typeof x==='string'&&/^[A-Z0-9][A-Z0-9.-]{0,15}$/.test(x), n=x=>typeof x==='number'&&Number.isFinite(x);
+  const dateOK=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x)&&!isNaN(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;
+  const exact=(x,y,t)=>Math.abs(x-y)<=t;
+  if(!E||!dateOK(E.end)||!E.cash.size||!rows.length) return missing();
+  for(const [cur,value] of E.cash) if(!curOK(cur)||!n(value)) return missing();
+  for(const [sym,p] of E.positions) if(!symOK(sym)||!n(p.qty)||p.qty<=0||!n(p.basis)||p.basis<0||!E.cash.has(p.cur)) return missing();
+  const txs=[], used=new Set(), events=new Set(), L=newLedger(); let prior='', cursor=0;
+  const retained=sortedTxs(existing.filter(t=>!plan.remove.has(t.id))), paired=cockpitPairedTransferLines(rows);
+  const consume=(date,ts)=>{while(cursor<retained.length&&(retained[cursor].date<date||retained[cursor].date===date&&(retained[cursor].ts||0)<=ts))applyTx(L,retained[cursor++]);};
+  let priorTS=-Infinity;
+  for(const {line,values:r} of rows){
+    const [rawDate,rawAct,symbol,description,qty,price,rawFee,net,currency]=r;
+    const date=bankDate(rawDate), act=String(rawAct??'').trim().toLowerCase();
+    const unresolved=()=>fail('לא ניתן לאמת שורה '+line+'. שום תנועה לא תישמר.','Could not verify row '+line+'. No transactions will be saved.');
+    if(!dateOK(date)||date<prior||date>E.end||!E.cash.has(currency)||!n(net)) return unresolved();
+    if(date!==prior) priorTS=-Infinity;prior=date;
+    if(plan.skip.has(line)){ if(E.splits.has(line)) used.add(line); continue; }
+    const replacing=plan.conflicts.find(x=>x.line===line&&plan.remove.has(x.old.id));
+    const ts=replacing?(Number(replacing.old.ts)||0):Math.max(0,...existing.filter(x=>x.date===date).map(x=>Number(x.ts)||0))+line;
+    if(ts<=priorTS||replacing&&retained.some(x=>x.date===date&&(Number(x.ts)||0)===ts)) return fail('אין סדר חד-משמעי לעסקאות באותו יום. לא יישמר דבר.','Same-day ordering is ambiguous. Nothing will be saved.');
+    priorTS=ts;consume(date,ts);
+    let t={id:replacing?.old.id||'cockpit-'+fileKey+'-'+line,date,ts,currency,src:'cockpit',ikey:'cockpit|'+fileKey+'|'+line,cockpitAction:act,cockpitSymbol:symbol};
+    const before=L.pos[symbol];
+    if(['buy','buy (dividend reinvestment)','sell','sell (cash in lieu)'].includes(act)){
+      const buy=act.startsWith('buy'), fee=rawFee==null?0:rawFee;
+      if(!symOK(symbol)||!n(qty)||!(buy?qty>0:qty<0)||!n(price)||price<0||!n(fee)||fee<0||!exact(-qty*price-fee,net,0.00001)) return unresolved();
+      if((before?.qty>0&&before.cur!==currency)||(!buy&&(!before||before.qty+1e-8<Math.abs(qty)))) return unresolved();
+      Object.assign(t,{type:buy?'buy':'sell',symbol,qty:Math.abs(qty),price,fee});
+    } else if(act==='stock split'||act==='reverse split'){
+      const parsed=cockpitAction(act,description), e=E.splits.get(line), k=JSON.stringify([symbol,date]);
+      const conflict=(he,en)=>fail('שורה '+line+': '+he,'Row '+line+': '+en);
+      if(net!==0||!symOK(symbol)||events.has(k)||!(before?.qty>0)||before.cur!==currency) return unresolved();
+      const fix=corrections.get(line)||{};
+      if(parsed.kind==='reverse'&&(parsed.from!==symbol||parsed.to!==symbol||!exact(before.qty,parsed.oldQty,1e-8)))
+        return conflict('סתירה בכמות לפני הפיצול ההפוך. שום תנועה לא תישמר.','Reverse-split opening quantity disagrees. Nothing will be saved.');
+      if(parsed.kind==='reverse'&&(!n(qty)||!exact(qty,parsed.newQty,1e-8))){
+        if(!['description','quantity'].includes(fix.choice)||(fix.choice==='quantity'&&!(n(qty)&&qty>0))||!fix.confirmed) return {...conflict('סתירה בכמויות בפיצול ההפוך. יש לאשר את הכמות ואת הטיפול בשבר.','Reverse-split quantities disagree. Confirm the quantity and fraction treatment.'),need:{line,kind:'reverse',parsed,qty}};
+      }
+      if(parsed.kind==='forward'&&qty!=null) return conflict('יש לאמת את הכמות בשורת הפיצול.','The split row quantity needs review.');
+      const stated=parsed.kind==='reverse'&&fix.choice==='quantity'?qty/parsed.oldQty:parsed.kind==='forward'||parsed.kind==='reverse'?parsed.ratio:null;
+      if(e&&(e.symbol!==symbol||e.date!==date||!n(e.ratio)||(stated!==null&&!exact(e.ratio,stated,1e-10)))) return conflict('יחסי הפיצול ממקורות שונים אינם תואמים.','Split ratio sources disagree.');
+      const ratio=stated??e?.ratio;
+      if(!n(ratio)||!(act==='stock split'?ratio>1:ratio>0&&ratio<1)) return unresolved();
+      if(retained.some(x=>x.symbol===symbol&&['split','sharebonus'].includes(x.type)&&Math.abs(daysBetween(x.date,date))<=5)) return conflict('כבר קיימת פעולת מניות סמוכה בתיק. שום תנועה לא תישמר.','A nearby share action already exists in the destination. Nothing will be saved.');
+      if(e) used.add(line); events.add(k); Object.assign(t,{type:'split',symbol,ratio});
+    } else {
+      const parsed=cockpitAction(act,description);
+      if(parsed){
+        const f=corrections.get(line)||{}, splitNeed={line,kind:parsed.kind,parsed,qty,symbol,lots:(before?.lots||[]).map(l=>({...l})),positions:Object.entries(L.pos).filter(([,p])=>p.qty>0&&p.cur===currency)};
+        const need=(he,en)=>({...fail('שורה '+line+': '+he,'Row '+line+': '+en),need:splitNeed});
+        if(!symOK(symbol)) return unresolved();
+        if(parsed.kind==='cashInLieu'){
+          if(!(net>0)||qty!=null||price!=null) return unresolved();
+          if(!n(f.qty)||!(f.qty>0&&f.qty<1)||!f.confirmed) return need('הזינו את שבר המניה שנמכר ואשרו שלא נרשמה מכירה נפרדת.','Enter the fractional share sold and confirm that it was not separately recorded as a sale.');
+          if(!(before?.qty>=f.qty&&before.cur===currency)||[...retained,...txs].some(x=>x.symbol===symbol&&x.type==='sell'&&Math.abs(daysBetween(x.date,date))<=5&&exact(x.qty,f.qty,1e-8))) return unresolved();
+          Object.assign(t,{type:'sell',symbol,qty:f.qty,price:net/f.qty,fee:0,note:rawAct});
+        }else if(net!==0) return unresolved();
+        else if(parsed.kind==='exchange'){
+          if(!f.confirmed) return need('יש לאשר שהעלות המקורית נשמרת בהמרה.','Confirm that the exchange carries over the original basis.');
+          const from=L.pos[parsed.from], to=L.pos[parsed.to];
+          if(parsed.to!==symbol||!n(qty)||!exact(qty,parsed.newQty,1e-8)||!(from?.qty>0)||!exact(from.qty,parsed.oldQty,1e-8)||from.cur!==currency||(to?.qty&&to.cur!==currency)) return unresolved();
+          if(parsed.from===parsed.to){if(exact(parsed.ratio,1,1e-10))Object.assign(t,{type:'cockpitNote',symbol,note:rawAct});else Object.assign(t,{type:'split',symbol,ratio:parsed.ratio});}
+          else Object.assign(t,{type:'symchange',symbol:parsed.from,toSymbol:parsed.to,qty:parsed.oldQty,ratio:parsed.ratio});
+        }else if(parsed.kind==='basis'){
+          const allocations=n(parsed.delta)&&cockpitAllocations(f.allocations,splitNeed.lots,'basis',parsed.delta);
+          if(!allocations) return need('בחרו רכישות, כמויות ושינוי לכל רכישה. סכום השינויים חייב להתאים לקובץ.','Choose lots, quantities and adjustments. The sum of adjustments must match the file.');
+          Object.assign(t,{type:'cockpitLots',symbol,lotOps:allocations.map(x=>({...x,kind:'basis',symbol})),assetFlow:0,note:rawAct});
+        }else if(parsed.kind==='transfer'){
+          if(!n(qty)||qty===0) return unresolved();
+          if(!f.choice&&!paired.has(line)) return need('בחרו איך ההעברה משפיעה על התיק.','Choose how the transfer affects this portfolio.');
+          if(f.choice==='neutral'||paired.has(line)) Object.assign(t,{type:'cockpitNote',symbol,note:rawAct});
+          else if(f.choice==='in'&&n(f.flow)&&f.flow>0){
+            const lots=f.inbound;
+            const valid=Array.isArray(lots)&&lots.length&&lots.every(x=>n(x.qty)&&x.qty>0&&dateOK(x.acquired)&&x.acquired<=date&&n(x.basis)&&x.basis>=0&&(x.taxILS==null||n(x.taxILS)&&x.taxILS>=0));
+            if(!valid||!exact(lots.reduce((sum,x)=>sum+x.qty,0),Math.abs(qty),1e-8)) return need('הזינו תאריך, כמות ועלות לכל רכישה. סכום הכמויות חייב להתאים להעברה.','Enter the date, quantity and basis of each lot. Lot quantities must add to the transfer quantity.');
+            Object.assign(t,{type:'cockpitLots',symbol,lotOps:lots.map(x=>({...x,kind:'in',symbol})),assetFlow:f.flow,note:rawAct});
+          }
+          else if(f.choice==='out'&&n(f.flow)&&f.flow>0){
+            const allocations=cockpitAllocations(f.allocations,splitNeed.lots,'out',Math.abs(qty));
+            if(!allocations) return need('בחרו רכישות וכמויות שסכומן מתאים לכמות המועברת.','Choose acquisition lots whose quantities add to the transfer quantity.');
+            Object.assign(t,{type:'cockpitLots',symbol,lotOps:allocations.map(({lot,qty})=>({kind:'out',symbol,lot,qty})),assetFlow:-f.flow,note:rawAct});
+          }
+          else return need('חסרים פרטי ההעברה.','Complete the transfer details.');
+        }else if(parsed.kind==='spinoff'){
+          const parent=L.pos[f.parent];
+          if(!parent||f.parent===symbol||!n(qty)||qty<=0||!n(f.fraction)||f.fraction<0||f.fraction>1||!parent.lots.length) return need('בחרו נייר אם ואת החלק מהעלות שעובר לנייר החדש.','Choose the parent security and the share of its basis allocated to the new security.');
+          Object.assign(t,{type:'cockpitLots',symbol:f.parent,toSymbol:symbol,assetFlow:0,note:rawAct,lotOps:parent.lots.map(l=>({kind:'allocate',symbol:f.parent,to:symbol,lot:l.cockpitId,qty:l.q,childQty:qty*l.q/parent.qty,fraction:f.fraction}))});
+        }else return unresolved();
+        txs.push(t);applyTx(L,t);if(L.cockpitInvalid)return need('הפרטים אינם תואמים לרכישות בתיק.','The supplied details do not match the lots in the portfolio.');continue;
+      }
+      const effect=Object.hasOwn(COCKPIT_CASH_TYPES,act)?cockpitCashEffect(COCKPIT_CASH_TYPES[act],net):null, type=effect?.type;
+      if(!type||net===0||qty!=null||price!=null||((type==='deposit'||act==='dividend'||type==='taxrefund')&&net<0)||(type==='withdraw'&&net>0)||((type==='fee')&&rawFee!=null&&(!n(rawFee)||!exact(rawFee,-net,0.00001)))) return unresolved();
+      Object.assign(t,effect);
+      if(symbol!=null){ if(!symOK(symbol)) return unresolved(); t.symbol=symbol; }
+    }
+    txs.push(t); applyTx(L,t);
+    if(!E.checked&&L.cash[currency]<-0.005) return fail('חסר מימון לתנועה בתאריך שלה. יש להזין הפקדה היסטורית רק אם היא לא נמצאת בקובץ.', 'There is not enough cash on the transaction date. Enter a historical deposit only if it is missing from the file.');
+  }
+  const history=sortedTxs(retained.concat(txs));
+  const sameDayAmbiguous=txs.some(t=>t.symbol && retained.some(x=>x.date===t.date&&x.symbol===t.symbol&&(['split','sell','symchange','cockpitLots'].includes(x.type)||['split','sell','symchange','cockpitLots'].includes(t.type))));
+  const oldDupes=splitDupes(existing), nextDupes=splitDupes(history), oldFractions=new Set(fracCandidates(existing).map(t=>t.ikey));
+  if(sameDayAmbiguous||used.size!==E.splits.size||[...nextDupes.keys()].some(t=>!oldDupes.has(t))||fracCandidates(history).some(t=>!oldFractions.has(t.ikey))) return fail('פעולת מניות כפולה, חסרה או עם סדר לא ברור.','Duplicate, unresolved, or ambiguously ordered share adjustment.');
+  const final=computeLedger(history), baseLedger=computeLedger(existing);
+  if(final.cockpitInvalid) return fail('פעולה אינה תואמת לרכישות בסדר הכרונולוגי.','An event does not match the lots in chronological order.');
+  if(Object.entries(final.pos).some(([sym,p])=>p.qty< -1e-8 && (baseLedger.pos[sym]?.qty||0)>p.qty+1e-8)) return fail('הייבוא יוצר או מגדיל יתרת מניות שלילית.','Import would create or increase a short position.');
+  if(E.checked) for(const [cur,v] of E.cash) if(!exact(final.cash[cur]||0,v,0.005)) return mismatch();
+  const actual=Object.entries(final.pos).filter(([,p])=>Math.abs(p.qty)>1e-8);
+  if(E.checked&&(actual.length!==E.positions.size||actual.some(([sym,p])=>{const e=E.positions.get(sym);return !e||p.cur!==e.cur||!exact(p.qty,e.qty,1e-8)||!exact(p.avg*p.qty,e.basis,0.005);}))) return mismatch();
+  return {txs,L:final,actual,remove:plan.remove};
+}
+function cockpitSaveTo(book, txs, remove){
+  // Commit only the reviewed book, and preserve the current book/aggregate selection.
+  // Do not run bank save's extra split/fraction inference on an independently reconciled ledger.
+  try{
+    const persisted=JSON.parse(localStorage.getItem(PORTS_KEY)||'null');
+    const matching=persisted?.books?.filter(b=>b.id===book.id)||[];
+    const local=ports.books.filter(b=>b.id===book.id);
+    if(matching.length!==1||local.length!==1||matching[0].name!==book.name||local[0].name!==book.name||JSON.stringify(matching[0].txs)!==book.before||JSON.stringify(local[0].txs)!==book.before||(ports.activeId===book.id&&JSON.stringify(state.txs)!==book.before)) return false;
+    const saved=txs.map(t=>({...t}));
+    matching[0].txs=matching[0].txs.filter(t=>!remove.has(t.id)).concat(saved);
+    localStorage.setItem(PORTS_KEY,JSON.stringify(persisted));
+    local[0].txs=matching[0].txs;
+    if(isAllView()||ports.activeId===book.id) applyActiveToState();
+    return true;
+  }catch(_){return false;}
+}
+function cockpitFixUI(box, need, corrections, refresh){
+  box.replaceChildren(); if(!need) return;
+  const T=bankReviewText, {line,kind}=need, prior=corrections.get(line)||{};
+  const option=(v,label)=>`<option value="${esc(v)}">${esc(label)}</option>`;
+  const select=(k,he,en,items)=>`<label class="f"><span>${T(he,en)}</span><select name="${k}">${option('',T('בחרו','Choose'))}${items}</select></label>`;
+  const input=(k,he,en,type='number')=>`<label class="f"><span>${T(he,en)}</span><input name="${k}" type="${type}" ${type==='number'?'step="any"':''}></label>`;
+  const check=(he,en)=>`<label class="chk"><input type="checkbox" name="confirmed"><span>${T(he,en)}</span></label>`;
+  const lot=()=>select('lot','רכישה מקורית','Acquisition lot',(need.lots||[]).filter(l=>l.cockpitId).map(l=>option(l.cockpitId,`${l.date} · ${fmtQtyP(l.q)} · ${fmtMoneyRaw(l.c,l.currency)}`)).join(''));
+  const multi=(kind==='basis'||kind==='transfer')&&`<div data-allocations></div><button type="button" class="btn btn-light" data-more-lot>${T('הוספת רכישה','Add a lot')}</button>`;
+  let controls='';
+  if(kind==='reverse') controls=select('choice','כמות לאחר הפיצול ההפוך','Quantity after reverse split',option('description',T('לפי התיאור: ','Description: ')+need.parsed.newQty)+option('quantity',T('לפי עמודת הכמות: ','Quantity column: ')+need.qty))+check('אישרתי שזו הכמות לאחר ההמרה בלבד. כל מכירה או תשלום עבור שבר חייבים להופיע בשורה נפרדת.','I confirmed this is the quantity from the conversion alone. Any fractional sale or payment must have its own row.');
+  if(kind==='cashInLieu') controls=input('qty','שבר המניה שנמכר','Fractional share sold')+check('אישרתי שאין מכירה נפרדת עבור אותו תשלום.','I confirmed the same payment is not already recorded as a sale.');
+  if(kind==='exchange') controls=check('אישרתי שהעלות ותאריך הרכישה עוברים במלואם לנייר החדש, ללא מזומן.','I confirmed that original basis and acquisition dates carry over in full, without cash.');
+  if(kind==='basis') controls=`<div class="note">${T('שינוי כולל לפי הקובץ: ','Total adjustment in the file: ')}${esc(need.parsed.delta??'')}</div>${multi}`;
+  if(kind==='transfer') controls=select('choice','השפעה על תיק היעד','Effect on destination',option('neutral',T('שני הצדדים בתיק, ללא שינוי','Both sides are in the portfolio, no change'))+option('in',T('כניסה לתיק','Transfer in'))+option('out',T('יציאה מהתיק','Transfer out')))+`<div data-fix="in"><div class="note">${T('כמות להעברה: ','Quantity to transfer: ')}${esc(Math.abs(need.qty))}</div><div data-inbound></div><button type="button" class="btn btn-light" data-more-inbound>${T('הוספת רכישה','Add a lot')}</button></div><div data-fix="out"><div class="note">${T('כמות להעברה: ','Quantity to transfer: ')}${esc(Math.abs(need.qty))}</div>${multi}</div><div data-fix="in out">${input('flow','שווי ההעברה בתאריך הפעולה, במטבע השורה','Value transferred at the event date, in the row currency')}</div>`;
+  if(kind==='spinoff') controls=select('parent','נייר האם','Parent security',(need.positions||[]).filter(([key])=>key!==need.symbol).map(([key])=>option(key,key)).join(''))+input('percent','אחוז מעלות האם שעובר לנייר החדש','Percent of parent basis allocated to new security');
+  if(!controls) return;
+  box.innerHTML=`<form class="isec" id="cockpitFixForm"><h4>${T('השלמה במכשיר · שורה ','Complete on device · Row ')}${line}</h4>${controls}<button type="submit" class="btn btn-light">${T('בדיקת העדכון','Check this entry')}</button></form>`;
+  const form=box.firstElementChild;
+  const allocationBox=form.querySelector('[data-allocations]'), inboundBox=form.querySelector('[data-inbound]');
+  const addAllocation=(container,values,fields)=>{
+    const part=document.createElement('fieldset');part.className='isec';part.setAttribute('data-allocation','');
+    part.innerHTML=fields+`<button type="button" class="btn btn-light btn-sm" data-remove-lot>${T('הסרה','Remove')}</button>`;
+    for(const el of part.querySelectorAll('[name]'))if(values[el.name]!=null)el.value=values[el.name];
+    part.querySelector('[data-remove-lot]').onclick=()=>part.remove();container.append(part);
+  };
+  const wire=(container,initial,button,fields)=>{
+    if(!container)return;
+    (initial?.length?initial:[{}]).forEach(x=>addAllocation(container,x,fields));
+    form.querySelector(button).onclick=()=>addAllocation(container,{},fields);
+  };
+  wire(allocationBox,prior.allocations,'[data-more-lot]',lot()+input('qty','כמות מתוך הרכישה','Quantity from this lot')+(kind==='basis'?input('basis','שינוי עלות לרכישה זו','Signed basis adjustment for this lot')+input('taxILS','שינוי בסיס המס בשקלים (אם ידוע)','Signed ILS tax basis change, if known'):''));
+  wire(inboundBox,prior.inbound,'[data-more-inbound]',input('acquired','תאריך הרכישה המקורי','Original acquisition date','date')+input('qty','כמות מהרכישה','Quantity from this lot')+input('basis','עלות כוללת לרכישה זו','Original total basis for this lot')+input('taxILS','בסיס מס בשקלים (אם ידוע)','ILS tax basis, if known'));
+  for(const el of form.elements){ if(!el.name||el.closest('[data-allocation]'))continue; if(el.type==='checkbox')el.checked=!!prior[el.name];else if(prior[el.name]!=null)el.value=prior[el.name]; }
+  if(kind==='spinoff'&&prior.fraction!=null)form.elements.percent.value=prior.fraction*100;
+  const display=()=>form.querySelectorAll('[data-fix]').forEach(x=>{x.hidden=!x.dataset.fix.split(' ').includes(form.elements.choice.value);});
+  if(kind==='transfer'){form.elements.choice.onchange=display;display();}
+  form.onsubmit=e=>{ e.preventDefault();const f={};for(const el of form.elements){if(!el.name||el.closest('[data-allocation]'))continue;f[el.name]=el.type==='checkbox'?el.checked:el.type==='number'?(el.value===''?null:el.valueAsNumber):el.value;}
+    const entries=box=>[...box.children].map(part=>Object.fromEntries([...part.querySelectorAll('[name]')].map(el=>[el.name,el.type==='number'?(el.value===''?null:el.valueAsNumber):el.value])));
+    if(allocationBox)f.allocations=entries(allocationBox);if(inboundBox)f.inbound=entries(inboundBox);
+    if(kind==='spinoff')f.fraction=f.percent==null?null:f.percent/100;
+    corrections.set(line,f);refresh();
+  };
+}
+async function openCockpitPreview(fileName, ledger, wb, X){
   $('toast').classList.remove('show');
   const T = bankReviewText, rows = ledger.rows, pageSize = 25, pages = Math.max(1, Math.ceil(rows.length/pageSize));
   let page = 0;
-  const title = T('תצוגה מקדימה: Cockpit','Cockpit preview');
+  const title = T('ייבוא Cockpit','Cockpit import');
   const note = T('הקובץ נקרא במכשיר בלבד ולא נשלח. לא נוצרו עסקאות ולא בוצע שינוי בתיק.','The file is read on this device and is not sent anywhere. No transactions were created and no portfolio was changed.');
-  const boundary = T('זהו דוח תנועות, לא תמונת מצב של התיק. בשלב זה אפשר לקרוא את השורות, אך לא לשמור אותן לתיק. אין חישוב החזקות או בסיס עלות מהקובץ.','This is a transaction report, not a holdings snapshot. You can read its rows here, but cannot save them to a portfolio. Holdings and cost basis are not calculated from this file.');
+  if(typeof window.PortfolioCurrency?.cockpitLotPlan!=='function') return toast(T('רעננו את האתר לפני הייבוא.','Refresh the site before importing.'));
+  const E = cockpitEvidence(X,wb), invalidEvidence=!!wb.Sheets['Reconciliation']&&!E;
+  const fileKey=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(rows))))].map(b=>b.toString(16).padStart(2,'0')).join('');
+  const decisions=new Map(), corrections=new Map();
+  const books=ports.books.map(b=>({id:b.id,name:b.name,opening:b.txs.slice(),before:JSON.stringify(b.txs)}));
+  const options=books.map((b,i)=>`<option value="${i}">${esc(b.name)}</option>`).join('');
+  const boundary=E?T('בחרו תיק יעד כדי לבדוק את ההתאמה.', 'Choose a destination to check reconciliation.'):T('אין יתרות להשוואה. פעולות חסרות יעצרו את הייבוא; היתרות יחושבו מהתנועות בלבד.', 'No closing balances supplied. Missing actions stop import; balances are calculated from the entries only.');
+  const result=`<div class="set-sec"><label class="f"><span>${T('תיק יעד','Destination portfolio')}</span><select id="cockpitDest"><option value="">${T('בחרו תיק','Choose a portfolio')}</option>${options}</select></label>${books.length?'':`<div class="note">${T('בחרו תיק כדי להוסיף את התנועות.','Choose a portfolio to add transactions.')}</div>`}
+    <div class="note">${T('הייבוא מתווסף לתיק שנבחר. עסקאות תואמות דורשות החלטה לפני שמירה.','This file adds to the selected portfolio. Matching trades require a decision before saving.')}</div>
+    <div id="cockpitMatches"></div><div id="cockpitFix"></div>
+    <div id="cockpitResult"></div><button type="button" id="cockpitLoad" class="btn btn-primary" disabled>${T('ייבוא','Import')}</button></div>`;
   const counts = new Map();
   for(const r of rows){ const label = String(r.values[1]??'').trim() || T('ללא סוג','No type'); counts.set(label,(counts.get(label)||0)+1); }
   openSheet(`<h3>${title}<button type="button" class="x" data-close aria-label="${T('סגירה','Close')}">✕</button></h3>
     <div class="note" id="cockpitFile"><bdi>${esc(fileName)}</bdi> · ${rows.length} ${T('שורות','rows')}<br>${note}</div>
-    <div class="warn info" id="cockpitBoundary">${boundary}</div>
+    <div class="warn info" id="cockpitBoundary">${boundary}</div>${result}
     <details class="set-sec"><summary>${T('סיכום לפי סוג תנועה','Transaction types')}</summary>${[...counts].map(([k,n])=>`<div class="irow"><bdi>${esc(k)}</bdi><b class="num r">${n}</b></div>`).join('')}</details>
     <div class="set-sec"><h4>${T('שורות מהקובץ','Workbook rows')}</h4>
     <div class="btn-row" style="align-items:center"><button type="button" class="btn btn-light btn-sm" id="cockpitPrev">${T('הקודם','Previous')}</button><span id="cockpitPage" aria-live="polite" class="num"></span><button type="button" class="btn btn-light btn-sm" id="cockpitNext">${T('הבא','Next')}</button></div>
@@ -8300,6 +8638,36 @@ function openCockpitPreview(fileName, ledger){
       const date = bankDate(values[0]) || values[0], summary = [date,values[1],values[2]].filter(v=>v!==null && v!=='').map(v=>`<bdi style="display:inline-block;max-width:100%;vertical-align:top;overflow-wrap:anywhere">${esc(v)}</bdi>`).join(' · ');
       return `<details class="isec"><summary>#${line}${summary ? ' · '+summary : ''}</summary>${COCKPIT_HEADERS.map((label,i)=>`<div class="irow"><span>${label}</span><bdi class="r" style="overflow-wrap:anywhere">${esc((i===0?date:values[i])??'')}</bdi></div>`).join('')}</details>`;
     }).join('') || `<div class="note">${T('לא נמצאו שורות תנועה.','No transaction rows found.')}</div>`;
+  };
+  const dest=$('cockpitDest'), load=$('cockpitLoad'), matchBox=$('cockpitMatches'), fixBox=$('cockpitFix');
+  const target=()=>dest.value===''?null:books[Number(dest.value)];
+  const review=()=>{
+    const b=target(); if(!b) return null;
+    if(books.filter(x=>x.name===b.name).length!==1) return {error:T('יש יותר מתיק אחד בשם הזה. שנו את שם התיק לפני הייבוא.','More than one portfolio has this name. Rename the destination before import.')};
+    if(invalidEvidence) return {error:T('פורמט דוח הבקרה לא תקין. שום תנועה לא תישמר.','The reconciliation sheet is invalid. No transactions will be saved.')};
+    const plan=cockpitMerge(rows,b.opening,decisions,fileKey);
+    if(plan.errors.length) return {error:plan.errors.join(' '),plan};
+    if(plan.pending) return {plan,pending:true};
+    const evidence=E||{checked:false,cash:new Map([['USD',0],['ILS',0]]),positions:new Map(),splits:new Map(),end:bankDate(rows.at(-1)?.values[0])};
+    if(b.opening.length && E) return {error:T('דוח בקרה עם יתרת פתיחה אפס מחייב תיק ריק.','Zero-opening checks require an empty portfolio.')};
+    return {...cockpitReplay(rows,evidence,b.opening,plan,fileKey,corrections),plan};
+  };
+  const refresh=()=>{
+    const b=target(),R=review();
+    $('cockpitBoundary').textContent=!b?boundary:R?.error?T('הייבוא נעצר. לא נשמרו תנועות.','Import stopped. No transactions were saved.'):R&&!R.pending&&!R.txs.length?T('אין תנועות חדשות לשמירה.','No new transactions to save.'):R&&!R.pending?(E?T('הסכומים תואמים לנתוני הבקרה שסופקו.','The totals match the supplied reconciliation data.'):T('הסכומים חושבו מהתנועות. לא סופקו יתרות להשוואה.','Totals calculated from activity. No closing balances were supplied for comparison.')):T('בחרו מה לעשות בכל עסקה תואמת לפני השמירה.','Choose what to do with each matching trade before saving.');
+    matchBox.innerHTML=(R?.plan?.conflicts||[]).map(x=>`<div class="isec"><bdi>${esc(x.symbol)} · ${esc(x.date)} · ${esc(x.side)} · ${x.qty} × ${esc(fmtMoneyRaw(x.price,x.currency))}</bdi><label class="f"><span>${T('שורה ','Row ')}${x.line} · ${T('עסקה תואמת','Matching trade')}</span><select data-cockpit-match="${x.line}"><option value="">${T('בחרו פעולה','Choose action')}</option><option value="keep" ${decisions.get(x.line)==='keep'?'selected':''}>${T('להשאיר את הקיימת ולדלג על השורה','Keep existing and skip file row')}</option><option value="replace" ${decisions.get(x.line)==='replace'?'selected':''}>${T('להחליף את העסקה התואמת בלבד','Replace only this matching trade')}</option></select></label></div>`).join('');
+    cockpitFixUI(fixBox,R?.need,corrections,refresh);
+    load.disabled=!R||!!R.error||R.pending||!R.txs?.length;load.style.opacity=load.disabled?'.45':'';load.textContent=R?.error?T('הייבוא חסום','Import blocked'):b?T('ייבוא לתיק ','Import into ')+b.name:T('ייבוא','Import');
+    $('cockpitResult').innerHTML=!R||R.pending?'':R.error?`<div class="warn red">${esc(R.error)}</div>`:`<h4>${E?T('התאמה ליתרות ולהחזקות שסופקו','Matches supplied cash and positions'):T('יתרות והחזקות מחושבות, ללא השוואה','Calculated cash and positions, no comparison')}</h4>${Object.entries(R.L.cash).map(([cur,v])=>`<div class="irow"><bdi>${cur}</bdi><b class="num r">${fmtMoneyRaw(v,cur)}</b></div>`).join('')}${R.actual.map(([sym,p])=>`<div class="irow"><bdi>${esc(sym)}</bdi><span class="num r">${fmtQtyP(p.qty)} · ${fmtMoneyRaw(p.qty*p.avg,p.cur)}</span></div>`).join('')}`;
+  };
+  dest.onchange=()=>{decisions.clear();corrections.clear();refresh();};
+  matchBox.onchange=e=>{const row=Number(e.target.dataset.cockpitMatch);if(!row)return;if(e.target.value)decisions.set(row,e.target.value);else decisions.delete(row);refresh();}; refresh();
+  load.onclick=()=>{
+    const b=target(),R=review(); if(!b||!R||R.error||R.pending||!R.txs?.length) return;
+    const caveat=E?'':T('\nהיתרות מחושבות מהקובץ ומהפקדות הפתיחה, ללא השוואה ליתרות סגירה.','\nBalances are calculated from the file and opening deposits, not checked against closing balances.');
+    if(!confirm(T('לייבא לתיק ','Import into ')+b.name+'?\n'+R.txs.length+T(' תנועות',' transactions')+(R.remove.size?T('\nעסקאות קיימות שיוחלפו: ','\nExisting trades to replace: ')+R.remove.size:'')+caveat)) return;
+    if(!cockpitSaveTo(b,R.txs,R.remove)){toast(T('התיק השתנה או לא ניתן לשמור. לא בוצע ייבוא.','The destination changed or could not be saved. Nothing was imported.'));return;}
+    closeSheet();renderAll();toast(T('הייבוא הושלם לתיק ','Imported into ')+b.name);
   };
   $('cockpitPrev').onclick = ()=>{ if(page>0){ page--; draw(); } };
   $('cockpitNext').onclick = ()=>{ if(page+1<pages){ page++; draw(); } };
@@ -8336,7 +8704,7 @@ $('fileBank').addEventListener('change', async e=>{
         if(!cockpit) continue;
         if(isAllView()) return toast(I18n.p('ui-1522','בחרו תיק כדי לייבא קובץ מהבנק'));
         IMP = null;
-        return openCockpitPreview(file.name, cockpit);
+        return await openCockpitPreview(file.name, cockpit, wb, X);
       }
       return toast(bankReviewText('לא נמצאה טבלת תנועות בפורמט בנק או Cockpit.','No bank or Cockpit transaction table found.'));
     }
