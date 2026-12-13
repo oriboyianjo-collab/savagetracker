@@ -8531,7 +8531,12 @@ function cockpitReplay(rows, E, existing, plan, fileKey, corrections=new Map()){
           else Object.assign(t,{type:'symchange',symbol:parsed.from,toSymbol:parsed.to,qty:parsed.oldQty,ratio:parsed.ratio});
         }else if(parsed.kind==='basis'){
           const allocations=n(parsed.delta)&&cockpitAllocations(f.allocations,splitNeed.lots,'basis',parsed.delta);
-          if(!allocations) return need('בחרו רכישות, כמויות ושינוי לכל רכישה. סכום השינויים חייב להתאים לקובץ.','Choose lots, quantities and adjustments. The sum of adjustments must match the file.');
+          if(!allocations){
+            const missing=need('בחרו רכישות, כמויות ושינוי לכל רכישה. סכום השינויים חייב להתאים לקובץ.','Choose lots, quantities and adjustments. The sum of adjustments must match the file.');
+            if(!E.checked&&act==='cost-basis adjustment (wash sale)'&&n(parsed.delta)) return {...missing,excludable:line,
+              exclusionReason:bankReviewText('התאמת עלות שלא תיושם: ','Wash-sale basis adjustment not applied: ')+(parsed.delta>0?'+':'')+parsed.delta+' '+currency+'. '+bankReviewText('רווחים והפסדים מחושבים ובסיס המס עשויים להיות שונים מנתוני הברוקר.','Calculated gains, losses, and tax basis may differ from the broker records.')};
+            return missing;
+          }
           Object.assign(t,{type:'cockpitLots',symbol,lotOps:allocations.map(x=>({...x,kind:'basis',symbol})),assetFlow:0,note:rawAct});
         }else if(parsed.kind==='transfer'){
           if(!n(qty)||qty===0) return unresolved();
@@ -8688,7 +8693,7 @@ async function openCockpitPreview(fileName, ledger, wb, X){
   };
   const negativeCash=R=>Object.values(R.L?.cash||{}).some(v=>v<-.005);
   const negativeNote=T('אפשר לייבא עם יתרת מזומן שלילית ולהפקיד אחר כך אם תרצו.','You can import with a negative cash balance and deposit later if you choose.');
-  const lineLabel=line=>{const r=rows.find(r=>r.line===line)?.values;return T('שורה ','Row ')+line+(r?' · '+[bankDate(r[0])||r[0],r[1],r[2],r[7],r[8]].filter(v=>v!=null&&String(v).trim()!=='').join(' · '):'');};
+  const lineLabel=line=>{const r=rows.find(r=>r.line===line)?.values;return T('שורה ','Row ')+line+(r?' · '+[bankDate(r[0])||r[0],r[1],r[2],...(String(r[1]??'').trim().toLowerCase()==='cost-basis adjustment (wash sale)'?[]:[r[7],r[8]])].filter(v=>v!=null&&String(v).trim()!=='').join(' · '):'');};
   const omission=T('שורה זו לא תירשם ולא תיכלל בהחזקות, ביתרות או בחישובים. שורות שתלויות בה עדיין עלולות להיעצר. יתר השורות ייבדקו מחדש לפני השמירה.','This row will not be saved or included in holdings, balances, or calculations. Rows that depend on it may still be blocked. The remaining rows will be checked again before saving.');
   const refresh=()=>{
     const b=target(),R=review();
