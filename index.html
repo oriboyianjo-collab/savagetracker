@@ -8455,6 +8455,8 @@ function cockpitAllocations(entries,lots,kind,total){
   }
   return Math.abs(sum-total)<=1e-8?entries:null;
 }
+const COCKPIT_EXCLUDABLE_ACTIONS=new Set(['stock split','reverse split','spin-off','merger','mandatory exchange','name change','transfer (between account types)','cash in lieu','sell (cash in lieu)']);
+const cockpitCorporateAction=act=>COCKPIT_EXCLUDABLE_ACTIONS.has(String(act??'').trim().toLowerCase());
 function cockpitReplay(rows, E, existing, plan, fileKey, corrections=new Map()){
   const fail=(he,en)=>({error:bankReviewText(he,en)}), mismatch=()=>fail('התנועות לא תואמות לדוח הסגירה.','Transactions do not reconcile to the closing statement.');
   const missing=()=>fail('נדרשים נתוני בקרה תקינים לאותה תקופה.','Valid reconciliation data for the same period is required.');
@@ -8471,11 +8473,12 @@ function cockpitReplay(rows, E, existing, plan, fileKey, corrections=new Map()){
   for(const {line,values:r} of rows){
     const [rawDate,rawAct,symbol,description,qty,price,rawFee,net,currency]=r;
     const date=bankDate(rawDate), act=String(rawAct??'').trim().toLowerCase();
-    // Allow only explicit exclusions of failed trades and known cash rows.
-    // Corporate actions and reconciliation retain their all-or-nothing checks.
+    // A row-local failure can be explicitly omitted without weakening replay.
+    // Reconciliation imports and file-level checks retain their safeguards.
     const trade=['buy','buy (dividend reinvestment)','sell','sell (cash in lieu)'].includes(act);
+    const omitRow=R=>!E.checked?{...R,excludable:line,exclusionReason:R.error}:R;
     const unresolved=(reason)=>({...fail('לא ניתן לאמת שורה '+line+'. שום תנועה לא תישמר.','Could not verify row '+line+'. No transactions will be saved.'),
-      excludable:!E.checked&&(trade||Object.hasOwn(COCKPIT_CASH_TYPES,act))?line:null,
+      excludable:!E.checked?line:null,
       exclusionReason:reason??bankReviewText('פרטי השורה לא עברו אימות.','The row did not pass validation.')});
     if(!dateOK(date)||date<prior||date>E.end||!E.cash.has(currency)||!n(net)) return unresolved();
     if(date!==prior) priorTS=-Infinity;prior=date;
@@ -8496,7 +8499,7 @@ function cockpitReplay(rows, E, existing, plan, fileKey, corrections=new Map()){
       Object.assign(t,{type:buy?'buy':'sell',symbol,qty:Math.abs(qty),price,fee});
     } else if(act==='stock split'||act==='reverse split'){
       const parsed=cockpitAction(act,description), e=E.splits.get(line), k=JSON.stringify([symbol,date]);
-      const conflict=(he,en)=>fail('שורה '+line+': '+he,'Row '+line+': '+en);
+      const conflict=(he,en)=>omitRow(fail('שורה '+line+': '+he,'Row '+line+': '+en));
       if(net!==0||!symOK(symbol)||events.has(k)||!(before?.qty>0)||before.cur!==currency) return unresolved();
       const fix=corrections.get(line)||{};
       if(parsed.kind==='reverse'&&(parsed.from!==symbol||parsed.to!==symbol||!exact(before.qty,parsed.oldQty,1e-8)))
@@ -8515,7 +8518,7 @@ function cockpitReplay(rows, E, existing, plan, fileKey, corrections=new Map()){
       const parsed=cockpitAction(act,description);
       if(parsed){
         const f=corrections.get(line)||{}, splitNeed={line,kind:parsed.kind,parsed,qty,symbol,lots:(before?.lots||[]).map(l=>({...l})),positions:Object.entries(L.pos).filter(([,p])=>p.qty>0&&p.cur===currency)};
-        const need=(he,en)=>({...fail('שורה '+line+': '+he,'Row '+line+': '+en),need:splitNeed});
+        const need=(he,en)=>omitRow({...fail('שורה '+line+': '+he,'Row '+line+': '+en),need:splitNeed});
         if(!symOK(symbol)) return unresolved();
         if(parsed.kind==='cashInLieu'){
           if(!(net>0)||qty!=null||price!=null) return unresolved();
@@ -8533,8 +8536,8 @@ function cockpitReplay(rows, E, existing, plan, fileKey, corrections=new Map()){
           const allocations=n(parsed.delta)&&cockpitAllocations(f.allocations,splitNeed.lots,'basis',parsed.delta);
           if(!allocations){
             const missing=need('בחרו רכישות, כמויות ושינוי לכל רכישה. סכום השינויים חייב להתאים לקובץ.','Choose lots, quantities and adjustments. The sum of adjustments must match the file.');
-            if(!E.checked&&act==='cost-basis adjustment (wash sale)'&&n(parsed.delta)) return {...missing,excludable:line,
-              exclusionReason:bankReviewText('התאמת עלות שלא תיושם: ','Wash-sale basis adjustment not applied: ')+(parsed.delta>0?'+':'')+parsed.delta+' '+currency+'. '+bankReviewText('רווחים והפסדים מחושבים ובסיס המס עשויים להיות שונים מנתוני הברוקר.','Calculated gains, losses, and tax basis may differ from the broker records.')};
+            if(!E.checked&&n(parsed.delta)) return {...missing,
+              exclusionReason:bankReviewText('התאמת עלות שלא תיושם: ','Cost-basis adjustment not applied: ')+(parsed.delta>0?'+':'')+parsed.delta+' '+currency+'. '+bankReviewText('רווחים והפסדים מחושבים ובסיס המס עשויים להיות שונים מנתוני הברוקר.','Calculated gains, losses, and tax basis may differ from the broker records.')};
             return missing;
           }
           Object.assign(t,{type:'cockpitLots',symbol,lotOps:allocations.map(x=>({...x,kind:'basis',symbol})),assetFlow:0,note:rawAct});
@@ -8678,11 +8681,11 @@ async function openCockpitPreview(fileName, ledger, wb, X){
   };
   const dest=$('cockpitDest'), load=$('cockpitLoad'), matchBox=$('cockpitMatches'), fixBox=$('cockpitFix'), exclusionBox=$('cockpitExcluded');
   const target=()=>dest.value===''?null:books[Number(dest.value)];
-  const review=()=>{
+  const review=(omitted=excluded)=>{
     const b=target(); if(!b) return null;
     if(books.filter(x=>x.name===b.name).length!==1) return {error:T('יש יותר מתיק אחד בשם הזה. שנו את שם התיק לפני הייבוא.','More than one portfolio has this name. Rename the destination before import.')};
     if(invalidEvidence) return {error:T('פורמט דוח הבקרה לא תקין. שום תנועה לא תישמר.','The reconciliation sheet is invalid. No transactions will be saved.')};
-    const remaining=rows.filter(r=>!excluded.has(r.line));
+    const remaining=rows.filter(r=>!omitted.has(r.line));
     if(!remaining.length){const L=computeLedger(b.opening);return {txs:[],L,actual:Object.entries(L.pos).filter(([,p])=>Math.abs(p.qty)>1e-8)};}
     const plan=cockpitMerge(remaining,b.opening,decisions,fileKey);
     if(plan.errors.length) return {error:plan.errors.join(' '),plan};
@@ -8693,26 +8696,55 @@ async function openCockpitPreview(fileName, ledger, wb, X){
   };
   const negativeCash=R=>Object.values(R.L?.cash||{}).some(v=>v<-.005);
   const negativeNote=T('אפשר לייבא עם יתרת מזומן שלילית ולהפקיד אחר כך אם תרצו.','You can import with a negative cash balance and deposit later if you choose.');
-  const lineLabel=line=>{const r=rows.find(r=>r.line===line)?.values;return T('שורה ','Row ')+line+(r?' · '+[bankDate(r[0])||r[0],r[1],r[2],...(String(r[1]??'').trim().toLowerCase()==='cost-basis adjustment (wash sale)'?[]:[r[7],r[8]])].filter(v=>v!=null&&String(v).trim()!=='').join(' · '):'');};
+  const lineLabel=line=>{const r=rows.find(r=>r.line===line)?.values;return T('שורה ','Row ')+line+(r?' · '+[bankDate(r[0])||r[0],r[1],r[2],...(String(r[1]??'').trim().toLowerCase().startsWith('cost-basis adjustment')?[]:[r[7],r[8]])].filter(v=>v!=null&&String(v).trim()!=='').join(' · '):'');};
+  const corporateLabel=line=>{
+    const r=rows.find(r=>r.line===line)?.values;
+    if(!r||!cockpitCorporateAction(r[1])) return '';
+    const parsed=cockpitAction(String(r[1]).trim().toLowerCase(),r[3]);
+    const symbols=[...new Set([parsed?.from,parsed?.to,r[2]].filter(Boolean))].join(' / ');
+    return '#'+line+' · '+(symbols||T('סימול חסר','Ticker missing'))+' · '+r[1];
+  };
+  const corporateRisk=T('דילוג ישאיר את ההחזקות וההיסטוריה של ניירות הערך האלה, וגם של ניירות קשורים, שגויות עד לתיקון ידני.','Skipping these actions will leave the affected holdings and history, including related securities, incorrect until manually corrected.');
+  const corporateWarning=line=>{const label=corporateLabel(line);return label?`<div class="warn red"><strong><bdi>${esc(label)}</bdi></strong><br>${corporateRisk}</div>`:'';};
+  const corporateSummary=lines=>{const labels=lines.map(corporateLabel).filter(Boolean);return labels.length?'\n\n'+corporateRisk+'\n'+labels.join('\n'):'';};
   const omission=T('שורה זו לא תירשם ולא תיכלל בהחזקות, ביתרות או בחישובים. שורות שתלויות בה עדיין עלולות להיעצר. יתר השורות ייבדקו מחדש לפני השמירה.','This row will not be saved or included in holdings, balances, or calculations. Rows that depend on it may still be blocked. The remaining rows will be checked again before saving.');
   const refresh=()=>{
     const b=target(),R=review();
     $('cockpitBoundary').textContent=!b?boundary:R?.error?T('הייבוא נעצר. לא נשמרו תנועות.','Import stopped. No transactions were saved.'):R&&!R.pending&&!R.txs.length?T('אין תנועות חדשות לשמירה.','No new transactions to save.'):R&&!R.pending?(E?T('הסכומים תואמים לנתוני הבקרה שסופקו.','The totals match the supplied reconciliation data.'):T('הסכומים חושבו מהתנועות. לא סופקו יתרות להשוואה.','Totals calculated from activity. No closing balances were supplied for comparison.')):T('בחרו מה לעשות בכל עסקה תואמת לפני השמירה.','Choose what to do with each matching trade before saving.');
     matchBox.innerHTML=(R?.plan?.conflicts||[]).map(x=>`<div class="isec"><bdi>${esc(x.symbol)} · ${esc(x.date)} · ${esc(x.side)} · ${x.qty} × ${esc(fmtMoneyRaw(x.price,x.currency))}</bdi><label class="f"><span>${T('שורה ','Row ')}${x.line} · ${T('עסקה תואמת','Matching trade')}</span><select data-cockpit-match="${x.line}"><option value="">${T('בחרו פעולה','Choose action')}</option><option value="keep" ${decisions.get(x.line)==='keep'?'selected':''}>${T('להשאיר את הקיימת ולדלג על השורה','Keep existing and skip file row')}</option><option value="replace" ${decisions.get(x.line)==='replace'?'selected':''}>${T('להחליף את העסקה התואמת בלבד','Replace only this matching trade')}</option></select></label></div>`).join('');
     cockpitFixUI(fixBox,R?.need,corrections,refresh);
-    exclusionBox.innerHTML=[...excluded].map(([line,reason])=>`<div class="isec"><strong>${T('לא תיובא: ','Excluded: ')}</strong><bdi>${esc(lineLabel(line))}</bdi><div class="note">${esc(reason)} ${omission}</div><button type="button" class="btn btn-light btn-sm" data-cockpit-restore="${line}">${T('להחזיר לבדיקה','Restore row')}</button></div>`).join('');
+    exclusionBox.innerHTML=(excluded.size?`<h4>${T('מספר שורות שלא יישמרו: ','Rows that will not be saved: ')}${excluded.size}</h4>`:'')+[...excluded].map(([line,reason])=>`<div class="isec"><strong>${T('לא תיובא: ','Excluded: ')}</strong><bdi>${esc(lineLabel(line))}</bdi>${corporateWarning(line)}<div class="note">${esc(reason)} ${omission}</div><button type="button" class="btn btn-light btn-sm" data-cockpit-restore="${line}">${T('להחזיר לבדיקה','Restore row')}</button></div>`).join('');
     draw();
     load.disabled=!R||!!R.error||R.pending||!R.txs?.length;load.style.opacity=load.disabled?'.45':'';load.textContent=R?.error?T('הייבוא חסום','Import blocked'):b?T('ייבוא לתיק ','Import into ')+b.name:T('ייבוא','Import');
-    $('cockpitResult').innerHTML=!R||R.pending?'':R.error?`<div class="warn red">${esc(R.error)}</div>${R.excludable?`<div class="isec"><bdi>${esc(lineLabel(R.excludable))}</bdi><div class="note">${esc(R.exclusionReason)} ${omission}</div><button type="button" class="btn btn-light btn-sm" data-cockpit-exclude="${R.excludable}">${T('לא לייבא את השורה הזו ולבדוק שוב','Exclude this row and check again')}</button></div>`:''}`:`<h4>${E?T('התאמה ליתרות ולהחזקות שסופקו','Matches supplied cash and positions'):T('יתרות והחזקות מחושבות, ללא השוואה','Calculated cash and positions, no comparison')}</h4>${Object.entries(R.L.cash).map(([cur,v])=>`<div class="irow"><bdi>${cur}</bdi><b class="num r">${fmtMoneyRaw(v,cur)}</b></div>`).join('')}${R.txs.length&&negativeCash(R)?`<div class="note" id="cockpitNegativeCash">${negativeNote}</div>`:''}${R.actual.map(([sym,p])=>`<div class="irow"><bdi>${esc(sym)}</bdi><span class="num r">${fmtQtyP(p.qty)} · ${fmtMoneyRaw(p.qty*p.avg,p.cur)}</span></div>`).join('')}`;
+    $('cockpitResult').innerHTML=!R||R.pending?'':R.error?`<div class="warn red">${esc(R.error)}</div>${R.excludable?`<div class="isec"><bdi>${esc(lineLabel(R.excludable))}</bdi>${corporateWarning(R.excludable)}<div class="note">${esc(R.exclusionReason)} ${omission}</div><button type="button" class="btn btn-light btn-sm" data-cockpit-exclude="${R.excludable}">${T('לא לייבא את השורה הזו ולבדוק שוב','Exclude this row and check again')}</button> <button type="button" class="btn btn-light btn-sm" data-cockpit-bulk>${T('דלגו על כל השורות שניתן לדלג עליהן עד החסימה הבאה','Exclude eligible rows up to the next blocker')}</button></div>`:''}`:`<h4>${E?T('התאמה ליתרות ולהחזקות שסופקו','Matches supplied cash and positions'):T('יתרות והחזקות מחושבות, ללא השוואה','Calculated cash and positions, no comparison')}</h4>${Object.entries(R.L.cash).map(([cur,v])=>`<div class="irow"><bdi>${cur}</bdi><b class="num r">${fmtMoneyRaw(v,cur)}</b></div>`).join('')}${R.txs.length&&negativeCash(R)?`<div class="note" id="cockpitNegativeCash">${negativeNote}</div>`:''}${R.actual.map(([sym,p])=>`<div class="irow"><bdi>${esc(sym)}</bdi><span class="num r">${fmtQtyP(p.qty)} · ${fmtMoneyRaw(p.qty*p.avg,p.cur)}</span></div>`).join('')}`;
   };
   dest.onchange=()=>{decisions.clear();corrections.clear();excluded.clear();refresh();};
-  $('cockpitResult').onclick=e=>{const button=e.target.closest('[data-cockpit-exclude]');if(!button)return;const line=Number(button.dataset.cockpitExclude);const R=review();if(!line||R?.excludable!==line)return;excluded.set(line,R.exclusionReason);refresh();};
+  $('cockpitResult').onclick=e=>{
+    if(e.target.closest('[data-cockpit-bulk]')){
+      const staged=new Map(excluded), added=[];
+      // Replay each tentative omission, stopping at the first row that cannot be excluded.
+      for(let i=0;i<rows.length;i++){
+        const R=review(staged), line=R?.excludable;
+        if(!line||staged.has(line)) break;
+        staged.set(line,R.exclusionReason);added.push(line);
+      }
+      if(!added.length) return;
+      const prompt=T('שורות נוספות שלא יישמרו: ','Additional rows that will not be saved: ')+added.length+' ('+added.join(', ')+')\n'+omission+corporateSummary(added)+'\n'+T('רווחים, הפסדים ובסיס המס עשויים להיות שונים מנתוני הברוקר. לדלג ולבדוק שוב?','Calculated gains, losses, and tax basis may differ from the broker records. Exclude and check again?');
+      if(!confirm(prompt)) return;
+      for(const line of added) excluded.set(line,staged.get(line));
+      refresh();return;
+    }
+    const button=e.target.closest('[data-cockpit-exclude]');if(!button)return;
+    const line=Number(button.dataset.cockpitExclude), R=review();if(!line||R?.excludable!==line)return;
+    if(corporateLabel(line)&&!confirm(corporateSummary([line]).trim())) return;
+    excluded.set(line,R.exclusionReason);refresh();
+  };
   exclusionBox.onclick=e=>{const button=e.target.closest('[data-cockpit-restore]');if(button&&excluded.delete(Number(button.dataset.cockpitRestore)))refresh();};
   matchBox.onchange=e=>{const row=Number(e.target.dataset.cockpitMatch);if(!row)return;if(e.target.value)decisions.set(row,e.target.value);else decisions.delete(row);refresh();}; refresh();
   load.onclick=()=>{
     const b=target(),R=review(); if(!b||!R||R.error||R.pending||!R.txs?.length) return;
     const caveat=(E?'':T('\nהיתרות חושבו מהתנועות בתיק ובקובץ, ללא השוואה ליתרות סגירה.','\nBalances are calculated from portfolio and workbook activity, not checked against closing balances.'))+(negativeCash(R)?'\n'+negativeNote:'');
-    if(!confirm(T('לייבא לתיק ','Import into ')+b.name+'?\n'+R.txs.length+T(' תנועות',' transactions')+(R.remove.size?T('\nעסקאות קיימות שיוחלפו: ','\nExisting trades to replace: ')+R.remove.size:'')+(excluded.size?'\n'+T('שורות שלא ייובאו: ','Rows excluded: ')+[...excluded.keys()].sort((a,b)=>a-b).join(', ')+'\n'+omission:'')+caveat)) return;
+    if(!confirm(T('לייבא לתיק ','Import into ')+b.name+'?\n'+R.txs.length+T(' תנועות',' transactions')+(R.remove.size?T('\nעסקאות קיימות שיוחלפו: ','\nExisting trades to replace: ')+R.remove.size:'')+(excluded.size?'\n'+T('שורות שלא ייובאו: ','Rows excluded: ')+[...excluded.keys()].sort((a,b)=>a-b).join(', ')+'\n'+omission+corporateSummary([...excluded.keys()]):'')+caveat)) return;
     if(!cockpitSaveTo(b,R.txs,R.remove)){toast(T('התיק השתנה או לא ניתן לשמור. לא בוצע ייבוא.','The destination changed or could not be saved. Nothing was imported.'));return;}
     closeSheet();renderAll();toast(T('הייבוא הושלם לתיק ','Imported into ')+b.name);
   };
