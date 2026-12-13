@@ -3056,8 +3056,12 @@ function holdingMarketQuote(sym){
  const ny=zoned('America/New_York',now).date,last=usExpectedBar(now).d;
  const live=usSession(now)==='reg', off=!live, bar=q.lastVerified;
  const tickDate=live&&q.ts&&zoned('America/New_York',new Date(q.ts)).date===ny?ny:q.date;
- if(bar&&valid(bar.price,bar.date)&&bar.date<=last&&(!valid(q.price,tickDate)||(off&&q.date<=bar.date)))
-   return {price:bar.price,currency:cur,prev:q.date===bar.date&&q.price===bar.price?q.prev:null,date:bar.date,stale:bar.date<last};
+ if(bar&&valid(bar.price,bar.date)&&bar.date<=last&&(!valid(q.price,tickDate)||(off&&q.date<=bar.date))){
+   // Use the verified consecutive-session pair. Older caches lack this field; reuse only a clean same-session comparison within 0.05%.
+   const prev=Object.hasOwn(bar,'prev') ? (Number.isFinite(bar.prev)&&bar.prev>0?bar.prev:null) :
+     (!q.dayStale&&q.date===bar.date&&q.price>0&&Number.isFinite(q.prev)&&q.prev>0&&Math.abs(bar.price-q.price)/q.price<=0.0005?q.prev:null);
+   return {price:bar.price,currency:cur,prev,date:bar.date,stale:bar.date<last};
+ }
  if(!valid(q.price,tickDate)||tickDate>ny)return null;
  const stale=tickDate<last;
  // A dated OTC print can be valid on a day where there is no consecutive prior bar.
@@ -3699,18 +3703,18 @@ function offhEligible(sy, o, k, opts){ if(k!==1 || (opts && opts.raw) || o.cur!=
   return !o.idx && !/^[.@]|=/.test(sy) && marketOf(sy)==='us' && !isCrypto(sy); }
 async function offhPair(sym){   // v344: -> {pair, prevClose}; prevClose = the last completed close before the expected session (null while throttled)
   const E = usExpectedBar(new Date());
-  const c = offhAll()[sym]; if(c && c.exp===E.d && c.p>0 && c.p0>0) return {pair:c, prevClose:c.p0, lastVerified:{price:c.p,date:c.d}};
+  const c = offhAll()[sym]; if(c && c.exp===E.d && c.p>0 && c.p0>0) return {pair:c, prevClose:c.p0, lastVerified:{price:c.p,date:c.d,prev:c.p0}};
   const m = offhMem[sym]; if(m && m.exp===E.d && Date.now() < m.next) return {pair:null, prevClose:plkGet(sym, E.d)};
   let r = null, pc = null, lastVerified = null;
   try{ const bars = (await cnbcBars(cnbcSymbol(sym), addDays(today(),-14))).filter(b=>b[0]<=E.d), a = bars[bars.length-1], b = bars[bars.length-2];
-    if(a && a[4]>0) lastVerified={price:a[4],date:a[0]};
+    if(a && a[4]>0) lastVerified={price:a[4],date:a[0],prev:null};
     if(a && a[4]>0) pc = a[0]===E.d ? (b && b[4]>0 ? b[4] : null) : a[4];   // v344: last completed close before the expected session, even when its own bar is not out yet
     if(a && b && a[0]===E.d && b[0]===usPrevTradingDay(E.d) && a[4]>0 && b[4]>0){
       // a recorded split / bonus on the holding between the two closes means the unadjusted closes are not comparable
       const corp = (state.txs||[]).some(t=>t.symbol===sym && (t.type==='split' || t.type==='sharebonus') && !t.voided && !t.dupSkip && t.date>b[0] && t.date<=a[0]);
       if(!corp){ const ed = etDate(a[0], US_EARLY.has(a[0]) ? '13:00' : '16:00'); r = {exp:E.d, d:a[0], d0:b[0], p:a[4], p0:b[4], ts: ed ? ed.getTime() : Date.parse(a[0]+'T21:00:00Z')}; } }
   }catch(e){}
-  if(r){ if(!E.settling){ const all = offhAll(); all[sym] = r; offhSave(all); } delete offhMem[sym]; return {pair:r, prevClose:r.p0, lastVerified}; }   // a bar read right after the close is used but re-read until it is past the settling window
+  if(r){ if(!E.settling){ const all = offhAll(); all[sym] = r; offhSave(all); } delete offhMem[sym]; return {pair:r, prevClose:r.p0, lastVerified:{...lastVerified,prev:r.p0}}; }   // a bar read right after the close is used but re-read until it is past the settling window
   const since = m && m.exp===E.d ? m.since : Date.now();   // retries every 2 min for 30 min, then every 10 min; a failure is never cached for good
   offhMem[sym] = {exp:E.d, since, next: Date.now() + (Date.now()-since < 30*60e3 ? 120e3 : 600e3)};
   return {pair:null, prevClose:pc, lastVerified};
@@ -4008,7 +4012,7 @@ function keepHoldingVerification(sym,old,q){
  // A returned quote shell with no usable price is not a new trade. Keep the dated
  // last-good regular print, not its prior-close comparison or extended metadata.
  if(!(q.price>0)&&old.price>0&&/^\d{4}-\d{2}-\d{2}$/.test(old.date||'')&&
-    (!q.lastVerified||q.lastVerified.date<old.date))q.lastVerified={price:old.price,date:old.date};
+    (!q.lastVerified||q.lastVerified.date<old.date))q.lastVerified={price:old.price,date:old.date,prev:null};
 }
 function applyQuotes(res, syms){
   const now = Date.now(); let errors = 0;
