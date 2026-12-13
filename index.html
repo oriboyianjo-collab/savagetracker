@@ -8658,8 +8658,9 @@ async function openCockpitPreview(fileName, ledger, wb, X){
   const boundary=E?T('בחרו תיק יעד כדי לבדוק את ההתאמה.', 'Choose a destination to check reconciliation.'):T('אין יתרות להשוואה. פעולות חסרות יעצרו את הייבוא; היתרות יחושבו מהתנועות בלבד.', 'No closing balances supplied. Missing actions stop import; balances are calculated from the entries only.');
   const result=`<div class="set-sec"><label class="f"><span>${T('תיק יעד','Destination portfolio')}</span><select id="cockpitDest"><option value="">${T('בחרו תיק','Choose a portfolio')}</option>${options}</select></label>${books.length?'':`<div class="note">${T('בחרו תיק כדי להוסיף את התנועות.','Choose a portfolio to add transactions.')}</div>`}
     <div class="note">${T('הייבוא מתווסף לתיק שנבחר. עסקאות תואמות דורשות החלטה לפני שמירה.','This file adds to the selected portfolio. Matching trades require a decision before saving.')}</div>
+    <div class="btn-row" style="margin:8px 0"><button type="button" id="cockpitLoad" class="btn btn-primary" disabled>${T('ייבוא','Import')}</button></div>
     <div id="cockpitMatches"></div><div id="cockpitFix"></div><div id="cockpitExcluded"></div>
-    <div id="cockpitResult"></div><button type="button" id="cockpitLoad" class="btn btn-primary" disabled>${T('ייבוא','Import')}</button></div>`;
+    <div id="cockpitResult"></div></div>`;
   const counts = new Map();
   for(const r of rows){ const label = String(r.values[1]??'').trim() || T('ללא סוג','No type'); counts.set(label,(counts.get(label)||0)+1); }
   openSheet(`<h3>${title}<button type="button" class="x" data-close aria-label="${T('סגירה','Close')}">✕</button></h3>
