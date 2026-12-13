@@ -29,6 +29,10 @@ try {
   await context.route('**/*', route=>{
     const request = route.request(), url = request.url();
     if(!['GET','HEAD'].includes(request.method())) unexpectedWrites.push([url,request.method()]);
+    if(url.startsWith('https://quote.cnbc.com/quote-html-webservice/')){
+      const syms=(new URL(url).searchParams.get('symbols')||'').split('|');
+      return route.fulfill({json:{FormattedQuoteResult:{FormattedQuote:syms.filter(s=>s==='DEMOZZ'||s==='CLEAN').map(symbol=>({symbol,code:'0',last:'12'}))}},headers:{'access-control-allow-origin':'*'}});
+    }
     if(url.startsWith(base+'/')) return route.continue();
     if(url==='https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js') return route.fulfill({path:xlsxPath,headers:{'access-control-allow-origin':'*','content-type':'application/javascript'}});
     return route.abort();
@@ -51,7 +55,8 @@ try {
   assert.equal(await page.locator('#bankSecs [data-sec]').count(),1);
   assert.equal(await page.locator('#bankSecs [data-tick]').inputValue(),'DEMOZZ');
   assert.equal(await page.locator('#bankSecs img').count(),0);
-  assert.match(await page.locator('#bankHold').innerText(),/DEMOZZ/);
+  await page.waitForFunction(()=>document.querySelector('#bankClean')?.textContent.startsWith('1 ')&&document.querySelector('#bankSecs')?.hidden);
+  assert.doesNotMatch(await page.locator('#bankHold').innerText(),/DEMOZZ/);
   assert.equal(await page.locator('#cockpitRows,#cockpitDest,#cockpitCheck').count(),0);
   assert.equal(await snapshot(),before);
   await page.locator('#sheet h3 [data-close]').click();
@@ -59,6 +64,16 @@ try {
   await page.locator('#bankGo').waitFor();
   assert.equal(await page.locator('#bankGo').isEnabled(),true);
   assert.equal(await snapshot(),before);
+  await page.locator('#sheet h3 [data-close]').click();
+  const issueRows=[...normal,[d,'Buy','CLEAN','Example Clean',1,5,0,-5,'USD'],[d,'Buy','NOCASHQUOTE','Example Missing',1,5,0,-5,'USD'],[d,'Buy','123456789','Example Identifier',1,5,0,-5,'USD'],[d,'Sell','SHORT','Example Short',-1,5,0,5,'USD'],[d,'Merger','NOSOURCE','Example Action',2,null,null,0,'USD']];
+  await load('Cockpit-issues-synthetic.xlsx',wb([['Transactions',[heading,...issueRows]]]));
+  await page.waitForFunction(()=>document.querySelector('#bankClean')?.textContent.startsWith('2 '));
+  const shown=await page.locator('#bankSecs [data-sec]:visible').allTextContents();assert.equal(shown.length,4);
+  assert.ok(shown.some(t=>/123456789/.test(t)));assert.ok(shown.some(t=>/Quantity shortage|כמות לא מספיקה/.test(t)));assert.ok(shown.some(t=>/Corporate action recorded as a note|פעולת מניות נשמרה כהערה/.test(t)));assert.ok(shown.some(t=>/No price quote found|לא נמצא ציטוט מחיר/.test(t)));
+  assert.doesNotMatch(await page.locator('#bankHold').innerText(),/DEMOZZ|CLEAN/);assert.equal(await snapshot(),before);
+  const identifier=page.locator('#bankSecs [data-sec]:visible').filter({hasText:'123456789'});
+  await identifier.locator('input[data-tick]').fill('CLEAN');await page.locator('#bankTarget').focus();
+  await page.waitForFunction(()=>document.querySelector('#bankClean')?.textContent.startsWith('3 '));assert.equal(await identifier.count(),0);
   await page.locator('#sheet h3 [data-close]').click();
   await load('Unrelated-synthetic.xlsx',wb([['Data',[['Date','Transaction type','Net amount'],[d,'Deposit',99]]]]));
   await page.locator('#toast.show').filter({hasText:/לא נמצאה|No bank or Cockpit/}).waitFor();
@@ -68,6 +83,11 @@ try {
   assert.equal(await page.locator('#bankGo').isEnabled(),true);
   assert.match(await page.locator('#bankCounts').innerText(),/הפקדה|Deposit/i);
   assert.equal(await page.locator('#cockpitBoundary').count(),0);
+  await page.locator('#sheet h3 [data-close]').click();
+  await load('Meitav-mapping-synthetic.xlsx',wb([['Data',[['תאריך','פעולה','תמורה בשקל','מטבע','יתרה','שם נייר','כמות'],[d,'קנייה',-10,'ILS',100,'בדיקה, 123456789',1]]]]));
+  await page.locator('#bankGo').waitFor();const bankTicker=page.locator('#bankSecs [data-tick]');await bankTicker.fill('BAD!');
+  await page.locator('#bankTarget').focus();await page.waitForFunction(()=>document.querySelector('#bankGo').disabled);
+  assert.equal(await page.locator('#bankSecs [data-sec]:visible').count(),1);
   assert.equal(await snapshot(),before);
   assert.deepEqual(unexpectedWrites,[]);
   console.log('PASS same chooser; full-shape and plain Cockpit bank preview; escaping and no writes before approval; unrelated format rejected; Meitav bank preview and Import enabled; portfolio unchanged');

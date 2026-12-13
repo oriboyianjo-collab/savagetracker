@@ -49,7 +49,7 @@ try {
   await page.waitForFunction(()=>!document.querySelector('#bankGo').disabled);
   assert.match(await page.locator('#bankSecs').innerText(),/123456789/);
   if(process.env.COCKPIT_SHOTS){await page.locator('#sheet').evaluate(el=>el.scrollTop=0);await page.waitForTimeout(200);await page.screenshot({path:`${process.env.COCKPIT_SHOTS}/Cockpit-Change-N-412-${(process.env.COCKPIT_LANG||'he').toUpperCase()}.png`});}
-  assert.match(await page.locator('#bankRecon').innerText(),/ALT\s*→\s*REN/);
+  assert.deepEqual(await page.evaluate(()=>[...window.testCockpit().B.aliases]),[['ALT','REN']]);
   assert.equal(await snapshot(),before);
   await page.evaluate(()=>{const saved=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k==='portfolioTracker.ports.v1')throw new DOMException('Test quota','QuotaExceededError');return saved.call(this,k,v);};window.restoreStorage=()=>{Storage.prototype.setItem=saved;};});
   await page.locator('#bankGo').click();assert.equal(await snapshot(),before);assert.equal(await page.locator('#sheet.open').count(),1);

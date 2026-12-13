@@ -7912,7 +7912,7 @@ ${I18n.p("ui-1033","\n    <div class=\"set-sec al-row\" id=\"alRow\" role=\"butt
   if($('setRefresh')) $('setRefresh').onchange = e=>{ state.settings.refreshSec = num(e.target.value)||0; save(); backoff = 0; schedulePoll(); };
   try{ if(alView){ alView = 'list'; alClose(); alClose(); } alBadge(); }catch(e){}
   $('btnExport').onclick = exportData; $('btnImport').onclick = ()=>$('fileImport').click();
-  $('btnBank').onclick = ()=>{ if(isAllView()){ toast(I18n.p('ui-1522','בחרו תיק כדי לייבא קובץ מהבנק')); return; } $('fileBank').click(); };
+  $('btnBank').onclick = ()=>$('fileBank').click();
   $('btnReset').onclick = openDeleteAll;
   if(deferredInstall){ $('installSec').style.display=''; $('btnInstall').onclick = async()=>{ deferredInstall.prompt(); try{ await deferredInstall.userChoice; }catch(e){} deferredInstall=null; $('installSec').style.display='none'; }; }
 }
@@ -8180,10 +8180,10 @@ function bankClassify(r){
   }
   return amt ? {unknown:true} : {skip:'zero'};
 }
-function bankMatch(r){
+function bankMatch(r, importMap=state.importMap){
   const k = bankSecKey(r), D = SECDIR;
-  if(state.importMap && state.importMap[k] && state.importMap[k].sym){                    // the earlier choice (this device only)…
-    const sv = state.importMap[k];
+  if(importMap && importMap[k] && importMap[k].sym){                    // the earlier choice (this device only)…
+    const sv = importMap[k];
     if(r.cur!=='ILS' && D && D.bySym){ const u = matchUSName(r.name), key = nameTokens(r.name).sort().join(' '), se = D.bySym.get(sv.sym);
       // …unless the directory now has an EXACT name match and the saved ticker's name is a different product (e.g. an old partial-match suggestion)
       if(u && u.score===1 && u.conf==='high' && u.sym!==sv.sym && (!se || nameTokens(se[1]).sort().join(' ')!==key)) return Object.assign(u, {conf:'high', how:'resaved', prev:sv.sym});
@@ -8209,7 +8209,7 @@ function bankBuild(){
     const t = Object.assign({id:uid(), ts:base+i*4, date:r.date, note:r.adj?`תוקן ב-₪${Math.abs(r.adj).toFixed(2)} לפי היתרה בקובץ`:'', src:'bank', ikey:k0+'#'+occ[k0]}, c);
     t.originalBrokerRow={date:r.date,line:r.line,currency:r.currencyRaw,values:r.rawRow,ils:r.ils,foreignAmount:r.fx,rateColumn:r.rate};
     delete t.sec;
-    if(c.sec){ const m = IMP.map[bankSecKey(r)]; if(!m || !m.sym){ needRows.push(r); perRow.push([]); cnt.as.add(TX_LABELS[c.type]); return; } t.symbol = m.sym; }
+    if(c.sec){ const m = IMP.map[bankSecKey(r)]; if(!m?.sym || !cockpitSymbolOK(m.sym) || cockpitIdLike(m.sym)){ needRows.push(r); perRow.push([]); cnt.as.add(TX_LABELS[c.type]); return; } t.symbol = m.sym; }
     if(t.currency==='USD' && !c.sec && r.rate>2 && r.rate<10) t.fx = r.rate;          // the row's own USD/ILS rate → exact ILS value of the flow
     if((t.type==='sell'||t.type==='buy') && r.cgt!=null && Math.abs(r.cgt)>0.004) t.cgtEst = r.cgt;   // bank's own capital-gains tax estimate for this trade
     cnt.as.add(t.type==='tax' ? TAX_KINDS[t.taxKind] : t.type==='taxrefund' ? I18n.p("ui-1103","החזר מס") : t.type==='sharebonus' ? I18n.p("ui-1104","מניות הטבה (בלי מזומן)") : t.type==='shareadj' ? I18n.p("ui-1105","שינוי כמות בלי מזומן (פיצול/איחוד)") : t.type==='taxacct' ? (t.acct==='shield'?I18n.p("ui-1106","מגן מס"):t.acct==='payable'?I18n.p("ui-1107","מס לשלם"):t.acct==='future'?I18n.p("ui-1108","מס עתידי"):I18n.p("ui-1109","רישום מס"))+I18n.p("ui-1110"," – רישום מס, ללא מזומן") : t.internal ? I18n.p("ui-1111","התאמת מזומן (רישום פנימי)") : TX_LABELS[t.type]);
@@ -8228,7 +8228,7 @@ function bankPairAdj(out){
     if(!i || used.has(o)) return; used.add(o); used.add(i);
     const r = num(i.qty)/num(o.qty), k = out.indexOf(i); if(k>=0) out.splice(k,1);
     Object.assign(o, {type:'symchange', toSymbol:i.symbol, ratio:r, qty:num(o.qty), note:`המרת נייר: ${o.symbol} → ${i.symbol}${Math.abs(r-1)>1e-9?` (יחס ${fmtQty(r)})`:''} – לפי שורות הבנק`, ikey:`symchange|${o.symbol}|${i.symbol}|${o.date}`}); delete o.dir; delete o.act; delete o.lone; });
-  const heldAt = (sym, d) => { const L = computeLedger((IMP.mode==='replace' ? [] : state.txs).concat(out.filter(t=>t.type!=='shareadj')).filter(t=>t.date < d)); return L.pos[sym] ? L.pos[sym].qty : 0; };
+  const heldAt = (sym, d) => { const L = computeLedger((IMP.mode==='replace' ? [] : IMP.txs).concat(out.filter(t=>t.type!=='shareadj')).filter(t=>t.date < d)); return L.pos[sym] ? L.pos[sym].qty : 0; };
   adj.forEach(t0=>{ if(used.has(t0) || t0.type!=='shareadj') return;
     const grp = adj.filter(t=>!used.has(t) && t.symbol===t0.symbol && Math.abs(daysBetween(t.date, t0.date))<=5); grp.forEach(t=>used.add(t));
     const held = heldAt(t0.symbol, grp.reduce((a,t)=>t.date<a?t.date:a, t0.date));
@@ -8303,12 +8303,12 @@ function bankOverlapPlan(incoming,opening){
   const add=[],removed=new Set(),items=[],reserved=new Set();let exact=0;
   if(IMP.mode==='replace')return {add:incoming.slice(),removed,items,pending:0,exact,overwritten:0,kept:0,both:0};
   const decisions=IMP.reviewDecisions||(IMP.reviewDecisions={});
-  const exactMatched=new Set(incoming.flatMap(t=>state.txs.filter(o=>t.ikey&&o.ikey===t.ikey&&bankReviewFingerprint(o)===bankReviewFingerprint(t))));
+  const exactMatched=new Set(incoming.flatMap(t=>IMP.txs.filter(o=>t.ikey&&o.ikey===t.ikey&&bankReviewFingerprint(o)===bankReviewFingerprint(t))));
   incoming.forEach(t=>{
-    const same=state.txs.find(o=>t.ikey && o.ikey===t.ikey && bankReviewFingerprint(o)===bankReviewFingerprint(t));
+    const same=IMP.txs.find(o=>t.ikey && o.ikey===t.ikey && bankReviewFingerprint(o)===bankReviewFingerprint(t));
     if(same){exact++;return;}
-    if(t===opening && state.txs.some(o=>o.src==='bank'))return;
-    const candidates=state.txs.filter(o=>!exactMatched.has(o)&&bankOverlapCandidate(t,o));
+    if(t===opening && IMP.txs.some(o=>o.src==='bank'))return;
+    const candidates=IMP.txs.filter(o=>!exactMatched.has(o)&&bankOverlapCandidate(t,o));
     if(!candidates.length){add.push(t);return;}
     const key=JSON.stringify([t.ikey,bankReviewFingerprint(t),candidates.map(o=>[o.id,bankReviewFingerprint(o)])]);
     const d=decisions[key], target=d&&candidates.find(o=>o.id===d.target);
@@ -8353,31 +8353,39 @@ function bankOverlapBind(){
   el.addEventListener('click',e=>{const b=e.target.closest('[data-review-action]');if(!b)return;const item=IMP.last.review.items[+b.dataset.reviewIndex],d=IMP.reviewDecisions[item.key]||{};IMP.reviewDecisions[item.key]={action:b.dataset.reviewAction,target:d.target||(item.candidates.length===1?item.candidates[0].id:'')};bankRefresh();});
 }
 
+function bankShortages(txs){
+  const L=newLedger(), bad=new Set();
+  for(const t of sortedTxs(txs)){
+    if(t.type==='sell'&&(L.pos[t.symbol]?.qty||0)+.001<t.qty)bad.add(t.symbol);
+    applyTx(L,t);
+  }
+  return bad;
+}
 function bankFinal(){
   if(IMP.cockpit){
-    const B=cockpitBankBuild(), review=bankOverlapPlan(B.txs,null), existing=IMP.mode==='replace'?[]:state.txs.filter(t=>!review.removed.has(t));
+    const B=cockpitBankBuild(), review=bankOverlapPlan(B.txs,null), existing=IMP.mode==='replace'?[]:IMP.txs.filter(t=>!review.removed.has(t));
     const final=existing.concat(review.add), earlier=splitDupes(existing), combined=splitDupes(final);
     const baseline=computeLedger(existing), replayed=computeLedger(final);
     const createsShort=Object.entries(replayed.pos).some(([sym,p])=>p.qty < Math.min(baseline.pos[sym]?.qty||0,-.001)-1e-8);
-    return {B,review,final,add:review.add,splitTx:[],reclOld:review.removed,createsShort,splitCollision:[...combined.keys()].some(t=>!earlier.has(t))};
+    return {B,review,final,add:review.add,splitTx:[],reclOld:review.removed,createsShort,shortageSymbols:bankShortages(final),actionNotes:B.actionNotes,splitCollision:[...combined.keys()].some(t=>!earlier.has(t))};
   }
-  const B = bankBuild(), existing = new Set(state.txs.filter(t=>t.ikey).map(t=>t.ikey));
+  const B = bankBuild(), existing = new Set(IMP.txs.filter(t=>t.ikey).map(t=>t.ikey));
   const replace = IMP.mode==='replace', review = bankOverlapPlan(B.txs, B.opening);
-  const P = IMP.P, exBank = replace ? [] : state.txs.filter(t=>t.src==='bank');
+  const P = IMP.P, exBank = replace ? [] : IMP.txs.filter(t=>t.src==='bank');
   const add = review.add, reclOld = review.removed, recl = [];
   // adding a file to bank data already in the portfolio: move the ILS cash to the file's own opening balance (covers any gap between files)
   let gap = null, gapAdj = null;
   if(exBank.length){
     const before = exBank.filter(t=>t.date < P.first && t.type!=='split'), lastBefore = before.reduce((a,t)=>t.date>a?t.date:a, ''), inside = exBank.filter(t=>t.date>=P.first && t.date<=P.last && !B.txs.some(b=>b.ikey===t.ikey));
     if(lastBefore && daysBetween(lastBefore, P.first) > 10) gap = {from:lastBefore, to:P.first, days:daysBetween(lastBefore, P.first)};
-    const cashBefore = computeLedger(state.txs.filter(t=>t.date < P.first)).cash.ILS, d = r2(P.opening - cashBefore);
+    const cashBefore = computeLedger(IMP.txs.filter(t=>t.date < P.first)).cash.ILS, d = r2(P.opening - cashBefore);
     if(Math.abs(d) > 0.005 && !existing.has(`gapadj|${P.first}|${P.opening.toFixed(2)}`))
       gapAdj = {id:uid(), ts:(B.txs[0]?B.txs[0].ts:Date.now())-4, type:d>0?'deposit':'withdraw', date:P.first, currency:'ILS', amount:Math.abs(d), src:'bank', ikey:`gapadj|${P.first}|${P.opening.toFixed(2)}`,
         note: gap ? `התאמת יתרה לתחילת הקובץ – תנועות חסרות בין ${fmtDate(gap.from)} ל-${fmtDate(gap.to)}` : 'התאמת יתרה לתחילת הקובץ'};
     IMP.overlap = inside.length; 
   }
   if(gapAdj) add.unshift(gapAdj);
-  let base0 = replace ? add : state.txs.filter(t=>!reclOld.has(t)).concat(add);
+  let base0 = replace ? add : IMP.txs.filter(t=>!reclOld.has(t)).concat(add);
   const dupIn = splitDupes(base0); base0 = base0.filter(t=>!dupIn.has(t));       // a split already booked by the bank as bonus shares is never applied again
   // units sold that were never bought (held before the file started): never open a short silently – ask for opening holdings
   const need = {}, Lr = newLedger();
@@ -8416,7 +8424,7 @@ function bankFinal(){
     if(!skip) applyTx(Ls, t);
     if(ev) splitSum.push({sym:t.symbol, date:t.date, type:t.type, ratio:num(t.ratio), q:num(t.qty), before:q0, after: skip ? q0 : (Ls.pos[t.symbol] ? Ls.pos[t.symbol].qty : 0), skip:skip||null, isNew:newSet.has(t),
       src: t.type==='sharebonus' ? (t.src==='bank' ? (num(t.qty)<0 ? I18n.p("ux-0647","שורת הפחתה בלי מזומן בקובץ הבנק (למשל \"הפחתת הון\" באיחוד)") : I18n.p("ux-0648","שורת \"הטבה\" בקובץ הבנק")) : I18n.p("ux-0649","מניות הטבה שהוזנו ידנית")) : (t.note==='נוסף בייבוא' || /^split\|/.test(t.ikey||'') ? I18n.p("ux-0651","זוהה אוטומטית בהיסטוריית המחירים") : I18n.p("ux-0652","פיצול שהוזן ידנית"))}); });
-  return {B, review, add:add.filter(t=>!dupIn.has(t)), recl, reclOld, splits, splitTx, held, ever, splitSum, final: base.concat(splitTx), dup: review.exact};
+  return {B, review, shortageSymbols:new Set(deficits.filter(d=>d.qty>0&&!openTx.some(t=>t.type==='buy'&&t.symbol===d.sym&&t.qty+.001>=d.qty)).map(d=>d.sym)),add:add.filter(t=>!dupIn.has(t)), recl, reclOld, splits, splitTx, held, ever, splitSum, final: base.concat(splitTx), dup: review.exact};
 }
 // Cockpit ledger recognition is intentionally separate from the bank replay.
 // The transaction export is not a holdings snapshot or a complete corporate-action ledger.
@@ -8469,7 +8477,7 @@ function cockpitCashEffect(type, net){
   if(type==='withholding') type=net<0?'tax':'taxrefund';
   return {type,amount:['dividend','interest'].includes(type)?net:type==='fee'?-net:Math.abs(net)};
 }
-function cockpitCheckDestination(book){
+function bankCheckDestination(book){
   try{
     const persisted=JSON.parse(localStorage.getItem(PORTS_KEY)||'null');
     if(persisted!=null&&!Array.isArray(persisted.books)) return {code:'storage-read'};
@@ -8519,22 +8527,12 @@ async function openCockpitBank(file,ledger,wb,X){
   const aud=wb.SheetNames.find(n=>n.toLowerCase()==='audit');
   const P=cockpitBankData(ledger,aud?X.utils.sheet_to_json(wb.Sheets[aud],{header:1,raw:true,defval:null,blankrows:false}):[]);
   if(!P.first||!P.last)return toast(bankReviewText('תאריכי הקובץ אינם תקינים.','The workbook dates are invalid.'));
-  const active=ports.books.find(b=>b.id===ports.activeId);
-  if(!active)return toast(I18n.p('ui-1522','בחרו תיק כדי לייבא קובץ מהבנק'));
-  const map={},match={},ok={};
-  for(const s of P.secs){
-    const saved=state.importMap[s.key], sym=saved?.sym||(!s.num?s.symbol:'');
-    map[s.key]={sym,type:saved?.type||'stock',name:s.name};ok[s.key]=!!sym;match[s.key]={conf:sym?'high':'low',how:saved?'saved':'ticker',alts:[]};
-  }
   const id=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(P.rows.map(r=>[r.date,r.act,r.symbol,r.name,r.qty,r.price,r.fee,r.net,r.cur])))))].slice(0,16).map(b=>b.toString(16).padStart(2,'0')).join('');
   await loadSecDir().catch(()=>null);
-  if(ports.activeId!==active.id)return;
-  IMP={cockpit:true,file,P,map,match,ok,mode:state.txs.length?'merge':'replace',dir:!!SECDIR,splitOff:{},scan:{},openPos:{},openCash:{},fileKey:id,
-    dest:{id:active.id,name:active.name,before:JSON.stringify(state.txs)}};
-  openBankPreview();
+  IMP={cockpit:true,file,P,fileKey:id};bankSelectTarget(bankTargetDefault());
 }
 function cockpitBankBuild(){
-  const {P}=IMP, T=bankReviewText, tol=.001, txs=[], L=newLedger(), counts={}, warnings=[], net={}, openings={}, ids=new Set(), aliases=new Map(), covered=new Set();
+  const {P}=IMP, T=bankReviewText, tol=.001, txs=[], L=newLedger(), counts={}, warnings=[], net={}, openings={}, ids=new Set(), aliases=new Map(), covered=new Set(), actionNotes=new Set();
   const n=x=>typeof x==='number'&&Number.isFinite(x), input=x=>x==null||String(x).trim()===''?null:Number(x);
   const validDate=d=>!!d&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d;
   const mapped=s=>IMP.map['cockpit|'+s]?.sym||s,curKey=(date,sym)=>JSON.stringify([P.currencies[0],date,sym]);
@@ -8572,7 +8570,7 @@ function cockpitBankBuild(){
     const key=r.id?'ledger|'+r.id:'file|'+IMP.fileKey+'|'+line;
     if(ids.has(key)){invalid++;bad(line,T('מזהה תנועה כפול.','Duplicate ledger ID.'));continue;}ids.add(key);
     const t={...blank({key,date,ts:line*2,cur}),cockpitAction:act,cockpitSymbol:source||null};
-    const note=why=>{if(why)bad(line,why);add({...t,type:'cockpitNote',...(symbol?{symbol}:{}),note:name?act+' · '+name:act});};
+    const note=why=>{if(why)bad(line,why);if((symbol||old)&&(['stock split','reverse split','merger','mandatory exchange','name change','spin-off'].includes(act)||parsed?.kind==='basis'))actionNotes.add(symbol||old);add({...t,type:'cockpitNote',...(symbol?{symbol}:{}),note:name?act+' · '+name:act});};
     const parsed=cockpitAction(act,name), old=parsed?.from?mapped(parsed.from):symbol, before=L.pos[old];
     const noAction=T('פעולת מניות תועדה כהערה כי פרטי הכמות אינם מספיקים.','Share action recorded as a note because the quantities are incomplete.');
     if(cockpitTrade(act)){
@@ -8619,7 +8617,7 @@ function cockpitBankBuild(){
   }
   const mismatch=Object.entries(net).some(([cur,v])=>Math.abs((L.cash[cur]||0)-v-(openings[cur]||0))>.005)
     ||(n(P.auditCount)&&P.auditCount!==P.rows.length)||(n(P.auditNet)&&P.currencies.length===1&&Math.abs((net[P.currencies[0]]||0)-P.auditNet)>.005);
-  return {txs,opening:null,counts,needRows:[],unknown:[],skipped:[],net,openings,L,invalid,missing,shortages,warnings,mismatch,aliases};
+  return {txs,opening:null,counts,needRows:[],unknown:[],skipped:[],net,openings,L,invalid,missing,shortages,warnings,mismatch,aliases,actionNotes};
 }
 function cockpitBankRefresh(){
   const T=bankReviewText, P=IMP.P, R=bankFinal(), B=R.B, L=computeLedger(R.final);
@@ -8632,39 +8630,43 @@ function cockpitBankRefresh(){
     const section=$('bankOpenSec');
     section.innerHTML=P.opening.length?`<h4>📦 ${T('יתרות פתיחה','Opening balances')}</h4><div class="note">${T('הקובץ מציין אילו יתרות הושמטו, בלי סכומים. הזינו יתרת מזומן, כמות ועלות ליחידה לפי הרישום שלכם. הזינו 0 רק כשזו היתרה בפועל.','The file lists omitted balances without amounts. Enter cash, quantity and cost per share from your records. Enter 0 only when the actual balance was zero.')}</div>`+P.opening.map(({date,sym},i)=>`<div class="isec"><div class="nm"><bdi>${esc(sym||T('מזומן','Cash'))}</bdi> · <bdi>${esc(fmtDate(date))}</bdi></div>${sym?`<div class="fgrid"><label class="f"><span>${T('כמות','Quantity')}</span><input type="number" min="0" step="any" inputmode="decimal" data-op="o${i}|qty"></label><label class="f"><span>${T('עלות ליחידה','Cost per share')}</span><input type="number" min="0" step="any" inputmode="decimal" data-op="o${i}|cost"></label></div>`:`<label class="f"><span>${T('יתרת מזומן','Cash balance')} (${esc(P.currencies.join(', '))})</span><input type="number" step="any" inputmode="decimal" data-cockpit-open="o${i}"></label>`}</div>`).join(''):'';
   }
-  $('bankRecon').innerHTML=Object.entries(B.net).map(([c,v])=>`<div class="irow"><span>${T('נטו בקובץ','File net activity')}</span><b class="num r">${fmtMoney(v,c)}</b></div><div class="irow"><span>${T('מזומן בקובץ כולל פתיחה','File cash including opening')}</span><b class="num r">${B.missing?'—':fmtMoney(v+(B.openings[c]||0),c)}</b></div>`).join('')+(B.aliases.size?`<div class="note">${T('שינויי סימול לפי שם זהה בקובץ: ','Ticker links from identical file descriptions: ')}${[...B.aliases].map(([a,b])=>`<bdi>${esc(a)} → ${esc(b)}</bdi>`).join(', ')}</div>`:'');
-  $('bankHold').innerHTML=Object.values(L.pos).filter(x=>Math.abs(x.qty)>1e-8).sort((a,b)=>a.sym.localeCompare(b.sym)).map(x=>`<div class="irow"><bdi>${esc(x.sym)}</bdi><b class="num r">${fmtQtyP(x.qty)} · ${fmtMoney(x.avg,x.cur)}</b></div>`).join('')+Object.entries(L.cash).filter(([c])=>P.currencies.includes(c)).map(([c,v])=>`<div class="irow"><span>${T('מזומן','Cash')} · ${esc(c)}</span><b class="num r">${fmtMoney(v,c)}</b></div>`).join('');
-  const W=B.warnings, errors=B.invalid||B.mismatch||L.cockpitInvalid||R.splitCollision||R.createsShort||(IMP.mode==='replace'&&B.shortages&&!B.missing), changed=ports.activeId!==IMP.dest.id||JSON.stringify(state.txs)!==IMP.dest.before;
+  $('bankRecon').innerHTML=Object.entries(B.net).map(([c,v])=>`<div class="irow"><span>${T('נטו בקובץ','File net activity')}</span><b class="num r">${fmtMoney(v,c)}</b></div><div class="irow"><span>${T('מזומן בקובץ כולל פתיחה','File cash including opening')}</span><b class="num r">${B.missing?'—':fmtMoney(v+(B.openings[c]||0),c)}</b></div>`).join('');
+  const problems=bankProblemRows(R);
+  $('bankHold').innerHTML=Object.values(L.pos).filter(x=>problems.has(x.sym)&&Math.abs(x.qty)>1e-8).sort((a,b)=>a.sym.localeCompare(b.sym)).map(x=>`<div class="irow"><bdi>${esc(x.sym)}</bdi><b class="num r">${fmtQtyP(x.qty)} · ${fmtMoney(x.avg,x.cur)}</b></div>`).join('')+Object.entries(L.cash).filter(([c])=>P.currencies.includes(c)).map(([c,v])=>`<div class="irow"><span>${T('מזומן','Cash')} · ${esc(c)}</span><b class="num r">${fmtMoney(v,c)}</b></div>`).join('');
+  const W=B.warnings, errors=B.invalid||B.mismatch||L.cockpitInvalid||R.splitCollision||R.createsShort||(IMP.mode==='replace'&&B.shortages&&!B.missing), changed=bankCheckDestination(IMP.dest).code!=='ready';
   const reason=changed?T('התיק השתנה. פתחו את הייבוא מחדש.','The portfolio changed. Reopen the import.'):B.missing?T('יש להשלים את יתרות הפתיחה.','Complete the opening balances.'):errors?T('לא ניתן לאמת את התנועות והיתרות. לא יישמר דבר.','Could not reconcile transactions and balances. Nothing will be saved.'):R.review.pending?T('יש להכריע בחפיפות לפני השמירה.','Review overlaps before saving.'):'';
   $('bankUnk').innerHTML=(reason?`<div class="warn${errors?' red':''}">${esc(reason)}</div>`:'')+(W.length?`<details class="isec"><summary>${T('הערות ייבוא','Import notes')} (${W.length})</summary>${W.map(x=>`<div class="note">${T('שורה','Row')} ${x.row}: ${esc(x.why)}</div>`).join('')}</details>`:'');
   if($('bankMode'))$('bankMode').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===IMP.mode));
   $('bankModeNote').textContent=(IMP.mode==='replace'?T('תנועות לבניית התיק: ','Transactions to build portfolio: '):T('תנועות חדשות: ','New transactions: '))+R.add.length;
   const go=$('bankGo');IMP.blocked=!!reason;go.disabled=!!reason||!R.add.length;go.textContent=T('✓ ייבוא','✓ Import');
 }
-function cockpitBankSave(R){
+function bankSaveToTarget(R){
   const T=bankReviewText, dest=IMP.dest;
-  const check=cockpitCheckDestination(dest);
-  if(ports.activeId!==dest.id||check.code!=='ready')return toast(T('התיק השתנה. פתחו את הייבוא מחדש.','The portfolio changed. Reopen the import.'));
+  const check=bankCheckDestination(dest);
+  if(check.code!=='ready')return toast(T('התיק השתנה. פתחו את הייבוא מחדש.','The portfolio changed. Reopen the import.'));
   const pos=bankSecs(), {persisted,savedBook,localBook}=check;
-  const map={...savedBook.importMap}, asset={};
+  const map={...savedBook.importMap}, asset=Object.create(null);
   for(const sc of pos){const m=IMP.map[sc.key];if(!m?.sym)continue;map[sc.key]={sym:m.sym,type:m.type||'stock'};const old=state.assets[m.sym]||{};asset[m.sym]={...old,name:old.name||m.name||sc.name,type:old.type||m.type||'stock',currency:sc.cur};}
-  const next={txs:sortedTxs(R.final),importMap:map,hiddenClosed:IMP.mode==='replace'?[]:savedBook.hiddenClosed||[],removedSymbols:IMP.mode==='replace'?[]:savedBook.removedSymbols||[]};
-  try{Object.assign(savedBook,next);localStorage.setItem(PORTS_KEY,JSON.stringify(persisted));}
+  const txs=sortedTxs(R.final).map(t=>({...t}));
+  if(!IMP.cockpit){markSplitDupes(txs);txs.push(...fracCandidates(txs));}
+  const next={txs,importMap:map,hiddenClosed:IMP.mode==='replace'?[]:savedBook.hiddenClosed||[],removedSymbols:IMP.mode==='replace'?[]:savedBook.removedSymbols||[]};
+  try{Object.assign(savedBook,next);persisted.activeId=dest.id;localStorage.setItem(PORTS_KEY,JSON.stringify(persisted));}
   catch(e){return toast(e?.name==='QuotaExceededError'?T('אין מקום באחסון. לא נשמר דבר. אל תמחקו נתוני אתר.','Site storage is full. Nothing was saved. Do not clear site data.'):T('השמירה נכשלה. לא נשמר דבר.','Save failed. Nothing was saved.'));}
-  const count=R.add.length;
-  Object.assign(localBook,next);Object.assign(state.assets,asset);applyActiveToState();IMP=null;
+  const count=R.add.length+R.splitTx.length, cockpit=IMP.cockpit;
+  Object.assign(localBook,next);Object.assign(state.assets,asset);ports.activeId=dest.id;applyActiveToState();IMP=null;
+  lastEquity=null;returnPerfSignature='';closePortMenus();
   try{localStorage.setItem(KEY,JSON.stringify(state));}catch(_){} // the per-book write above is authoritative
   try{closeSheet();setTab('portfolio');renderAll();}catch(_){return toast(T('נשמר. רעננו כדי להציג את התיק.','Saved. Reload to display the portfolio.'));}
   toast(T('יובאו תנועות: ','Imported transactions: ')+count);
+  if(!cockpit){refreshPrices(true);loadTaxData().then(D=>{if(D)renderAll();});}
 }
 function bankSecs(){
   if(IMP.cockpit)return IMP.P.secs;
-  const secs = {}; IMP.P.rows.forEach(r=>{ const c = bankClassify(r); if(!c.sec) return; const k = bankSecKey(r);
+  const secs = Object.create(null); IMP.P.rows.forEach(r=>{ const c = bankClassify(r); if(!c.sec) return; const k = bankSecKey(r);
     if(!secs[k]) secs[k] = {key:k, name:r.name, num:r.secNum, cur:r.cur, n:0}; secs[k].n++; });
   return Object.values(secs);
 }
 $('fileBank').addEventListener('change', async e=>{
-  if(isAllView()){ e.target.value=''; toast(I18n.p('ui-1522','בחרו תיק כדי לייבא קובץ מהבנק')); return; }
   const file = e.target.files[0]; e.target.value = ''; if(!file) return;
   toast(I18n.p("ui-1112","קורא את הקובץ…"));
   try{
@@ -8687,57 +8689,116 @@ $('fileBank').addEventListener('change', async e=>{
         const offset = X.utils.decode_range(sheet['!ref']).s.r;
         const cockpit = parseCockpitSheet(X.utils.sheet_to_json(sheet, {header:1, raw:true, defval:null, blankrows:true}), offset);
         if(!cockpit) continue;
-        if(isAllView()) return toast(I18n.p('ui-1522','בחרו תיק כדי לייבא קובץ מהבנק'));
         if(!cockpit.rows.length)continue;
         return await openCockpitBank(file.name, cockpit, wb, X);
       }
       return toast(bankReviewText('לא נמצאה טבלת תנועות בפורמט בנק או Cockpit.','No bank or Cockpit transaction table found.'));
     }
     await loadSecDir().catch(()=>null);
-    IMP = {file:file.name, P, map:{}, match:{}, ok:{}, mode: state.txs.length ? 'merge' : 'replace', splitOff:{}, scan:{}, dir: !!SECDIR};
-    P.rows.forEach(r=>{ if(!bankClassify(r).sec) return; const k = bankSecKey(r); if(k in IMP.map) return;
-      const m = bankMatch(r); IMP.match[k] = m || {conf:'low', alts:[]};
-      IMP.map[k] = m && m.sym ? {sym:m.sym, type:m.type||'stock', name:m.name||'', noQuote:!!m.noQuote} : {sym:'', type:'stock'};
-      IMP.ok[k] = !!(m && m.sym && m.conf==='high'); });
-    openBankPreview();
+    IMP={file:file.name,P};bankSelectTarget(bankTargetDefault());
   }catch(err){ console.warn('bank import', err); toast(/load/.test(err.message) ? I18n.p("ui-1114","אין חיבור לטעינת קורא הקבצים – נסו שוב עם אינטרנט") : I18n.p("ui-1115","לא ניתן לקרוא את הקובץ")); }
 });
+function bankTargetDefault(){return ports.books.find(b=>b.id===ports.activeId)||ports.books[0];}
+function bankSelectTarget(book){
+  if(!book)return;
+  const txs=book.id===ports.activeId?state.txs:book.txs;
+  const importMap=book.id===ports.activeId?state.importMap:book.importMap;
+  const {file,P,cockpit,fileKey,quoteStatus}=IMP;
+  IMP={file,P,cockpit,fileKey,quoteStatus:new Map([...(quoteStatus||[])].filter(([,v])=>v!=='pending')),map:Object.create(null),match:Object.create(null),ok:Object.create(null),mode:txs.length?'merge':'replace',dir:!!SECDIR,
+    splitOff:{},scan:{},openPos:{},openCash:{},txs:txs.slice(),dest:{id:book.id,name:book.name,before:JSON.stringify(txs)}};
+  if(cockpit){
+    for(const s of P.secs){const saved=importMap?.[s.key],sym=saved?.sym||(!s.num?s.symbol:''),entry=sym?.endsWith('.TA')?SECDIR?.ilSym?.get(sym.slice(0,-3)):null;
+      IMP.map[s.key]={sym,type:saved?.type||'stock',name:s.name,noQuote:!!(entry&&ilEntry(entry).noQuote)};IMP.ok[s.key]=!!sym;IMP.match[s.key]={conf:sym?'high':'low',how:saved?'saved':'ticker',alts:[]};}
+  }else{
+    for(const r of P.rows){if(!bankClassify(r).sec)continue;const k=bankSecKey(r);if(Object.hasOwn(IMP.map,k))continue;
+      const m=bankMatch(r,importMap);IMP.match[k]=m||{conf:'low',alts:[]};
+      IMP.map[k]=m?.sym?{sym:m.sym,type:m.type||'stock',name:m.name||'',noQuote:!!m.noQuote}:{sym:'',type:'stock'};IMP.ok[k]=!!(m?.sym&&m.conf==='high');}
+  }
+  openBankPreview();
+}
+function bankQuoteChecks(secs){
+  const session=IMP.quoteStatus, pending=[];
+  for(const sc of secs){const m=IMP.map[sc.key],s=m?.sym;if(!s||!IMP.ok[sc.key]||m.noQuote||!cockpitSymbolOK(s)||cockpitIdLike(s)||session.has(s))continue;
+    if(holdingMarketQuote(s)?.price>0){session.set(s,'ok');continue;}
+    session.set(s,'pending');pending.push(s);
+  }
+  if(!pending.length)return;
+  // Preview uses the quote endpoint only: no FX, volumes, positions or transactions sent or saved.
+  void (async()=>{for(let i=0;i<pending.length;i+=40){
+    if(IMP?.quoteStatus!==session||!$('bankHold')||!$('sheet').classList.contains('open'))return;
+    const chunk=pending.slice(i,i+40), codes=chunk.map(s=>cnbcSymbol(isCrypto(s)?s+'.CM=':s).toUpperCase());
+    const url='https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols='+encodeURIComponent(codes.join('|'))+'&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json&events=1';
+    try{
+      const j=await fetchJSON(url), raw=j?.FormattedQuoteResult?.FormattedQuote;
+      const rows=new Map((Array.isArray(raw)?raw:raw?[raw]:[]).filter(q=>q?.symbol).map(q=>[String(q.symbol).toUpperCase(),q]));
+      chunk.forEach((s,k)=>{const q=rows.get(codes[k]);session.set(s,!j?.FormattedQuoteResult?'error':q&&String(q.code)==='0'&&num(q.last)>0?'ok':'missing');});
+    }catch(_){chunk.forEach(s=>session.set(s,'error'));}
+    if(IMP?.quoteStatus===session&&$('bankHold')&&$('sheet').classList.contains('open'))bankRefresh();
+  }})();
+}
+function bankProblemRows(R,others=[]){
+  const T=bankReviewText, secs=bankSecs(), problems=new Set(others), attention=new Set();let clean=0,pending=0,failed=0;
+  bankQuoteChecks(secs);
+  secs.forEach((sc,i)=>{const m=IMP.map[sc.key],sym=m?.sym||sc.symbol, qs=IMP.quoteStatus.get(sym), known=qs==='ok';
+    const reasons=[];const box=$('bankSecs')?.querySelector(`[data-sec="${i}"]`), details=box?.querySelector(`[data-sec-issue]`);
+    if(!m?.sym||!IMP.ok[sc.key]||!cockpitSymbolOK(sym)||cockpitIdLike(sym))reasons.push(T('נדרשת התאמת סימול','Ticker mapping needs attention'));
+    else if(m.noQuote||qs==='missing')reasons.push(T('לא נמצא ציטוט מחיר','No price quote found'));
+    else if(qs==='error')reasons.push(T('לא ניתן היה לבדוק ציטוט','Quote check unavailable'));
+    if(sym&&R.shortageSymbols?.has(sym))reasons.push(T('כמות לא מספיקה','Quantity shortage'));
+    if(R.actionNotes?.has(sym))reasons.push(T('פעולת מניות נשמרה כהערה','Corporate action recorded as a note'));
+    if(problems.has(sym)&&!reasons.length)reasons.push(T('נדרשת בדיקה','Needs review'));
+    if(qs==='error')failed++;
+    if(reasons.length){attention.add(sc.key);if(sym)problems.add(sym);}else if(known)clean++;else pending++;
+    if(box)box.hidden=!reasons.length&&!box.contains(document.activeElement);
+    if(details)details.textContent=reasons.join(' · ');
+  });
+  $('bankClean').textContent=clean+' '+T('ניירות זוהו ללא בעיה','securities recognised with no issues');
+  $('bankQuoteState').hidden=!pending&&!failed;
+  $('bankQuoteState').textContent=pending?T('בודק ציטוטים…','Checking quotes…'):failed?T('בחלק מהניירות בדיקת הציטוט לא הושלמה.','Some quotes could not be verified.'):'';
+  $('bankSecs').hidden=!attention.size&&!$('bankSecs').contains(document.activeElement);
+  return problems;
+}
 function openBankPreview(){
   $('toast').classList.remove('show');
-  const P = IMP.P, secs = bankSecs(), has = state.txs.length>0;
+  const P = IMP.P, secs = bankSecs(), has = IMP.txs.length>0;
+  const T=bankReviewText, target=`<div class="set-sec"><label class="f"><span>${T('תיק יעד','Target portfolio')}</span><select id="bankTarget">${ports.books.map(b=>`<option value="${esc(b.id)}"${b.id===IMP.dest.id?' selected':''}>${esc(b.name)}</option>`).join('')}</select></label></div>`;
   const old = daysBetween(P.last, today()) > 45;
-  openSheet(`${I18n.p("ui-1126","<h3>📥 טעינת קובץ מהבנק<button class=\"x\" data-close aria-label=\"סגירה\">✕</button></h3>\n    <div class=\"note\" style=\"margin-top:-6px\">📄 <span class=\"ltr\">")}${esc(IMP.file)}</span> · ${P.rows.length}${I18n.p("ui-1127"," שורות · <span class=\"num\">")}${fmtDate(P.first)} – ${fmtDate(P.last)}${I18n.p("ui-1128","</span><br>🔒 הקובץ נקרא רק במכשיר הזה ולא נשלח לשום מקום.</div>\n    ")}${old ? `${I18n.p("ui-1116","<div class=\"warn info\">הקובץ מסתיים ב-<b class=\"num\">")}${fmtDate(P.last)}${I18n.p("ui-1117","</b>. תנועות מאוחרות יותר לא נמצאות בו – אפשר להוסיף אותן ידנית אחרי הייבוא, או לטעון בהמשך קובץ חדש יותר (רק השורות החדשות יתווספו).</div>")}` : ''}${I18n.p("ui-1129","\n    <div class=\"set-sec\"><h4>🧾 סוגי התנועות בקובץ</h4><div id=\"bankCounts\"></div></div>\n    <div class=\"set-sec\" id=\"bankSecs\"><h4>🔤 ניירות ערך וסימולים</h4><div class=\"note\" style=\"margin-top:0\">בדקו שהסימול נכון. אפשר לחפש ולשנות (סימול, שם או מספר נייר). ניירות ת״א מקבלים מחיר מ-CNBC (מעוכב).")}${IMP.dir ? '' : I18n.p("ui-1118"," <b>רשימת הניירות לא נטענה – יש לבחור סימולים ידנית.</b>")}</div>
-      ${secs.map((sc,i)=>`<div class="isec" data-sec="${i}"><div class="nm">${esc(sc.name)}${I18n.p("ui-1121","</div><div class=\"sub\">מס׳ נייר <span class=\"num\">")}${esc(sc.num||'—')}</span> · ${sc.cur==='USD'?I18n.p("ui-1119","דולר"):I18n.p("ui-1120","שקל")} · ${sc.n}${I18n.p("ui-1122"," עסקאות</div>\n        <div class=\"ac\" style=\"margin-top:6px\"><input class=\"ltr-in\" data-tick=\"")}${i}" value="${esc(IMP.map[sc.key].sym||'')}${I18n.p("ui-1123","\" placeholder=\"הוספת נייר\" autocapitalize=\"characters\" spellcheck=\"false\" aria-label=\"סימול עבור ")}${esc(sc.name)}"><div class="ac-list" data-ticklist="${i}"></div></div>
-        <div class="sub" data-tickst="${i}"></div></div>`).join('')}${I18n.p("ui-1130","</div>\n    <div class=\"set-sec\" id=\"bankSplitSum\"></div>\n    <div class=\"set-sec\" id=\"bankSplitSec\"></div>\n    <div class=\"set-sec\" id=\"bankOpenSec\"></div>\n    <div class=\"set-sec\" id=\"bankUsdSec\"></div>\n    <div class=\"set-sec\"><h4>✅ בדיקת התאמה מול הקובץ</h4><div id=\"bankRecon\"></div></div>\n    <div class=\"set-sec\"><h4>💼 התיק שיתקבל</h4><div id=\"bankHold\"></div></div>\n    <div class=\"set-sec\" id=\"bankUnk\"></div>\n    <div class=\"set-sec\"><h4>⚙️ איך לייבא?</h4>\n      ")}${has ? `${I18n.p("ui-1124","<div class=\"seg\" id=\"bankMode\"><button type=\"button\" data-m=\"merge\">➕ הוספה לתיק הנוכחי</button><button type=\"button\" data-m=\"replace\">♻️ החלפת התיק הנוכחי</button></div>")}` : I18n.p("ui-1125","<div class=\"note\" style=\"margin-top:0\">התיק ריק – הוא ייבנה מהקובץ.</div>")}${I18n.p("ui-1131","\n      <div id=\"bankModeNote\"></div></div>\n    <div class=\"btn-row\" style=\"margin-top:14px\"><button class=\"btn btn-primary\" id=\"bankGo\">✓ ייבוא</button><button class=\"btn btn-light\" id=\"bankCancel\">ביטול</button></div>")}`);
+  openSheet(`${I18n.p("ui-1126","<h3>📥 טעינת קובץ מהבנק<button class=\"x\" data-close aria-label=\"סגירה\">✕</button></h3>\n    <div class=\"note\" style=\"margin-top:-6px\">📄 <span class=\"ltr\">")}${esc(IMP.file)}</span> · ${P.rows.length}${I18n.p("ui-1127"," שורות · <span class=\"num\">")}${fmtDate(P.first)} – ${fmtDate(P.last)}${I18n.p("ui-1128","</span><br>🔒 הקובץ נקרא רק במכשיר הזה ולא נשלח לשום מקום.</div>\n    ")}${old ? `${I18n.p("ui-1116","<div class=\"warn info\">הקובץ מסתיים ב-<b class=\"num\">")}${fmtDate(P.last)}${I18n.p("ui-1117","</b>. תנועות מאוחרות יותר לא נמצאות בו – אפשר להוסיף אותן ידנית אחרי הייבוא, או לטעון בהמשך קובץ חדש יותר (רק השורות החדשות יתווספו).</div>")}` : ''}${target}${I18n.p("ui-1129","\n    <div class=\"set-sec\"><h4>🧾 סוגי התנועות בקובץ</h4><div id=\"bankCounts\"></div></div>\n    <div class=\"set-sec\" id=\"bankSecs\" hidden><h4>🔤 ניירות ערך וסימולים</h4><div class=\"note\" style=\"margin-top:0\">בדקו שהסימול נכון. אפשר לחפש ולשנות (סימול, שם או מספר נייר). ניירות ת״א מקבלים מחיר מ-CNBC (מעוכב).")}${IMP.dir ? '' : I18n.p("ui-1118"," <b>רשימת הניירות לא נטענה – יש לבחור סימולים ידנית.</b>")}</div>
+      ${secs.map((sc,i)=>`<div class="isec" data-sec="${i}" hidden><div class="nm">${esc(sc.name)}${I18n.p("ui-1121","</div><div class=\"sub\">מס׳ נייר <span class=\"num\">")}${esc(sc.num||'—')}</span> · ${sc.cur==='USD'?I18n.p("ui-1119","דולר"):I18n.p("ui-1120","שקל")} · ${sc.n}${I18n.p("ui-1122"," עסקאות</div>\n        <div class=\"ac\" style=\"margin-top:6px\"><input class=\"ltr-in\" data-tick=\"")}${i}" value="${esc(IMP.map[sc.key].sym||'')}${I18n.p("ui-1123","\" placeholder=\"הוספת נייר\" autocapitalize=\"characters\" spellcheck=\"false\" aria-label=\"סימול עבור ")}${esc(sc.name)}"><div class="ac-list" data-ticklist="${i}"></div></div>
+        <div class="sub" data-tickst="${i}"></div><div class="sub" data-sec-issue></div></div>`).join('')}${I18n.p("ui-1130","</div>\n    <div class=\"set-sec\" id=\"bankSplitSum\"></div>\n    <div class=\"set-sec\" id=\"bankSplitSec\"></div>\n    <div class=\"set-sec\" id=\"bankOpenSec\"></div>\n    <div class=\"set-sec\" id=\"bankUsdSec\"></div>\n    <div class=\"set-sec\"><h4>✅ בדיקת התאמה מול הקובץ</h4><div id=\"bankRecon\"></div></div>\n    <div class=\"set-sec\"><h4>💼 התיק שיתקבל</h4><div id=\"bankHold\"></div></div>\n    <div class=\"set-sec\" id=\"bankUnk\"></div>\n    <div class=\"set-sec\"><h4>⚙️ איך לייבא?</h4>\n      ")}${has ? `${I18n.p("ui-1124","<div class=\"seg\" id=\"bankMode\"><button type=\"button\" data-m=\"merge\">➕ הוספה לתיק הנוכחי</button><button type=\"button\" data-m=\"replace\">♻️ החלפת התיק הנוכחי</button></div>")}` : I18n.p("ui-1125","<div class=\"note\" style=\"margin-top:0\">התיק ריק – הוא ייבנה מהקובץ.</div>")}${I18n.p("ui-1131","\n      <div id=\"bankModeNote\"></div></div>\n    <div class=\"btn-row\" style=\"margin-top:14px\"><button class=\"btn btn-primary\" id=\"bankGo\">✓ ייבוא</button><button class=\"btn btn-light\" id=\"bankCancel\">ביטול</button></div>")}`);
+  $('bankTarget').onchange=e=>bankSelectTarget(ports.books.find(b=>b.id===e.target.value));
+  const clean=document.createElement('div');clean.className='note';clean.id='bankClean';$('bankSecs').before(clean);
+  const check=document.createElement('div');check.className='note';check.id='bankQuoteState';$('bankSecs').before(check);
   const reviewEl=document.createElement('div');reviewEl.className='set-sec';reviewEl.id='bankOverlapReview';$('bankSecs').after(reviewEl);bankOverlapBind();
   secs.forEach((sc,i)=>{
     const inp = document.querySelector(`[data-tick="${i}"]`), list = document.querySelector(`[data-ticklist="${i}"]`);
-    let tm = null;
+    let tm = null; const draft=IMP;
     const set = (sym, meta)=>{ const m = IMP.map[sc.key] = {sym:String(sym||'').trim().toUpperCase(), type: meta && meta.type ? (meta.type==='index'?'etf':meta.type) : (IMP.map[sc.key]||{}).type || 'stock'};
-      if(meta && meta.name) m.name = meta.name; IMP.ok[sc.key] = !!m.sym; IMP.match[sc.key] = Object.assign({}, IMP.match[sc.key], {how:'manual'}); clearTimeout(tm); tm = setTimeout(bankRefresh, 250); };
+      if(meta && meta.name) m.name = meta.name; if(m.sym.endsWith('.TA')&&SECDIR?.ilSym?.has(m.sym.slice(0,-3)))m.noQuote=ilEntry(SECDIR.ilSym.get(m.sym.slice(0,-3))).noQuote; IMP.ok[sc.key] = !!m.sym&&cockpitSymbolOK(m.sym); IMP.match[sc.key] = Object.assign({}, IMP.match[sc.key], {how:'manual'}); clearTimeout(tm); tm = setTimeout(()=>{if(IMP===draft)bankRefresh();}, 250); };
     inp._set = set;
     attachAutocomplete(inp, list, it=>set(it.sym, it.free ? null : it));
     inp.addEventListener('input', ()=>set(inp.value));
   });
   if($('bankMode')) $('bankMode').addEventListener('click', e=>{ const b = e.target.closest('[data-m]'); if(!b) return; IMP.mode = b.dataset.m; bankRefresh(); });
   $('bankSplitSec').addEventListener('change', e=>{ const c = e.target.closest('[data-split]'); if(c){ IMP.splitOff[c.dataset.split] = !c.checked; bankRefresh(); } });
+  $('bankSecs').addEventListener('focusout',()=>{const draft=IMP;setTimeout(()=>{if(IMP===draft&&!$('bankSecs')?.contains(document.activeElement))bankRefresh();},0);});
   $('bankSecs').addEventListener('click', e=>{
     const a = e.target.closest('[data-alt]'), y = e.target.closest('[data-okay]');
     if(a){ const [i, sym] = a.dataset.alt.split('|'), inp = document.querySelector(`[data-tick="${i}"]`), sc = secs[+i], m = IMP.match[sc.key], it = [m, ...(m.alts||[])].find(x=>x && x.sym===sym) || {sym};
       inp.value = sym; inp._set(sym, it); }
-    if(y){ const sc = secs[+y.dataset.okay]; IMP.ok[sc.key] = true; bankRefresh(); }
+    if(y){ const sc = secs[+y.dataset.okay], sym=IMP.map[sc.key]?.sym; if(sym&&cockpitSymbolOK(sym)&&!cockpitIdLike(sym))IMP.ok[sc.key]=true; bankRefresh(); }
   });
   $('bankOpenSec').addEventListener('input', e=>{ if(IMP.cockpit&&e.target.dataset.cockpitOpen){IMP.openCash[e.target.dataset.cockpitOpen]=e.target.value;clearTimeout(IMP.opT);IMP.opT=setTimeout(bankRefresh,250);return;} const i = e.target.closest('[data-op]'); if(!i) return; const [sym, f] = i.dataset.op.split('|');
     const o = (IMP.openPos = IMP.openPos || {})[sym] || (IMP.openPos[sym] = {}); o[f] = f==='unknown' ? i.checked : i.value;
     const c = $('bankOpenSec').querySelector(`[data-op="${sym}|cost"]`); if(c) c.disabled = !!o.unknown; clearTimeout(IMP.opT); IMP.opT = setTimeout(bankRefresh, 300); });
   $('bankUsdSec').addEventListener('input', e=>{ const i = e.target.closest('[data-ou]'); if(!i) return; IMP.openUsd = IMP.openUsd || {};
     IMP.openUsd[i.dataset.ou] = i.type==='checkbox' ? i.checked : i.value; clearTimeout(IMP.ouT); IMP.ouT = setTimeout(bankRefresh, 300); });
-  $('bankCancel').onclick = closeSheet;
+  $('bankCancel').onclick = ()=>{IMP=null;closeSheet();};
   $('bankGo').onclick = bankApply;
   bankRefresh();
 }
 function bankRefresh(){
-  if(!IMP || !$('bankHold')) return;
+  if(!IMP || !$('bankHold')||!$('sheet').classList.contains('open')) return;
   if(IMP.cockpit)return cockpitBankRefresh();
   const R = bankFinal(), B = R.B, rec = bankReconcile(B), secs = bankSecs();
   IMP.last = R;
@@ -8757,17 +8818,17 @@ function bankRefresh(){
   if(doScan) bankScan(scanSyms, R.ever);
   const scanList = scanSyms.map(s=>[s, IMP.scan[s]]).filter(x=>x[1]), running = scanList.filter(x=>x[1].st==='run').map(x=>x[0]), errs = scanList.filter(x=>x[1].st==='err').map(x=>x[0]);
   // splits (detected from each held ticker's price history after the file's last date)
-  const SS = R.splitSum || [];
+  const problems=bankProblemRows(R,[...errs,...R.splits.map(t=>t.sym),...(R.splitSum||[]).filter(t=>t.skip).map(t=>t.sym)]);
+  const SS = (R.splitSum || []).filter(t=>problems.has(t.sym));
   $('bankSplitSum').innerHTML = !SS.length ? '' : `${I18n.p("ui-1147","<h4>✂️ פיצולים ומניות הטבה – לפי נייר")}${ib(I18n.p("ui-1140","כל פיצול נספר פעם אחת בלבד: אם הבנק כבר רשם את הפיצול כ&quot;הטבה&quot;, פיצול שזוהה בנוסף לא יוחל."), I18n.p("ui-1141","איך נספרים פיצולים"))}</h4>
     ${SS.map(e=>`<div class="irow"><span><b class="ltr">${esc(e.sym)}</b> · <span class="num">${fmtDate(e.date)}</span> · ${e.type==='split' ? `${splitLabel(e.ratio)}${I18n.p("ui-1142"," · כל מניה ← <span class=\"num\">")}${fmtQty(e.ratio)}</span>` : `<span class="num">${e.q<0?'':'+'}${fmtQty(e.q)}${I18n.p("ui-1144","</span> מניות")}${e.q<0?I18n.p("ui-1143"," (הפחתה)"):''}`}<br><span class="muted" style="font-size:.78rem">${e.src}${e.isNew?'':I18n.p("ui-1145"," · כבר בתיק")}${e.skip?` · ${esc(e.skip)}`:''}</span></span>
       <span class="r">${e.skip ? I18n.p("ui-1146","<b class=\"neg\">⛔ לא הוחל</b>") : `<span class="num">${fmtQty(e.before)} → ${fmtQty(e.after)}</span> <b class="pos">✓</b>`}</span></div>`).join('')}`;
-  $('bankSplitSec').innerHTML = !doScan ? '' : `${I18n.p("ui-1156","<h4>✂️ פיצולים ואיחודים בתקופת ההחזקה")}${ib(I18n.p("ui-1148","בדיקה אוטומטית בהיסטוריית המחירים הלא־מתואמת (CNBC) של כל נייר שהוחזק, לאורך כל תקופת ההחזקה ועד היום – פיצולים ואיחודים (reverse split). פיצול שהבנק כבר רשם (הטבה / שורות פיצול־איחוד) לא נספר שוב."), I18n.p("ui-1149","איך נבדקים פיצולים"))}</h4>
+  $('bankSplitSec').innerHTML = !running.length&&!R.splits.length&&!errs.length ? '' : `${I18n.p("ui-1156","<h4>✂️ פיצולים ואיחודים בתקופת ההחזקה")}${ib(I18n.p("ui-1148","בדיקה אוטומטית בהיסטוריית המחירים הלא־מתואמת (CNBC) של כל נייר שהוחזק, לאורך כל תקופת ההחזקה ועד היום – פיצולים ואיחודים (reverse split). פיצול שהבנק כבר רשם (הטבה / שורות פיצול־איחוד) לא נספר שוב."), I18n.p("ui-1149","איך נבדקים פיצולים"))}</h4>
     ${running.length ? `${I18n.p("ui-1150","<div class=\"note\">⏳ בודק פיצולים… (")}${scanSyms.length-running.length}/${scanSyms.length})</div>` : ''}
     ${R.splits.map(sp=>`<label class="chk"><input type="checkbox" data-split="${esc(sp.key)}" ${IMP.splitOff[sp.key]?'':'checked'}><span><b class="ltr">${esc(sp.sym)}</b> · <span class="num">${fmtDate(sp.date)}</span> · ${sp.ratio>=1?`${I18n.p("ui-1151","כל מניה ← ")}${sp.ratio}`:`${splitLabel(sp.ratio)} (${Math.round(1/sp.ratio)}${I18n.p("ui-1152"," מניות לאחת)")}`} (<span class="num">${fmtQtyP(sp.qty)} → ${fmtQtyP(sp.qty*sp.ratio)}</span>)</span></label>`).join('')}
-    ${!running.length && !R.splits.length ? I18n.p("ui-1153","<div class=\"note\">✓ לא נמצאו פיצולים.</div>") : ''}
     ${errs.length ? `${I18n.p("ui-1154","<div class=\"warn\">לא ניתן היה לבדוק: <span class=\"ltr\">")}${errs.map(esc).join(', ')}${I18n.p("ui-1155","</span>. אם היה בהם פיצול – הוסיפו אותו ידנית אחרי הייבוא.</div>")}` : ''}${I18n.p("ui-1157","\n    <div class=\"note\">יודעים על פיצול שלא מופיע כאן? אחרי הייבוא: ➕ ← <b>פיצול</b>.</div>")}`;
   // holdings from before the file / opening USD / gap between files
-  const X = IMP.extra || {}, D = X.deficits || [];
+  const X = IMP.extra || {}, D = (X.deficits || []).filter(d=>d.qty>0||problems.has(d.sym));
   const openMissing = D.filter(n=>{ const o = (IMP.openPos||{})[n.sym] || {}, q = o.qty!=null && String(o.qty).trim()!=='' ? num(o.qty) : n.qty; if(!(q>0)) return false;   // nothing to open (e.g. dividend hint left at 0)
     return !(o.unknown && n.px>0) && !(num(o.cost)>=0 && String(o.cost||'').trim()!==''); });
   const sig = D.map(n=>n.sym+':'+n.qty).join(',') + '|' + (X.gap ? X.gap.from : '');
@@ -8785,10 +8846,10 @@ function bankRefresh(){
     ${mm.slice(0,5).map(x=>`<div class="irow"><span class="num">${fmtDate(x.r.date)} · ${esc(x.r.act)}</span><span class="num r bad">${fmtSignedRaw(x.d,'ILS')}</span></div>`).join('')}${I18n.p("ui-1203","\n    <div class=\"irow\"><span>יתרה שקלית בסוף הקובץ</span><b class=\"num r\">")}${fmtMoney(rec.ils,'ILS')}${I18n.p("ui-1204","</b></div>\n    <div class=\"irow\"><span>מזומן בדולרים בסוף הקובץ</span><b class=\"num r\">")}${fmtMoney(rec.usd,'USD')}</b></div>
     <div class="note">${IMP.P.adjusted ? `${IMP.P.adjusted}${I18n.p("ui-1191"," שורות שבהן הסכום בקובץ מעוגל באגורה – נלקח הסכום שירד בפועל מהיתרה. ")}` : ''}${rec.episodes ? (rec.odd ? `${I18n.p("ui-1195","⚠️ יתרת הדולרים נשארת שלילית ")}${rec.stillNeg?I18n.p("ui-1192","בסוף הקובץ"):`${I18n.p("ui-1193","עד ")}${rec.longest}${I18n.p("ui-1194"," ימים")}`}${I18n.p("ui-1196"," – ייתכן שחסרה המרת מט״ח.")}` : `${I18n.p("ui-1197","יתרת הדולרים יורדת זמנית מתחת לאפס ")}${rec.episodes}${I18n.p("ui-1198"," פעמים (קנייה בארה״ב לפני שהמרת הדולרים נרשמה, עד ")}${rec.longest}${I18n.p("ui-1199"," ימים) – זה תקין.")}`) : I18n.p("ui-1200","יתרת הדולרים אף פעם לא שלילית ✓")}</div>`;
   // resulting portfolio
-  const L = computeLedger(R.final), pos = Object.values(L.pos).filter(p=>Math.abs(p.qty)>1e-9).sort((a,b)=>a.cur===b.cur ? (a.sym<b.sym?-1:1) : (a.cur==='USD'?-1:1));
-  $('bankHold').innerHTML = (pos.length ? pos.map(p=>`<div class="irow"><span><b class="ltr">${esc(p.sym)}</b></span><span class="r"><b class="num">${fmtQtyP(p.qty)}${I18n.p("ui-1205","</b> יח׳ · ממוצע <span class=\"num\">")}${fmtMoney(p.avg,p.cur)}</span></span></div>`).join('') : I18n.p("ui-1206","<div class=\"muted\">אין החזקות פתוחות</div>"))
+  const L = computeLedger(R.final), allPos = Object.values(L.pos).filter(p=>Math.abs(p.qty)>1e-9), pos = allPos.filter(p=>problems.has(p.sym)).sort((a,b)=>a.cur===b.cur ? (a.sym<b.sym?-1:1) : (a.cur==='USD'?-1:1));
+  $('bankHold').innerHTML = (pos.length ? pos.map(p=>`<div class="irow"><span><b class="ltr">${esc(p.sym)}</b></span><span class="r"><b class="num">${fmtQtyP(p.qty)}${I18n.p("ui-1205","</b> יח׳ · ממוצע <span class=\"num\">")}${fmtMoney(p.avg,p.cur)}</span></span></div>`).join('') : (allPos.length?'':I18n.p("ui-1206","<div class=\"muted\">אין החזקות פתוחות</div>")))
     + `${I18n.p("ui-1207","<div class=\"irow\"><span>מזומן בשקלים</span><b class=\"num r\">")}${fmtMoney(L.cash.ILS,'ILS')}${I18n.p("ui-1208","</b></div><div class=\"irow\"><span>מזומן בדולרים</span><b class=\"num r\">")}${fmtMoney(L.cash.USD,'USD')}</b></div>`
-    + (IMP.mode==='merge' && state.txs.length ? I18n.p("ui-1209","<div class=\"note\">כולל העסקאות שכבר בתיק.</div>") : '');
+    + (IMP.mode==='merge' && IMP.txs.length ? I18n.p("ui-1209","<div class=\"note\">כולל העסקאות שכבר בתיק.</div>") : '');
   // rows not imported
   const need = B.needRows.length, unk = B.unknown;
   $('bankUnk').innerHTML = `${I18n.p("ui-1213","<h4>🚫 שורות שלא ייובאו</h4>")}${!unk.length && !need ? I18n.p("ui-1210","<div class=\"note\" style=\"margin-top:0\">✓ כל השורות זוהו.</div>") : ''}
@@ -8800,36 +8861,27 @@ function bankRefresh(){
   const nAdd = R.add.length + R.splitTx.length;
   $('bankModeNote').innerHTML = IMP.mode==='merge'
     ? `<div class="note" id="bankNew"><b class="num">${R.add.length}${I18n.p("ui-1216","</b> תנועות חדשות ייתווספו")}${R.dup?` · <b class="num">${R.dup}${I18n.p("ui-1214","</b> כבר קיימות בתיק ולכן ידלגו עליהן")}`:''}${R.splitTx.length?` · ${R.splitTx.length}${I18n.p("ui-1215"," פיצולים")}`:''}.</div>`
-    : (state.txs.length ? `${I18n.p("ui-1217","<div class=\"warn red\">כל ")}${state.txs.length}${I18n.p("ui-1218"," העסקאות הנוכחיות יימחקו ויוחלפו ב-")}${nAdd}${I18n.p("ui-1219"," התנועות מהקובץ. ההגדרות נשמרות.</div><button class=\"btn btn-light btn-block\" id=\"bankBackup\" style=\"margin-top:8px\">⬇️ הורדת גיבוי של התיק הנוכחי (מומלץ)</button>")}` : `<div class="note" id="bankNew"><b class="num">${nAdd}${I18n.p("ui-1220","</b> תנועות ייובאו.</div>")}`);
+    : (IMP.txs.length ? `${I18n.p("ui-1217","<div class=\"warn red\">כל ")}${IMP.txs.length}${I18n.p("ui-1218"," העסקאות הנוכחיות יימחקו ויוחלפו ב-")}${nAdd}${I18n.p("ui-1219"," התנועות מהקובץ. ההגדרות נשמרות.</div><button class=\"btn btn-light btn-block\" id=\"bankBackup\" style=\"margin-top:8px\">⬇️ הורדת גיבוי של התיק הנוכחי (מומלץ)</button>")}` : `<div class="note" id="bankNew"><b class="num">${nAdd}${I18n.p("ui-1220","</b> תנועות ייובאו.</div>")}`);
   if(IMP.mode==='merge' && $('bankNew')) $('bankNew').textContent=bankReviewText('תנועות חדשות: ','New transactions: ')+(R.add.length-R.review.overwritten)+' · '+bankReviewText('עדכון עסקאות קיימות: ','Overwrite existing: ')+R.review.overwritten+' · '+bankReviewText('דילוג: ','Skipped: ')+(R.review.kept+R.review.exact);
   if($('bankBackup')) $('bankBackup').onclick = ()=>{ exportData(); IMP.backedUp = true; $('bankBackup').textContent = I18n.p("ui-1221","✓ הגיבוי ירד למכשיר"); };
-  const blocked = R.review.pending > 0 || need > 0 || pending > 0 || openMissing.length > 0, go = $('bankGo');
+  const targetChanged=bankCheckDestination(IMP.dest).code!=='ready';
+  const blocked = R.review.pending > 0 || need > 0 || pending > 0 || openMissing.length > 0 || targetChanged, go = $('bankGo');
   IMP.blocked = blocked || running.length>0;
   go.disabled = IMP.blocked || !nAdd; go.style.opacity = go.disabled ? '.5' : '';
-  go.textContent = R.review.pending ? bankReviewText('⚠️ יש להכריע בכל החפיפות','⚠️ Review all overlaps first') : need ? I18n.p("ui-1222","⚠️ חסרים סימולים") : openMissing.length ? `${I18n.p("ui-1223","⚠️ חסרה עלות ל-")}${openMissing.length}${I18n.p("ui-1224"," החזקות פתיחה")}` : pending ? I18n.p("ui-1225","⚠️ אשרו את הסימולים המסומנים") : running.length ? I18n.p("ui-1226","⏳ בודק פיצולים…") : !nAdd ? I18n.p("ui-1227","אין תנועות חדשות") : `✓ ${IMP.mode==='replace' && state.txs.length ? I18n.p("ui-1228","החלפה וייבוא") : I18n.p("ui-1229","ייבוא")} ${nAdd}${I18n.p("ui-1230"," תנועות")}`;
+  go.textContent = targetChanged ? bankReviewText('התיק השתנה. פתחו את הייבוא מחדש.','The portfolio changed. Reopen the import.') : R.review.pending ? bankReviewText('⚠️ יש להכריע בכל החפיפות','⚠️ Review all overlaps first') : need ? I18n.p("ui-1222","⚠️ חסרים סימולים") : openMissing.length ? `${I18n.p("ui-1223","⚠️ חסרה עלות ל-")}${openMissing.length}${I18n.p("ui-1224"," החזקות פתיחה")}` : pending ? I18n.p("ui-1225","⚠️ אשרו את הסימולים המסומנים") : running.length ? I18n.p("ui-1226","⏳ בודק פיצולים…") : !nAdd ? I18n.p("ui-1227","אין תנועות חדשות") : `✓ ${IMP.mode==='replace' && IMP.txs.length ? I18n.p("ui-1228","החלפה וייבוא") : I18n.p("ui-1229","ייבוא")} ${nAdd}${I18n.p("ui-1230"," תנועות")}`;
 }
 function bankApply(){
   if(!IMP) return; bankRefresh(); const R = IMP.last;
   if(!R || IMP.blocked) return toast(I18n.p("ui-1231","יש להשלים את הסימולים / החזקות הפתיחה"));
   const add = R.add.concat(R.splitTx); if(!add.length) return toast(I18n.p("ui-1232","אין תנועות חדשות"));
-  const replace = IMP.mode==='replace' && state.txs.length>0;
-  if(replace && !confirm(`${I18n.p("ui-1234","להחליף את כל ")}${state.txs.length}${I18n.p("ui-1235"," העסקאות הנוכחיות ב-")}${add.length}${I18n.p("ui-1236"," התנועות מהקובץ?")}${IMP.backedUp?'':I18n.p("ui-1233","\n\nלא הורדתם גיבוי – אי אפשר לבטל את זה.")}`)) return;
+  const replace = IMP.mode==='replace' && IMP.txs.length>0;
+  if(replace && !confirm(`${IMP.dest.name}: ${I18n.p("ui-1234","להחליף את כל ")}${IMP.txs.length}${I18n.p("ui-1235"," העסקאות הנוכחיות ב-")}${add.length}${I18n.p("ui-1236"," התנועות מהקובץ?")}${IMP.backedUp?'':I18n.p("ui-1233","\n\nלא הורדתם גיבוי – אי אפשר לבטל את זה.")}`)) return;
   if(IMP.mode==='merge'){
     const q=R.review,L=computeLedger(R.final),T=bankReviewText;
     if(q.pending)return;
-    if(!confirm(T('לאשר שמירת הייבוא?','Confirm import save?')+'\n'+T('דריסת עסקאות קיימות: ','Overwrite existing: ')+q.overwritten+'\n'+T('דילוג על שורות בקובץ: ','Skip file rows: ')+q.kept+'\n'+T('שמירת שתי עסקאות: ','Keep both: ')+q.both+'\n'+T('תנועות לשמירה: ','Transactions to save: ')+add.length+'\n'+T('מזומן לאחר הייבוא: ','Cash after import: ')+fmtMoney(L.cash.ILS,'ILS')+' / '+fmtMoney(L.cash.USD,'USD')+'\n'+T('שאר העסקאות הקיימות יישארו ללא שינוי.','All other existing transactions remain unchanged.')))return;
+    if(!confirm(T('לאשר שמירת הייבוא?','Confirm import save?')+' '+IMP.dest.name+'\n'+T('דריסת עסקאות קיימות: ','Overwrite existing: ')+q.overwritten+'\n'+T('דילוג על שורות בקובץ: ','Skip file rows: ')+q.kept+'\n'+T('שמירת שתי עסקאות: ','Keep both: ')+q.both+'\n'+T('תנועות לשמירה: ','Transactions to save: ')+add.length+'\n'+T('מזומן לאחר הייבוא: ','Cash after import: ')+fmtMoney(L.cash.ILS,'ILS')+' / '+fmtMoney(L.cash.USD,'USD')+'\n'+T('שאר העסקאות הקיימות יישארו ללא שינוי.','All other existing transactions remain unchanged.')))return;
   }
-  if(IMP.cockpit)return cockpitBankSave(R);
-  // asset metadata + remembered ticker choices (for the next import)
-  bankSecs().forEach(sc=>{ const m = IMP.map[sc.key]; if(!m || !m.sym) return;
-    state.importMap[sc.key] = {sym:m.sym, type:m.type||'stock'};
-    const prev = state.assets[m.sym] || {};
-    state.assets[m.sym] = Object.assign({}, prev, {name: prev.name || m.name || sc.name, type: prev.type || m.type || 'stock', currency: sc.cur}); });
-  if(IMP.mode==='replace'){ state.txs = add; state.hiddenClosed = []; state.removedSymbols = []; }
-  else state.txs = state.txs.filter(t=>!(R.reclOld && R.reclOld.has(t))).concat(add);
-  const n = add.length; IMP = null;
-  save(); closeSheet(); setTab('portfolio'); renderAll();
-  toast(`${I18n.p("ui-1237","יובאו ")}${n}${I18n.p("ui-1238"," תנועות ✓")}`); refreshPrices(true); loadTaxData().then(D=>{ if(D) renderAll(); });
+  return bankSaveToTarget(R);
 }
 
 // ====================== navigation ======================

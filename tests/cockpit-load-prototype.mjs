@@ -64,11 +64,22 @@ try {
   ]){
     await open('Cockpit-demo.xlsx',file);assert.ok(!(await go.isEnabled()),name);assert.equal(await snapshot(),before);await close();
   }
+  await select('demo-a');
   const good=book(rows);await open('Cockpit-demo.xlsx',good);
+  assert.equal(await page.locator('#bankTarget').inputValue(),'demo-a');
+  assert.equal(await page.locator('#bankTarget option').count(),5);
+  await page.locator('#bankTarget').selectOption('demo-c');assert.equal(await page.locator('#bankMode [data-m=merge].on').count(),1);
+  await page.locator('#bankMode [data-m=replace]').click();assert.equal(await page.locator('#bankMode [data-m=replace].on').count(),1);
+  await page.locator('#bankTarget').selectOption('demo-b');assert.equal(await page.locator('#bankTarget').inputValue(),'demo-b');
+  assert.equal(await page.evaluate(()=>window.__portfolio.ports.activeId),'demo-a');
   assert.equal(await go.isEnabled(),true);assert.equal(await page.locator('#bankMode').count(),0);assert.equal(await snapshot(),before);
+  const storage=()=>page.evaluate(()=>localStorage.getItem('portfolioTracker.ports.v1'));const beforeBlocked=await storage();
+  await page.evaluate(()=>{const key='portfolioTracker.ports.v1',set=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k===key)throw new DOMException('Synthetic full storage','QuotaExceededError');return set.call(this,k,v);};window.restoreStorage=()=>Storage.prototype.setItem=set;});
+  await go.click();assert.equal(await page.evaluate(()=>window.__portfolio.ports.activeId),'demo-a');assert.equal(await snapshot(),before);assert.equal(await storage(),beforeBlocked);
+  await page.evaluate(()=>window.restoreStorage());
   await go.click();await page.waitForFunction(()=>window.__portfolio.ports.books[1].txs.length===4);
   const saved=await stateFor('demo-b');assert.deepEqual(saved.map(t=>[t.type,t.ratio??null]),[['deposit',null],['buy',null],['split',1.5],['sell',null]]);
-  assert.deepEqual(await stateFor('demo-a'),[]);
+  assert.deepEqual(await stateFor('demo-a'),[]);assert.equal(await page.evaluate(()=>window.__portfolio.ports.activeId),'demo-b');
   await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>!!window.__portfolio?.ports);
   assert.deepEqual(await stateFor('demo-b'),saved);
   await page.locator('#btnSet').click();await page.locator('#btnBank').evaluate(el=>{for(let p=el.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;});
@@ -82,6 +93,15 @@ try {
   let dialog=page.waitForEvent('dialog'),click=go.click();await (await dialog).dismiss();await click;assert.deepEqual(await stateFor('demo-d'),originalD);
   await accept();const added=await stateFor('demo-d');assert.equal(added.length,originalD.length+1);assert.equal(added.find(t=>t.id===entry.id).fee,2);
   assert.deepEqual(await stateFor('demo-b'),saved);assert.deepEqual(await stateFor('demo-a'),[]);
+  const deposit=wb([['Data',[['תאריך','פעולה','תמורה בשקל','מטבע','יתרה'],[d,'הפקדה',137,'ILS',137]]]]);
+  const beforeBank=await snapshot();
+  await page.locator('#fileBank').setInputFiles({name:'Meitav-demo.xlsx',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',buffer:deposit});await go.waitFor();
+  assert.equal(await page.locator('#bankTarget').inputValue(),'demo-d');await page.locator('#bankTarget').selectOption('demo-a');
+  assert.equal(await page.locator('#bankMode').count(),0);assert.equal(await page.locator('#bankSecs').isHidden(),true);assert.equal(await snapshot(),beforeBank);
+  await go.click();await page.waitForFunction(()=>window.__portfolio.ports.activeId==='demo-a');
+  assert.equal((await stateFor('demo-a'))[0].amount,137);assert.deepEqual(await stateFor('demo-d'),added);assert.deepEqual(await stateFor('demo-b'),saved);
+  await select('__all__');await page.locator('#fileBank').setInputFiles({name:'Meitav-demo.xlsx',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',buffer:deposit});await go.waitFor();
+  assert.notEqual(await page.locator('#bankTarget').inputValue(),'__all__');assert.equal(await page.locator('#bankTarget option[value=__all__]').count(),0);await close();
   assert.deepEqual(unexpectedWrites,[]);
-  console.log('PASS active empty build, validation guards, save/reload, cross-book isolation, duplicate import, overlap review, cancellation and explicit overwrite');
+  console.log('PASS active empty build, validation guards, save/reload, Cockpit/Meitav target switching, no writes before confirmation, destination-only commits, overlap and reload');
 }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}
