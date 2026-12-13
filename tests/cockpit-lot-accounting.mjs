@@ -50,3 +50,20 @@ const low=[deposit,make('f-buy','buy',d0,{symbol:'DEMOA',qty:1,price:10}),make('
 assert.equal(fracCtx.fracCandidates(low).length,1);
 assert.equal(fracCtx.fracCandidates(low.map(t=>t.type==='split'?{...t,src:'cockpit'}:t)).length,0);
 console.log('PASS identical buy/sale IDs remain book-scoped; Cockpit fraction is retained while legacy fallback remains unchanged');
+
+// CHANGE N uses only the audit snapshot date, native user-entered basis, and no statutory FX basis.
+c.I18n={p:(id,text)=>text};
+vm.runInContext(app.slice(app.indexOf('function irrPeriod('),app.indexOf('let returnMethod=')),c);
+const opening=action('audit-opening',d0,[{kind:'in',symbol:'DEMOA',qty:4,basis:40,acquired:d0}],40);
+const sale=make('audit-sale','sell',d2,{symbol:'DEMOA',qty:1,price:12});
+const base=c.computeLedger([opening]);near(base.cash.USD,0);near(base.netDepUSD,40);near(base.pos.DEMOA.qty,4);near(base.pos.DEMOA.avg,10);
+const first=PC.evaluate([opening],{DEMOA:{price:10,currency:'USD'}},fx,'USD',d0);
+const final=PC.evaluate([opening,sale],{DEMOA:{price:12,currency:'USD'}},fx,'USD',d2);
+const converted=PC.evaluate([opening],{DEMOA:{price:10,currency:'USD'}},fx,'ILS',d0);
+near(first.cash.USD??0,0);near(first.netDeposits,40);near(first.equity,40);near(first.profit,0);
+near(converted.netDeposits,160);near(converted.equity,160);near(converted.profit,0);
+near(final.cash.USD,12);near(final.netDeposits,40);near(final.positions.DEMOA.cost,30);
+const points=[{date:d0,u:first.equity,netDepU:first.netDeposits,fx:4},{date:d2,u:final.equity,netDepU:final.netDeposits,fx:4}];
+for(const method of ['TWR','IRR']){const ret=c.portfolioPeriod(points,d0,d2,method,true);near(ret.gain,8);near(ret.pct,20);}
+const stat=c.taxModel([opening,sale]).sales['audit-sale'];near(stat.calc.cost,10);assert.equal(stat.calc.costILS,null);assert.equal(stat.complete,false);assert.equal(stat.plILS,null);
+console.log('PASS audit opening: no cash, native FIFO basis, non-cash deposits, TWR/IRR, no invented statutory USD tax basis');
