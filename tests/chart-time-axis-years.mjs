@@ -1,0 +1,35 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const text=fs.readFileSync(new URL('../sc-charts.js',import.meta.url),'utf8');
+let labels=[],crosshair=null;
+const canvas=new Proxy({}, {get(obj,k){if(k==='fillRect')return (x,y)=>{if(x===0&&y===0){labels=[];crosshair=null}};if(k==='fillText')return (label,x,y)=>{if(y===190)labels.push({label,x});if(y===190&&/, \d{4}/.test(label))crosshair={label,x}};if(k==='measureText')return s=>({width:s.length*6});return obj[k]||(()=>{});}});
+const el=()=>({appendChild(){},addEventListener(){},style:{},getContext:()=>canvas});
+const window={devicePixelRatio:1};
+vm.runInNewContext(text,{window,document:{createElement:el},ResizeObserver:class{observe(){}},requestAnimationFrame:f=>f()});
+const origin=Date.UTC(2000,0,3)/1000;
+const weekly=Array.from({length:1400},(_,i)=>({time:origin+7*86400*i,value:100+i/10}));
+const ch=window.SavageCharts.createChart(el(),{timeScale:{timeVisible:false}});
+const s=ch.addLineSeries({});s.setData(weekly);ch.resize(340,200);ch.timeScale().fitContent();
+assert.ok(labels.length>=2&&labels.every(x=>/^20\d\d$/.test(x.label)));
+assert.equal(new Set(labels.map(x=>x.label)).size,labels.length);
+for(const bar of [weekly[0],weekly.at(-1)]){
+  ch.setCrosshairPosition(bar.value,bar.time,s);
+  assert.equal(crosshair.label,new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}).format(bar.time*1000));
+  const inset=crosshair.label.length*3+7;
+  assert.ok(crosshair.x>=inset&&crosshair.x<=ch.timeScale().width()-inset);
+}
+ch.clearCrosshairPosition();
+assert.ok(labels.every(({x})=>x>=24&&x<=ch.timeScale().width()-24));
+ch.resize(132,200);assert.ok(labels.length&&labels.every(x=>/^20\d\d$/.test(x.label)));
+ch.resize(340,200);ch.timeScale().setVisibleLogicalRange({from:1300,to:1399});
+assert.ok(labels.length>=2&&labels.every(x=>/^[A-Z][a-z]{2} 20\d\d$/.test(x.label)));
+ch.timeScale().setVisibleLogicalRange({from:1365,to:1399});
+assert.ok(labels.length>=2&&labels.every(x=>/^[A-Z][a-z]{2} \d{1,2}$/.test(x.label)));
+const intraday=Array.from({length:100},(_,i)=>({time:origin+5*60*i,value:100+i/10}));
+ch.applyOptions({timeScale:{timeVisible:true}});s.setData(intraday);ch.timeScale().fitContent();
+assert.ok(labels.length>=2&&labels.every(x=>/^\d\d:\d\d$/.test(x.label)));
+console.log('PASS maximum weekly, narrow mobile, zoom into 2Y and below 1Y, and intraday');
+ch.setCrosshairPosition(intraday[6].value,intraday[6].time,s);
+assert.equal(crosshair.label,'Jan 3, 2000 00:30');
+console.log('PASS crosshair uses full UTC date, preserves intraday time, and fits at both edges');

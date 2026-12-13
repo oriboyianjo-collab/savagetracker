@@ -36,8 +36,20 @@ function createChart(el,o){
   function clampRange(){if(!times.length)return;minSpace();const span=range.to-range.from;if(opt.fixL&&range.from<0){range.from=0;range.to=span;}if(opt.fixR&&range.to>times.length-1){range.to=times.length-1;range.from=Math.min(range.from,range.to-span);if(opt.fixL&&range.from<0)range.from=0;}}
   function fmtFor(s){if(s&&s.o&&s.o.priceFormat&&s.o.priceFormat.type==='volume')return fmtVol;
     return v=>opt.fmt?opt.fmt(v):(Math.abs(v)>=1000?v.toLocaleString(opt.locale,{maximumFractionDigits:0}):v.toFixed(Math.abs(v)<10?2:1));}
-  function fmtT(t){const d=new Date(t*1000);const sp=times.length>1?(times[times.length-1]-times[0])/times.length:86400;
-    return sp<80000&&opt.timeVisible?d.toLocaleTimeString('en-GB',opt.secondsVisible?{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'UTC'}:{hour:'2-digit',minute:'2-digit',timeZone:'UTC'}):d.toLocaleDateString('en-US',{day:'numeric',month:'short',timeZone:'UTC'});}
+  function fmtT(t,crosshair=false){const d=new Date(t*1000);const sp=times.length>1?(times[times.length-1]-times[0])/times.length:86400;
+    const intraday=sp<80000&&opt.timeVisible;
+    const clock=()=>d.toLocaleTimeString('en-GB',opt.secondsVisible?{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'UTC'}:{hour:'2-digit',minute:'2-digit',timeZone:'UTC'});
+    if(intraday&&!crosshair)return clock();
+    const date=d.toLocaleDateString('en-US',{day:'numeric',month:'short',...(crosshair?{year:'numeric'}:{}),timeZone:'UTC'});
+    return intraday?date+' '+clock():date;}
+  const monthYear=new Intl.DateTimeFormat('en-US',{month:'short',year:'numeric',timeZone:'UTC'});
+  function visibleYearMode(){
+    const first=times[Math.max(0,Math.ceil(range.from))],last=times[Math.min(times.length-1,Math.floor(range.to))];
+    if(first===undefined||last===undefined)return 0;
+    const days=(last-first)/86400;
+    // Use the on-screen span, not candle interval or the amount of history loaded.
+    return days>=4*365?2:days>=365?1:0;
+  }
   function vis(s){const a=Math.max(0,Math.floor(range.from)),b=Math.min(times.length-1,Math.ceil(range.to));const out=[];for(let k=0;k<s.idx.length;k++){const i=s.idx[k];if(i>=a&&i<=b)out.push(k);}return out;}
   function scaleOf(s){ // autoscale: price scale shared by non-overlay series
     let group=series.filter(x=>x.scaleId===s.scaleId);let lo=Infinity,hi=-Infinity;
@@ -122,9 +134,22 @@ function createChart(el,o){
     if(main){const vTop=pOfY(main,0),vBot=pOfY(main,ph);let st=niceStep(vTop-vBot,Math.max(ph/52,2));if(stLock!==null&&stLock<st)st=stLock;ctx.textAlign='right';ctx.textBaseline='middle';
       for(let v=Math.ceil(vBot/st)*st;v<=vTop+st*1e-9;v+=st){const y=Math.round(yOf(main,v))+.5;if(y<7||y>ph-7)continue;if(opt.gridH){ctx.strokeStyle=opt.grid;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(pw,y);ctx.stroke();}
         if(opt.priceVisible&&!pillCovers(y)){ctx.fillStyle=opt.text;ctx.fillText(fmtM(v),W-8,y);}}}   /* CHANGE I: label under an axis pill is not drawn; grid line stays */
+    const crossIndex=cross&&main?Math.round(iOfX(cross.x)):-1;
+    let dateTag=null;
+    if(times[crossIndex]!==undefined){const text=fmtT(times[crossIndex],true),w=Math.min(pw,tw(text)+14),x=Math.round(xOf(crossIndex))+.5;
+      dateTag={text,w,cx:Math.min(Math.max(x,w/2),pw-w/2)};}
     // time axis
-    if(times.length){ctx.fillStyle=opt.text;ctx.textAlign='center';ctx.textBaseline='middle';const every=Math.max(1,Math.ceil(90/bw()));let last=-1e9;
-      for(let i=Math.max(0,Math.ceil(range.from));i<=Math.min(times.length-1,range.to);i++){if(i%every)continue;const x=xOf(i);if(x<24||x>pw-24||x-last<80)continue;last=x;if(opt.gridV){ctx.strokeStyle=opt.gridVc;ctx.beginPath();ctx.moveTo(Math.round(x)+.5,0);ctx.lineTo(Math.round(x)+.5,ph);ctx.stroke();}ctx.fillText(fmtT(times[i]),x,ph+AH/2+1);}}
+    if(times.length){ctx.fillStyle=opt.text;ctx.textAlign='center';ctx.textBaseline='middle';const every=Math.max(1,Math.ceil(90/bw())),mode=visibleYearMode();let last=-1e9,labelLast='';
+      const label=i=>mode===2?String(new Date(times[i]*1000).getUTCFullYear()):mode===1?monthYear.format(times[i]*1000):fmtT(times[i]);
+      const tick=(text,x)=>{if(opt.gridV){ctx.strokeStyle=opt.gridVc;ctx.beginPath();ctx.moveTo(Math.round(x)+.5,0);ctx.lineTo(Math.round(x)+.5,ph);ctx.stroke();}if(!dateTag||Math.abs(x-dateTag.cx)>(dateTag.w+tw(text))/2+3)ctx.fillText(text,x,ph+AH/2+1);};
+      for(let i=Math.max(0,Math.ceil(range.from));i<=Math.min(times.length-1,range.to);i++){
+        if(i%every)continue;const x=xOf(i);if(x-last<80)continue;const text=label(i),edge=mode?Math.max(24,tw(text)/2+4):24;
+        if(x<edge||x>pw-edge||(mode&&text===labelLast))continue;
+        last=x;labelLast=text;tick(text,x);
+      }
+      // A very narrow plot can lose every regular tick to edge clipping.
+      if(mode&&!labelLast){const i=Math.round(iOfX(pw/2));if(times[i]!==undefined){const text=label(i),edge=tw(text)/2+4,x=xOf(i);if(x>=edge&&x<=pw-edge)tick(text,x);}}
+    }
     ctx.save();ctx.beginPath();ctx.rect(0,0,pw,ph);ctx.clip();
     series.forEach(s=>drawSeries(s));
     ctx.restore();
@@ -136,7 +161,7 @@ function createChart(el,o){
     // crosshair
     if(cross&&main){const x=Math.round(xOf(Math.round(iOfX(cross.x))))+.5,y=cross.y;ctx.strokeStyle=xhair();ctx.setLineDash([3,3]);ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,ph);ctx.moveTo(0,y);ctx.lineTo(pw,y);ctx.stroke();ctx.setLineDash([]);
       if(opt.priceVisible&&y<=ph){const t=fmtFor(cross.s||main)(pOfY(cross.s||main,y));ctx.fillStyle=lblBg();ctx.fillRect(pw+1,y-9,PW()-1,18);ctx.fillStyle=lblTx();ctx.textAlign='center';ctx.fillText(t,pw+PW()/2,y);}
-      const i=Math.round(iOfX(cross.x));if(times[i]!==undefined){const t=fmtT(times[i]),w=ctx.measureText(t).width+14;ctx.fillStyle=lblBg();ctx.fillRect(Math.min(Math.max(x-w/2,0),pw-w),ph+2,w,18);ctx.fillStyle=lblTx();ctx.textAlign='center';ctx.fillText(t,Math.min(Math.max(x,w/2),pw-w/2),ph+12);}}
+      if(dateTag){const {text,w,cx}=dateTag;ctx.fillStyle=lblBg();ctx.fillRect(cx-w/2,ph+2,w,18);ctx.fillStyle=lblTx();ctx.textAlign='center';ctx.fillText(text,cx,ph+12,Math.max(1,w-8));}}
     if(opt.legend){let lx=10;const ly=12;ctx.textAlign='left';ctx.textBaseline='middle';series.forEach(s=>{if(!s.o.title)return;const c=seriesColor(s);ctx.fillStyle=c;if(s.kind==='area'||s.kind==='hist'){ctx.fillRect(lx,ly-5,10,10);}else{ctx.fillRect(lx,ly-1,14,3);}const off=(s.kind==='area'||s.kind==='hist')?15:19;ctx.fillStyle=opt.text;tx(String(s.o.title),lx+off,ly,'left');lx+=off+tw(String(s.o.title))+16;});}
   }
   function drawSeries(s){const ks=vis(s);if(!ks.length)return;const o=s.o,w=bw(),bwid=Math.max(1,Math.min(w*.72,16));
