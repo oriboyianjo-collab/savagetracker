@@ -8670,6 +8670,7 @@ async function openCockpitPreview(fileName, ledger, wb, X){
     <div class="note">${T('הייבוא מתווסף לתיק שנבחר. עסקאות תואמות דורשות החלטה לפני שמירה.','This file adds to the selected portfolio. Matching trades require a decision before saving.')}</div>
     <div class="btn-row" style="margin:8px 0"><button type="button" id="cockpitLoad" class="btn btn-primary" disabled>${T('ייבוא','Import')}</button><button type="button" id="cockpitCheck" class="btn btn-light" disabled>${T('בדיקת תיק יעד','Check destination')}</button></div>
     <div id="cockpitCheckResult" class="note" role="status"></div>
+    <div id="cockpitCacheHelp" hidden><button type="button" id="cockpitFreeCache" class="btn btn-light">${T('פינוי מטמון גרפים','Free chart cache')}</button></div>
     <div id="cockpitMatches"></div><div id="cockpitFix"></div><div id="cockpitExcluded"></div>
     <div id="cockpitResult"></div></div>`;
   const counts = new Map();
@@ -8742,8 +8743,21 @@ async function openCockpitPreview(fileName, ledger, wb, X){
     'saved-refresh':T('העסקאות נשמרו, אבל התצוגה לא התרעננה. רעננו ובדקו את ההיסטוריה. אל תייבאו שוב.','Transactions were saved, but the view did not refresh. Reload and check history. Do not import again.')
   })[code];
   const checkButton=$('cockpitCheck'),checkResult=$('cockpitCheckResult');
+  const cacheHelp=$('cockpitCacheHelp');
+  $('cockpitFreeCache').onclick=()=>{
+    // These two keys contain only downloaded price/chart series, never transactions or settings.
+    let found=false;
+    try{
+      for(const key of [HIST_KEY,SPK_KEY]) if(localStorage.getItem(key)!=null){localStorage.removeItem(key);found=true;}
+      hist={};spk={};
+      checkResult.textContent=found
+        ?T('מטמון הגרפים פונה. העסקאות והתיקים לא השתנו. אפשר לנסות לשמור שוב.','Chart cache cleared. Portfolios and transactions were not changed. You can try Import again.')
+        :T('אין מטמון גרפים לפנות. לא שונו נתוני תיק.','No chart cache was available to clear. No portfolio data was changed.');
+    }catch(_){checkResult.textContent=T('לא ניתן היה לפנות את מטמון הגרפים. אל תמחקו נתוני אתר.','The chart cache could not be cleared. Do not clear site data.');}
+    cacheHelp.hidden=true;
+  };
   checkButton.onclick=()=>{const b=target();if(b)checkResult.textContent=storageMessage(cockpitCheckDestination(b).code);};
-  dest.onchange=()=>{decisions.clear();corrections.clear();excluded.clear();checkResult.textContent='';checkButton.disabled=!target();refresh();};
+  dest.onchange=()=>{decisions.clear();corrections.clear();excluded.clear();checkResult.textContent='';cacheHelp.hidden=true;checkButton.disabled=!target();refresh();};
   $('cockpitResult').onclick=e=>{
     if(e.target.closest('[data-cockpit-bulk]')){
       const staged=new Map(excluded), added=[];
@@ -8771,6 +8785,7 @@ async function openCockpitPreview(fileName, ledger, wb, X){
     const caveat=(E?'':T('\nהיתרות חושבו מהתנועות בתיק ובקובץ, ללא השוואה ליתרות סגירה.','\nBalances are calculated from portfolio and workbook activity, not checked against closing balances.'))+(negativeCash(R)?'\n'+negativeNote:'');
     if(!confirm(T('לייבא לתיק ','Import into ')+b.name+'?\n'+R.txs.length+T(' תנועות',' transactions')+(R.remove.size?T('\nעסקאות קיימות שיוחלפו: ','\nExisting trades to replace: ')+R.remove.size:'')+(excluded.size?'\n'+T('שורות שלא ייובאו: ','Rows excluded: ')+[...excluded.keys()].sort((a,b)=>a-b).join(', ')+'\n'+omission+corporateSummary([...excluded.keys()]):'')+caveat)) return;
     const status=cockpitSaveTo(b,R.txs,R.remove);
+    cacheHelp.hidden=status!=='storage-full';
     if(status!=='saved'){
       if(status==='saved-refresh'){ closeSheet();toast(storageMessage(status)); }
       else{checkResult.textContent=storageMessage(status);toast(storageMessage(status));}
