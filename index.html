@@ -8671,6 +8671,10 @@ async function openCockpitPreview(fileName, ledger, wb, X){
     <div class="btn-row" style="margin:8px 0"><button type="button" id="cockpitLoad" class="btn btn-primary" disabled>${T('ייבוא','Import')}</button><button type="button" id="cockpitCheck" class="btn btn-light" disabled>${T('בדיקת תיק יעד','Check destination')}</button></div>
     <div id="cockpitCheckResult" class="note" role="status"></div>
     <div id="cockpitCacheHelp" hidden><button type="button" id="cockpitFreeCache" class="btn btn-light">${T('פינוי מטמון גרפים','Free chart cache')}</button></div>
+    <details class="isec" id="cockpitHistoryFilter" hidden><summary>${T('בחירת שורות שההיסטוריה שלהן לא תיובא','Choose history rows to exclude')}</summary>
+      <div class="note">${T('הזינו מספרי שורות מהקובץ שנבדקו, כולל פעולות קשורות. ציטוט חסר זמנית אינו סיבה לדילוג. הקובץ המקורי לא ישתנה.','Enter reviewed workbook row numbers, including dependent rows. Do not exclude on a temporary quote failure. The original workbook will not change.')}</div>
+      <label class="f"><span>${T('מספרי שורות, מופרדים בפסיקים','Workbook row numbers, comma-separated')}</span><input id="cockpitHistoryRows" type="text" autocomplete="off"></label>
+      <button type="button" class="btn btn-light" id="cockpitHistoryReview">${T('בדיקת השורות לפני דילוג','Review rows before excluding')}</button><div id="cockpitHistoryResult" class="note" role="status"></div></details>
     <div id="cockpitMatches"></div><div id="cockpitFix"></div><div id="cockpitExcluded"></div>
     <div id="cockpitResult"></div></div>`;
   const counts = new Map();
@@ -8757,7 +8761,27 @@ async function openCockpitPreview(fileName, ledger, wb, X){
     cacheHelp.hidden=true;
   };
   checkButton.onclick=()=>{const b=target();if(b)checkResult.textContent=storageMessage(cockpitCheckDestination(b).code);};
-  dest.onchange=()=>{decisions.clear();corrections.clear();excluded.clear();checkResult.textContent='';cacheHelp.hidden=true;checkButton.disabled=!target();refresh();};
+  const historyFilter=$('cockpitHistoryFilter'), historyRows=$('cockpitHistoryRows'), historyResult=$('cockpitHistoryResult');
+  const historyAllowed=()=>!!target()&&!target().opening.length&&!E&&!invalidEvidence&&cockpitCheckDestination(target()).code==='ready';
+  $('cockpitHistoryReview').onclick=()=>{
+    if(!historyAllowed()) return;
+    const ids=historyRows.value.trim().split(/[,\s]+/), byLine=new Map(rows.map(r=>[r.line,r]));
+    if(ids.length>rows.length||ids.some(x=>!/^\d+$/.test(x)||!byLine.has(Number(x)))){
+      historyResult.textContent=T('יש להזין מספרי שורות קיימים בלבד. לא שונה דבר.','Enter only existing workbook row numbers. Nothing changed.');return;
+    }
+    const lines=[...new Set(ids.map(Number))].filter(line=>!excluded.has(line));
+    if(!lines.length){historyResult.textContent=T('לא נבחרו שורות נוספות.','No additional rows selected.');return;}
+    const amount=new Map();
+    for(const line of lines){const r=byLine.get(line).values;if(Number.isFinite(r[7])&&r[8])amount.set(r[8],(amount.get(r[8])||0)+r[7]);}
+    const warning=T('השורות האלו, כולל קניות, מכירות או התאמות, לא ייכללו בהחזקות, במזומן, בעלות או בהיסטוריה. אם כיוון העברה אינו ידוע, דילוג אינו אישור מה קרה. יתר השורות ייבדקו מחדש.', 'These rows, including any buys, sales or adjustments, will not be included in positions, cash, cost basis or history. Excluding an unknown transfer does not prove what happened. The remaining rows will be checked again.');
+    const total=[...amount].map(([cur,n])=>cur+' '+n.toFixed(2)).join(', ');
+    const prompt=T('שורות לדילוג: ','Rows to exclude: ')+lines.length+'\n'+lines.map(lineLabel).join('\n')+'\n\n'+T('נטו כולל בשורות שנבחרו (לפי הקובץ): ','Total stated net amount in the selected rows: ')+total+'\n'+warning;
+    if(!confirm(prompt)) return;
+    for(const line of lines)excluded.set(line,T('נבחר ידנית במסגרת סינון ההיסטוריה לייבוא זה.','Manually selected in the history filter for this import.'));
+    historyResult.textContent=T('השורות סומנו לדילוג; דבר לא נשמר.','Rows marked for exclusion; nothing was saved.');
+    refresh();
+  };
+  dest.onchange=()=>{decisions.clear();corrections.clear();excluded.clear();checkResult.textContent='';cacheHelp.hidden=true;checkButton.disabled=!target();historyFilter.hidden=!historyAllowed();historyFilter.open=false;historyRows.value='';historyResult.textContent='';refresh();};
   $('cockpitResult').onclick=e=>{
     if(e.target.closest('[data-cockpit-bulk]')){
       const staged=new Map(excluded), added=[];
