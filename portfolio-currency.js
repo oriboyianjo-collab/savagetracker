@@ -92,15 +92,20 @@ function evaluate(transactions,quotes,fx,base,asOf,session){
  }
  const issueCheckpoint=issues.length,referenceCheckpoint=references.length;
  let cashValue=0,marketValue=0;const contributions={};
- for(const [cur,value]of Object.entries(cash))cashValue=add(cashValue,value==null?null:cv(value,cur,asOf,'equity'));
- for(const p of Object.values(positions)){p.qty=p.lots.reduce((v,l)=>v+l.qty,0);if(Math.abs(p.qty)<EPS){p.marketValue=0;p.unrealized=0;continue}const q=typeof quotes==='function'?quotes(p.symbol):quotes[p.symbol];let unit=null;
+ const partial={value:0,priced:0,open:0,cashIncluded:0,missingCash:[],excluded:[],invalid:false};
+ for(const [cur,value]of Object.entries(cash)){const v=value==null?null:cv(value,cur,asOf,'equity');cashValue=add(cashValue,v);
+  if(Number.isFinite(v)){partial.value+=v;if(value!==0)partial.cashIncluded++;}else partial.missingCash.push(cur);
+ }
+ for(const p of Object.values(positions)){p.qty=p.lots.reduce((v,l)=>v+l.qty,0);if(Math.abs(p.qty)<EPS){p.marketValue=0;p.unrealized=0;continue}const q=typeof quotes==='function'?quotes(p.symbol):quotes[p.symbol];let unit=null;partial.open++;
   if(q&&number(q.price)!=null&&q.currency)unit=cv(Number(q.price),q.currency,asOf,'equity');else mark('equity',{reason:'missing-native-quote',symbol:p.symbol});
   p.marketValue=unit==null?null:p.qty*unit;p.cost=p.lots.reduce((v,l)=>add(v,l.unit==null?null:l.qty*l.unit),0);p.unrealized=unit==null||p.cost==null?null:p.marketValue-p.cost;p.returnPct=Math.abs(p.cost)>EPS&&p.unrealized!=null?p.unrealized/Math.abs(p.cost)*100:null;
+  if(Number.isFinite(p.marketValue)){partial.priced++;partial.value+=p.marketValue;}else partial.excluded.push(p.symbol);
   marketValue=add(marketValue,p.marketValue);metrics.unrealized=add(metrics.unrealized,p.unrealized);contributions[p.symbol]={marketValue:p.marketValue,cost:p.cost,realized:p.realized,unrealized:p.unrealized,returnPct:p.returnPct};
  }
  const invalid=issues.some(i=>i.metric==='all');const equity=invalid?null:add(cashValue,marketValue),profit=equity==null||metrics.netDeposits==null?null:equity-metrics.netDeposits;
  if(invalid)for(const k of Object.keys(metrics))metrics[k]=null;
- const result={base,date:asOf,cash,positions,contributions,...metrics,cashValue:invalid?null:cashValue,marketValue:invalid?null:marketValue,equity,profit,issues:issues.slice(),references:references.slice(),estimated:references.length>0};
+ partial.invalid=invalid;if(invalid||(!partial.priced&&!partial.cashIncluded))partial.value=null;
+ const result={base,date:asOf,cash,positions,contributions,partial,...metrics,cashValue:invalid?null:cashValue,marketValue:invalid?null:marketValue,equity,profit,issues:issues.slice(),references:references.slice(),estimated:references.length>0};
  issues.length=issueCheckpoint;references.length=referenceCheckpoint;return result;
 }
 function evaluateBooks(transactions,quotes,fx,base,asOf,session={}){
@@ -119,7 +124,17 @@ function evaluateBooks(transactions,quotes,fx,base,asOf,session={}){
   }
  }
  for(const [s,p] of Object.entries(positions)){p.returnPct=Math.abs(p.cost)>EPS&&p.unrealized!=null?p.unrealized/Math.abs(p.cost)*100:null;contributions[s]={marketValue:p.marketValue,cost:p.cost,realized:p.realized,unrealized:p.unrealized,returnPct:p.returnPct};}
- const out={base,date:asOf,cash,positions,contributions,issues:results.flatMap(r=>r.issues),references:results.flatMap(r=>r.references),estimated:results.some(r=>r.estimated)};
+ const parts=results.map(r=>r.partial), excluded=[...new Set(parts.flatMap(p=>p.excluded))];
+ // If a ticker is incomplete in any book, omit its contribution from every book.
+ const kept=parts.map((p,i)=>({p,r:results[i]}));
+ let value=0,priced=0,cashIncluded=0,open=0;
+ for(const {p,r} of kept){open+=p.open;cashIncluded+=p.cashIncluded;
+  if(p.value!=null)value+=p.value;
+  for(const sym of excluded){const pos=r.positions[sym];if(pos&&Math.abs(pos.qty)>EPS&&Number.isFinite(pos.marketValue)){value-=pos.marketValue;priced--;}}
+  priced+=p.priced;
+ }
+ const invalid=parts.some(p=>p.invalid),partial={value:invalid||(!priced&&!cashIncluded)?null:value,priced,open,cashIncluded,missingCash:[...new Set(parts.flatMap(p=>p.missingCash))],excluded,invalid};
+ const out={base,date:asOf,cash,positions,contributions,partial,issues:results.flatMap(r=>r.issues),references:results.flatMap(r=>r.references),estimated:results.some(r=>r.estimated)};
  for(const k of ['netDeposits','realized','unrealized','fees','dividend','interest','bonus','taxPaid','cgtPaid','cashValue','marketValue','equity','profit'])out[k]=sum(k);
  return out;
 }

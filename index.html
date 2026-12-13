@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-<script src="./i18n-runtime.js"></script><script src="./i18n-en.js"></script><script src="./content-language.js"></script><script src="./mini-ema.js"></script><script src="./mini-sma.js"></script><script src="./portfolio-currency.js?v=cockpit-lots-1"></script><script src="./portfolio-fx.js"></script><script src="./portfolio-tax-fx.js"></script><link rel="stylesheet" href="./mini-ema.css"><link rel="stylesheet" href="./mini-sma.css">
+<script src="./i18n-runtime.js"></script><script src="./i18n-en.js"></script><script src="./content-language.js"></script><script src="./mini-ema.js"></script><script src="./mini-sma.js"></script><script src="./portfolio-currency.js?v=partial-value-1"></script><script src="./portfolio-fx.js"></script><script src="./portfolio-tax-fx.js"></script><link rel="stylesheet" href="./mini-ema.css"><link rel="stylesheet" href="./mini-sma.css">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#1e3a8a">
@@ -1879,6 +1879,12 @@ html[lang=en] .hcard>.hctl{grid-column:1;grid-row:1}
   #etfBody .ecols.egrid,
   #etfBody .wr.egrid{grid-template-columns:var(--k-lg) minmax(0,1fr) 42px 56px 92px;column-gap:4px}
 }
+.val-partial:not([hidden]){display:grid;gap:2px;margin:5px 0 2px;font-size:.72rem;line-height:1.35;overflow-wrap:anywhere;color:var(--muted)}
+.val-partial b{color:var(--text);font-size:.9rem}.top.mini .val-partial:not([hidden]){margin-top:2px}
+body.kb-on header.top .val-partial,body.watch-near-full header.top .val-partial,body.overlay-logo-safe header.top .val-partial,
+body:has(#sheet.open[data-approved-size]) header.top .val-partial,body:has(.ib-bg.open.approved-fee-info) header.top .val-partial{display:none}
+#posList [data-f="qa"]{display:block;font-size:.57rem;color:var(--muted);white-space:nowrap;line-height:1.25;direction:ltr}
+#posList [data-f="qa"]:empty{display:none}
 </style>
 </head>
 <body><dialog id="wlOrderDialog" aria-labelledby="wlOrderTitle"><h3 id="wlOrderTitle">סדר הרשימות</h3><p>גררו את הידית כדי לשנות את סדר הרשימות</p><div id="wlOrderRows"></div><div class="wl-orderactions"><button type="button" id="wlOrderSave">שמירה</button><button type="button" id="wlOrderCancel">ביטול</button></div></dialog>
@@ -1889,6 +1895,7 @@ html[lang=en] .hcard>.hctl{grid-column:1;grid-row:1}
     <div class="tot-wrap"><div class="tot-row"><div class="tot-val num" id="hTotal">₪0</div></div>
     <div class="tot-day"><span class="tp-l" id="hDayLbl">שינוי יומי</span><b class="tp-v num" id="hDayPct">—</b><span class="tp-a num" id="hDay">—</span></div><span class="tp-pre" id="hDayPre" hidden></span></div>
     <div class="tot-pre" id="hPre" hidden></div>
+    <div id="hPartial" class="val-partial" hidden></div>
     <div class="hcash" id="hCash" hidden></div>
     <button class="hmin" id="hMin" aria-expanded="true" aria-label="כיווץ שורת השווי">⌃</button><div class="upd"><span id="hUpd">טרם עודכנו מחירים</span><span id="hLive"></span></div>
   </div></div>
@@ -2297,6 +2304,13 @@ function fmtMoneyRaw(v, cur, digits){
 function fmtSigned(v, cur, digits){ if(v==null||!isFinite(v)) return '—'; if(hidden()) return fmtMoney(v,cur,digits); return (v>0.0000001?'+':'') + fmtMoneyRaw(v,cur,digits); }
 function fmtSignedRaw(v, cur, digits){ if(v==null||!isFinite(v)) return '—'; return (v>0.0000001?'+':'') + fmtMoneyRaw(v,cur,digits); }
 const fmtPrice = fmtMoneyRaw;
+function fmtHoldingPrice(v,cur,digits){
+  if(digits==null&&Number.isFinite(v)&&v!==0&&Math.abs(v)<1){
+    const max=Math.min(20,Math.max(4,2-Math.floor(Math.log10(Math.abs(v)))));
+    return (v<0?'-':'')+(CUR_SYM[cur]||'')+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:max});
+  }
+  return fmtMoneyRaw(v,cur,digits);
+}
 function fmtW(v){ return v==null || !isFinite(v) ? '—' : (Math.abs(v) < 0.05 && v!==0 ? (v<0?'-':'')+'<0.1' : v.toFixed(1)) + '%'; }   // weight, never masked
 function fmtPct(v){ if(v==null||!isFinite(v)) return '—'; return (v>0.0000001?'+':'') + v.toFixed(2) + '%'; }
 function fmtQty(v){ if(v==null) return '—'; return v.toLocaleString('en-US',{maximumFractionDigits:8}); }
@@ -3032,10 +3046,30 @@ function ensureTaxReferences(){
  const v=taxReferences.version;return taxReferenceWork=Promise.all([loadTaxData(),taxReferences.ensure(tx[0].date,today())]).then(()=>{extendDatedTaxFx();if(taxReferences.version!==v){currencySnapshotKey='';renderAll()}}).finally(()=>taxReferenceWork=null);
 }
 let currencyLoading=null,currencySignature='',currencyAttemptSignature='',currencyAttemptAt=0,currencySnapshotKey='',currencySnapshots=null;
+// Public trade reference only; it is not a current quote and never enters valuation.
+const HISTORICAL_QUOTE_REFERENCE = Object.freeze({DNAX:Object.freeze({price:0.000001,date:'2026-11-25',cur:'USD',url:'https://www.otcmarkets.com/stock/DNAX/quote'})});
+function holdingMarketQuote(sym){
+ const q=state.quotes[sym];if(!q)return null;
+ const cur=q.cur||euCur(sym)||assetOf(sym).currency, now=new Date(), us=cur==='USD'&&marketOf(sym)==='us';
+ const valid=(price,date)=>Number.isFinite(price)&&price>0&&/^\d{4}-\d{2}-\d{2}$/.test(date||'')&&Number.isFinite(Date.parse(date))&&new Date(date).toISOString().slice(0,10)===date;
+ if(!us)return q.price!=null?{price:q.price,currency:cur,prev:q.prev,date:q.date}:null;
+ const ny=zoned('America/New_York',now).date,last=usExpectedBar(now).d;
+ const live=usSession(now)==='reg', off=!live, bar=q.lastVerified;
+ const tickDate=live&&q.ts&&zoned('America/New_York',new Date(q.ts)).date===ny?ny:q.date;
+ if(bar&&valid(bar.price,bar.date)&&bar.date<=last&&(!valid(q.price,tickDate)||(off&&q.date<=bar.date)))
+   return {price:bar.price,currency:cur,prev:q.date===bar.date&&q.price===bar.price?q.prev:null,date:bar.date,stale:bar.date<last};
+ if(!valid(q.price,tickDate)||tickDate>ny)return null;
+ const stale=tickDate<last;
+ // A dated OTC print can be valid on a day where there is no consecutive prior bar.
+ return {price:q.price,currency:cur,prev:q.prev,date:tickDate,stale};
+}
 function nativeQuote(sym){
  const q=state.quotes[sym],m=num(state.manual[sym]);
- if(m!=null)return {price:m,currency:state.manualCurrency?.[sym]||state.assets[sym]?.currency||euCur(sym)||state.quotes[sym]?.cur||null,manual:true};
- return q?.price!=null ? {price:q.price,currency:q.cur||euCur(sym)||assetOf(sym).currency,prev:q.prev,date:q.date} : null;
+ if(m!=null)return {price:m,currency:state.manualCurrency?.[sym]||state.assets[sym]?.currency||euCur(sym)||q?.cur||null,manual:true};
+ const v=holdingMarketQuote(sym);
+ // Preserve a valid last-good market price even across missed sessions. The specifically
+ // unapproved historical DNAX quote is display-only; it cannot fill an old valuation.
+ return v&&!(v.stale&&Object.hasOwn(HISTORICAL_QUOTE_REFERENCE,sym))?v:null;
 }
 function accountingRate(from,to,date,evidence,purpose){
  if(from&&from===to)return {value:1,estimated:false,date,source:'identity'};
@@ -3617,6 +3651,7 @@ async function cnbcQuotes(symbols, opts){   // v339: opts.raw = caller only need
     for(let i=0;i<el.length;i+=6) await Promise.all(el.slice(i,i+6).map(async ([s,o])=>{ delete o.offh; let res = null; try{ res = await offhPair(s); }catch(e){}
       const E2 = usExpectedBar(new Date()), cm = US_EARLY.has(E2.d) ? 13*60 : 16*60, tq = o.ts ? zoned('America/New_York', new Date(o.ts)) : null;   // v344
       if(o.date===E2.d && tq && tq.min >= cm && o.price>0 && o.hasChg && !tlkGet(s, E2.d)) tlkSet(s, E2.d, o.price);   // v344: the first reliable quote timestamped at/after the official close (shortened days included) locks today's close; UNCH / empty / 0 / time-less quotes never lock
+      if(res?.lastVerified)o.lastVerified=res.lastVerified;
       const r = res && res.pair, p0 = plkGet(s, E2.d) || (res && res.prevClose) || null, tk = tlkGet(s, E2.d);
       if(r){ if(tk && Math.abs(r.p - tk)/tk <= 0.0005){ o.price = tk; o.prev = o.pdc = p0 || r.p0; }   // v344: the published bar only verifies the locked close; it replaces it only on a material (>0.05%) difference, so the row never jumps
            else { if(tk) tlkSet(s, r.d, r.p, true); o.price = r.p; o.prev = o.pdc = r.p0; }
@@ -3664,20 +3699,21 @@ function offhEligible(sy, o, k, opts){ if(k!==1 || (opts && opts.raw) || o.cur!=
   return !o.idx && !/^[.@]|=/.test(sy) && marketOf(sy)==='us' && !isCrypto(sy); }
 async function offhPair(sym){   // v344: -> {pair, prevClose}; prevClose = the last completed close before the expected session (null while throttled)
   const E = usExpectedBar(new Date());
-  const c = offhAll()[sym]; if(c && c.exp===E.d && c.p>0 && c.p0>0) return {pair:c, prevClose:c.p0};
+  const c = offhAll()[sym]; if(c && c.exp===E.d && c.p>0 && c.p0>0) return {pair:c, prevClose:c.p0, lastVerified:{price:c.p,date:c.d}};
   const m = offhMem[sym]; if(m && m.exp===E.d && Date.now() < m.next) return {pair:null, prevClose:plkGet(sym, E.d)};
-  let r = null, pc = null;
+  let r = null, pc = null, lastVerified = null;
   try{ const bars = (await cnbcBars(cnbcSymbol(sym), addDays(today(),-14))).filter(b=>b[0]<=E.d), a = bars[bars.length-1], b = bars[bars.length-2];
+    if(a && a[4]>0) lastVerified={price:a[4],date:a[0]};
     if(a && a[4]>0) pc = a[0]===E.d ? (b && b[4]>0 ? b[4] : null) : a[4];   // v344: last completed close before the expected session, even when its own bar is not out yet
     if(a && b && a[0]===E.d && b[0]===usPrevTradingDay(E.d) && a[4]>0 && b[4]>0){
       // a recorded split / bonus on the holding between the two closes means the unadjusted closes are not comparable
       const corp = (state.txs||[]).some(t=>t.symbol===sym && (t.type==='split' || t.type==='sharebonus') && !t.voided && !t.dupSkip && t.date>b[0] && t.date<=a[0]);
       if(!corp){ const ed = etDate(a[0], US_EARLY.has(a[0]) ? '13:00' : '16:00'); r = {exp:E.d, d:a[0], d0:b[0], p:a[4], p0:b[4], ts: ed ? ed.getTime() : Date.parse(a[0]+'T21:00:00Z')}; } }
   }catch(e){}
-  if(r){ if(!E.settling){ const all = offhAll(); all[sym] = r; offhSave(all); } delete offhMem[sym]; return {pair:r, prevClose:r.p0}; }   // a bar read right after the close is used but re-read until it is past the settling window
+  if(r){ if(!E.settling){ const all = offhAll(); all[sym] = r; offhSave(all); } delete offhMem[sym]; return {pair:r, prevClose:r.p0, lastVerified}; }   // a bar read right after the close is used but re-read until it is past the settling window
   const since = m && m.exp===E.d ? m.since : Date.now();   // retries every 2 min for 30 min, then every 10 min; a failure is never cached for good
   offhMem[sym] = {exp:E.d, since, next: Date.now() + (Date.now()-since < 30*60e3 ? 120e3 : 600e3)};
-  return {pair:null, prevClose:pc};
+  return {pair:null, prevClose:pc, lastVerified};
 }
 // v340: session lock for the prior close. CNBC's quote endpoint alternates between servers; one can return an older session's previous_day_closing
 // (and wrong open/high/low), so the % used to jump on every refresh. The lock comes from the last completed daily bar, is stored per symbol and
@@ -3965,11 +4001,20 @@ let refreshing = false, manualWaiting = false, backoff = 0, pollTimer = null, la
 const shownPrice = {};   // sym -> last displayed price (for green/red flash)
 function trackedSymbols(){ const txs = (ports && ports.books) ? ports.books.flatMap(b=>b.txs||[]) : state.txs; return [...new Set(txs.flatMap(t=>[t.symbol, t.toSymbol]).filter(Boolean))]; }
 function openSymbols(){ const L = computeLedger(); return Object.values(L.pos).filter(p=>Math.abs(p.qty)>1e-9).map(p=>p.sym); }
+function keepHoldingVerification(sym,old,q){
+ if(!old||!fpUsLocked(sym,old.cur))return;
+ const saved=old.lastVerified;
+ if(saved&&(!q.lastVerified||saved.date>q.lastVerified.date))q.lastVerified=saved;
+ // A returned quote shell with no usable price is not a new trade. Keep the dated
+ // last-good regular print, not its prior-close comparison or extended metadata.
+ if(!(q.price>0)&&old.price>0&&/^\d{4}-\d{2}-\d{2}$/.test(old.date||'')&&
+    (!q.lastVerified||q.lastVerified.date<old.date))q.lastVerified={price:old.price,date:old.date};
+}
 function applyQuotes(res, syms){
   const now = Date.now(); let errors = 0;
   syms.forEach(s=>{ const q = res.quotes[s];
     if(!q && res.held && res.held.has(s)) return;   // v356: kept on screen with its same-session pair until the lock fill applies the new object
-    if(q){ keepPre(state.quotes[s], q, s); state.quotes[s] = Object.assign(q, {updated:now, error:null}); yMerge(s, state.quotes[s]);
+    if(q){ const old=state.quotes[s]; keepHoldingVerification(s,old,q); keepPre(old, q, s); state.quotes[s] = Object.assign(q, {updated:now, error:null}); yMerge(s, state.quotes[s]);
       if(!state.assets[s]) state.assets[s] = assetOf(s);
       if(!state.assets[s].name && q.name) state.assets[s].name = q.name; }
     else { state.quotes[s] = Object.assign(state.quotes[s]||{}, {error:I18n.p("ux-0259","לא נמצא מחיר")}); if(num(state.manual[s])==null) errors++; } });
@@ -3981,8 +4026,12 @@ function fpOnFill(out, syms){ try{
   const now = Date.now(), E = fpExpectedDate(); let ch = false;
   for(const s of syms){ const o = out[isCrypto(s) ? s+'.CM=' : s]; if(!o) continue; const cur = state.quotes[s];
     if(cur===o){ if(o.fpPend){ delete o.fpPend; if(o.price>0 && o.prev>0 && o.date===E) delete o.dayStale; } yMerge(s, o); ch = true; continue; }
+    keepHoldingVerification(s,cur,o);
     delete o.fpPend;   // the fill mutated the object that is already on screen
-    if(!(o.price>0 && o.prev>0) || o.dayStale || o.date!==E) continue;   // no same-session pair: the old pair stays
+    if(!(o.price>0 && o.prev>0) || o.dayStale || o.date!==E){
+      if(cur&&o.lastVerified&&(!cur.lastVerified||cur.lastVerified.date<o.lastVerified.date)){cur.lastVerified=o.lastVerified;ch=true;}
+      continue;
+    }   // no same-session pair: the old pair stays
     if(cur && usSession()==='reg' && (cur.ts||0) > (o.ts||0)) continue;   // off hours a valid same-session pair is accepted whatever the saved ts (a post-close quote time must not block the bar-verified pair)
     keepPre(cur, o, s); yMerge(s, o); state.quotes[s] = Object.assign(o, {updated:now, error:null}); if(state.assets[s] && !state.assets[s].name && o.name) state.assets[s].name = o.name; ch = true; }   // v374: a lagging reply without an extended quote must not wipe the saved pre / night print
   const f = out['ILS=']; if(f && f.price>0 && state.fx.ts!==f.ts) state.fx = {rate:f.price, prev:f.prev, updated:now, source:'CNBC', ts:f.ts};
@@ -4052,7 +4101,10 @@ function renderLiveStatus(){
 // ---- quote freshness ----
 function ageInfo(sym, p){
   if(p && p.manual) return {t:I18n.p("ux-0260","מחיר ידני"), c:''};
-  const q = state.quotes[sym]; if(!q || q.price==null) return {t:'', c:''};
+  const q = state.quotes[sym], v=holdingMarketQuote(sym), ref=HISTORICAL_QUOTE_REFERENCE[sym];
+  if(ref&&(!v||v.stale))return {t:(I18n.language==='en'?'Verified historical trade · ':'עסקה היסטורית מאומתת · ')+fmtDate(ref.date),c:'delay'};
+  if(v?.stale)return {t:(I18n.language==='en'?'Stale quote · ':'ציטוט ישן · ')+fmtDate(v.date),c:'delay'};
+  if(!v||!q)return {t:'',c:''};
   { const hl = haltOf(q); if(hl) return {t:hl, c:'hlt '+haltCls(hl)}; }   // v167: halted / suspended replaces the live / session badge
   const ms = marketState(marketOf(sym)).state;
   const ts = q.ts;
@@ -4090,12 +4142,23 @@ function missTxt(n){ return I18n.language==='en' ? (n===1?'1 missing':n+' missin
 const FXH = {t0: Date.now(), on: !!(state.fx && state.fx.rate && (!state.fx.updated || Date.now()-state.fx.updated > 24*3600e3))};
 function fxHeld(){ if(!FXH.on) return false; if(Date.now()-FXH.t0 >= 2000 || (state.fx.updated||0) > FXH.t0){ FXH.on = false; return false; } return true; }
 setTimeout(()=>{ if(FXH.on){ FXH.on = false; try{ renderAll(); }catch(e){} } }, 2100);
+function renderPartialValue(cur, equity, fxPending){
+ const el=$('hPartial'),p=currencyEconomic(cur).partial;
+ const show=equity==null&&!fxPending&&p&&!p.invalid&&(p.excluded.length||p.missingCash.length);
+ el.hidden=!show;if(!show){if(el.textContent)el.textContent='';return;}
+ const en=I18n.language==='en', omitted=p.excluded.map(s=>`<bdi>${esc(s)}</bdi>`).join(', '), currencies=p.missingCash.map(s=>`<bdi>${esc(s)}</bdi>`).join(', ');
+ const html=(p.value==null?'':`<div>${en?'Partial value':'שווי חלקי'} <b><bdi>${esc(fmtMoney(p.value,cur,2))}</bdi></b> · <bdi>${p.priced}/${p.open}</bdi> ${en?'positions':'פוזיציות'}</div>`)+
+   (omitted?`<div>${en?'Excluded':'לא נכללו'}: ${omitted}</div>`:'')+
+   (currencies?`<div>${en?'Cash not included':'מזומן שלא נכלל'}: ${currencies}</div>`:'');
+ if(el.innerHTML!==html)morph(el,html);
+}
 function renderHeader(S){ extSessMark();
   const has = state.txs.length>0, V = hdrVals(S), C = V.c;
   const bc = $('btnCur'); bc.setAttribute('aria-pressed', C==='USD'); bc.setAttribute('aria-label', C==='USD' ? I18n.p("ui-0130","מוצג בדולרים – החלפה לשקלים") : I18n.p("ui-0131","מוצג בשקלים – החלפה לדולרים"));   // v57: segmented ₪ | $ (CSS highlights the active one)
   const fxh = fxHeld() && C==='ILS', t = $('hTotal'); t.textContent = fxh ? '—' : fmtMoney(V.eq,C,0);
   if(lastEquityCurrency===C&&lastEquity!=null&&V.eq!=null&&Math.abs(V.eq-lastEquity)>=0.5 && !hidden()) flash(t,V.eq-lastEquity);
   lastEquity=V.eq;lastEquityCurrency=C;
+  renderPartialValue(C,V.eq,fxh);
   const hasDay = V.dayPct!=null && !fxh;                                 // percentages stay visible with the eye toggle; amounts are masked by fmtSigned
   const d = $('hDay'); d.textContent = hasDay ? fmtSigned(V.day,C,0) : '—'; d.className = 'tp-a num '+cls(V.day);
   const dp = $('hDayPct'); dp.textContent = hasDay && V.dayPct!=null ? fmtPct(V.dayPct) : '—'; dp.className = 'tp-v num '+cls(V.day);
@@ -4242,6 +4305,12 @@ function displayEconomicPosition(p){
 }
 function cardFields(p){
  const base=dispCur(),original=p;p=displayEconomicPosition(p);
+ const v=holdingMarketQuote(p.sym),ref=HISTORICAL_QUOTE_REFERENCE[p.sym];
+ const prev=!original.manual&&(!v||v.stale)&&ref?ref:null;
+ const ext=!original.manual&&v&&!prev&&p.pre&&Number.isFinite(p.prePrice);
+ const dt=original.manual?'':prev?.date||(ext&&state.quotes[p.sym]?.pre?.ts?
+   zoned('America/New_York',new Date(state.quotes[p.sym].pre.ts)).date:v?.date);
+ const shown=prev?fmtHoldingPrice(prev.price,prev.cur):!original.manual&&!v?'—':fmtHoldingPrice(ext?p.prePrice:p.price,p.cur);
  const nativeEx=posExtChange(original),ex=nativeEx?{...nativeEx,amt:convertCur(nativeEx.amt,original.cur,base)}:null,cur=p.cur,a=ageInfo(p.sym,p),hlq=p.manual?null:haltOf(state.quotes[p.sym]);
   // collapsed row: share price + daily % (plus change-from-cost % while sorting by it); value, amounts and change-from-cost live in the details
   return {
@@ -4249,13 +4318,14 @@ function cardFields(p){
     hu:[p.unrealPct!=null ? fmtPct(p.unrealPct) : '—', 'num '+cls(p.unrealPct)],
     mv:[fmtMoney(p.mv,cur), 'v num'+(p.pre?' is-'+p.pre:'')],
     mvr:[fmtMoney(p.mv,cur,0), 'v num'],   // v63: row line under the name – position value, masked by the eye
-    hp:[fmtPrice(p.pre ? p.prePrice : p.price,cur), 'v num'],   // the cell's single 'pre' badge sits on the % above
+    hp:[shown, 'v num'],
+    qa:[dt?fmtDate(dt)+(prev||v?.stale?' · '+(I18n.language==='en'?'stale':'ישן'):''):'', 'num'],   // the cell's single 'pre' badge sits on the % above
     hw:[fmtW(p.weight), 'pw'],                  // weight column (row)
     hwd:[fmtW(p.weight), 'num'],                  // weight in the details          // row price: market price in the security's own currency (TASE in ₪), never masked
     mvils:[cur==='USD'&&p.mvILS!=null ? fmtMoney(p.mvILS,'ILS',0) : '', 'pname num'],
     day:[p.day!=null ? fmtSigned(p.day,cur) : '—', 'num '+cls(p.day)],
     unreal:[fmtSigned(p.unreal,cur), 'num '+cls(p.unreal)],
-    price:[fmtPrice(p.pre ? p.prePrice : p.price,cur), 'num'+(p.pre?' is-'+p.pre:'')],
+    price:[shown, 'num'+(p.pre?' is-'+p.pre:'')],
     age:[a.t, 'age '+a.c],
     // v109 mock: full-view detail lines. Amounts follow the $/₪ toggle (US holdings converted to ₪ when ₪ is selected); % never changes; the eye masks amounts only
     cdp:[p.dayPct!=null ? fmtPct(p.dayPct) : '—', 'chg-p num '+cls(p.day)],
@@ -4341,7 +4411,7 @@ function renderPortfolio(S){
     $('posList').innerHTML = S.positions.map(p=>{
       const cur = p.cur, F = cardFields(p), f = (k, tag='b')=>`<${tag} data-f="${k}" class="${F[k][1]}">${F[k][0]}</${tag}>`, open = ui.expanded.has(p.sym), short = p.qty < 0;
       shownPrice[p.sym] = sessionLast(p);
-      const tag = (short ? I18n.p("ui-0185","<span class=\"tag short\">שורט</span>") : p.manual ? I18n.p("ui-0186","<span class=\"tag manual\">ידני</span>") : p.est ? I18n.p("ui-0187","<span class=\"tag err\">אין מחיר</span>") : '') + portPtags(p.sym);
+      const tag = (short ? I18n.p("ui-0185","<span class=\"tag short\">שורט</span>") : p.manual ? I18n.p("ui-0186","<span class=\"tag manual\">ידני</span>") : p.est && !Object.hasOwn(HISTORICAL_QUOTE_REFERENCE,p.sym) ? I18n.p("ui-0187","<span class=\"tag err\">אין מחיר</span>") : '') + portPtags(p.sym);
       return `<div class="pcard pc${open?' open':''}" data-sym="${esc(p.sym)}">
         <button class="pc-h pgrid" data-ctoggle aria-expanded="${open}">
           ${logoHtml(p.sym)}
@@ -4349,7 +4419,7 @@ function renderPortfolio(S){
           <div class="pcol pc-s" data-spark="${esc(p.sym)}">${sparkCell(p)}</div>
           <div class="pcol pc-w">${f('hw','span')}</div>
           <div class="pcol pc-v"><span data-f="mvr" class="${F.mvr[1]}">${F.mvr[0]}</span></div><div class="pcol pc-m num" data-mcap>${capT(posCap(p), cur)}</div>
-          <div class="pcol pc-d${showU?' two':''}">${f('hd')}${showU?f('hu'):''}${f('he','span')}${f('hp','span')}</div>
+          <div class="pcol pc-d${showU?' two':''}">${f('hd')}${showU?f('hu'):''}${f('he','span')}${f('hp','span')}${f('qa','span')}</div>
         </button>
         ${positionInlineBody(p,F)}</div>`;
     }).join('');
@@ -4359,14 +4429,14 @@ function renderPortfolio(S){
       const short = p.qty < 0, cur = p.cur, F = cardFields(p);
       const tags = [];   // v63: asset type moved to the details line (keeps the name column one tag-free line)
       if(short) tags.push(I18n.p("ui-0188","<span class=\"tag short\">שורט</span>"));
-      if(p.manual) tags.push(I18n.p("ui-0189","<span class=\"tag manual\">מחיר ידני</span>")); else if(p.est) tags.push(I18n.p("ui-0190","<span class=\"tag err\">אין מחיר</span>"));
+      if(p.manual) tags.push(I18n.p("ui-0189","<span class=\"tag manual\">מחיר ידני</span>")); else if(p.est && !Object.hasOwn(HISTORICAL_QUOTE_REFERENCE,p.sym)) tags.push(I18n.p("ui-0190","<span class=\"tag err\">אין מחיר</span>"));
       if(isAllView()) portTagsFor(p.sym).forEach(n=>tags.push(`<span class="ptag">${esc(n)}</span>`));
       shownPrice[p.sym] = sessionLast(p);
       const f = k=>`<b data-f="${k}" class="${F[k][1]}">${F[k][0]}</b>`;
       return `<div class="pcard full-inline${ui.expanded.has(p.sym)?' open':''}" data-sym="${esc(p.sym)}"><button class="full-inline-head" data-ctoggle aria-expanded="${ui.expanded.has(p.sym)}">
         <div class="pgrid">${logoHtml(p.sym)}<div class="pc-n" style="min-width:0"><div class="psym"><span class="ltr">${esc(p.sym)}</span>${tags.join('')}</div><div class="pname" title="${esc(p.asset.name||'')}">${esc(p.asset.name||'')}</div></div>
           <div class="pcol pc-s" data-spark="${esc(p.sym)}">${sparkCell(p)}</div><div class="pcol pc-w"><span data-f="hw" class="${F.hw[1]}">${F.hw[0]}</span></div><div class="pcol pc-v"><span data-f="mvr" class="${F.mvr[1]}">${F.mvr[0]}</span></div><div class="pcol pc-m num" data-mcap>${capT(posCap(p), cur)}</div>
-          <div class="pcol pc-p"><span data-f="hp" class="${F.hp[1]}">${F.hp[0]}</span></div><div class="pcol pc-d${showU?' two':''}">${f('hd')}${showU?f('hu'):''}<span data-f="he" class="${F.he[1]}">${F.he[0]}</span></div></div>
+          <div class="pcol pc-p"><span data-f="hp" class="${F.hp[1]}">${F.hp[0]}</span><span data-f="qa" class="num">${F.qa[0]}</span></div><div class="pcol pc-d${showU?' two':''}">${f('hd')}${showU?f('hu'):''}<span data-f="he" class="${F.he[1]}">${F.he[0]}</span></div></div>
         <div class="pmeta">
           ${TYPE_LABELS[p.asset.type] ? `<span class="tag">${esc(TYPE_LABELS[p.asset.type])}</span>` : ''}
           <span>${short?I18n.p("ui-0191","כמות בשורט"):I18n.p("ui-0192","כמות")}: <b class="num">${fmtQtyP(Math.abs(p.qty))}</b></span>
