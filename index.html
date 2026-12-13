@@ -8583,21 +8583,31 @@ function cockpitReplay(rows, E, existing, plan, fileKey, corrections=new Map()){
   if(E.checked&&(actual.length!==E.positions.size||actual.some(([sym,p])=>{const e=E.positions.get(sym);return !e||p.cur!==e.cur||!exact(p.qty,e.qty,1e-8)||!exact(p.avg*p.qty,e.basis,0.005);}))) return mismatch();
   return {txs,L:final,actual,remove:plan.remove};
 }
-function cockpitSaveTo(book, txs, remove){
-  // Commit only the reviewed book, and preserve the current book/aggregate selection.
-  // Do not run bank save's extra split/fraction inference on an independently reconciled ledger.
+function cockpitCheckDestination(book){
   try{
     const persisted=JSON.parse(localStorage.getItem(PORTS_KEY)||'null');
-    const matching=persisted?.books?.filter(b=>b.id===book.id)||[];
-    const local=ports.books.filter(b=>b.id===book.id);
-    if(matching.length!==1||local.length!==1||matching[0].name!==book.name||local[0].name!==book.name||JSON.stringify(matching[0].txs)!==book.before||JSON.stringify(local[0].txs)!==book.before||(ports.activeId===book.id&&JSON.stringify(state.txs)!==book.before)) return false;
-    const saved=txs.map(t=>({...t}));
-    matching[0].txs=matching[0].txs.filter(t=>!remove.has(t.id)).concat(saved);
+    if(persisted!=null&&!Array.isArray(persisted.books)) return {code:'storage-read'};
+    const matching=persisted?.books.filter(b=>b?.id===book.id)||[], local=ports.books.filter(b=>b.id===book.id);
+    if(matching.length!==1||local.length!==1) return {code:'destination-id'};
+    if(matching[0].name!==book.name||local[0].name!==book.name) return {code:'destination-name'};
+    if(JSON.stringify(matching[0].txs)!==book.before) return {code:'saved-changed'};
+    if(JSON.stringify(local[0].txs)!==book.before||(ports.activeId===book.id&&JSON.stringify(state.txs)!==book.before)) return {code:'view-changed'};
+    return {code:'ready',persisted,savedBook:matching[0],localBook:local[0]};
+  }catch(_){return {code:'storage-read'};}
+}
+function cockpitSaveTo(book, txs, remove){
+  const check=cockpitCheckDestination(book);
+  if(check.code!=='ready')return check.code;
+  const {persisted,savedBook,localBook}=check;
+  try{
+    savedBook.txs=savedBook.txs.filter(t=>!remove.has(t.id)).concat(txs.map(t=>({...t})));
     localStorage.setItem(PORTS_KEY,JSON.stringify(persisted));
-    local[0].txs=matching[0].txs;
+  }catch(err){return err?.name==='QuotaExceededError'?'storage-full':'storage-write';}
+  try{
+    localBook.txs=savedBook.txs;
     if(isAllView()||ports.activeId===book.id) applyActiveToState();
-    return true;
-  }catch(_){return false;}
+  }catch(_){return 'saved-refresh';}
+  return 'saved';
 }
 function cockpitFixUI(box, need, corrections, refresh){
   box.replaceChildren(); if(!need) return;
@@ -8658,7 +8668,8 @@ async function openCockpitPreview(fileName, ledger, wb, X){
   const boundary=E?T('בחרו תיק יעד כדי לבדוק את ההתאמה.', 'Choose a destination to check reconciliation.'):T('אין יתרות להשוואה. פעולות חסרות יעצרו את הייבוא; היתרות יחושבו מהתנועות בלבד.', 'No closing balances supplied. Missing actions stop import; balances are calculated from the entries only.');
   const result=`<div class="set-sec"><label class="f"><span>${T('תיק יעד','Destination portfolio')}</span><select id="cockpitDest"><option value="">${T('בחרו תיק','Choose a portfolio')}</option>${options}</select></label>${books.length?'':`<div class="note">${T('בחרו תיק כדי להוסיף את התנועות.','Choose a portfolio to add transactions.')}</div>`}
     <div class="note">${T('הייבוא מתווסף לתיק שנבחר. עסקאות תואמות דורשות החלטה לפני שמירה.','This file adds to the selected portfolio. Matching trades require a decision before saving.')}</div>
-    <div class="btn-row" style="margin:8px 0"><button type="button" id="cockpitLoad" class="btn btn-primary" disabled>${T('ייבוא','Import')}</button></div>
+    <div class="btn-row" style="margin:8px 0"><button type="button" id="cockpitLoad" class="btn btn-primary" disabled>${T('ייבוא','Import')}</button><button type="button" id="cockpitCheck" class="btn btn-light" disabled>${T('בדיקת תיק יעד','Check destination')}</button></div>
+    <div id="cockpitCheckResult" class="note" role="status"></div>
     <div id="cockpitMatches"></div><div id="cockpitFix"></div><div id="cockpitExcluded"></div>
     <div id="cockpitResult"></div></div>`;
   const counts = new Map();
@@ -8719,7 +8730,20 @@ async function openCockpitPreview(fileName, ledger, wb, X){
     load.disabled=!R||!!R.error||R.pending||!R.txs?.length;load.style.opacity=load.disabled?'.45':'';load.textContent=R?.error?T('הייבוא חסום','Import blocked'):b?T('ייבוא לתיק ','Import into ')+b.name:T('ייבוא','Import');
     $('cockpitResult').innerHTML=!R||R.pending?'':R.error?`<div class="warn red">${esc(R.error)}</div>${R.excludable?`<div class="isec"><bdi>${esc(lineLabel(R.excludable))}</bdi>${corporateWarning(R.excludable)}<div class="note">${esc(R.exclusionReason)} ${omission}</div><button type="button" class="btn btn-light btn-sm" data-cockpit-exclude="${R.excludable}">${T('לא לייבא את השורה הזו ולבדוק שוב','Exclude this row and check again')}</button> <button type="button" class="btn btn-light btn-sm" data-cockpit-bulk>${T('דלגו על כל השורות שניתן לדלג עליהן עד החסימה הבאה','Exclude eligible rows up to the next blocker')}</button></div>`:''}`:`<h4>${E?T('התאמה ליתרות ולהחזקות שסופקו','Matches supplied cash and positions'):T('יתרות והחזקות מחושבות, ללא השוואה','Calculated cash and positions, no comparison')}</h4>${Object.entries(R.L.cash).map(([cur,v])=>`<div class="irow"><bdi>${cur}</bdi><b class="num r">${fmtMoneyRaw(v,cur)}</b></div>`).join('')}${R.txs.length&&negativeCash(R)?`<div class="note" id="cockpitNegativeCash">${negativeNote}</div>`:''}${R.actual.map(([sym,p])=>`<div class="irow"><bdi>${esc(sym)}</bdi><span class="num r">${fmtQtyP(p.qty)} · ${fmtMoneyRaw(p.qty*p.avg,p.cur)}</span></div>`).join('')}`;
   };
-  dest.onchange=()=>{decisions.clear();corrections.clear();excluded.clear();refresh();};
+  const storageMessage=code=>({
+    'ready':T('תיק היעד לא השתנה. הבדיקה לא ניסתה לשמור או לבדוק מקום פנוי.','The destination matches the preview. This check did not write or test available storage.'),
+    'destination-id':T('תיק היעד חסר או מופיע יותר מפעם אחת. לא נשמרו עסקאות.','The destination is missing or appears more than once. No transactions were saved.'),
+    'destination-name':T('שם תיק היעד השתנה. פתחו תצוגה מקדימה חדשה. לא נשמרו עסקאות.','The destination name changed. Reopen the preview. No transactions were saved.'),
+    'saved-changed':T('העסקאות השמורות בתיק השתנו מאז פתיחת התצוגה. לא נשמרו עסקאות.','Saved transactions changed since preview. No transactions were saved.'),
+    'view-changed':T('העסקאות בכרטיסייה זו השתנו מאז פתיחת התצוגה. לא נשמרו עסקאות.','Transactions in this tab changed since preview. No transactions were saved.'),
+    'storage-read':T('הדפדפן לא הצליח לקרוא את התיקים השמורים. לא נשמרו עסקאות.','The browser could not read saved portfolios. No transactions were saved.'),
+    'storage-full':T('אין די מקום באחסון האתר. לא נשמרו עסקאות. אל תמחקו נתוני אתר.','Browser site storage is full. No transactions were saved. Do not clear site data.'),
+    'storage-write':T('הדפדפן לא הצליח לשמור את העסקאות. לא נשמרו עסקאות.','The browser could not save the transactions. No transactions were saved.'),
+    'saved-refresh':T('העסקאות נשמרו, אבל התצוגה לא התרעננה. רעננו ובדקו את ההיסטוריה. אל תייבאו שוב.','Transactions were saved, but the view did not refresh. Reload and check history. Do not import again.')
+  })[code];
+  const checkButton=$('cockpitCheck'),checkResult=$('cockpitCheckResult');
+  checkButton.onclick=()=>{const b=target();if(b)checkResult.textContent=storageMessage(cockpitCheckDestination(b).code);};
+  dest.onchange=()=>{decisions.clear();corrections.clear();excluded.clear();checkResult.textContent='';checkButton.disabled=!target();refresh();};
   $('cockpitResult').onclick=e=>{
     if(e.target.closest('[data-cockpit-bulk]')){
       const staged=new Map(excluded), added=[];
@@ -8746,8 +8770,14 @@ async function openCockpitPreview(fileName, ledger, wb, X){
     const b=target(),R=review(); if(!b||!R||R.error||R.pending||!R.txs?.length) return;
     const caveat=(E?'':T('\nהיתרות חושבו מהתנועות בתיק ובקובץ, ללא השוואה ליתרות סגירה.','\nBalances are calculated from portfolio and workbook activity, not checked against closing balances.'))+(negativeCash(R)?'\n'+negativeNote:'');
     if(!confirm(T('לייבא לתיק ','Import into ')+b.name+'?\n'+R.txs.length+T(' תנועות',' transactions')+(R.remove.size?T('\nעסקאות קיימות שיוחלפו: ','\nExisting trades to replace: ')+R.remove.size:'')+(excluded.size?'\n'+T('שורות שלא ייובאו: ','Rows excluded: ')+[...excluded.keys()].sort((a,b)=>a-b).join(', ')+'\n'+omission+corporateSummary([...excluded.keys()]):'')+caveat)) return;
-    if(!cockpitSaveTo(b,R.txs,R.remove)){toast(T('התיק השתנה או לא ניתן לשמור. לא בוצע ייבוא.','The destination changed or could not be saved. Nothing was imported.'));return;}
-    closeSheet();renderAll();toast(T('הייבוא הושלם לתיק ','Imported into ')+b.name);
+    const status=cockpitSaveTo(b,R.txs,R.remove);
+    if(status!=='saved'){
+      if(status==='saved-refresh'){ closeSheet();toast(storageMessage(status)); }
+      else{checkResult.textContent=storageMessage(status);toast(storageMessage(status));}
+      return;
+    }
+    try{closeSheet();renderAll();}catch(_){toast(storageMessage('saved-refresh'));return;}
+    toast(T('הייבוא הושלם לתיק ','Imported into ')+b.name);
   };
   $('cockpitPrev').onclick = ()=>{ if(page>0){ page--; draw(); } };
   $('cockpitNext').onclick = ()=>{ if(page+1<pages){ page++; draw(); } };
