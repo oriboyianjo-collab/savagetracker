@@ -8296,9 +8296,10 @@ function bankOverlapPlan(incoming,opening){
   const add=[],removed=new Set(),items=[],reserved=new Set();let exact=0;
   if(IMP.mode==='replace')return {add:incoming.slice(),removed,items,pending:0,exact,overwritten:0,kept:0,both:0};
   const decisions=IMP.reviewDecisions||(IMP.reviewDecisions={});
-  const exactMatched=new Set(incoming.flatMap(t=>IMP.txs.filter(o=>t.ikey&&o.ikey===t.ikey&&bankReviewFingerprint(o)===bankReviewFingerprint(t))));
+  const sameKey=(t,o)=>t.ikey&&(o.ikey===t.ikey||(t.legacyIkey&&o.ikey===t.legacyIkey));
+  const exactMatched=new Set(incoming.flatMap(t=>IMP.txs.filter(o=>sameKey(t,o)&&bankReviewFingerprint(o)===bankReviewFingerprint(t))));
   incoming.forEach(t=>{
-    const same=IMP.txs.find(o=>t.ikey && o.ikey===t.ikey && bankReviewFingerprint(o)===bankReviewFingerprint(t));
+    const same=IMP.txs.find(o=>sameKey(t,o) && bankReviewFingerprint(o)===bankReviewFingerprint(t));
     if(same){exact++;return;}
     if(t===opening && IMP.txs.some(o=>o.src==='bank'))return;
     const candidates=IMP.txs.filter(o=>!exactMatched.has(o)&&bankOverlapCandidate(t,o));
@@ -8445,7 +8446,7 @@ function parseCockpitSheet(aoa, rowOffset=0, aoaText=null){
       return c===symbolCol && typeof v==='string' && v.trim()==='' ? null : v??null;
     })}))
       .filter(r=>r.values.some(v=>v!==null && String(v).trim()!==''));
-    return {rows};
+    return {rows,hasIdCol:idCol>=0};
   }
   return null;
 }
@@ -8525,7 +8526,7 @@ function cockpitBankData(ledger, aud){
   const auditNet=aud.find(r=>String(r[0]??'').trim().toLowerCase()==='net amount of the exported rows')?.[1];
   const auditCount=aud.find(r=>String(r[0]??'').trim().toLowerCase()==='exported (transactions sheet)')?.[1];
   for(const p of opening) if(p.sym&&!known.has(p.sym))add(p.sym,{name:'',cur:currencies[0]||'USD'});
-  return {rows,opening,secs:[...known.values()],first:rows[0]?.date,last:rows.at(-1)?.date,currencies,auditNet,auditCount};
+  return {rows,ledgerCol:!!ledger.hasIdCol,opening,secs:[...known.values()],first:rows[0]?.date,last:rows.at(-1)?.date,currencies,auditNet,auditCount};
 }
 async function openCockpitBank(file,ledger,wb,X){
   const aud=wb.SheetNames.find(n=>n.toLowerCase()==='audit');
@@ -8571,7 +8572,7 @@ function cockpitOpeningMinimums(P,mapped){
       }
     }else if(act==='spin-off'&&Number.isFinite(qty)&&qty>0&&r.net===0)pos(sym).qty+=qty;
     else if(COCKPIT_SHARE_ACTIONS.has(act)&&r.net===0){
-      const parsed=cockpitAction(act,r.name),from=mapped(parsed?.from||symbol),to=mapped(parsed?.to||symbol);
+      const parsed=cockpitAction(act,r.name),splitRow=act==='stock split'||act==='reverse split',from=splitRow?mapped(symbol):mapped(parsed?.from||symbol),to=splitRow?mapped(symbol):mapped(parsed?.to||symbol);
       const {ratio}=cockpitShareTerms(r,parsed,0);
       if(ratio)move(from,to,ratio);
       else for(const i of pos(from).seeds.keys())ambiguous.add(i);
@@ -8598,10 +8599,20 @@ const cockpitAltNumber=v=>{
 };
 function cockpitBankBuild(){
   const {P}=IMP, T=bankReviewText, tol=.001, txs=[], L=newLedger(), counts={}, warnings=[], net={}, openings={}, ids=new Set(), aliases=new Map(), covered=new Set(), actionNotes=new Set();
-  const invalidRows=[], shortageRows=[], mismatches=[], rowByKey=new Map(), netExcluded=[], netParsed=[], netDisplay=[];
+  const invalidRows=[], shortageRows=[], mismatches=[], rowByKey=new Map(), netExcluded=[], netParsed=[], netDisplay=[], notes=[], manualListed=[], manualNet={};
   const n=x=>typeof x==='number'&&Number.isFinite(x), input=x=>x==null||String(x).trim()===''?null:Number(x);
   const validDate=d=>!!d&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d;
   const mapped=s=>IMP.map['cockpit|'+s]?.sym||s,curKey=(date,sym)=>JSON.stringify([P.currencies[0],date,sym]);
+  // Hand-edited rows have no Ledger ID. Key them on their content with an occurrence index
+  // among identical rows, so re-importing the same file dedupes them even when sheet lines
+  // shifted between edits. Manual-row rules apply only to files that have a Ledger ID column
+  // at all: an export with no such column keeps the previous audit behaviour.
+  const ledgerIds=!!P.ledgerCol;
+  const manualSeen=new Map(), manualKey=r=>{
+    const base=[r.date,r.act,r.symbol,r.qty,r.net].map(v=>v==null?'':String(v)).join('|');
+    const occ=manualSeen.get(base)||0;manualSeen.set(base,occ+1);
+    return 'manual|'+base+'|'+occ;
+  };
   const blank=r=>({id:'cockpit-n-'+r.key,date:r.date,ts:r.ts,currency:r.cur,src:'cockpit',ikey:'cockpit-n|'+r.key});
   const add=(t,row)=>{if(row)rowByKey.set(t.ikey,row);txs.push(t);applyTx(L,t);};
   const bad=(row,why)=>warnings.push({row,why});
@@ -8636,16 +8647,22 @@ function cockpitBankBuild(){
       const why=T('תאריך, מטבע, סכום נטו או סימול לא תקינים.','Invalid date, currency, net amount or ticker.');
       fail(line,source,why,[date,cur,cash,symbol]);netExcluded.push({row:line,symbol:source||null,net:n(cash)?cash:null,text:r.netText,why});continue;}
     prior=date;net[cur]=(net[cur]||0)+cash;
+    if(!r.id&&ledgerIds){manualNet[cur]=(manualNet[cur]||0)+cash;manualListed.push({row:line,symbol:source||null,net:cash});}
     if(typeof r.netRaw==='number'&&cash!==r.netRaw)netParsed.push({row:line,symbol:source||null,net:cash,rawNet:r.netRaw});
     const altNet=cockpitAltNumber(r.netText);
     if(altNet!=null&&Math.abs(altNet-cash)>.005)netDisplay.push({row:line,symbol:source||null,net:cash,text:r.netText});
     if(symbol!==source||(typeof r.symRaw==='string'&&r.symRaw!==source))netParsed.push({row:line,symbol,rawSymbol:typeof r.symRaw==='string'?r.symRaw:source});
-    const key=r.id?'ledger|'+r.id:'file|'+IMP.fileKey+'|'+line;
+    const key=r.id?'ledger|'+r.id:manualKey(r);
     if(ids.has(key)){fail(line,source,T('מזהה תנועה כפול.','Duplicate ledger ID.'));continue;}ids.add(key);
-    const t={...blank({key,date,ts:line*2,cur}),cockpitAction:act,cockpitSymbol:source||null};
+    // Rows saved by earlier versions used file|fileKey|line; lookup-only, so a same-file re-import still dedupes.
+    const t={...blank({key,date,ts:line*2,cur}),cockpitAction:act,cockpitSymbol:source||null,...(r.id?{}:{legacyIkey:'cockpit-n|file|'+IMP.fileKey+'|'+line})};
     const post=tx=>add(tx,line);
     const note=why=>{if(why)bad(line,why);if((symbol||old)&&(COCKPIT_SHARE_ACTIONS.has(act)||act==='spin-off'||parsed?.kind==='basis'))actionNotes.add(symbol||old);post({...t,type:'cockpitNote',...(symbol?{symbol}:{}),note:name?act+' · '+name:act});};
-    const parsed=cockpitAction(act,name), old=mapped(parsed?.from||source), before=L.pos[old];
+    const parsed=cockpitAction(act,name);
+    // Splits and reverse splits always act on the row's Symbol column; the description only
+    // supplies the ratio and quantities. Other share actions keep the description's from/to.
+    const splitRow=act==='stock split'||act==='reverse split';
+    const old=splitRow?symbol:mapped(parsed?.from||source), before=L.pos[old];
     const noAction=T('פעולת מניות נשמרה כהערה: אין החזקה מתאימה או שחסרים פרטי יחס.','Share action recorded as a note: no matching holding or insufficient ratio details.');
     if(cockpitTrade(act)){
       const buy=act.startsWith('buy'),fee0=fee??0,q=Math.abs(qty);
@@ -8669,7 +8686,8 @@ function cockpitBankBuild(){
       post({...t,type:buy?'buy':'sell',symbol,qty:fillQty,price:Math.abs(px-price)<1e-10?price:px,fee:fee0});
     }else if(COCKPIT_SHARE_ACTIONS.has(act)){
       if(cash!==0){fail(line,source,T('פעולת מניות עם סכום מזומן לא צפוי.','Share action has unexpected cash.'),[cash]);continue;}
-      const to=mapped(parsed?.to||source);
+      const to=splitRow?symbol:mapped(parsed?.to||source);
+      if(splitRow&&source){const named=[...new Set([parsed?.from,parsed?.to].filter(s=>s&&s!==source))];if(named.length)bad(line,T(`תיאור הפעולה מציין ${named.join(', ')}; הפעולה הוחלה על סימול השורה ${source}.`,`The action description names ${named.join(', ')}; the action was applied to the row's ticker ${source}.`));}
       if(!before||before.qty<=0||!to){note(noAction);continue;}
       const dest=L.pos[to];
       if(!cockpitSymbolOK(to)||before.cur!==cur||(dest?.qty&&dest.cur!==cur)){
@@ -8698,11 +8716,28 @@ function cockpitBankBuild(){
     const expected=v+(openings[cur]||0), actual=L.cash[cur]||0;
     if(Math.abs(actual-v-(openings[cur]||0))>.005)mismatches.push({kind:'cash',symbol:cur,why:T('מזומן צפוי מול מזומן ששוחזר.','Expected cash versus replayed cash.'),values:[expected,actual]});
   }
-  if(n(P.auditCount)&&P.auditCount!==P.rows.length)mismatches.push({kind:'count',why:T('מספר שורות בביקורת מול מספר שורות בקובץ.','Audit row count versus file row count.'),values:[P.auditCount,P.rows.length]});
+  if(n(P.auditCount)){
+    const idCount=P.rows.reduce((a,r)=>a+(r.id?1:0),0);
+    if(ledgerIds&&idCount<P.rows.length){
+      // Hand-edited file: the audit sheet still counts the original export. Fewer ledger-ID
+      // rows than the audit means original rows were removed - a note, not a block. More
+      // ledger-ID rows than the audit stays a blocking mismatch.
+      if(P.auditCount>idCount)notes.push({kind:'auditCount',count:P.auditCount-idCount});
+      else if(P.auditCount<idCount)mismatches.push({kind:'count',why:T('מספר שורות בביקורת מול מספר שורות בקובץ.','Audit row count versus file row count.'),values:[P.auditCount,idCount]});
+    }else if(P.auditCount!==P.rows.length)mismatches.push({kind:'count',why:T('מספר שורות בביקורת מול מספר שורות בקובץ.','Audit row count versus file row count.'),values:[P.auditCount,P.rows.length]});
+  }
   const cur=P.currencies[0];
-  if(n(P.auditNet)&&P.currencies.length===1&&Math.abs((net[cur]||0)-P.auditNet)>.005)mismatches.push({kind:'auditNet',symbol:cur,why:T('סכום נטו בביקורת מול סכום נטו בקובץ.','Audit net versus file net.'),values:[P.auditNet,net[cur]||0]});
+  if(n(P.auditNet)&&P.currencies.length===1){
+    const fileNet=net[cur]||0, gap=fileNet-P.auditNet;
+    // A gap fully explained by hand-added rows (absent from the audit sheet) is a note, not a
+    // block. Any other gap stays a blocking mismatch.
+    if(Math.abs(gap)>.005){
+      if(manualListed.length&&Math.abs(gap-(manualNet[cur]||0))<=.005)notes.push({kind:'auditNetManual',rows:manualListed});
+      else mismatches.push({kind:'auditNet',symbol:cur,why:T('סכום נטו בביקורת מול סכום נטו בקובץ.','Audit net versus file net.'),values:[P.auditNet,fileNet]});
+    }
+  }
   const openingMinimums=cockpitOpeningMinimums(P,mapped);
-  return {txs,opening:null,counts,needRows:[],unknown:[],skipped:[],net,openings,L,invalid:invalidRows.length,missing,shortages:shortageRows.length,warnings,mismatch:!!mismatches.length,aliases,actionNotes,invalidRows,shortageRows,mismatches,rowByKey,openingMinimums,netDiag:{excluded:netExcluded,parsed:netParsed,display:netDisplay}};
+  return {txs,opening:null,counts,needRows:[],unknown:[],skipped:[],net,openings,L,invalid:invalidRows.length,missing,shortages:shortageRows.length,warnings,mismatch:!!mismatches.length,aliases,actionNotes,invalidRows,shortageRows,mismatches,rowByKey,openingMinimums,notes,netDiag:{excluded:netExcluded,parsed:netParsed,display:netDisplay}};
 }
 function cockpitBankErrors(R){
   const T=bankReviewText, B=R.B, q=cockpitNumber, rows=[...B.invalidRows,...B.mismatches];
@@ -8759,7 +8794,12 @@ function cockpitBankRefresh(){
     R.review.pending?T('יש להכריע בחפיפות לפני השמירה.','Review overlaps before saving.'):'';
   const label=x=>[x.row?T('שורת גיליון ','Sheet row ')+x.row:x.where,x.symbol].filter(Boolean).map(v=>`<bdi>${esc(v)}</bdi>`).join(' · ');
   const detail=errors&&failures.length?`<ul class="note" data-cockpit-errors>${failures.map(x=>{const head=label(x);return `<li>${head?head+' · ':''}${esc(x.why)}${x.values?.some(v=>v!=null)?' <bdi dir="ltr">'+esc(x.values.map(v=>v==null?'—':cockpitNumber(v)).join(' / '))+'</bdi>':''}</li>`;}).join('')}</ul>`:'';
-  $('bankUnk').innerHTML=(reason?`<div class="warn${errors?' red':''}">${esc(reason)}</div>`:'')+detail+cockpitNetDiagHtml(B)+(errors&&B.missing?`<div class="note">${T('יש להשלים את יתרות הפתיחה.','Complete the opening balances.')}</div>`:'')+(W.length?`<details class="isec"><summary>${T('הערות ייבוא','Import notes')} (${W.length})</summary>${W.map(x=>`<div class="note">${T('שורה','Row')} ${x.row}: ${esc(x.why)}</div>`).join('')}</details>`:'');
+  const notesHtml=(B.notes||[]).map(nt=>{
+    if(nt.kind==='auditNetManual'){const m=nt.rows.length;return `<div class="warn" data-cockpit-note="manual-net">${esc(m===1?T('שורה אחת נוספה ידנית (בלי מזהה עסקה) ואינה בדף הביקורת','1 row was added manually (no ledger ID) and is not on the audit sheet'):T(`${m} שורות נוספו ידנית (בלי מזהה עסקה) ואינן בדף הביקורת`,`${m} rows were added manually (no ledger ID) and are not on the audit sheet`))}: ${nt.rows.map(x=>`${T('שורת גיליון','Sheet row')} ${x.row} · <bdi>${esc(x.symbol||T('מזומן','Cash'))}</bdi> · <bdi dir="ltr">${cockpitNumber(x.net)}</bdi>`).join(' ; ')}</div>`;}
+    if(nt.kind==='auditCount')return `<div class="warn" data-cockpit-note="audit-count">${esc(nt.count===1?T('שורה אחת מהייצוא המקורי חסרה בקובץ','1 row from the original export is missing from the file'):T(`${nt.count} שורות מהייצוא המקורי חסרות בקובץ`,`${nt.count} rows from the original export are missing from the file`))}</div>`;
+    return '';
+  }).join('');
+  $('bankUnk').innerHTML=(reason?`<div class="warn${errors?' red':''}">${esc(reason)}</div>`:'')+detail+notesHtml+cockpitNetDiagHtml(B)+(errors&&B.missing?`<div class="note">${T('יש להשלים את יתרות הפתיחה.','Complete the opening balances.')}</div>`:'')+(W.length?`<details class="isec"><summary>${T('הערות ייבוא','Import notes')} (${W.length})</summary>${W.map(x=>`<div class="note">${T('שורה','Row')} ${x.row}: ${esc(x.why)}</div>`).join('')}</details>`:'');
   if($('bankMode'))$('bankMode').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===IMP.mode));
   $('bankModeNote').textContent=(IMP.mode==='replace'?T('תנועות לבניית התיק: ','Transactions to build portfolio: '):T('תנועות חדשות: ','New transactions: '))+R.add.length;
   const go=$('bankGo');IMP.blocked=!!reason;go.disabled=!!reason||!R.add.length;go.textContent=T('✓ ייבוא','✓ Import');
