@@ -732,13 +732,7 @@ html.ext-sess .pcard .pc-d .xl,html.ext-sess .wr .pc-d .xl{min-height:13px}
 .wgrid:not(.egrid) .pc-s .spark line,.idx .spark line{vector-effect:non-scaling-stroke;stroke-width:1;opacity:.55}
 .idx .spark{width:56px;height:30px;align-self:center;justify-self:end;overflow:visible}
 @media (max-width:370px){.idx .spark{width:48px}}
-/* Portfolio-only dated fallback; keep the existing chart column and tile dimensions. */
-.idx .portfolio-past-chart,.pgrid .portfolio-past-chart{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;line-height:1}
-.idx .portfolio-past-chart{grid-column:2;grid-row:1/3;justify-self:end}
-.pgrid .portfolio-past-chart{width:100%}
-.idx .portfolio-past-chart .spark,.pgrid .portfolio-past-chart .spark{height:16px;transform:none;max-width:48px}
-.portfolio-past-chart time{font-size:10px;font-weight:600;color:var(--muted);white-space:nowrap;direction:ltr}
-.idx .portfolio-past-chart .spark path,.pgrid .portfolio-past-chart .spark path{stroke:var(--muted)}
+.spark.spark-past path{stroke:var(--muted)}
 /* watchlist: the sparkline sits at the horizontal CENTRE of the row (same x, y, size in every row) between the name block and the pill block;
    the name block is capped so it ends before the sparkline (it truncates, the sparkline never moves) */
 .wr.wgrid:not(.egrid){position:relative;grid-template-columns:38px calc(50% - 86px) 1fr 76px;grid-template-areas:"lg nm . d" "lg cp . d";column-gap:8px}
@@ -5018,9 +5012,7 @@ function portPastSeries(entry, date){
 function portPastChart(e, w, h){
   if(!e) return '';
   const label = I18n.language==='en' ? 'Previous trading session' : 'יום המסחר הקודם';
-  const date = new Date(e.d+'T12:00:00Z');
-  const short = new Intl.DateTimeFormat(I18n.locale,{day:'numeric',month:'numeric',timeZone:'UTC'}).format(date);
-  return `<span class="portfolio-past-chart" title="${label}: ${e.d}" aria-label="${label}: ${e.d}" role="img">${sparkSvg(e.pts,null,true,w,h,true)}<time datetime="${e.d}">${esc(short)}</time></span>`;
+  return sparkSvg(e.pts,null,true,w,h,true).replace('class="spark"','class="spark spark-past"').replace('aria-hidden="true"',`role="img" aria-label="${label}"`);
 }
 function idxCashSpark(x,q){ return (x.k==='spx'&&q.sym==='.SPX'||x.k==='ndx'&&q.sym==='.NDX')&&!q.fut&&!q.etf; }
 async function idxSpark(){
