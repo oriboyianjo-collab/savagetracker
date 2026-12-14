@@ -8431,14 +8431,16 @@ function bankFinal(){
 // Cockpit ledger recognition is intentionally separate from the bank replay.
 // The transaction export is not a holdings snapshot or a complete corporate-action ledger.
 const COCKPIT_HEADERS = ['Date','Transaction type','Symbol','Description','Quantity','Execution price','Fees','Net amount','Currency'];
-function parseCockpitSheet(aoa, rowOffset=0){
+function parseCockpitSheet(aoa, rowOffset=0, aoaText=null){
   const key = v => String(v??'').trim().replace(/\s+/g,' ').toLowerCase();
   for(let i=0;i<Math.min(aoa.length,20);i++){
     const row = (aoa[i]||[]).map(key), cols = COCKPIT_HEADERS.map(h=>row.indexOf(key(h)));
     if(cols.some(c=>c<0) || COCKPIT_HEADERS.some(h=>row.indexOf(key(h))!==row.lastIndexOf(key(h)))) continue;
     const symbolCol = cols[2];
     const idCol=row.indexOf('ledger id');
-    const rows = aoa.slice(i+1).map((r,j)=>({line:rowOffset+i+j+2,id:idCol>=0?String(r[idCol]??'').trim():'',values:cols.map(c=>{
+    // symRaw / netText keep the untouched cell (and its formatted text) so the
+    // audit-net diagnostic can prove how each row was read.
+    const rows = aoa.slice(i+1).map((r,j)=>({line:rowOffset+i+j+2,id:idCol>=0?String(r[idCol]??'').trim():'',symRaw:r[symbolCol]??null,netRaw:r[cols[7]]??null,netText:aoaText?(aoaText[i+1+j]||[])[cols[7]]??null:null,values:cols.map(c=>{
       const v = r[c];
       return c===symbolCol && typeof v==='string' && v.trim()==='' ? null : v??null;
     })}))
@@ -8508,10 +8510,10 @@ const cockpitIdLike=s=>/^\d{9}$|^\d[0-9A-Z]{7}\d$/.test(s);
 const cockpitTrade=a=>/^(?:buy(?: \(dividend reinvestment\))?|sell(?: \(cash in lieu\))?)$/.test(a);
 const cockpitName=s=>String(s??'').split(/\s+[—–]\s+/)[0].toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim();
 function cockpitBankData(ledger, aud){
-  const opening=cockpitOpeningAudit(aud), rows=ledger.rows.map(({line,values:v,id})=>{
+  const opening=cockpitOpeningAudit(aud), rows=ledger.rows.map(({line,values:v,id,symRaw,netRaw,netText})=>{
     const [rawDate,rawAct,rawSym,desc,qty,price,fee,net,currency]=v;
     const symbol=String(rawSym??'').trim().toUpperCase(), name=String(desc??'').trim();
-    return {line,id,date:bankDate(rawDate),act:String(rawAct??'').trim().toLowerCase(),symbol,name,qty,price,fee,net,cur:String(currency??'').trim().toUpperCase()};
+    return {line,id,date:bankDate(rawDate),act:String(rawAct??'').trim().toLowerCase(),symbol,name,qty,price,fee,net,cur:String(currency??'').trim().toUpperCase(),symRaw:symRaw??null,netRaw:netRaw??null,netText:netText??null};
   });
   const known=new Map(), add=(sym,r)=>{if(sym&&cockpitSymbolOK(sym)&&(!known.has(sym)||known.get(sym).name===sym&&r.name))known.set(sym,{symbol:sym,key:'cockpit|'+sym,num:cockpitIdLike(sym)?sym:'',name:r.name||sym,cur:r.cur,n:known.get(sym)?.n||0});};
   for(const r of rows){
@@ -8580,9 +8582,23 @@ function cockpitOpeningMinimums(P,mapped){
 }
 const cockpitNumberFormat=new Intl.NumberFormat('en-US',{useGrouping:false,maximumFractionDigits:9});
 const cockpitNumber=v=>Number.isFinite(v)?cockpitNumberFormat.format(v):String(v??'');
+// Independent second read of a formatted cell: our own parse of the display text, not the
+// spreadsheet reader's number parse. Strips grouping/currency marks, understands parentheses
+// and leading-minus negatives, and scales percent formats back. Decimal-comma text cannot be
+// told from grouping without the format string, so it is flagged as a disagreement instead of
+// being silently accepted. Diagnostic only; the stored value stays authoritative.
+const cockpitAltNumber=v=>{
+  if(typeof v==='number')return Number.isFinite(v)?v:null;
+  const t=String(v??'').trim();if(!t)return null;
+  const digits=t.replace(/[^0-9.]/g,'');if(!digits)return null;
+  const x=Number(digits);
+  if(!Number.isFinite(x)||!/\d/.test(digits)||/\..*\./.test(digits))return null;
+  const val=(/^\(.*\)$/.test(t)||t.startsWith('-')?-x:x);
+  return t.includes('%')?val/100:val;
+};
 function cockpitBankBuild(){
   const {P}=IMP, T=bankReviewText, tol=.001, txs=[], L=newLedger(), counts={}, warnings=[], net={}, openings={}, ids=new Set(), aliases=new Map(), covered=new Set(), actionNotes=new Set();
-  const invalidRows=[], shortageRows=[], mismatches=[], rowByKey=new Map();
+  const invalidRows=[], shortageRows=[], mismatches=[], rowByKey=new Map(), netExcluded=[], netParsed=[], netDisplay=[];
   const n=x=>typeof x==='number'&&Number.isFinite(x), input=x=>x==null||String(x).trim()===''?null:Number(x);
   const validDate=d=>!!d&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d;
   const mapped=s=>IMP.map['cockpit|'+s]?.sym||s,curKey=(date,sym)=>JSON.stringify([P.currencies[0],date,sym]);
@@ -8616,8 +8632,14 @@ function cockpitBankBuild(){
   const remember=(key,symbol)=>{if(key===null)return;const group=names.get(key)||new Set();group.add(symbol);names.set(key,group);};
   for(const r of P.rows){
     const {line,date,act,name,qty,price,fee,cur}=r, source=r.symbol, symbol=mapped(source), cash=r.net;
-    if(!validDate(date)||date<prior||!['USD','ILS'].includes(cur)||!n(cash)||(source&&(!cockpitSymbolOK(source)||!cockpitSymbolOK(symbol)))){fail(line,source,T('תאריך, מטבע, סכום נטו או סימול לא תקינים.','Invalid date, currency, net amount or ticker.'),[date,cur,cash,symbol]);continue;}
+    if(!validDate(date)||date<prior||!['USD','ILS'].includes(cur)||!n(cash)||(source&&(!cockpitSymbolOK(source)||!cockpitSymbolOK(symbol)))){
+      const why=T('תאריך, מטבע, סכום נטו או סימול לא תקינים.','Invalid date, currency, net amount or ticker.');
+      fail(line,source,why,[date,cur,cash,symbol]);netExcluded.push({row:line,symbol:source||null,net:n(cash)?cash:null,text:r.netText,why});continue;}
     prior=date;net[cur]=(net[cur]||0)+cash;
+    if(typeof r.netRaw==='number'&&cash!==r.netRaw)netParsed.push({row:line,symbol:source||null,net:cash,rawNet:r.netRaw});
+    const altNet=cockpitAltNumber(r.netText);
+    if(altNet!=null&&Math.abs(altNet-cash)>.005)netDisplay.push({row:line,symbol:source||null,net:cash,text:r.netText});
+    if(symbol!==source||(typeof r.symRaw==='string'&&r.symRaw!==source))netParsed.push({row:line,symbol,rawSymbol:typeof r.symRaw==='string'?r.symRaw:source});
     const key=r.id?'ledger|'+r.id:'file|'+IMP.fileKey+'|'+line;
     if(ids.has(key)){fail(line,source,T('מזהה תנועה כפול.','Duplicate ledger ID.'));continue;}ids.add(key);
     const t={...blank({key,date,ts:line*2,cur}),cockpitAction:act,cockpitSymbol:source||null};
@@ -8643,6 +8665,7 @@ function cockpitBankBuild(){
       if(fillQty<=0||(!buy&&cash+fee0<0)||(buy&&-cash-fee0<0)){fail(line,source,T('כמות או סימן מזומן לא תקינים (כמות, נטו, עמלה).','Invalid trade quantity or cash sign (quantity, net, fee).'),[qty,cash,fee0]);continue;}
       // Keep the booked cash exact even when the price representation was rounded.
       const px=(buy?-cash-fee0:cash+fee0)/fillQty;
+      if(Math.abs(qty)-fillQty>1e-9)netParsed.push({row:line,symbol,rawQty:Math.abs(qty),usedQty:fillQty});
       post({...t,type:buy?'buy':'sell',symbol,qty:fillQty,price:Math.abs(px-price)<1e-10?price:px,fee:fee0});
     }else if(COCKPIT_SHARE_ACTIONS.has(act)){
       if(cash!==0){fail(line,source,T('פעולת מניות עם סכום מזומן לא צפוי.','Share action has unexpected cash.'),[cash]);continue;}
@@ -8673,13 +8696,13 @@ function cockpitBankBuild(){
   }
   for(const [cur,v] of Object.entries(net)){
     const expected=v+(openings[cur]||0), actual=L.cash[cur]||0;
-    if(Math.abs(actual-v-(openings[cur]||0))>.005)mismatches.push({symbol:cur,why:T('מזומן צפוי מול מזומן ששוחזר.','Expected cash versus replayed cash.'),values:[expected,actual]});
+    if(Math.abs(actual-v-(openings[cur]||0))>.005)mismatches.push({kind:'cash',symbol:cur,why:T('מזומן צפוי מול מזומן ששוחזר.','Expected cash versus replayed cash.'),values:[expected,actual]});
   }
-  if(n(P.auditCount)&&P.auditCount!==P.rows.length)mismatches.push({why:T('מספר שורות בביקורת מול מספר שורות בקובץ.','Audit row count versus file row count.'),values:[P.auditCount,P.rows.length]});
+  if(n(P.auditCount)&&P.auditCount!==P.rows.length)mismatches.push({kind:'count',why:T('מספר שורות בביקורת מול מספר שורות בקובץ.','Audit row count versus file row count.'),values:[P.auditCount,P.rows.length]});
   const cur=P.currencies[0];
-  if(n(P.auditNet)&&P.currencies.length===1&&Math.abs((net[cur]||0)-P.auditNet)>.005)mismatches.push({symbol:cur,why:T('סכום נטו בביקורת מול סכום נטו בקובץ.','Audit net versus file net.'),values:[P.auditNet,net[cur]||0]});
+  if(n(P.auditNet)&&P.currencies.length===1&&Math.abs((net[cur]||0)-P.auditNet)>.005)mismatches.push({kind:'auditNet',symbol:cur,why:T('סכום נטו בביקורת מול סכום נטו בקובץ.','Audit net versus file net.'),values:[P.auditNet,net[cur]||0]});
   const openingMinimums=cockpitOpeningMinimums(P,mapped);
-  return {txs,opening:null,counts,needRows:[],unknown:[],skipped:[],net,openings,L,invalid:invalidRows.length,missing,shortages:shortageRows.length,warnings,mismatch:!!mismatches.length,aliases,actionNotes,invalidRows,shortageRows,mismatches,rowByKey,openingMinimums};
+  return {txs,opening:null,counts,needRows:[],unknown:[],skipped:[],net,openings,L,invalid:invalidRows.length,missing,shortages:shortageRows.length,warnings,mismatch:!!mismatches.length,aliases,actionNotes,invalidRows,shortageRows,mismatches,rowByKey,openingMinimums,netDiag:{excluded:netExcluded,parsed:netParsed,display:netDisplay}};
 }
 function cockpitBankErrors(R){
   const T=bankReviewText, B=R.B, q=cockpitNumber, rows=[...B.invalidRows,...B.mismatches];
@@ -8694,6 +8717,21 @@ function cockpitBankErrors(R){
     rows.push({symbol:sym,why:T('הכמות הסופית בחסר (לפני הייבוא, אחרי הייבוא).','Final holding would be short (before import, after import).'),values:[before,after]});
   }
   return rows;
+}
+// Explains an audit-net gap row by row: what was left out of the sum, and rows whose
+// stored cell or ticker needed a second look. Read-only evidence; the block stays.
+function cockpitNetDiagHtml(B){
+  const T=bankReviewText, q=cockpitNumber, miss=B.mismatches.find(m=>m.kind==='auditNet');
+  if(!miss)return '';
+  const rows=IMP.P.rows.length, excluded=B.netDiag?.excluded||[], parsed=B.netDiag?.parsed||[], display=B.netDiag?.display||[];
+  const sum=miss.values[1]??0, audit=miss.values[0]??0, gap=sum-audit, cap=15;
+  const head=`<div class="note">${T('שורות שנסכמו','Rows summed')}: ${rows-excluded.length} · ${T('שורות שהושמטו מהסכום','Rows excluded from the sum')}: ${excluded.length} · ${T('סכום','Sum')}: <bdi dir="ltr">${q(sum)}</bdi> · ${T('ביקורת','Audit')}: <bdi dir="ltr">${q(audit)}</bdi> · ${T('פער','Gap')}: <bdi dir="ltr">${q(gap)}</bdi></div>`;
+  const more=list=>list.length>cap?`<div class="note">${T('מוצגות ','Showing ')}${cap} ${T('מתוך ','of ')}${list.length}</div>`:'';
+  const excl=excluded.length?`<div class="note"><b>${T('שורות שלא נכללו בסכום:','Rows left out of the sum:')}</b></div>`+excluded.slice(0,cap).map(x=>`<div class="note">${T('שורת גיליון ','Sheet row ')}${x.row} · <bdi>${esc(x.symbol||T('מזומן','Cash'))}</bdi> · ${T('נטו גולמי ','raw net ')}<bdi dir="ltr">${esc(x.net==null?String(x.text??'—'):q(x.net))}</bdi> · ${esc(x.why)}</div>`).join('')+more(excluded):'';
+  const parsedHtml=parsed.length?`<div class="note"><b>${T('שורות שהערך המחושב שלהן שונה מתא המקור:','Rows whose parsed value differs from the stored cell:')}</b></div>`+parsed.slice(0,cap).map(x=>`<div class="note">${T('שורת גיליון ','Sheet row ')}${x.row}${x.rawSymbol!=null?` · <bdi dir="ltr">${esc(String(x.rawSymbol))}</bdi> ${T('נקרא כ','read as')} <bdi>${esc(x.symbol)}</bdi>`:x.usedQty!=null?` · <bdi>${esc(x.symbol)}</bdi> · ${T('הכמות בשימוש','quantity used')} <bdi dir="ltr">${q(x.usedQty)}</bdi> · ${T('התא מציג','cell shows')} <bdi dir="ltr">${q(x.rawQty)}</bdi>`:` · <bdi>${esc(x.symbol||T('מזומן','Cash'))}</bdi> · ${T('הנטו בסכום','net in the sum')} <bdi dir="ltr">${q(x.net)}</bdi> · ${T('תא המקור','stored cell')} <bdi dir="ltr">${q(x.rawNet)}</bdi>`}</div>`).join('')+more(parsed):'';
+  const dispHtml=display.length?`<div class="note"><b>${T('תצוגת התא אינה תואמת את הערך בסכום (לידיעה בלבד):','Cell display does not match the summed value (informational only):')}</b></div>`+display.slice(0,cap).map(x=>`<div class="note">${T('שורת גיליון ','Sheet row ')}${x.row} · <bdi>${esc(x.symbol||T('מזומן','Cash'))}</bdi> · ${T('הנטו בסכום','net in the sum')} <bdi dir="ltr">${q(x.net)}</bdi> · ${T('התא מציג','cell shows')} <bdi dir="ltr">${esc(String(x.text??'—'))}</bdi></div>`).join('')+more(display):'';
+  const clean=!excluded.length&&!parsed.length&&!display.length?`<div class="note">${T('לא נמצאו הבדלים בשדות הנטו, הכמות והסימול שנבדקו מול תאי המקור.','No differences detected in the net, quantity and ticker fields checked against the stored cells.')}</div>`:'';
+  return `<details class="isec" data-cockpit-netdiag><summary>${T('למה הסכומים לא תואמים?','Why the totals differ')}</summary>${head}${excl}${parsedHtml}${dispHtml}${clean}</details>`;
 }
 function cockpitBankRefresh(){
   const T=bankReviewText, P=IMP.P, R=bankFinal(), B=R.B, L=R.L;
@@ -8721,7 +8759,7 @@ function cockpitBankRefresh(){
     R.review.pending?T('יש להכריע בחפיפות לפני השמירה.','Review overlaps before saving.'):'';
   const label=x=>[x.row?T('שורת גיליון ','Sheet row ')+x.row:x.where,x.symbol].filter(Boolean).map(v=>`<bdi>${esc(v)}</bdi>`).join(' · ');
   const detail=errors&&failures.length?`<ul class="note" data-cockpit-errors>${failures.map(x=>{const head=label(x);return `<li>${head?head+' · ':''}${esc(x.why)}${x.values?.some(v=>v!=null)?' <bdi dir="ltr">'+esc(x.values.map(v=>v==null?'—':cockpitNumber(v)).join(' / '))+'</bdi>':''}</li>`;}).join('')}</ul>`:'';
-  $('bankUnk').innerHTML=(reason?`<div class="warn${errors?' red':''}">${esc(reason)}</div>`:'')+detail+(errors&&B.missing?`<div class="note">${T('יש להשלים את יתרות הפתיחה.','Complete the opening balances.')}</div>`:'')+(W.length?`<details class="isec"><summary>${T('הערות ייבוא','Import notes')} (${W.length})</summary>${W.map(x=>`<div class="note">${T('שורה','Row')} ${x.row}: ${esc(x.why)}</div>`).join('')}</details>`:'');
+  $('bankUnk').innerHTML=(reason?`<div class="warn${errors?' red':''}">${esc(reason)}</div>`:'')+detail+cockpitNetDiagHtml(B)+(errors&&B.missing?`<div class="note">${T('יש להשלים את יתרות הפתיחה.','Complete the opening balances.')}</div>`:'')+(W.length?`<details class="isec"><summary>${T('הערות ייבוא','Import notes')} (${W.length})</summary>${W.map(x=>`<div class="note">${T('שורה','Row')} ${x.row}: ${esc(x.why)}</div>`).join('')}</details>`:'');
   if($('bankMode'))$('bankMode').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===IMP.mode));
   $('bankModeNote').textContent=(IMP.mode==='replace'?T('תנועות לבניית התיק: ','Transactions to build portfolio: '):T('תנועות חדשות: ','New transactions: '))+R.add.length;
   const go=$('bankGo');IMP.blocked=!!reason;go.disabled=!!reason||!R.add.length;go.textContent=T('✓ ייבוא','✓ Import');
@@ -8773,7 +8811,7 @@ $('fileBank').addEventListener('change', async e=>{
       for(const n of sheets){
         const sheet = wb.Sheets[n]; if(!sheet['!ref']) continue;
         const offset = X.utils.decode_range(sheet['!ref']).s.r;
-        const cockpit = parseCockpitSheet(X.utils.sheet_to_json(sheet, {header:1, raw:true, defval:null, blankrows:true}), offset);
+        const cockpit = parseCockpitSheet(X.utils.sheet_to_json(sheet, {header:1, raw:true, defval:null, blankrows:true}), offset, X.utils.sheet_to_json(sheet, {header:1, raw:false, defval:null, blankrows:true}));
         if(!cockpit) continue;
         if(!cockpit.rows.length)continue;
         return await openCockpitBank(file.name, cockpit, wb, X);
