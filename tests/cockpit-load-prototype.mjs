@@ -56,13 +56,16 @@ try {
   const open=async(name,file)=>{await load(name,file);await go.waitFor();};
   await select('demo-b');
   const before=await snapshot();
-  for(const [name,file] of [
-    ['unknown action',book([...rows.slice(0,2),[d,'Unknown action','DEMOZZ','Synthetic',null,null,null,0,'USD']])],
-    ['cash mismatch',wb([['Transactions',[heading,...rows]],['Audit',[['Net amount of the exported rows',9999]]]])],
-    ['row count mismatch',wb([['Transactions',[heading,...rows]],['Audit',[['Exported (Transactions sheet)',999]]]])],
-    ['oversale',book([[d,'Sell','DEMOZZ',null,-1,20,0,20,'USD']])]
+  for(const [name,file,diagnostic] of [
+    ['unknown action',book([...rows.slice(0,2),[d,'Unknown action','DEMOZZ','Synthetic',null,null,null,0,'USD']]),/(?:Sheet row |שורת גיליון )4.*DEMOZZ.*(?:Unknown action|פעולה או סימן)/i],
+    ['cash mismatch',wb([['Transactions',[heading,...rows]],['Audit',[['Net amount of the exported rows',9999]]]]),/USD.*9999 \/ 793/],
+    ['row count mismatch',wb([['Transactions',[heading,...rows]],['Audit',[['Exported (Transactions sheet)',999]]]]),/999 \/ 4/],
+    ['oversale',book([[d,'Sell','DEMOZZ',null,-1,20,0,20,'USD']]),/(?:Sheet row |שורת גיליון )2.*DEMOZZ.*1.*0/],
+    ['split collision',book([...rows.slice(0,3),rows[2]]),/(?:Sheet row |שורת גיליון )5.*DEMOZZ.*1\.5.*4.*1\.5/]
   ]){
-    await open('Cockpit-demo.xlsx',file);assert.ok(!(await go.isEnabled()),name);assert.equal(await snapshot(),before);await close();
+    await open('Cockpit-demo.xlsx',file);assert.ok(!(await go.isEnabled()),name);
+    assert.match(await page.locator('[data-cockpit-errors]').innerText(),diagnostic,name);
+    assert.equal(await snapshot(),before);await close();
   }
   await select('demo-a');
   const good=book(rows);await open('Cockpit-demo.xlsx',good);

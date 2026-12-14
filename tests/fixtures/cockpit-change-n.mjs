@@ -29,3 +29,27 @@ export function workbook(X,{blankNames=false}={}){
   const w=X.utils.book_new();for(const [n,a] of [['Transactions',table],['Audit',audit],['About',[['Export','Transactions export 2.0.0']]]])X.utils.book_append_sheet(w,X.utils.aoa_to_sheet(a),n);
   return Buffer.from(X.write(w,{bookType:'xlsx',type:'array'}));
 }
+
+// Deliberately made-up symbols, dates and quantities. Includes a physical blank row.
+export function splitWorkbook(X,{invalid=false}={}){
+  const header=['Date','Transaction type','Symbol','Description','Quantity','Execution price','Fees','Net amount','Currency','Ledger ID'];
+  let id=0;
+  const row=(day,type,symbol,description,qty,px=null,net=0)=>[`2031-02-${day}`,type,symbol,description,qty,px,0,net,'USD',String(++id)];
+  const rows=[header,
+    row('03','Buy','SYNFOR','',40,10,-400),
+    row('03','Buy','SYNFOR','',20,11,-220),
+    [],
+    row('04','Stock split','SYNFOR','Synthetic Company 3-for-2 split',null),
+    row('05','Buy','SYNREV','',50,7,-350),
+    row('05','Buy','SYNREV','',14,6,-84),
+    row('06','Reverse split','SYNREV','Synthetic Reverse — 64 SYNREV → 9.143 SYNREV',9.142857),
+    row('06','Sell (cash in lieu)','SYNREV','',-.142857,5,.714285),
+    row('07','Sell','SYNREV','',-3,20,60),
+    row('08','Merger','SYNCNV','Synthetic Merge — 6 SYNREV → 3 SYNCNV',3),
+    row('09','Stock split','SYNOPEN','Synthetic Opening 2-for-1 split',null),
+    row('10','Sell','SYNOPEN','',-7.123456,9,64.111104)];
+  if(invalid)rows.push(row('11','Sell','SYNFOR','',-91.000123,10,910.00123));
+  const audit=[['Excluded record — reason','Date','Symbol'],['opening balance','2031-02-02','SYNOPEN']];
+  const w=X.utils.book_new();for(const [n,a] of [['Transactions',rows],['Audit',audit]])X.utils.book_append_sheet(w,X.utils.aoa_to_sheet(a),n);
+  return Buffer.from(X.write(w,{bookType:'xlsx',type:'array'}));
+}

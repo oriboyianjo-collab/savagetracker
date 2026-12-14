@@ -37,7 +37,7 @@ try {
   const page = await context.newPage();page.setDefaultTimeout(5000);page.on('pageerror',e=>console.log(e.message));page.on('console',m=>{if(m.text().includes('bank import'))console.log(m.text())});
   await page.goto(base+'/index.html',{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>typeof window.__portfolio?.ports==='object');
-  const {workbook,fixture}=await import('./fixtures/cockpit-change-n.mjs');
+  const {workbook,fixture,splitWorkbook}=await import('./fixtures/cockpit-change-n.mjs');
   const snapshot=()=>page.evaluate(()=>JSON.stringify(window.__portfolio.ports.books));const before=await snapshot();
   await page.locator('#fileBank').setInputFiles({name:'Cockpit-demo.xlsx',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',buffer:workbook(X)});
   await page.locator('#bankOpenSec input').first().waitFor();
@@ -68,8 +68,44 @@ try {
   const blank=await page.evaluate(()=>{const b=window.testCockpit().B;return {alias:b.aliases.has('BLANKB'),hasTransfer:b.txs.some(t=>t.type==='symchange'&&t.symbol==='BLANKB'),held:b.L.pos.BLANKB.qty,short:b.shortages,disabled:document.querySelector('#bankGo').disabled};});
   assert.deepEqual(blank,{alias:false,hasTransfer:false,held:5,short:1,disabled:true});
   await page.locator('#bankCancel').click();
+  const loadSplit=async invalid=>{
+    await page.locator('#fileBank').setInputFiles({name:'Cockpit-split-synthetic.xlsx',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',buffer:splitWorkbook(X,{invalid})});
+    await page.locator('#bankOpenSec input').first().waitFor();
+    await page.locator('#bankMode [data-m=replace]').click();
+    assert.equal(await page.locator('[data-op="o0|qty"]').inputValue(),'');
+    assert.match(await page.locator('[data-cockpit-min]').innerText(),/3\.561728$/);
+    await page.locator('[data-op="o0|qty"]').fill('3.561728');
+    await page.locator('[data-op="o0|cost"]').fill('10');
+    await page.waitForFunction(()=>window.testCockpit().B.missing===0);
+  };
+  const beforeSplit=await snapshot();
+  await loadSplit(false);
+  assert.ok(await page.locator('#bankGo').isEnabled());
+  const results=await page.evaluate(()=>{
+    const {B}=window.testCockpit();return {warnings:B.warnings,positions:Object.fromEntries(['SYNFOR','SYNREV','SYNCNV','SYNOPEN'].map(s=>[s,[B.L.pos[s].qty,B.L.pos[s].cur]])),
+      reverse:B.txs.find(t=>t.type==='split'&&t.symbol==='SYNREV').ratio,cashInLieu:B.txs.find(t=>t.cockpitAction==='sell (cash in lieu)').qty};
+  });
+  assert.deepEqual(results.warnings,[]);
+  assert.equal(results.reverse,9.142857/64);assert.equal(results.cashInLieu,.142857);
+  for(const [sym,q] of Object.entries({SYNFOR:90,SYNREV:0,SYNCNV:3,SYNOPEN:0})){
+    assert.ok(Math.abs(results.positions[sym][0]-q)<1e-9);assert.equal(results.positions[sym][1],'USD');
+  }
+  await page.locator('#bankCancel').click();
+  await loadSplit(true);
+  const errors=page.locator('[data-cockpit-errors]');
+  assert.ok(!(await page.locator('#bankGo').isEnabled()));
+  assert.match(await page.locator('#bankUnk .warn.red').innerText(),/Nothing will be saved|לא יישמר דבר/);
+  assert.equal(await errors.locator('li').count(),2);
+  assert.match(await errors.locator('li').first().innerText(),/(?:Sheet row |שורת גיליון )14.*SYNFOR.*91\.000123.*90/);
+  assert.match(await errors.locator('li').last().innerText(),/SYNFOR.*-1\.000123/);
+  assert.equal(await snapshot(),beforeSplit);
+  if(process.env.NFIX_VISUAL){
+    await page.locator('#bankOpenSec').screenshot({path:`${process.env.NFIX_VISUAL}/opening-${process.env.COCKPIT_LANG}.png`});
+    await page.locator('#bankUnk').screenshot({path:`${process.env.NFIX_VISUAL}/errors-${process.env.COCKPIT_LANG}.png`});
+  }
+  await page.locator('#bankCancel').click();
   const wb=X.utils.book_new();X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet([['תאריך','פעולה','תמורה בשקל','מטבע','יתרה'],['2030-01-02','הפקדה',137,'ILS',137]]),'Data');
   const bankBefore=await snapshot();await page.locator('#fileBank').setInputFiles({name:'Meitav-demo.xlsx',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',buffer:Buffer.from(X.write(wb,{bookType:'xlsx',type:'array'}))});
   await page.locator('#bankGo').waitFor(); assert.equal(await page.locator('[data-cockpit-open]').count(),0);assert.match(await page.locator('#bankCounts').innerText(),/הפקדה|Deposit/i);assert.equal(await snapshot(),bankBefore);
-  console.log('PASS Cockpit ORIGINAL bank window, opening audit, non-cash basis, exact cash and holdings, splits, exchanges, spin-off, cash-in-lieu, notes, alias, optional unmapped identifier, repeat import, no writes before save');
+  console.log('PASS Cockpit ORIGINAL bank window, opening audit, non-cash basis, exact cash and holdings, splits, exchanges, spin-off, cash-in-lieu, notes, alias, optional unmapped identifier, repeat import, decimal reverse split after normal buys, physical-row errors, split-adjusted opening hints, no writes before save');
 }finally{await browser?.close();server.close();}
