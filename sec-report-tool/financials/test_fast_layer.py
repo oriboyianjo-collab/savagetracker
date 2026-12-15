@@ -125,6 +125,37 @@ class FailSafe(unittest.TestCase):
         self.assertIsNone(got)
 
 
+class FootnoteYearHeader(unittest.TestCase):
+    """ORCL Q2 FY27 (8-K 0001193125-26-495937, filed 2026-12-14): the year-header row carries a footnote
+    marker ("in Constant Currency (1)") and must still be accepted; a stray non-footnote digit still rejects it."""
+    HDR = [['', 'Three Months Ended November 30,'],
+           ['', '2026', '% of Revenues', '2025', '% of Revenues', '(Decrease) in US $', 'in Constant Currency (1)']]
+    ROWS = [['Total revenues', '$', '22,089', '100.0', '%', '$', '16,058', '100.0', '%', '6,031', '5,899'],
+            ['Operating income', '$', '7,430', '33.6', '%', '$', '4,731', '29.5', '%', '2,699', '2,620'],
+            ['Net income', '$', '4,958', '22.4', '%', '$', '6,135', '38.2', '%', '(1,177)', '(1,184)']]
+    PRIOR = {'2026': {'Q2': {'f': '10-Q', 'd': '2026-12-10', 'e': '2025-11-30', 'a': 'x',
+                             'r': 16058000000, 'o': 4731000000, 'n': 6135000000}}}
+
+    def run_one(self, hdr):
+        html = table('Condensed Consolidated Statements of Income (In millions)', hdr, self.ROWS)
+        notes = []
+        return pr.extract(html, quarter_records(shard(self.PRIOR)), notes), notes
+
+    def test_year_header_with_footnote_markers(self):
+        got, notes = self.run_one(self.HDR)
+        self.assertIsNotNone(got, notes)
+        self.assertEqual(got['e'], '2026-11-30')
+        self.assertEqual(got['slot'], ('2026', 'Q2'))
+        self.assertEqual((got['r'], got['o'], got['n']), (22089e6, 7430e6, 4958e6))
+        self.assertEqual(got['pr'], 16058e6)
+
+    def test_non_footnote_digit_still_rejects(self):
+        hdr = [self.HDR[0], ['', '2026', '% of Revenues', '2025', '% of Revenues', '(Decrease) in US $',
+                             'in Constant Currency, 2026 basis']]
+        got, _ = self.run_one(hdr)
+        self.assertIsNone(got)
+
+
 class EpsFromRelease(unittest.TestCase):
     """Board EPS: GAAP diluted EPS only from the verified income statement (share count reproduces it);
     company-labelled adjusted EPS from clearly labelled rows / sentences; anything unclear -> None."""
