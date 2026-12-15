@@ -156,6 +156,162 @@ class FootnoteYearHeader(unittest.TestCase):
         self.assertIsNone(got)
 
 
+class ChangeSUnitsAndFallback(unittest.TestCase):
+    """CHANGE S regression tests: units handling (A1-A6) and revenue/net-income row fallback (B7).
+    Each test failed before the corresponding fix."""
+
+    def run_one(self, html, p=None):
+        notes = []
+        return pr.extract(html, quarter_records(shard(p)), notes), notes
+
+    def test_a1_except_strip_bounded_to_parenthetical(self):
+        # INTU 0000896878-26-000043: a disclaimer sentence must not swallow "(In millions, ...)".
+        html = ('<p>Except as required by law, the company assumes no obligation to update any forward-looking statement.</p>'
+                + table('Condensed Consolidated Statements of Operations (In millions, except per share data)', SIMPLE_HDR, FailSafe.ROWS))
+        got, notes = self.run_one(html)
+        self.assertIsNotNone(got, notes)
+        self.assertEqual(got['scale'], 1e6)
+        self.assertEqual(got['r'], 115844e6)
+
+    def test_a2_unit_phrase_from_short_table_above(self):
+        # HPQ 0000047217-26-000054 / S 0001583708-26-000062: a small table above the statement carries the units.
+        cover = ('<table><tr><td>Condensed Consolidated Statements of Income</td></tr>'
+                 '<tr><td>(In millions)</td></tr></table>')
+        got, notes = self.run_one(cover + table('Condensed Consolidated Statements of Income', SIMPLE_HDR, FailSafe.ROWS))
+        self.assertIsNotNone(got, notes)
+        self.assertEqual(got['scale'], 1e6)
+
+    KROWS = [['Revenue', '$', '115,844,000', '$', '57,006,000', '$', '293,681,000', '$', '147,811,000'],
+             ['Operating income', '77,520,000', '36,010,000', '194,791,000', '86,088,000'],
+             ['Net income', '$', '65,287,000', '$', '31,910,000', '$', '183,297,000', '$', '77,107,000']]
+
+    def test_a3_dollar_000_units(self):
+        # ROST 0000745732-26-000047: "($000, except per share data)".
+        got, notes = self.run_one(table('Condensed Consolidated Statements of Income ($000, except per share data)', SIMPLE_HDR, self.KROWS))
+        self.assertIsNotNone(got, notes)
+        self.assertEqual(got['scale'], 1e3)
+        self.assertEqual(got['r'], 115844e6)
+
+    def test_a4_money_unit_preferred_over_share_unit(self):
+        # OKTA: "(dollars in millions, shares in thousands)".
+        got, notes = self.run_one(table('Condensed Consolidated Statements of Income (dollars in millions, shares in thousands)', SIMPLE_HDR, FailSafe.ROWS))
+        self.assertIsNotNone(got, notes)
+        self.assertEqual(got['scale'], 1e6)
+
+    DROWS = [['Revenue', '$', '115,844,000,000', '$', '57,006,000,000', '$', '293,681,000,000', '$', '147,811,000,000'],
+             ['Operating income', '77,520,000,000', '36,010,000,000', '194,791,000,000', '86,088,000,000'],
+             ['Net income', '$', '65,287,000,000', '$', '31,910,000,000', '$', '183,297,000,000', '$', '77,107,000,000']]
+
+    def test_a5_no_unit_phrase_whole_dollars(self):
+        # DUOT 0001079973-26-001549 / AIDX 0001213900-26-120734: no unit phrase, whole-dollar statement.
+        got, notes = self.run_one(table('Condensed Consolidated Statements of Income', SIMPLE_HDR, self.DROWS))
+        self.assertIsNotNone(got, notes)
+        self.assertEqual(got['scale'], 1.0)
+        self.assertEqual(got['r'], 115844e6)
+
+    def test_a5_no_unit_phrase_thousands(self):
+        got, notes = self.run_one(table('Condensed Consolidated Statements of Income', SIMPLE_HDR, self.KROWS))
+        self.assertIsNotNone(got, notes)
+        self.assertEqual(got['scale'], 1e3)
+
+    def test_a5_no_unit_phrase_no_xbrl_scale_still_rejects(self):
+        # No unit phrase and neither scale reproduces the XBRL prior year: still rejected.
+        rows = [list(r) for r in FailSafe.ROWS]
+        got, notes = self.run_one(table('Condensed Consolidated Statements of Income', SIMPLE_HDR, rows),
+                                  {'2026': {'Q3': dict(NVDA_PRIOR['2026']['Q3'], r=12345000.0),
+                                            'Q4': NVDA_PRIOR['2026']['Q4']}})
+        self.assertIsNone(got)
+
+    def test_a6_non_gaap_paragraph_is_not_a_title(self):
+        # PATH: "...non-GAAP reconciliations can also be found..." in a preceding paragraph leaked into the title check.
+        html = ('<p>The company reminds readers that non-GAAP reconciliations can also be found later in this release '
+                'and should be read together with these results</p>'
+                + table('Condensed Consolidated Statements of Income (In millions)', SIMPLE_HDR, FailSafe.ROWS))
+        got, notes = self.run_one(html)
+        self.assertIsNotNone(got, notes)
+        self.assertEqual(got['r'], 115844e6)
+
+    def test_a6_long_reconciliation_paragraph_is_not_a_title(self):
+        # PATH 0001734722-26-000053: the sentence before the GAAP statement is a full paragraph
+        # (>120 chars) mentioning non-GAAP reconciliations - not the table's title.
+        html = ('<p>This earnings press release and any future releases containing such non-GAAP reconciliations can '
+                'also be found on the Investor Relations page of the company at https://ir.example.com</p>'
+                '<table><tr><td>Three Months Ended</td></tr><tr><td>October 25, 2026</td><td>October 26, 2025</td></tr>'
+                '<tr><td>Revenue</td><td>$</td><td>115,844</td><td>$</td><td>57,006</td></tr>'
+                '<tr><td>Operating income</td><td>77,520</td><td>36,010</td></tr>'
+                '<tr><td>Net income</td><td>$</td><td>65,287</td><td>$</td><td>31,910</td></tr></table>')
+        got, notes = self.run_one(html)
+        # no unit phrase anywhere: whole-dollar scale is not confirmed (values are millions), so still None -
+        # but the table must be a CANDIDATE (the paragraph did not disqualify it).
+        self.assertIsNone(got)
+        self.assertTrue(any('scale not confirmed' in n for n in notes), notes)
+
+    WMT_PRIOR = {'2026': {'Q3': {'f': '10-Q', 'd': '2026-12-01', 'e': '2025-10-31', 'a': 'x',
+                                 'r': 169336000000, 'o': 6000000000, 'n': 5000000000}}}
+
+    def test_b7_revenue_row_fallback(self):
+        # WMT: "total revenues" 179,496 fails the XBRL prior-year check; "net sales" 177,769/169,336 matches.
+        rows = [['Total revenues', '$', '179,496', '$', '171,000', '$', '540,000', '$', '510,000'],
+                ['Net sales', '177,769', '169,336', '535,000', '505,000'],
+                ['Operating income', '6,500', '6,000', '19,000', '18,000'],
+                ['Net income', '5,500', '5,000', '16,000', '15,000']]
+        got, notes = self.run_one(table('Consolidated Statements of Income (In millions)', SIMPLE_HDR, rows), self.WMT_PRIOR)
+        self.assertIsNotNone(got, notes)
+        self.assertEqual(got['r'], 177769e6)
+        self.assertEqual(got['rows']['r'], 'net sales')
+
+    def test_b7_revenue_fallback_no_match_still_rejects(self):
+        rows = [['Total revenues', '$', '179,496', '$', '171,000', '$', '540,000', '$', '510,000'],
+                ['Net sales', '177,769', '168,000', '535,000', '505,000'],
+                ['Operating income', '6,500', '6,000', '19,000', '18,000'],
+                ['Net income', '5,500', '5,000', '16,000', '15,000']]
+        got, notes = self.run_one(table('Consolidated Statements of Income (In millions)', SIMPLE_HDR, rows), self.WMT_PRIOR)
+        self.assertIsNone(got)
+
+    def test_b7_alternate_within_close_tolerance_but_unequal_rejected(self):
+        # An alternate row merely inside _close tolerance (177,700 vs XBRL 177,769: within 0.1%) is NOT
+        # a literal prior-year match and must not be accepted; only an exactly equal alternate is.
+        prior = {'2026': {'Q3': {'f': '10-Q', 'd': '2026-12-01', 'e': '2025-10-31', 'a': 'x',
+                                 'r': 177769000000, 'o': 6696000000, 'n': 6143000000}}}
+        rows = [['Total revenues', '$', '188,835', '$', '179,496', '$', '554,523', '$', '522,507'],
+                ['Net sales', '186,757', '177,700', '548,541', '517,500'],
+                ['Operating income', '7,770', '6,696', '24,646', '21,117'],
+                ['Net income', '4,945', '6,143', '16,641', '17,656']]
+        got, notes = self.run_one(table('Consolidated Statements of Income (In millions)', SIMPLE_HDR, rows), prior)
+        self.assertIsNone(got)
+        self.assertTrue(any('mismatch' in n for n in notes), notes)
+        rows[1][2] = '177,769'
+        got, notes = self.run_one(table('Consolidated Statements of Income (In millions)', SIMPLE_HDR, rows), prior)
+        self.assertIsNotNone(got, notes)
+        self.assertEqual(got['rows']['r'], 'net sales')
+        self.assertEqual(got['r'], 186757e6)
+
+    def test_b7_consolidated_net_income_label(self):
+        # WMT: "consolidated net income attributable to Walmart" is the XBRL net income (6,143); the
+        # non-attributable "consolidated net income" (6,088) does not match.
+        prior = {'2026': {'Q3': {'f': '10-Q', 'd': '2026-11-30', 'e': '2025-10-31', 'a': 'x',
+                                 'r': 177769000000, 'o': 6696000000, 'n': 6143000000}}}
+        rows = [['Net sales', '$', '186,757', '$', '177,769', '$', '548,541', '$', '517,500'],
+                ['Operating income', '7,770', '6,696', '24,646', '21,117'],
+                ['Consolidated net income', '5,095', '6,088', '17,114', '17,878'],
+                ['Consolidated net income attributable to Walmart', '4,945', '6,143', '16,641', '17,656']]
+        got, notes = self.run_one(table('Consolidated Statements of Income (In millions)', SIMPLE_HDR, rows), prior)
+        self.assertIsNotNone(got, notes)
+        self.assertEqual(got['n'], 4945e6)
+        self.assertEqual(got['rows']['n'], 'consolidated net income attributable to walmart')
+
+    def test_b7_net_income_row_fallback(self):
+        # BOX: "net income attributable to common stockholders" fails; plain "net income" matches the XBRL prior year.
+        rows = [['Revenue', '$', '115,844', '$', '57,006', '$', '293,681', '$', '147,811'],
+                ['Operating income', '77,520', '36,010', '194,791', '86,088'],
+                ['Net income attributable to common stockholders', '64,000', '31,500', '182,000', '76,000'],
+                ['Net income', '65,287', '31,910', '183,297', '77,107']]
+        got, notes = self.run_one(table('Condensed Consolidated Statements of Income (In millions)', SIMPLE_HDR, rows))
+        self.assertIsNotNone(got, notes)
+        self.assertEqual(got['n'], 65287e6)
+        self.assertEqual(got['rows']['n'], 'net income')
+
+
 class EpsFromRelease(unittest.TestCase):
     """Board EPS: GAAP diluted EPS only from the verified income statement (share count reproduces it);
     company-labelled adjusted EPS from clearly labelled rows / sentences; anything unclear -> None."""
@@ -299,13 +455,16 @@ class Nov18Releases(unittest.TestCase):
                                        need_parse=True, out=out)
         return st, detail, out, sec
 
-    def test_jjsf_eps_only_when_gaap_check_fails(self):
-        # no unit statement in the GAAP table -> revenue stays unverified, but the labelled adjusted EPS still goes to the board
+    def test_jjsf_no_unit_phrase_parses_via_xbrl_scale(self):
+        # CHANGE S: no unit statement in the GAAP table -> the scale is confirmed against XBRL (net income)
+        # and the filing parses; revenue stays flagged r_nv because the shard has no prior-year revenue.
+        # (Before CHANGE S this was the eps_only nopr case: adjusted EPS to the board, no GAAP record.)
         st, detail, out, sec = self._filing('jjsf-q4fy26-pr', 'JJSF', self.JJSF)
-        self.assertEqual(st, 'nopr')
-        self.assertEqual((out['adj_eps'], out['e'], out.get('eps_only')), (1.39, '2026-09-26', True))
-        self.assertNotIn('r', out)
-        self.assertEqual(len(sec.calls), 2)                     # index + exhibit: no second fetch for the EPS
+        self.assertEqual(st, 'ok')
+        self.assertEqual((out['r'], out['e'], out['r_nv']), (406017e3, '2026-09-26', True))
+        self.assertIn('n=33588000.0', detail)
+        self.assertEqual(out['adj_eps'], 1.39)
+        self.assertEqual(len(sec.calls), 2)                     # index + exhibit: no extra fetch
         st, detail, out, sec = self._filing('tgt-q3fy26-pr', 'TGT', self.TGT)
         self.assertEqual((st, out['adj_eps'], out['r'], out['r_nv']), ('ok', 2.65, 27067e6, False))
 
