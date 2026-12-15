@@ -26,6 +26,11 @@ function createChart(el,o){
   const tw=(str)=>{ctx.direction=HEB.test(str)?'rtl':'ltr';const w=ctx.measureText(str).width;ctx.direction='ltr';return w;};
   let W=0,H=0,times=[],series=[],range=null,cross=null,listeners=[],raf=0,drag=null,destroyed=false;
   let PWv=54;const PW=()=>opt.priceVisible?PWv:0,AH=22;
+  // CHANGE T: opt in with a 'vol' histogram. Charts without it keep the original drawing path.
+  let volumeBand=null;
+  const bandOn=()=>volumeBand&&volumeBand.data.length&&volumeBand.margins;
+  const priceHeight=h=>bandOn()?h*volumeBand.margins.top:h;
+  const marginsFor=s=>bandOn()&&s.scaleId==='right'?{top:(s.margins?.top??.1),bottom:volumeBand.o.volumePane.priceBottom}:s.margins||{top:.1,bottom:.08};
   const lblBg=()=>lum(opt.bg)<.5?'#334766':'#1f2633',lblTx=()=>lum(opt.bg)<.5?'#e6ebf2':'#ffffff',xhair=()=>lum(opt.bg)<.5?'rgba(170,180,195,.55)':'rgba(91,100,114,.55)';
   const plotW=()=>Math.max(W-PW(),1),plotH=()=>Math.max(H-AH,1);
   function rebuild(){const s=new Set();series.forEach(x=>x.data.forEach(d=>s.add(T(d.time))));times=[...s].sort((a,b)=>a-b);const m=new Map(times.map((t,i)=>[t,i]));series.forEach(x=>x.idx=x.data.map(d=>m.get(T(d.time))));
@@ -51,7 +56,15 @@ function createChart(el,o){
     return days>=4*365?2:days>=365?1:0;
   }
   function vis(s){const a=Math.max(0,Math.floor(range.from)),b=Math.min(times.length-1,Math.ceil(range.to));const out=[];for(let k=0;k<s.idx.length;k++){const i=s.idx[k];if(i>=a&&i<=b)out.push(k);}return out;}
+  function visibleBandBars(s){
+    const half=Math.max(1,Math.min(bw()*.72,16))/2,w=plotW();
+    return vis(s).filter(k=>{const x=xOf(s.idx[k]);return x+half>=0&&x-half<=w;});
+  }
   function scaleOf(s){ // autoscale: price scale shared by non-overlay series
+    if(s===volumeBand&&bandOn()){
+      const hi=visibleBandBars(s).reduce((max,k)=>Math.max(max,s.data[k].value||0),0);
+      return {lo:0,hi:hi||1,volumeMax:hi};
+    }
     let group=series.filter(x=>x.scaleId===s.scaleId);let lo=Infinity,hi=-Infinity;
     if(s.scaleId==='right'){const price=group.filter(x=>!isMaOverlay(x));if(price.length&&price.length<group.length)group=price;}   /* CHANGE I: EMA/SMA overlay lines never widen the main right price scale; they are clipped at the plot edge */
     group.forEach(x=>{vis(x).forEach(k=>{const d=x.data[k];if(!hasV(x.kind,d))return;const vals=x.kind==='candle'||x.kind==='bar'?[d.low,d.high]:[d.value];vals.forEach(v=>{if(v<lo)lo=v;if(v>hi)hi=v;});});});   /* v0.3.1: price lines never widen autoscale (lwc 4.2.3 behaviour); an off-range line just pins its axis label to the edge */
@@ -59,13 +72,29 @@ function createChart(el,o){
     if(!isFinite(lo)){lo=0;hi=1;}if(hi===lo){hi=lo+1;}
     group.forEach(x=>{const f=x.o&&x.o.autoscaleInfoProvider;if(typeof f==='function'){try{const base=()=>({priceRange:{minValue:lo,maxValue:hi}});const info=f(base);if(info&&info.priceRange&&Number.isFinite(info.priceRange.minValue)&&Number.isFinite(info.priceRange.maxValue)){lo=info.priceRange.minValue;hi=info.priceRange.maxValue;}}catch(e){}}});
     if(hi===lo)hi=lo+1;
+    // Reserve room for existing below-bar arrows and their text inside the price pane.
+    if(bandOn()&&s.scaleId==='right'){
+      const h=plotH(),m=marginsFor(s),bottom=h*(1-m.bottom),span=bottom-h*m.top;
+      const lowLimit=priceHeight(h)-28;
+      if(span>0&&lowLimit<bottom&&lowLimit>h*m.top){
+        const f=(bottom-lowLimit)/span;let low=Infinity;
+        group.forEach(x=>{if(!x.markers?.length)return;
+          x.markers.forEach(mark=>{if(mark.position==='aboveBar')return;
+            const i=times.indexOf(T(mark.time));if(i<range.from-1||i>range.to+1)return;
+            const k=x.idx.indexOf(i);if(k<0)return;const d=x.data[k],v=d.low??d.value;
+            if(Number.isFinite(v)&&v<low)low=v;
+          });
+        });
+        if(Number.isFinite(low))lo=Math.min(lo,(low-f*hi)/(1-f));
+      }
+    }
     const ex=scaleExt[s.scaleId];if(ex){if(ex.hi>hi)hi=ex.hi;if(ex.lo<lo)lo=ex.lo;}   /* v391: main-scale extension so the axis has a label at/above the data max and at/below the data min */
     return {lo,hi};}
   let scaleExt={};
   const x_hist=s=>s.kind==='hist';
   const isMaOverlay=x=>x.kind==='line'&&!!(x.api&&/^(EMA|SMA) \d+$/.test(String(x.api.__ctName||'')));   /* CHANGE I: MiniEMA/MiniSMA tag their overlay series with __ctName 'EMA <n>' / 'SMA <n>' */
-  function yOf(s,v){const sc=s._sc||(s._sc=scaleOf(s));const h=plotH();const m=s.margins||{top:.1,bottom:.08};const top=h*m.top,bot=h*(1-m.bottom);return bot-(v-sc.lo)/(sc.hi-sc.lo)*(bot-top);}
-  function pOfY(s,y){const sc=s._sc||(s._sc=scaleOf(s));const h=plotH();const m=s.margins||{top:.1,bottom:.08};const top=h*m.top,bot=h*(1-m.bottom);return sc.lo+(bot-y)/(bot-top)*(sc.hi-sc.lo);}
+  function yOf(s,v){const sc=s._sc||(s._sc=scaleOf(s));const h=plotH();const m=marginsFor(s);const top=h*m.top,bot=h*(1-m.bottom);return bot-(v-sc.lo)/(sc.hi-sc.lo)*(bot-top);}
+  function pOfY(s,y){const sc=s._sc||(s._sc=scaleOf(s));const h=plotH();const m=marginsFor(s);const top=h*m.top,bot=h*(1-m.bottom);return sc.lo+(bot-y)/(bot-top)*(sc.hi-sc.lo);}
   const seriesColor=s=>s.o.color||s.o.lineColor||(s.kind==='candle'||s.kind==='bar'?(s.o.upColor||SC_COLORS.up):'#94a3b8');
   function lastVal(s){for(let k=s.data.length-1;k>=0;k--){const d=s.data[k];if(hasV(s.kind,d))return d.value!==undefined?d.value:d.close;}return null;}
   // CHANGE I: right-axis pills (price-line tags such as Cost, last-value labels). Returns pill centres yc; pill box = [yc-8, yc+8].
@@ -83,7 +112,7 @@ function createChart(el,o){
     const fmtM=fmtFor(main);
     let axTop=null,axBot=null;   // lowest/highest drawn tick values, used for the price-axis width
     let stLock=null;   /* CHANGE I: nice tick step of the CHANGE H scale; kept while padding */
-    if(main){const ph0=plotH();
+    if(main){const ph0=priceHeight(plotH());
       const sid=main.scaleId;
       const setExt=(lo,hi)=>{if(lo===null&&hi===null)delete scaleExt[sid];else scaleExt[sid]={lo:lo===null?Infinity:lo,hi:hi===null?-Infinity:hi};main._sc=null;};
       for(let pass=0;pass<3;pass++){
@@ -124,15 +153,15 @@ function createChart(el,o){
         if(padded)stLock=stBase;
       }}
     if(opt.priceVisible&&main){const sc0=scaleOf(main);const wv=Math.max(ctx.measureText(fmtM(sc0.hi)).width,ctx.measureText(fmtM(sc0.lo)).width,axTop===null?0:ctx.measureText(fmtM(axTop)).width,axBot===null?0:ctx.measureText(fmtM(axBot)).width)+16;const nw=Math.ceil(Math.max(opt.minW,wv));if(nw!==PWv){PWv=nw;series.forEach(s=>s._sc=null);}}
-    const pw=plotW(),ph=plotH();
+    const pw=plotW(),ph=plotH(),pricePh=priceHeight(ph);
     if(opt.border){ctx.strokeStyle=opt.grid;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,ph+.5);ctx.lineTo(W,ph+.5);ctx.stroke();}
     if(opt.pBorder&&opt.priceVisible){ctx.strokeStyle=opt.grid;ctx.beginPath();ctx.moveTo(pw+.5,0);ctx.lineTo(pw+.5,ph);ctx.stroke();}
     // CHANGE I: axis pills collected before the axis labels are drawn
-    const axisPills=axisPillsFor(ph);
+    const axisPills=axisPillsFor(pricePh);
     const pillCovers=y=>pillCoversY(axisPills,y);
     // grid + price axis
-    if(main){const vTop=pOfY(main,0),vBot=pOfY(main,ph);let st=niceStep(vTop-vBot,Math.max(ph/52,2));if(stLock!==null&&stLock<st)st=stLock;ctx.textAlign='right';ctx.textBaseline='middle';
-      for(let v=Math.ceil(vBot/st)*st;v<=vTop+st*1e-9;v+=st){const y=Math.round(yOf(main,v))+.5;if(y<7||y>ph-7)continue;if(opt.gridH){ctx.strokeStyle=opt.grid;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(pw,y);ctx.stroke();}
+    if(main){const vTop=pOfY(main,0),vBot=pOfY(main,pricePh);let st=niceStep(vTop-vBot,Math.max(pricePh/52,2));if(stLock!==null&&stLock<st)st=stLock;ctx.textAlign='right';ctx.textBaseline='middle';
+      for(let v=Math.ceil(vBot/st)*st;v<=vTop+st*1e-9;v+=st){const y=Math.round(yOf(main,v))+.5;if(y<7||y>pricePh-7)continue;if(opt.gridH){ctx.strokeStyle=opt.grid;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(pw,y);ctx.stroke();}
         if(opt.priceVisible&&!pillCovers(y)){ctx.fillStyle=opt.text;ctx.fillText(fmtM(v),W-8,y);}}}   /* CHANGE I: label under an axis pill is not drawn; grid line stays */
     const crossIndex=cross&&main?Math.round(iOfX(cross.x)):-1;
     let dateTag=null;
@@ -174,29 +203,35 @@ function createChart(el,o){
       // A very narrow plot can lose every regular tick to edge clipping.
       if(mode&&!labelLast){const i=Math.round(iOfX(pw/2));if(times[i]!==undefined){const text=label(i),edge=tw(text)/2+4,x=xOf(i);if(x>=edge&&x<=pw-edge)tick(text,x);}}
     }
-    ctx.save();ctx.beginPath();ctx.rect(0,0,pw,ph);ctx.clip();
-    series.forEach(s=>drawSeries(s));
+    ctx.save();ctx.beginPath();ctx.rect(0,0,pw,pricePh);ctx.clip();
+    series.forEach(s=>{if(!bandOn()||s!==volumeBand)drawSeries(s);});
     ctx.restore();
+    if(bandOn()){
+      ctx.save();ctx.beginPath();ctx.rect(0,pricePh,pw,ph-pricePh);ctx.clip();drawSeries(volumeBand);ctx.restore();
+      const lineY=Math.round(pricePh)+.5;ctx.strokeStyle=opt.grid;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,lineY);ctx.lineTo(W,lineY);ctx.stroke();
+      const max=volumeBand._sc?.volumeMax;
+      if(opt.priceVisible&&volumeBand.o.volumePane.showMax&&max>0){ctx.fillStyle=opt.text;ctx.textBaseline='middle';tx(volumeBand.o.volumePane.formatMax(max),W-8,pricePh+9,'right');}
+    }
     // price lines
-    series.forEach(s=>s.lines.forEach(l=>{const y0=yOf(s,l.o.price),y=Math.round(y0)+.5;if(y>=0&&y<=ph){ctx.strokeStyle=l.o.color||'#8b93a1';ctx.lineWidth=l.o.lineWidth||1;ctx.setLineDash(l.o.lineStyle===2?[5,4]:l.o.lineStyle===1?[2,3]:[]);ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(pw,y);ctx.stroke();ctx.setLineDash([]);}
-      if(l.o.axisLabelVisible!==false&&opt.priceVisible){const yc=Math.min(Math.max(y0,8),ph-8);const num=fmtFor(s)(l.o.price),title=l.o.title?String(l.o.title):'',nw=tw(num),lw=title?tw(title)+8:0,bw2=Math.max(PW()-1,nw+lw+12);ctx.fillStyle=l.o.color||'#8b93a1';ctx.fillRect(W-bw2-1,yc-8,bw2,16);ctx.fillStyle='#fff';tx(num,W-6,yc,'right');if(title)tx(title,W-6-nw-8,yc,'right');}}));
+    series.forEach(s=>s.lines.forEach(l=>{const y0=yOf(s,l.o.price),y=Math.round(y0)+.5;if(y>=0&&y<=pricePh){ctx.strokeStyle=l.o.color||'#8b93a1';ctx.lineWidth=l.o.lineWidth||1;ctx.setLineDash(l.o.lineStyle===2?[5,4]:l.o.lineStyle===1?[2,3]:[]);ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(pw,y);ctx.stroke();ctx.setLineDash([]);}
+      if(l.o.axisLabelVisible!==false&&opt.priceVisible){const yc=Math.min(Math.max(y0,8),pricePh-8);const num=fmtFor(s)(l.o.price),title=l.o.title?String(l.o.title):'',nw=tw(num),lw=title?tw(title)+8:0,bw2=Math.max(PW()-1,nw+lw+12);ctx.fillStyle=l.o.color||'#8b93a1';ctx.fillRect(W-bw2-1,yc-8,bw2,16);ctx.fillStyle='#fff';tx(num,W-6,yc,'right');if(title)tx(title,W-6-nw-8,yc,'right');}}));
     // last-value labels (lwc default: on for series on the right scale)
-    if(opt.priceVisible)series.forEach(s=>{if(s.scaleId!=='right'||s.o.lastValueVisible===false)return;const v=lastVal(s);if(v==null)return;let y=yOf(s,v);if(y<8)y=8;if(y>ph-8)y=ph-8;const t=fmtFor(s)(v),nw=tw(t)+12,bw2=Math.max(PW()-1,nw);ctx.fillStyle=seriesColor(s);ctx.fillRect(W-bw2-1,y-8,bw2,16);ctx.fillStyle='#fff';tx(t,W-6,y,'right');});
+    if(opt.priceVisible)series.forEach(s=>{if(s.scaleId!=='right'||s.o.lastValueVisible===false)return;const v=lastVal(s);if(v==null)return;let y=yOf(s,v);if(y<8)y=8;if(y>pricePh-8)y=pricePh-8;const t=fmtFor(s)(v),nw=tw(t)+12,bw2=Math.max(PW()-1,nw);ctx.fillStyle=seriesColor(s);ctx.fillRect(W-bw2-1,y-8,bw2,16);ctx.fillStyle='#fff';tx(t,W-6,y,'right');});
     // crosshair
-    if(cross&&main){const x=Math.round(xOf(Math.round(iOfX(cross.x))))+.5,y=cross.y;ctx.strokeStyle=xhair();ctx.setLineDash([3,3]);ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,ph);ctx.moveTo(0,y);ctx.lineTo(pw,y);ctx.stroke();ctx.setLineDash([]);
-      if(opt.priceVisible&&y<=ph){const t=fmtFor(cross.s||main)(pOfY(cross.s||main,y));ctx.fillStyle=lblBg();ctx.fillRect(pw+1,y-9,PW()-1,18);ctx.fillStyle=lblTx();ctx.textAlign='center';ctx.fillText(t,pw+PW()/2,y);}
+    if(cross&&main){const x=Math.round(xOf(Math.round(iOfX(cross.x))))+.5,y=cross.y,inPrice=!bandOn()||y<=pricePh;ctx.strokeStyle=xhair();ctx.setLineDash([3,3]);ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,ph);if(inPrice){ctx.moveTo(0,y);ctx.lineTo(pw,y);}ctx.stroke();ctx.setLineDash([]);
+      if(opt.priceVisible&&y<=ph&&inPrice){const t=fmtFor(cross.s||main)(pOfY(cross.s||main,y)),tagY=bandOn()?Math.min(y,pricePh-9):y;ctx.fillStyle=lblBg();ctx.fillRect(pw+1,tagY-9,PW()-1,18);ctx.fillStyle=lblTx();ctx.textAlign='center';ctx.fillText(t,pw+PW()/2,tagY);}
       if(dateTag){const {text,w,cx}=dateTag;ctx.fillStyle=lblBg();ctx.fillRect(cx-w/2,ph+2,w,18);ctx.fillStyle=lblTx();ctx.textAlign='center';ctx.fillText(text,cx,ph+12,Math.max(1,w-8));}}
     if(opt.legend){let lx=10;const ly=12;ctx.textAlign='left';ctx.textBaseline='middle';series.forEach(s=>{if(!s.o.title)return;const c=seriesColor(s);ctx.fillStyle=c;if(s.kind==='area'||s.kind==='hist'){ctx.fillRect(lx,ly-5,10,10);}else{ctx.fillRect(lx,ly-1,14,3);}const off=(s.kind==='area'||s.kind==='hist')?15:19;ctx.fillStyle=opt.text;tx(String(s.o.title),lx+off,ly,'left');lx+=off+tw(String(s.o.title))+16;});}
   }
-  function drawSeries(s){const ks=vis(s);if(!ks.length)return;const o=s.o,w=bw(),bwid=Math.max(1,Math.min(w*.72,16));
+  function drawSeries(s){const ks=s===volumeBand&&bandOn()?visibleBandBars(s):vis(s);if(!ks.length)return;const o=s.o,w=bw(),bwid=Math.max(1,Math.min(w*.72,16));
     if(s.kind==='line'||s.kind==='area'){const lc=o.color||o.lineColor||'#2563eb';
       const runs=[];let cur=[];ks.forEach(k=>{if(hasV(s.kind,s.data[k]))cur.push(k);else if(cur.length){runs.push(cur);cur=[];}});if(cur.length)runs.push(cur);
       runs.forEach(run=>{ctx.beginPath();run.forEach((k,j)=>{const x=xOf(s.idx[k]),y=yOf(s,s.data[k].value);if(j)ctx.lineTo(x,y);else ctx.moveTo(x,y);});
-        if(s.kind==='area'){const lastX=xOf(s.idx[run[run.length-1]]),firstX=xOf(s.idx[run[0]]);ctx.save();ctx.lineTo(lastX,plotH());ctx.lineTo(firstX,plotH());ctx.closePath();const gr=ctx.createLinearGradient(0,0,0,plotH());gr.addColorStop(0,o.topColor||lc+'55');gr.addColorStop(1,o.bottomColor||lc+'00');ctx.fillStyle=gr;ctx.fill();ctx.restore();
+        if(s.kind==='area'){const lastX=xOf(s.idx[run[run.length-1]]),firstX=xOf(s.idx[run[0]]),base=priceHeight(plotH());ctx.save();ctx.lineTo(lastX,base);ctx.lineTo(firstX,base);ctx.closePath();const gr=ctx.createLinearGradient(0,0,0,base);gr.addColorStop(0,o.topColor||lc+'55');gr.addColorStop(1,o.bottomColor||lc+'00');ctx.fillStyle=gr;ctx.fill();ctx.restore();
           ctx.beginPath();run.forEach((k,j)=>{const x=xOf(s.idx[k]),y=yOf(s,s.data[k].value);if(j)ctx.lineTo(x,y);else ctx.moveTo(x,y);});}
         if(o.lineVisible!==false){ctx.strokeStyle=lc;ctx.lineWidth=o.lineWidth||2;ctx.lineJoin='round';ctx.lineCap='round';ctx.setLineDash(o.lineStyle===2?[5,4]:o.lineStyle===1?[2,3]:[]);ctx.stroke();ctx.setLineDash([]);}});
       if(o.pointMarkersVisible){ctx.fillStyle=lc;ks.forEach(k=>{if(!hasV(s.kind,s.data[k]))return;ctx.beginPath();ctx.arc(xOf(s.idx[k]),yOf(s,s.data[k].value),o.pointMarkersRadius||2,0,7);ctx.fill();});}}
-    else if(s.kind==='hist'){const base=yOf(s,0);ks.forEach(k=>{const d=s.data[k];if(!hasV(s.kind,d))return;const x=xOf(s.idx[k]),y=yOf(s,d.value);ctx.fillStyle=d.color||o.color||'#94a3b8';ctx.fillRect(x-bwid/2,Math.min(y,base),bwid,Math.max(1,Math.abs(base-y)));});}
+    else if(s.kind==='hist'){const base=yOf(s,0);ks.forEach(k=>{const d=s.data[k];if(!hasV(s.kind,d)||(s===volumeBand&&d.value===0))return;const x=xOf(s.idx[k]),y=yOf(s,d.value);ctx.fillStyle=d.color||o.color||'#94a3b8';ctx.fillRect(x-bwid/2,Math.min(y,base),bwid,Math.max(1,Math.abs(base-y)));});}
     else{ks.forEach(k=>{const d=s.data[k];if(!hasV(s.kind,d))return;const x=xOf(s.idx[k]),up=d.close>=d.open,c=up?(o.upColor||SC_COLORS.up):(o.downColor||SC_COLORS.down);const yo=yOf(s,d.open),yc=yOf(s,d.close),yh=yOf(s,d.high),yl=yOf(s,d.low);
       ctx.strokeStyle=up?(o.wickUpColor||c):(o.wickDownColor||c);ctx.lineWidth=1;const xs=Math.round(x)+.5;ctx.beginPath();ctx.moveTo(xs,yh);ctx.lineTo(xs,yl);ctx.stroke();
       if(s.kind==='candle'){ctx.fillStyle=c;const top=Math.min(yo,yc),hh=Math.max(1,Math.abs(yo-yc));ctx.beginPath();if(ctx.roundRect&&bwid>6)ctx.roundRect(x-bwid/2,top,bwid,hh,1.5);else ctx.rect(x-bwid/2,top,bwid,hh);ctx.fill();}
@@ -208,7 +243,7 @@ function createChart(el,o){
   function lowerIdx(arr,l){let lo=0,hi=arr.length;while(lo<hi){const m=(lo+hi)>>1;if(arr[m]<l)lo=m+1;else hi=m;}return lo;}
   function mk(kind){return function(opts){opts=opts||{};const s={kind,o:Object.assign({},opts),data:[],idx:[],lines:[],markers:null,scaleId:opts.priceScaleId===undefined?'right':opts.priceScaleId,margins:null,_sc:null};
     if(s.scaleId===''){s.margins={top:.8,bottom:0};s.scaleId='ov'+series.length;}
-    series.push(s);
+    series.push(s);if(kind==='hist'&&s.scaleId==='vol'&&opts.volumePane)volumeBand=s;
     const good=d=>d&&d.time!==undefined;
     const sa={setData(d){s.data=(d||[]).filter(good);rebuild();},
       update(d){if(!good(d))return;const t=T(d.time),n=s.data.length,lastT=n?T(s.data[n-1].time):-Infinity;
@@ -233,7 +268,7 @@ function createChart(el,o){
   function applyTS(p){if(!p)return;if(p.timeVisible!==undefined)opt.timeVisible=!!p.timeVisible;if(p.secondsVisible!==undefined)opt.secondsVisible=!!p.secondsVisible;if(p.fixLeftEdge!==undefined)opt.fixL=!!p.fixLeftEdge;if(p.fixRightEdge!==undefined)opt.fixR=!!p.fixRightEdge;if(p.minBarSpacing!==undefined)opt.minBS=p.minBarSpacing||0;if(p.rightOffset!==undefined)opt.rightOffset=p.rightOffset;if(p.borderVisible!==undefined)opt.border=p.borderVisible!==false;if(range){clampRange();}}
   const api={
     addCandlestickSeries:mk('candle'),addLineSeries:mk('line'),addAreaSeries:mk('area'),addHistogramSeries:mk('hist'),addBarSeries:mk('bar'),
-    removeSeries(sa){const i=series.findIndex(x=>x.api===sa);if(i<0)return;series.splice(i,1);rebuild();},
+    removeSeries(sa){const i=series.findIndex(x=>x.api===sa);if(i<0)return;if(series[i]===volumeBand)volumeBand=null;series.splice(i,1);rebuild();},
     applyOptions(p){if(!p)return;
       if(p.layout){if(p.layout.background&&p.layout.background.color)opt.bg=p.layout.background.color;if(p.layout.textColor)opt.text=p.layout.textColor;if(p.layout.fontSize)opt.fs=p.layout.fontSize;if(p.layout.fontFamily)opt.font=p.layout.fontFamily;}
       if(p.grid){if(p.grid.horzLines){if(p.grid.horzLines.color)opt.grid=p.grid.horzLines.color;if(p.grid.horzLines.visible!==undefined)opt.gridH=p.grid.horzLines.visible!==false;}if(p.grid.vertLines){if(p.grid.vertLines.color)opt.gridVc=p.grid.vertLines.color;if(p.grid.vertLines.visible!==undefined)opt.gridV=p.grid.vertLines.visible!==false;}}
