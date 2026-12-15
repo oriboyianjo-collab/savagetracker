@@ -3138,7 +3138,8 @@ function applyCurrencyResult(S){
   if(i){di+=i.amount;pi+=i.previous}else if(!stale)validI=false;if(u){du+=u.amount;pu+=u.previous}else if(!stale)validU=false;
  }
  {const dl=new Map();let sum=0;for(const P of S.positions){const d=sessionDeltaILS(P);if(d){dl.set(P,d);sum+=d}}   // v373: weights on the session equity: every holding at its own session print (else regular close), cash as is; holdings + cash = 100%
-  if(dl.size&&S.equity>0){const se=S.equity+sum;if(se>0){for(const P of S.positions)P.weight=P.mvILS!=null&&isFinite(P.mvILS)?(P.mvILS+(dl.get(P)||0))/se*100:null;if(S.cashILS!=null)S.cashWeight=S.cashILS/se*100}}}
+  S.sessionDeltaILS=sum;S.sessionEquity=S.equity==null?null:S.equity+sum;
+  if(dl.size&&S.equity>0){const se=S.sessionEquity;if(se>0){for(const P of S.positions)P.weight=P.mvILS!=null&&isFinite(P.mvILS)?(P.mvILS+(dl.get(P)||0))/se*100:null;if(S.cashILS!=null)S.cashWeight=S.cashILS/se*100}}}
  S.dayMissing=dayMissing;S.dayILS=validI&&!(dayMissing.length&&!(pi>0))?di:null;S.dayUSD=validU&&!(dayMissing.length&&!(pu>0))?du:null;S.dayPct=validI&&pi>0?di/pi*100:null;S.dayPctUSD=validU&&pu>0?du/pu*100:null;
  return S;
 }
@@ -3560,7 +3561,7 @@ function computeAll(){
   const hypoRefund = hypotheticalsKnown?Math.min(Math.max(0, TM.shieldNow + lTax - gTax), TM.refundableNow):null;   // leftover shield → refund of tax paid this year (estimate)
   const netIfSoldAll = hypotheticalsKnown&&TM.outstanding!=null&&TM.refundEstNow!=null?totalPL-closeFeesILS-TM.outstanding-hypoTax+TM.refundEstNow+hypoRefund:null;
   const F = L.flows;
-  // v49 pre-market: rows/heatmap/sort/detail show the pre-market move vs the prior close; header totals above stay on regular values
+  // v49 pre-market: collect session prices and the separate pre-market move vs the prior close; the daily change stays regular.
   let preILS = 0, preUSD = 0, preN = 0;
   positions.forEach(r=>{ if(r.manual || marketOf(r.sym)!=='us' || isCrypto(r.sym)) return; const pe = preOf(state.quotes[r.sym]), pr = pe || regHoldOf(state.quotes[r.sym], r.sym); if(!pr) return;
     r.pre = pr.kind; r.prePrice = pr.price; r.ext = {kind:pr.kind, price:pr.price, chg:pr.chg, pct:pr.pct}; /* v65: day/dayPct stay regular-session (pill); extended move → its own line */ if(pe){ preUSD += r.qty*pr.chg; preILS += (toILS(r.qty*pr.chg, r.cur)||0); preN++; } /* v374: a held pre print (regHoldOf, after 09:30) feeds the position's Value only, never the header pre strip */ });
@@ -4140,12 +4141,25 @@ function missTxt(n){ return I18n.language==='en' ? (n===1?'1 missing':n+' missin
 const FXH = {t0: Date.now(), on: !!(state.fx && state.fx.rate && (!state.fx.updated || Date.now()-state.fx.updated > 24*3600e3))};
 function fxHeld(){ if(!FXH.on) return false; if(Date.now()-FXH.t0 >= 2000 || (state.fx.updated||0) > FXH.t0){ FXH.on = false; return false; } return true; }
 setTimeout(()=>{ if(FXH.on){ FXH.on = false; try{ renderAll(); }catch(e){} } }, 2100);
-function renderPartialValue(cur, equity, fxPending){
+function sessionHeaderValue(S, cur, regular){
+ if(regular==null)return regular;  // full/partial coverage stays specific to the display currency
+ if(cur==='ILS')return S.sessionEquity;
+ if(S.sessionEquity!=null){
+  if(!S.sessionDeltaILS)return regular;
+  const rate=accountingRate('ILS',cur,today(),null,'equity').value;
+  if(rate!=null&&Math.abs(S.equity*rate-regular)<1e-7)return S.sessionEquity*rate;
+ }
+ // Keep the display-currency valuation if ILS coverage is missing or the FX paths differ.
+ return S.positions.reduce((value,P)=>value+sessionDelta(P,cur),regular);
+}
+function renderPartialValue(cur, equity, fxPending, positions){
  const el=$('hPartial'),p=currencyEconomic(cur).partial;
  const show=equity==null&&!fxPending&&p&&!p.invalid&&(p.excluded.length||p.missingCash.length);
  el.hidden=!show;if(!show){if(el.textContent)el.textContent='';return;}
  const en=I18n.language==='en', omitted=p.excluded.map(s=>`<bdi>${esc(s)}</bdi>`).join(', '), currencies=p.missingCash.map(s=>`<bdi>${esc(s)}</bdi>`).join(', ');
- const html=(p.value==null?'':`<div>${en?'Partial value':'שווי חלקי'} <b><bdi>${esc(fmtMoney(p.value,cur,2))}</bdi></b> · <bdi>${p.priced}/${p.open}</bdi> ${en?'positions':'פוזיציות'}</div>`)+
+ const excluded=new Set(p.excluded);
+ const value=p.value==null?null:positions.reduce((sum,P)=>excluded.has(P.sym)?sum:sum+sessionDelta(P,cur),p.value);
+ const html=(value==null?'':`<div>${en?'Partial value':'שווי חלקי'} <b><bdi>${esc(fmtMoney(value,cur,2))}</bdi></b> · <bdi>${p.priced}/${p.open}</bdi> ${en?'positions':'פוזיציות'}</div>`)+
    (omitted?`<div>${en?'Excluded':'לא נכללו'}: ${omitted}</div>`:'')+
    (currencies?`<div>${en?'Cash not included':'מזומן שלא נכלל'}: ${currencies}</div>`:'');
  if(el.innerHTML!==html)morph(el,html);
@@ -4153,10 +4167,10 @@ function renderPartialValue(cur, equity, fxPending){
 function renderHeader(S){ extSessMark();
   const has = state.txs.length>0, V = hdrVals(S), C = V.c;
   const bc = $('btnCur'); bc.setAttribute('aria-pressed', C==='USD'); bc.setAttribute('aria-label', C==='USD' ? I18n.p("ui-0130","מוצג בדולרים – החלפה לשקלים") : I18n.p("ui-0131","מוצג בשקלים – החלפה לדולרים"));   // v57: segmented ₪ | $ (CSS highlights the active one)
-  const fxh = fxHeld() && C==='ILS', t = $('hTotal'); t.textContent = fxh ? '—' : fmtMoney(V.eq,C,0);
-  if(lastEquityCurrency===C&&lastEquity!=null&&V.eq!=null&&Math.abs(V.eq-lastEquity)>=0.5 && !hidden()) flash(t,V.eq-lastEquity);
-  lastEquity=V.eq;lastEquityCurrency=C;
-  renderPartialValue(C,V.eq,fxh);
+  const eq = sessionHeaderValue(S,C,V.eq), fxh = fxHeld() && C==='ILS', t = $('hTotal'); t.textContent = fxh ? '—' : fmtMoney(eq,C,0);
+  if(lastEquityCurrency===C&&lastEquity!=null&&eq!=null&&Math.abs(eq-lastEquity)>=0.5 && !hidden()) flash(t,eq-lastEquity);
+  lastEquity=eq;lastEquityCurrency=C;
+  renderPartialValue(C,eq,fxh,S.positions);
   const hasDay = V.dayPct!=null && !fxh;                                 // percentages stay visible with the eye toggle; amounts are masked by fmtSigned
   const d = $('hDay'); d.textContent = hasDay ? fmtSigned(V.day,C,0) : '—'; d.className = 'tp-a num '+cls(V.day);
   const dp = $('hDayPct'); dp.textContent = hasDay && V.dayPct!=null ? fmtPct(V.dayPct) : '—'; dp.className = 'tp-v num '+cls(V.day);
@@ -4289,11 +4303,13 @@ function chgLines(F){ const f = k=>`<b data-f="${k}" class="${F[k][1]}">${F[k][0
 function posExtChange(p){ const e = p && p.ext;
   if(!e || !['pre','after','night'].includes(e.kind) || p.manual || !Number.isFinite(e.chg) || !Number.isFinite(e.pct) || !Number.isFinite(p.qty) || !p.qty) return null;
   return {kind:e.kind, amt:p.qty*e.chg, pct:e.pct*(p.qty<0?-1:1)}; }
-// v373: session-aware figures of a holding that has an active pre/after/night print (p.pre/p.prePrice from computeAll). Only the card/sheet
-// Value, Change from cost and % of portfolio use it; nativeQuote()/priceOf(), tax, net-if-sold, lots, header totals and daily P/L stay regular-close.
+// Session-aware figures use the active pre/after/night print (p.pre/p.prePrice from computeAll) for card/sheet Value,
+// Change from cost and % of portfolio, and for the header's total and partial VALUE only.
+// nativeQuote()/priceOf(), tax, net-if-sold, lots and daily P/L stay regular-close.
 function sessionLast(p){ return p && p.pre && Number.isFinite(p.prePrice) ? p.prePrice : p && p.price; }
-function sessionDeltaILS(p){ if(!p || !p.pre || !Number.isFinite(p.prePrice) || !Number.isFinite(p.price) || !Number.isFinite(p.qty) || !p.qty) return 0;
-  const r = accountingRate(p.cur,'ILS',today(),null,'equity').value; return r==null ? 0 : p.qty*(p.prePrice-p.price)*r; }
+function sessionDelta(p, cur){ if(!p || !p.pre || !Number.isFinite(p.prePrice) || !Number.isFinite(p.price) || !Number.isFinite(p.qty) || !p.qty) return 0;
+  const r = accountingRate(p.cur,cur,today(),null,'equity').value; return r==null ? 0 : p.qty*(sessionLast(p)-p.price)*r; }
+function sessionDeltaILS(p){ return sessionDelta(p,'ILS'); }
 function displayEconomicPosition(p){
  const base=dispCur(),E=currencyEconomic(base),econ=E.positions[p.sym],con=E.contributions[p.sym],cv=v=>{const r=accountingRate(p.cur,base,today(),null,'equity').value;return v==null||r==null?null:v*r},d=economicDaily(p.sym,p.qty,base);
  const unreal=con?.unrealized??(Math.abs(p.qty)<1e-9?0:null),closeFee=cv(p.closeFee),tax=taxDisplay(p.taxILS,base,true),refund=taxDisplay(p.refundP,base,true);
