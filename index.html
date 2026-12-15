@@ -9173,7 +9173,7 @@ async function loadNews(){if(!$('newsList'))return;if(newsRequest){if(alFocus?.k
   })().finally(()=>{newsRequest=null;if(newsItems.length&&newsLanguage!==newsLang())loadNews();});return newsRequest;
 }
 // v350: paged archive. newsOlder holds raw items from loaded pages (key = original identity); recent items win on a duplicate.
-let newsIdx=null,newsRecentRaw=null,newsMoreBusy=false,newsMoreFailAt=0;const newsOlder=new Map(),newsPagesLoaded=new Set();
+let newsIdx=null,newsRecentRaw=null,newsMoreBusy=false,newsMoreFailAt=0,newsMoreFails=0;const newsOlder=new Map(),newsPagesLoaded=new Set();
 const newsPageKey=p=>p.id+'#'+p.count;
 function newsMergeOlder(recent){const seen=new Set(recent.map(o=>ContentLanguage.originalIdentity('news',o))),out=recent.slice();for(const [k,o] of newsOlder)if(!seen.has(k))out.push(o);return out;}
 async function newsGetJSON(f,timeout=20000){const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),timeout);try{const r=await fetch(f,{cache:'no-cache',signal:ctrl.signal});if(r.status===404)return null;if(!r.ok)throw new Error(r.status);return await r.json();}finally{clearTimeout(timer);}}
@@ -9181,7 +9181,7 @@ async function newsLoadMore(){
   if(newsMoreBusy||newsArchiveComplete||newsRecentRaw==null||Date.now()-newsMoreFailAt<30000)return;
   newsMoreBusy=true;const seq=newsSeq;let more=false;
   try{
-    if(!newsIdx){const j=await newsGetJSON('news-archive/index.json');if(!j||j.version!==1||!Array.isArray(j.pages)||!/^[a-f0-9]{64}$/.test(j.archive_sha256||'')){if(seq===newsSeq){await newsApplyItems(newsMergeOlder(newsRecentRaw),{complete:false,tick:newsAt,seq});newsArchiveComplete=true;}return;}newsIdx=j;}   // no index yet (or invalid) = nothing older to load
+    if(!newsIdx){const j=await newsGetJSON('news-archive/index.json');if(!j||j.version!==1||!Array.isArray(j.pages)||!/^[a-f0-9]{64}$/.test(j.archive_sha256||''))throw new Error('index');newsIdx=j;}   // v399: an unreachable/invalid index is retried like a page failure - never silently treated as "nothing older"
     const todo=newsIdx.pages.filter(p=>!newsPagesLoaded.has(newsPageKey(p))).slice(0,2);
     if(todo.length){newsLoadState='older';{const c=$('newsCnt');if(c&&!($('newsQ').value||'').trim()){c.hidden=false;c.textContent=newsStateText();}}
       const res=await Promise.all(todo.map(async p=>{const f=await newsGetJSON(p.file+'?c='+p.count);if(!f||!Array.isArray(f.items))throw new Error('page '+p.id);return {p,f};}));
@@ -9190,9 +9190,11 @@ async function newsLoadMore(){
     more=newsIdx.pages.some(p=>!newsPagesLoaded.has(newsPageKey(p)));
     newsLoadState='';const keep=newsPage?newsPage.at:0;
     await newsApplyItems(newsMergeOlder(newsRecentRaw),{complete:!more,tick:newsAt,seq});
+    newsMoreFails=0;
     if(newsPage&&keep>newsPage.at&&keep<=newsPage.items.length)newsAppendBatch(keep-newsPage.at);   // keep the list exactly as far down as the reader was
-  }catch(e){newsMoreFailAt=Date.now();newsLoadState='offline';{const c=$('newsCnt');if(c){c.hidden=false;c.textContent=newsStateText();}}}
-  finally{newsMoreBusy=false;if(!newsArchiveComplete&&seq===newsSeq&&Date.now()-newsMoreFailAt>=30000&&(!newsPage||(newsPage.items.length<20&&((($('newsQ').value||'').trim())||newsCat!=='all'))))setTimeout(newsLoadMore,0);}   // a filtered view with few hits keeps reading older pages
+  }catch(e){newsMoreFails++;newsMoreFailAt=Date.now();newsLoadState='offline';{const c=$('newsCnt');if(c){c.hidden=false;c.textContent=newsStateText();}}
+    if(newsMoreFails<6)setTimeout(newsLoadMore,30000);}   // v399: one failed round no longer freezes the archive - auto-retry after the cooldown (bounded); a user action re-triggers sooner
+  finally{newsMoreBusy=false;if(!newsArchiveComplete&&Date.now()-newsMoreFailAt>=30000&&(!newsPage||(newsPage.items.length<20&&((($('newsQ').value||'').trim())||newsCat!=='all'))))setTimeout(newsLoadMore,0);}   // a filtered view with few hits keeps reading older pages; v399: the continuation follows the CURRENT view (seq is re-read at entry), so a language switch or refresh mid-fetch no longer stalls paging
 }
 // v56: search – live filter over title/text/company/date (case-insensitive), every match wrapped in <mark>; text is escaped piece by piece
 let newsItems = [], newsErr = false;
