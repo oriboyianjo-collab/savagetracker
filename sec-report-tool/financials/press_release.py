@@ -39,7 +39,7 @@ def _header_cell(c):
     return FOOTNOTE_MARK_RE.sub('', c)
 
 
-UNIT_RE = re.compile(r'in\s+(thousands|millions|billions)|\(\s*(thousands|millions|billions)\b(?=\s*[,)])|\(\s*(000)\s*\'?s?\s*\)|000\'?s?\s+omitted|\$\s*(000)\'?s|(thousands|millions)\s+of\s+(?:u\.?s\.?\s+)?dollars', re.I)
+UNIT_RE = re.compile(r'in\s+(thousands|millions|billions)|\(\s*(thousands|millions|billions)\b(?=\s*[,)])|\(\s*(000)\s*\'?s?\s*\)|000\'?s?\s+omitted|\$\s*(000)\'?s|\(\s*\$\s*(000)\b|(thousands|millions)\s+of\s+(?:u\.?s\.?\s+)?dollars', re.I)
 SCALE = {'thousands': 1e3, '000': 1e3, 'millions': 1e6, 'billions': 1e9}
 NON_GAAP = re.compile(r'non[\s-]*gaap|reconciliation|adjusted|pro\s*forma|segment', re.I)
 
@@ -58,7 +58,7 @@ def norm_label(s: str) -> str:
 
 REV = re.compile(r'^(total )?(net )?(revenues?|sales)(, net)?$|^total (net )?(revenues?|sales)( and other income)?$|^(net )?sales and (other )?(operating )?revenues?$|^total (net )?sales and (other )?(operating )?revenues?$|^revenues?, net$|^(total )?(net )?operating revenues?$')
 OPI = re.compile(r'^(total )?(segment )?operating (income|profit|earnings|loss|income \(loss\)|\(loss\) income|profit \(loss\)|income/\(loss\)|\(loss\)/income)$|^(income|earnings|loss|income \(loss\)|\(loss\) income|earnings \(loss\)|\(loss\) earnings|income/\(loss\)|\(loss\)/income) from operations$')
-NET = re.compile(r'^net (income|earnings|loss|income \(loss\)|\(loss\) income|earnings \(loss\)|\(loss\) earnings|income/\(loss\)|\(loss\)/income)( attributable to .+)?$')
+NET = re.compile(r'^(consolidated )?net (income|earnings|loss|income \(loss\)|\(loss\) income|earnings \(loss\)|\(loss\) earnings|income/\(loss\)|\(loss\)/income)( attributable to .+)?$')
 DA = re.compile(r'^depreciation(,| and| &) (and )?amortization( expense)?$|^depreciation, depletion and amortization$|^depreciation and amortization of property(, plant)? and equipment$')
 LOSS_ONLY = re.compile(r'^(net loss|operating loss|loss from operations)')
 # Per-share rows (values are NOT scaled by the table unit).
@@ -135,12 +135,17 @@ def _preceding_text(table, limit=400):
 
 
 def _units(text):
-    text = re.sub(r'except[^)]*', ' ', text, flags=re.I)
-    found = set()
+    # "except ..." strips are bounded to one parenthetical (no sentence hop): a disclaimer like
+    # "Except as required by law ..." must not swallow a later "(In millions, except per share data)".
+    text = re.sub(r'except[^)(.]{0,120}', ' ', text, flags=re.I)
+    money, share = set(), set()
     for m in UNIT_RE.finditer(text):
         key = next(g for g in m.groups() if g)
-        found.add(SCALE[key.lower()])
-    return found
+        ctx = text[max(0, m.start() - 14):m.end() + 14].lower()
+        target = share if re.search(r'\bshares?\b', ctx) and not re.search(r'per\s+share|dollar|usd|\$', ctx) else money
+        target.add(SCALE[key.lower()])
+    # Two units ("dollars in millions, shares in thousands"): the money unit wins.
+    return money or share
 
 
 def _mkdate(mon, day, year):
@@ -283,6 +288,55 @@ def _pick(data, rx, prefer=None, avoid=None):
     return lab, vals[0]
 
 
+def _resolve_scale(data, prior_rec, cur, pri):
+    """No unit phrase anywhere (whole-dollar statements): try scale 1, then 1,000, and accept only the
+    scale whose prior-year column reproduces the XBRL record (revenue, else net income). None unless
+    exactly one scale fits."""
+    good = []
+    for sc in (1.0, 1000.0):
+        ok = False
+        for rx, ref in ((REV, prior_rec.get('r')), (NET, prior_rec.get('n'))):
+            if ref is None or ok:
+                continue
+            ok = any(v[pri] is not None and _close(v[pri] * sc, ref, sc)
+                     for lab, rows in data.items() if rx.match(lab) for v in rows)
+        if ok:
+            good.append(sc)
+    return good[0] if len(good) == 1 else None
+
+
+def _exact(a, b):
+    """Literal equality of dollar amounts after scaling (float-repr safe): 177,769 * 1e6 is exactly
+    177769000000.0, while a decimal-parsed value lands within a dollar of its true integer."""
+    return int(round(a)) == int(b)
+
+
+def _pick_verified(data, rx, prefer, avoid, cur, pri, sc, ref):
+    """Revenue / net-income rows in preference order (preferred labels first): the first row whose
+    prior-year column matches the XBRL record wins (a loss-only row matches with its sign flipped).
+    The FIRST candidate in preference order keeps the existing _close acceptance; any ALTERNATE row
+    is accepted only on a literal prior-year match after scaling/sign normalization (_exact).
+    Returns (lab, vals, flipped, verified). verified=False on the best row when rows exist but none
+    match, so the caller reports the mismatch exactly as before."""
+    hits = [(lab, rows) for lab, rows in data.items() if rx.match(lab) and not (avoid and avoid.search(lab))]
+    if prefer:
+        pref = [h for h in hits if prefer.search(h[0])]
+        hits = pref + [h for h in hits if h not in pref]
+    for i, (lab, rows) in enumerate(hits):
+        vals = rows[0]
+        if vals[cur] is None or vals[pri] is None:
+            continue
+        p = vals[pri] * sc
+        if _close(p, ref, sc) and (i == 0 or _exact(p, ref)):
+            return lab, vals, False, True
+        if LOSS_ONLY.match(lab) and _close(-p, ref, sc) and vals[cur] >= 0 and p >= 0 and (i == 0 or _exact(-p, ref)):
+            return lab, vals, True, True
+    if not hits:
+        return None, None, False, False
+    lab0, vals0 = hits[0]
+    return lab0, vals0[0], False, False
+
+
 def _qcols(cols, kinds):
     q = [i for i, kd in enumerate(kinds) if kd == 'Q']
     if not q:
@@ -310,13 +364,22 @@ def candidate_tables(html):
         pre = _preceding_text(t)
         chunks = [c for c in re.split(r'[.:;]\s+(?=[A-Z(])|[.:;]\s*$', pre) if c.strip()]
         title = chunks[-1][-250:] if chunks else ''
+        # The title check applies to the table title only (the last ~120 chars): a longer trailing chunk is a
+        # preceding paragraph (PATH: "...non-GAAP reconciliations can also be found..."), not a title.
+        title = title if len(title) <= 120 else ''
         head = title + ' ' + pt['htext']
         if NON_GAAP.search(head):
             continue
         units = _units(pt['htext']) or _units(pre[-300:])
-        if len(units) != 1:
+        if not units:
+            prev_t = t.find_previous('table')            # a short table above the statement may carry the unit phrase
+            if prev_t is not None:
+                ptxt = re.sub(r'\s+', ' ', prev_t.get_text(' ', strip=True))
+                if len(ptxt) <= 300:
+                    units = _units(ptxt)
+        if len(units) > 1:
             continue
-        pt['scale'] = units.pop()
+        pt['scale'] = units.pop() if units else None     # None: no unit phrase; extract() resolves 1 vs 1,000 via XBRL
         out.append(pt)
     return out
 
@@ -395,8 +458,13 @@ def extract(html, quarters, notes=None):
                 notes.append('prior-year column %s has no XBRL quarter' % pt['cols'][pri])
             continue
         prior_rec = m[0][2]
-        sc = pt['scale']
         d = pt['data']
+        sc = pt['scale']
+        if sc is None:
+            sc = _resolve_scale(d, prior_rec, cur, pri)
+            if sc is None:
+                notes.append('no unit phrase; scale not confirmed against XBRL')
+                continue
         out = {'e': pt['cols'][cur].isoformat(), 'scale': sc, 'rows': {}, 'slot': (m[0][0], m[0][1])}
         _, dav = _pick(d, DA)
         if dav is not None and dav[cur] is not None and dav[pri] is not None and da_found is None and prior_rec.get('da') is not None:
@@ -410,7 +478,13 @@ def extract(html, quarters, notes=None):
                 ('r', REV, re.compile(r'^total'), None),
                 ('n', NET, re.compile(r'attributable to (?!non)'), re.compile(r'noncontrolling|non-controlling|minority|per share|per unit|available|before|discontinued|continuing')),
                 ('o', OPI, re.compile(r'^(total )?operating'), None)):
-            lab, vals = _pick(d, rx, prefer, avoid)
+            if key in ('r', 'n') and prior_rec.get(key) is not None:
+                # Fallback: the preferred row may not be the XBRL one (WMT "total revenues" vs "net sales",
+                # BOX "net income attributable to common" vs "net income"); a row is accepted only when its
+                # prior-year column matches the XBRL record - the check itself is unchanged.
+                lab, vals, flip, verified = _pick_verified(d, rx, prefer, avoid, cur, pri, sc, prior_rec[key])
+            else:
+                lab, vals, flip, verified = _pick(d, rx, prefer, avoid) + (False, False)
             if vals is not None and (vals[cur] is None or vals[pri] is None):
                 vals = None
             if vals is None:
@@ -444,7 +518,7 @@ def extract(html, quarters, notes=None):
                 notes.append('%s: no XBRL prior-year value' % key)
                 break
             if not _close(p, ref, sc):
-                if LOSS_ONLY.match(lab) and _close(-p, ref, sc) and c >= 0 and p >= 0:
+                if flip or (LOSS_ONLY.match(lab) and _close(-p, ref, sc) and c >= 0 and p >= 0):
                     c, p = -c, -p
                 elif key == 'o' and out.get('n') is not None and not out.get('_no_n'):
                     o_missing = True           # an operating line that is not the SEC one: dropped, r and n verified
