@@ -20,7 +20,7 @@ for(const bar of [weekly[0],weekly.at(-1)]){
   assert.ok(crosshair.x>=inset&&crosshair.x<=ch.timeScale().width()-inset);
 }
 ch.clearCrosshairPosition();
-assert.ok(labels.every(({x})=>x>=24&&x<=ch.timeScale().width()-24));
+assert.ok(labels.every(({label,x})=>{const edge=label.length*3+4;return x>=edge&&x<=ch.timeScale().width()-edge;}));
 ch.resize(132,200);assert.ok(labels.length&&labels.every(x=>/^20\d\d$/.test(x.label)));
 ch.resize(340,200);ch.timeScale().setVisibleLogicalRange({from:1300,to:1399});
 assert.ok(labels.length>=2&&labels.every(x=>/^[A-Z][a-z]{2} 20\d\d$/.test(x.label)));

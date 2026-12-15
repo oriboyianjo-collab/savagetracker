@@ -139,13 +139,37 @@ function createChart(el,o){
     if(times[crossIndex]!==undefined){const text=fmtT(times[crossIndex],true),w=Math.min(pw,tw(text)+14),x=Math.round(xOf(crossIndex))+.5;
       dateTag={text,w,cx:Math.min(Math.max(x,w/2),pw-w/2)};}
     // time axis
-    if(times.length){ctx.fillStyle=opt.text;ctx.textAlign='center';ctx.textBaseline='middle';const every=Math.max(1,Math.ceil(90/bw())),mode=visibleYearMode();let last=-1e9,labelLast='';
+    if(times.length){ctx.fillStyle=opt.text;ctx.textAlign='center';ctx.textBaseline='middle';const mode=visibleYearMode();let labelLast='';
       const label=i=>mode===2?String(new Date(times[i]*1000).getUTCFullYear()):mode===1?monthYear.format(times[i]*1000):fmtT(times[i]);
       const tick=(text,x)=>{if(opt.gridV){ctx.strokeStyle=opt.gridVc;ctx.beginPath();ctx.moveTo(Math.round(x)+.5,0);ctx.lineTo(Math.round(x)+.5,ph);ctx.stroke();}if(!dateTag||Math.abs(x-dateTag.cx)>(dateTag.w+tw(text))/2+3)ctx.fillText(text,x,ph+AH/2+1);};
-      for(let i=Math.max(0,Math.ceil(range.from));i<=Math.min(times.length-1,range.to);i++){
-        if(i%every)continue;const x=xOf(i);if(x-last<80)continue;const text=label(i),edge=mode?Math.max(24,tw(text)/2+4):24;
-        if(x<edge||x>pw-edge||(mode&&text===labelLast))continue;
-        last=x;labelLast=text;tick(text,x);
+      if(mode===2){
+        // CHANGE Q: anchor long-range ticks to UTC year boundaries and leave 12px beyond a year label.
+        const first=Math.max(1,Math.ceil(range.from)),end=Math.min(times.length-1,Math.floor(range.to));
+        const starts=[];
+        let prevYear=new Date(times[first-1]*1000).getUTCFullYear();
+        for(let i=first;i<=end;i++){
+          const year=new Date(times[i]*1000).getUTCFullYear();
+          if(year!==prevYear)starts.push({year,x:xOf(i)});
+          prevYear=year;
+        }
+        const minGap=tw('0000')+12;
+        for(const step of [1,2,5,10]){
+          const kept=starts.filter(({year})=>year%step===0);
+          if(!kept.length||kept.some(({year,x},i)=>i>0&&(year-kept[i-1].year!==step||x-kept[i-1].x<minGap)))continue;
+          for(const {year,x} of kept){
+            const text=String(year),edge=tw(text)/2+4;
+            if(x<edge||x>pw-edge)continue;
+            labelLast=text;tick(text,x);
+          }
+          break;
+        }
+      }else{
+        const every=Math.max(1,Math.ceil(90/bw()));let last=-1e9;
+        for(let i=Math.max(0,Math.ceil(range.from));i<=Math.min(times.length-1,range.to);i++){
+          if(i%every)continue;const x=xOf(i);if(x-last<80)continue;const text=label(i),edge=mode?Math.max(24,tw(text)/2+4):24;
+          if(x<edge||x>pw-edge||(mode&&text===labelLast))continue;
+          last=x;labelLast=text;tick(text,x);
+        }
       }
       // A very narrow plot can lose every regular tick to edge clipping.
       if(mode&&!labelLast){const i=Math.round(iOfX(pw/2));if(times[i]!==undefined){const text=label(i),edge=tw(text)/2+4,x=xOf(i);if(x>=edge&&x<=pw-edge)tick(text,x);}}
