@@ -30,6 +30,15 @@ GROUP_RE = re.compile(
     r'|thirteen[\s-]+weeks?|fourteen[\s-]+weeks?|14[\s-]+weeks?|three[\s-]+month[\s-]+periods?'
     r'|(?P<long>(six|nine|twelve|6|9|12)[\s-]+months?|(twenty|thirty|forty|fifty)[\s-]+\w+[\s-]+weeks?|years?\s+ended|fiscal\s+years?|year[\s-]+to[\s-]+date|ytd|(26|39|40|52|53)[\s-]+weeks?|twenty|thirty|fifty|full[\s-]+year)',
     re.I)
+# Footnote markers a year-header cell may carry: "(1)", "(a)", "*", daggers, superscript digits.
+FOOTNOTE_MARK_RE = re.compile(r'\(\s*(?:\d{1,2}|[a-z])\s*\)|[*\u2020\u2021\u00b9\u00b2\u00b3\u2074-\u2079]')
+
+
+def _header_cell(c):
+    """Header cell text for the year-row test only: footnote markers removed."""
+    return FOOTNOTE_MARK_RE.sub('', c)
+
+
 UNIT_RE = re.compile(r'in\s+(thousands|millions|billions)|\(\s*(thousands|millions|billions)\b(?=\s*[,)])|\(\s*(000)\s*\'?s?\s*\)|000\'?s?\s+omitted|\$\s*(000)\'?s|(thousands|millions)\s+of\s+(?:u\.?s\.?\s+)?dollars', re.I)
 SCALE = {'thousands': 1e3, '000': 1e3, 'millions': 1e6, 'billions': 1e9}
 NON_GAAP = re.compile(r'non[\s-]*gaap|reconciliation|adjusted|pro\s*forma|segment', re.I)
@@ -190,7 +199,8 @@ def parse_table(table):
         years = YEAR_RE.findall(rest)
         if full and not years and len(full) >= 2:
             cols = [_mkdate(d.group(1), d.group(2), d.group(3)) for d in full]
-        elif years and not dates and len(years) >= 2 and all(YEAR_RE.fullmatch(c.strip()) or not re.search(r'\d', c) for c in r):
+        elif years and not dates and len(years) >= 2 and all(
+                YEAR_RE.fullmatch(_header_cell(c).strip()) or not re.search(r'\d', _header_cell(c)) for c in r):
             cols = [int(y) for y in years]
         elif dates and not full:
             md_row = [(d.group(1), d.group(2)) for d in dates]
