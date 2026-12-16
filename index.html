@@ -2921,7 +2921,7 @@ function mergeSettings(s){
     refreshSec: [0,5,15,30,60].includes(num(s.refreshSec)) ? num(s.refreshSec) : d.refreshSec,
     hideAmounts: !!s.hideAmounts, hideHistory: !!s.hideHistory, hideTxHistory: s.hideTxHistory===undefined ? !!s.hideHistory : !!s.hideTxHistory};
 }
-function defaultState(){ return {version:2, txs:[], assets:{}, quotes:{}, manual:{}, fx:{rate:null,prev:null,updated:null,source:null}, settings:mergeSettings(null), lastRefresh:null, refreshErrors:0, hiddenClosed:[], removedSymbols:[], importMap:{}}; }
+function defaultState(){ return {version:2, txs:[], assets:{}, quotes:{}, manual:{}, fx:{rate:null,prev:null,updated:null,source:null}, settings:mergeSettings(null), lastRefresh:null, refreshErrors:0, hiddenClosed:[], removedSymbols:[], importMap:{}, yearEnd:{}}; }
 function migrateHoldings(s, holdings){
   holdings.forEach((h,i)=>{
     const qty = num(h.qty)||0, avg = num(h.avgPrice)||0, cur = h.currency==='ILS'?'ILS':'USD';
@@ -3025,12 +3025,28 @@ function portNameMain(){ return I18n.p('ui-1502','התיק הראשי'); }
 function portNameAll(){ return I18n.p('ui-1503','כל התיקים יחד'); }
 function portNameN(n){ return I18n.p('ui-1504','תיק')+' '+n; }
 function isAllView(){ return ports && ports.activeId===PORT_ALL; }
+function validYearEnd(y, p){
+  return /^\d{4}$/.test(y) && p?.date===y+'-12-31' && Number.isFinite(p.c) && Number.isFinite(p.u) &&
+    typeof p.sig==='string' && /^[0-9a-f]{16}$/.test(p.sig);
+}
+function yearEndFxDates(p){
+  const dates = Array.isArray(p.fxDates) ? [p.fxDate,...p.fxDates] : [p.fxDate];
+  return [...new Set(dates.filter(d=>typeof d==='string' && /^\d{4}-\d{2}-\d{2}$/.test(d)))].sort();
+}
+function copyYearEnd(data){
+  return Object.fromEntries(Object.entries(data||{}).filter(([y,p])=>validYearEnd(y,p))
+    .map(([y,p])=>{
+      const {c,u,sig,date}=p, dates=yearEndFxDates(p);
+      return [y,{c,u,sig,date,...(dates.length?{fxDate:dates[0]}:{}),...(dates.length>1?{fxDates:dates.slice(1)}:{})}];
+    }));
+}
 function bookFields(s){
   return {
     txs: Array.isArray(s.txs) ? s.txs.map(t=>{ const x=Object.assign({}, t); delete x._pid; return x; }) : [],
     hiddenClosed: Array.isArray(s.hiddenClosed) ? s.hiddenClosed.slice() : [],
     removedSymbols: Array.isArray(s.removedSymbols) ? s.removedSymbols.slice() : [],
-    importMap: (s.importMap && typeof s.importMap==='object') ? Object.assign({}, s.importMap) : {}
+    importMap: (s.importMap && typeof s.importMap==='object') ? Object.assign({}, s.importMap) : {},
+    yearEnd: copyYearEnd(s.yearEnd)
   };
 }
 function sanitizeBook(b, i){
@@ -3040,7 +3056,7 @@ function sanitizeBook(b, i){
 }
 function portsTemplate(s){
   const id = 'p-main';
-  return {version:1, books:[Object.assign({id, name:portNameMain()}, bookFields(s||defaultState()))], activeId:id, alertId:id};
+  return {version:1, books:[Object.assign({id, name:portNameMain()}, bookFields(s||defaultState()))], activeId:id, alertId:id, yearEnd:{}};
 }
 function backupOldPortKeys(){
   try{
@@ -3060,7 +3076,7 @@ function loadPorts(){
         const ids = new Set(books.map(b=>b.id));
         let activeId = ids.has(p.activeId) || p.activeId===PORT_ALL ? p.activeId : books[0].id;
         let alertId = ids.has(p.alertId) || p.alertId===PORT_ALL ? p.alertId : books[0].id;
-        return {version:1, books, activeId, alertId};
+        return {version:1, books, activeId, alertId, yearEnd:copyYearEnd(p.yearEnd)};
       }
     }
   }catch(e){ console.warn('ports load', e); }
@@ -3071,7 +3087,7 @@ function loadPorts(){
 }
 function persistPorts(){
   if(!ports) return;
-  try{ localStorage.setItem(PORTS_KEY, JSON.stringify({version:1, books:ports.books.map((b,i)=>sanitizeBook(b,i)), activeId:ports.activeId, alertId:ports.alertId})); }catch(e){}
+  try{ localStorage.setItem(PORTS_KEY, JSON.stringify({version:1, books:ports.books.map((b,i)=>sanitizeBook(b,i)), activeId:ports.activeId, alertId:ports.alertId, yearEnd:copyYearEnd(ports.yearEnd)})); }catch(e){}
 }
 function withBookTxs(txs, fn){
   const prev = state.txs;
@@ -3080,7 +3096,8 @@ function withBookTxs(txs, fn){
   finally{ state.txs = prev; }
 }
 function flushActiveFromState(){
-  if(!ports || isAllView()) return;
+  if(!ports) return;
+  if(isAllView()){ ports.yearEnd = copyYearEnd(state.yearEnd); return; }
   const b = ports.books.find(x=>x.id===ports.activeId);
   if(!b) return;
   Object.assign(b, bookFields(state));
@@ -3096,12 +3113,14 @@ function applyActiveToState(){
       Object.assign(importMap, b.importMap||{});
     });
     state.txs = txs; state.hiddenClosed = hiddenClosed; state.removedSymbols = removedSymbols; state.importMap = importMap;
+    state.yearEnd = copyYearEnd(ports.yearEnd);
     return;
   }
   const b = ports.books.find(x=>x.id===ports.activeId) || ports.books[0];
   ports.activeId = b.id;
   const f = bookFields(b);
   state.txs = f.txs; state.hiddenClosed = f.hiddenClosed; state.removedSymbols = f.removedSymbols; state.importMap = f.importMap;
+  state.yearEnd = f.yearEnd;
 }
 function allBookTxs(){ return ports.books.flatMap(b=>b.txs||[]); }
 function alertTxs(){
@@ -3317,8 +3336,8 @@ function exportPayload(){
     manual:state.manual, manualCurrency:state.manualCurrency||{},
     assets,
     hiddenClosed:real.hiddenClosed||[], removedSymbols:real.removedSymbols||[], importMap:real.importMap||{},
-    txs:real.txs||[],
-    ports:{version:1, books:ports.books.map((b,i)=>sanitizeBook(b,i)), activeId:ports.activeId, alertId:ports.alertId}
+    txs:real.txs||[], yearEnd:copyYearEnd(real.yearEnd),
+    ports:{version:1, books:ports.books.map((b,i)=>sanitizeBook(b,i)), activeId:ports.activeId, alertId:ports.alertId, yearEnd:copyYearEnd(ports.yearEnd)}
   };
 }
 function importPayload(j, opt){
@@ -3341,6 +3360,7 @@ function importPayload(j, opt){
   }else{
     if(Array.isArray(j.txs)){
       ns.txs = j.txs.filter(t=>t && TX_LABELS[t.type] && /^\d{4}-\d{2}-\d{2}$/.test(t.date)).map(t=>Object.assign({}, t, {id:t.id||uid(), ts:t.ts||Date.now()}));
+      ns.yearEnd = copyYearEnd(j.yearEnd);
       ns.assets = j.assets||{}; ns.manual=j.manual||{}; ns.manualCurrency=j.manualCurrency||{};
       ns.settings = mergeSettings(j.settings); ns.quotes = j.quotes||{};
       ns.hiddenClosed = Array.isArray(j.hiddenClosed) ? j.hiddenClosed : [];
@@ -3356,7 +3376,7 @@ function importPayload(j, opt){
   }
   if(!ns.fx.rate) ns.fx = fxKeep;
   state = ns;
-  ports = {version:1, books:nextBooks, activeId, alertId};
+  ports = {version:1, books:nextBooks, activeId, alertId, yearEnd:copyYearEnd(j.ports?.yearEnd)};
   applyActiveToState();
   persistPorts();
   try{ localStorage.setItem(KEY, JSON.stringify(Object.assign({}, state, isAllView()?{txs:(ports.books[0]||{}).txs||[]}:{}))); }catch(e){}
@@ -3442,13 +3462,13 @@ function fracCandidates(txs){
 function closeFractions(){ const add = fracCandidates(state.txs); if(add.length) state.txs.push(...add); return add.length; }
 function markSplitDupes(txs){ const m = splitDupes(txs); let ch = false;
   txs.forEach(t=>{ if(t.type!=='split') return; const r = m.get(t) || null; if((t.dupSkip||null)!==r){ ch = true; if(r) t.dupSkip = r; else delete t.dupSkip; } }); return ch; }
-function save(){ try{
-    if(!isAllView()){ markSplitDupes(state.txs); closeFractions(); }
+function save(opt){ try{
+    if(!opt?.snapshotOnly && !isAllView()){ markSplitDupes(state.txs); closeFractions(); }
     flushActiveFromState();
     persistPorts();
     if(isAllView()){
       const prev = JSON.parse(localStorage.getItem(KEY)||'{}')||{};
-      const snap = Object.assign({}, state, {txs: prev.txs||[], hiddenClosed: prev.hiddenClosed||[], removedSymbols: prev.removedSymbols||[], importMap: prev.importMap||{}});
+      const snap = Object.assign({}, state, {txs: prev.txs||[], hiddenClosed: prev.hiddenClosed||[], removedSymbols: prev.removedSymbols||[], importMap: prev.importMap||{}, yearEnd:copyYearEnd(ports.books[0]?.yearEnd)});
       localStorage.setItem(KEY, JSON.stringify(snap));
     } else {
       localStorage.setItem(KEY, JSON.stringify(state));
@@ -4403,14 +4423,75 @@ function chosenRet(start,end,usd,V){if((end||today())===today()){const E=currenc
 function syncMethod(){document.querySelectorAll('.ret-method button').forEach(b=>b.classList.toggle('on',b.dataset.method===returnMethod));document.querySelectorAll('.ret-method-note').forEach(e=>e.textContent=methodNote());}
 function setReturnMethod(m){if(!['IRR','TWR'].includes(m))return;returnMethod=m;try{localStorage.setItem('portfolioTracker.returnMethod',m)}catch(_){}syncMethod();miniKey='';renderAll();if(ui.tab!=='perf')renderPerf();}
 
+// Hash just the transactions through the cutoff (ledger order, including book identity in All).
+function yearEndSignature(txs, date){
+  const json=JSON.stringify(txs.filter(t=>t.date<=date));
+  let a=0x811c9dc5, b=0x9e3779b9;
+  for(let i=0;i<json.length;i++){
+    const ch=json.charCodeAt(i);
+    a=Math.imul(a^ch,0x01000193);
+    b=Math.imul(b^ch,0x5bd1e995);
+  }
+  return (a>>>0).toString(16).padStart(8,'0')+(b>>>0).toString(16).padStart(8,'0');
+}
+// Existing official observations only, never the live FX path. BOI wins duplicate USD/ILS dates.
+function yearEndFxSeries(end){
+  const series=new Map();
+  const add=(cur,date,rate)=>{
+    if(typeof date!=='string' || !/^\d{4}-\d{2}-\d{2}$/.test(date) || date>=end || !Number.isFinite(rate) || rate<=0) return;
+    if(!series.has(cur)) series.set(cur,new Map());
+    series.get(cur).set(date,rate);
+  };
+  for(const [cur,cache] of Object.entries(datedFx.cache))
+    if(cache?.provider==='boi' || cache?.provider==='ecb') for(const r of cache.rows||[]) add(cur,r.date,r.rate);
+  for(const [date,rate] of TAXD?.fx||[]) add('ILS',date,rate);
+  if(taxReferences.cache?.provider==='boi') for(const r of taxReferences.cache.rows) add('ILS',r.date,r.rate);
+  return new Map([...series].map(([cur,rows])=>[cur,[...rows].sort((a,b)=>a[0].localeCompare(b[0]))]));
+}
+function yearEndObservation(rows,date){
+  if(!rows?.length) return null;
+  let lo=0, hi=rows.length;
+  while(lo<hi){const mid=(lo+hi)>>>1;if(rows[mid][0]<=date)lo=mid+1;else hi=mid;}
+  const before=rows[lo-1], after=rows[lo], recent=before && before[0]>=addDays(date,-7);
+  const nearest=recent || !after ? before : !before || Date.parse(after[0])-Date.parse(date)<Date.parse(date)-Date.parse(before[0]) ? after : before;
+  return nearest ? {date:nearest[0],rate:nearest[1],approx:!recent} : null;
+}
+function yearEndValuation(evaluate,quotes,date,sessionI,sessionU,series){
+  const used=new Set(), chosen=new Map();
+  const obs=cur=>{
+    if(cur==='USD') return {rate:1};
+    if(!chosen.has(cur)) chosen.set(cur,yearEndObservation(series.get(cur),date));
+    return chosen.get(cur);
+  };
+  const rate=(from,to)=>{
+    if(from===to && from) return {value:1};
+    const a=obs(from), b=obs(to);
+    if(!a || !b) return {value:null,reason:'missing-dated-fx'};
+    for(const r of [a,b]) if(r.approx) used.add(r.date);
+    return {value:b.rate/a.rate};
+  };
+  // Replay no new transactions. Isolate every mutable field, including the per-book sessions, from the chart.
+  const c=evaluate([],quotes,rate,'ILS',date,structuredClone(sessionI)).equity;
+  const u=evaluate([],quotes,rate,'USD',date,structuredClone(sessionU)).equity;
+  const dates=[...used].sort();
+  return {c,u,...(dates.length?{fxDate:dates[0]}:{}),...(dates.length>1?{fxDates:dates.slice(1)}:{})};
+}
+function storeYearEnd(snapshots){
+  for(const p of snapshots) state.yearEnd[p.date.slice(0,4)]=p;
+  if(snapshots.length){
+    save({snapshotOnly:true});
+    if(ui.tab==='perf' && $('taxBox')) renderTaxBox(computeAll());
+  }
+}
+
 // Reconstruct daily portfolio value (OHLC) + time-weighted return from the transaction log and historical prices
 async function buildPerformance(){
  const evaluate=cockpitSeparateBooks(state.txs)?PortfolioCurrency.evaluateBooks:PortfolioCurrency.evaluate;
- const transactionSignature=JSON.stringify(state.txs),txs=sortedTxs();if(!txs.length){returnPerf=null;return null}
+ const inputState=state, inputBook=ports.activeId, transactionSignature=JSON.stringify(state.txs),txs=sortedTxs();if(!txs.length){returnPerf=null;return null}
  const start=txs[0].date,end=today(),syms=[...new Set(txs.flatMap(t=>[t.symbol,t.toSymbol]).filter(Boolean))],H={};
  await Promise.all([ensureCurrencyData(),...syms.map(async sym=>{const first=txs.find(t=>t.symbol===sym||t.toSymbol===sym).date;H[sym]=await getHistory(sym,addDays(first,-7))})]);
  const inputSignature=returnInputSignature();
- const maps=Object.fromEntries(syms.map(sym=>[sym,barMap(H[sym])])),last={},pts=[],noHist=new Set(),sessionI={},sessionU={};let index=0;
+ const maps=Object.fromEntries(syms.map(sym=>[sym,barMap(H[sym])])),last={},pts=[],noHist=new Set(),sessionI={},sessionU={},yearEndDrafts=[];let index=0, yearEndRates;
  for(let d=start;d<=end;d=addDays(d,1)){
   const dayTx=[];while(index<txs.length&&txs[index].date<=d){const t=txs[index++],e=cashExecutionEvidence(t);dayTx.push(e?{...t,fxEvidence:e}:t);}
   const quotes={};let traded=false;
@@ -4424,10 +4505,20 @@ async function buildPerformance(){
   const fields={o:I.equity,h:I.equity,l:I.equity}; // close-only valuation; no synthetic intraday portfolio candles
   const valid=I.equity!=null&&U.equity!=null;const fx=r('USD','ILS',d).value;
   pts.push({date:d,...fields,c:I.equity,u:U.equity,netDep:I.netDeposits,netDepU:U.netDeposits,fx,show:traded||d===start||d===end,unavailable:!valid,estimated:I.estimated||U.estimated});
+  if(d<end && d.endsWith('-12-31')){
+   const sig=yearEndSignature(txs,d);
+   if(state.yearEnd[d.slice(0,4)]?.sig!==sig){
+    yearEndRates ||= yearEndFxSeries(end);
+    const value=yearEndValuation(evaluate,quotes,d,sessionI,sessionU,yearEndRates);
+    if(Number.isFinite(value.c) && Number.isFinite(value.u)) yearEndDrafts.push({...value,sig,date:d});
+   }
+  }
  }
- if(transactionSignature!==JSON.stringify(state.txs)||inputSignature!==returnInputSignature())return null;
+ if(inputState!==state||inputBook!==ports.activeId||transactionSignature!==JSON.stringify(state.txs)||inputSignature!==returnInputSignature())return null;
  returnPerfSignature=inputSignature;
- return returnPerf={pts:pts.filter(p=>p.show),all:pts,ytd:ytdBase(pts),noHist:[...noHist],noFx:pts.some(p=>p.c==null||p.u==null||p.netDep==null||p.netDepU==null),usesFx:txs.some(t=>t.currency!=='ILS'),anyOHLC:false,syms,sources:[...new Set(syms.map(sym=>H[sym]?.source).filter(Boolean))]};
+ returnPerf={pts:pts.filter(p=>p.show),all:pts,ytd:ytdBase(pts),noHist:[...noHist],noFx:pts.some(p=>p.c==null||p.u==null||p.netDep==null||p.netDepU==null),usesFx:txs.some(t=>t.currency!=='ILS'),anyOHLC:false,syms,sources:[...new Set(syms.map(sym=>H[sym]?.source).filter(Boolean))]};
+ storeYearEnd(yearEndDrafts);
+ return returnPerf;
 }
 
 // ====================== refresh ======================
@@ -5860,7 +5951,21 @@ function taxPendNote(C){
   return '<p class="muted currency-note" style="font-size:12px;line-height:1.45;margin:4px 0 8px">'+esc(t.split('{knownDate}').join(kd).split('{pendingDate}').join(pd))+'</p>';
 }
 function renderTaxBox(S){
-  const TM = S.TM, C = TM.cur, m=(v,hypo=false)=>taxPend(v)?TXP():fmtMoney(taxDisplay(v,dispCur(),hypo),dispCur(),2), yrs = TM.years.filter(o=>o.sales || o.paid || o.refund || o.b.has);
+  const TM = S.TM, C = TM.cur, cur = dispCur(), m=(v,hypo=false)=>taxPend(v)?TXP():fmtMoney(taxDisplay(v,cur,hypo),cur,2);
+  const end = today(), txs = sortedTxs(), yearEnd = {};
+  for(const [y,p] of Object.entries(state.yearEnd)){
+    if(validYearEnd(y,p) && txs.length && txs[0].date<=p.date && p.date<end && p.sig===yearEndSignature(txs,p.date)) yearEnd[y]=p;
+  }
+  const years = new Map(TM.years.filter(o=>o.sales || o.paid || o.refund || o.b.has || yearEnd[o.y]).map(o=>[o.y,o]));
+  // A year with no transactions can have a value, but has no tax ledger to show.
+  for(const y of Object.keys(yearEnd)) if(!years.has(y)) years.set(y,{y});
+  const yrs = [...years.values()].sort((a,b)=>b.y.localeCompare(a.y));
+  const valueRow = y => {
+    const p=yearEnd[y]; if(!p) return '';
+    const dates=yearEndFxDates(p).map(fmtDate);
+    const hint=esc(I18n.p('ui-1644','לפי שער מ־{date}').replace('{date}',dates.join(', ')));
+    return `<span>${I18n.p('ui-1643','שווי התיק ב־31.12')}</span><b class="num">${dates.length?`<span role="img" title="${hint}" aria-label="${hint}">≈</span> `:''}${fmtMoney(cur==='USD'?p.u:p.c,cur,2)}</b>`;
+  };
   const kv = [
     [I18n.p("ui-0338","מגן מס זמין השנה"), m(TM.shieldNow), 'hl'],
     [I18n.p("ui-0339","מס רווחי הון ששולם השנה"), m(C.paid), ''],
@@ -5876,10 +5981,11 @@ function renderTaxBox(S){
   $('taxBox').innerHTML = `${I18n.p("ui-0365","<h3>🏛️ מס רווחי הון ומגן מס · ")}${C.y}${ib(`${I18n.p("ui-0349","מגן מס = ההפסד הממומש × שיעור המס (")}${state.settings.taxRate}${I18n.p("ui-0350","%), בשקלים של מס – כמו אצל הבנק. מכירה ברווח משתמשת קודם במגן: מס = רווח × שיעור המס פחות המגן הזמין. הפסד אחרי שכבר שולם מס באותה שנה – הבנק מחזיר את המס מהמגן (החזר צפוי = הערכה). הרווח לצורכי מס: לפי FIFO; בנייר דולרי – עלות בשקלים לפי השער היציג ביום הרכישה של כל קנייה או ביום תשלום מוקדם יותר, והנמוך מבין הרווח הנומינלי בשקלים לרווח הדולרי; בנייר שקלי – רווח ריאלי לפי המדד הידוע.")}${TM.approx?I18n.p("ui-0348"," <b>נתוני שער יציג/מדד לא נטענו – חישוב משוער.</b>"):''}${I18n.p("ui-0351"," המגן מתאפס ב-1 בינואר – הבנק מקזז רק בתוך שנת המס; כדי להעביר הפסד לשנה הבאה צריך להגיש דוח שנתי.")}`, I18n.p("ui-0352","איך מחושבים מס רווחי הון ומגן המס"))}</h3>
     ${taxPendNote(C)}
     <div class="kv">${kv.map(([l,v,c])=>`<div class="${c}"><span>${l}</span><b class="num">${v}</b></div>`).join('')}</div>
-    ${yrs.length ? `${I18n.p("ui-0364","<h3 style=\"margin-top:12px\">לפי שנות מס</h3>")}${yrs.slice().reverse().map(o=>`<div class="taxyr"><div class="yh">${o.y}${o.y===C.y?I18n.p("ui-0353"," · השנה"):''}${I18n.p("ui-0358","</div><div class=\"yg\">\n      <span>מס על רווחים</span><b class=\"num\">")}${m(o.gainTax)}${I18n.p("ui-0359","</b><span>מגן מס שנוצר</span><b class=\"num\">")}${m(o.lossShield)}${I18n.p("ui-0360","</b>\n      <span>קוזז ממגן מס</span><b class=\"num\">")}${m(o.used)}${I18n.p("ui-0361","</b><span>מס אחרי קיזוז</span><b class=\"num\">")}${m(o.due)}${I18n.p("ui-0362","</b>\n      <span>מס ששולם</span><b class=\"num\">")}${m(o.paid)}${I18n.p("ui-0363","</b><span>החזרי מס</span><b class=\"num\">")}${m(o.refund)}</b>
+    ${yrs.length ? `${I18n.p("ui-0364","<h3 style=\"margin-top:12px\">לפי שנות מס</h3>")}${yrs.map(o=>`<div class="taxyr"><div class="yh">${o.y}${o.y===C.y?I18n.p("ui-0353"," · השנה"):''}${o.b?`${I18n.p("ui-0358","</div><div class=\"yg\">\n      <span>מס על רווחים</span><b class=\"num\">")}${m(o.gainTax)}${I18n.p("ui-0359","</b><span>מגן מס שנוצר</span><b class=\"num\">")}${m(o.lossShield)}${I18n.p("ui-0360","</b>\n      <span>קוזז ממגן מס</span><b class=\"num\">")}${m(o.used)}${I18n.p("ui-0361","</b><span>מס אחרי קיזוז</span><b class=\"num\">")}${m(o.due)}${I18n.p("ui-0362","</b>\n      <span>מס ששולם</span><b class=\"num\">")}${m(o.paid)}${I18n.p("ui-0363","</b><span>החזרי מס</span><b class=\"num\">")}${m(o.refund)}</b>
       ${o.refundEst>0.005?`${I18n.p("ui-0354","<span>החזר צפוי (הערכה)</span><b class=\"num\">")}${m(o.refundEst)}</b>`:''}
       <span>${o.y===C.y?I18n.p("ui-0355","מגן מס זמין עכשיו"):I18n.p("ui-0356","מגן בסוף השנה (מתאפס)")}</span><b class="num">${m(o.shieldEnd)}</b>
-      ${o.b.has?`${I18n.p("ui-0357","<span>לפי רישומי הבנק: מגן / מס ממתין</span><b class=\"num\">")}${m(o.b.shieldBal)} / ${m(o.b.pending)}</b>`:''}</div></div>`).join('')}` : ''}
+      ${valueRow(o.y)}
+      ${o.b.has?`${I18n.p("ui-0357","<span>לפי רישומי הבנק: מגן / מס ממתין</span><b class=\"num\">")}${m(o.b.shieldBal)} / ${m(o.b.pending)}</b>`:''}</div>`:`</div><div class="yg">${valueRow(o.y)}</div>`}</div>`).join('')}` : ''}
 `;
 }
 
