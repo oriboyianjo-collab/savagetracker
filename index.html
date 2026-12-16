@@ -1959,7 +1959,7 @@ body:has(#sheet.open[data-approved-size]) header.top .val-partial,body:has(.ib-b
       <div class="seg nseg" id="perfSegPv" role="tablist" style="margin:2px 0 10px"><button type="button" class="on" data-pv="perf">📈 ביצועים</button><button type="button" data-pv="tx">🧾 עסקאות</button></div>
       <div class="ret-method-wrap"><div class="ret-method-head">שיטת תשואה <small>לכל התיק והטווחים</small></div><div class="seg ret-method" role="group" aria-label="שיטת חישוב תשואה"><button data-method="IRR" onclick="setReturnMethod('IRR')">IRR <small>משוקלל כסף</small></button><button class="on" data-method="TWR" onclick="setReturnMethod('TWR')">TWR יומי <small>משוקלל זמן</small></button></div><p class="ret-method-note"></p></div><div class="hstats pstats" id="hStats"></div>
       <div class="ytd" id="perfYtd"></div>
-      <div class="ctrls"><div class="seg sm" id="perfRange"><button data-v="1W">שבוע</button><button data-v="1M">חודש</button><button data-v="3M">3 ח׳</button><button data-v="YTD" class="on">YTD</button><button data-v="1Y">שנה</button><button data-v="ALL">הכול</button></div></div>
+      <div class="ctrls"><div class="seg sm" id="perfRange"><button data-v="1W">שבוע</button><button data-v="1M">חודש</button><button data-v="MTD">MTD</button><button data-v="3M">3 ח׳</button><button data-v="YTD" class="on">YTD</button><button data-v="1Y">שנה</button><button data-v="ALL">הכול</button></div></div>
       <div class="chart" id="perfChart"><div class="chart-msg" id="perfMsg">טוען…</div></div>
       <div class="bchips" id="bmChips" role="group" aria-label="מדדי השוואה – לחיצה מציגה/מסתירה את הקו"></div>
       <div class="ac bm-ac"><input id="bmSearch" type="search" placeholder="הוספת נייר" autocomplete="off" enterkeyhint="search" aria-label="הוספת מדד השוואה"><div class="ac-list" id="bmList"></div></div>
@@ -2000,7 +2000,7 @@ body:has(#sheet.open[data-approved-size]) header.top .val-partial,body:has(.ib-b
         <div class="btn-row"><button class="btn btn-light btn-sm" id="glbReset">↺ איפוס לברירת מחדל</button><button class="btn btn-primary btn-sm" id="glbDone">✓ סיום</button></div></div>
       <div class="ib-src" id="glbNote">מדדים מובילים לפי מדינה, בהשהיה. המחיר והשינוי כפי שמפורסמים.</div></div>
     <div class="card mkt-card" id="mktCard"><div class="h2row"><h2><span>שוק <button type="button" class="ib" data-ib-for="mktInfoSrc" data-ib-t="מקור הנתונים ושיטת התצוגה" aria-label="הסבר: מקור הנתונים ושיטת התצוגה" aria-haspopup="dialog">i</button></span> <small id="mktUpd"></small></h2><button class="btn btn-light btn-sm" id="mktEdit" aria-pressed="false">✏️ עריכה</button></div>
-      <div class="seg sm" id="mktRange"><button data-v="1D" class="on">יום</button><button data-v="1W">שבוע</button><button data-v="1M">חודש</button><button data-v="YTD">YTD</button><button data-v="1Y">שנה</button><button data-v="5Y">5 שנים</button><button data-v="MAX">מקסימום</button></div>
+      <div class="seg sm" id="mktRange"><button data-v="1D" class="on">יום</button><button data-v="1W">שבוע</button><button data-v="1M">חודש</button><button data-v="MTD">MTD</button><button data-v="YTD">YTD</button><button data-v="1Y">שנה</button><button data-v="5Y">5 שנים</button><button data-v="MAX">מקסימום</button></div>
       <div class="mkt-editbar" id="mktEditBar" hidden>
         <div class="ac"><input id="mktSearch" placeholder="הוספת נייר" autocomplete="off" enterkeyhint="search"><div class="ac-list" id="mktAc"></div></div>
         <div class="mkt-cat" id="mktCat"></div>
@@ -2126,7 +2126,7 @@ const XI_CAT=[
 function macd(a){let f=ema(a,12),s=ema(a,26),m=a.map((_,i)=>f[i]!=null&&s[i]!=null?f[i]-s[i]:null),start=m.findIndex(x=>x!=null),sig=Array(a.length).fill(null);if(start>=0)ema(m.slice(start),9).forEach((v,i)=>sig[i+start]=v);return {m,s:sig,h:m.map((v,i)=>v!=null&&sig[i]!=null?v-sig[i]:null)}}
 function profile(rows,n=24){let bars=rows.filter(d=>valid(d.volume)&&d.volume>=0),total=bars.reduce((s,d)=>s+d.volume,0);if(!total)return null;let lo=Math.min(...bars.map(d=>d.low??val(d))),hi=Math.max(...bars.map(d=>d.high??val(d)));if(!(hi>lo))return null;let step=(hi-lo)/n,bins=Array(n).fill(0);bars.forEach(d=>{let a=d.low??val(d),b=d.high??val(d);if(b<=a){bins[Math.min(n-1,Math.max(0,Math.floor((a-lo)/step)))]+=d.volume;return}for(let i=0;i<n;i++){let overlap=Math.max(0,Math.min(b,lo+(i+1)*step)-Math.max(a,lo+i*step));bins[i]+=d.volume*overlap/(b-a)}});return {lo,hi,step,bins,total}}
 function title(el){if(el.id==='miniChart')return I18n.p("ui-0001","תשואת התיק");if(el.id==='perfChart')return I18n.p("ui-0002","ביצועים והשוואות");if(el.id==='isChart')return typeof instSheet!=='undefined'&&instSheet?instSheet.it.n+' · '+(instSheet.it.sym||instSheet.it.q):I18n.p("ui-0003","גרף נייר");if(el.id==='posChartEl')return typeof sheetSym!=='undefined'?sheetSym:I18n.p("ui-0004","גרף פוזיציה");let p=el.closest('[data-rch]');return p?p.dataset.rch:I18n.p("ui-0005","גרף")}
-function snap(el){let X=el.__xh;if(!X||X.dead)return null;let items=(X.ctSeries||[]).filter(s=>s.options().priceScaleId!=='vol');let series=items.map((s,i)=>{try{let data=s.data().filter(d=>valid(val(d)));return {type:s.seriesType(),data,name:s.__ctName||'',markers:typeof s.markers==='function'?s.markers():[],color:s.options().color||s.options().lineColor||colors[i%colors.length]}}catch(e){return null}}).filter(s=>s&&s.data.length);if(!series.length)return null;return {title:title(el),series,volume:X.ctVolume||[],source:X.ctSource||'',context:X.ctContext||null,coverage:el.dataset.coverage||'',pct:el.id==='miniChart'||el.id==='perfChart',mask:!!X.mask}}
+function snap(el){let X=el.__xh;if(!X||X.dead)return null;let items=(X.ctSeries||[]).filter(s=>s.options().priceScaleId!=='vol');let series=items.map((s,i)=>{try{let data=s.data().filter(d=>valid(val(d)));return {type:s.seriesType(),data,name:s.__ctName||'',markers:typeof s.markers==='function'?s.markers():[],color:s.options().color||s.options().lineColor||colors[i%colors.length]}}catch(e){return null}}).filter(s=>s&&s.data.length);if(!series.length)return null;return {title:title(el),series,volume:X.ctVolume||[],source:X.ctSource||'',portfolioMini:el.id==='miniChart',context:X.ctContext||null,coverage:el.dataset.coverage||'',pct:el.id==='miniChart'||el.id==='perfChart',mask:!!X.mask}}
 async function expandChart(el){let s=snap(el);if(s){const c=s.context;if(c&&c.it&&(IV_OPT[c.range]||customRange(c.range))){try{const m=await workspaceInstrument(c.it,c.range,c.iv,c.style);open(m);return}catch(_){}}open(s)}else if(typeof toast==='function')toast(I18n.p("ui-0008","אין עדיין נתוני גרף להגדלה"))}
 function mountExpand(interval){if(!interval)return;const row=interval.parentElement;if(!row||!row.classList.contains('mini-ema-controls'))return;let b=row.querySelector(':scope > .mini-expand-open');if(!b){b=document.createElement('button');b.type='button';b.className='mini-expand-open';b.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H4v5M15 3h5v5M9 21H4v-5M15 21h5v-5"/></svg>';b.addEventListener('click',e=>{e.stopPropagation();const c=interval.id==='isIv'?document.getElementById('isChart'):interval.closest('.pc-ch')?.querySelector('.pc-chart');if(c)expandChart(c)});}const label=I18n.p("ui-0007","הגדלת הגרף וכלי ניתוח");b.setAttribute('aria-label',label);b.title=label;if(interval.nextElementSibling!==b)interval.after(b);const sample=interval.querySelector('button');if(sample){const r=sample.getBoundingClientRect();b.style.width=Math.max(38,r.width)+'px';b.style.height=Math.max(38,r.height)+'px';}}
 function install(el,c){let X=el.__xh;if(!X)return;X.ctSeries=[];
@@ -2364,7 +2364,7 @@ function priceContextView(el,c,primary,model,it,rowsMap){
  const cost=position&&Math.abs(position.qty)>1e-9&&position.avg?convertCur(position.avg,position.cur,(divisor===100?'GBP':it.cur)||position.cur)*divisor:null;
  const highLow=eligible?ctxHighLow(quote?.x,val(last)/divisor):null;
  const canCompare=eligible&&it.cur==='USD'&&marketOf(sym)==='us';
- const closeByTime=new Map(data.map(d=>[d.time,val(d)])),eventBar=ctxEventBar(data,ctx?.iv);
+ const closeByTime=new Map(data.map(d=>[d.time,val(d)])),eventBar=ctxEventBar(ctx?.range==='MTD'?data.filter(d=>ctxDay(d.time)>=mtdStart()):data,ctx?.iv);
  let compareSeries=null,comparison=null,compareStarted=false,compareFailed=false,filings=null,filingsStarted=false;
  let avgLine=null,highLines=[],eventMap=new Map(),selected=null,dead=false,box,line,tip;
  const buttons={},stats={},control=new AbortController();
@@ -2436,6 +2436,12 @@ function priceContextView(el,c,primary,model,it,rowsMap){
    if(dead)return;
    const bars=barRows(raw,'intraday',off);
    if(typeof last.time==='string')for(const b of bars)b.time=ctxDay(b.time);
+   if(ctx.range==='MTD'){
+    const start=mtdStart();
+    // Use each symbol's prior close, even if the feeds timestamp those closes differently.
+    if(!data.length||!bars.length||!mtdBasePrice(raw)||!mtdBasePrice(instCache[instKey(it,ctx.range,ctx.iv)]?.pts)||ctxDay(data[0].time)>=start){compareFailed=true;return;}
+    bars[0].time=data[0].time;
+   }
    comparison=ctxCompare(data,bars);
    if(!comparison.points.length)compareFailed=true;
   }).catch(()=>{if(!dead)compareFailed=true;}).finally(()=>{if(!dead){switches();setCompare();renderLegend();}});
@@ -2483,10 +2489,31 @@ function open(model,keep){if(active&&!keep)close();if(keep){keep.dead=true;keep.
  const ctx=model.context;let local=model.localRange||'ALL';
  timebox.innerHTML=I18n.p("ui-0013","<label>טווח <select data-ct-range aria-label=\"טווח זמן\"></select></label>")+(ctx?I18n.p("ui-0014","<label>אינטרוול <select data-ct-iv aria-label=\"אינטרוול נרות\"></select></label>"):'')+I18n.p("ui-0015","<button data-ct=tools aria-expanded=false>כלי ניתוח ▾</button><span class=\"ct-time-status\" role=\"status\"></span>");
  const rr=timebox.querySelector('[data-ct-range]'),ii=timebox.querySelector('[data-ct-iv]'),status=timebox.querySelector('.ct-time-status');
- const choices=ctx?INST_RANGES:[['1W',I18n.p("ui-0016","שבוע")],['1M',I18n.p("ui-0017","חודש")],['YTD','YTD'],['1Y',I18n.p("ui-0018","שנה")],['ALL',I18n.p("ui-0019","כל הנתונים שנטענו")]];
+ const choices=ctx?INST_RANGES:[['1W',I18n.p("ui-0016","שבוע")],['1M',I18n.p("ui-0017","חודש")],['MTD','MTD'],['YTD','YTD'],['1Y',I18n.p("ui-0018","שנה")],['ALL',I18n.p("ui-0019","כל הנתונים שנטענו")]];
  choices.forEach(([v,l])=>rr.add(new Option(l,v)));if(ctx&&customRange(ctx.range))rr.add(new Option(I18n.p("ui-0020","תאריכים שנבחרו"),ctx.range));rr.value=ctx?ctx.range:local;
  if(ii){(customRange(ctx.range)?['1D']:IV_OPT[ctx.range]).forEach(v=>ii.add(new Option(IV_LBL[v],v)));ii.value=ctx.iv;}
- async function changeTime(){if(A.loading)return;A.loading=true;rr.disabled=true;if(ii)ii.disabled=true;status.textContent=I18n.p("ui-0021","טוען…");try{let next;if(ctx){const range=rr.value,iv=range===ctx.range?ii.value:ivOf(range);next=await workspaceInstrument(ctx.it,range,iv,ctx.style);}else{const original=model.original||model;let last=original.series[0].data.at(-1).time,end=typeof last==='number'?last*1000:Date.parse(last),r=rr.value,start=r==='YTD'?Date.UTC(new Date(end).getUTCFullYear(),0,1):end-({'1W':7,'1M':31,'1Y':366}[r]||1e8)*864e5;const inside=d=>(typeof d.time==='number'?d.time*1000:Date.parse(d.time))>=start;next={...original,original,localRange:r,series:original.series.map(q=>({...q,data:q.data.filter(inside)})),volume:original.volume.filter(inside)};}if(A.dead)return;if(!next.series[0].data.length)throw Error(I18n.p("ui-0022","אין נתונים בטווח הזה"));const enabled=[...A.enabled];open(next,A);enabled.forEach(k=>{const b=active.root.querySelector('[data-ind='+k+']');if(b&&!b.disabled)b.click()});}catch(e){if(A.dead)return;status.textContent=e.message||I18n.p("ui-0023","לא ניתן לטעון את הטווח");rr.value=ctx?ctx.range:local;rr.disabled=false;if(ii)ii.disabled=false;A.loading=false;}}
+ async function changeTime(){
+  if(A.loading)return;A.loading=true;rr.disabled=true;if(ii)ii.disabled=true;status.textContent=I18n.p("ui-0021","טוען…");
+  try{
+   let next;
+   if(ctx){
+    const range=rr.value,iv=range===ctx.range?ii.value:range==='MTD'?await instChartInterval(ctx.it,range,{warm:true,tools:true}):ivOf(range);
+    next=await workspaceInstrument(ctx.it,range,iv,ctx.style);
+   }else{
+    const original=model.original||model,last=original.series[0].data.at(-1).time,t=d=>typeof d==='number'?d*1000:Date.parse(d);
+    const end=t(last),date=new Date(end),r=rr.value;
+    const start=r==='MTD'?Date.UTC(date.getUTCFullYear(),date.getUTCMonth(),1):r==='YTD'?Date.UTC(date.getUTCFullYear(),0,1):end-({'1W':7,'1M':31,'1Y':366}[r]||1e8)*864e5;
+    const inside=d=>t(d.time)>=start;
+    const series=r==='MTD'&&original.portfolioMini?await miniMtdWorkspace(original,new Date(start).toISOString().slice(0,10)):original.series.map(q=>{
+     const visible=q.data.filter(inside),base=r==='MTD'&&visible.length?q.data.findLast(d=>!inside(d)):null;
+     return {...q,data:base?[base,...visible]:visible};
+    });
+    next={...original,original,localRange:r,series,volume:original.volume.filter(inside)};
+   }
+   if(A.dead)return;if(!next.series[0]?.data.length)throw Error(I18n.p("ui-0022","אין נתונים בטווח הזה"));
+   const enabled=[...A.enabled];open(next,A);enabled.forEach(k=>{const b=active.root.querySelector('[data-ind='+k+']');if(b&&!b.disabled)b.click()});
+  }catch(e){if(A.dead)return;status.textContent=e.message||I18n.p("ui-0023","לא ניתן לטעון את הטווח");rr.value=ctx?ctx.range:local;rr.disabled=false;if(ii)ii.disabled=false;A.loading=false;}
+ }
  rr.addEventListener('change',changeTime);ii?.addEventListener('change',changeTime);
  // In-chart choices rotate with the workspace; native OS select popups do not.
  let choicePanel=null,choiceOpener=null;
@@ -5158,17 +5185,18 @@ function paintRowRchg(box, it, range, pts){
   const el = host.querySelector('[data-pc-rchg]') || host;
   const q = iq(it);
   const base = range==='1D' ? (q && q.prev) : instRangeBase(it, range, pts||[]);
-  const end = customRange(range) ? ((pts&&pts.length)?pts[pts.length-1][1]:null) : (q && q.price!=null ? q.price : ((pts&&pts.length)?pts[pts.length-1][1]:null));
+  const end = range==='MTD' ? mtdLastPrice(pts) : customRange(range) ? ((pts&&pts.length)?pts[pts.length-1][1]:null) : (q && q.price!=null ? q.price : ((pts&&pts.length)?pts[pts.length-1][1]:null));
   const ch = chgInst(it, end, base);
   el.innerHTML = ch.t;
   el.className = 'num '+cls(ch.c);
 }
-async function drawRowChart(box){ const sym = box.dataset.rch, a = assetOf(sym) || {}, it = secInst({sym, type:a.type||'stock', currency:a.currency}), R = rowRange[sym] || 'YTD', iv = ivOf(R), el = box.querySelector('.pc-chart');
+async function drawRowChart(box){ const sym = box.dataset.rch, a = assetOf(sym) || {}, it = secInst({sym, type:a.type||'stock', currency:a.currency}), R = rowRange[sym] || 'YTD', el = box.querySelector('.pc-chart');
   const seq = (box.__seq = (box.__seq||0) + 1), cnd = (rowStyle[sym] || 'candle')==='candle';
   box.querySelectorAll('[data-rcr] button').forEach(b=>b.classList.toggle('on', b.dataset.v===R)); box.querySelectorAll('[data-rcs] button').forEach(b=>b.classList.toggle('on', b.dataset.v===(cnd?'candle':'line')));
-  box.querySelector('[data-rci]').innerHTML = IV_OPT[R].map(v=>`<button data-v="${v}" class="${v===iv?'on':''}">${IV_LBL[v]}</button>`).join(''); MiniEMA.mountControls(box.querySelector('[data-rci]')); MiniSMA.mountControls(box.querySelector('[data-rci]')); ChartTools.mountExpand(box.querySelector('[data-rci]'));
   const old = rowCharts.get(el); if(old){ try{ old.remove(); }catch(e){} rowCharts.delete(el); } el.querySelectorAll('.tv-lightweight-charts, table').forEach(x=>x.remove());
   historyCoverage(el,box.querySelector('[data-rccoverage]'),'',[]); const msg = el.querySelector('.chart-msg'); msg.style.display = 'flex'; msg.textContent = I18n.p("ui-0262","טוען גרף…");
+  const iv=R==='MTD'?await instChartInterval(it,R,{warm:true}):ivOf(R); if(seq!==box.__seq || !el.isConnected)return;
+  box.querySelector('[data-rci]').innerHTML = IV_OPT[R].map(v=>`<button data-v="${v}" class="${v===iv?'on':''}">${IV_LBL[v]}</button>`).join(''); MiniEMA.mountControls(box.querySelector('[data-rci]')); MiniSMA.mountControls(box.querySelector('[data-rci]')); ChartTools.mountExpand(box.querySelector('[data-rci]'));
   if(!iqLive(it)) await instQuotes([it]); const pts = withLive(it, R, await instBars(it, R, iv, 0, {warm:true})); if(seq!==box.__seq || !el.isConnected) return;
   paintRowRchg(box, it, R, pts);
   historyCoverage(el,box.querySelector('[data-rccoverage]'),R,instCache[instKey(it,R,iv)]?.pts||[],it); if(pts.length < 2 || !lwOk()){ msg.textContent = I18n.p("ui-0263","אין נתונים לטווח הזה"); return; } msg.style.display = 'none';
@@ -5229,6 +5257,10 @@ function destroyPerf(){ perfLbl = null; const b = document.querySelector('#perfC
 // "הכול" uses the header's since-start formula instead ((value − net deposits) / net deposits), so it equals the header exactly.
 let perfYtd = null;
 function ytdStart(){ return today().slice(0,4)+'-01-01'; }
+function mtdStart(){ return today().slice(0,7)+'-01'; }
+function mtdPreviousStart(){ return addDays(mtdStart(),-1).slice(0,7)+'-01'; }
+function chartRangeStart(range){ return range==='MTD' ? mtdStart() : range==='YTD' ? ytdStart() : addDays(today(), -RANGE_DAYS[range]); }
+function portfolioMtdLabel(){ return I18n.language==='en' ? 'Portfolio month to date' : 'התיק מתחילת החודש'; }
 function ytdBase(all){ return rangeBase(all, ytdStart()); }
 function rangeBase(all, rStart){
   if(!all || !all.length) return null;
@@ -5281,7 +5313,7 @@ async function renderPerf(S){
   if(token!==perfToken)return;if(!perf||!perf.all.length){msg.textContent=I18n.p("ui-0279","אין נתונים בטווח הזה");return;}S=computeAll();
   perfYtd = perf.ytd; renderYtd(S);
   const isAll = ui.perfRange==='ALL';
-  const rStart = isAll ? perf.all[0].date : ui.perfRange==='YTD' ? ytdStart() : addDays(today(), -RANGE_DAYS[ui.perfRange]);
+  const rStart = isAll ? perf.all[0].date : chartRangeStart(ui.perfRange);
   const pts = perf.pts.filter(p=>p.date >= rStart);
   if(!pts.length){ msg.textContent=I18n.p("ui-0280","אין נתונים בטווח הזה"); return; }
   // base day = the close before the range starts (the same day rangeBase uses: 0% by construction); a range that starts before the
@@ -5309,11 +5341,11 @@ async function renderPerf(S){
   {
     const s = perfChart.addLineSeries({color:chartTheme().line, lineWidth:3, priceLineVisible:false, lastValueVisible:false});
     s.setData([{time:baseDate, value:0}, ...series.filter(x=>x.r && x.r.pct!=null).map(({p,r})=>({time:p.date, value:r.pct}))]);
-    legend.push(['#2563eb',I18n.p("ui-0281","התיק · ")+methodName()]); perfLive = {mode:'ret', series:s};
+    legend.push(['#2563eb',(ui.perfRange==='MTD'?portfolioMtdLabel()+' · ':I18n.p("ui-0281","התיק · "))+methodName()]); perfLive = {mode:'ret', series:s};
   }
   if(perfLive) Object.assign(perfLive, {date:lastP.date, usd, cur:C, ret:liveRet});
   const lblLines = perfLive ? [{series:perfLive.series, color:chartTheme().line}] : [];
-  cmp.push(`<div>${ui.perfRange==='YTD' ? I18n.p("ui-0282","התיק מתחילת השנה") : isAll ? I18n.p("ui-0283","התיק מאז הפתיחה") : I18n.p("ui-0284","התיק בטווח")}<b id="perfPortRet" class="num ${cls(last.gain)}">${portRet!=null ? fmtPct(portRet) : '—'}</b><span id="perfPortAmt" class="d num ${cls(last.gain)}">${fmtSigned(last.gain,C,0)}</span></div>`);
+  cmp.push(`<div>${ui.perfRange==='MTD' ? portfolioMtdLabel() : ui.perfRange==='YTD' ? I18n.p("ui-0282","התיק מתחילת השנה") : isAll ? I18n.p("ui-0283","התיק מאז הפתיחה") : I18n.p("ui-0284","התיק בטווח")}<b id="perfPortRet" class="num ${cls(last.gain)}">${portRet!=null ? fmtPct(portRet) : '—'}</b><span id="perfPortAmt" class="d num ${cls(last.gain)}">${fmtSigned(last.gain,C,0)}</span></div>`);
   { const V0 = before ? vOf(before) : 0, ch = series[series.length-1].V - V0, dd = ndOf(lastP) - (before ? ndOf(before) : 0);
     perfLive.V0 = V0; perfLive.diffs = [];
     cmp.push(`${I18n.p("ui-0285","<div>שינוי בשווי<b id=\"perfChg\" class=\"num ")}${cls(ch)}">${fmtSigned(ch,C,0)}${I18n.p("ui-0286","</b><span class=\"d muted\">מתוכו הפקדות נטו <span class=\"num\">")}${fmtSigned(dd,C,0)}</span></span></div>`); }
@@ -5701,12 +5733,22 @@ function bmLegHtml(items){ return items.map(([c,t,v,id])=>`<span><i style="backg
 const MINI_KEY = 'portfolioTracker.miniOpen';
 function miniOpen(){ try{ return localStorage.getItem(MINI_KEY) !== '0'; }catch(e){ return true; } }
 function applyMiniOpen(){ const o = miniOpen(), card = $('miniCard'), b = $('miniTgl'); if(!card) return; card.classList.toggle('collapsed', !o);
-  const r = $('miniRange') && $('miniRange').querySelector('.on'), rn = $('miniRng'); if(rn) rn.textContent = r && !/^(YTD|ALL)$/.test(r.dataset.v) ? ' · '+r.textContent.trim() : '';   // YTD / ALL: the label already names the range
+  const r = $('miniRange') && $('miniRange').querySelector('.on'), rn = $('miniRng'); if(rn) rn.textContent = r && !/^(MTD|YTD|ALL)$/.test(r.dataset.v) ? ' · '+r.textContent.trim() : '';   // MTD / YTD / ALL: the label already names the range
   if(b){ b.textContent = o ? '▴' : '▾'; b.setAttribute('aria-expanded', String(o)); b.setAttribute('aria-label', o ? I18n.p("ui-0311","כיווץ גרף הביצועים") : I18n.p("ui-0312","הצגת גרף הביצועים")); } }
 // The same series as the performance tab's value chart (buildPerformance + rangeBase/ytdCalc): value in the header currency (₪/$),
 // the range shared with the tab (ui.perfRange, both chip rows kept in sync), the range return = the tab's "התיק בטווח"
 // ("הכול" = since-start like the header). It is rebuilt only when its inputs change (range, currency, eye, transactions, day);
 // a live price tick only moves today's point (cheap), so it never slows the screen's live updates.
+// Recompute an expanded portfolio MTD from the ledger, rather than slicing YTD percentages.
+async function miniMtdWorkspace(model, start){
+  const perf=await buildPerformance(); if(!perf)return [];
+  const pts=perf.pts.filter(p=>p.date>=start); if(!pts.length)return [];
+  const before=perf.all.findLast(p=>p.date<start), base={date:before?.date||addDays(pts[0].date,-1)};
+  const C=dispCur(), usd=C==='USD', RB=rangeBase(perf.all,start), bq=QUICK_BM.filter(q=>bmQuick().includes(q.k));
+  const benchmarks=await Promise.all(bq.map(async q=>({q,h:(await quickBmHist(q,addDays(base.date,-10))).h})));
+  const data=[{time:base.date,value:0}, ...pts.map(p=>({time:p.date,value:ytdCalc(RB,p.date===today()?currencyEconomic(C).equity:usd?p.u:p.c,usd,p.date)?.pct})).filter(p=>p.value!=null)];
+  return [{...model.series[0],data},...benchmarks.flatMap(({q,h})=>{const b=benchSeries(h,pts,base,C);return b?[{type:'Line',name:q.n,color:q.color,data:b.data}]:[];})];
+}
 let miniChart = null, miniLive = null, miniKey = '', miniToken = 0;
 function miniSig(){ const t = state.txs; return [returnMethod,ui.perfRange, dispCur(), bmQuick().join(','), t.length, t.reduce((a,x)=>Math.max(a, x.ts||0), 0), today()].join('|'); }
 function destroyMini(){ miniLbls = null; { const b = document.querySelector('#miniChart > .endlbls'); if(b) b.remove(); } if(miniChart){ miniChart.remove(); miniChart = null; } miniLive = null; miniKey = ''; }
@@ -5723,7 +5765,7 @@ async function renderMini(S, force){
   const msg = $('miniMsg'), token = ++miniToken;
   if(!lwOk()){ msg.style.display = 'flex'; msg.textContent = I18n.p("ui-0313","לא ניתן לטעון את ספריית הגרפים"); return; }
   const perf = await buildPerformance(); if(token!==miniToken || !perf) return;
-  const isAll = ui.perfRange==='ALL', rStart = isAll ? perf.all[0].date : ui.perfRange==='YTD' ? ytdStart() : addDays(today(), -RANGE_DAYS[ui.perfRange]);
+  const isAll = ui.perfRange==='ALL', rStart = isAll ? perf.all[0].date : chartRangeStart(ui.perfRange);
   const pts = perf.pts.filter(p=>p.date >= rStart);
   const bq = QUICK_BM.filter(q=>bmQuick().includes(q.k)), before = isAll ? null : perf.all.filter(p=>p.date < rStart).pop();   // same base day as the tab
   const base = pts.length ? {date: before ? before.date : addDays(pts[0].date, -1), fx: before ? before.fx : pts[0].fx} : null;
@@ -5753,7 +5795,7 @@ async function renderMini(S, force){
   miniChart.timeScale().fitContent();
   miniLbls = endLabels(miniChart, el, mLines);
   miniLive = {series:s, date:lastP.date, ret, C, eqNow, pctMode};
-  $('miniLbl').textContent = ui.perfRange==='YTD' ? I18n.p("ui-0316","התיק מתחילת השנה") : isAll ? I18n.p("ui-0317","התיק מאז הפתיחה") : I18n.p("ui-0318","התיק בטווח");
+  $('miniLbl').textContent = ui.perfRange==='MTD' ? portfolioMtdLabel() : ui.perfRange==='YTD' ? I18n.p("ui-0316","התיק מתחילת השנה") : isAll ? I18n.p("ui-0317","התיק מאז הפתיחה") : I18n.p("ui-0318","התיק בטווח");
   setMiniRet(ret(eqNow(S), S), C);
 }
 function updateMiniLive(S){
@@ -5950,7 +5992,7 @@ const MKT_CAT = [
 const MKT_BY = Object.fromEntries(MKT_CAT.map(x=>[x.k, x]));
 const MKT_DEFAULT = ['spx','ndx','gold','silver','btc','wti','brent','us10y','us30y'];
 const MKT_KEY = 'portfolioTracker.market.v1', WL_KEY = 'portfolioTracker.watch.v1';
-const INST_RANGES = [['1D',I18n.p("ui-0373","יום")],['1W',I18n.p("ui-0374","שבוע")],['1M',I18n.p("ui-0375","חודש")],['YTD','YTD'],['1Y',I18n.p("ui-0376","שנה")],['5Y',I18n.p("ui-0377","5 שנים")],['MAX',I18n.p("ui-0378","מקסימום")]];
+const INST_RANGES = [['1D',I18n.p("ui-0373","יום")],['1W',I18n.p("ui-0374","שבוע")],['1M',I18n.p("ui-0375","חודש")],['MTD','MTD'],['YTD','YTD'],['1Y',I18n.p("ui-0376","שנה")],['5Y',I18n.p("ui-0377","5 שנים")],['MAX',I18n.p("ui-0378","מקסימום")]];
 function loadJ(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
 function cleanMkt(c){ c = c && Array.isArray(c.keys) ? c : {keys:MKT_DEFAULT.slice(), meta:{}}; c.meta = c.meta || {};
   c.keys = c.keys.filter((k,i,a)=>a.indexOf(k)===i && (MKT_BY[k] || (/^sec:/.test(k) && c.meta[k] && c.meta[k].sym))); return c; }
@@ -6026,7 +6068,7 @@ function chgInst(it, a, b){ if(a==null || b==null || !b) return {t:'—', c:0};
   const abs = israelIndexMeta(it.sym) ? (d>=0?'+':'')+d.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}) : it.sec ? fmtSignedRaw(d, it.cur, Math.abs(d)<1 ? 3 : 2) : (d>=0?'+':'') + d.toLocaleString('en-US',{minimumFractionDigits:it.dp, maximumFractionDigits:it.dp});
   const p=d/b*100, pct=p<0&&p>-100&&p.toFixed(2)==='-100.00'?p.toFixed(6)+'%':fmtPct(p); return {t:`${abs} (${pct})`, c:d}; }
 // ---- bars ----
-const instCache = {}, INST_TTL = {'1D':5*60e3, '1W':15*60e3, '1M':3*3600e3, 'YTD':3*3600e3, '1Y':6*3600e3, '5Y':12*3600e3, 'MAX':24*3600e3};
+const instCache = {}, INST_TTL = {'1D':5*60e3, '1W':15*60e3, '1M':3*3600e3, 'MTD':3*3600e3, 'YTD':3*3600e3, '1Y':6*3600e3, '5Y':12*3600e3, 'MAX':24*3600e3};
 let barQ = [], barRunning = 0;
 const instPending=new Map();
 function barPromote(key){ const j=barQ.find(x=>x.key===key);if(j){j.priority=1;barQ.sort((a,b)=>b.priority-a.priority);} }
@@ -6034,10 +6076,19 @@ function barSlot(fn,priority=0,key=''){ return new Promise((res,rej)=>{const job
 const nyFmt = new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23'});
 function nyParts(ms){ const o = Object.fromEntries(nyFmt.formatToParts(new Date(ms)).map(p=>[p.type, p.value])); return {d:`${o.year}-${o.month}-${o.day}`, hm:+(o.hour+o.minute)}; }
 // v69: bar interval per range – only what CNBC serves (1M/5M/10M/30M/1H intraday ≈ last 3 months, 1D/1W/1MO) and sensible for the range
-const IV_OPT = {'1D':['1M','5M','10M','30M','1H'], '1W':['5M','10M','30M','1H','1D'], '1M':['30M','1H','1D'], 'YTD':['1D','1W'], '1Y':['1D','1W'], '5Y':['1D','1W','1MO'], 'MAX':['1D','1W','1MO']};
-const IV_DEF = {'1D':'5M', '1W':'1H', '1M':'1D', 'YTD':'1D', '1Y':'1D', '5Y':'1D', 'MAX':'1D'}, IV_LBL = {'1M':'1m','5M':'5m','10M':'10m','30M':'30m','1H':'1h','1D':'1D','1W':'1W','1MO':'1M'}, IV_KEY = 'portfolioTracker.chartIv.v1';
+const IV_OPT = {'1D':['1M','5M','10M','30M','1H'], '1W':['5M','10M','30M','1H','1D'], '1M':['30M','1H','1D'], 'MTD':['30M','1H','1D'], 'YTD':['1D','1W'], '1Y':['1D','1W'], '5Y':['1D','1W','1MO'], 'MAX':['1D','1W','1MO']};
+const IV_DEF = {'1D':'5M', '1W':'1H', '1M':'1D', 'MTD':'1D', 'YTD':'1D', '1Y':'1D', '5Y':'1D', 'MAX':'1D'}, IV_LBL = {'1M':'1m','5M':'5m','10M':'10m','30M':'30m','1H':'1h','1D':'1D','1W':'1W','1MO':'1M'}, IV_KEY = 'portfolioTracker.chartIv.v1';
 const customRange=r=>/^CUSTOM:\d{4}-\d{2}-\d{2}:\d{4}-\d{2}-\d{2}$/.test(r||'')?{from:r.split(':')[1],to:r.split(':')[2]}:null;
 const ivOf = range=>{ if(customRange(range))return '1D';const m = loadJ(IV_KEY) || {}, v = m[range]; return IV_OPT[range].includes(v) ? v : IV_DEF[range]; };
+// Count sessions reported by the feed, not weekdays: holidays and exchange calendars differ.
+async function instChartInterval(it,range,opts,remember=true){
+  if(range!=='MTD')return remember?ivOf(range):IV_DEF[range];
+  const saved=remember?(loadJ(IV_KEY)||{}).MTD:null;
+  if(IV_OPT.MTD.includes(saved))return saved;
+  const start=Date.parse(mtdStart()), daily=await instBars(it,range,'1D',0,opts);
+  const sessions=new Set(daily.filter(p=>p[0]>=start).map(p=>Math.floor(p[0]/864e5)));
+  return daily.length&&sessions.size<3 ? '1H' : IV_DEF.MTD;
+}
 const ivSet = (range, v)=>{ const m = loadJ(IV_KEY) || {}; m[range] = v; try{ localStorage.setItem(IV_KEY, JSON.stringify(m)); }catch(e){} };
 const ivIntra = iv=>/M$|H$/.test(iv) && iv!=='1MO';
 const instKey = (it, range, iv)=>it.q+'|'+range+(iv && iv!==IV_DEF[range] ? '|'+iv : '');
@@ -6050,10 +6101,10 @@ function warmupFrom(startDate, iv, needed){ if(!(needed>0)) return startDate;
   const per={'1M':390,'5M':78,'10M':39,'30M':13,'1H':6.5}[iv]; let days;
   if(iv==='1W') days=needed*7+14; else if(iv==='1MO') days=needed*31+31; else if(per) days=Math.ceil(Math.ceil(needed/per)*1.7+7); else days=Math.ceil(needed*1.7+14);
   const d=addDays(startDate,-days); return d<'1900-01-01' ? '1900-01-01' : d; }
-// Visible-range rule on raw CNBC bars (tradeTime 'yyyymmdd…'): custom = inside [from,to]; YTD keeps everything here (the prior-close split happens on pts);
+// Custom = inside [from,to]; MTD/YTD keep the lookback here (the prior-close split happens on pts).
 // every other range = bars from the visible start. Warm-up bars before the start are dropped from the visible series.
 function visibleBars(range, bars, cr, startYmd){ if(cr) return bars.filter(b=>{const d=String(b.tradeTime).slice(0,8);return d>=cr.from.replace(/-/g,'')&&d<=cr.to.replace(/-/g,'')});
-  if(range==='YTD'||range==='MAX') return bars; return bars.filter(b=>String(b.tradeTime).slice(0,8)>=startYmd); }
+  if(range==='MTD'||range==='YTD'||range==='MAX') return bars; return bars.filter(b=>String(b.tradeTime).slice(0,8)>=startYmd); }
 function prefixCloses(it,range,iv){ const c=instCache[instKey(it,range,iv)]; return c&&c.full&&c.warmBars ? c.full.slice(0,c.warmBars).map(p=>p[1]) : []; }
 function setMiniPrefix(el,closes){ MiniEMA.setPrefix(el,closes); MiniSMA.setPrefix(el,closes); }
 // v161: CNBC's /adjusted/ daily bars sometimes carry an EXTRA split factor that never happened (OKLL: ×5 before 2026-08-19; SQQQ: ×5 before 2020-08-17).
@@ -6071,6 +6122,7 @@ function applySplitFixes(bars, fixes){ if(!fixes || !fixes.length) return bars;
   return bars.map(b=>{ const d = String(b.tradeTime).slice(0,8); let f = 1; fixes.forEach(x=>{ if(d < x.d) f *= x.f; }); return f===1 ? b : Object.assign({}, b, ...['close','open','high','low'].map(k=>({[k]: +b[k]/f}))); }); }
 function instBarFresh(c,it,range,iv,need=0){
  if(!c||Date.now()-c.at<0||Date.now()-c.at>=(customRange(range)?24*3600e3:INST_TTL[range]))return false;
+ if(range==='MTD'&&(c.month!==mtdStart()||(c.pts.length<4&&c.fetchedDay!==today())))return false;
  if(need>0&&(c.warmBars||0)<need&&(c.warmAsked||0)<need)return false;   // a short (background) entry is upgraded once; a feed that has less history is not asked again
  const q=range==='1D'&&iv===IV_DEF['1D']?iq(it):null;
  return !(c.day&&q?.date&&c.day!==q.date);
@@ -6083,6 +6135,7 @@ function instBars(it,range,iv,priority=0,opts){
 }
 async function instBarsLoad(it, range, iv, priority=0, need=0){
   iv = iv || (customRange(range)?'1D':IV_DEF[range]); const key = instKey(it, range, iv), c = instCache[key], t0 = Date.now(); if(instBarFresh(c,it,range,iv,need)) return c.pts;
+  const month=range==='MTD'?mtdStart():null, monthTime=month?Date.parse(month):null, fetchedDay=month?today():null;
   const keepWarm = ()=>{ const cur = instCache[key]; return cur && (cur.warmAsked||0) > need && cur.at >= t0 ? cur : null; };   // a slower short fetch must not overwrite a warm entry stored meanwhile
   if(it.der){ // v86: JPY/ILS, CHF/ILS – bar by bar from USD/ILS ÷ USD/JPY (or USD/CHF); each USD/ILS bar takes the latest other bar at or before its time
     // (within one bar step), so gaps never pair far-apart prices. High/low: the ratio's open/close extremes widened by the legs' own ranges (approximate)
@@ -6094,11 +6147,15 @@ async function instBarsLoad(it, range, iv, priority=0, need=0){
       return pts; };
     const pts = comb(A, B); let full = pts, warmBars = 0;
     if(need && pts.length){ const FA = (instCache[instKey(la, range, iv)]||{}).full, FB = (instCache[instKey(lb, range, iv)]||{}).full; if(FA && FB){ const pre = comb(FA, FB).filter(p=>p[0] < pts[0][0]); warmBars = pre.length; full = pre.concat(pts); } }
-    if(pts.length) instCache[key] = {at:Date.now(), pts, full, warmBars, warmAsked:need};   // an empty result (a leg timed out) is not remembered
+    if(pts.length) instCache[key] = {at:Date.now(), pts, full, warmBars, warmAsked:need, month, fetchedDay};   // an empty result (a leg timed out) is not remembered
     return pts; }
+  // The final intraday tick may be extended-hours or may not cover the official close.
+  // Fetch the daily close outside barSlot, so concurrent intraday loads cannot block its queue.
+  const priorStart=month?Date.parse(mtdPreviousStart()):null;
+  const dailyBase = month&&ivIntra(iv) ? (await instBars(it,range,'1D',priority)).findLast(p=>p[0]<monthTime&&p[0]>=priorStart) : null;
   return barSlot(async()=>{
     const q = iq(it), td = today(), day = q && q.date ? q.date : td, ymd = d=>d.replace(/-/g,'')+'000000';
-    const cr=customRange(range); const spec = cr?['1D',cr.from,addDays(cr.to,1)]:range==='1D' ? [iv, day, addDays(day,1)] : range==='1W' ? [iv, addDays(td,-7), addDays(td,1)] : [iv, range==='1M' ? addDays(td,-31) : range==='YTD' ? (td.slice(0,4)-1)+'-12-24' : range==='1Y' ? addDays(td,-366) : range==='MAX' ? '1900-01-01' : addDays(td,-1827), addDays(td,1)];
+    const cr=customRange(range); const spec = cr?['1D',cr.from,addDays(cr.to,1)]:range==='1D' ? [iv, day, addDays(day,1)] : range==='1W' ? [iv, addDays(td,-7), addDays(td,1)] : [iv, range==='1M' ? addDays(td,-31) : month ? addDays(month,-10) : range==='YTD' ? (td.slice(0,4)-1)+'-12-24' : range==='1Y' ? addDays(td,-366) : range==='MAX' ? '1900-01-01' : addDays(td,-1827), addDays(td,1)];
     if(cr&&it.q==='SQQQ'&&cr.from<'2020-08-17'){spec[1]=cr.from<'2020-08-14'?cr.from:'2020-08-14';spec[2]=cr.to<'2020-08-17'?'2020-08-18':spec[2];}
     const k = isTaseSec(it.q) ? 100 : 1;
     let pts = [], prefix = [];
@@ -6124,17 +6181,24 @@ async function instBarsLoad(it, range, iv, priority=0, need=0){
       if(cr)bars=bars.filter(b=>{const d=String(b.tradeTime).slice(0,8);return d>=cr.from.replace(/-/g,'')&&d<=cr.to.replace(/-/g,'')});
       pts = mapPts(bars);
       if(ivIntra(iv) && it.stock) pts = pts.filter(p=>{ const x = nyParts(p[0]); return x.hm>=930 && x.hm<1600 && (range!=='1D' || x.d===day); });
+      if(month){
+        pts.sort((a,b)=>a[0]-b[0]);
+        const prior=pts.findLast(p=>p[0]<monthTime&&p[0]>=priorStart), visible=pts.filter(p=>p[0]>=monthTime);
+        const sameDay=prior&&dailyBase&&Math.floor(prior[0]/864e5)===Math.floor(dailyBase[0]/864e5);
+        const base=ivIntra(iv)?(dailyBase?[sameDay?prior[0]:dailyBase[0],dailyBase[1]]:null):prior;
+        pts=base?[base,...visible]:visible;
+      }
       if(range==='YTD'){ const y0 = Date.parse(td.slice(0,4)+'-01-01T00:00:00Z'); const before = pts.filter(p=>p[0] < y0); pts = (before.length ? [before[before.length-1]] : []).concat(pts.filter(p=>p[0] >= y0)); }
       if(need && pts.length){ let fa = mapPts(allBars); if(ivIntra(iv) && it.stock) fa = fa.filter(p=>{ const x = nyParts(p[0]); return x.hm>=930 && x.hm<1600; });
         prefix = fa.filter(p=>p[0] < pts[0][0]).sort((x,y)=>x[0]-y[0]); }
-    }catch(e){ console.warn('bars', it.q, range, e.message); if(c) return c.pts; }
+    }catch(e){ console.warn('bars', it.q, range, e.message); if(c&&(!month||c.month===month)) return c.pts; }
     if(range==='1D' && !pts.length && !it.y){ try{   // closed market / pre-market / quote date unknown: nothing for the quote day -> show the last trading session found in the previous days
       const j = await fetchJSON(`https://ts-api.cnbc.com/harmony/app/bars/${encodeURIComponent(cnbcSymbol(it.q))}/${iv}/${ymd(need ? warmupFrom(addDays(day,-6), iv, need) : addDays(day,-6))}/${ymd(addDays(day,1))}/adjusted/EST5EDT.json`, 12000);   // ST-EMA-WARMUP: the warm-up window also applies when the quote day has no bars yet
       let all = ((j && j.barData && j.barData.priceBars) || []).map(b=>{ const c = +b.close/k, o = +b.open/k || c, h = +b.high/k || Math.max(o,c), l = +b.low/k || Math.min(o,c); return [+b.tradeTimeinMills, c, o, h, l, b.volume!=null && Number.isFinite(+b.volume) && +b.volume>=0 ? +b.volume : null]; }).filter(p=>p[0] && p[1] > 0);
       if(ivIntra(iv) && it.stock) all = all.filter(p=>{ const x = nyParts(p[0]); return x.hm>=930 && x.hm<1600; });
       if(all.length){ const lastT = all[all.length-1][0], ld = it.stock ? nyParts(lastT).d : null; pts = all.filter(p=>ld ? nyParts(p[0]).d===ld : p[0] >= lastT - 12*3600e3); prefix = need && pts.length ? all.filter(p=>p[0] < pts[0][0]) : []; }
     }catch(e){ console.warn('bars 1D last session', it.q, e.message); } }
-    if(pts.length || !it.sec){ const kw = keepWarm(); if(kw) return kw.pts; instCache[key] = {at:Date.now(), pts, full:prefix.concat(pts), warmBars:prefix.length, warmAsked:need, day:range==='1D'&&iv===IV_DEF['1D']&&pts.length&&nyParts(pts[pts.length-1][0]).d===day?day:null}; } return pts; },priority,key); }   // v87: an empty answer for a security (feed hiccup) isn't remembered – the next try asks again
+    if(pts.length || !it.sec){ const kw = keepWarm(); if(kw) return kw.pts; instCache[key] = {at:Date.now(), pts, full:prefix.concat(pts), warmBars:prefix.length, warmAsked:need, month, fetchedDay, day:range==='1D'&&iv===IV_DEF['1D']&&pts.length&&nyParts(pts[pts.length-1][0]).d===day?day:null}; } return pts; },priority,key); }   // v87: an empty answer for a security (feed hiccup) isn't remembered – the next try asks again
 // MAX means all records available from this feed, never a claim of complete IPO history.
 function customReturnOk(it,pts){if(!pts||pts.length<2)return false;const d=new Date(pts[0][0]).toISOString().slice(0,10);return ['AAPL','MSFT','NVDA','TSLA'].includes(it?.q)||(it?.q==='SQQQ')||({IBM:'2021-11-04',GE:'2024-04-02',F:'2023-02-10'}[it?.q]&&d>={IBM:'2021-11-04',GE:'2024-04-02',F:'2023-02-10'}[it.q]);}
 function rangeBasisPending(it,range,pts){
@@ -6147,7 +6211,10 @@ function historyCoverage(el,note,range,pts,it){
  const cr=customRange(range); const ct=cr&&pts.length?I18n.p("ui-0379","טווח שנבחר: ")+cr.from+I18n.p("ui-0380"," עד ")+cr.to+I18n.p("ui-0381"," · נתונים בפועל: ")+new Date(pts[0][0]).toLocaleDateString(I18n.locale,{timeZone:'America/New_York'})+I18n.p("ui-0382"," עד ")+new Date(pts[pts.length-1][0]).toLocaleDateString(I18n.locale,{timeZone:'America/New_York'})+I18n.p("ui-0383"," · CNBC · שינוי מהסגירה הראשונה לאחרונה בטווח; תשואת מחיר בקירוב, מותאמת לספליטים, ללא הוספת דיבידנדים; לא כל מחיר היסטורי אומת וייתכנו חוסרים במקור. "):'';const text=cr&&pts.length<2?I18n.p("ui-0384","אין מספיק ימי מסחר בטווח שנבחר לחישוב שינוי."):ct+(rangeBasisPending(it,range,pts)||(cr&&!customReturnOk(it,pts))?I18n.p("ui-0385","תשואה מוסתרת בטווח שנבחר: בסיס התאמות המחיר טרם אומת או כולל אירועי חברה שאינם ספליטים."):range==='MAX'&&pts.length ? I18n.p("ui-0386","היסטוריה זמינה במקור: ")+new Date(pts[0][0]).toLocaleDateString(I18n.locale,{timeZone:'America/New_York'})+I18n.p("ui-0387"," עד ")+new Date(pts[pts.length-1][0]).toLocaleDateString(I18n.locale,{timeZone:'America/New_York'})+' · CNBC · '+(verified?I18n.p("ui-0388","תשואת מחיר בקירוב, מותאמת לספליטים ישירים והפוכים, ללא השקעת דיבידנדים מחדש; בסיס הספליטים ונקודות הקצה נבדקו, לא כל מחיר היסטורי."):I18n.p("ui-0389","תשואה מוסתרת: בסיס ההתאמות טרם אומת לנייר זה."))+I18n.p("ui-0390"," · לא בהכרח מתחילת המסחר; ייתכנו חוסרים. בנרות שבועיים/חודשיים התאריך הוא תחילת התקופה.") : '');
  const indexHistory=israelIndexMeta(it?.sym)&&pts.length&&!ivIntra(instSheet?.iv)&&!customRange(range)?(I18n.language==='en'?' · Source daily candles through ':' · נרות יומיים במקור עד ')+new Date(pts[pts.length-1][0]).toLocaleDateString(I18n.locale,{timeZone:'Asia/Jerusalem'})+(I18n.language==='en'?'; latest quote shown separately above.':'; הציטוט האחרון מוצג בנפרד למעלה.') : '';el.dataset.coverage=text+indexHistory;if(note){note.textContent=text+indexHistory;note.hidden=!(text+indexHistory)}
 }
-function withLive(it, range, pts){ if(customRange(range))return pts||[];const q = iq(it); if(!pts || !pts.length || !q || q.price==null) return pts || [];
+function mtdBasePrice(pts){ const p=pts?.[0], t=Date.parse(mtdStart()); return p?.[0]<t && p[0]>=Date.parse(mtdPreviousStart()) ? p[1] : null; }
+function mtdLastPrice(pts){ const p=pts?.at(-1); return p?.[0]>=Date.parse(mtdStart()) ? p[1] : null; }
+function mtdQuote(q){ const start=mtdStart(); return q?.ts>=Date.parse(start) && (!q.date || q.date>=start); }
+function withLive(it, range, pts){ if(customRange(range))return pts||[];const q = iq(it); if(!pts || !pts.length || !q || q.price==null || (range==='MTD'&&!mtdQuote(q))) return pts || [];
   const last = pts[pts.length-1], now = q.ts || Date.now(); if(now > last[0]) return pts.concat([[now, q.price]]); return pts; }
 function historyReturnVerified(it,pts){
  if(!it||!pts||pts.length<2)return false;
@@ -6161,7 +6228,7 @@ function historyReturnVerified(it,pts){
  }
  return false;
 }
-function instRangeBase(it, range, pts){ const q = iq(it); if((customRange(range)&&!customReturnOk(it,pts))||rangeBasisPending(it,range,pts)||(range==='MAX'&&!historyReturnVerified(it,pts)))return null; return range==='1D' ? (q && q.prev) : (pts.length ? pts[0][1] : null); }
+function instRangeBase(it, range, pts){ const q = iq(it); if((customRange(range)&&!customReturnOk(it,pts))||rangeBasisPending(it,range,pts)||(range==='MAX'&&!historyReturnVerified(it,pts)))return null; return range==='1D' ? (q && q.prev) : range==='MTD' ? mtdBasePrice(pts) : (pts.length ? pts[0][1] : null); }
 function lineSvg(pts, base, up, W, H, dashed){ if(!pts || pts.length < 2) return '';
   const step = Math.max(1, Math.ceil(pts.length/160)), P = pts.filter((p,i)=>i%step===0 || i===pts.length-1), vals = P.map(p=>p[1]).concat(dashed && base!=null ? [base] : []);
   const lo = Math.min(...vals), hi = Math.max(...vals), r = hi-lo || 1, t0 = P[0][0], t1 = P[P.length-1][0], tr = t1-t0 || 1;
@@ -6169,10 +6236,10 @@ function lineSvg(pts, base, up, W, H, dashed){ if(!pts || pts.length < 2) return
   return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${dashed && base!=null ? `<line x1="0" x2="${W}" y1="${Y(base)}" y2="${Y(base)}"/>` : ''}<path class="a" d="${d} L${W} ${H} L0 ${H} Z" fill="${col}"/><path class="l" d="${d}" stroke="${col}"/></svg>`; }
 // ---- market screen ----
 let mktRange = '1D',   // every chart starts on the daily (1D) range (a manual choice lasts for that visit only)
-    mktEditing = false, mktTimer = null, mktSeq = 0;
-function mktCardHtml(it){ const q = iq(it), last = q ? q.price : null, key = it.q+'|'+mktRange, c = instCache[key];
+    mktIntervals = {}, mktEditing = false, mktTimer = null, mktSeq = 0;
+function mktCardHtml(it){ const q = iq(it), last = q ? q.price : null, key = instKey(it,mktRange,mktRange==='MTD'?mktIntervals[it.q]:null), c = instCache[key];
   const pts = c ? withLive(it, mktRange, c.pts) : null, base = pts ? instRangeBase(it, mktRange, pts) : (mktRange==='1D' && q ? q.prev : null);
-  const ch = chgInst(it, last, mktRange==='1D' ? (q && q.prev) : base), chart = pts && pts.length > 1 ? lineSvg(pts, base, ch.c >= 0, 160, 48, mktRange==='1D') : `<div class="nod">${c ? I18n.p("ui-0391","אין נתונים לטווח") : I18n.p("ui-0392","טוען…")}</div>`;
+  const ch = chgInst(it, mktRange==='MTD'?mtdLastPrice(pts):last, mktRange==='1D' ? (q && q.prev) : base), chart = pts && pts.length > 1 ? lineSvg(pts, base, ch.c >= 0, 160, 48, mktRange==='1D') : `<div class="nod">${c ? I18n.p("ui-0391","אין נתונים לטווח") : I18n.p("ui-0392","טוען…")}</div>`;
   return `<div class="mc" role="button" tabindex="0" data-mk="${esc(it.k)}" aria-label="${esc(it.n)}"><span class="mn">${esc(it.n)} <span class="ms">${esc(it.sec ? it.sym : it.s)}</span></span><span class="mv">${fmtInst(it, q && q.ext ? q.ext.price : last)}</span>`+
     `<span class="mch ${cls(ch.c)}">${ch.t}</span>${ch.sub?`<small class="ybp ${cls(ch.c)}">${ch.sub}</small>`:''}${it.sec ? extLineHtml(q && q.ext, 'mce', true) : ''}${chart}${mktRange==='MAX'&&pts&&pts.length?I18n.p("ui-0393","<small class=\"note\">נתונים מ־")+new Date(pts[0][0]).getUTCFullYear()+I18n.p("ui-0394"," · כיסוי המקור, לא בהכרח מתחילת המסחר</small>"):''}${I18n.p("ui-0395","<span class=\"ed\"><button data-mv=\"up\" aria-label=\"הזזה למעלה\">▲</button><button data-mv=\"down\" aria-label=\"הזזה למטה\">▼</button><button data-mv=\"del\" class=\"del\" aria-label=\"הסרה\">✕</button></span></div>")}`; }
 function mktItems(){ return mktCfg.keys.map(mktInst).filter(Boolean); }
@@ -6184,9 +6251,14 @@ function drawMarket(){ const g = $('mktGrid'); if(!g) return; const L = mktItems
     $('mktCat').innerHTML = groups.map(gname=>{ const xs = MKT_CAT.filter(c=>c.g===gname && !have.has(c.k)); return xs.length ? `<h5>${I18n.t(gname)}</h5>` + xs.map(c=>`<button data-add="${c.k}">+ ${esc(I18n.t(c.n))}</button>`).join('') : ''; }).join('') || I18n.p("ui-0399","<div class=\"note\">כל הפריטים המובנים כבר במסך.</div>"); }
   const q0 = Object.values(mq).map(q=>q.ts||0).filter(Boolean); $('mktUpd').textContent = q0.length ? '· '+new Date(Math.max(...q0)).toLocaleTimeString(I18n.locale,{hour:'2-digit', minute:'2-digit'}) : ''; }
 async function renderMarket(){ applyMktMode(); if(etfUi.mode==='mk'){ ++mktSeq; return etfUi.sub==='com' ? renderCom() : etfUi.sub==='fx' ? renderFx() : renderGlb(); } if(etfUi.mode==='etf'){ ++mktSeq; return renderEtf(); }
-  const seq = ++mktSeq, L = mktItems(); drawMarket();
+  const seq = ++mktSeq, L = mktItems(), range=mktRange; drawMarket();
   if(L.some(it=>!iqLive(it))) { await instQuotes(L); if(seq===mktSeq) drawMarket(); }
-  await Promise.all(L.map(it=>instBars(it, mktRange).then(()=>{ if(seq!==mktSeq) return; const el = $('mktGrid').querySelector(`[data-mk="${CSS.escape(it.k)}"]`); if(el) el.outerHTML = mktCardHtml(it); }).catch(()=>{})));
+  await Promise.all(L.map(async it=>{try{
+    const iv=range==='MTD'?await instChartInterval(it,range,undefined,false):undefined;
+    if(seq!==mktSeq)return; await instBars(it,range,iv); if(seq!==mktSeq)return;
+    if(range==='MTD')mktIntervals[it.q]=iv;
+    const el=$('mktGrid').querySelector(`[data-mk="${CSS.escape(it.k)}"]`); if(el)el.outerHTML=mktCardHtml(it);
+  }catch(_){}}));
   if(seq===mktSeq) drawMarket(); }
 async function mktTick(){ if(document.hidden) return;
   if(ui.tab==='market' && etfUi.mode==='etf'){ const d = etfData[etfUi.sel]; if(d){ await instQuotes([secInst({sym:etfUi.sel, type:'etf'}), ...etfItems(d)],null,true); drawEtf(); } }
@@ -7588,12 +7660,12 @@ async function loadAv3m(it){ const sym = it.sym; if(sym in av3m) return; av3m[sy
 document.addEventListener('click', e=>{ const b = e.target.closest('[data-det]'); if(!b) return; detOpen = !detOpen; try{ localStorage.setItem(DET_KEY, detOpen?'1':'0'); }catch(_){}
   b.setAttribute('aria-expanded', String(detOpen)); b.querySelector('i').textContent = detOpen ? '▴' : '▾'; $('isDetG').hidden = !detOpen; if(detOpen) drawDet(); });
 function instSheetLive(){ const S = instSheet; if(S && $('isV')){ const a = $('isAsof'), q0 = iq(S.it); if(a){const stamp=tileQuoteStamp(S.it,q0);a.textContent=(israelIndexMeta(S.it.sym)?' · CNBC · '+(!q0?(I18n.language==='en'?'Quote unavailable':'ציטוט לא זמין'):q0.realTime?'':(I18n.language==='en'?'Delayed':'בהשהיה')):'')+(stamp?' · '+stamp:'');} } if(!S || !$('isV')) return; const it = S.it, q = iq(it); updateCompanyCap(it,q); const c = instCache[instKey(it, S.range, S.iv)], pts = c ? withLive(it, S.range, c.pts) : [], base = S.range==='1D' ? (q && q.prev) : instRangeBase(it, S.range, pts);
-  const end=customRange(S.range)?(pts.length?pts[pts.length-1][1]:null):(q?q.price:null); const ch = chgInst(it, end, base), indexLive=israelIndexMeta(it.sym)&&!customRange(S.range), hd=indexLive?chgInst(it,q?.price,q?.prev):ch; $('isV').textContent = fmtInst(it, end); $('isC').innerHTML = hd.t + (indexLive?'<small style="display:block;font-size:.65em">'+(I18n.language==='en'?'Daily change':'שינוי יומי')+'</small>':hd.sub ? `<small class="ybp ${cls(hd.c)}">${hd.sub}</small>` : ''); $('isC').className = 'num '+cls(hd.c)+''; { const _oh = $('obRchg'); if(_oh){ const _sq = it.sec && marketOf(it.sym)==='us' ? obSessQuote(q) : (q && q.price!=null ? {price:q.price, pct:q.prev ? (q.price/q.prev-1)*100 : null, kind:'reg'} : null), _pc = _sq ? _sq.pct : null; _oh.innerHTML = _pc!=null ? `<b class="num ${cls(_pc)}">${fmtPct(_pc)}</b><span class="num" data-ob-kind="${_sq.kind}">${fmtInst(it, _sq.price)}</span>` : ''; } } { const e = it.sec && q && q.ext && S.range==='1D' ? q.ext : null, hl = it.sec && q && q.hlt, xp = $('isXP'), xc = $('isXC'); if(xp && xc){ xp.innerHTML = e ? `<span class="xl num ${cls(e.chg)}">${fmtInst(it, e.price)}</span>` : ''; xc.innerHTML = hl ? `<span class="xl" style="display:inline-block">${haltChip(hl, q.hsym)}</span>` : e ? `<span class="xl num ${cls(e.chg)}"><i class="xbd xbd-${e.kind}">${e.kind}</i>${chgInst(it, e.price, e.price-e.chg).t}</span>` : ''; } }   // v165: extended-hours price right under the price, its change right under the daily change (aligned columns)
-  const vals = pts.map(p=>p[1]); $('isStats').innerHTML = [[israelIndexMeta(it.sym)&&S.range!=='1D'?(I18n.language==='en'?'Range starting level':'רמה בתחילת הטווח'):customRange(S.range)?I18n.p("ui-0667","סגירה ראשונה בטווח"):I18n.p("ui-0668","סגירה קודמת"), fmtInst(it, israelIndexMeta(it.sym)&&S.range!=='1D'?base:customRange(S.range)?(pts.length?pts[0][1]:null):(q && q.prev))], [I18n.p("ui-0669","שינוי בטווח"), ch.t], [I18n.p("ui-0670","גבוה בטווח"), vals.length ? fmtInst(it, Math.max(...vals)) : '—'], [I18n.p("ui-0671","נמוך בטווח"), vals.length ? fmtInst(it, Math.min(...vals)) : '—']].map(([l,v])=>`<div><span>${l}</span><b>${v}</b></div>`).join('');
+  const end=customRange(S.range)?(pts.length?pts[pts.length-1][1]:null):(q?q.price:null); const ch = chgInst(it, S.range==='MTD'?mtdLastPrice(pts):end, base), indexLive=israelIndexMeta(it.sym)&&!customRange(S.range), hd=indexLive?chgInst(it,q?.price,q?.prev):ch; $('isV').textContent = fmtInst(it, end); $('isC').innerHTML = hd.t + (indexLive?'<small style="display:block;font-size:.65em">'+(I18n.language==='en'?'Daily change':'שינוי יומי')+'</small>':hd.sub ? `<small class="ybp ${cls(hd.c)}">${hd.sub}</small>` : ''); $('isC').className = 'num '+cls(hd.c)+''; { const _oh = $('obRchg'); if(_oh){ const _sq = it.sec && marketOf(it.sym)==='us' ? obSessQuote(q) : (q && q.price!=null ? {price:q.price, pct:q.prev ? (q.price/q.prev-1)*100 : null, kind:'reg'} : null), _pc = _sq ? _sq.pct : null; _oh.innerHTML = _pc!=null ? `<b class="num ${cls(_pc)}">${fmtPct(_pc)}</b><span class="num" data-ob-kind="${_sq.kind}">${fmtInst(it, _sq.price)}</span>` : ''; } } { const e = it.sec && q && q.ext && S.range==='1D' ? q.ext : null, hl = it.sec && q && q.hlt, xp = $('isXP'), xc = $('isXC'); if(xp && xc){ xp.innerHTML = e ? `<span class="xl num ${cls(e.chg)}">${fmtInst(it, e.price)}</span>` : ''; xc.innerHTML = hl ? `<span class="xl" style="display:inline-block">${haltChip(hl, q.hsym)}</span>` : e ? `<span class="xl num ${cls(e.chg)}"><i class="xbd xbd-${e.kind}">${e.kind}</i>${chgInst(it, e.price, e.price-e.chg).t}</span>` : ''; } }   // v165: extended-hours price right under the price, its change right under the daily change (aligned columns)
+  const vals = (S.range==='MTD'?pts.filter(p=>p[0]>=Date.parse(mtdStart())):pts).map(p=>p[1]); $('isStats').innerHTML = [[S.range==='MTD'?(I18n.language==='en'?'Previous month close':'סגירת החודש הקודם'):israelIndexMeta(it.sym)&&S.range!=='1D'?(I18n.language==='en'?'Range starting level':'רמה בתחילת הטווח'):customRange(S.range)?I18n.p("ui-0667","סגירה ראשונה בטווח"):I18n.p("ui-0668","סגירה קודמת"), fmtInst(it, S.range==='MTD'||israelIndexMeta(it.sym)&&S.range!=='1D'?base:customRange(S.range)?(pts.length?pts[0][1]:null):(q && q.prev))], [I18n.p("ui-0669","שינוי בטווח"), ch.t], [I18n.p("ui-0670","גבוה בטווח"), vals.length ? fmtInst(it, Math.max(...vals)) : '—'], [I18n.p("ui-0671","נמוך בטווח"), vals.length ? fmtInst(it, Math.min(...vals)) : '—']].map(([l,v])=>`<div><span>${l}</span><b>${v}</b></div>`).join('');
   instReturnChoiceSync();
   if($('isDetG') && detOpen){ drawDet(); fundLoad(); } loadAv3m(it); obVolDraw();
-  if(!customRange(S.range)&&S.series && S.bar && q && q.price!=null&&(!israelIndexMeta(it.sym)||ivIntra(S.iv)||new Date(S.bar.time*1000).toISOString().slice(0,10)===q.date)){ const b = S.bar; b.close = q.price; b.high = Math.max(b.high, q.price); b.low = Math.min(b.low, q.price); try{ S.series.update(Object.assign({}, b)); }catch(e){} }
-  else if(!customRange(S.range)&&S.series && !S.bar && q && q.price!=null && pts.length){ const t = Math.floor(pts[pts.length-1][0]/1000) + S.off; if(t >= S.lastT){ try{ S.series.update({time:t, value:q.price}); S.lastT = t; }catch(e){} } } }
+  if(!customRange(S.range)&&S.series && S.bar && q && q.price!=null&&(S.range!=='MTD'||mtdLastPrice(c?.pts)!=null&&mtdQuote(q))&&(!israelIndexMeta(it.sym)||ivIntra(S.iv)||new Date(S.bar.time*1000).toISOString().slice(0,10)===q.date)){ const b = S.bar; b.close = q.price; b.high = Math.max(b.high, q.price); b.low = Math.min(b.low, q.price); try{ S.series.update(Object.assign({}, b)); }catch(e){} }
+  else if(!customRange(S.range)&&S.series && !S.bar && q && q.price!=null && pts.length && (S.range!=='MTD'||mtdQuote(q))){ const t = Math.floor(pts[pts.length-1][0]/1000) + S.off; if(t >= S.lastT){ try{ S.series.update({time:t, value:q.price}); S.lastT = t; }catch(e){} } } }
 function drawIvSeg(){ const S = instSheet, el = $('isIv'); if(!S || !el) return; el.innerHTML = (customRange(S.range)?['1D']:IV_OPT[S.range]).map(v=>`<button data-iv="${v}" class="${v===S.iv?'on':''}">${IV_LBL[v]}</button>`).join(''); MiniEMA.mountControls(el); MiniSMA.mountControls(el); ChartTools.mountExpand(el); }
 async function drawInstChart(){ const S = instSheet; if(!S) return; const it = S.it, el = $('isChart'), seq = ++S.seq;
   $('isRange').querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.v===S.range));
@@ -7601,14 +7673,15 @@ async function drawInstChart(){ const S = instSheet; if(!S) return; const it = S
   if(posChart){ posChart.remove(); posChart = null; } S.series = null; S.bar = null; el.querySelectorAll('.tv-lightweight-charts, table').forEach(x=>x.remove());
   historyCoverage(el,$('isCoverage'),'',[]); const msg = $('isMsg'); msg.style.display = 'flex'; msg.textContent = I18n.p("ui-0672","טוען גרף…");
   if(!iqLive(it)) await instQuotes([it]);
-  S.iv = ivOf(S.range); drawIvSeg(); const pts = withLive(it, S.range, await instBars(it, S.range, S.iv, 0, {warm:true})); if(seq!==S.seq || instSheet!==S) return;
+  const range=S.range, iv=range==='MTD'?await instChartInterval(it,range,{warm:true}):ivOf(range); if(seq!==S.seq || instSheet!==S)return;
+  S.iv = iv; drawIvSeg(); const pts = withLive(it, range, await instBars(it, range, iv, 0, {warm:true})); if(seq!==S.seq || instSheet!==S) return;
   historyCoverage(el,$('isCoverage'),S.range,instCache[instKey(it,S.range,S.iv)]?.pts||[],it); instSheetLive(); if(pts.length < 2 || !lwOk()){ msg.textContent = I18n.p("ui-0673","אין נתונים לטווח הזה"); return; } msg.style.display = 'none';
   const intr = ivIntra(S.iv), off = -new Date().getTimezoneOffset()*60;   // show Israel wall-clock times on the axis
   posChart = makeChart(el, false); setMiniPrefix(el, prefixCloses(it,S.range,S.iv)); posChart.applyOptions({timeScale:{timeVisible:intr, secondsVisible:false}, localization:{locale:I18n.locale, priceFormatter:v=>it.y ? v.toFixed(3)+'%' : Math.abs(v)>=10000 ? v.toLocaleString('en-US',{maximumFractionDigits:0}) : v.toFixed(Math.abs(v)<10 ? 3 : 2)}});
   const up = pts[pts.length-1][1] >= (S.range==='1D' ? ((iq(it)||{}).prev || pts[0][1]) : pts[0][1]), T = chartTheme(), col = up ? T.up : T.down;
   const seen = new Set(), raw = cnd ? instCache[instKey(it, S.range, S.iv)].pts : pts; let s, data;
   if(cnd){ s = posChart.addCandlestickSeries(candleOpts()); data = raw.map(p=>({time:Math.floor(p[0]/1000) + (intr ? off : 0), open:p[2]!=null?p[2]:p[1], high:p[3]!=null?p[3]:p[1], low:p[4]!=null?p[4]:p[1], close:p[1]})).filter(d=>!seen.has(d.time) && seen.add(d.time));
-    const lb = data[data.length-1], q0 = iq(it); S.bar = Object.assign({}, lb); if(!customRange(S.range)&&q0 && q0.price!=null&&(!israelIndexMeta(it.sym)||intr||new Date(lb.time*1000).toISOString().slice(0,10)===q0.date)){ S.bar.close = q0.price; S.bar.high = Math.max(lb.high, q0.price); S.bar.low = Math.min(lb.low, q0.price); data[data.length-1] = Object.assign({}, S.bar); } }
+    const lb = data[data.length-1], q0 = iq(it); S.bar = Object.assign({}, lb); if(!customRange(S.range)&&q0 && q0.price!=null&&(S.range!=='MTD'||mtdLastPrice(raw)!=null&&mtdQuote(q0))&&(!israelIndexMeta(it.sym)||intr||new Date(lb.time*1000).toISOString().slice(0,10)===q0.date)){ S.bar.close = q0.price; S.bar.high = Math.max(lb.high, q0.price); S.bar.low = Math.min(lb.low, q0.price); data[data.length-1] = Object.assign({}, S.bar); } }
   else { s = posChart.addAreaSeries({lineColor:col, topColor:up ? 'rgba(16,185,129,.22)' : 'rgba(239,68,68,.22)', bottomColor:'rgba(0,0,0,0)', lineWidth:2, priceLineVisible:false});
     data = pts.map(p=>({time:Math.floor(p[0]/1000) + (intr ? off : 0), value:p[1]})).filter(d=>!seen.has(d.time) && seen.add(d.time)); }
   s.setData(data); ChartTools.tradeMarkers(s,it.sym,S.iv);ChartTools.context(el,it,S.range,S.iv,cnd?'candle':'line');ChartTools.volume(el,ChartTools.barRows(instCache[instKey(it,S.range,S.iv)]?.pts||[],'intraday',intr?off:0),'CNBC'); S.series = s; S.off = intr ? off : 0; S.lastT = data[data.length-1].time;
@@ -8097,7 +8170,7 @@ function openPosition(sym){ heldSheetBack = null; posReturnMode='price';ui.posRa
   const S = computeAll(), p = S.positions.find(x=>x.sym===sym) || S.closed.find(x=>x.sym===sym); if(!p) return;
   const cur = p.cur, short = p.qty<0, open = Math.abs(p.qty)>1e-9, q = state.quotes[sym]||{};
   openSheet(`<h3><span>${logoHtml(sym, true)}<span class="ltr">${esc(sym)}</span>${short?I18n.p("ui-0933","<span class=\"tag short\">שורט</span>"):''}${I18n.p("ui-0941","</span><button class=\"x\" data-close aria-label=\"סגירה\">✕</button></h3>\n    <div class=\"muted\" style=\"margin:-8px 0 10px;font-size:.85rem\">")}<div style="position:relative">${esc(p.asset.name||'')}${companyCapHtml(secInst({sym,type:p.asset.type||'stock',currency:cur}),mq[sym]||q)}</div></div>
-    <div class="ctrls"><div class="seg sm" id="posRange">${['1D','1M','3M','YTD','1Y','5Y'].map(r=>`<button data-v="${r}" class="${r===ui.posRange?'on':''}">${{'1D':I18n.p("ux-0605","יום"),'1M':I18n.p("ux-0606","חודש"),'3M':I18n.p("ux-0607","3 ח׳"),'YTD':'YTD','1Y':I18n.p("ux-0608","שנה"),'5Y':I18n.p("ux-0609","5 שנים")}[r]}</button>`).join('')}</div>
+    <div class="ctrls"><div class="seg sm" id="posRange">${['1D','1M','MTD','3M','YTD','1Y','5Y'].map(r=>`<button data-v="${r}" class="${r===ui.posRange?'on':''}">${{'1D':I18n.p("ux-0605","יום"),'1M':I18n.p("ux-0606","חודש"),'MTD':'MTD','3M':I18n.p("ux-0607","3 ח׳"),'YTD':'YTD','1Y':I18n.p("ux-0608","שנה"),'5Y':I18n.p("ux-0609","5 שנים")}[r]}</button>`).join('')}</div>
       <div class="seg sm" id="posStyle" style="flex:0 0 auto"><button data-v="line" class="${ui.posStyle==='line'?'on':''}${I18n.p("ui-0942","\">קו</button><button data-v=\"candle\" class=\"")}${ui.posStyle==='candle'?'on':''}${I18n.p("ui-0943","\">נרות</button></div></div>\n    <div class=\"chart\" id=\"posChartEl\" style=\"height:260px\"><div class=\"chart-msg\" id=\"posMsg\">טוען גרף…</div></div>\n    <div class=\"rchg\" id=\"posRchg\"></div>")}${obHtml(sym)}
     <div class="kv" style="margin-top:10px" id="posKv">${posKvHtml(p)}</div>
     <div class="note" id="posInfo">${posInfoHtml(p)}</div>
@@ -8183,17 +8256,17 @@ function updatePosSheet(S){
 function marketDate(m){ const am = Object.values(ASIA_MK).find(x=>x[0]===m); return zoned(am ? am[1] : m==='tase' ? 'Asia/Jerusalem' : m==='eu' ? 'Europe/Berlin' : 'America/New_York').date; }
 function renderPosRchg(price){
   if(posReturnMode==='total'&&$('posRange')){posReturnChoiceSync();return;}
-  const L = posLive, hd = $('obRchg'), el = $('posRchg'); if(!L || !(L.base>0) || price==null) return; obVolDraw();
+  const L = posLive, hd = $('obRchg'), el = $('posRchg'); if(!L || !(L.base>0) || price==null){if(L?.mtd&&el)el.textContent='MTD · —';return;} obVolDraw();
   const v = (price/L.base - 1)*100;
   if(L.day && hd){ const sq = marketOf(L.sym)==='us' && !isCrypto(L.sym) ? obSessQuote(state.quotes[L.sym]) : null, ext = sq && sq.kind!=='reg' && sq.pct!=null;   // v331: pre / after / overnight -> the session price + its change, not the regular close
     const hp = ext ? convertCur(sq.price, (state.quotes[L.sym]||{}).cur || assetOf(L.sym).currency || 'USD', L.hcur) : price, hv = ext ? sq.pct : v;
     hd.innerHTML = `<b id="posRchgPct" class="num ${cls(hv)}">${fmtPct(hv)}</b><span class="num" data-ob-kind="${ext ? sq.kind : 'reg'}">${fmtMoneyRaw(hp, L.hcur, 2)}</span>`; if(el) el.innerHTML = ''; return; }
   if(hd) hd.innerHTML = '';
-  if(el) el.innerHTML = `<span>${L.day ? `${I18n.p("ui-0998","שינוי יומי")}` : L.ytd ? `${I18n.p("ui-0999","מתחילת השנה <span class=\"muted\">(מול סגירת <span class=\"num\">")}${fmtDate(L.baseDate)}</span>: <span class="num">${fmtMoneyRaw(L.base, L.hcur, 2)}</span>)</span>` : `${I18n.p("ui-1000","שינוי בטווח <span class=\"muted\">(מול <span class=\"num\">")}${fmtDate(L.baseDate)}</span>)</span>`}</span><span style="display:flex;align-items:baseline;gap:8px"><b id="posRchgPct" class="num ${cls(v)}">${fmtPct(v)}</b>${L.day ? `<span class="num">${fmtMoneyRaw(price, L.hcur, 2)}</span>` : ''}</span>`;
+  if(el) el.innerHTML = `<span>${L.day ? `${I18n.p("ui-0998","שינוי יומי")}` : L.mtd ? `${I18n.language==='en'?'MTD vs. close':'מתחילת החודש מול סגירת'} <span style="white-space:nowrap"><bdi class="num">${fmtDate(L.baseDate)}</bdi> · <bdi class="num">${fmtMoneyRaw(L.base,L.hcur,2)}</bdi></span>` : L.ytd ? `${I18n.p("ui-0999","מתחילת השנה <span class=\"muted\">(מול סגירת <span class=\"num\">")}${fmtDate(L.baseDate)}</span>: <span class="num">${fmtMoneyRaw(L.base, L.hcur, 2)}</span>)</span>` : `${I18n.p("ui-1000","שינוי בטווח <span class=\"muted\">(מול <span class=\"num\">")}${fmtDate(L.baseDate)}</span>)</span>`}</span><span style="display:flex;align-items:baseline;gap:8px"><b id="posRchgPct" class="num ${cls(v)}">${fmtPct(v)}</b>${L.day ? `<span class="num">${fmtMoneyRaw(price, L.hcur, 2)}</span>` : ''}</span>`;
 }
 function updatePosLive(){
   const L = posLive; if(!posChart || !L) return;
-  const pr = priceOf(L.sym); if(pr.price==null || pr.manual) return;
+  const pr = priceOf(L.sym); if(pr.price==null || pr.manual || L.mtd&&!mtdQuote(state.quotes[L.sym])) return;
   const price = convertCur(pr.price, assetOf(L.sym).currency, L.hcur), m = marketOf(L.sym), d = marketDate(m);if(m==='global')return;
   if(L.intra){ renderPosRchg(price); const b = L.bar; b.close = price; b.high = Math.max(b.high, price); b.low = Math.min(b.low, price); try{ L.series.update(L.candle ? Object.assign({}, b) : {time:b.time, value:price}); }catch(e){} return; }   // v172: 1D – only the last bar follows the live price
   renderPosRchg(price);
@@ -8212,29 +8285,34 @@ function splitAdjBars(sym, bars){
     return bars.map(b=>{ let f = 1; ev.forEach(e=>{ if(b[0] < e.d) f *= e.r; }); return f===1 ? b : [b[0], b[1]/f, b[2]/f, b[3]/f, b[4]/f, b[5]==null ? null : b[5]*f]; });
   }catch(e){ return bars; } }
 let posSeq = 0, posNoteX = '';
-async function drawPosIntraday(sym, seq){   // v172: the 1D (יום) option – intraday bars through the same path as the instrument sheet (instBars); candles by default
+async function drawPosIntraday(sym, seq, month=null){   // The 1D and early-month MTD charts share the instrument intraday feed.
   const el = $('posChartEl'), msg = $('posMsg'), a = assetOf(sym) || {}, it = secInst({sym, type:a.type||'stock', currency:a.currency}), cur = it.cur;
   { const _rc=$('posRchg'); if(_rc) _rc.innerHTML=''; const _rh=$('obRchg'); if(_rh) _rh.innerHTML=''; }
   if(!iqLive(it)) await instQuotes([it]);
-  const iv = ivOf('1D'), raw = await instBars(it, '1D', iv, 0, {warm:true}); if(seq!==posSeq || el!==$('posChartEl')) return;
+  const range=month?'MTD':'1D', iv=month?'1H':ivOf('1D');
+  const fetched=await instBars(it,range,iv,0,{warm:true}); if(seq!==posSeq || el!==$('posChartEl')) return true;
+  const raw=month?fetched.filter(p=>p[0]>=Date.parse(month.from)):fetched;
+  if(month&&raw.length<2)return false;   // short or unavailable hourly feed: retain the existing daily history chart
   if(!raw.length){ posNoteX = I18n.p("ui-1001"," · אין נתוני תוך־יום לנייר זה – מוצג YTD"); ui.posRange = 'YTD'; $('posRange').querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.v===ui.posRange)); return drawPosChart(sym); }
   if(posChart){ posChart.remove(); posChart = null; }
   msg.style.display = 'none';
   const cnd = ui.posStyle==='candle', off = -new Date().getTimezoneOffset()*60, q = iq(it), T = chartTheme(), seen = new Set(), tt = p=>Math.floor(p[0]/1000) + off;
-  posChart = makeChart(el, false); setMiniPrefix(el, prefixCloses(it,'1D',iv)); posChart.applyOptions({timeScale:{timeVisible:true, secondsVisible:false}, localization:{locale:I18n.locale, priceFormatter:v=>Math.abs(v)>=10000 ? v.toLocaleString('en-US',{maximumFractionDigits:0}) : v.toFixed(Math.abs(v)<10 ? 3 : 2)}});
-  let s, data; const up = raw[raw.length-1][1] >= ((q||{}).prev || raw[0][1]);
+  posChart = makeChart(el, false); setMiniPrefix(el, prefixCloses(it,range,iv).concat(month&&mtdBasePrice(fetched)!=null?[mtdBasePrice(fetched)]:[])); posChart.applyOptions({timeScale:{timeVisible:true, secondsVisible:false}, localization:{locale:I18n.locale, priceFormatter:v=>Math.abs(v)>=10000 ? v.toLocaleString('en-US',{maximumFractionDigits:0}) : v.toFixed(Math.abs(v)<10 ? 3 : 2)}});
+  let s, data; const base=month?month.base?.[4]:q?.prev, up=raw[raw.length-1][1]>=(base||raw[0][1]);
   if(cnd){ s = posChart.addCandlestickSeries(candleOpts()); data = raw.map(p=>({time:tt(p), open:p[2]??p[1], high:p[3]??p[1], low:p[4]??p[1], close:p[1]})).filter(d=>!seen.has(d.time) && seen.add(d.time)); }
   else { s = posChart.addAreaSeries({lineColor:up ? T.up : T.down, topColor:up ? 'rgba(16,185,129,.22)' : 'rgba(239,68,68,.22)', bottomColor:'rgba(0,0,0,0)', lineWidth:2, priceLineVisible:false}); data = raw.map(p=>({time:tt(p), value:p[1]})).filter(d=>!seen.has(d.time) && seen.add(d.time)); }
   s.setData(data);
-  ChartTools.context(el, it, '1D', iv, cnd?'candle':'line'); ChartTools.volume(el, ChartTools.barRows(raw, 'intraday', off), 'CNBC');
-  if(q && q.prev) s.createPriceLine({price:q.prev, color:'#94a3b8', lineWidth:1, lineStyle:2, axisLabelVisible:false, title:I18n.p("ux-0610","סגירה")});
+  ChartTools.context(el, it, range, iv, cnd?'candle':'line'); ChartTools.volume(el, ChartTools.barRows(raw, 'intraday', off), 'CNBC');
+  if(base) s.createPriceLine({price:base, color:'#94a3b8', lineWidth:1, lineStyle:2, axisLabelVisible:false, title:I18n.p("ux-0610","סגירה")});
   const P = computeLedger().pos[sym];
   let avgLine = null;
   if(P && Math.abs(P.qty)>1e-9 && P.avg){ avgLine = s.createPriceLine({price:convertCur(P.avg, P.cur, cur), color:'#f59e0b', lineWidth:1, lineStyle:2, axisLabelVisible:!hidden(), title:P.qty<0?I18n.p("ux-0611","מחיר שורט"):I18n.p("ux-0612","עלות")}); }
   const mks = ChartTools.tradeMarkers(s, sym, iv), lb = data[data.length-1];
-  posLive = {sym, series:s, candle:cnd, intra:true, hcur:cur, bar:Object.assign({}, lb), base:q && q.prev, baseDate:null, ytd:false, day:true, avgLine, avgVis:!hidden()};
-  renderPosRchg(q && q.price!=null ? q.price : raw[raw.length-1][1]); updatePosLive();
+  posLive = {sym, series:s, candle:cnd, intra:true, hcur:cur, bar:Object.assign({}, lb), base, baseDate:month?.base?.[0]||null, ytd:false, mtd:!!month, day:!month, avgLine, avgVis:!hidden()};
+  renderPosRchg((!month||mtdQuote(q))&&q?.price!=null ? q.price : raw.at(-1)[1]); updatePosLive();
   posChart.timeScale().fitContent();
+  if(month)posNoteX='';
+  return true;
 }
 async function drawPosChart(sym){
   posLive = null; const seq = ++posSeq;
@@ -8243,12 +8321,19 @@ async function drawPosChart(sym){
   if(!lwOk()){ msg.textContent=I18n.p("ui-1002","ספריית הגרפים לא נטענה"); return; }
   msg.style.display='flex'; msg.textContent=I18n.p("ui-1003","טוען גרף…");
   if(ui.posRange==='1D') return drawPosIntraday(sym, seq);
-  const ytd = ui.posRange==='YTD', from = ytd ? ytdStart() : addDays(today(), -RANGE_DAYS[ui.posRange]);
+  const ytd = ui.posRange==='YTD', mtd = ui.posRange==='MTD', from = chartRangeStart(ui.posRange);
+  if(mtd && $('posRchg')) $('posRchg').textContent='';
   const needW = warmupNeeded('1D'), padFrom = addDays(from, -10), wFrom = needW ? warmupFrom(from, '1D', needW) : padFrom;   // ST-EMA-WARMUP: never later than today's 10-day pad
   const h = await getHistory(sym, wFrom < padFrom ? wFrom : padFrom);
   if(el!==$('posChartEl') || seq!==posSeq) return;
   if(posChart){ posChart.remove(); posChart=null; }
   const hAdj = h ? splitAdjBars(sym, h.bars) : [], bars = h ? hAdj.filter(b=>b[0]>=from) : [];
+  // MTD requires a previous-month close; never substitute the first close in the current month.
+  const prior = hAdj.findLast(b=>b[0]<from), baseBar = mtd ? (prior?.[0]>=mtdPreviousStart()?prior:null) : prior || bars[0];
+  if(mtd && bars.length<3){
+    if(await drawPosIntraday(sym,seq,{from,base:baseBar}))return;
+    if(el!==$('posChartEl') || seq!==posSeq)return;
+  }
   if(!bars.length){ msg.textContent=I18n.p("ui-1004","אין היסטוריית מחירים זמינה לנייר זה"); return; }
   msg.style.display='none';
   posChart = makeChart(el, false);
@@ -8261,9 +8346,7 @@ async function drawPosChart(sym){
   let avgLine = null;
   if(P && Math.abs(P.qty)>1e-9 && P.avg){ avgLine = s.createPriceLine({price:convertCur(P.avg, P.cur, h.cur), color:'#94a3b8', lineWidth:1, lineStyle:2, axisLabelVisible:!hidden(), title:P.qty<0?I18n.p("ux-0613","מחיר שורט"):I18n.p("ux-0614","עלות")}); }
   const mks=ChartTools.tradeMarkers(s,sym,'1D');
-  // change over the range: YTD = vs the 31/12 close of last year; other ranges = vs the last close before the range (else its first close)
-  const baseBar = hAdj.filter(b=>b[0] < from).pop() || bars[0];
-  const lb = bars[bars.length-1]; posLive = {sym, series:s, candle: ui.posStyle==='candle' && h.ohlc, hcur:h.cur, bar:{time:lb[0], open:lb[1], high:lb[2], low:lb[3], close:lb[4]}, base:baseBar[4], baseDate:baseBar[0], ytd, avgLine, avgVis:!hidden()};
+  const lb = bars[bars.length-1]; posLive = {sym, series:s, candle: ui.posStyle==='candle' && h.ohlc, hcur:h.cur, bar:{time:lb[0], open:lb[1], high:lb[2], low:lb[3], close:lb[4]}, base:baseBar?.[4], baseDate:baseBar?.[0], ytd, mtd, avgLine, avgVis:!hidden()};
   renderPosRchg(lb[4]); updatePosLive();   // live quote right away
   posChart.timeScale().fitContent();
   posNoteX = '';
@@ -10677,7 +10760,7 @@ document.querySelector('nav.bottom').addEventListener('click', e=>{ const b = e.
   window.addEventListener('scroll', later, {passive:true}); document.addEventListener('click', later, true); document.addEventListener('input', later, true);
   let o = null; try{ o = JSON.parse(ss.getItem(K)||'null'); }catch(e){} if(!o) return; restoring = true;
   // Set the range directly. The chip listener is attached later, so a synthetic click here never changed ui.perfRange, and the delayed save then wrote YTD over the stored choice. setTab (above) also forces YTD when it re-enters performance or portfolio.
-  try{ if(o.perf && ['1W','1M','3M','YTD','1Y','ALL'].includes(o.perf)){ ui.perfRange = o.perf; syncRangeChips(); } }catch(e){}
+  try{ if(o.perf && ['1W','1M','MTD','3M','YTD','1Y','ALL'].includes(o.perf)){ ui.perfRange = o.perf; syncRangeChips(); } }catch(e){}
   try{ if(o.newsQ){ $('newsQ').value = o.newsQ; $('newsQ').dispatchEvent(new Event('input')); } }catch(e){}
   try{ if(o.repQ){ $('repQ').value = o.repQ; ntFil.q = o.repQ; } }catch(e){}
   const oldPage = ui.tab==='rep'?'fin':ui.tab==='cal'?'news':null;
@@ -11443,7 +11526,7 @@ window.SavageAlerts = {add:items=>alAdd(items), unread:()=>alUnread(), sync:()=>
 const redrawMinis=()=>{renderIdx();spkPatch();drawWatch();drawEtf();drawCom();drawFx();drawGlb();
   // ST-EMA-WARMUP: a longer saved period needs more history; open foreground charts redraw so instBars can upgrade its cache (no refetch when no lookback is enabled)
   try{ if(!maxLookbackBars()) return; if(instSheet) drawInstChart(); document.querySelectorAll('[data-rch]').forEach(b=>{ if(b.isConnected && b.querySelector('.pc-chart')?.isConnected) drawRowChart(b); }); if(posLive&&$('posChartEl')?.isConnected) drawPosChart(posLive.sym); }catch(e){} }; MiniEMA.setRedraw(redrawMinis); MiniSMA.setRedraw(redrawMinis);
-I18n.bind(()=>{INST_RANGES[0][1]=I18n.p("ui-0373","יום");INST_RANGES[1][1]=I18n.p("ui-0374","שבוע");INST_RANGES[2][1]=I18n.p("ui-0375","חודש");INST_RANGES[4][1]=I18n.p("ui-0376","שנה");INST_RANGES[5][1]=I18n.p("ui-0377","5 שנים");INST_RANGES[6][1]=I18n.p("ui-0378","מקסימום");COM_CR[0][0]=I18n.p("ui-0403","זהב");COM_CR[1][0]=I18n.p("ui-0404","כסף");COM_CR[2][0]=I18n.p("ui-0405","נפט (WTI/ברנט)");COM_CR[3][0]=I18n.p("ui-0406","גז טבעי");COM_CR[4][0]=I18n.p("ui-0407","נחושת");COM_CR[5][0]=I18n.p("ui-0408","חיטה");COM_CR[6][0]=I18n.p("ui-0409","סויה");COM_CR[7][0]=I18n.p("ui-0410","קפה");COM_CR[8][0]=I18n.p("ui-0411","תירס");COM_CR[9][0]=I18n.p("ui-0412","בקר חי / בקר לפיטום");COM_CR[10][0]=I18n.p("ui-0413","חזיר רזה");COM_CR[11][0]=I18n.p("ui-0414","קקאו");COM_CR[12][0]=I18n.p("ui-0415","כותנה");COM_CR[13][0]=I18n.p("ui-0416","עץ");COM_CR[14][0]=I18n.p("ui-0417","אורז");COM_CR[15][0]=I18n.p("ui-0418","שיבולת שועל");COM_CR[16][0]=I18n.p("ui-0419","פלטינה");COM_CR[17][0]=I18n.p("ui-0420","פלדיום");COM_CR[18][0]=I18n.p("ui-0421","מיץ תפוזים");COM_CR[19][0]=I18n.p("ui-0422","סוכר");COM_CR[20][0]=I18n.p("ui-0423","קמח סויה");COM_CR[21][0]=I18n.p("ui-0424","שמן סויה");COM_CR[22][0]=I18n.p("ui-0425","סולר חימום");COM_CR[23][0]=I18n.p("ui-0426","RBOB (תמונת בנזין כללית)");TYPE_LABELS["stock"]=I18n.p("ux-0133","מניה");TYPE_LABELS["etf"]=I18n.p("ux-0134","תעודת סל");TYPE_LABELS["fund"]=I18n.p("ux-0135","קרן");TYPE_LABELS["crypto"]=I18n.p("ux-0136","קריפטו");TYPE_LABELS["index"]=I18n.p("ux-0137","מדד");TYPE_LABELS["bond"]=I18n.p("ux-0138","אג״ח");TX_LABELS["buy"]=I18n.p("ux-0139","קנייה");TX_LABELS["sell"]=I18n.p("ux-0140","מכירה");TX_LABELS["deposit"]=I18n.p("ux-0141","הפקדה");TX_LABELS["withdraw"]=I18n.p("ux-0142","משיכה");TX_LABELS["convert"]=I18n.p("ux-0143","המרת מט״ח");TX_LABELS["dividend"]=I18n.p("ux-0144","דיבידנד");TX_LABELS["interest"]=I18n.p("ux-0145","ריבית");TX_LABELS["bonus"]=I18n.p("ux-0146","הטבה");TX_LABELS["tax"]=I18n.p("ux-0147","מס ששולם");TX_LABELS["taxrefund"]=I18n.p("ux-0148","החזר מס");TX_LABELS["split"]=I18n.p("ux-0149","פיצול מניה");TX_LABELS["symchange"]=I18n.p("ux-0150","המרת נייר");TX_LABELS["fraczero"]=I18n.p("ux-0151","סגירת שבר מניה");TX_LABELS["taxacct"]=I18n.p("ux-0152","רישום מס של הבנק");TX_LABELS["fee"]=I18n.p("ux-0153","עמלה");TX_LABELS["sharebonus"]=I18n.p("ux-0154","מניות הטבה");TX_SHORT["dividend"]=I18n.p("ux-0155","דיבידנד");TX_SHORT["interest"]=I18n.p("ux-0156","ריבית");TX_SHORT["tax"]=I18n.p("ux-0157","מס");TX_SHORT["taxrefund"]=I18n.p("ux-0158","החזר מס");TX_SHORT["fee"]=I18n.p("ux-0159","עמלה");TX_SHORT["split"]=I18n.p("ux-0160","פיצול");TAXACCT["future"]["in"]=I18n.p("ux-0161","מס עתידי שוחרר");TAXACCT["future"]["out"]=I18n.p("ux-0162","מס עתידי נרשם (על רווח הון)");TAXACCT["payable"]["in"]=I18n.p("ux-0163","מס לשלם בוטל");TAXACCT["payable"]["out"]=I18n.p("ux-0164","מס לשלם נרשם");TAXACCT["shield"]["in"]=I18n.p("ux-0165","מגן מס נוצר (מהפסד הון)");TAXACCT["shield"]["out"]=I18n.p("ux-0166","מגן מס נוצל");TAXACCT["note"]["in"]=I18n.p("ux-0167","רישום מס של הבנק");TAXACCT["note"]["out"]=I18n.p("ux-0168","רישום מס של הבנק");TAX_KINDS["cgt"]=I18n.p("ux-0169","מס רווחי הון");TAX_KINDS["foreign"]=I18n.p("ux-0170","מס במקור בחו״ל");TAX_KINDS["il"]=I18n.p("ux-0171","מס ישראלי על דיבידנד");TAX_KINDS["int"]=I18n.p("ux-0172","מס על ריבית ותקבולים");TAX_KINDS["other"]=I18n.p("ux-0173","מס אחר");ASIA_MK["JP"][4]=I18n.p("ux-0174","טוקיו");ASIA_MK["HK"][4]=I18n.p("ux-0175","הונג קונג");ASIA_MK["CN"][4]=I18n.p("ux-0176","סין");BM_PRESETS[2]["n"]=I18n.p("ux-0177","שבבים · SOXX");BM_PRESETS[6]["n"]=I18n.p("ux-0178","ת״א 35");BM_PRESETS[7]["n"]=I18n.p("ux-0179","ת״א 125");BM_PRESETS[8]["n"]=I18n.p("ux-0180","ביטקוין");HALT_CODES["T1"]=I18n.p("ux-0212","ממתינה הודעה מהחברה (News Pending) – המסחר נעצר עד שהחדשות יפורסמו");HALT_CODES["T2"]=I18n.p("ux-0213","החדשות פורסמו – ממתינים לחידוש המסחר");HALT_CODES["T3"]=I18n.p("ux-0214","החדשות פורסמו וזמני החידוש נקבעו");HALT_CODES["T5"]=I18n.p("ux-0215","הפסקה בגלל תנודת מחיר חריגה");HALT_CODES["T6"]=I18n.p("ux-0216","פעילות חריגה בשוק");HALT_CODES["T7"]=I18n.p("ux-0217","הפסקה אחרי פעילות חריגה – ממתין לחדשות");HALT_CODES["T8"]=I18n.p("ux-0218","עצירה בתעודת סל (ETF)");HALT_CODES["T12"]=I18n.p("ux-0219","נאסד״ק ביקשה מידע נוסף מהחברה");HALT_CODES["H4"]=I18n.p("ux-0220","אי עמידה בדרישות הרישום למסחר");HALT_CODES["H9"]=I18n.p("ux-0221","החברה לא עדכנית בדיווחים לרשות");HALT_CODES["H10"]=I18n.p("ux-0222","השעיית מסחר של ה-SEC");HALT_CODES["H11"]=I18n.p("ux-0223","חשש רגולטורי – עצירה של ה-SEC");HALT_CODES["O1"]=I18n.p("ux-0224","תקלה תפעולית");HALT_CODES["LUDP"]=I18n.p("ux-0225","עצירת תנודתיות (Limit Up–Limit Down)");HALT_CODES["LUDS"]=I18n.p("ux-0226","עצירת תנודתיות (Limit Up–Limit Down)");HALT_CODES["MWC1"]=I18n.p("ux-0227","עצירת שוק רחבה (Circuit Breaker)");HALT_CODES["MWC2"]=I18n.p("ux-0228","עצירת שוק רחבה (Circuit Breaker)");HALT_CODES["MWC3"]=I18n.p("ux-0229","עצירת שוק רחבה (Circuit Breaker)");HALT_CODES["IPO1"]=I18n.p("ux-0230","הנפקה – טרם נפתח מסחר");HALT_CODES["IPOQ"]=I18n.p("ux-0231","הנפקה – תקופת הצעות");HALT_CODES["IPOE"]=I18n.p("ux-0232","הנפקה – הרחבת תקופת הצעות");HALT_CODES["M1"]=I18n.p("ux-0233","עצירה מנהלית של הבורסה");HALT_CODES["M2"]=I18n.p("ux-0234","עצירה מנהלית של הבורסה");HALT_CODES["C3"]=I18n.p("ux-0235","החברה לא פרסמה את החדשות – מסחר נעצר");HALT_CODES["C4"]=I18n.p("ux-0236","חידוש המסחר עדיין לא נקבע");HALT_CODES["C9"]=I18n.p("ux-0237","חידוש המסחר עדיין לא נקבע");HALT_CODES["C11"]=I18n.p("ux-0238","חידוש המסחר עדיין לא נקבע");HALT_CODES["R4"]=I18n.p("ux-0239","התנאים הוסרו – ממתינים לחידוש");HALT_CODES["R9"]=I18n.p("ux-0240","התנאים הוסרו – ממתינים לחידוש");POS_SORT_NAMES["weight"]=I18n.p("ux-0244","% מהתיק");POS_SORT_NAMES["day"]=I18n.p("ux-0245","יומי %");POS_SORT_NAMES["unreal"]=I18n.p("ux-0246","מעלות %");POS_SORT_NAMES["cap"]=I18n.p("ux-0247","שווי שוק");IDX_DEFAULT[1]["n"]=I18n.p("ux-0290","נאסד\"ק 100");QUICK_BM[1]["n"]=I18n.p("ux-0291","נאסד\"ק 100");COM_CAT[0]["u"]=I18n.p("ux-0354","$ / אונקיה");COM_CAT[1]["u"]=I18n.p("ux-0356","$ / אונקיה");COM_CAT[2]["u"]=I18n.p("ux-0358","$ / חבית");COM_CAT[3]["u"]=I18n.p("ux-0360","$ / חבית");COM_CAT[5]["u"]=I18n.p("ux-0363","$ / ליברה");COM_CAT[6]["u"]=I18n.p("ux-0365","$ / אונקיה");COM_CAT[7]["u"]=I18n.p("ux-0367","$ / אונקיה");COM_CAT[8]["u"]=I18n.p("ux-0369","$ / גלון");COM_CAT[9]["u"]=I18n.p("ux-0371","$ / גלון");COM_CAT[10]["u"]=I18n.p("ux-0373","סנט / בושל");COM_CAT[11]["u"]=I18n.p("ux-0375","סנט / בושל");COM_CAT[12]["u"]=I18n.p("ux-0377","סנט / בושל");COM_CAT[13]["u"]=I18n.p("ux-0379","$ / טון קצר");COM_CAT[14]["u"]=I18n.p("ux-0381","סנט / ליברה");COM_CAT[15]["u"]=I18n.p("ux-0383","סנט / בושל");COM_CAT[17]["u"]=I18n.p("ux-0386","סנט / ליברה");COM_CAT[18]["u"]=I18n.p("ux-0388","סנט / ליברה");COM_CAT[19]["u"]=I18n.p("ux-0390","סנט / ליברה");COM_CAT[20]["u"]=I18n.p("ux-0392","$ / טון");COM_CAT[21]["u"]=I18n.p("ux-0394","סנט / ליברה");COM_CAT[22]["u"]=I18n.p("ux-0396","סנט / ליברה");COM_CAT[23]["u"]=I18n.p("ux-0398","סנט / ליברה");COM_CAT[24]["u"]=I18n.p("ux-0400","סנט / ליברה");ETF_SN["weight"]=I18n.p("ux-0531","משקל");ETF_SN["day"]=I18n.p("ux-0532","שינוי יומי");ETF_SN["price"]=I18n.p("ux-0533","מחיר");ETF_SN["cap"]=I18n.p("ux-0534","שווי שוק");WLS_NAME["manual"]=I18n.p("ux-0535","ידני");WLS_NAME["day"]=I18n.p("ux-0536","שינוי יומי");WLS_NAME["price"]=I18n.p("ux-0537","מחיר");WLS_NAME["cap"]=I18n.p("ux-0538","שווי שוק");WLS_SHORT["manual"]=I18n.p("ux-0539","ידני");WLS_SHORT["price"]=I18n.p("ux-0540","מחיר");WLS_SHORT["day"]=I18n.p("ux-0541","יומי");WLS_SHORT["cap"]=I18n.p("ux-0542","שו״ש");CNAME["US"]=I18n.p("ux-0733","ארה״ב");CNAME["IL"]=I18n.p("ux-0734","ישראל");CNAME["EU"]=I18n.p("ux-0735","אירופה");CNAME["DE"]=I18n.p("ux-0736","גרמניה");CNAME["GB"]=I18n.p("ux-0737","בריטניה");CNAME["UK"]=I18n.p("ux-0738","בריטניה");CNAME["FR"]=I18n.p("ux-0739","צרפת");CNAME["JP"]=I18n.p("ux-0740","יפן");CNAME["CN"]=I18n.p("ux-0741","סין");CNAME["CA"]=I18n.p("ux-0742","קנדה");CNAME["CH"]=I18n.p("ux-0743","שווייץ");CNAME["AU"]=I18n.p("ux-0744","אוסטרליה");});
+I18n.bind(()=>{INST_RANGES[0][1]=I18n.p("ui-0373","יום");INST_RANGES[1][1]=I18n.p("ui-0374","שבוע");INST_RANGES[2][1]=I18n.p("ui-0375","חודש");INST_RANGES[5][1]=I18n.p("ui-0376","שנה");INST_RANGES[6][1]=I18n.p("ui-0377","5 שנים");INST_RANGES[7][1]=I18n.p("ui-0378","מקסימום");COM_CR[0][0]=I18n.p("ui-0403","זהב");COM_CR[1][0]=I18n.p("ui-0404","כסף");COM_CR[2][0]=I18n.p("ui-0405","נפט (WTI/ברנט)");COM_CR[3][0]=I18n.p("ui-0406","גז טבעי");COM_CR[4][0]=I18n.p("ui-0407","נחושת");COM_CR[5][0]=I18n.p("ui-0408","חיטה");COM_CR[6][0]=I18n.p("ui-0409","סויה");COM_CR[7][0]=I18n.p("ui-0410","קפה");COM_CR[8][0]=I18n.p("ui-0411","תירס");COM_CR[9][0]=I18n.p("ui-0412","בקר חי / בקר לפיטום");COM_CR[10][0]=I18n.p("ui-0413","חזיר רזה");COM_CR[11][0]=I18n.p("ui-0414","קקאו");COM_CR[12][0]=I18n.p("ui-0415","כותנה");COM_CR[13][0]=I18n.p("ui-0416","עץ");COM_CR[14][0]=I18n.p("ui-0417","אורז");COM_CR[15][0]=I18n.p("ui-0418","שיבולת שועל");COM_CR[16][0]=I18n.p("ui-0419","פלטינה");COM_CR[17][0]=I18n.p("ui-0420","פלדיום");COM_CR[18][0]=I18n.p("ui-0421","מיץ תפוזים");COM_CR[19][0]=I18n.p("ui-0422","סוכר");COM_CR[20][0]=I18n.p("ui-0423","קמח סויה");COM_CR[21][0]=I18n.p("ui-0424","שמן סויה");COM_CR[22][0]=I18n.p("ui-0425","סולר חימום");COM_CR[23][0]=I18n.p("ui-0426","RBOB (תמונת בנזין כללית)");TYPE_LABELS["stock"]=I18n.p("ux-0133","מניה");TYPE_LABELS["etf"]=I18n.p("ux-0134","תעודת סל");TYPE_LABELS["fund"]=I18n.p("ux-0135","קרן");TYPE_LABELS["crypto"]=I18n.p("ux-0136","קריפטו");TYPE_LABELS["index"]=I18n.p("ux-0137","מדד");TYPE_LABELS["bond"]=I18n.p("ux-0138","אג״ח");TX_LABELS["buy"]=I18n.p("ux-0139","קנייה");TX_LABELS["sell"]=I18n.p("ux-0140","מכירה");TX_LABELS["deposit"]=I18n.p("ux-0141","הפקדה");TX_LABELS["withdraw"]=I18n.p("ux-0142","משיכה");TX_LABELS["convert"]=I18n.p("ux-0143","המרת מט״ח");TX_LABELS["dividend"]=I18n.p("ux-0144","דיבידנד");TX_LABELS["interest"]=I18n.p("ux-0145","ריבית");TX_LABELS["bonus"]=I18n.p("ux-0146","הטבה");TX_LABELS["tax"]=I18n.p("ux-0147","מס ששולם");TX_LABELS["taxrefund"]=I18n.p("ux-0148","החזר מס");TX_LABELS["split"]=I18n.p("ux-0149","פיצול מניה");TX_LABELS["symchange"]=I18n.p("ux-0150","המרת נייר");TX_LABELS["fraczero"]=I18n.p("ux-0151","סגירת שבר מניה");TX_LABELS["taxacct"]=I18n.p("ux-0152","רישום מס של הבנק");TX_LABELS["fee"]=I18n.p("ux-0153","עמלה");TX_LABELS["sharebonus"]=I18n.p("ux-0154","מניות הטבה");TX_SHORT["dividend"]=I18n.p("ux-0155","דיבידנד");TX_SHORT["interest"]=I18n.p("ux-0156","ריבית");TX_SHORT["tax"]=I18n.p("ux-0157","מס");TX_SHORT["taxrefund"]=I18n.p("ux-0158","החזר מס");TX_SHORT["fee"]=I18n.p("ux-0159","עמלה");TX_SHORT["split"]=I18n.p("ux-0160","פיצול");TAXACCT["future"]["in"]=I18n.p("ux-0161","מס עתידי שוחרר");TAXACCT["future"]["out"]=I18n.p("ux-0162","מס עתידי נרשם (על רווח הון)");TAXACCT["payable"]["in"]=I18n.p("ux-0163","מס לשלם בוטל");TAXACCT["payable"]["out"]=I18n.p("ux-0164","מס לשלם נרשם");TAXACCT["shield"]["in"]=I18n.p("ux-0165","מגן מס נוצר (מהפסד הון)");TAXACCT["shield"]["out"]=I18n.p("ux-0166","מגן מס נוצל");TAXACCT["note"]["in"]=I18n.p("ux-0167","רישום מס של הבנק");TAXACCT["note"]["out"]=I18n.p("ux-0168","רישום מס של הבנק");TAX_KINDS["cgt"]=I18n.p("ux-0169","מס רווחי הון");TAX_KINDS["foreign"]=I18n.p("ux-0170","מס במקור בחו״ל");TAX_KINDS["il"]=I18n.p("ux-0171","מס ישראלי על דיבידנד");TAX_KINDS["int"]=I18n.p("ux-0172","מס על ריבית ותקבולים");TAX_KINDS["other"]=I18n.p("ux-0173","מס אחר");ASIA_MK["JP"][4]=I18n.p("ux-0174","טוקיו");ASIA_MK["HK"][4]=I18n.p("ux-0175","הונג קונג");ASIA_MK["CN"][4]=I18n.p("ux-0176","סין");BM_PRESETS[2]["n"]=I18n.p("ux-0177","שבבים · SOXX");BM_PRESETS[6]["n"]=I18n.p("ux-0178","ת״א 35");BM_PRESETS[7]["n"]=I18n.p("ux-0179","ת״א 125");BM_PRESETS[8]["n"]=I18n.p("ux-0180","ביטקוין");HALT_CODES["T1"]=I18n.p("ux-0212","ממתינה הודעה מהחברה (News Pending) – המסחר נעצר עד שהחדשות יפורסמו");HALT_CODES["T2"]=I18n.p("ux-0213","החדשות פורסמו – ממתינים לחידוש המסחר");HALT_CODES["T3"]=I18n.p("ux-0214","החדשות פורסמו וזמני החידוש נקבעו");HALT_CODES["T5"]=I18n.p("ux-0215","הפסקה בגלל תנודת מחיר חריגה");HALT_CODES["T6"]=I18n.p("ux-0216","פעילות חריגה בשוק");HALT_CODES["T7"]=I18n.p("ux-0217","הפסקה אחרי פעילות חריגה – ממתין לחדשות");HALT_CODES["T8"]=I18n.p("ux-0218","עצירה בתעודת סל (ETF)");HALT_CODES["T12"]=I18n.p("ux-0219","נאסד״ק ביקשה מידע נוסף מהחברה");HALT_CODES["H4"]=I18n.p("ux-0220","אי עמידה בדרישות הרישום למסחר");HALT_CODES["H9"]=I18n.p("ux-0221","החברה לא עדכנית בדיווחים לרשות");HALT_CODES["H10"]=I18n.p("ux-0222","השעיית מסחר של ה-SEC");HALT_CODES["H11"]=I18n.p("ux-0223","חשש רגולטורי – עצירה של ה-SEC");HALT_CODES["O1"]=I18n.p("ux-0224","תקלה תפעולית");HALT_CODES["LUDP"]=I18n.p("ux-0225","עצירת תנודתיות (Limit Up–Limit Down)");HALT_CODES["LUDS"]=I18n.p("ux-0226","עצירת תנודתיות (Limit Up–Limit Down)");HALT_CODES["MWC1"]=I18n.p("ux-0227","עצירת שוק רחבה (Circuit Breaker)");HALT_CODES["MWC2"]=I18n.p("ux-0228","עצירת שוק רחבה (Circuit Breaker)");HALT_CODES["MWC3"]=I18n.p("ux-0229","עצירת שוק רחבה (Circuit Breaker)");HALT_CODES["IPO1"]=I18n.p("ux-0230","הנפקה – טרם נפתח מסחר");HALT_CODES["IPOQ"]=I18n.p("ux-0231","הנפקה – תקופת הצעות");HALT_CODES["IPOE"]=I18n.p("ux-0232","הנפקה – הרחבת תקופת הצעות");HALT_CODES["M1"]=I18n.p("ux-0233","עצירה מנהלית של הבורסה");HALT_CODES["M2"]=I18n.p("ux-0234","עצירה מנהלית של הבורסה");HALT_CODES["C3"]=I18n.p("ux-0235","החברה לא פרסמה את החדשות – מסחר נעצר");HALT_CODES["C4"]=I18n.p("ux-0236","חידוש המסחר עדיין לא נקבע");HALT_CODES["C9"]=I18n.p("ux-0237","חידוש המסחר עדיין לא נקבע");HALT_CODES["C11"]=I18n.p("ux-0238","חידוש המסחר עדיין לא נקבע");HALT_CODES["R4"]=I18n.p("ux-0239","התנאים הוסרו – ממתינים לחידוש");HALT_CODES["R9"]=I18n.p("ux-0240","התנאים הוסרו – ממתינים לחידוש");POS_SORT_NAMES["weight"]=I18n.p("ux-0244","% מהתיק");POS_SORT_NAMES["day"]=I18n.p("ux-0245","יומי %");POS_SORT_NAMES["unreal"]=I18n.p("ux-0246","מעלות %");POS_SORT_NAMES["cap"]=I18n.p("ux-0247","שווי שוק");IDX_DEFAULT[1]["n"]=I18n.p("ux-0290","נאסד\"ק 100");QUICK_BM[1]["n"]=I18n.p("ux-0291","נאסד\"ק 100");COM_CAT[0]["u"]=I18n.p("ux-0354","$ / אונקיה");COM_CAT[1]["u"]=I18n.p("ux-0356","$ / אונקיה");COM_CAT[2]["u"]=I18n.p("ux-0358","$ / חבית");COM_CAT[3]["u"]=I18n.p("ux-0360","$ / חבית");COM_CAT[5]["u"]=I18n.p("ux-0363","$ / ליברה");COM_CAT[6]["u"]=I18n.p("ux-0365","$ / אונקיה");COM_CAT[7]["u"]=I18n.p("ux-0367","$ / אונקיה");COM_CAT[8]["u"]=I18n.p("ux-0369","$ / גלון");COM_CAT[9]["u"]=I18n.p("ux-0371","$ / גלון");COM_CAT[10]["u"]=I18n.p("ux-0373","סנט / בושל");COM_CAT[11]["u"]=I18n.p("ux-0375","סנט / בושל");COM_CAT[12]["u"]=I18n.p("ux-0377","סנט / בושל");COM_CAT[13]["u"]=I18n.p("ux-0379","$ / טון קצר");COM_CAT[14]["u"]=I18n.p("ux-0381","סנט / ליברה");COM_CAT[15]["u"]=I18n.p("ux-0383","סנט / בושל");COM_CAT[17]["u"]=I18n.p("ux-0386","סנט / ליברה");COM_CAT[18]["u"]=I18n.p("ux-0388","סנט / ליברה");COM_CAT[19]["u"]=I18n.p("ux-0390","סנט / ליברה");COM_CAT[20]["u"]=I18n.p("ux-0392","$ / טון");COM_CAT[21]["u"]=I18n.p("ux-0394","סנט / ליברה");COM_CAT[22]["u"]=I18n.p("ux-0396","סנט / ליברה");COM_CAT[23]["u"]=I18n.p("ux-0398","סנט / ליברה");COM_CAT[24]["u"]=I18n.p("ux-0400","סנט / ליברה");ETF_SN["weight"]=I18n.p("ux-0531","משקל");ETF_SN["day"]=I18n.p("ux-0532","שינוי יומי");ETF_SN["price"]=I18n.p("ux-0533","מחיר");ETF_SN["cap"]=I18n.p("ux-0534","שווי שוק");WLS_NAME["manual"]=I18n.p("ux-0535","ידני");WLS_NAME["day"]=I18n.p("ux-0536","שינוי יומי");WLS_NAME["price"]=I18n.p("ux-0537","מחיר");WLS_NAME["cap"]=I18n.p("ux-0538","שווי שוק");WLS_SHORT["manual"]=I18n.p("ux-0539","ידני");WLS_SHORT["price"]=I18n.p("ux-0540","מחיר");WLS_SHORT["day"]=I18n.p("ux-0541","יומי");WLS_SHORT["cap"]=I18n.p("ux-0542","שו״ש");CNAME["US"]=I18n.p("ux-0733","ארה״ב");CNAME["IL"]=I18n.p("ux-0734","ישראל");CNAME["EU"]=I18n.p("ux-0735","אירופה");CNAME["DE"]=I18n.p("ux-0736","גרמניה");CNAME["GB"]=I18n.p("ux-0737","בריטניה");CNAME["UK"]=I18n.p("ux-0738","בריטניה");CNAME["FR"]=I18n.p("ux-0739","צרפת");CNAME["JP"]=I18n.p("ux-0740","יפן");CNAME["CN"]=I18n.p("ux-0741","סין");CNAME["CA"]=I18n.p("ux-0742","קנדה");CNAME["CH"]=I18n.p("ux-0743","שווייץ");CNAME["AU"]=I18n.p("ux-0744","אוסטרליה");});
 })();
 </script>
 <script>(()=>{ const K='portfolioTracker.hdrMini', top=document.querySelector('header.top'), b=document.getElementById('hMin');
