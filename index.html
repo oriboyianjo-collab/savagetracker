@@ -22,7 +22,7 @@
   --bg:#f1f5f9;--card:#fff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;
   --primary:#2563eb;--primary-d:#1e40af;--green:#059669;--red:#dc2626;--amber:#b45309;
   --radius:16px;--shadow:0 1px 3px rgba(15,23,42,.08),0 4px 14px rgba(15,23,42,.05);
-  --nav-h:64px;--safe-b:env(safe-area-inset-bottom,0px);
+  --nav-h:51px;--safe-b:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
@@ -558,7 +558,7 @@ html.ext-sess .xl{display:block;min-height:1.25em}
 html.dark .bchip{filter:brightness(1.25)}
 .bm-ac{margin:0 0 6px}.bm-ac input{width:100%;box-sizing:border-box}
 
-/* v66: market mode toggle + ETF holdings */
+/* Watchlist mode toggle + ETF holdings */
 .mkt-mode{margin:0 0 10px}.etf-card{padding:12px}
 .etfchips{display:flex;flex-wrap:wrap;gap:5px;padding:2px 0 8px}.etfchips::-webkit-scrollbar{display:none}
 .etfchips button{flex:0 0 auto;border:1px solid var(--border);background:var(--bg-fff);color:var(--muted);border-radius:999px;padding:4px 10px;min-height:30px;font:inherit;font-weight:700;font-size:.76rem;cursor:pointer;direction:ltr}
@@ -575,7 +575,7 @@ html.dark .bchip{filter:brightness(1.25)}
 @media (max-width:370px){.wr.egrid,.ecols{grid-template-columns:32px minmax(0,1fr) 42px 44px 78px;column-gap:5px}.wr.egrid .pc-s .spark{width:42px}.wr.egrid .logo{width:32px;height:32px}.heat-map.etf-heat{height:400px}}
 /* v66: search button + overlay */
 nav.bottom .nav-srch{flex:0 0 60px;justify-content:flex-start;padding:0}
-nav.bottom .nav-srch>span{width:50px;height:50px;margin-top:-14px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#6366f1);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(59,130,246,.45),0 0 0 4px var(--bg-fff)}
+nav.bottom .nav-srch>span{width:50px;height:50px;margin-top:-25px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#6366f1);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(59,130,246,.45),0 0 0 4px var(--bg-fff)}
 nav.bottom .nav-srch.on>span{background:linear-gradient(135deg,#2563eb,#4f46e5)}
 .sov{position:fixed;left:0;right:0;top:0;bottom:calc(var(--nav-h) + var(--safe-b));z-index:29;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;padding:14px 0 18px}
 .sov[hidden]{display:none}.sov-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.sov-h h3{margin:0;font-size:1.05rem}
@@ -1547,16 +1547,19 @@ html.ext-sess #wlLists .wr[data-continuous="true"]>.pc-d{padding-block:7.5px}
 #wlOrderDialog{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:20px;width:calc(100% - 32px);max-width:420px;padding:20px;max-height:85dvh;overflow:auto;box-sizing:border-box;direction:rtl}#wlOrderDialog::backdrop{background:rgba(0,0,0,.72)}#wlOrderDialog h3{margin:0 0 6px;font-size:1.15rem}#wlOrderDialog p{color:var(--muted);font-size:.82rem;margin:0 0 16px}.wl-draghandle{touch-action:none;cursor:grab!important;font-size:1.5rem!important}.wl-orderrow.dragging{opacity:.25}.wl-orderghost{background:var(--card);border:1px solid var(--primary)!important;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.5);opacity:.97}.wl-orderrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--border)}.wl-ordername{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}.wl-orderpos{font-size:.8rem;color:var(--muted);min-width:16px}#wlOrderDialog button{min-height:40px;min-width:40px;border:1px solid var(--border);border-radius:10px;background:var(--bg-slate-800,var(--card));color:var(--text);font:inherit;cursor:pointer}#wlOrderDialog button:disabled{opacity:.25}.wl-orderactions{display:flex;gap:10px;margin-top:18px}.wl-orderactions button{flex:1}#wlOrderSave{background:var(--primary)!important;color:white!important;border-color:var(--primary)!important}
 </style><style>#wlToMenu{inset-inline-start:auto;inset-inline-end:0;width:max-content;min-width:190px;max-width:calc(100vw - 48px);box-sizing:border-box}#wlToMenu button{gap:14px;white-space:nowrap}#wlToMenu button span{min-width:8ch}#wlToMenu button small{flex:none}</style><style>#wlToTxt{unicode-bidi:plaintext;text-align:start}</style><style>.fees-collapse>summary{display:flex;justify-content:space-between;align-items:center;gap:16px;cursor:pointer;list-style:none;min-height:48px}.fees-collapse>summary::-webkit-details-marker{display:none}.fees-collapse>summary strong{font-size:1rem}.fees-collapse>summary small{display:block;font-size:.78rem;color:var(--muted);margin-top:6px}.fees-chev{font-size:1.8rem;color:var(--primary);transition:transform .15s}.fees-collapse[open] .fees-chev{transform:rotate(-90deg)}.fees-body>.set-sec:first-child{margin-top:12px}.fees-body>.set-sec:last-child{padding-bottom:0}</style><style>.language-options{display:flex;gap:8px;direction:ltr}.language-options button{flex:1;min-height:44px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--muted);font:inherit;font-weight:700;cursor:pointer}.language-options button.on{border-color:var(--primary);background:var(--bg-eff6ff,rgba(59,130,246,.14));color:var(--primary)}html[lang=en] #wlOrderDialog{direction:ltr}html[lang=en] .pgrid>:not(.pc-m),html[lang=en] .wgrid>:not(.pc-m){direction:ltr}html[lang=en] .wl-lab{white-space:nowrap;font-size:.68rem}html[lang=en] #wlToMenu{inset-inline-start:0;inset-inline-end:auto}html[lang=en] #tab-watch h2{font-size:1.1rem}html[lang=en] #wlCount{font-size:.65rem}html[lang=en] .hcard .hc-w{white-space:nowrap}html[lang=en] nav.bottom button{font-size:.62rem}html[lang=en] .wl-add input{padding-inline:8px}html[lang=en] #settingsCard h4{text-align:start}html[lang=en] .hmin{left:auto;right:10px}html[lang=en] .hcash{padding-inline-end:38px}html[lang=en] .hc-t{display:inline-flex;gap:4px}html[lang=en] .al-chev{transform:rotate(180deg)}html[lang=en] nav.bottom .in{padding-inline:3px}html[lang=en] nav.bottom button{font-size:.6rem}html[lang=en] nav.bottom [data-tab=fin]{font-size:.56rem}</style><style>html[lang=en] .top.mini .hmin{left:50%;right:auto}</style><style>html[lang=en] .fees-chev{transform:rotate(180deg)}html[lang=en] .fees-collapse[open] .fees-chev{transform:rotate(90deg)}html[lang=en] .fees-body .fgrid .f{display:flex;flex-direction:column}html[lang=en] .fees-body .fgrid .f>span{min-height:2.6em}html[lang=en] .fees-body .fgrid .f input{margin-top:auto}</style><style>html[lang=en] .crow.h .n{font-size:inherit;white-space:nowrap;overflow-wrap:normal}</style><style>@media(max-width:370px){html[lang=en] nav.bottom button{font-size:.53rem}html[lang=en] nav.bottom [data-tab=fin]{font-size:.5rem}}</style><style id="overlap-v1">.fs-ov{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:.66rem;font-weight:700;padding:5px 10px;min-height:28px;border-radius:99px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;flex:none}.fs-ov:active{opacity:.8}
 /* CHANGE X: six equal slots by default, one shared icon box and label baseline. */
-nav.bottom > .in{position:relative;z-index:2;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);direction:inherit}
+nav.bottom > .in{position:relative;z-index:2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:1fr;direction:inherit}
 html[lang=en] nav.bottom > .in{padding-inline:0}
+nav.bottom > .in > button{grid-row:1}
 nav.bottom > .in > button[hidden]{display:none}
+nav.bottom #navSearch{grid-column:3}
+nav.bottom #mx-more{grid-column:5}
 nav.bottom > .in > button .i{display:grid;place-items:center;inline-size:1em;block-size:1em;flex:none}
 nav.bottom > .in > button .nl{font-size:.7rem;line-height:1.1;white-space:nowrap}
 @media(max-width:370px){nav.bottom > .in > button .nl{font-size:.56rem}}
 #mx-scrim[hidden],#mx-popover[hidden]{display:none}
 #mx-scrim{position:fixed;inset:0;z-index:29;background:rgba(0,0,0,.35);touch-action:none}
 #mx-popover{
-  position:absolute;z-index:1;inset-inline-end:max(8px,calc((100% - 820px)/2 + 8px));inset-block-end:calc(100% + 9px);
+  position:absolute;z-index:1;inset-inline-end:max(8px,calc((100% - 820px)/2 + 8px));inset-block-end:calc(100% + 32px);
   box-sizing:border-box;inline-size:240px;max-inline-size:calc(100vw - 16px);
   max-block-size:60vh;overflow:hidden;border:1px solid var(--border);border-radius:18px;
   background:color-mix(in srgb,var(--card) 97%,transparent);backdrop-filter:blur(12px);
@@ -1575,7 +1578,8 @@ nav.bottom #mx-popover .mx-item:active{background:color-mix(in srgb,var(--text) 
 .mx-icon{display:grid;place-items:center;flex:none;inline-size:1em;block-size:1em;font-size:28px;line-height:1}
 .mx-icon svg{display:block;inline-size:100%;block-size:100%}
 .mx-name{flex:1;min-inline-size:0;text-align:start;font-size:15px;font-weight:600;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-body.overlap-route #mktMode{display:none}
+#mkSub{position:sticky;top:var(--markets-header-h,50px);z-index:19;padding-block-start:8px;background:var(--bg)}
+#ovBack{margin-inline-start:auto;white-space:nowrap}
 html[dir=ltr] .ib-bg.ov-info .ib-card{direction:ltr;text-align:left}
 html[dir=ltr] .ib-bg.ov-info .irr-pop-close{left:auto;right:8px}
 .ov-bar{display:flex;align-items:center;gap:10px;width:100%;padding:0 4px;min-height:36px;border-bottom:1px solid var(--border);margin-bottom:10px;color:var(--text)}.ov-bar b{font-size:.95rem;font-weight:800}
@@ -1857,13 +1861,13 @@ button.ov-company-row{display:block;width:100%;text-align:start;background:none;
 }
 </style>
 <style>#tnAc [data-free],#pnStockAc [data-free]{display:none}</style><style>body.watch-near-full header.top .tot-wrap,body.watch-near-full header.top .tot-pre,body.watch-near-full header.top .hcash,body.watch-near-full header.top .hmin,body.watch-near-full header.top .upd{display:none!important}body.watch-near-full header.top .hcard{padding-bottom:12px!important}</style><style id="logo-safe-approved-overlays">
-body.overlay-logo-safe{overflow:hidden;--nav-h:64px}
+body.overlay-logo-safe{overflow:hidden;--nav-h:51px}
 body.overlay-logo-safe header.top .tot-wrap,body.overlay-logo-safe header.top .tot-pre,body.overlay-logo-safe header.top .hcash,body.overlay-logo-safe header.top .hmin,body.overlay-logo-safe header.top .upd{display:none!important}
 body.overlay-logo-safe header.top .hcard{padding-bottom:12px!important}
 body.overlay-logo-safe nav.bottom{display:block!important;bottom:var(--ov-bottom,0px)}
 body.overlay-logo-safe nav.bottom .nav-srch{display:flex!important}
 body.overlay-stock-card nav.bottom{z-index:42}
-body.overlay-logo-safe #srchOv,body.overlay-stock-card #sheet,body.overlay-stock-card #sheetBg,body.overlay-logo-safe .ct-shell{top:var(--ov-top,80px);bottom:var(--ov-end,64px);max-height:none;height:auto}
+body.overlay-logo-safe #srchOv,body.overlay-stock-card #sheet,body.overlay-stock-card #sheetBg,body.overlay-logo-safe .ct-shell{top:var(--ov-top,80px);bottom:var(--ov-end,calc(var(--nav-h) + var(--safe-b) + 1px));max-height:none;height:auto}
 body.overlay-stock-card #sheet{border-radius:0}
 /* CHANGE M: white at the stock-card sheet's rounded top corners (Android Chrome, constant since CHANGE J).
    On Android the opaque, composited, scrolling #sheet is treated as covering its whole rectangle, so the scrim and page behind
@@ -1973,17 +1977,7 @@ body:has(#sheet.open[data-approved-size]) header.top .val-partial,body:has(.ib-b
   </section>
   <section class="tab" id="tab-tx"><div class="card"><div class="tx-h"><h2>היסטוריית עסקאות <small id="txCount"></small></h2></div><div class="hist-bar" id="txHistBar" style="margin-top:0"></div><div id="txFeeSummary" class="tx-fee-summary" aria-live="polite"></div><div id="txList"></div></div></section>
   <section class="tab" id="tab-market">
-    <div class="seg mkt-mode" id="mktMode" role="group" aria-label="תצוגת השווקים"><button data-mm="mk" class="on">🌐 שווקים</button><button data-mm="etf">🧩 מדדים</button></div>
     <div class="mk-sub" id="mkSub" role="group" aria-label="סוג שוק"><button data-ms="glob">גלובל</button><button data-ms="com">סחורות</button><button data-ms="fx">מט״ח</button></div>
-    <div class="card etf-card" id="etfCard" hidden>
-      <div class="fsel" id="etfPick"></div>
-      <form id="etfAdd" class="etf-add-w" autocomplete="off" novalidate></form>
-      <div class="fsel" id="etfTiles"></div>
-      <div id="etfHd"></div>
-      <div class="vt2"><span class="vt2l"><small id="etfInfo"></small><button type="button" class="ib" data-ib-for="etfNote" data-ib-t="איך מחושב משקל כל החזקה" aria-label="הסבר: איך מחושב משקל כל החזקה" aria-haspopup="dialog">i</button></span><div class="viewtgl" id="etfView" role="group" aria-label="תצוגה"><button data-ev="list">☰ רשימה</button><button data-ev="heat">▦ מפת חום</button></div></div>
-      <div id="etfSortWrap"></div>
-      <div id="etfBody"></div>
-      <div class="ib-src" id="etfNote"></div></div>
     <div class="card com-card" id="comCard" hidden><div class="h2row"><h2><span>סחורות</span> <small id="comUpd"></small></h2><button class="btn btn-light btn-sm" id="comEdit" aria-pressed="false">✏️ עריכה</button></div>
       <div class="com-g" id="comGrid"></div>
       <div class="com-edit" id="comEditBox" hidden><div id="comRows"></div><h5 class="com-h5">הוספת סחורה</h5><div class="mkt-cat" id="comAddList"></div>
@@ -2009,7 +2003,8 @@ body:has(#sheet.open[data-approved-size]) header.top .val-partial,body:has(.ib-b
       <div class="ib-src" id="mktInfoSrc">מקור: CNBC (זמן אמת / מעוכב לפי הנייר). מניות ארה״ב – מסחר רגיל בלבד. תשואות אג״ח: השינוי בנקודות בסיס (נ״ב).</div></div>
   </section>
   <section class="tab" id="tab-watch">
-    <div class="card"><div class="h2row"><h2>רשימות מעקב <small id="wlCount"></small></h2><button class="btn btn-light btn-sm" id="wlNew" aria-label="רשימה חדשה" title="רשימה חדשה"><span aria-hidden="true" style="display:inline-block;transform:scale(2)">+</span></button></div>
+    <div class="seg mkt-mode" id="watchMode" role="group" aria-label="תצוגת רשימת המעקב"><button type="button" data-wm-mode="list" aria-controls="watchListCard" aria-pressed="true" class="on">👀 הרשימה שלי</button><button type="button" data-wm-mode="indices" aria-controls="etfCard" aria-pressed="false">🧩 מדדים</button></div>
+    <div class="card" id="watchListCard"><div class="h2row"><h2>רשימות מעקב <small id="wlCount"></small></h2><button class="btn btn-light btn-sm" id="wlNew" aria-label="רשימה חדשה" title="רשימה חדשה"><span aria-hidden="true" style="display:inline-block;transform:scale(2)">+</span></button></div>
       <div class="wl-addbox"><div class="wl-addrow"><div class="wl-editcontrol"><button type="button" id="wlEditBtn" aria-label="אפשרויות עריכת הרשימה" aria-haspopup="menu" aria-expanded="false">⋮</button><div id="wlTabs"></div></div>
         <div class="wl-fld wl-fld-srch"><span class="wl-lab">הוספת נייר</span>
           <div class="ac wl-add"><div class="wl-in"><input id="wlSearch" placeholder="חיפוש נייר" autocomplete="off" enterkeyhint="search" aria-label="חיפוש נייר להוספה"><svg class="ac-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></div><div class="ac-list" id="wlAc"></div></div>
@@ -2019,7 +2014,17 @@ body:has(#sheet.open[data-approved-size]) header.top .val-partial,body:has(.ib-b
       </div></div>
       <div class="wl-tools"><span>קבוצות:</span><button type="button" id="wlAll"></button></div>
       <div id="wlLists"></div></div>
+    <div class="card etf-card" id="etfCard" hidden>
+      <div class="fsel" id="etfPick"></div>
+      <form id="etfAdd" class="etf-add-w" autocomplete="off" novalidate></form>
+      <div class="fsel" id="etfTiles"></div>
+      <div id="etfHd"></div>
+      <div class="vt2"><span class="vt2l"><small id="etfInfo"></small><button type="button" class="ib" data-ib-for="etfNote" data-ib-t="איך מחושב משקל כל החזקה" aria-label="הסבר: איך מחושב משקל כל החזקה" aria-haspopup="dialog">i</button></span><div class="viewtgl" id="etfView" role="group" aria-label="תצוגה"><button data-ev="list">☰ רשימה</button><button data-ev="heat">▦ מפת חום</button></div></div>
+      <div id="etfSortWrap"></div>
+      <div id="etfBody"></div>
+      <div class="ib-src" id="etfNote"></div></div>
   </section>
+  <section class="tab" id="tab-ov"></section>
   <section class="tab" id="tab-settings"><div class="set-bar"><h2>הגדרות</h2><button class="btn set-back" id="setBack" aria-label="חזרה">חזרה ←</button></div><div class="card" id="settingsCard"></div></section>
   <section class="tab" id="tab-news"><div class="card"><div class="news-h"><h2>חדשות</h2><button class="btn sm" id="newsRefresh" aria-label="רענון חדשות">🔄</button></div><div id="ntNews"><div class="seg nsub" id="newsCatSeg" role="tablist" aria-label="סינון סוג חדשות"><button data-nc="all" class="on">📰 הכל</button><button data-nc="micro">🏢 מיקרו</button><button data-nc="macro">🌍 מאקרו</button><button data-nc="personal" style="white-space:normal;line-height:1.2">מותאם אישית</button></div><div class="news-trow" id="newsToolsRow"><div class="nlang" id="newsLangSeg" role="group" dir="ltr" aria-label="שפת הכתבות"><button type="button" data-nl="he" aria-pressed="false">עב</button><button type="button" data-nl="en" aria-pressed="false">EN</button></div></div><div class="news-sr"><input type="search" id="newsQ" placeholder="חיפוש בחדשות" autocomplete="off" enterkeyhint="search" aria-label="חיפוש בחדשות"><button id="newsQx" aria-label="ניקוי חיפוש" hidden>✕</button></div><div class="news-cnt" id="newsCnt" hidden></div><div id="newsBulk" style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><button class="btn btn-light btn-sm" id="newsExpandAll" style="min-height:44px">הרחבת הכל</button><button class="btn btn-light btn-sm" id="newsCollapseAll" style="min-height:44px">כיווץ הכל</button></div><div id="newsList" aria-live="polite"><div class="muted">טוען…</div></div></div></div></section>
   <section class="tab" id="tab-fin"><div id="finWrap"><div class="card"><div class="h2row"><h2>פיננסים</h2><div class="fin-tools"><button type="button" class="wl-pick fin-search-btn" id="finSearchBtn" aria-label="חיפוש" aria-expanded="false" aria-controls="finSearchRow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button><div class="pos-sort fin-sort"><span class="wl-to"><button type="button" class="wl-pick" id="finSortBtn" aria-haspopup="listbox" aria-expanded="false"><span>מיון: <b id="finSortName">שווי שוק</b> <i class="num">↓</i></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="wl-pm" role="listbox" id="finSortMenu" hidden><button type="button" role="option" data-fsort="cap" class="on" aria-selected="true"><span>שווי שוק</span><small>↓ ✓</small></button><button type="button" role="option" data-fsort="az" aria-selected="false"><span>א-ב</span><small></small></button></div></span></div></div></div><div id="ftFin"><div class="news-sr fin-sr" id="finSearchRow" hidden><input type="search" id="finSearchQ" placeholder="חיפוש סימול / חברה" autocomplete="off" enterkeyhint="search" aria-label="חיפוש סימול / חברה"><button id="finSearchQx" aria-label="ניקוי" hidden>✕</button></div><div class="fin-h"><span></span><span>נייר</span><span class="pcol">שווי שוק</span><span class="pcol">מחיר</span><span class="pcol">יומי</span></div><div class="pos-list" id="finList"><div class="muted">טוען…</div></div><button type="button" class="btn btn-light fin-more" id="finMore" hidden>הצג עוד</button></div></div></div><div id="finDetail" hidden><div class="set-bar"><h2 id="finDTitle"></h2><button class="btn set-back" id="finBack" aria-label="חזרה">חזרה ←</button></div><div class="card fin-dhead" id="finDHead"></div><div class="card fin-tpl" id="finDTpl"></div></div></section>
@@ -2033,7 +2038,6 @@ body:has(#sheet.open[data-approved-size]) header.top .val-partial,body:has(.ib-b
   <button data-tab="watch" type="button"><span class="i" aria-hidden="true">👀</span><span class="nl">רשימת מעקב</span></button>
   <button class="nav-srch" id="navSearch" aria-label="חיפוש נייר" title="חיפוש נייר"><span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></span></button>
   <button data-tab="news" type="button"><span class="i" aria-hidden="true">📰</span><span class="nl">חדשות</span></button>
-  <button data-tab="fin" type="button"><span class="i" aria-hidden="true">📊</span><span class="nl">פיננסים</span></button>
   <button type="button" id="mx-more" aria-expanded="false" aria-controls="mx-popover"><span class="i" aria-hidden="true">✨</span><span class="nl">עוד</span></button>
 </div><div id="mx-popover" role="group" aria-label="עוד" hidden><div id="mx-scroll"></div></div></nav>
 <div class="sheet-bg" id="sheetBg"></div>
@@ -2045,7 +2049,7 @@ body:has(#sheet.open[data-approved-size]) header.top .val-partial,body:has(.ib-b
 <div class="toast" id="toast"></div>
 <input type="file" id="fileImport" accept="application/json,.json" hidden>
 <input type="file" id="fileBank" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" hidden>
-<script>I18n.register({"עוד":"More","שווקים":"Markets","דוחות":"Earnings","אוברלאפ":"Overlap","יומן כלכלי":"Economic calendar"});I18n.captureStatic();</script>
+<script>I18n.register({"עוד":"More","שווקים":"Markets","דוחות":"Earnings","אוברלאפ":"Overlap","יומן כלכלי":"Economic calendar","👀 הרשימה שלי":"👀 My watchlist","תצוגת רשימת המעקב":"Watchlist view"});I18n.captureStatic();</script>
 <script>
 (function(){
 'use strict';
@@ -6056,7 +6060,7 @@ async function instQuotes(list,active,fast){ const qs = [...new Set(list.flatMap
       fpHoldRegPrev(r, k=>mq[k]); Object.assign(mq, yMergeAll(keepAll(r))); }
     } else Object.assign(mq, yMergeAll(keepAll(await cnbcQuotes(qs.slice(i,i+40)))));
     fxSync(); mqSaveSoon(); }catch(e){ console.warn('market quotes', e.message); } } }
-function mktFillRedraw(){ if(document.hidden || ui.tab!=='market') return; if(etfUi.mode==='etf') drawEtf(); else if(etfUi.mode==='mk'){ if(etfUi.sub==='com') drawCom(); else if(etfUi.sub==='fx') drawFx(); else drawGlb(); } }
+function mktFillRedraw(){ if(document.hidden) return; if(indicesVisible()) drawEtf(); else if(ui.tab==='market'){ if(etfUi.sub==='com') drawCom(); else if(etfUi.sub==='fx') drawFx(); else drawGlb(); } }
 function iq(it){ if(it.der){ const a = mq[it.der.a], b = mq[it.der.b]; return a && b && a.price && b.price ? {price:a.price/b.price*it.der.m, prev: a.prev && b.prev ? a.prev/b.prev*it.der.m : null} : null; }
   const q = mq[String(it.q).toUpperCase()] || null; if(!q || !it.sec || marketOf(it.sym)!=='us') return q;
   const hl = haltOf(q); if(hl) return Object.assign({}, q, {hlt:hl});
@@ -6250,7 +6254,9 @@ function drawMarket(){ const g = $('mktGrid'); if(!g) return; const L = mktItems
   if(mktEditing){ const have = new Set(mktCfg.keys), groups = [...new Set(MKT_CAT.map(c=>c.g))];
     $('mktCat').innerHTML = groups.map(gname=>{ const xs = MKT_CAT.filter(c=>c.g===gname && !have.has(c.k)); return xs.length ? `<h5>${I18n.t(gname)}</h5>` + xs.map(c=>`<button data-add="${c.k}">+ ${esc(I18n.t(c.n))}</button>`).join('') : ''; }).join('') || I18n.p("ui-0399","<div class=\"note\">כל הפריטים המובנים כבר במסך.</div>"); }
   const q0 = Object.values(mq).map(q=>q.ts||0).filter(Boolean); $('mktUpd').textContent = q0.length ? '· '+new Date(Math.max(...q0)).toLocaleTimeString(I18n.locale,{hour:'2-digit', minute:'2-digit'}) : ''; }
-async function renderMarket(){ applyMktMode(); if(etfUi.mode==='mk'){ ++mktSeq; return etfUi.sub==='com' ? renderCom() : etfUi.sub==='fx' ? renderFx() : renderGlb(); } if(etfUi.mode==='etf'){ ++mktSeq; return renderEtf(); }
+async function renderMarket(){
+  applyMktMode();
+  if(!$('mkSub').hidden){++mktSeq;return etfUi.sub==='com' ? renderCom() : etfUi.sub==='fx' ? renderFx() : renderGlb();}
   const seq = ++mktSeq, L = mktItems(), range=mktRange; drawMarket();
   if(L.some(it=>!iqLive(it))) { await instQuotes(L); if(seq===mktSeq) drawMarket(); }
   await Promise.all(L.map(async it=>{try{
@@ -6261,7 +6267,7 @@ async function renderMarket(){ applyMktMode(); if(etfUi.mode==='mk'){ ++mktSeq; 
   }catch(_){}}));
   if(seq===mktSeq) drawMarket(); }
 async function mktTick(){ if(document.hidden) return;
-  if(ui.tab==='market' && etfUi.mode==='etf'){ const d = etfData[etfUi.sel]; if(d){ await instQuotes([secInst({sym:etfUi.sel, type:'etf'}), ...etfItems(d)],null,true); drawEtf(); } }
+  if(indicesVisible()){ const selected=etfUi.sel; const d=etfData[selected]; if(d){ await instQuotes([secInst({sym:selected,type:'etf'}), ...etfItems(d)],null,true); if(indicesVisible()&&etfUi.sel===selected) drawEtf(); } }
   else if(ui.tab==='market' && etfUi.sub==='com'){ await instQuotes(comItems(),null,true); drawCom(); const seq=mktSeq; void verifyComQuoteDates(comItems()).then(()=>{ if(seq===mktSeq && ui.tab==='market' && etfUi.sub==='com') drawCom(); }).catch(()=>{}); }
   else if(ui.tab==='market' && etfUi.sub==='fx'){ await instQuotes(fxItems(),null,true); drawFx(); }
   else if(ui.tab==='market'){ await Promise.all([instQuotes(glbItems().filter(i=>!i.fileSrc),null,true), loadIdxFile()]); drawGlb(); }
@@ -6270,7 +6276,7 @@ async function mktTick(){ if(document.hidden) return;
   else if(ui.tab==='watch'){ await renderWatch(true); }
   if(instSheet) instSheetLive(); }
 function mktPoll(){ clearInterval(mktTimer); mktTimer = null; const rs = num(state.settings.refreshSec)||0;
-  const iv = ui.tab==='market' ? (rs>0 && rs<=15 ? rs : 15) : (ui.tab==='watch' ? rs : 0);   // v234: Markets (FX/commodities/global) refresh every 15s even if the hidden saved refresh setting is 0/30/60; Watch keeps the saved setting
+  const iv = ui.tab==='market' || indicesVisible() ? 15 : (ui.tab==='watch' ? rs : 0);   // Indices keeps the same refresh cadence it had under Markets
   if(iv) mktTimer = setInterval(()=>mktTick().catch(()=>{}), Math.max(15, iv)*1000); }
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && (ui.tab==='market' || ui.tab==='watch')) mktTick().catch(()=>{}); });
 $('mktRange').addEventListener('click', e=>{ const b = e.target.closest('button[data-v]'); if(!b) return; mktRange = b.dataset.v; renderMarket(); });
@@ -6328,7 +6334,7 @@ function drawCom(){ const g = $('comGrid'); if(!g) return; const L = comItems();
   if(comEditing){ $('comRows').innerHTML = comCfg.keys.map((k,i)=>{ const c = COM_BY[k]; return `<div class="cr" data-ck="${k}${I18n.p("ui-0432","\"><button class=\"x\" data-cdel aria-label=\"הסרת ")}${esc(I18n.t(c.n))}">✕</button><div><b>${esc(I18n.t(c.n))}</b><small>${esc(I18n.t(c.u))} · ${esc(c.s.replace('.1',''))}${I18n.p("ui-0433","</small></div><button data-cmv=\"up\" aria-label=\"למעלה\" ")}${i===0?'disabled':''}${I18n.p("ui-0434",">▲</button><button data-cmv=\"down\" aria-label=\"למטה\" ")}${i===comCfg.keys.length-1?'disabled':''}>▼</button></div>`; }).join('');
     const rest = COM_CAT.filter(c=>!comCfg.keys.includes(c.k)); $('comAddList').innerHTML = rest.length ? rest.map(c=>`<button data-cadd="${c.k}">+ ${esc(I18n.t(c.n))}</button>`).join('') : I18n.p("ui-0435","<div class=\"note\">כל הסחורות כבר ברשימה.</div>"); }
   $('comUpd').textContent = '';  }
-async function renderCom(){drawCom();const L=comItems();await instQuotes(L,null,true);if(etfUi.mode==='mk'&&etfUi.sub==='com')drawCom();const seq=mktSeq;void verifyComQuoteDates(L).then(()=>{if(seq===mktSeq&&etfUi.mode==='mk'&&etfUi.sub==='com'&&ui.tab==='market')drawCom();}).catch(()=>{});}
+async function renderCom(){drawCom();const L=comItems();await instQuotes(L,null,true);if(ui.tab==='market'&&etfUi.sub==='com')drawCom();const seq=mktSeq;void verifyComQuoteDates(L).then(()=>{if(seq===mktSeq&&etfUi.sub==='com'&&ui.tab==='market')drawCom();}).catch(()=>{});}
 $('comEdit').onclick = ()=>{ comEditing = !comEditing; drawCom(); };
 $('comDone').onclick = ()=>{ comEditing = false; drawCom(); };
 $('comReset').onclick = ()=>{ if(!confirm(I18n.p("ui-0436","לאפס את הסחורות לברירת המחדל (6 הפריטים המקוריים)?"))) return; comCfg = {keys:COM_DEFAULT.slice()}; saveCom(); renderCom(); };
@@ -6446,7 +6452,7 @@ function drawGlb(){ const g = $('glbGrid'); if(!g) return; const L = glbItems();
   if(glbEditing){ const qq0 = (($('glbSearch')||{}).value||'').trim().toLowerCase(); $('glbRows').innerHTML = glbCfg.keys.map((k,i)=>{ const c = GLB_BY[k]; if(qq0 && !(c.n+' '+c.c+' '+c.e+' '+c.s).toLowerCase().includes(qq0)) return ''; return `<div class="cr" data-gk="${k}${I18n.p("ui-0479","\"><button class=\"x\" data-gdel aria-label=\"הסרת ")}${esc(I18n.t(c.n))}">✕</button><div><b>${esc(I18n.t(c.n))}</b><small>${esc(I18n.t(c.c))} · ${esc(c.s)}${I18n.p("ui-0480","</small></div><button data-gmv=\"up\" aria-label=\"למעלה\" ")}${i===0?'disabled':''}${I18n.p("ui-0481",">▲</button><button data-gmv=\"down\" aria-label=\"למטה\" ")}${i===glbCfg.keys.length-1?'disabled':''}>▼</button></div>`; }).join('');
     const qq = (($('glbSearch')||{}).value||'').trim().toLowerCase(); const rest = GLB_CAT.filter(c=>!glbCfg.keys.includes(c.k) && (!qq || (c.n+' '+c.c+' '+c.e+' '+c.s).toLowerCase().includes(qq))); $('glbAddList').innerHTML = rest.length ? rest.map(c=>`<button data-gadd="${c.k}">+ ${esc(I18n.t(c.n))} · ${esc(I18n.t(c.c))}</button>`).join('') : I18n.p("ui-0482","<div class=\"note\">לא נמצאו מדדים.</div>"); }
   const t = Object.values(mq).filter(x=>!x.cached).map(x=>x.ts||0).filter(Boolean); $('glbUpd').textContent = t.length ? '· '+new Date(Math.max(...t)).toLocaleTimeString(I18n.locale,{hour:'2-digit', minute:'2-digit'}) : ''; }
-async function renderGlb(){ drawGlb(); const L = glbItems(); await Promise.all([instQuotes(L.filter(i=>!i.fileSrc),null,true), L.some(i=>i.fileSrc) ? loadIdxFile() : null]); if(etfUi.mode==='mk' && etfUi.sub==='glob') drawGlb(); }   // v356: paint from the cache first, then ALWAYS refresh in the background (fast + keep) even when every tile already has a quote
+async function renderGlb(){ drawGlb(); const L = glbItems(); await Promise.all([instQuotes(L.filter(i=>!i.fileSrc),null,true), L.some(i=>i.fileSrc) ? loadIdxFile() : null]); if(ui.tab==='market' && etfUi.sub==='glob') drawGlb(); }   // v356: paint from the cache first, then ALWAYS refresh in the background (fast + keep) even when every tile already has a quote
 $('glbEdit').onclick = ()=>{ glbEditing = !glbEditing; drawGlb(); };
 $('glbDone').onclick = ()=>{ glbEditing = false; drawGlb(); };
 $('glbReset').onclick = ()=>{ if(!confirm(I18n.p("ui-0483","לאפס את הגלובל לברירת המחדל (8 המדדים המקוריים)?"))) return; glbCfg = {keys:GLB_DEFAULT.slice()}; saveGlb(); renderGlb(); };
@@ -6475,7 +6481,14 @@ let ETFS; etfRebuild();
 const saveEtfCust = ()=>{ try{ localStorage.setItem(ETF_CUST_KEY, JSON.stringify(etfCust)); }catch(e){} etfRebuild(); };
 const saveEtfHidden = ()=>{ try{ localStorage.setItem(ETF_HIDE_KEY, JSON.stringify(etfHidden)); }catch(e){} etfRebuild(); };
 const ETF_UI_KEY = 'portfolioTracker.etfUi.v1', ETF_KEY = 'portfolioTracker.etfHold.v1', ETF_TTL = 6*3600e3, ETF_SCHEMA = 5;
-let etfUi = Object.assign({mode:'mk', sub:'glob', sel:'XLI', view:'list'}, loadJ(ETF_UI_KEY)||{}); if(!ETFS.includes(etfUi.sel)) etfUi.sel = ETFS[0];   // v111: first visible fund, not a possibly-hidden one
+const WATCH_MODE_KEY='portfolioTracker.watchMode';
+let watchMode='list', savedWatchMode=false;
+try{ const mode=sessionStorage.getItem(WATCH_MODE_KEY); if(mode==='list'||mode==='indices'){watchMode=mode;savedWatchMode=true;} }catch(_){}
+let etfUi = Object.assign({sub:'glob', sel:'XLI', view:'list'}, loadJ(ETF_UI_KEY)||{});
+const legacyMarketsIndices=etfUi.mode==='etf';
+delete etfUi.mode;
+if(!ETFS.includes(etfUi.sel)) etfUi.sel = ETFS[0];   // first visible fund, not a possibly-hidden one
+const indicesVisible=()=>ui.tab==='watch'&&watchMode==='indices';
 let etfData = loadJ(ETF_KEY) || {}, etfErr = {}, etfSeq = 0, etfHeatKey = '';
 const saveEtfUi = ()=>{ try{ localStorage.setItem(ETF_UI_KEY, JSON.stringify(etfUi)); }catch(e){} };
 // row = [symbol, name, weight%, nq]; nq=1 → a position with no tradable ticker (private fund, line not matched): shown by name, no quote
@@ -6864,7 +6877,7 @@ function drawEtf(){ if(ovUi.open){ renderOv(); return; } const t = etfUi.sel, d 
 // Data: the holdings the fund screens already fetch (etfLoad); the sector split rides the same TickerInside response, no new source.
 const OV_KEY = 'portfolioTracker.etfOv.v2';
 let ovUi = Object.assign({open:false, a:'', b:''}, loadJ(OV_KEY)||{});
-let ovPick = null, ovAll = false, ovBusy = {}, ovErr = {}, ovRefetch = {};
+let ovPrevAddOpen=false, ovPick = null, ovAll = false, ovBusy = {}, ovErr = {}, ovRefetch = {};
 let ovSecBook, ovSecFetch, ovSecOpen = new Set();
 let ovSectorIndex, ovSectorIndexFetch;
 const ovSectorFiles = new Map();
@@ -7010,11 +7023,11 @@ function ovCompanyOpen(btn){
 }
 
 function ovEnter(){ ovSides(); ovUi.open = true; ovPick = null; ovAll = false; saveOvUi();
-  etfAddOpen = false; drawEtfAdd();
+  ovPrevAddOpen=etfAddOpen; etfAddOpen=false; drawEtfAdd();
   ['etfHd','etfInfo','etfSortWrap','etfBody','etfNote'].forEach(id=>{ const x = $(id); if(x) x.innerHTML = ''; });
   const vt = document.querySelector('#etfCard .vt2'); if(vt) vt.style.display = 'none';
   renderOv(); }
-function ovExit(){ ovUi.open = false; ovPick = null; saveOvUi();
+function ovExit(){ ovUi.open=false;ovPick=null;saveOvUi();etfAddOpen=ovPrevAddOpen;drawEtfAdd();
   const vt = document.querySelector('#etfCard .vt2'); if(vt) vt.style.display = '';
   etfHeatKey = ''; }
 function renderOv(){ const head = $('etfPick'), body = $('etfTiles'); if(!head || !body) return;
@@ -7026,7 +7039,8 @@ function renderOv(){ const head = $('etfPick'), body = $('etfTiles'); if(!head |
   if(!head.querySelector(`.ov-bar[data-ov-lang="${I18n.language}"]`)){
     const explanation = `<div>${esc(I18n.p("ui-1640","בחרו שתי קרנות כדי לראות אילו אחזקות משותפות להן ומה החפיפה ביניהן לפי סקטור."))}</div><div>${esc(I18n.p("ui-1641","החפיפה הכוללת היא סכום המשקלים הנמוכים מבין שתי הקרנות, לכל אחזקה משותפת."))}</div>`;
     const info = ib(explanation, I18n.p("ui-1639","איך מחושבת חפיפה בין קרנות"), 'ov-info');
-    head.innerHTML = `<div class="ov-bar" data-ov-lang="${I18n.language}"><b>${I18n.p("ui-1616","חפיפה · קרנות")}</b>${info}</div>`;
+    const back=I18n.language==='en'?'← Indices':'מדדים →';
+    head.innerHTML = `<div class="ov-bar" data-ov-lang="${I18n.language}"><b>${I18n.p("ui-1616","חפיפה · קרנות")}</b>${info}<button class="btn btn-light btn-sm" type="button" id="ovBack">${back}</button></div>`;
   }
   const chips = `<div class="ov-pair">${chip('a',a)}${chip('b',b)}</div>`; let h = '';
   const searchH = ovPick ? `<div class="ov-search"><div class="ac"><input id="ovSearchIn" type="text" dir="ltr" inputmode="text" maxlength="10" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="${I18n.p("ui-1617","חיפוש קרן…")}" aria-label="${I18n.p("ui-1617","חיפוש קרן…")}"><div class="ac-list" id="ovSearchAc"></div></div></div>${a && b ? `<div class="ov-cap">${I18n.p("ui-1618","מוצג כעת: ")}<span class="ltr">${esc(a)} ${I18n.p("ui-1619","מול")} ${esc(b)}</span>${I18n.p("ui-1620"," · יתעדכן אחרי בחירת קרן")}</div>` : ''}` : '';
@@ -7075,6 +7089,12 @@ function renderOv(){ const head = $('etfPick'), body = $('etfTiles'); if(!head |
       ovUi[ovPick] = s; delete ovErr[s]; delete ovRefetch[s]; ovPick = null; ovAll = false; ovSecOpen.clear(); saveOvUi(); renderOv(); }, it=>it.type==='etf' || it.type==='fund'); } }
 }
 function ovClick(e){
+  if(e.target.closest('#ovBack')){
+    saveWatchMode('indices');
+    const prev=NAV[NAV.length-1];
+    if(prev?.t==='tab'&&prev.tab==='watch'){navBack();return;}
+    const was=navRestoring;navRestoring=true;try{setTab('watch');}finally{navRestoring=was;}return;
+  }
   const company=e.target.closest('[data-ovcompany]'); if(company){ovCompanyOpen(company);return;}
   const fold = e.target.closest('[data-ovfold],[data-ovmore]');
   if(fold){ const fromEnd = fold.hasAttribute('data-ovmore'), keyboard = e.detail===0;
@@ -7112,18 +7132,39 @@ function drawEtfSort(show, its){ const el = $('etfSortWrap'); if(!el) return; if
 $('etfSortWrap').addEventListener('click', e=>{ if(e.target.closest('[data-esort]')){ etfSortMenu = !etfSortMenu; drawEtf(); return; }
   const o = e.target.closest('[data-eso]'); if(!o) return; const k = o.dataset.eso; etfSort = k===etfSort.k ? {k, dir:-etfSort.dir} : {k, dir:-1}; saveEtfSort(); etfSortMenu = false; drawEtf(); });
 async function renderEtf(){ const seq = ++etfSeq, t = etfUi.sel; drawEtf(); etfIssuer().catch(()=>{});
-  const d = await etfLoad(t); if(seq!==etfSeq || ui.tab!=='market' || etfUi.mode!=='etf') return; if(!d) etfErr[t] = 1; else delete etfErr[t];
+  const d = await etfLoad(t); if(seq!==etfSeq || !indicesVisible()) return; if(!d) etfErr[t] = 1; else delete etfErr[t];
   drawEtf(); const its = [secInst({sym:t, type:'etf'}), ...etfItems(d).filter(it=>!it.nq)];
-  instQuotes(ETFS.map(x=>secInst({sym:x, type:'etf'})),null,true).then(()=>{ if(seq===etfSeq) drawEtf(); });
-  await instQuotes(its,null,true); if(seq!==etfSeq) return; drawEtf();
-  if(d && d.rows.length) etfLoadP0(t, d).then(()=>{ if(seq===etfSeq && ui.tab==='market' && etfUi.mode==='etf') drawEtf(); }).catch(()=>{});
+  instQuotes(ETFS.map(x=>secInst({sym:x, type:'etf'})),null,true).then(()=>{ if(seq===etfSeq && indicesVisible()) drawEtf(); });
+  await instQuotes(its,null,true); if(seq!==etfSeq || !indicesVisible()) return; drawEtf();
+  if(d && d.rows.length) etfLoadP0(t, d).then(()=>{ if(seq===etfSeq && indicesVisible()) drawEtf(); }).catch(()=>{});
 }
-function applyMktMode(){ if(etfUi.mode!=='etf') etfUi.mode = 'mk'; if(etfUi.sub!=='com' && etfUi.sub!=='fx') etfUi.sub = 'glob'; const etf = ui.tab==='ov' || etfUi.mode==='etf', com = !etf && etfUi.sub==='com', fxs = !etf && etfUi.sub==='fx', glb = !etf && !com && !fxs;
-  $('mktMode').querySelectorAll('button').forEach(b=>{ const on = (b.dataset.mm==='etf') === etf; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
-  $('mkSub').hidden = etf; $('mkSub').querySelectorAll('button').forEach(b=>{ const on = b.dataset.ms===etfUi.sub; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
-  $('etfCard').hidden = !etf; $('mktCard').hidden = true; $('comCard').hidden = !com; $('glbCard').hidden = !glb; $('fxCard').hidden = !fxs; }
-$('mktMode').addEventListener('click', e=>{ const b = e.target.closest('[data-mm]'); if(!b) return; const to = b.dataset.mm==='etf' ? 'etf' : 'mk'; if(to===etfUi.mode) return; etfUi.mode = to; saveEtfUi(); applyMktMode(); renderMarket(); });
-$('mkSub').addEventListener('click', e=>{ const b = e.target.closest('[data-ms]'); if(!b || b.dataset.ms===etfUi.sub) return; etfUi.sub = b.dataset.ms; saveEtfUi(); applyMktMode(); renderMarket(); });
+function applyMktMode(){
+  if(etfUi.sub!=='com' && etfUi.sub!=='fx') etfUi.sub='glob';
+  $('mkSub').querySelectorAll('button').forEach(b=>{ const on=b.dataset.ms===etfUi.sub; b.classList.toggle('on',on); b.setAttribute('aria-pressed',String(on)); });
+  $('mktCard').hidden = true;
+  $('comCard').hidden=etfUi.sub!=='com'; $('glbCard').hidden=etfUi.sub!=='glob'; $('fxCard').hidden=etfUi.sub!=='fx'; }
+function applyWatchMode(){
+  const indices=watchMode==='indices';
+  $('watchMode').querySelectorAll('button').forEach(b=>{const on=b.dataset.wmMode===watchMode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
+  $('watchListCard').hidden=indices;
+  $('etfCard').hidden=ui.tab!=='ov'&&!indices;
+}
+function saveWatchMode(mode){watchMode=mode;savedWatchMode=true;try{sessionStorage.setItem(WATCH_MODE_KEY,mode);}catch(_){} }
+function showWatchMode(){applyWatchMode();if(indicesVisible())renderEtf();else renderWatch(true);}
+function openIndices(sym){
+  const t=String(sym||'').trim().toUpperCase();
+  if(ETFS.includes(t)&&etfUi.sel!==t){etfUi.sel=t;etfHeatKey='';etfMenuOpen=false;saveEtfUi();}
+  saveWatchMode('indices');setTab('watch');
+}
+function isIndexOrFund(sym,type){
+  const t=String(sym||'').toUpperCase();
+  return ['index','etf','fund'].includes(type)||ETFS_BASE.includes(t)||ETFS.includes(t)||!!israelIndexMeta(t)||GLB_CAT.some(i=>i.s===t);
+}
+$('watchMode').addEventListener('click',e=>{const b=e.target.closest('[data-wm-mode]');if(!b||b.dataset.wmMode===watchMode)return;saveWatchMode(b.dataset.wmMode);showWatchMode();scrollTo(0,0);mktPoll();});
+$('mkSub').addEventListener('click', e=>{ const b=e.target.closest('[data-ms]'); if(!b||b.dataset.ms===etfUi.sub)return; etfUi.sub=b.dataset.ms; saveEtfUi(); renderMarket(); });
+// Keep the Markets control beneath the sticky header, including while the list scrolls.
+{const header=document.querySelector('header.top');const fit=()=>document.documentElement.style.setProperty('--markets-header-h',header.getBoundingClientRect().height+'px');
+ if(typeof ResizeObserver==='function')new ResizeObserver(fit).observe(header);addEventListener('resize',fit);fit();}
 function resetEtfMap(){
  if(!confirm(I18n.p("ui-0546","לאפס את הגדרות המפה ולהחזיר את 19 קרנות ברירת המחדל? הקרנות שהוספת למפה יוסרו ממנה. התיק ורשימות המעקב לא ישתנו.")))return;
  etfMap={t:'bub',n:4};etfCust=[];etfHidden=[];saveEtfMap();saveEtfCust();saveEtfHidden();
@@ -7266,7 +7307,7 @@ function drawWatch(){ const priceBefore=watchPaintSignature===watchSignature()?w
   else if(wlGlide!=null && bar1){ if(Math.abs(bar1.scrollLeft - wlGlide) > 2) bar1.scrollTo({left: wlGlide, behavior: wlReduced() ? 'auto' : 'smooth'}); else wlGlide = null; }   // v113: a rebuild cancelled the in-flight glide - resume it
  if(wlPendingHtml==null)wlFlashPrices(priceBefore);
 }
-function wlPatchSpark(it,listId){if(ui.tab!=='watch'||wlCur().id!==listId)return;
+function wlPatchSpark(it,listId){if(ui.tab!=='watch'||indicesVisible()||wlCur().id!==listId)return;
  if(wlPendingHtml!=null){wlPendingHtml=wlSecHtml(wlCur());return;}
  const q=iq(it),c=instCache[instKey(it,'1D')],pts=c?withLive(it,'1D',c.pts):[];
  const html=watchSparkHtml(it);
@@ -7277,7 +7318,7 @@ async function renderWatch(reuse=false){
  const epoch=++watchLoadEpoch;
  if(!reuse||watchPaintSignature!==watchSignature()||!$('wlLists').firstElementChild)drawWatch();
  const listId=wlCur().id,its=wlCur().items.map(secInst);if(!its.length)return;
- const active=()=>epoch===watchLoadEpoch&&ui.tab==='watch'&&wlCur().id===listId;
+ const active=()=>epoch===watchLoadEpoch&&ui.tab==='watch'&&!indicesVisible()&&wlCur().id===listId;
  const queue=wlSorted(its.filter(it=>!!iq(it)),wlEditing===listId,wlSortOf(listId)),waiting=its.filter(it=>!iq(it));let quoteDone=false;
  const quotes=instQuotes(its,active).catch(()=>{}).then(()=>{quoteDone=true;if(active()){queue.push(...waiting);queue.splice(0,queue.length,...wlSorted(queue,wlEditing===listId,wlSortOf(listId)));drawWatch();}});
  const load=async it=>{if(!active())return;const ss=spkSession(it.sym),e=spk[it.sym],q=iq(it);
@@ -7819,7 +7860,7 @@ function drawFx(){ const g = $('fxGrid'); if(!g) return; const L = fxItems(), K 
     $('fxRows').innerHTML = K.map((k,i)=>{ const f = FX_BY[k]; if(!fxMatch(f,qq)) return ''; return `<div class="cr" data-fk="${esc(k)}${I18n.p("ui-0745","\"><button class=\"x\" data-fdel aria-label=\"הסרת ")}${esc(k)}">✕</button><div><b>${esc(k)}</b><small>${esc(f.n)}${I18n.p("ui-0746","</small></div><button data-fmv=\"up\" aria-label=\"למעלה\" ")}${i===0?'disabled':''}${I18n.p("ui-0747",">▲</button><button data-fmv=\"down\" aria-label=\"למטה\" ")}${i===K.length-1?'disabled':''}>▼</button></div>`; }).join('');
     const rest = FX_DIR.filter(f=>!K.includes(f.code) && fxMatch(f,qq)); $('fxAddList').innerHTML = rest.length ? rest.map(f=>`<button data-fadd="${esc(f.code)}">+ ${esc(f.code)} · ${esc(f.n)}</button>`).join('') : I18n.p("ui-0748","<div class=\"note\">לא נמצאו צמדים.</div>"); }
   const t = L.map(it=>{ const q = iqLive(it); return q && q.ts || 0; }).filter(Boolean); $('fxUpd').textContent = t.length ? '· '+new Date(Math.max(...t)).toLocaleTimeString(I18n.locale,{hour:'2-digit', minute:'2-digit'}) : ''; }
-async function renderFx(){ drawFx(); const L = fxItems(); await instQuotes(L,null,true); if(etfUi.mode==='mk' && etfUi.sub==='fx') drawFx(); }
+async function renderFx(){ drawFx(); const L = fxItems(); await instQuotes(L,null,true); if(ui.tab==='market' && etfUi.sub==='fx') drawFx(); }
 $('fxEdit').onclick = ()=>{ fxEditing = !fxEditing; drawFx(); };
 $('fxDone').onclick = ()=>{ fxEditing = false; drawFx(); };
 $('fxReset').onclick = ()=>{ if(!confirm(I18n.p("ui-0749","לאפס את המט״ח לברירת המחדל (DXY, EUR/USD, USD/JPY)?"))) return; fxCfgV = {keys:FXT_DEFAULT.slice()}; saveFxT(); renderFx(); };
@@ -7891,7 +7932,7 @@ $('srchQ').addEventListener('input', ()=>{ clearTimeout(srchTimer); const q = $(
     if(r.length){ await instQuotes(r.map(srchInst)).catch(()=>{}); if(seq===srchSeq) drawSrch(); } }, 300); drawSrch(); });
 $('srchQ').addEventListener('keydown', e=>{ if(e.key==='Enter' && srchItems[0]){ e.preventDefault(); srchPick(srchItems[0]); } else if(e.key==='Escape') srchClose(); });
 function srchPick(m){ srchRet = $('srchQ').value; const R = srchRecent().filter(x=>x.sym!==m.sym); R.unshift({sym:m.sym, name:m.name||'', type:m.type||'stock', currency:m.currency||'USD', ex:m.ex||''}); try{ localStorage.setItem(RS_KEY, JSON.stringify(R.slice(0,8))); }catch(e){}
-  srchClose(); setTimeout(()=>openInstSheet(srchInst(m), israelIndexMeta(m.sym)?'1M':'1D'), 60); }
+  srchClose(); if(isIndexOrFund(m.sym,m.type))openIndices(m.sym); setTimeout(()=>openInstSheet(srchInst(m), israelIndexMeta(m.sym)?'1M':'1D'), 60); }
 $('srchRes').addEventListener('click', e=>{ if(e.target.closest('#srchClr')){ try{ localStorage.removeItem(RS_KEY); }catch(_){} drawSrch(); return; } const fx = e.target.closest('[data-sfx]'); if(fx && srchFx[+fx.dataset.sfx]){ const it = fxInst(srchFx[+fx.dataset.sfx]); srchRet = $('srchQ').value; srchClose(); setTimeout(()=>openInstSheet(it, '1D'), 60); return; }
   const r = e.target.closest('[data-si]'); if(r && srchItems[+r.dataset.si]) srchPick(srchItems[+r.dataset.si]); });
 
@@ -9551,8 +9592,8 @@ function bankApply(){
 
 function navOrderTranslate(root){if(I18n.language!=='en')return;const words={'סדר הסרגל התחתון':'Bottom bar order','גררו שורה למיקום הרצוי.':'Drag a row to the position you want.','בטלו סימון כדי להסתיר כפתור, וסמנו כדי להחזיר.':'Uncheck to hide a button; check to restore it.','בחרו לפחות כפתור אחד כדי לשמור.':'Select at least one button to save.','החלקה בין המסכים תעבור לפי הסדר שתבחרו.':'Screen swipes follow your chosen order.','שמירה':'Save','ביטול':'Cancel','איפוס לסדר המקורי':'Reset to original order','חפיפה':'Overlap','פיננסים':'Financials','חדשות':'News','חיפוש':'Search','שוק':'Markets','רשימת מעקב':'Watchlist','תיק':'Portfolio'};const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.nodeValue.trim();if(words[t])n.nodeValue=n.nodeValue.replace(t,words[t]);}root.querySelectorAll('[aria-label]').forEach(n=>{const source=n.getAttribute('aria-label');let m=source.match(/^הצגת (.+) בסרגל$/);if(m)n.setAttribute('aria-label','Show '+(words[m[1]]||m[1])+' in bottom bar');m=source.match(/^גרירת (.+) לשינוי המיקום$/);if(m)n.setAttribute('aria-label','Drag '+(words[m[1]]||m[1])+' to reorder');});}
 const NAV_ORDER_KEY='portfolioTracker.navOrder.v1';
-const NAV_ORDER_DEFAULT=['portfolio','watch','navSearch','news','fin'];
-const NAV_ORDER_LABELS={fin:['📊','פיננסים'],news:['📰','חדשות'],navSearch:['⌕','חיפוש'],watch:['👀','רשימת מעקב'],portfolio:['💼','תיק']};
+const NAV_ORDER_DEFAULT=['portfolio','watch','news'];
+const NAV_ORDER_LABELS={news:['📰','חדשות'],watch:['👀','רשימת מעקב'],portfolio:['💼','תיק']};
 let navOrderDraft=null,navVisibleDraft=null,navDrag=null;
 function navDragStop(){const d=navDrag;if(!d)return;navDrag=null;cancelAnimationFrame(d.frame);d.ghost.remove();d.row.style.opacity='';d.row.classList.remove('dragging');try{if(d.list.hasPointerCapture(d.pointerId))d.list.releasePointerCapture(d.pointerId)}catch(_){}}
 function navDragMove(y){const d=navDrag;if(!d)return;d.y=y;d.ghost.style.top=(y-d.offset)+'px';const others=[...d.list.children].filter(r=>r!==d.row);const to=others.filter(r=>{const b=r.getBoundingClientRect();return y>b.top+b.height/2}).length;const from=navOrderDraft.indexOf(d.key);if(from!==to){navOrderDraft.splice(from,1);navOrderDraft.splice(to,0,d.key);d.list.insertBefore(d.row,others[to]||null)}}
@@ -9568,8 +9609,12 @@ function navOrderRead(){
       if(Array.isArray(raw)){
         const order=keep(raw);
         // Old records used the opposite logical order. Drop retired slots, keeping the other buttons in their old visual order.
-        if(v.version!==2 && raw.some(k=>['market','ov','tx'].includes(k)))order.reverse();
-        if(navOrderValid(order) && (visible==null || Array.isArray(visible)))return {order,visible:visible==null?[...order]:[...new Set(keep(visible))]};
+        if(!(v.version>=2) && raw.some(k=>['market','ov','tx'].includes(k)))order.reverse();
+        if(navOrderValid(order) && (visible==null || Array.isArray(visible))){
+          const config={order,visible:visible==null?[...order]:[...new Set(keep(visible))]};
+          if(v.version!==3)try{localStorage.setItem(NAV_ORDER_KEY,JSON.stringify({version:3,...config}));}catch(_){}
+          return config;
+        }
       }
     }
   }catch(_){}
@@ -9577,7 +9622,10 @@ function navOrderRead(){
 }
 function navOrderApply(config){
   const box=document.querySelector('nav.bottom .in'),more=$('mx-more'),buttons=[...box.children];
-  for(const k of config.order){const b=buttons.find(x=>(x.dataset.tab||x.id)===k);if(b){b.hidden=!config.visible.includes(k);box.insertBefore(b,more);}}
+  const search=$('navSearch');
+  config.order.forEach((k,i)=>{const b=buttons.find(x=>x.dataset.tab===k);if(!b)return;
+    b.hidden=!config.visible.includes(k);b.style.gridColumn=[1,2,4][i];box.insertBefore(b,i<2?search:more);
+  });
 }
 function navOrderClose(){navDragStop();navOrderDraft=null;navVisibleDraft=null;navDrop('navOrder');renderSettings()}
 function navOrderDraw(){navDragStop();const root=$('settingsCard');root.innerHTML='<div class="nav-order-editor"><h3>סדר הסרגל התחתון</h3><div class="nav-order-help">גררו שורה למיקום הרצוי.<br>בטלו סימון כדי להסתיר כפתור, וסמנו כדי להחזיר.</div><div id="navOrderList">'+navOrderDraft.map(k=>{const a=NAV_ORDER_LABELS[k];return '<div class="nav-order-item" data-nav-key="'+k+'"><input type="checkbox" data-nav-visible="'+k+'" aria-label="הצגת '+a[1]+' בסרגל" '+(navVisibleDraft.includes(k)?'checked':'')+'><span class="nav-order-icon">'+a[0]+'</span><span class="nav-order-label">'+a[1]+'</span><button class="nav-order-grab" data-nav-grab="'+k+'" aria-label="גרירת '+a[1]+' לשינוי המיקום">≡</button></div>'}).join('')+'</div><div class="nav-order-note" id="navOrderNote"></div><div class="btn-row"><button class="btn btn-primary" id="navOrderSave">שמירה</button><button class="btn btn-light" id="navOrderCancel">ביטול</button></div><button class="btn btn-light btn-block" id="navOrderReset" style="margin-top:10px">איפוס לסדר המקורי</button></div>';
@@ -9585,11 +9633,12 @@ function sync(){const empty=!navVisibleDraft.length;$('navOrderSave').disabled=e
 root.querySelectorAll('[data-nav-visible]').forEach(b=>b.onchange=()=>{const k=b.dataset.navVisible;navVisibleDraft=b.checked?[...navVisibleDraft,k]:navVisibleDraft.filter(x=>x!==k);sync()});
 navDragBind(root);root.querySelectorAll('[data-nav-grab]').forEach(b=>{
 b.onkeydown=e=>{if(e.key!=='ArrowUp'&&e.key!=='ArrowDown')return;e.preventDefault();const i=navOrderDraft.indexOf(b.dataset.navGrab),j=i+(e.key==='ArrowUp'?-1:1);if(j<0||j>=navOrderDraft.length)return;[navOrderDraft[i],navOrderDraft[j]]=[navOrderDraft[j],navOrderDraft[i]];navOrderDraw();root.querySelector('[data-nav-grab="'+b.dataset.navGrab+'"]').focus()}});
-$('navOrderCancel').onclick=navOrderClose;$('navOrderReset').onclick=()=>{navOrderDraft=[...NAV_ORDER_DEFAULT];navVisibleDraft=[...NAV_ORDER_DEFAULT];navOrderDraw()};$('navOrderSave').onclick=()=>{if(!navVisibleDraft.length)return;const config={order:[...navOrderDraft],visible:[...navVisibleDraft]};try{localStorage.setItem(NAV_ORDER_KEY,JSON.stringify({version:2,...config}))}catch(_){toast(I18n.language==='en'?'Could not save bottom bar order on this device':'לא ניתן לשמור את סדר הסרגל במכשיר הזה');return}navOrderApply(config);navOrderClose()};sync();}
+$('navOrderCancel').onclick=navOrderClose;$('navOrderReset').onclick=()=>{navOrderDraft=[...NAV_ORDER_DEFAULT];navVisibleDraft=[...NAV_ORDER_DEFAULT];navOrderDraw()};$('navOrderSave').onclick=()=>{if(!navVisibleDraft.length)return;const config={order:[...navOrderDraft],visible:[...navVisibleDraft]};try{localStorage.setItem(NAV_ORDER_KEY,JSON.stringify({version:3,...config}))}catch(_){toast(I18n.language==='en'?'Could not save bottom bar order on this device':'לא ניתן לשמור את סדר הסרגל במכשיר הזה');return}navOrderApply(config);navOrderClose()};sync();}
 function navOrderOpen(){const cfg=navOrderRead();navOrderDraft=[...cfg.order];navVisibleDraft=[...cfg.visible];navPush({t:'navOrder'});navOrderDraw();window.scrollTo(0,0)}
 navOrderApply(navOrderRead());
 
 const MORE_PAGES = [
+  {key:'fin', icon:'🏦', label:'פיננסים', open:()=>setTab('fin')},
   {key:'market', icon:'🌐', label:'שווקים', open:()=>setTab('market')},
   {key:'rep', icon:'📊', label:'דוחות', open:()=>setTab('rep')},
   {key:'ov', icon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2" stroke="rgba(139,151,168,.6)" stroke-width="2.6" pathLength="100" stroke-dasharray="66.7 100" transform="rotate(-120 12 12)"/><circle cx="12" cy="12" r="5.2" stroke="#34d399" stroke-width="2.6" pathLength="100" stroke-dasharray="66.7 100" transform="rotate(60 12 12)"/></svg>', label:'אוברלאפ', open:()=>setTab('ov')},
@@ -9644,7 +9693,7 @@ function setTab(tab){if(tab==='tx')tab='ov';   // legacy transactions id remains
   document.body.classList.toggle('overlap-route', tab==='ov');
   ui.tab = tab; document.body.classList.toggle('watch-near-full',tab!=='portfolio');
   if(tab!=='watch' && typeof wlSwapCancel==='function') wlSwapCancel();   // v114: never let a staged watchlist swap scroll or rewrite after leaving watch
-  document.querySelectorAll('section.tab').forEach(s=>s.classList.toggle('on', s.id==='tab-'+(tab==='ov'?'market':tab)));
+  document.querySelectorAll('section.tab').forEach(s=>s.classList.toggle('on', s.id==='tab-'+tab));
   navActive();
   const gs = $('btnSet'); if(gs){ gs.classList.toggle('on', tab==='settings'); gs.setAttribute('aria-pressed', String(tab==='settings')); }
   window.scrollTo({top:0});
@@ -9652,10 +9701,15 @@ function setTab(tab){if(tab==='tx')tab='ov';   // legacy transactions id remains
   if(tab==='fin'){ finSel=null; renderFin(); }
   if(tab==='portfolio'){ renderMini(); heatKey = ''; renderHeat(computeAll()); } else destroyMini();
   if(tab==='settings') renderSettings();
-  if(tab!=='ov' && ovUi.open) ovExit();
-  if(tab==='market') renderMarket();
-  if(tab==='ov'){applyMktMode();ovEnter();}
-  if(tab==='watch'){ renderWatch(true); const bar = $('wlTabs').querySelector('.wltabs'); if(bar) bar.scrollTo({left:0,behavior:'instant'}); }
+  const funds=$('etfCard');
+  if(tab==='ov'){
+    $('tab-ov').append(funds);funds.hidden=false;ovEnter();
+  }else{
+    if(funds.parentElement!==$('tab-watch'))$('tab-watch').append(funds);
+    if(ovUi.open)ovExit();
+    if(tab==='watch'){showWatchMode();const bar=$('wlTabs').querySelector('.wltabs');if(bar)bar.scrollTo({left:0,behavior:'instant'});}
+  }
+  if(tab==='market')renderMarket();
   if(tab==='news')loadNewsTab();
   if(tab==='rep'){repEnter=true;loadNt('rep');}
   if(tab==='cal'){calEnter=true;loadNt('cal');}
@@ -10267,7 +10321,12 @@ function finTplHtml(view,data){
     +gap+metric('EBITDA')+cell(money(rec,'eb'))+cell(money(yoyRec,'eb'))+sub(rate)+cell(margin(rec,'eb'))+cell(margin(yoyRec,'eb'))+sub('Y/Y')+yoyPair('eb')+sub('Q/Q')+qoqPair('eb')
     +'</div>'; }
 
-document.addEventListener('click',e=>{const b=e.target.closest('[data-stock-finance]');if(!b)return;const sym=b.dataset.stockFinance;if(!sym)return;closeSheet();setTab('fin');finSel=sym;if(!navRestoring)navPush({t:'finD'});drawFinDetail();});
+function openFinancials(sym){
+  if($('sheet').classList.contains('open'))closeSheet();setTab('fin');
+  const ticker=String(sym||'').toUpperCase();if(!ticker)return;
+  finSel=ticker;if(!navRestoring)navPush({t:'finD'});drawFinDetail();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-stock-finance]');if(b?.dataset.stockFinance)openFinancials(b.dataset.stockFinance);});
 async function drawFinDetail(){ const r=(finSorted().find(x=>x[0]===finSel))||[finSel,null,finSel];
   if(finPick.sym!==finSel) finPick={sym:finSel,year:null,period:null};
   if(finDocPick.sym!==finSel) finDocPick={sym:finSel,year:null,period:null};
@@ -10710,7 +10769,7 @@ document.addEventListener('keydown', e=>{ if(IV.el && !IV.el.hidden && e.key==='
 // ---- swipe between tabs (v42) ----
 (function(){ let sx=0, sy=0, st=0, ok=false, fromBar=false, watchDir=0, watchAt=0, watchExpiry=null;
   const WATCH_PAIR_GAP=400; // Only a rapid consecutive pair, measured from first lift to second touch.
-  function swipeTarget(dx){if(moreIsOpen())return null;const tabs=[...document.querySelectorAll('nav.bottom button[data-tab]:not([hidden])')].map(b=>({tab:b.dataset.tab,active:b.classList.contains('on'),rect:b.getBoundingClientRect()})).filter(b=>b.rect.width>0).sort((a,b)=>a.rect.left-b.rect.left),i=tabs.findIndex(b=>b.active),j=i+(dx<0?1:-1);return i>=0&&j>=0&&j<tabs.length?tabs[j].tab:null}
+  function swipeTarget(dx){if(moreIsOpen())return null;const tabs=[...document.querySelectorAll('nav.bottom > .in > button[data-tab]:not([hidden])')].map(b=>({tab:b.dataset.tab,active:b.classList.contains('on'),rect:b.getBoundingClientRect()})).filter(b=>b.rect.width>0).sort((a,b)=>a.rect.left-b.rect.left),i=tabs.findIndex(b=>b.active),j=i+(dx<0?1:-1);return i>=0&&j>=0&&j<tabs.length?tabs[j].tab:null}
   const watchReset = ()=>{ watchDir=0; watchAt=0;if(watchExpiry!==null)clearTimeout(watchExpiry);watchExpiry=null; };
   document.addEventListener('click',watchReset,{passive:true});
   const NOSW = 'input,textarea,select,[contenteditable],.editing,.imgv,.sheet,.sheet-bg,.ct-work,.chart.xh,.chart.zoomed,.rpills,.dcards,.rpop,#mx-popover,#mx-scrim';   // v44: charts/cards/nav swipe too; chip rows only if they really scroll (scrollsX)
@@ -10720,7 +10779,7 @@ document.addEventListener('keydown', e=>{ if(IV.el && !IV.el.hidden && e.key==='
   document.addEventListener('touchmove', e=>{ if(ok && e.touches.length > 1){ ok = false; watchReset(); } }, {passive:true});
   document.addEventListener('touchend', e=>{ if(!ok) return; ok = false; const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
     if(Math.abs(dx) < 60 || Math.abs(dx) < 1.5*Math.abs(dy) || Date.now() - st > 900){ watchReset(); return; }
-    if(ui.tab==='watch' && !fromBar){ const direction = dx>0 ? 1 : -1, now = Date.now();
+    if(ui.tab==='watch' && !indicesVisible() && !fromBar){ const direction = dx>0 ? 1 : -1, now = Date.now();
       if(watchDir===direction && st>=watchAt&&st-watchAt<=WATCH_PAIR_GAP){ watchReset(); const target=swipeTarget(dx);if(target)setTab(target);return; }
       watchReset();watchDir=direction; watchAt=now;watchExpiry=setTimeout(()=>{if(!ok)watchReset();},WATCH_PAIR_GAP);
       const wl = wlData.lists, wi = wl.findIndex(l=>l.id===wlCur().id), wj = wi + (dx < 0 ? 1 : -1);   // v124: first swipe moves between lists; a rapid second same-direction swipe begun within 400ms follows adjacent main-tab order; an older swipe expires
@@ -10740,7 +10799,10 @@ document.querySelector('nav.bottom').addEventListener('click', e=>{ const b = e.
     legacyCal=sessionStorage.getItem('portfolioTracker.newsTab')==='cal';
     sessionStorage.removeItem('portfolioTracker.finTab');sessionStorage.removeItem('portfolioTracker.newsTab');
   }catch(e){}
-  const migrate=tab=>tab==='tx'?'ov':tab==='fin'&&legacyRep?'rep':tab==='news'&&legacyCal?'cal':tab;
+  const moveIndices=!savedWatchMode&&legacyMarketsIndices&&(t==='market'||(t==='settings'&&pv==='market'));
+  if(moveIndices)saveWatchMode('indices');
+  if(legacyMarketsIndices)saveEtfUi();
+  const migrate=tab=>tab==='tx'?'ov':moveIndices&&tab==='market'?'watch':tab==='fin'&&legacyRep?'rep':tab==='news'&&legacyCal?'cal':tab;
   const canRestore=tab=>tab==='ov'||(tab && document.getElementById('tab-'+tab));
   t=migrate(t);pv=migrate(pv);
   if(!canRestore(t) || t===ui.tab)return;
@@ -10890,7 +10952,7 @@ function yHoldKeys(){ const sig = state.txs.length + ':' + (state.txs.length ? s
   if(sig !== yHoldSig || Date.now() - yHoldAt > 60000){ yHoldSig = sig; yHoldAt = Date.now(); try{ yHold = openSymbols(); }catch(e){} } return yHold; }
 function yWanted(){   // yahoo symbol -> Set(app symbols); priority order = insertion order (holdings first), capped
   const keys = [], add = k=>{ if(k) keys.push(k); };
-  if(ui.tab==='market' && etfUi.mode==='etf') ETFS.forEach(add);
+  if(indicesVisible()) ETFS.forEach(add);
   yHoldKeys().forEach(add);
   IDX.forEach(x=>{ const q = idxData.q[x.k]; if(q && q.sym) add(q.sym); else if(YIDX[String(x.s).toUpperCase()]) add(String(x.s).toUpperCase()); });   // v343: index symbols are registered even before idxData.q exists (candles/quotes failed)
   FUT.forEach(f=>add(f.y));   // v188: index futures (used when the streamer sends them)
@@ -10899,8 +10961,8 @@ function yWanted(){   // yahoo symbol -> Set(app symbols); priority order = inse
   if(posLive && posLive.sym) add(posLive.sym);
   const night = usSession() === 'night';   // v176: overnight ticks are thin – subscribe broadly (every watchlist + market tile) so each quote is as fresh as possible when its tab opens
   if(ui.tab === 'watch' || night) wlItems().forEach(it=>add(it.sec ? it.sym : null));
-  if((ui.tab === 'market' || night) && etfUi.mode !== 'etf') mktItems().forEach(it=>add(yk(it)));
-  if((ui.tab === 'market' || night) && etfUi.mode === 'etf'){ ETFS.forEach(add); etfItems(etfData[etfUi.sel]).filter(it=>!it.nq).forEach(it=>add(yk(it))); }
+  if(ui.tab==='market'||night) mktItems().forEach(it=>add(yk(it)));
+  if(indicesVisible()||night){ ETFS.forEach(add); etfItems(etfData[etfUi.sel]).filter(it=>!it.nq).forEach(it=>add(yk(it))); }
   const m = new Map();
   for(const k of keys){ const y = yOf(k); if(!y) continue; if(!m.has(y)){ if(m.size >= 150) continue; m.set(y, new Set()); } m.get(y).add(k); }
   return m;
@@ -10994,13 +11056,14 @@ function yFlush(){
   if(yDirtyH.size || yDirtyQ.size || yDirtyIdx) yQueue();
 }
 function yPatchMarket(Q){
-  if(ui.tab !== 'market' || mktEditing) return;
-  if(etfUi.mode === 'etf'){ if(ETFS.some(t=>Q.has(t)) || etfItems(etfData[etfUi.sel]).some(it=>Q.has(String(it.sym||it.q).toUpperCase()))) drawEtf(); return; } const g = $('mktGrid'); if(!g) return;
+  if(indicesVisible()){if(ETFS.some(t=>Q.has(t))||etfItems(etfData[etfUi.sel]).some(it=>Q.has(String(it.sym||it.q).toUpperCase())))drawEtf();return;}
+  if(ui.tab!=='market'||mktEditing)return;
+  const g=$('mktGrid');if(!g)return;
   mktItems().forEach(it=>{ if(it.der || !Q.has(String(it.q).toUpperCase())) return; const el = g.querySelector(`[data-mk="${CSS.escape(it.k)}"]`); if(!el) return;
     const t = document.createElement('div'); t.innerHTML = mktCardHtml(it); if(t.firstElementChild) morphKids(el, t.firstElementChild); });
 }
 function yPatchWatch(Q){
-  if(ui.tab !== 'watch' || wlGesture || wlPendingHtml != null) return; const box = $('wlLists'); if(!box || box.querySelector('.wl-rows.editing')) return;
+  if(ui.tab !== 'watch' || indicesVisible() || wlGesture || wlPendingHtml != null) return; const box = $('wlLists'); if(!box || box.querySelector('.wl-rows.editing')) return;
   const priceBefore=wlPriceSnapshot();
   box.querySelectorAll('.wr[data-ws]').forEach(el=>{ const sym = el.dataset.ws; if(!Q.has(String(sym).toUpperCase())) return;
     const x = wlCur().items.find(m=>m.sym === sym); if(!x) return; const t = document.createElement('div'); t.innerHTML = wlRowHtml(secInst(x), 0, 2); const r = t.firstElementChild; if(!r) return;
@@ -11052,7 +11115,7 @@ async function nightPoll(force){
   if(!wOk && !rOk) return;
   const w = yWanted(); if(!w.size) return; YWS.subs = w;
   const all = [...w.keys()].filter(y=>y[0] !== '^'); if(!all.length) return;
-  const visible=ui.tab==='market'&&etfUi.mode==='etf'?new Set(ETFS.map(yOf).filter(Boolean)):new Set();
+  const visible=indicesVisible()?new Set(ETFS.map(yOf).filter(Boolean)):new Set();
   const first=all.filter(y=>visible.has(y)), rest=all.filter(y=>!visible.has(y));
   const ordered=first.length>40?first.slice(NIGHT.cursor).concat(first.slice(0,NIGHT.cursor),rest):first.concat(rest.slice(NIGHT.cursor),rest.slice(0,NIGHT.cursor));
   const list=ordered.slice(0,40).map(y=>y.replace('-', '.'));
@@ -11085,11 +11148,12 @@ async function extFetch(url, ctrl){
   const o = {}; for(const k in j.quotes){ const x = j.quotes[k]; if(x && x.price > 0 && x.ts > 0 && (x.kind === 'pre' || x.kind === 'after')) o[String(k).toUpperCase()] = {price:x.price, ts:x.ts, kind:x.kind}; } return o; }
 const EXT_MAX = 20;   // Nasdaq's watchlist API silently answers only the first 20 symbols of a request
 // v377: what /ext should ask for, independent of the live stream (does not use yWanted, never touches YWS.subs): yahoo symbol -> Set(app symbols).
-// Priority: on screen (Markets > Funds: ETFS; other Markets securities; Watchlist tab: the current list), holdings, EVERY watchlist, ETFS. No fund constituents, indices or futures.
+// Priority: on screen (Indices funds, Markets securities or current Watchlist), holdings, every watchlist, then funds. No fund constituents, indices or futures.
 function extWanted(){
   const keys = [], add = k=>{ if(k) keys.push(k); }, sec = it=>it && !it.der && it.sec ? it.sym : null;
-  if(ui.tab === 'market'){ if(etfUi.mode === 'etf') ETFS.forEach(add); else mktItems().forEach(it=>add(sec(it))); }
-  if(ui.tab === 'watch'){ const c = wlCur(); if(c) c.items.forEach(x=>add(sec(secInst(x)))); }
+  if(ui.tab==='market')mktItems().forEach(it=>add(sec(it)));
+  if(indicesVisible())ETFS.forEach(add);
+  else if(ui.tab==='watch'){ const c = wlCur(); if(c) c.items.forEach(x=>add(sec(secInst(x)))); }
   yHoldKeys().forEach(add);
   wlItems().forEach(it=>add(sec(it)));
   ETFS.forEach(add);
@@ -11481,7 +11545,16 @@ function alReveal(){ try{ const f = alFocus; if(!f) return;
 }catch(e){ console.warn('alReveal', e); } }
 function alGoto(kind, sym, key){
   try{ alClearPins(); }catch(_){}
-  if(kind==='px' || (!kind && sym)){ alFocus = null; try{ const S = computeAll(); if(S.positions.some(p=>p.sym===sym) || S.closed.some(p=>p.sym===sym)){ if(ui.tab==='settings') setTab('portfolio'); const a0 = assetOf(sym)||{}; openInstSheet(secInst({sym, type:a0.type||'stock', currency:a0.currency}), '1D'); return; } }catch(e){} setTab('watch'); return; }
+  if(kind==='fin'){alFocus=null;openFinancials(sym);return;}
+  if(kind==='px' || (!kind && sym)){ alFocus=null;
+    const ticker=String(sym||'').toUpperCase(),asset=assetOf(ticker),watch=wlItems().find(it=>it.sym===ticker);
+    if(isIndexOrFund(ticker,asset?.type)||isIndexOrFund(ticker,watch?.type)){
+      if($('sheet').classList.contains('open'))closeSheet();
+      openIndices(ticker);
+      if(!ETFS.includes(ticker)){const it=watch||secInst({...asset,sym:ticker,type:asset.type==='stock'&&ETFS_BASE.includes(ticker)?'etf':asset.type});openInstSheet(it,israelIndexMeta(ticker)?'1M':'1D');}
+      return;
+    }
+    try{ const S = computeAll(); if(S.positions.some(p=>p.sym===sym) || S.closed.some(p=>p.sym===sym)){ if(ui.tab==='settings') setTab('portfolio'); const a0 = assetOf(sym)||{}; openInstSheet(secInst({sym, type:a0.type||'stock', currency:a0.currency}), '1D'); return; } }catch(e){} setTab('watch'); return; }
   if(key && (kind==='news' || kind==='rep')){ alFocus = {kind:kind==='rep'?'rep':'news', key:String(key), sym:sym||'', applied:false, done:false, miss:false, newsMark:alNewsTick, repMark:alRepTick, at:0}; alDeep = true; try{ if($('sheet').classList.contains('open')) closeSheet(); }catch(e){} }
   else alFocus = null;
   setTab(kind==='rep'?'rep':'news'); }
@@ -11610,7 +11683,7 @@ html.dark .al-tg{background:#334155}.al-tg::after{content:"";position:absolute;t
   toggle('overlay-stock-card',stock);toggle('overlay-logo-safe',active);
   if(active){
    const vvTop=V?V.offsetTop:0,vvBottom=V?V.offsetTop+V.height:innerHeight;
-   const bottom=Math.max(0,innerHeight-vvBottom),navHeight=nav.getBoundingClientRect().height||64;
+   const bottom=Math.max(0,innerHeight-vvBottom),navHeight=nav.getBoundingClientRect().height||parseFloat(getComputedStyle(body).getPropertyValue('--nav-h'))+1;
    const top=Math.max(header.querySelector('.hcard').getBoundingClientRect().bottom+.5,vvTop);
    const end=bottom+navHeight,height=Math.max(0,innerHeight-end-top);
    prop('--ov-top',top+'px');prop('--ov-bottom',bottom+'px');prop('--ov-end',end+'px');prop('--ov-height',height+'px');prop('--ov-width',innerWidth+'px');
