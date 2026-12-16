@@ -1392,7 +1392,7 @@ html:not(.dark) .fl-split-x.neg{ color:#b91c1c; }
 .rrow .rn .rmeta{flex-wrap:wrap;column-gap:5px;row-gap:2px}.rrow .rdate{flex:0 0 auto;color:var(--text);white-space:nowrap}.rrow .rn .rmeta .rdate{font-size:.65rem}.rrow .rcap::before{content:"·";margin-inline-end:5px}.rrow .rmeta:has(.rdate) .rcompany{flex-basis:100%;width:100%}.rrow .rn .rmeta:dir(rtl){justify-content:flex-end}
 /* Configurable bottom bar: stable actions, saved display order. */
 .nav-order-row{width:100%;border:0;background:none;color:inherit;text-align:start;cursor:pointer}
-.nav-order-editor{padding:18px 16px 38px}.nav-order-editor h3{margin:0 0 6px}.nav-order-help{color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:16px}
+.nav-order-editor{padding:18px 16px 38px}.nav-order-editor h3{margin:0 0 6px}.nav-order-help{color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:16px}.nav-order-more{margin-bottom:14px}
 .nav-order-item{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--border);min-height:48px}.nav-order-icon{font-size:20px;width:25px;text-align:center}.nav-order-label{flex:1;font-weight:600}.nav-order-item{padding:8px 0;min-height:40px}.nav-order-item input{accent-color:#3b82f6;width:20px;height:20px;flex-shrink:0}.nav-order-grab{touch-action:none;cursor:grab;background:none;border:0;color:var(--muted);font-size:24px;padding:8px;user-select:none}.nav-order-item.dragging{background:var(--bg-fff);outline:1px solid var(--primary);border-radius:10px}.nav-order-item .btn{padding:5px 11px}.nav-order-item .btn:disabled{opacity:.3;cursor:default}.nav-order-note{font-size:12px;color:var(--muted);line-height:1.6;margin:14px 0}.nav-order-editor .btn-row .btn{flex:1}.nav-order-editor #navOrderSave:disabled{opacity:.35;cursor:default}
 
 
@@ -8422,7 +8422,7 @@ function ib(html, title, cls){ return `<button type="button" class="ib${cls?' '+
 
 // ---------- settings ----------
 let deferredInstall = null;
-function renderSettings(){ navDragStop();navOrderDraft=null;
+function renderSettings(){ navDragStop();navOrderDraft=null;navVisibleDraft=null;moreOrderDraft=null;
   const s = state.settings, c = s.commission;
   const exAmt = cur => cur==='USD'?5000:20000, EXQ = 100;
   const exSmall = cur => (num(c[cur].smallBelow)||0) > 0 ? Math.max(1, Math.round((num(c[cur].smallBelow)||0)*0.75)) : (cur==='USD'?1500:4000);
@@ -8440,7 +8440,7 @@ ${I18n.p("ui-1033","\n    <div class=\"set-sec al-row\" id=\"alRow\" role=\"butt
     renderHeader(computeAll());
   }));
   $('settingsCard').querySelectorAll('[data-app-language]').forEach(b=>b.onclick=()=>{if(!I18n.select(b.dataset.appLanguage))return;renderAll();renderSettings();renderEye();renderLiveStatus();try{alBadge();alSync();alPushSoon();}catch(_){}});
-  const navSec=document.createElement('button');navSec.type='button';navSec.className='set-sec al-row nav-order-row';navSec.id='navOrderOpen';navSec.innerHTML=`<div><h4>↔ ${I18n.language==='en'?'Bottom bar order':'סדר הסרגל התחתון'}</h4><div class="al-sub">${I18n.language==='en'?'Choose button positions':'בחירת המיקום של הכפתורים'}</div></div><span class="al-chev">‹</span>`;$('languageSection').after(navSec);navSec.onclick=navOrderOpen;
+  const navSec=document.createElement('button');navSec.type='button';navSec.className='set-sec al-row nav-order-row';navSec.id='navOrderOpen';navSec.innerHTML=`<div><h4>↔ ${I18n.language==='en'?'Bottom bar &amp; More order':'סדר הסרגל ותפריט עוד'}</h4><div class="al-sub">${I18n.language==='en'?'Choose button positions':'בחירת המיקום של הכפתורים'}</div></div><span class="al-chev">‹</span>`;$('languageSection').after(navSec);navSec.onclick=navOrderOpen;
 
   renderFeeInfer();
   // v187: the theme (header ☀️/🌙) and live-refresh (saved refreshSec kept as is) pickers left this screen; 🔔 alerts took their place
@@ -9593,14 +9593,14 @@ function bankApply(){
 
 // ====================== navigation ======================
 
-function navOrderTranslate(root){if(I18n.language!=='en')return;const words={'סדר הסרגל התחתון':'Bottom bar order','גררו שורה למיקום הרצוי.':'Drag a row to the position you want.','בטלו סימון כדי להסתיר כפתור, וסמנו כדי להחזיר.':'Uncheck to hide a button; check to restore it.','בחרו לפחות כפתור אחד כדי לשמור.':'Select at least one button to save.','החלקה בין המסכים תעבור לפי הסדר שתבחרו.':'Screen swipes follow your chosen order.','שמירה':'Save','ביטול':'Cancel','איפוס לסדר המקורי':'Reset to original order','חפיפה':'Overlap','פיננסים':'Financials','חדשות':'News','חיפוש':'Search','שוק':'Markets','רשימת מעקב':'Watchlist','תיק':'Portfolio'};const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.nodeValue.trim();if(words[t])n.nodeValue=n.nodeValue.replace(t,words[t]);}root.querySelectorAll('[aria-label]').forEach(n=>{const source=n.getAttribute('aria-label');let m=source.match(/^הצגת (.+) בסרגל$/);if(m)n.setAttribute('aria-label','Show '+(words[m[1]]||m[1])+' in bottom bar');m=source.match(/^גרירת (.+) לשינוי המיקום$/);if(m)n.setAttribute('aria-label','Drag '+(words[m[1]]||m[1])+' to reorder');});}
+function navOrderTranslate(root){if(I18n.language!=='en')return;const words={'סדר הסרגל התחתון':'Bottom bar order','✨ תפריט עוד':'✨ More menu','גררו כדי לקבוע את סדר התפריט.':'Drag to set the menu order.','גררו שורה למיקום הרצוי.':'Drag a row to the position you want.','בטלו סימון כדי להסתיר כפתור, וסמנו כדי להחזיר.':'Uncheck to hide a button; check to restore it.','בחרו לפחות כפתור אחד כדי לשמור.':'Select at least one button to save.','החלקה בין המסכים תעבור לפי הסדר שתבחרו.':'Screen swipes follow your chosen order.','שמירה':'Save','ביטול':'Cancel','איפוס לסדר המקורי':'Reset to original order','חפיפה':'Overlap','פיננסים':'Financials','חדשות':'News','חיפוש':'Search','שוק':'Markets','רשימת מעקב':'Watchlist','תיק':'Portfolio'};const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.nodeValue.trim();const label=words[t]||(n.parentElement.matches('#moreOrderList .nav-order-label')?I18n.t(t):t);if(label!==t)n.nodeValue=n.nodeValue.replace(t,()=>label);}root.querySelectorAll('[aria-label]').forEach(n=>{const source=n.getAttribute('aria-label');let m=source.match(/^הצגת (.+) בסרגל$/);if(m)n.setAttribute('aria-label','Show '+(words[m[1]]||m[1])+' in bottom bar');m=source.match(/^גרירת (.+) לשינוי המיקום$/);if(m)n.setAttribute('aria-label','Drag '+(words[m[1]]||I18n.t(m[1]))+' to reorder');});}
 const NAV_ORDER_KEY='portfolioTracker.navOrder.v1';
 const NAV_ORDER_DEFAULT=['portfolio','watch','news'];
 const NAV_ORDER_LABELS={news:['📰','חדשות'],watch:['👀','רשימת מעקב'],portfolio:['💼','תיק']};
-let navOrderDraft=null,navVisibleDraft=null,navDrag=null;
+let navOrderDraft=null,navVisibleDraft=null,moreOrderDraft=null,navDrag=null;
 function navDragStop(){const d=navDrag;if(!d)return;navDrag=null;cancelAnimationFrame(d.frame);d.ghost.remove();d.row.style.opacity='';d.row.classList.remove('dragging');try{if(d.list.hasPointerCapture(d.pointerId))d.list.releasePointerCapture(d.pointerId)}catch(_){}}
-function navDragMove(y){const d=navDrag;if(!d)return;d.y=y;d.ghost.style.top=(y-d.offset)+'px';const others=[...d.list.children].filter(r=>r!==d.row);const to=others.filter(r=>{const b=r.getBoundingClientRect();return y>b.top+b.height/2}).length;const from=navOrderDraft.indexOf(d.key);if(from!==to){navOrderDraft.splice(from,1);navOrderDraft.splice(to,0,d.key);d.list.insertBefore(d.row,others[to]||null)}}
-function navDragBind(root){const list=root.querySelector('#navOrderList');list.onpointerdown=e=>{const handle=e.target.closest('[data-nav-grab]');if(!handle||e.button!==0||navDrag)return;e.preventDefault();const row=handle.closest('[data-nav-key]'),r=row.getBoundingClientRect(),ghost=row.cloneNode(true);ghost.classList.add('dragging','nav-order-ghost');ghost.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;box-sizing:border-box;pointer-events:none;z-index:10000;background:var(--card);margin:0`;ghost.setAttribute('aria-hidden','true');document.body.appendChild(ghost);row.style.opacity='.25';navDrag={key:row.dataset.navKey,row,list,ghost,pointerId:e.pointerId,offset:e.clientY-r.top,y:e.clientY,frame:0};list.setPointerCapture(e.pointerId);const auto=()=>{const d=navDrag;if(!d)return;if(!list.isConnected||!navOrderDraft){navDragStop();return}const top=Math.max(0,document.querySelector('header')?.getBoundingClientRect().bottom||0),bottom=Math.min(innerHeight,document.querySelector('nav.bottom')?.getBoundingClientRect().top||innerHeight),edge=48;let dy=0;if(d.y<top+edge)dy=-Math.min(12,Math.max(2,(top+edge-d.y)/4));else if(d.y>bottom-edge)dy=Math.min(12,Math.max(2,(d.y-bottom+edge)/4));if(dy)window.scrollBy(0,dy);navDragMove(d.y);if(navDrag)d.frame=requestAnimationFrame(auto)};navDrag.frame=requestAnimationFrame(auto)};list.onpointermove=e=>{if(!navDrag||e.pointerId!==navDrag.pointerId)return;e.preventDefault();navDragMove(e.clientY)};const stop=e=>{if(navDrag&&e.pointerId===navDrag.pointerId)navDragStop()};list.onpointerup=stop;list.onpointercancel=stop;list.onlostpointercapture=stop;}
+function navDragMove(y){const d=navDrag;if(!d)return;d.y=y;d.ghost.style.top=(y-d.offset)+'px';const others=[...d.list.children].filter(r=>r!==d.row);const to=others.filter(r=>{const b=r.getBoundingClientRect();return y>b.top+b.height/2}).length;const from=d.draft.indexOf(d.key);if(from!==to){d.draft.splice(from,1);d.draft.splice(to,0,d.key);d.list.insertBefore(d.row,others[to]||null)}}
+function navDragBind(list,draft){list.onpointerdown=e=>{const handle=e.target.closest('[data-nav-grab]');if(!handle||e.button!==0||navDrag)return;e.preventDefault();const row=handle.closest('[data-nav-key]'),r=row.getBoundingClientRect(),ghost=row.cloneNode(true);ghost.classList.add('dragging','nav-order-ghost');ghost.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;box-sizing:border-box;pointer-events:none;z-index:10000;background:var(--card);margin:0`;ghost.setAttribute('aria-hidden','true');document.body.appendChild(ghost);row.style.opacity='.25';navDrag={key:row.dataset.navKey,row,list,draft,ghost,pointerId:e.pointerId,offset:e.clientY-r.top,y:e.clientY,frame:0};list.setPointerCapture(e.pointerId);const auto=()=>{const d=navDrag;if(!d)return;if(!list.isConnected){navDragStop();return}const top=Math.max(0,document.querySelector('header')?.getBoundingClientRect().bottom||0),bottom=Math.min(innerHeight,document.querySelector('nav.bottom')?.getBoundingClientRect().top||innerHeight),edge=48;let dy=0;if(d.y<top+edge)dy=-Math.min(12,Math.max(2,(top+edge-d.y)/4));else if(d.y>bottom-edge)dy=Math.min(12,Math.max(2,(d.y-bottom+edge)/4));if(dy)window.scrollBy(0,dy);navDragMove(d.y);if(navDrag)d.frame=requestAnimationFrame(auto)};navDrag.frame=requestAnimationFrame(auto)};list.onpointermove=e=>{if(!navDrag||e.pointerId!==navDrag.pointerId)return;e.preventDefault();navDragMove(e.clientY)};const stop=e=>{if(navDrag&&e.pointerId===navDrag.pointerId)navDragStop()};list.onpointerup=stop;list.onpointercancel=stop;list.onlostpointercapture=stop;}
 
 function navOrderValid(v){return Array.isArray(v)&&v.length===NAV_ORDER_DEFAULT.length&&new Set(v).size===v.length&&v.every(k=>NAV_ORDER_DEFAULT.includes(k))}
 function navOrderRead(){
@@ -9630,14 +9630,46 @@ function navOrderApply(config){
     b.hidden=!config.visible.includes(k);b.style.gridColumn=[1,2,4][i];box.insertBefore(b,i<2?search:more);
   });
 }
-function navOrderClose(){navDragStop();navOrderDraft=null;navVisibleDraft=null;navDrop('navOrder');renderSettings()}
-function navOrderDraw(){navDragStop();const root=$('settingsCard');root.innerHTML='<div class="nav-order-editor"><h3>סדר הסרגל התחתון</h3><div class="nav-order-help">גררו שורה למיקום הרצוי.<br>בטלו סימון כדי להסתיר כפתור, וסמנו כדי להחזיר.</div><div id="navOrderList">'+navOrderDraft.map(k=>{const a=NAV_ORDER_LABELS[k];return '<div class="nav-order-item" data-nav-key="'+k+'"><input type="checkbox" data-nav-visible="'+k+'" aria-label="הצגת '+a[1]+' בסרגל" '+(navVisibleDraft.includes(k)?'checked':'')+'><span class="nav-order-icon">'+a[0]+'</span><span class="nav-order-label">'+a[1]+'</span><button class="nav-order-grab" data-nav-grab="'+k+'" aria-label="גרירת '+a[1]+' לשינוי המיקום">≡</button></div>'}).join('')+'</div><div class="nav-order-note" id="navOrderNote"></div><div class="btn-row"><button class="btn btn-primary" id="navOrderSave">שמירה</button><button class="btn btn-light" id="navOrderCancel">ביטול</button></div><button class="btn btn-light btn-block" id="navOrderReset" style="margin-top:10px">איפוס לסדר המקורי</button></div>';
+function navOrderClose(){navDragStop();navOrderDraft=null;navVisibleDraft=null;moreOrderDraft=null;navDrop('navOrder');renderSettings()}
+function moreOrderEditor(){
+  return '<section class="nav-order-more"><h3>✨ תפריט עוד</h3><div class="nav-order-help">גררו כדי לקבוע את סדר התפריט.</div><div id="moreOrderList">'+moreOrderDraft.map(k=>{
+    const {icon,label}=MORE_PAGE_BY_KEY.get(k);
+    return `<div class="nav-order-item" data-nav-key="${k}"><span class="nav-order-icon" aria-hidden="true">${icon}</span><span class="nav-order-label">${label}</span><button class="nav-order-grab" data-nav-grab="${k}" aria-label="גרירת ${label} לשינוי המיקום">≡</button></div>`;
+  }).join('')+'</div></section>';
+}
+function navOrderDraw(){navDragStop();const root=$('settingsCard');root.innerHTML='<div class="nav-order-editor"><h3>סדר הסרגל התחתון</h3><div class="nav-order-help">גררו שורה למיקום הרצוי.<br>בטלו סימון כדי להסתיר כפתור, וסמנו כדי להחזיר.</div><div id="navOrderList">'+navOrderDraft.map(k=>{const a=NAV_ORDER_LABELS[k];return '<div class="nav-order-item" data-nav-key="'+k+'"><input type="checkbox" data-nav-visible="'+k+'" aria-label="הצגת '+a[1]+' בסרגל" '+(navVisibleDraft.includes(k)?'checked':'')+'><span class="nav-order-icon">'+a[0]+'</span><span class="nav-order-label">'+a[1]+'</span><button class="nav-order-grab" data-nav-grab="'+k+'" aria-label="גרירת '+a[1]+' לשינוי המיקום">≡</button></div>'}).join('')+'</div><div class="nav-order-note" id="navOrderNote"></div>'+moreOrderEditor()+'<div class="btn-row"><button class="btn btn-primary" id="navOrderSave">שמירה</button><button class="btn btn-light" id="navOrderCancel">ביטול</button></div><button class="btn btn-light btn-block" id="navOrderReset" style="margin-top:10px">איפוס לסדר המקורי</button></div>';
 function sync(){const empty=!navVisibleDraft.length;$('navOrderSave').disabled=empty;$('navOrderNote').textContent=empty?'בחרו לפחות כפתור אחד כדי לשמור.':'החלקה בין המסכים תעבור לפי הסדר שתבחרו.';navOrderTranslate(root)}
 root.querySelectorAll('[data-nav-visible]').forEach(b=>b.onchange=()=>{const k=b.dataset.navVisible;navVisibleDraft=b.checked?[...navVisibleDraft,k]:navVisibleDraft.filter(x=>x!==k);sync()});
-navDragBind(root);root.querySelectorAll('[data-nav-grab]').forEach(b=>{
-b.onkeydown=e=>{if(e.key!=='ArrowUp'&&e.key!=='ArrowDown')return;e.preventDefault();const i=navOrderDraft.indexOf(b.dataset.navGrab),j=i+(e.key==='ArrowUp'?-1:1);if(j<0||j>=navOrderDraft.length)return;[navOrderDraft[i],navOrderDraft[j]]=[navOrderDraft[j],navOrderDraft[i]];navOrderDraw();root.querySelector('[data-nav-grab="'+b.dataset.navGrab+'"]').focus()}});
-$('navOrderCancel').onclick=navOrderClose;$('navOrderReset').onclick=()=>{navOrderDraft=[...NAV_ORDER_DEFAULT];navVisibleDraft=[...NAV_ORDER_DEFAULT];navOrderDraw()};$('navOrderSave').onclick=()=>{if(!navVisibleDraft.length)return;const config={order:[...navOrderDraft],visible:[...navVisibleDraft]};try{localStorage.setItem(NAV_ORDER_KEY,JSON.stringify({version:3,...config}))}catch(_){toast(I18n.language==='en'?'Could not save bottom bar order on this device':'לא ניתן לשמור את סדר הסרגל במכשיר הזה');return}navOrderApply(config);navOrderClose()};sync();}
-function navOrderOpen(){const cfg=navOrderRead();navOrderDraft=[...cfg.order];navVisibleDraft=[...cfg.visible];navPush({t:'navOrder'});navOrderDraw();window.scrollTo(0,0)}
+for(const [list,draft] of [[$('navOrderList'),navOrderDraft],[$('moreOrderList'),moreOrderDraft]]){
+  navDragBind(list,draft);
+  list.querySelectorAll('[data-nav-grab]').forEach(b=>b.onkeydown=e=>{
+    if(e.key!=='ArrowUp'&&e.key!=='ArrowDown')return;
+    e.preventDefault();
+    const key=b.dataset.navGrab,i=draft.indexOf(key),j=i+(e.key==='ArrowUp'?-1:1);
+    if(j<0||j>=draft.length)return;
+    [draft[i],draft[j]]=[draft[j],draft[i]];navOrderDraw();
+    $(list.id).querySelector('[data-nav-grab="'+key+'"]').focus();
+  });
+}
+$('navOrderCancel').onclick=navOrderClose;
+$('navOrderReset').onclick=()=>{navOrderDraft=[...NAV_ORDER_DEFAULT];navVisibleDraft=[...NAV_ORDER_DEFAULT];moreOrderDraft=[...MORE_ORDER_DEFAULT];navOrderDraw()};
+$('navOrderSave').onclick=()=>{
+  if(!navVisibleDraft.length)return;
+  const config={order:[...navOrderDraft],visible:[...navVisibleDraft]};
+  let previousMore,moreSaved=false;
+  try{
+    previousMore=localStorage.getItem(MORE_ORDER_KEY);
+    localStorage.setItem(MORE_ORDER_KEY,JSON.stringify({version:1,order:moreOrderDraft}));
+    moreSaved=true;
+    localStorage.setItem(NAV_ORDER_KEY,JSON.stringify({version:3,...config}));
+  }catch(_){
+    // A failed second write must not keep a new More order on its own.
+    if(moreSaved)try{if(previousMore===null)localStorage.removeItem(MORE_ORDER_KEY);else localStorage.setItem(MORE_ORDER_KEY,previousMore)}catch(_){}
+    toast(I18n.language==='en'?'Could not save menu orders on this device':'לא ניתן לשמור את סדר התפריטים במכשיר הזה');return;
+  }
+  navOrderApply(config);navOrderClose();
+};sync();}
+function navOrderOpen(){const cfg=navOrderRead();navOrderDraft=[...cfg.order];navVisibleDraft=[...cfg.visible];moreOrderDraft=moreOrderRead();navPush({t:'navOrder'});navOrderDraw();window.scrollTo(0,0)}
 navOrderApply(navOrderRead());
 
 const MORE_PAGES = [
@@ -9647,6 +9679,20 @@ const MORE_PAGES = [
   {key:'ov', icon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2" stroke="rgba(139,151,168,.6)" stroke-width="2.6" pathLength="100" stroke-dasharray="66.7 100" transform="rotate(-120 12 12)"/><circle cx="12" cy="12" r="5.2" stroke="#34d399" stroke-width="2.6" pathLength="100" stroke-dasharray="66.7 100" transform="rotate(60 12 12)"/></svg>', label:'אוברלאפ', open:()=>setTab('ov')},
   {key:'cal', icon:'🗓️', label:'יומן כלכלי', open:()=>setTab('cal')}
 ];
+const MORE_ORDER_KEY='portfolioTracker.moreOrder.v1';
+const MORE_PAGE_BY_KEY=new Map(MORE_PAGES.map(p=>[p.key,p]));
+const MORE_ORDER_DEFAULT=[...MORE_PAGE_BY_KEY.keys()];
+function moreOrderRead(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(MORE_ORDER_KEY));
+    if(saved?.version===1&&Array.isArray(saved.order)){
+      const order=saved.order.filter(k=>MORE_PAGE_BY_KEY.has(k));
+      const seen=new Set(order);
+      if(seen.size===order.length)return [...order,...MORE_ORDER_DEFAULT.filter(k=>!seen.has(k))];
+    }
+  }catch(_){}
+  return [...MORE_ORDER_DEFAULT];
+}
 function moreIsOpen(){return !$('mx-popover').hidden;}
 function navActive(){
   const isMore=moreIsOpen() || MORE_PAGES.some(p=>p.key===ui.tab);
@@ -9663,7 +9709,8 @@ function moreClose(focus=false){
 }
 function moreOpen(focus=false){
   const scroll=$('mx-scroll');
-  scroll.replaceChildren(...MORE_PAGES.map(page=>{
+  scroll.replaceChildren(...moreOrderRead().map(key=>{
+    const page=MORE_PAGE_BY_KEY.get(key);
     const row=document.createElement('button');row.type='button';row.className='mx-item';row.dataset.mxKey=page.key;
     row.innerHTML=`<span class="mx-icon" aria-hidden="true">${page.icon}</span><span class="mx-name"></span>`;
     row.lastElementChild.textContent=I18n.t(page.label);
@@ -9684,7 +9731,7 @@ function openSettings(){ if(ui.tab==='settings') return; prevTab = ui.tab; try{ 
 function closeSettings(){if(navOrderDraft){navOrderClose();return;} const e = NAV[NAV.length-1]; if(e && e.t==='tab'){ navBack(); return; } if(ui.tab==='settings') setTab(prevTab||'portfolio'); }
 function setTab(tab){if(tab==='tx')tab='ov';   // legacy transactions id remains an alias for Overlap
   moreClose();
-  if(navOrderDraft&&tab!=='settings'){navDragStop();navOrderDraft=null;navDrop('navOrder')} try{ repPopClose(); }catch(_){}
+  if(navOrderDraft&&tab!=='settings'){navDragStop();navOrderDraft=null;navVisibleDraft=null;moreOrderDraft=null;navDrop('navOrder')} try{ repPopClose(); }catch(_){}
   if(!$('srchOv').hidden) srchClose();   // v66: a tab tap closes the search overlay
   try{ sessionStorage.setItem(TAB_KEY, tab); }catch(e){}
   if(!navRestoring && (tab!=='fin' || finSel)) navDrop('finD');   // v239: closing the finance detail by a tab switch is not a back step
@@ -11268,7 +11315,7 @@ function backFormValue(root){return JSON.stringify([...root.querySelectorAll('in
 function backMayClose(root){
  if(!root)return true;
  let dirty=false;
- if(root.id==='settingsCard'&&navOrderDraft){const cfg=navOrderRead();dirty=JSON.stringify([navOrderDraft,navVisibleDraft])!==JSON.stringify([cfg.order,cfg.visible]);}
+ if(root.id==='settingsCard'&&navOrderDraft){const cfg=navOrderRead();dirty=JSON.stringify([navOrderDraft,navVisibleDraft,moreOrderDraft])!==JSON.stringify([cfg.order,cfg.visible,moreOrderRead()]);}
  else if(root.id==='wlOrderDialog')dirty=JSON.stringify(wlOrderDraft)!==JSON.stringify(wlData.lists.map(l=>l.id));
  else {const d=backDrafts.get(root);dirty=!!d?.edited&&d.value!==backFormValue(root);}
  return !dirty||confirm(I18n.language==='en'?'Discard unsaved changes? Cancel keeps editing.':'לצאת בלי לשמור את השינויים? ביטול משאיר את העריכה פתוחה.');
