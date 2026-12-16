@@ -19,6 +19,8 @@ on:
         default: '14'
   schedule:
     - cron: '0 5 * * *'            # daily FULL run: 07:00 Israel winter / 08:00 summer. ECON_FULL=1
+    - cron: '35 13 * * 1-5'        # 15:35 Israel winter - just after 8:30 ET prints (Census retail, CPI, PPI, claims)
+    - cron: '50 13 * * 1-5'        # 15:50 Israel winter - retry if the first is delayed
     - cron: '5 15 * * 1-5'         # 17:05 Israel winter - just after 10:00 ET prints (JOLTS, ISM, Census)
     - cron: '20 15 * * 1-5'        # 17:20 Israel winter - retry if the first is delayed
     - cron: '45 15 * * 1-5'        # 17:45 Israel winter
