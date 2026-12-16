@@ -3,13 +3,17 @@
 const { CATALOG, matchSummary } = require('../catalog.cjs');
 const { candidate, inRange, periodFromYm, mom } = require('./util.cjs');
 const { pdfToText } = require('../pdf.cjs');
-const { etWallToIsrael, ymdInZone, IL, todayIsrael } = require('../time.cjs');
+const { etWallToIsrael, ymdInZone, partsInZone, IL, todayIsrael } = require('../time.cjs');
 const { formatPct, formatHomesSaar, formatBillionUSD } = require('../format.cjs');
 
-const LIST = 'https://www.census.gov/economic-indicators/calendar-listview-2026.html';
+const LIST_YEAR = 2026;
+const LIST = `https://www.census.gov/economic-indicators/calendar-listview-${LIST_YEAR}.html`;
+const RETAIL_SCHEDULE = 'https://www.census.gov/retail/release_schedule.html';
+const RETAIL_TITLE = 'Advance Monthly Sales for Retail and Food Services';
 const STARTS_HTML = 'https://www.census.gov/construction/nrc/current/index.html';
 const STARTS_PDF = 'https://www.census.gov/construction/nrc/pdf/newresconst.pdf';
 const C30_HTML = 'https://www.census.gov/construction/c30/current/index.html';
+const RETAIL_PDF = 'https://www.census.gov/retail/marts/www/marts_current.pdf';
 const C30_PDF = 'https://www.census.gov/construction/c30/pdf/release.pdf';
 
 const MONTHS = {
@@ -74,7 +78,9 @@ async function ingest(http, { from, to, lookbackFrom, keys = {}, now, log = () =
       }
       for (const entry of ents) {
         const per = ev.periodYm ? periodFromYm(ev.periodYm, entry.period) : {};
-        out.push(candidate(entry, { date: ev.date, time: ev.time, url: LIST, period: per.period, periodEn: per.periodEn }));
+        out.push(candidate(entry, { date: ev.date, time: ev.time, url: LIST, period: per.period, periodEn: per.periodEn,
+          meta: { retailAnnualPeriod: entry.id === 'census-retail-yy' && !!per.period },
+        }));
       }
     }
   } catch (e) {
@@ -82,6 +88,30 @@ async function ingest(http, { from, to, lookbackFrom, keys = {}, now, log = () =
     skipped.push({ source: 'census-list', reason: e.message });
     if (e.code === 'HTTP_STOP' || e.code === 'HTTP_BLOCKED') return { candidates: out, skipped };
   }
+
+  // The existing general Census list is fixed to 2026. For later retail events use
+  // MARTS's own calendar, without changing the schedule source for other series.
+  if (to && Number(to.slice(0, 4)) > LIST_YEAR) {
+    try {
+      const overflow = parseRetailSchedule(await http.getText(RETAIL_SCHEDULE));
+      if (!overflow.length) throw new Error('advance retail schedule table not recognized');
+      for (const ev of overflow) {
+        if (Number(ev.date.slice(0, 4)) <= LIST_YEAR || !inRange(ev.date, dateMin, to)
+            || events.some((r) => r.title === RETAIL_TITLE && r.periodYm === ev.periodYm)) continue;
+        events.push(ev);
+        for (const entry of entriesFor(ev.title)) {
+          const per = periodFromYm(ev.periodYm, entry.period);
+          out.push(candidate(entry, { date: ev.date, time: ev.time, url: RETAIL_SCHEDULE, period: per.period, periodEn: per.periodEn,
+            meta: { retailAnnualPeriod: entry.id === 'census-retail-yy' },
+          }));
+        }
+      }
+    } catch (err) {
+      log(`Census retail schedule skipped: ${err.message}`);
+      skipped.push({ source: 'census-retail-schedule', reason: err.message });
+    }
+  }
+  await ingestRetail(http, events, { dateMin, to, now, log }, out, skipped);
 
   // Housing starts: official current page (keyless).
   try {
@@ -167,6 +197,128 @@ async function ingest(http, { from, to, lookbackFrom, keys = {}, now, log = () =
   return { candidates: out, skipped };
 }
 
+function retailYm(month, year) {
+  const n = Object.keys(MONTHS).findIndex((m) => m.toLowerCase().startsWith(month.toLowerCase()));
+  return n < 0 ? null : `${year}-${String(n + 1).padStart(2, '0')}`;
+}
+
+function parseRetailSchedule(html) {
+  const table = html.match(/<h[1-6][^>]*>[^]*?Advance Monthly Retail Trade Report(?:<\/[^>]*>|\s)*\s*<table\b[^]*?<\/table>/i)?.[0];
+  if (!table) return [];
+  const rows = [...table.matchAll(/<tr\b[^>]*>([^]*?)<\/tr>/gi)].map((row) =>
+    [...row[1].matchAll(/<td\b[^>]*>([^]*?)<\/td>/gi)].map((cell) => cell[1].replace(/<[^>]*>/g, '').trim()));
+  const time = rows[0]?.[1]?.match(/^Release Date at (\d{1,2}:\d{2}\s*[ap]m)$/i);
+  if (!time || rows[0][0] !== 'Data Month') return [];
+  const { hour, minute } = parseTime(time[1]);
+  return rows.slice(1).flatMap(([period, date]) => {
+    const m = period?.match(/^([A-Za-z]+) (20\d{2})$/);
+    const d = date?.match(/^([A-Za-z]+) (\d{1,2}), (20\d{2})$/);
+    const periodYm = m && retailYm(m[1], m[2]);
+    const ym = d && retailYm(d[1], d[3]);
+    if (!periodYm || !ym) return [];
+    const [year, month] = ym.split('-').map(Number);
+    const il = etWallToIsrael(year, month, Number(d[2]), hour, minute);
+    return [{ title: RETAIL_TITLE, date: il.date, time: il.time, periodYm }];
+  });
+}
+
+function retailOffset(ym, offset) {
+  const [y, m] = ym.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1 + offset, 1)).toISOString().slice(0, 7);
+}
+
+/** Read the six explicitly published percentages from seasonally adjusted MARTS Table 2.
+ * Verify the release and reference months, then the table's current/prior comparison
+ * columns. Never calculate rates from rounded sales levels or substitute an older release.
+ */
+function parseRetailRelease(text) {
+  const title = text.match(/^\s*ADVANCE MONTHLY SALES FOR RETAIL AND FOOD SERVICES,\s+([A-Za-z]+) (20\d{2})\s*$/mi);
+  const date = text.match(/^\s*FOR RELEASE AT [^\n]*?,\s*([A-Za-z]+) (\d{1,2}), (20\d{2})\s*$/mi);
+  const periodYm = title && retailYm(title[1], title[2]);
+  const releaseYm = date && retailYm(date[1], date[3]);
+  if (!periodYm || !releaseYm) return null;
+  const releaseDate = `${releaseYm}-${date[2].padStart(2, '0')}`;
+  const values = {};
+  const table = text.match(/^\s*Table 2\. Estimated Change in Monthly Sales for Retail and Food Services, by Kind of Business[^\f]*/mi)?.[0];
+  if (!table) return { releaseDate, periodYm, values };
+  const total = /^\s*Retail & food services,\s+total\s*[… .]+([^\n]+)/mi.exec(table);
+  const core = /^\s*Total \(excl\. motor vehicle & parts\)\s*[… .]+([^\n]+)/mi.exec(table);
+  if (!total) return { releaseDate, periodYm, values };
+  const header = table.slice(0, total.index);
+  const datesOn = (pattern) => {
+    const line = header.split('\n').find((s) => pattern.test(s)) || '';
+    return [...line.matchAll(/\b([A-Za-z]{3})\.?\s+(20\d{2})\b/g)].map((m) => retailYm(m[1], m[2]));
+  };
+  const vintages = datesOn(/Advance.*Preliminary/i);
+  const columns = datesOn(/^\s*[A-Za-z]{3}\.?\s+20\d{2}.*20\d{2}.*20\d{2}.*20\d{2}/i);
+  const expected = [-1, -12, -2, -13].map((offset) => retailOffset(periodYm, offset));
+  if (!/Percent Change/i.test(header) || vintages[0] !== periodYm || vintages[1] !== expected[0]
+      || expected.some((ym, i) => columns[i] !== ym)) return { releaseDate, periodYm, values };
+  const cells = (row) => {
+    const cells = row?.[1]?.trim().split(/\s+/) || [];
+    // Confirm column count and display format before accepting even a single value.
+    if (cells.length !== 6 || cells.some((v) => !/^(?:[+−-]?\d+\.\d\*?|\([A-Z]+\)|[–—-]+)$/.test(v))) return [];
+    return cells.map((v) => {
+      if (!/^[+−-]?\d/.test(v)) return undefined;
+      const n = Number(v.replace('−', '-').replace('*', ''));
+      return `${n > 0 ? '+' : ''}${n.toFixed(1)}%`;
+    });
+  };
+  const [mm, yy, prevMm, prevYy] = cells(total);
+  const [ex, , prevEx] = cells(core);
+  values['census-retail-mm'] = { actual: mm, previous: prevMm };
+  values['census-retail-yy'] = { actual: yy, previous: prevYy };
+  values['census-retail-core-mm'] = { actual: ex, previous: prevEx };
+  return { releaseDate, periodYm, values };
+}
+
+async function getRetailPdf(http) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const res = await http.get(RETAIL_PDF, { accept: 'application/pdf', signal: AbortSignal.timeout(15_000), redirect: 'manual' });
+      return res;
+    } catch (err) {
+      // One retry for transient failures, never for 403/429 or other non-5xx statuses.
+      if (attempt || err.code === 'HTTP_STOP' || err.code === 'HTTP_BLOCKED' || (err.status && err.status < 500)) throw err;
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+    }
+  }
+}
+
+async function ingestRetail(http, events, { dateMin, to, now = new Date(), log }, out, skipped) {
+  const p = partsInZone(now, IL);
+  const wallTime = `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
+  const ev = events.filter((e) => entriesFor(e.title).some((entry) => entry.id === 'census-retail-mm')
+      && inRange(e.date, dateMin, to) && `${e.date}T${e.time}` <= wallTime)
+    .sort((a, b) => b.date.localeCompare(a.date))[0];
+  if (!ev?.periodYm) return;
+  const skip = (reason) => {
+    log(`Census retail ${ev.date}: ${reason}`);
+    skipped.push({ source: 'census-retail', date: ev.date, reason });
+  };
+  try {
+    const { buf } = await getRetailPdf(http);
+    if (!buf?.subarray(0, 5).equals(Buffer.from('%PDF-'))) {
+      skip('official retail endpoint did not return a PDF');
+      return;
+    }
+    const parsed = parseRetailRelease(pdfToText(buf));
+    if (!parsed || parsed.periodYm !== ev.periodYm || parsed.releaseDate !== ev.date) {
+      skip('official PDF does not match the scheduled release date and reference month');
+      return;
+    }
+    for (const entry of entriesFor(ev.title).filter((e) => e.id.startsWith('census-retail-'))) {
+      const { actual, previous } = parsed.values[entry.id] || {};
+      if (actual == null) skip(`${entry.id} actual not confirmed by Table 2`);
+      if (previous == null) skip(`${entry.id} previous not confirmed by Table 2`);
+      if (actual == null && previous == null) continue;
+      const per = periodFromYm(ev.periodYm, entry.period);
+      out.push(candidate(entry, { date: ev.date, time: ev.time, url: RETAIL_PDF,
+        period: per.period, periodEn: per.periodEn, actual, previous, meta: { strictOwnership: true } }));
+    }
+  } catch (err) { skip(err.message); }
+}
+
 function parseHousingStarts(html) {
   // Look for seasonally adjusted annual rate figures, e.g. "1,352,000" or "Housing Starts ... 1,331,000".
   const text = html.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
@@ -215,4 +367,4 @@ function parseConstructionTable1(pdfText) {
   return { levels };
 }
 
-module.exports = { ingest, parseList, parseHousingStarts, parseConstructionSpending, parseConstructionTable1, LIST, C30_HTML, C30_PDF };
+module.exports = { ingest, parseList, parseHousingStarts, parseConstructionSpending, parseConstructionTable1, parseRetailRelease, parseRetailSchedule, RETAIL_PDF, RETAIL_SCHEDULE, LIST, C30_HTML, C30_PDF };

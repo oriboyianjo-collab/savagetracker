@@ -9893,7 +9893,7 @@ const ixCls = k=>/^u:/.test(k) ? '' : ' ix-'+k;
 let alRepTick = 0, repAt = 0; // Initialized before session restore can load Earnings.
 async function loadNt(kind){ const seq = ++ntSeq[kind], tick = kind==='rep' ? ++alRepTick : 0, f = kind==='rep' ? 'reports.json' : 'calendar.json'; let items = [], err = false;
   try{ const r = await fetch(f+'?t='+Date.now(), {cache:'no-store'}); if(r.ok){ const t = (await r.text()).trim(); if(t){ try{ const j = JSON.parse(t); items = Array.isArray(j) ? j : (j && Array.isArray(j.items) ? j.items : []); }catch(e){ err = true; } } } }catch(e){}
-  if(seq!==ntSeq[kind]) return;items=items.filter(o=>o&&typeof o==='object');if(I18n.language==='en')await ContentLanguage.prepare(kind==='rep'?'reports':'calendar',items);if(seq!==ntSeq[kind])return;if(kind==='rep')repAt=tick;ntData[kind] = {items, err}; if(ui.tab===kind)kind==='rep' ? drawReports() : drawCal(); }
+  if(seq!==ntSeq[kind]) return;items=items.filter(o=>o&&typeof o==='object');if(I18n.language==='en' && kind==='rep')await ContentLanguage.prepare('reports',items);if(seq!==ntSeq[kind])return;if(kind==='rep')repAt=tick;ntData[kind] = {items, err}; if(ui.tab===kind)kind==='rep' ? drawReports() : drawCal(); }
 function loadNewsTab(){ if(tnDraft)tnClose(); applyNewsCat(); loadNews(); }
 // v110: news category sub-tabs – הכל / מיקרו / מאקרו; filters only the news list, never reports/calendar
 const applyNewsCat = ()=>{ const s = $('newsCatSeg'); if(!s) return; tnEditControl(); s.querySelectorAll('[data-nc]').forEach(b=>{ const on = b.dataset.nc===newsCat; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); }); };
@@ -10663,7 +10663,17 @@ function calRegion(c){ const k=String(c||'').trim().toUpperCase(); if(['US','א�
 function drawCal(){ const D = ntData.cal, el = $('calList'); if(!D) return; const enter = calEnter; calEnter = false; if(!D.items.length){ $('calFil').innerHTML = ''; el.innerHTML = ntEmpty('cal', D.err); return; }
   // v160: the current calendar starts on Sunday; retain all older actuals in calendar.json.
   const weekDate = new Date(today()+'T12:00:00Z'); weekDate.setUTCDate(weekDate.getUTCDate()-weekDate.getUTCDay()); const weekStart = weekDate.toISOString().slice(0,10);
-  const L = D.items.map((o,i)=>{ const r = {i}; for(const k in CAL_K) r[k] = pickK(o, CAL_K, k);if(!r.link){ const src=String(o['מקור']||o['source']||'').trim(); if(/^https?:\/\//i.test(src)) r.link=src; }r.view={};for(const k of ContentLanguage.HUMAN.calendar)r.view[k]=ContentLanguage.displayText('calendar',o,k,I18n.language); r.d = ntDate(r.date); r.c = r.country.toUpperCase().length<=3 ? r.country.toUpperCase() : r.country; r.imp = Math.max(1, Math.min(3, Math.round(numOf(r.imp)||1))); return r; }).filter(r=>r.event && (!/^\d{4}-\d{2}-\d{2}$/.test(r.d) || r.d>=weekStart));
+  const lang = I18n.language;
+  const displayCal = (o,k) => {
+    if(lang === 'en'){
+      const explicit = String(o[CAL_K[k][1]+'_en'] ?? '').trim();
+      if(explicit) return explicit;
+      const english = ContentLanguage.englishValue('calendar',o,k);
+      if(english !== null) return english;
+    }
+    return ContentLanguage.displayText('calendar',o,k,lang);
+  };
+  const L = D.items.map((o,i)=>{ const r = {i}; for(const k in CAL_K) r[k] = pickK(o, CAL_K, k);if(!r.link){ const src=String(o['מקור']||o['source']||'').trim(); if(/^https?:\/\//i.test(src)) r.link=src; }r.view={};for(const k of ContentLanguage.HUMAN.calendar)r.view[k]=displayCal(o,k); r.d = ntDate(r.date); r.c = r.country.toUpperCase().length<=3 ? r.country.toUpperCase() : r.country; r.imp = Math.max(1, Math.min(3, Math.round(numOf(r.imp)||1))); return r; }).filter(r=>r.event && (!/^\d{4}-\d{2}-\d{2}$/.test(r.d) || r.d>=weekStart));
   const selected = ntFil.calRegions;
   $('calFil').innerHTML = ['US','EU'].map(c=>`<button data-cf="${c}" class="${selected.includes(c)?'on':''}" aria-pressed="${selected.includes(c)}">${esc(`${FLAGS[c]} ${c==='US'&&I18n.language==='en'?'US':CNAME[c]}`)}</button>`).join('') + `<button data-cf="imp" class="${ntFil.calImportant?'on':''}" aria-pressed="${ntFil.calImportant}">${esc(I18n.p("ui-1409","●●● חשוב בלבד"))}</button>`;
   const M = L.filter(r=>(!selected.length || selected.includes(calRegion(r.c))) && (!ntFil.calImportant || r.imp===3)).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:(a.time<b.time?-1:a.time>b.time?1:a.i-b.i));
@@ -10675,7 +10685,7 @@ function drawCal(){ const D = ntData.cal, el = $('calList'); if(!D) return; cons
   M.forEach(r=>{ if(!tIns && isoD(r.d) && r.d>tdy){ tIns = true; h += tdyHtml(); last = tdy; }
     if(r.d!==last){ last = r.d; h += `<div class="cday${last && h ? '' : ' first'}"${r.d===tdy ? ` data-cd="${tdy}"` : ''}>${dayHead(r.d)}${I18n.p("ui-1414","</div><div class=\"crow h\" aria-hidden=\"true\"><span>שעה</span><span>אירוע</span><span class=\"n\">צפי</span><span class=\"n\">קודם</span><span class=\"n\">בפועל</span></div>")}`; }
     const g = /^(true|yes|1|כן|טוב)$/i.test(r.good) ? 'pos' : /^(false|no|0|לא|רע)$/i.test(r.good) ? 'neg' : '';
-    h += `<div class="crow${r.imp===3?' hi':''}"><span class="tm num">${esc(r.time)}</span><div class="ev"><b>${FLAGS[r.c] ? FLAGS[r.c]+' ' : ''}${esc(r.view.event)}</b><small>${imp(r.imp)}${r.period ? ' '+esc(r.view.period) : ''}${r.link && /^https?:\/\//i.test(r.link) ? `<a class="clink" href="${esc(r.link)}" target="_blank" rel="noopener noreferrer" aria-label="${I18n.p("ui-1611","דוח רשמי")}">${I18n.p("ui-1612","דוח ↗")}</a>` : ''}${r.note ? (r.view.note.length>32 || /\n/.test(r.view.note) ? ` · <span class="cnote" role="button" tabindex="0" aria-expanded="false">${esc(r.view.note)}${I18n.p("ui-1415","</span><i class=\"cmore\">עוד ▾</i>")}` : ' · '+esc(r.view.note)) : ''}</small></div><span class="n num">${esc(r.view.forecast)||'—'}</span><span class="n num muted">${esc(r.view.previous)||'—'}</span><span class="n num ${g}"><b>${esc(r.view.actual)||'—'}</b></span></div>`; });
+    h += `<div class="crow${r.imp===3?' hi':''}"><span class="tm num">${esc(r.time)}</span><div class="ev"><b>${FLAGS[r.c] ? FLAGS[r.c]+' ' : ''}${esc(r.view.event)}</b><small>${imp(r.imp)}${r.view.period ? ' '+esc(r.view.period) : ''}${r.link && /^https?:\/\//i.test(r.link) ? `<a class="clink" href="${esc(r.link)}" target="_blank" rel="noopener noreferrer" aria-label="${I18n.p("ui-1611","דוח רשמי")}">${I18n.p("ui-1612","דוח ↗")}</a>` : ''}${r.view.note ? (r.view.note.length>32 || /\n/.test(r.view.note) ? ` · <span class="cnote" role="button" tabindex="0" aria-expanded="false">${esc(r.view.note)}${I18n.p("ui-1415","</span><i class=\"cmore\">עוד ▾</i>")}` : ' · '+esc(r.view.note)) : ''}</small></div><span class="n num">${esc(r.view.forecast)||'—'}</span><span class="n num muted">${esc(r.view.previous)||'—'}</span><span class="n num ${g}"><b>${esc(r.view.actual)||'—'}</b></span></div>`; });
   if(!tIns) h += tdyHtml();
   if(!M.length) h += I18n.p("ui-1416","<div class=\"news-empty\">אין אירועים בסינון הזה.</div>");
   el.innerHTML = h;

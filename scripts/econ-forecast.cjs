@@ -7,7 +7,7 @@
  * These are model nowcasts, not analyst consensus; the UI labels them as such.
  *
  * This is the ONLY writer of צפי. The official-actuals job (econ-calendar.cjs) keeps צפי in its NEVER set.
- * Guards: never touches בפועל/קודם/הערה/הערה_en/טוב/צפי_en, never overwrites a forecast someone else entered,
+ * Guards: never touches בפועל/קודם/הערה/הערה_en/טוב, never overwrites a forecast someone else entered,
  * freezes the value once the release time has passed, never deletes a value or a row.
  *
  * Usage: node scripts/econ-forecast.cjs [--file calendar.json] [--dry-run --out calendar.preview.json]
@@ -107,7 +107,11 @@ function releaseInstant(row) {
 }
 
 function isEmpty(v) { return v == null || String(v).trim() === ''; }
-const ownForecast = (row) => row['אוטומציה'] && row['אוטומציה']['צפי'] && row['אוטומציה']['צפי'].by === AUTOMATION;
+const ownForecast = (row) => row['אוטומציה']?.['צפי']?.by === AUTOMATION;
+const ownForecastEn = (row) => {
+  const slot = row['אוטומציה']?.['צפי_en'];
+  return slot?.by === AUTOMATION && row['צפי_en'] === slot.last;
+};
 
 /** Find the nowcast value for a row, or null. */
 function lookup(row, sources) {
@@ -163,6 +167,10 @@ async function applyForecasts(rows, sources, { now = new Date() } = {}) {
     row['בסיס_צפי'] = hit.basis;
     if (!row['אוטומציה'] || typeof row['אוטומציה'] !== 'object') row['אוטומציה'] = {};
     const slot = row['אוטומציה']['צפי'] || {};
+    if (isEmpty(row['צפי_en']) || ownForecastEn(row)) {
+      row['צפי_en'] = value; // Model nowcasts are already formatted as Latin percentages.
+      row['אוטומציה']['צפי_en'] = { by: AUTOMATION, last: value };
+    }
     row['אוטומציה']['צפי'] = {
       by: AUTOMATION,
       source: hit.label,

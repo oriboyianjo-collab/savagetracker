@@ -140,7 +140,11 @@ ok('stale GDPNow (> 21 days) -> skipped (null)', nowcast.parseGdpnowXlsx(gdpXlsx
   const rows = [cpiRow({ 'קודם': '0.3%', 'בפועל': '' }), cpiRow({ 'מזהה': 'c-9002', 'אירוע_en': 'Core consumer price index - monthly', 'קודם': '0.2%' })];
   const before = clone(rows);
   await ef.applyForecasts(rows, sources, { now: NOW });
-  ok('no row gains הערה / הערה_en / טוב / צפי_en', rows.every((r) => !('הערה' in r) && !('הערה_en' in r) && !('טוב' in r) && !('צפי_en' in r)));
+  ok('no row gains הערה / הערה_en / טוב', rows.every((r) => !('הערה' in r) && !('הערה_en' in r) && !('טוב' in r)));
+  ok('each generated forecast gets its English value', rows.every((r) => r['צפי_en'] && r['צפי_en'] === r['צפי']));
+  const humanEn = cpiRow({ 'צפי_en': 'Human wording' });
+  await ef.applyForecasts([humanEn], sources, { now: NOW });
+  ok('a human English forecast value is preserved', humanEn['צפי_en'] === 'Human wording');
   ok('בפועל and קודם are byte-identical', rows.every((r, i) => JSON.stringify(r['בפועל']) === JSON.stringify(before[i]['בפועל']) && JSON.stringify(r['קודם']) === JSON.stringify(before[i]['קודם'])));
 }
 

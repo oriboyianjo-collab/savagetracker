@@ -43,7 +43,7 @@ function createHttp() {
     const headers = { 'User-Agent': UA, Accept: opts.accept || '*/*', ...(opts.headers || {}) };
     let res;
     try {
-      res = await fetch(url, { method: opts.method || 'GET', headers, body: opts.body, redirect: 'follow' });
+      res = await fetch(url, { method: opts.method || 'GET', headers, body: opts.body, redirect: opts.redirect || 'follow', signal: opts.signal });
     } catch (e) {
       throw new Error(`fetch failed for ${redact(url)}: ${redact(e.message)}`);
     }

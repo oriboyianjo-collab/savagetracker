@@ -295,7 +295,13 @@ const CATALOG = [
   }),
   ev({
     id: 'census-retail-yy', agency: 'census', country: 'US', importance: 1,
-    he: 'מכירות קמעונאיות - שנתי', en: 'Retail sales - annual',
+    he: 'מכירות קמעונאיות - שנתי', en: 'Retail sales - annual', period: 'שנתי',
+    aliases: ['Advance Monthly Sales for Retail and Food Services'],
+    sibling: true,
+  }),
+  ev({
+    id: 'census-retail-core-mm', agency: 'census', country: 'US', importance: 1,
+    he: 'מכירות קמעונאיות ליבה - חודשי', en: 'Core retail sales (ex autos) - monthly', period: 'חודשי',
     aliases: ['Advance Monthly Sales for Retail and Food Services'],
     sibling: true,
   }),

@@ -3,6 +3,7 @@
 /**
  * Official economic calendar updater for calendar.json.
  * Legal official sources only. Never writes צפי or הערה / הערה_en.
+ * The only forecast change allowed here is filling a missing English counterpart for an owned forecast.
  * Official revisions may update בפועל/קודם when this job (or the original official print) is the source.
  * Keys (optional): BLS_API_KEY, BEA_API_KEY, CENSUS_API_KEY, EIA_API_KEY — missing keys skip that API, not the job.
  */

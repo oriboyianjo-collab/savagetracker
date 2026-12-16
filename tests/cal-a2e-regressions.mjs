@@ -322,7 +322,11 @@ Total Private Construction             1,700,000     1,680,000     1,690,000    
   const mb = execSync('git merge-base origin/main HEAD', { cwd: ROOT, encoding: 'utf8' }).trim();
   const changed = execSync(`git diff --name-only ${mb} -- calendar.json news.json reports.json`, { cwd: ROOT, encoding: 'utf8' }).trim();   // merge-base: the publisher keeps committing packets to main, so a plain origin/main diff flags main's own news.json commits
   ok('G: no changes to calendar.json / news.json / reports.json', changed === '', changed);
-  ok('G: sw.js is v361 (index.html changed)', read('sw.js').includes("const CACHE = 'portfolio-shell-v361';"));
+  const shell = (text) => Number(text.match(/const CACHE = 'portfolio-shell-v(\d+)';/)?.[1]);
+  const baseSw = execSync(`git show ${mb}:sw.js`, { cwd: ROOT, encoding: 'utf8' });
+  const htmlChanged = execSync(`git diff --name-only ${mb} -- index.html`, { cwd: ROOT, encoding: 'utf8' }).trim() !== '';
+  ok('G: service worker has a valid shell version and bumps once for an unmerged index.html change',
+    shell(read('sw.js')) >= 361 && (!htmlChanged || shell(read('sw.js')) === shell(baseSw) + 1));
   ok('H: no package.json added (node built-ins only)', !fs.existsSync(path.join(ROOT, 'package.json')));
 }
 

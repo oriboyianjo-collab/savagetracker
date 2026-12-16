@@ -92,6 +92,16 @@ function formatHomesSaar(n) {
   return formatK(v);
 }
 
+/** Translate only the known units and publication labels emitted by the generator. */
+function englishDisplayValue(value) {
+  const out = String(value ?? '').trim()
+    .replace(/רגל מעוקבת/g, 'cubic feet')
+    .replace(/מיליארד/g, 'billion').replace(/מיליון/g, 'million')
+    .replace(/חביות/g, 'barrels').replace(/דולר/g, 'USD')
+    .replace(/פורסם/g, 'Published').replace(/נתוני/g, 'data');
+  return out && !/[\u0590-\u05ff]/.test(out) ? out : null;
+}
+
 /** Normalize a display value for equality (194K vs 194,000 vs 194 אלף). */
 function normalizeValue(s) {
   if (s == null) return '';
@@ -136,5 +146,5 @@ function valuesEquivalent(a, b) {
 module.exports = {
   trimNum, formatPct, formatK, formatClaims, formatPayrolls, formatBillionUSD, formatMillionUSD,
   formatOilMmbbl, formatGasBcf, formatIndex, formatPublished, formatHomesSaar,
-  normalizeValue, valuesEquivalent,
+  englishDisplayValue, normalizeValue, valuesEquivalent,
 };

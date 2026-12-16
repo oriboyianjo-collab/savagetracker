@@ -1,15 +1,23 @@
 'use strict';
 
-const { valuesEquivalent, normalizeValue } = require('./format.cjs');
+const { valuesEquivalent, normalizeValue, englishDisplayValue } = require('./format.cjs');
 
 const AUTOMATION = 'savage-econ-calendar';
 
-/** Fields the job may never write or change. */
+/** Fields that official source candidates may never write or change. */
 const NEVER = new Set([
   'הערה', 'הערה_en', 'צפי', 'צפי_en', 'מקור_צפי', 'היסטוריית_צפי',
 ]);
 
 const REVISABLE = new Set(['בפועל', 'בפועל_en', 'קודם', 'קודם_en']);
+const VALUE_FIELDS = ['בפועל', 'קודם'];
+const missing = (v) => v == null || String(v).trim() === '';
+
+// A human edit after an automation run must not inherit the old slot's authority.
+function ownedValue(row, field, by = AUTOMATION) {
+  const slot = autoSlot(row, field);
+  return slot?.by === by && !missing(row[field]) && row[field] === slot.last ? slot : null;
+}
 
 function isEmpty(v) {
   return v == null || v === '';
@@ -85,6 +93,11 @@ function mayWrite(row, field, newValue, meta = {}) {
   if (!REVISABLE.has(field)) return { ok: false, reason: 'nonempty' };
 
   const slot = autoSlot(row, field);
+  if (meta.strictOwnership) {
+    const owned = ownedValue(row, field);
+    return owned && owned.agency === meta.agency && owned.series === meta.series
+      ? { ok: true, reason: 'revise-ours' } : { ok: false, reason: 'human-or-other' };
+  }
   const sameAgency = slot && slot.by === AUTOMATION && (!meta.agency || slot.agency === meta.agency);
   if (sameAgency) return { ok: true, reason: 'revise-ours' };
 
@@ -156,6 +169,16 @@ function applyCandidates(rows, candidates, { now = new Date(), addFrom = null } 
 
     const meta = cand._meta || {};
     const sourceUrl = cand._sourceUrl || cand['מקור'] || meta.url;
+    // Correct only the exact legacy monthly pair produced by the Census schedule.
+    if (meta.retailAnnualPeriod && row['מקור'] === sourceUrl && missing(row['הערה']) && missing(row['הערה_en'])
+        && row['תקופה'] === cand['תקופה'].replace(/שנתי$/, 'חודשי')
+        && row['תקופה_en'] === cand['תקופה_en'].replace(/annual$/, 'monthly')) {
+      for (const field of ['תקופה', 'תקופה_en']) {
+        stats.revised++;
+        stats.changes.push({ action: 'revise', id: row['מזהה'], field, from: row[field], to: cand[field], reason: 'retail-annual-period' });
+        row[field] = cand[field];
+      }
+    }
 
     for (const [field, value] of Object.entries(cand)) {
       if (field.startsWith('_')) continue;
@@ -167,6 +190,8 @@ function applyCandidates(rows, candidates, { now = new Date(), addFrom = null } 
         agency: meta.agency,
         previousPublished: prevPub,
         officialRevision: !!meta.officialRevision,
+        strictOwnership: !!meta.strictOwnership,
+        series: meta.series,
         scheduleTime: !!meta.scheduleTime,
         sourceUrl: cand['מקור'],
       });
@@ -194,6 +219,19 @@ function applyCandidates(rows, candidates, { now = new Date(), addFrom = null } 
         setAuto(row, field, { ...meta, url: sourceUrl }, value, when, reason, from);
         if (field === 'בפועל' && sourceUrl && isEmpty(row['מקור_בפועל'])) row['מקור_בפועל'] = sourceUrl;
         if (field === 'קודם' && sourceUrl && isEmpty(row['מקור_קודם'])) row['מקור_קודם'] = sourceUrl;
+        if (VALUE_FIELDS.includes(field)) {
+          const en = field + '_en';
+          const translated = englishDisplayValue(value);
+          if (translated && (missing(row[en]) || ownedValue(row, en))) {
+            const previousEn = row[en];
+            if (previousEn !== translated) {
+              row[en] = translated;
+              setAuto(row, en, { ...meta, url: sourceUrl }, translated, when, missing(previousEn) ? 'fill' : 'revise-ours', previousEn);
+              stats[missing(previousEn) ? 'filled' : 'revised']++;
+              stats.changes.push({ action: missing(previousEn) ? 'fill' : 'revise', id: row['מזהה'], field: en, from: previousEn, to: translated });
+            }
+          }
+        }
       }
     }
 
@@ -201,6 +239,20 @@ function applyCandidates(rows, candidates, { now = new Date(), addFrom = null } 
     if (cand['קישור'] && isEmpty(row['קישור'])) row['קישור'] = cand['קישור'];
   }
 
+  for (const row of list) {
+    for (const field of [...VALUE_FIELDS, 'צפי']) {
+      const slot = ownedValue(row, field, field === 'צפי' ? 'savage-econ-forecast' : AUTOMATION);
+      const en = field + '_en';
+      if (!slot || !missing(row[en])) continue;
+      const value = englishDisplayValue(row[field]);
+      if (!value) continue;
+      row[en] = value;
+      if (field === 'צפי') row['אוטומציה'][en] = { by: slot.by, last: value };
+      else setAuto(row, en, slot, value, when, 'fill');
+      stats.filled++;
+      stats.changes.push({ action: 'fill', id: row['מזהה'], field: en, to: value, reason: 'backfill-english' });
+    }
+  }
   return { rows: list, stats };
 }
 
@@ -208,7 +260,7 @@ function newRowFrom(cand, id) {
   const row = { 'מזהה': id };
   for (const [k, v] of Object.entries(cand)) {
     if (k.startsWith('_')) continue;
-    if (NEVER.has(k)) continue;
+    if (NEVER.has(k) || REVISABLE.has(k)) continue; // values go through the merge so provenance and English are recorded
     if (isEmpty(v)) continue;
     row[k] = v;
   }
