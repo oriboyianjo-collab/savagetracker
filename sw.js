@@ -1,9 +1,9 @@
 // Simple service worker: caches the app shell for offline use. Price APIs are never cached.
 // Company logos (Parqet / FMP image URLs – only a ticker in the URL) go to their own runtime cache, cache-first, capped at
 // LOGO_MAX entries (oldest dropped). It survives app updates (not tied to the shell version).
-const CACHE = 'portfolio-shell-v448';
+const CACHE = 'portfolio-shell-v449';
 const LOGO_CACHE = 'portfolio-logos-v1', LOGO_MAX = 120;
-const NEWS_ARCH_CACHE = 'savage-news-archive-v1';   // v350: closed archive pages (immutable), kept across shell updates
+const NEWS_ARCH_CACHE = 'savage-news-archive-v1', NEWS_ARCH_MAX = 96; // verified versioned pages; bounded across generations
 const AL_CACHE = 'savage-alerts-v1', AL_CFG = './__alerts/cfg';   // v187: alerts state shared with the page (prefs, ticker lists, seen keys, pending items) – on this device only
 const SHELL = ['./portfolio-currency.js?v=partial-value-1','./portfolio-fx.js','./portfolio-tax-fx.js','./mini-ema.js','./mini-ema.css','./mini-sma.js','./mini-sma.css','./chart-tools.css?v=267','./', './index.html', './logos/spdr.png', './logos/ishares.png', './manifest.json', './icon-192.png?v=33', './icon-512.png?v=33', './icon-maskable-512.png?v=33', './apple-touch-icon.png?v=33', './logo.svg?v=33', './favicon-32.png?v=33', './tax-data.json?v=33', './alerts-core.js?v=272', './badge-mono-96.png','./i18n-runtime.js','./i18n-en.js','./content-language.js',
   './sc-charts.js',
@@ -33,8 +33,24 @@ self.addEventListener('fetch', e => {
   const isShell = url.origin === self.location.origin || url.href.startsWith('https://cdn.jsdelivr.net/') || url.href.startsWith('https://cdn.sheetjs.com/');
   if (!isShell) return; // live data (prices/FX): straight to network
   if (/\/report-links-live\.json$/.test(url.pathname)) return; // v349: never cache; a future write-mode overlay must be fresh
-  if (/\/news-archive\/p\d{5}\.json$/.test(url.pathname) && url.searchParams.get('c') === '300') {   // v350: a FULL page (300 items) is closed and immutable: cache-first; the open page and index.json always come from the network
-    e.respondWith(caches.open(NEWS_ARCH_CACHE).then(c => c.match(req).then(hit => hit || fetch(req).then(res => { if (res.ok) c.put(req, res.clone()).catch(() => null); return res; }))));
+  const shardSha=req.headers.get('X-Savage-News-SHA256')||'';
+  if (/\/news-archive\/p\d{5}\.json$/.test(url.pathname) && /^[a-f0-9]{64}$/.test(shardSha) && url.searchParams.get('v')===shardSha.slice(0,12)) {
+    e.respondWith((async()=>{
+      const verified=async res=>{
+        if(!res?.ok)return false;
+        const hash=await crypto.subtle.digest('SHA-256',await res.clone().arrayBuffer());
+        return Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('')===shardSha;
+      };
+      const c=await caches.open(NEWS_ARCH_CACHE).catch(()=>null);
+      const hit=c&&await c.match(req).catch(()=>null);
+      if(hit&&await verified(hit).catch(()=>false))return hit;
+      const res=await fetch(req,{cache:'no-cache'});
+      if(c&&await verified(res).catch(()=>false)){
+        try{await c.put(req,res.clone());const keys=await c.keys();await Promise.all(keys.slice(0,Math.max(0,keys.length-NEWS_ARCH_MAX)).map(k=>c.delete(k)));}
+        catch(_){} // A cache failure never replaces the network response.
+      }
+      return res; // The app verifies independently, including without a worker.
+    })());
     return;
   }
   if (url.pathname.includes('/news-archive/')) return;

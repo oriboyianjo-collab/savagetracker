@@ -9759,38 +9759,75 @@ async function loadNews(){if(!$('newsList'))return;if(newsRequest){if(alFocus?.k
     try{recent=JSON.parse(await get('news-recent.json',8000));if(recent.version!==1||!Array.isArray(recent.items)||recent.items.length>50||!Number.isInteger(recent.total)||recent.total<recent.items.length||!/^[a-f0-9]{64}$/.test(recent.archive_sha256||''))throw new Error('Invalid recent news snapshot');}catch(_){recent=null;}
     if(seq!==newsSeq)return;
     if(recent){
-      if(newsIdx&&newsIdx.archive_sha256!==recent.archive_sha256)newsIdx=null;   // a newer generation: re-read the page list (already loaded closed pages stay valid)
+      const reuse=newsIdx?.archive_sha256===recent.archive_sha256;
+      if(!reuse){newsIdx=null;newsArchiveComplete=false;}
       newsRecentMeta=recent;newsLoadState='';newsRecentRaw=recent.items;
-      await newsApplyItems(newsMergeOlder(recent.items),{complete:newsArchiveComplete&&!!newsIdx&&newsIdx.pages.every(p=>newsPagesLoaded.has(newsPageKey(p))),tick,seq});newsSnapshotSave(recent);
+      await newsApplyItems(newsMergeOlder(recent.items),{complete:newsArchiveComplete,tick,seq});newsSnapshotSave(recent);
+      if(seq!==newsSeq)return;
+      try{
+        await newsReadIndex(seq);if(seq!==newsSeq)return;
+        newsMoreFailAt=0;newsMoreFails=0;
+        if(!reuse)await newsApplyItems(newsMergeOlder(recent.items),{complete:newsIdx.pages.every(p=>newsPagesLoaded.has(newsPageKey(p))),tick,seq});
+      }catch(_){if(seq===newsSeq){newsIdx=null;newsLoadState='offline';newsArchiveRetry();await newsApplyItems(recent.items,{tick,seq});}}
     }else{
-      try{const text=await get('news.json',60000);if(seq!==newsSeq)return;const j=JSON.parse(text),items=Array.isArray(j)?j:j?.items;if(!Array.isArray(items))throw new Error('Invalid news archive');newsLoadState='';newsRecentRaw=null;await newsApplyItems(items,{complete:true,raw:text,tick,seq});}
+      try{const text=await get('news.json',60000);if(seq!==newsSeq)return;const j=JSON.parse(text),items=Array.isArray(j)?j:j?.items;if(!Array.isArray(items))throw new Error('Invalid news archive');newsLoadState='';newsRecentMeta=null;newsRecentRaw=null;newsIdx=null;await newsApplyItems(items,{complete:true,raw:text,tick,seq});}
       catch(e){if(seq!==newsSeq)return;newsLoadState='offline';if(!newsItems.length){try{const items=newsFromMd(await get('news.md',4500));await newsApplyItems(items,{tick,seq});}catch(_){newsErr=e instanceof SyntaxError;}}newsAt=tick;newsRender();}
     }
-  })().finally(()=>{newsRequest=null;if(newsItems.length&&newsLanguage!==newsLang())loadNews();});return newsRequest;
+  })().finally(()=>{newsRequest=null;if(newsItems.length&&newsLanguage!==newsLang())loadNews();else if(seq===newsSeq&&newsRecentRaw!==null)newsRender();});return newsRequest;
 }
-// v350: paged archive. newsOlder holds raw items from loaded pages (key = original identity); recent items win on a duplicate.
+// Paged archive: cache by generation, not count. Backdated edits can change a full page.
 let newsIdx=null,newsRecentRaw=null,newsMoreBusy=false,newsMoreFailAt=0,newsMoreFails=0;const newsOlder=new Map(),newsPagesLoaded=new Set();
-const newsPageKey=p=>p.id+'#'+p.count;
-function newsMergeOlder(recent){const seen=new Set(recent.map(o=>ContentLanguage.originalIdentity('news',o))),out=recent.slice();for(const [k,o] of newsOlder)if(!seen.has(k))out.push(o);return out;}
-async function newsGetJSON(f,timeout=20000){const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),timeout);try{const r=await fetch(f,{cache:'no-cache',signal:ctrl.signal});if(r.status===404)return null;if(!r.ok)throw new Error(r.status);return await r.json();}finally{clearTimeout(timer);}}
+const newsShaOK=sha=>typeof sha==='string'&&/^[a-f0-9]{64}$/.test(sha);
+const newsPageKey=p=>p.id+'#'+p.sha256;
+function newsMergeOlder(recent){
+  const seen=new Set(recent.map(o=>ContentLanguage.originalIdentity('news',o))),out=recent.slice();
+  for(const p of newsIdx?.pages||[])for(const o of newsOlder.get(newsPageKey(p))||[]){
+    const k=ContentLanguage.originalIdentity('news',o);if(!seen.has(k)){seen.add(k);out.push(o);}
+  }
+  return out;
+}
+async function newsGetJSON(f,expectedSha=''){
+  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),20000);
+  try{
+    const headers=expectedSha?{'X-Savage-News-SHA256':expectedSha}:{};
+    const r=await fetch(f,{cache:'no-cache',headers,signal:ctrl.signal});if(!r.ok)throw new Error(r.status);
+    if(!expectedSha)return await r.json();
+    const bytes=await r.arrayBuffer(),hash=await crypto.subtle.digest('SHA-256',bytes);
+    if(Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('')!==expectedSha)throw new Error('stale archive page');
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }finally{clearTimeout(timer);}
+}
+async function newsReadIndex(seq){
+  const j=await newsGetJSON('news-archive/index.json');
+  if(seq!==newsSeq)return;
+  if(!j||j.version!==1||!newsShaOK(j.archive_sha256)||j.archive_sha256!==newsRecentMeta?.archive_sha256||!Array.isArray(j.pages)||j.total!==newsRecentMeta.total||!j.pages.every(p=>p&&/^p\d{5}$/.test(p.id)&&p.file==='news-archive/'+p.id+'.json'&&Number.isInteger(p.count)&&p.count>0&&p.count<=300&&newsShaOK(p.sha256))||j.pages.reduce((n,p)=>n+p.count,0)!==j.total||new Set(j.pages.map(p=>p.id)).size!==j.pages.length)throw new Error('stale or invalid archive index');
+  const keys=new Set(j.pages.map(newsPageKey));
+  for(const k of newsPagesLoaded)if(!keys.has(k)){newsPagesLoaded.delete(k);newsOlder.delete(k);}
+  newsIdx=j;
+}
+function newsArchiveRetry(){
+  newsMoreFailAt=Date.now();if(++newsMoreFails<6)setTimeout(newsLoadMore,30000);
+}
 async function newsLoadMore(){
-  if(newsMoreBusy||newsArchiveComplete||newsRecentRaw==null||Date.now()-newsMoreFailAt<30000)return;
+  if(newsRequest||newsMoreBusy||newsArchiveComplete||newsRecentRaw==null||Date.now()-newsMoreFailAt<30000)return;
   newsMoreBusy=true;const seq=newsSeq;let more=false;
   try{
-    if(!newsIdx){const j=await newsGetJSON('news-archive/index.json');if(!j||j.version!==1||!Array.isArray(j.pages)||!/^[a-f0-9]{64}$/.test(j.archive_sha256||''))throw new Error('index');newsIdx=j;}   // v399: an unreachable/invalid index is retried like a page failure - never silently treated as "nothing older"
-    const todo=newsIdx.pages.filter(p=>!newsPagesLoaded.has(newsPageKey(p))).slice(0,2);
+    if(!newsIdx)await newsReadIndex(seq);
+    if(seq!==newsSeq)return;
+    const idx=newsIdx;
+    const todo=idx.pages.filter(p=>!newsPagesLoaded.has(newsPageKey(p))).slice(0,2);
     if(todo.length){newsLoadState='older';{const c=$('newsCnt');if(c&&!($('newsQ').value||'').trim()){c.hidden=false;c.textContent=newsStateText();}}
-      const res=await Promise.all(todo.map(async p=>{const f=await newsGetJSON(p.file+'?c='+p.count);if(!f||!Array.isArray(f.items))throw new Error('page '+p.id);return {p,f};}));
-      if(seq!==newsSeq)return;
-      for(const {p,f} of res){for(const o of f.items){if(o&&typeof o==='object')newsOlder.set(ContentLanguage.originalIdentity('news',o),o);}newsPagesLoaded.add(newsPageKey(p));}}
-    more=newsIdx.pages.some(p=>!newsPagesLoaded.has(newsPageKey(p)));
+      const res=await Promise.all(todo.map(async p=>{const f=await newsGetJSON(p.file+'?v='+p.sha256.slice(0,12),p.sha256);if(f.version!==1||f.page!==Number(p.id.slice(1))||f.count!==p.count||!Array.isArray(f.items)||f.items.length!==p.count)throw new Error('page '+p.id);return {p,f};}));
+      if(seq!==newsSeq||idx!==newsIdx)return;
+      for(const {p,f} of res){const k=newsPageKey(p);newsOlder.set(k,f.items.filter(o=>o&&typeof o==='object'));newsPagesLoaded.add(k);}}
+    more=idx.pages.some(p=>!newsPagesLoaded.has(newsPageKey(p)));
     newsLoadState='';const keep=newsPage?newsPage.at:0;
     await newsApplyItems(newsMergeOlder(newsRecentRaw),{complete:!more,tick:newsAt,seq});
+    if(seq!==newsSeq)return;
     newsMoreFails=0;
     if(newsPage&&keep>newsPage.at&&keep<=newsPage.items.length)newsAppendBatch(keep-newsPage.at);   // keep the list exactly as far down as the reader was
-  }catch(e){newsMoreFails++;newsMoreFailAt=Date.now();newsLoadState='offline';{const c=$('newsCnt');if(c){c.hidden=false;c.textContent=newsStateText();}}
-    if(newsMoreFails<6)setTimeout(newsLoadMore,30000);}   // v399: one failed round no longer freezes the archive - auto-retry after the cooldown (bounded); a user action re-triggers sooner
-  finally{newsMoreBusy=false;if(!newsArchiveComplete&&Date.now()-newsMoreFailAt>=30000&&(!newsPage||(newsPage.items.length<20&&((($('newsQ').value||'').trim())||newsCat!=='all'))))setTimeout(newsLoadMore,0);}   // a filtered view with few hits keeps reading older pages; v399: the continuation follows the CURRENT view (seq is re-read at entry), so a language switch or refresh mid-fetch no longer stalls paging
+  }catch(e){if(seq===newsSeq){newsArchiveRetry();newsLoadState='offline';{const c=$('newsCnt');if(c){c.hidden=false;c.textContent=newsStateText();}}}}
+  finally{newsMoreBusy=false;if(!newsRequest&&!newsArchiveComplete&&Date.now()-newsMoreFailAt>=30000&&(!newsPage||(newsPage.items.length<20&&((($('newsQ').value||'').trim())||newsCat!=='all'))))setTimeout(newsLoadMore,0);}   // continue only while the CURRENT search/filter has fewer than 20 hits
 }
 // v56: search – live filter over title/text/company/date (case-insensitive), every match wrapped in <mark>; text is escaped piece by piece
 let newsItems = [], newsErr = false;

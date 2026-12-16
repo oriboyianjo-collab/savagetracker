@@ -16,7 +16,7 @@ assert.deepEqual(idx.pages.map(p=>p.id),['p00003','p00002','p00001']);
 assert.deepEqual(idx.pages.map(p=>p.open),[true,false,false]);
 assert.equal(idx.pages.reduce((a,p)=>a+p.count,0),701);
 const seen=new Set();let prev=null;
-for(const p of idx.pages){const f=JSON.parse(fs.readFileSync(path.join(dir,p.file)));assert.equal(f.items.length,p.count);f.items.forEach(o=>{assert.ok(!seen.has(o['מזהה']));seen.add(o['מזהה']);});}
+for(const p of idx.pages){const bytes=fs.readFileSync(path.join(dir,p.file));assert.equal(p.sha256,crypto.createHash('sha256').update(bytes).digest('hex'));const f=JSON.parse(bytes);assert.equal(f.items.length,p.count);f.items.forEach(o=>{assert.ok(!seen.has(o['מזהה']));seen.add(o['מזהה']);});}
 assert.equal(seen.size,701);
 const p3=JSON.parse(fs.readFileSync(path.join(dir,'news-archive','p00003.json')));
 assert.deepEqual(rec.items.map(o=>o['מזהה']),p3.items.slice(0,50).map(o=>o['מזהה']));
