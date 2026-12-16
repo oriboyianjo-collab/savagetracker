@@ -28,6 +28,7 @@ function createChart(el,o){
   let PWv=54;const PW=()=>opt.priceVisible?PWv:0,AH=22;
   // CHANGE T: opt in with a 'vol' histogram. Charts without it keep the original drawing path.
   let volumeBand=null;
+  let axisMarkers=[];   /* CHANGE V: E/D axis markers; an empty list keeps the exact CHANGE T path */
   const bandOn=()=>volumeBand&&volumeBand.data.length&&volumeBand.margins;
   const priceHeight=h=>bandOn()?h*volumeBand.margins.top:h;
   const marginsFor=s=>bandOn()&&s.scaleId==='right'?{top:(s.margins?.top??.1),bottom:volumeBand.o.volumePane.priceBottom}:s.margins||{top:.1,bottom:.08};
@@ -62,8 +63,10 @@ function createChart(el,o){
   }
   function scaleOf(s){ // autoscale: price scale shared by non-overlay series
     if(s===volumeBand&&bandOn()){
-      const hi=visibleBandBars(s).reduce((max,k)=>Math.max(max,s.data[k].value||0),0);
-      return {lo:0,hi:hi||1,volumeMax:hi};
+      const bars=visibleBandBars(s),barMax=bars.reduce((max,k)=>Math.max(max,s.data[k].value||0),0);
+      let hi=barMax;
+      if(s.o.volumePane&&s.o.volumePane.maLine)hi=bars.reduce((max,k)=>{const m=s.data[k].ma;return Number.isFinite(m)&&m>max?m:max;},hi);   /* CHANGE V: the volume MA line is never clipped */
+      return {lo:0,hi:hi||1,volumeMax:barMax};
     }
     let group=series.filter(x=>x.scaleId===s.scaleId);let lo=Infinity,hi=-Infinity;
     if(s.scaleId==='right'){const price=group.filter(x=>!isMaOverlay(x));if(price.length&&price.length<group.length)group=price;}   /* CHANGE I: EMA/SMA overlay lines never widen the main right price scale; they are clipped at the plot edge */
@@ -73,9 +76,9 @@ function createChart(el,o){
     group.forEach(x=>{const f=x.o&&x.o.autoscaleInfoProvider;if(typeof f==='function'){try{const base=()=>({priceRange:{minValue:lo,maxValue:hi}});const info=f(base);if(info&&info.priceRange&&Number.isFinite(info.priceRange.minValue)&&Number.isFinite(info.priceRange.maxValue)){lo=info.priceRange.minValue;hi=info.priceRange.maxValue;}}catch(e){}}});
     if(hi===lo)hi=lo+1;
     // Reserve room for existing below-bar arrows and their text inside the price pane.
-    if(bandOn()&&s.scaleId==='right'){
+    if((bandOn()||axisMarkers.length)&&s.scaleId==='right'){
       const h=plotH(),m=marginsFor(s),bottom=h*(1-m.bottom),span=bottom-h*m.top;
-      const lowLimit=priceHeight(h)-28;
+      const lowLimit=priceHeight(h)-(axisMarkers.length?48:28);   /* CHANGE V: a non-empty axis-marker list reserves a dedicated 20px strip at the bottom of the price pane */
       if(span>0&&lowLimit<bottom&&lowLimit>h*m.top){
         const f=(bottom-lowLimit)/span;let low=Infinity;
         group.forEach(x=>{if(!x.markers?.length)return;
@@ -86,13 +89,22 @@ function createChart(el,o){
           });
         });
         if(Number.isFinite(low))lo=Math.min(lo,(low-f*hi)/(1-f));
+        if(axisMarkers.length){
+          const floor=priceHeight(h)-20, frac=(bottom-floor)/span;
+          if(frac>0&&frac<1){
+            const rawLow=group.reduce((min,x)=>vis(x).reduce((v,k)=>{
+              const d=x.data[k];return hasV(x.kind,d)?Math.min(v,d.low??d.value):v;
+            },min),Infinity);
+            if(Number.isFinite(rawLow))lo=Math.min(lo,(rawLow-frac*hi)/(1-frac));
+          }
+        }
       }
     }
     const ex=scaleExt[s.scaleId];if(ex){if(ex.hi>hi)hi=ex.hi;if(ex.lo<lo)lo=ex.lo;}   /* v391: main-scale extension so the axis has a label at/above the data max and at/below the data min */
     return {lo,hi};}
   let scaleExt={};
   const x_hist=s=>s.kind==='hist';
-  const isMaOverlay=x=>x.kind==='line'&&!!(x.api&&/^(EMA|SMA) \d+$/.test(String(x.api.__ctName||'')));   /* CHANGE I: MiniEMA/MiniSMA tag their overlay series with __ctName 'EMA <n>' / 'SMA <n>' */
+  const isMaOverlay=x=>x.kind==='line'&&!!(x.api&&/^((EMA|SMA) \d+|CMP SPY)$/.test(String(x.api.__ctName||'')));   /* CHANGE I+V: MiniEMA/MiniSMA overlay series and the S&P compare line never widen the main right price scale; they are clipped at the plot edge */
   function yOf(s,v){const sc=s._sc||(s._sc=scaleOf(s));const h=plotH();const m=marginsFor(s);const top=h*m.top,bot=h*(1-m.bottom);return bot-(v-sc.lo)/(sc.hi-sc.lo)*(bot-top);}
   function pOfY(s,y){const sc=s._sc||(s._sc=scaleOf(s));const h=plotH();const m=marginsFor(s);const top=h*m.top,bot=h*(1-m.bottom);return sc.lo+(bot-y)/(bot-top)*(sc.hi-sc.lo);}
   const seriesColor=s=>s.o.color||s.o.lineColor||(s.kind==='candle'||s.kind==='bar'?(s.o.upColor||SC_COLORS.up):'#94a3b8');
@@ -207,7 +219,13 @@ function createChart(el,o){
     series.forEach(s=>{if(!bandOn()||s!==volumeBand)drawSeries(s);});
     ctx.restore();
     if(bandOn()){
-      ctx.save();ctx.beginPath();ctx.rect(0,pricePh,pw,ph-pricePh);ctx.clip();drawSeries(volumeBand);ctx.restore();
+      ctx.save();ctx.beginPath();ctx.rect(0,pricePh,pw,ph-pricePh);ctx.clip();drawSeries(volumeBand);
+      const ml=volumeBand.o.volumePane&&volumeBand.o.volumePane.maLine;
+      if(ml){   /* CHANGE V: volume MA polyline over the bars, broken at nulls */
+        ctx.strokeStyle=ml.color||'#e2e8f0';ctx.lineWidth=ml.width||1;ctx.lineJoin='round';ctx.beginPath();let started=false;
+        visibleBandBars(volumeBand).forEach(k=>{const m=volumeBand.data[k].ma;if(!Number.isFinite(m)){started=false;return;}const x=xOf(volumeBand.idx[k]),y=Math.max(pricePh+ctx.lineWidth/2,Math.min(ph-ctx.lineWidth/2,yOf(volumeBand,m)));if(started)ctx.lineTo(x,y);else{ctx.moveTo(x,y);started=true;}});
+        ctx.stroke();}
+      ctx.restore();
       const lineY=Math.round(pricePh)+.5;ctx.strokeStyle=opt.grid;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,lineY);ctx.lineTo(W,lineY);ctx.stroke();
       const max=volumeBand._sc?.volumeMax;
       if(opt.priceVisible&&volumeBand.o.volumePane.showMax&&max>0){ctx.fillStyle=opt.text;ctx.textBaseline='middle';tx(volumeBand.o.volumePane.formatMax(max),W-8,pricePh+9,'right');}
@@ -217,6 +235,19 @@ function createChart(el,o){
       if(l.o.axisLabelVisible!==false&&opt.priceVisible){const yc=Math.min(Math.max(y0,8),pricePh-8);const num=fmtFor(s)(l.o.price),title=l.o.title?String(l.o.title):'',nw=tw(num),lw=title?tw(title)+8:0,bw2=Math.max(PW()-1,nw+lw+12);ctx.fillStyle=l.o.color||'#8b93a1';ctx.fillRect(W-bw2-1,yc-8,bw2,16);ctx.fillStyle='#fff';tx(num,W-6,yc,'right');if(title)tx(title,W-6-nw-8,yc,'right');}}));
     // last-value labels (lwc default: on for series on the right scale)
     if(opt.priceVisible)series.forEach(s=>{if(s.scaleId!=='right'||s.o.lastValueVisible===false)return;const v=lastVal(s);if(v==null)return;let y=yOf(s,v);if(y<8)y=8;if(y>pricePh-8)y=pricePh-8;const t=fmtFor(s)(v),nw=tw(t)+12,bw2=Math.max(PW()-1,nw);ctx.fillStyle=seriesColor(s);ctx.fillRect(W-bw2-1,y-8,bw2,16);ctx.fillStyle='#fff';tx(t,W-6,y,'right');});
+    if(axisMarkers.length){   /* CHANGE V: E/D markers, one 14x14 rounded chip per event, centred in the reserved strip; +16px per extra event on the same bar */
+      ctx.save();ctx.beginPath();ctx.rect(0,0,pw,pricePh);ctx.clip();
+      const groups=new Map();
+      axisMarkers.forEach(m=>{const i=times.indexOf(T(m.time));if(i<0||xOf(i)<0||xOf(i)>pw)return;let g=groups.get(i);if(!g)groups.set(i,g=[]);g.push(m);});
+      ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 9px '+opt.font;
+      groups.forEach((g,i)=>{
+        // Keep the whole pair readable at the chart edge without changing its 16px spacing.
+        const start=Math.max(7,Math.min(xOf(i),pw-7-(g.length-1)*16));
+        g.forEach((m,k)=>{const x=start+k*16,y=pricePh-10;
+        ctx.fillStyle=m.color||'#8b93a1';ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x-7,y-7,14,14,3);else ctx.rect(x-7,y-7,14,14);ctx.fill();
+        ctx.fillStyle='#fff';ctx.fillText(String(m.text||''),x,y);});});
+      ctx.restore();ctx.font=opt.fs+'px '+opt.font;
+    }
     // crosshair
     if(cross&&main){const x=Math.round(xOf(Math.round(iOfX(cross.x))))+.5,y=cross.y,inPrice=!bandOn()||y<=pricePh;ctx.strokeStyle=xhair();ctx.setLineDash([3,3]);ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,ph);if(inPrice){ctx.moveTo(0,y);ctx.lineTo(pw,y);}ctx.stroke();ctx.setLineDash([]);
       if(opt.priceVisible&&y<=ph&&inPrice){const t=fmtFor(cross.s||main)(pOfY(cross.s||main,y)),tagY=bandOn()?Math.min(y,pricePh-9):y;ctx.fillStyle=lblBg();ctx.fillRect(pw+1,tagY-9,PW()-1,18);ctx.fillStyle=lblTx();ctx.textAlign='center';ctx.fillText(t,pw+PW()/2,tagY);}
@@ -269,6 +300,7 @@ function createChart(el,o){
   const api={
     addCandlestickSeries:mk('candle'),addLineSeries:mk('line'),addAreaSeries:mk('area'),addHistogramSeries:mk('hist'),addBarSeries:mk('bar'),
     removeSeries(sa){const i=series.findIndex(x=>x.api===sa);if(i<0)return;if(series[i]===volumeBand)volumeBand=null;series.splice(i,1);rebuild();},
+    setAxisMarkers(list){axisMarkers=Array.isArray(list)?list.slice():[];sched();},   /* CHANGE V: [{time,text,color,tip}]; tip is kept for the caller's tooltip, the engine only draws */
     applyOptions(p){if(!p)return;
       if(p.layout){if(p.layout.background&&p.layout.background.color)opt.bg=p.layout.background.color;if(p.layout.textColor)opt.text=p.layout.textColor;if(p.layout.fontSize)opt.fs=p.layout.fontSize;if(p.layout.fontFamily)opt.font=p.layout.fontFamily;}
       if(p.grid){if(p.grid.horzLines){if(p.grid.horzLines.color)opt.grid=p.grid.horzLines.color;if(p.grid.horzLines.visible!==undefined)opt.gridH=p.grid.horzLines.visible!==false;}if(p.grid.vertLines){if(p.grid.vertLines.color)opt.gridVc=p.grid.vertLines.color;if(p.grid.vertLines.visible!==undefined)opt.gridV=p.grid.vertLines.visible!==false;}}
