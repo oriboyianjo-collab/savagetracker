@@ -1560,24 +1560,27 @@ nav.bottom > .in > button .nl{font-size:.7rem;line-height:1.1;white-space:nowrap
 #mx-scrim{position:fixed;inset:0;z-index:29;background:rgba(0,0,0,.35);touch-action:none}
 #mx-popover{
   position:absolute;z-index:1;inset-inline-end:max(8px,calc((100% - 820px)/2 + 8px));inset-block-end:calc(100% + 32px);
-  box-sizing:border-box;inline-size:240px;max-inline-size:calc(100vw - 16px);
-  max-block-size:60vh;overflow:hidden;border:1px solid var(--border);border-radius:18px;
-  background:color-mix(in srgb,var(--card) 97%,transparent);backdrop-filter:blur(12px);
-  color:var(--text);box-shadow:0 10px 30px rgba(0,0,0,.45);animation:mx-enter 160ms ease-out both;
+  box-sizing:border-box;inline-size:max-content;min-inline-size:168px;max-inline-size:calc(100vw - 16px);
+  max-block-size:60vh;
+  color:var(--text);animation:mx-enter 160ms ease-out both;
 }
 @keyframes mx-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){#mx-popover{animation:none}}
-#mx-scroll{max-block-size:calc(60vh - 2px);overflow-y:auto;overscroll-behavior:contain}
+#mx-scroll{display:flex;flex-direction:column;gap:5px;padding:2px;max-block-size:calc(60vh - 2px);overflow-y:auto;overscroll-behavior:contain}
 nav.bottom #mx-popover .mx-item{
-  appearance:none;box-sizing:border-box;padding:0 14px;font:inherit;color:inherit;
-  inline-size:100%;block-size:52px;flex-direction:row;justify-content:flex-start;gap:12px;text-align:start;
+  appearance:none;box-sizing:border-box;font:inherit;color:inherit;
+  flex-direction:row;justify-content:flex-start;text-align:start;
+  flex:none;
+  block-size:38px;padding:0 14px 0 10px;gap:9px;inline-size:100%;
+  border:1px solid var(--border);border-radius:999px;
+  background:color-mix(in srgb,var(--card) 97%,transparent);backdrop-filter:blur(12px);
+  box-shadow:0 4px 14px rgba(0,0,0,.35);
 }
-nav.bottom #mx-popover .mx-item+.mx-item{border-block-start:1px solid var(--border)}
 nav.bottom #mx-popover .mx-item[aria-current="page"]{color:var(--primary-d);background:color-mix(in srgb,var(--primary) 12%,transparent)}
 nav.bottom #mx-popover .mx-item:active{background:color-mix(in srgb,var(--text) 9%,transparent)}
-.mx-icon{display:grid;place-items:center;flex:none;inline-size:1em;block-size:1em;font-size:28px;line-height:1}
+.mx-icon{display:grid;place-items:center;flex:none;inline-size:1em;block-size:1em;font-size:20px;line-height:1}
 .mx-icon svg{display:block;inline-size:100%;block-size:100%}
-.mx-name{flex:1;min-inline-size:0;text-align:start;font-size:15px;font-weight:600;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mx-name{flex:1;min-inline-size:0;text-align:start;font-size:13px;font-weight:600;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #mkSub{position:sticky;top:var(--markets-header-h,50px);z-index:19;padding-block-start:8px;background:var(--bg)}
 #ovBack{margin-inline-start:auto;white-space:nowrap}
 html[dir=ltr] .ib-bg.ov-info .ib-card{direction:ltr;text-align:left}
