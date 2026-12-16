@@ -1406,7 +1406,13 @@ body:has(#sheet.open[data-approved-size]) nav.bottom,body:has(.ib-bg.open.approv
 #sheet[data-approved-size]{top:var(--approved-modal-top);bottom:calc(var(--nav-h) + var(--safe-b) + 1px);max-height:none;height:auto;scrollbar-width:none}
 body:has(#sheet.open[data-approved-size]) #sheetBg, .ib-bg.approved-fee-info{background:transparent}
 .ib-bg.approved-fee-info .ib-card{top:var(--approved-modal-top)!important;bottom:calc(var(--nav-h) + var(--safe-b) + 1px)!important;left:0!important;right:0!important;width:100%!important;max-width:820px!important;max-height:none!important;height:auto!important;border-radius:20px 20px 0 0!important;margin:auto!important}
-.pn-mode-wrap{max-width:55%;width:170px;display:block;position:relative;flex:none}.pn-mode-wrap #pnMode{margin:0;flex-direction:row;justify-content:space-between;min-height:44px}.pn-mode-wrap #pnModeMenu{top:100%;inset-inline-end:auto;left:0;right:auto;width:190px;min-width:190px;max-width:calc(100vw - 32px);margin-top:6px}html[dir=ltr] .pn-mode-wrap #pnModeMenu{left:auto;right:0}</style>
+.pn-mode-wrap{max-width:55%;width:170px;display:block;position:relative;flex:none}.pn-mode-wrap #pnMode{margin:0;flex-direction:row;justify-content:space-between;min-height:44px}.pn-mode-wrap #pnModeMenu{top:100%;inset-inline-end:auto;left:0;right:auto;width:190px;min-width:190px;max-width:calc(100vw - 32px);margin-top:6px}html[dir=ltr] .pn-mode-wrap #pnModeMenu{left:auto;right:0}
+/* CHANGE W: positions header - name cell spans both header rows so "Security"/"נייר" sits on the same baseline as the other column titles */
+.card:has(#posList>.pcard.pc)>.pos-cols.pgrid>.pc-n{
+  grid-row:1 / span 2;
+  align-self:end;
+  line-height:1.2;
+}</style>
 <style id="cal-official-link">a.clink{display:inline-flex;align-items:center;gap:2px;margin-inline-start:4px;vertical-align:middle;padding:1px 6px;border-radius:999px;border:1px solid var(--border);background:rgba(59,130,246,.14);color:var(--primary-d);font-size:.62rem;font-weight:700;line-height:1.4;text-decoration:none;white-space:nowrap}
 html:not(.dark) a.clink{background:rgba(37,99,235,.10);color:var(--primary)}/* CHANGE T: first Analysis tools row; uses the app's existing card, border and selected-blue tokens. */
 .ct-volume-switch{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin:0 0 8px;padding:2px 9px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);font-size:14px;direction:ltr}
