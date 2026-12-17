@@ -77,9 +77,10 @@ h2 small{font-weight:500;color:var(--muted);font-size:.78rem}
 .pos-table td{padding:8px 8px;height:64px}
 .pos-table th{padding:0}
 .pos-table th button,.pos-table th .pt-heading{display:block;width:100%;border:0;background:none;color:inherit;font:inherit;text-align:inherit;white-space:nowrap}
-.pos-table th button{cursor:pointer;position:relative}
-.pos-table .pt-sort-arrow{position:absolute;inset-inline-end:1px;font-size:.50rem}
-.pos-table .pt-num .pt-sort-arrow{inset-inline-start:0;inset-inline-end:auto}
+.pos-table th button{cursor:pointer}
+.pos-table .pt-sort-label{display:inline-flex;align-items:center;gap:3px}
+.pos-table .pt-sort-arrow{width:1em;text-align:center;font-size:.50rem;visibility:hidden}
+.pos-table th[aria-sort] .pt-sort-arrow{visibility:visible}
 .pos-table thead{position:relative;z-index:2;background:var(--card);transform:translateY(var(--pos-table-head-y,0px));color:var(--muted);font-size:.66rem;font-weight:600}
 .pos-table thead :is(button,.pt-heading){min-height:32px;padding:4px 8px;align-content:center}
 .pos-table thead th[aria-sort]{color:var(--primary-d)}
@@ -1930,6 +1931,7 @@ body.overlay-logo-safe .ct-work.ct-rotated{width:var(--ov-height)!important;heig
 .pos-table .pt-dayPct .pc-d b:first-child{min-width:var(--pt-pill);width:max-content;max-width:none;border-radius:6px;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
 .pos-table .pt-dayPct .pc-d b+b{align-self:flex-end}
 .pos-table .pt-dayPct .pc-d [data-f="he"]{width:max-content;min-width:var(--pt-pill);max-width:none;display:flex;align-items:center;justify-content:center;white-space:nowrap;line-height:1.3;font-size:.80rem;font-weight:600;font-variant-numeric:tabular-nums;text-align:center}
+.pos-table .pt-dayPct .pc-d [data-f]:empty{visibility:hidden}
 .pos-table .pt-dayPct .pc-d [data-f="he"]:empty{display:none}
 .pos-table .pt-dayPct .pc-d [data-f="hp"]{width:max-content;min-width:var(--pt-pill);max-width:none;direction:ltr;text-align:center;white-space:nowrap;line-height:1.2;margin:0;padding-inline:1px;overflow:visible;font-size:.748rem;font-weight:700;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
 @media(max-width:370px){.pos-table .pt-dayPct [data-f="he"]:is(.is-pre,.is-after,.is-night){letter-spacing:-.2px}}
@@ -5060,15 +5062,16 @@ function posTableRow(p, keys){
     const kind=POS_TABLE_COLS[k][2];
     if(kind==='cap'){
       const cap=detCapValue(it,detailQuote,it.cur);
-      return {v:cap.value>0?convertCur(cap.value,cap.cur,dispCur()):null,text:cap.text};
+      const text=ptText(cap.text)??'';
+      return {v:text&&cap.value>0?convertCur(cap.value,cap.cur,dispCur()):null,text};
     }
     if(kind==='date'){
-      if(k==='earn'&&ptFund(it))return {v:null,text:'—'};
-      const text=k==='earn'?detNextEarnings(it,detailQuote):detFmtDate(X.exd);
-      return {v:ptDate(text),text};
+      const text=k==='earn'?(ptFund(it)?'':detNextEarnings(it,detailQuote)):detFmtDate(X.exd);
+      const v=text?ptDate(text):null;
+      return {v,text:v==null?'':text};
     }
     const raw=kind==='text'?ptText(vals[k]):ptNum(vals[k]);
-    if(raw==null||(kind==='big'&&raw<=0))return {v:null,text:DET_DASH};
+    if(raw==null||(kind==='big'&&raw<=0))return {v:null,text:''};
     let v=raw, text=raw, color='';
     switch(kind){
       case 'weight': text=fmtW(raw); break;
@@ -5126,7 +5129,8 @@ function renderPosTable(S){
   }
   if(usEarn&&!emData&&!posTableMetricsLoad){
     posTableMetricsLoad=true;
-    etfMetrics().then(()=>{if(emData&&posTablePrefs.cols.includes('earn'))repaint();});
+    etfMetrics().then(()=>{posTableMetricsLoad=false;if(emData&&posTablePrefs.cols.includes('earn'))repaint();})
+      .catch(()=>{posTableMetricsLoad=false;});
   }
   if(earn&&!posTableEarnLoad){
     // Held quotes and the market cache may lack EventData. Use the same batched quote loader as the stock card.
@@ -5150,9 +5154,9 @@ function renderPosTable(S){
   if(wrap.dataset.config!==ctrl){
     const focused=document.activeElement?.dataset?.ptSort;
     head.innerHTML=`<tr>${keys.map(k=>{
-      const on=sort.key===k, arrow=sort.dir==='desc'?'▼':'▲';
+      const on=sort.key===k, arrow=on&&sort.dir==='asc'?'▲':'▼';
       const title=k==='pct'?` title="${esc(ptCol(k))}"`:'', label=esc(ptHead(k));
-      return `<th scope="col" class="${ptClass(k)}"${title}${on?` aria-sort="${sort.dir==='desc'?'descending':'ascending'}"`:''}>${k==='spark'?`<span class="pt-heading">${label}</span>`:`<button type="button" data-pt-sort="${k}">${label}${on?`<span class="pt-sort-arrow" aria-hidden="true">${arrow}</span>`:''}</button>`}</th>`;
+      return `<th scope="col" class="${ptClass(k)}"${title}${on?` aria-sort="${sort.dir==='desc'?'descending':'ascending'}"`:''}>${k==='spark'?`<span class="pt-heading">${label}</span>`:`<button type="button" data-pt-sort="${k}"><span class="pt-sort-label"><span>${label}</span><span class="pt-sort-arrow" aria-hidden="true">${arrow}</span></span></button>`}</th>`;
     }).join('')}</tr>`;
     if(focused) head.querySelector(`[data-pt-sort="${focused}"]`)?.focus({preventScroll:true});
     wrap.dataset.config=ctrl;
@@ -5179,7 +5183,8 @@ function patchPosTableRows(S,table,redraw=false){
     if(!tr){tr=document.createElement('tr');tr.dataset.ptSym=r.sym;}
     else existing.delete(r.sym);
     const p=r.p, F=cols.includes('dayPct')?cardFields(p):null;
-    const f=(k,tag='b')=>`<${tag} data-f="${k}" class="${F[k][1]}">${F[k][0]}</${tag}>`;
+    const dayField=k=>ptText(F[k][0])??'';
+    const f=(k,tag='b')=>`<${tag} data-f="${k}" class="${F[k][1]}">${dayField(k)}</${tag}>`;
     if(!tr.firstElementChild||tr.dataset.name!==r.name){
       const focused=tr.contains(document.activeElement);
       const sym=document.createElement('th');sym.scope='row';sym.className='pt-symbol';
@@ -5213,7 +5218,7 @@ function patchPosTableRows(S,table,redraw=false){
         if(showU&&!u)d.firstElementChild.insertAdjacentHTML('afterend',f('hu'));
         else if(!showU&&u)u.remove();
         d.classList.toggle('two',showU);
-        for(const el of d.children){const [text,cls]=F[el.dataset.f];if(el.textContent!==text)el.textContent=text;if(el.className!==cls)el.className=cls;}
+        for(const el of d.children){const k=el.dataset.f, text=dayField(k), style=F[k][1];if(el.textContent!==text)el.textContent=text;if(el.className!==style)el.className=style;}
       }else if(k==='spark'){
         if(redraw){const el=td.firstElementChild,h=sparkCell(p);if(el.dataset.h!==h){morph(el,h);el.dataset.h=h;}}
       }else {
