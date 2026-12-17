@@ -76,6 +76,7 @@ h2 small{font-weight:500;color:var(--muted);font-size:.78rem}
 .pos-table th,.pos-table td{white-space:nowrap;border-bottom:1px solid var(--border);text-align:start}
 .pos-table td{padding:8px 8px;height:64px}
 .pos-table th{padding:0}
+.pos-table thead th{font-size:.66rem}
 .pos-table th button,.pos-table th .pt-heading{display:block;width:100%;border:0;background:none;color:inherit;font:inherit;text-align:inherit;white-space:nowrap}
 .pos-table th button{cursor:pointer}
 .pos-table .pt-sort-label{position:relative;display:inline-block}
@@ -89,7 +90,8 @@ h2 small{font-weight:500;color:var(--muted);font-size:.78rem}
 .pos-table .pt-num{text-align:end;font-variant-numeric:tabular-nums}
 .pos-table td.pt-pct{font-size:.684rem;font-weight:600;color:var(--fg-334155)}
 .pos-table :is(.pt-dayPct,.pt-spark){text-align:center}
-.pos-table tr[data-pt-sym]{cursor:pointer;font-size:.748rem;font-weight:700}
+.pos-table thead tr,.pos-table tr[data-pt-sym]{font-size:.748rem;font-weight:700}
+.pos-table tr[data-pt-sym]{cursor:pointer}
 .pos-table tr.pt-detail>td{padding:0;border-top:0;background:transparent;text-align:start;white-space:normal}
 .pt-detail-in{position:sticky;inset-inline-start:0;width:var(--pt-view-w,100vw);box-sizing:border-box;padding:0 8px 8px}
 .pt-detail-in .pcard{margin:0}
