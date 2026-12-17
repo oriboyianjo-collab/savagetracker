@@ -108,7 +108,7 @@ function mkRender(nowIso,data,opt={}){
   const fsrc=[cut('function addDays(ds, n){','}'),cut('function zoned(tz, now){','min:(+p.hour%24)*60 + +p.minute};\n}'),cut('const US_HOLIDAYS',"']);"),cut('const US_EARLY',"']);"),cut('const CME_IDX_FULL','15*60e3; }'),cut("const FUT = [{k:'spx'",';'),
    cut('function usSession(now){',"'post' : 'closed';\n}"),cut('function futSessKind(now){','return \'\'; }'),cut('function idxCashOk(x){','}'),cut('function idxQ(x, now){','return null; }'),cut('function futLine(k, now){',"</div>`; }"),miniSrc,fxSrc,cut('function idxCashSpark(','; }'),rsrc].join('\n');
   const sb={Date:FD,Intl,console,idxData:data,tzFmt:{},idxDrag:null,idxEditing:false, addDays:sandbox.addDays,
-   cnbcSymbol:s=>s,marketOf:()=> 'us',portSparkSessions:(bs,d)=>new Map([[d,bs.filter(b=>b.tradeTimeinMills>=fixed-2*3600e3).map(b=>b.close)]]),
+   cnbcSymbol:s=>s,marketOf:()=> 'us',OFFH_IDX:/^\.(SPX|NDX|DJI|RUT|IXIC)$/,fpUsLocked:s=>!/^[@.]|=/.test(s),fpRegPrev:()=>null,barSlot:fn=>fn(),portSparkSessions:(bs,d)=>new Map([[d,bs.filter(b=>b.tradeTimeinMills>=fixed-2*3600e3).map(b=>b.close)]]),
    fetchJSON:opt.fetchJSON,idxSave(){}, portPastSeries:()=>null,portPastChart:()=>'',spkHM:()=>({}),
    IDX:opt.tiles||[{k:'spx',s:'.SPX',n:'S&P 500'},{k:'ndx',s:'.NDX',n:'Nasdaq 100'}],
    $:id=>({hidden:false,addEventListener(){}}),M:el=>({set h(v){out.html=v;}}),
@@ -117,7 +117,7 @@ function mkRender(nowIso,data,opt={}){
    fmtPct:v=>(v>0?'+':'')+v.toFixed(2)+'%',cls:v=>v>0?'pos':v<0?'neg':'',
    sparkSvg:(pts,prev,up)=>{sparks.push({pts,prev,up});return '<svg class="spark"></svg>';},idxFitNames(){}};
   vm.runInNewContext(fsrc+';this.renderIdx=renderIdx',sb);
-  sb.renderIdx(); return {html:out.html,sparks,sb};
+  sb.__render=()=>{sb.renderIdx();return out.html;}; return {html:sb.__render(),sparks,sb};
 }
 const T=(ts)=>new Date(ts).getTime();
 function dat(nowIso,futTsIso){ const t=new Date(futTsIso).getTime(); const ses=cmeIdxFutSession(new Date(t)).openMs; return {xsp:{},q:{spx:{last:7297.07,prev:7405.98,sym:'.SPX',etf:false,status:'',date:'2026-12-04'},ndx:{last:26895.39,prev:27611.00,sym:'.NDX',etf:false,status:'',date:'2026-12-04'}},
@@ -137,11 +137,21 @@ console.log('PASS Mon 05:16 ET: cash close + change vs locked prior close, pre s
 let d2=dat(0,'2026-12-07T05:15:00-05:00'); d2.q={}; r=mkRender('2026-12-07T05:16:00-05:00',d2);
 assert.ok(r.html.includes('<b class="idx-v num">26,814.25</b>')); assert.ok(!r.html.includes('idx-f'));
 console.log('PASS no cash quote yet: futures fallback, no session line');
-// Mon 12:00 ET regular hours: live cash, no session line, same-day cash bars
-let d3=dat(0,'2026-12-07T11:59:00-05:00'); d3.q.spx.date='2026-12-07'; r=mkRender('2026-12-07T12:00:00-05:00',d3);
+// Mon 12:00 ET regular hours uses only the current regular clock and bars, not a cached price-only curve.
+let d3=dat(0,'2026-12-07T11:59:00-05:00'); d3.q.spx.date='2026-12-07';
+r=mkRender('2026-12-07T12:00:00-05:00',d3,{fetchJSON:async()=>({barData:{priceBars:[
+  {tradeTimeinMills:T('2026-12-07T09:30:00-05:00'),close:7300},
+  {tradeTimeinMills:T('2026-12-07T10:00:00-05:00'),close:7302}
+]}})});
 assert.ok(!r.html.includes('idx-f')); assert.ok(r.html.includes('<b class="idx-v num">7,297.07</b>'));
-assert.deepEqual(r.sparks[1].pts,[1,2,3,7297.07]);               // spx = idxData.sp cash bars + live last
-console.log('PASS regular hours: live cash, no session line, cash session spark');
+assert.match(r.html,/<line[^>]+\/><circle cx="2"[^>]+r="2"/); // no fetched bar yet: dot instead of yesterday's curve
+assert.doesNotMatch(r.html,/<path d="M0 |spark-past/);
+await r.sb.idxSpark();r.html=r.sb.__render();
+assert.match(r.html,/<path d="M0 [^"]+ L22\.3 /); // 58 * 150 / 390
+assert.doesNotMatch(r.html,/spark-past/);
+let noCash=dat(0,'2026-12-07T11:59:00-05:00');noCash.q={};r=mkRender('2026-12-07T12:00:00-05:00',noCash);
+assert.match(r.html,/26,814\.25/);assert.doesNotMatch(r.html,/<svg class="spark"/); // futures quote allowed, overnight curve is not
+console.log('PASS regular header: cash fixed axis and opening dot; no previous-session or overnight futures curve');
 // Fri 17:00 ET closed: cash close only
 r=mkRender('2026-12-04T17:30:00-05:00',dat(0,'2026-12-04T16:59:00-05:00'));
 assert.ok(!r.html.includes('idx-f')); assert.ok(r.html.includes('<b class="idx-v num">26,895.39</b>'));

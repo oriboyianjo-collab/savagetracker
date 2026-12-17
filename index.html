@@ -5966,6 +5966,66 @@ function miniSessionRows(bars,start,end){
 function miniBarsUrl(sym,from,to){ const ymd=d=>d.replace(/-/g,'')+'000000';
   return `https://ts-api.cnbc.com/harmony/app/bars/${encodeURIComponent(cnbcSymbol(sym))}/5M/${ymd(from)}/${ymd(to)}/adjusted/EST5EDT.json`;
 }
+// Regular US mini-charts share today's timestamped 5M bars across views.
+// Keep this separate from AQ extended hours, historical sparks and full charts.
+const miniRegCache=new Map(), miniRegPending=new Map();
+let miniRegMinute, miniRegWindow;
+function miniRegular(sym,now=new Date()){
+  const u=String(sym||'').toUpperCase();
+  if(!u || !(OFFH_IDX.test(u)||u==='.VIX'||fpUsLocked(u)))return null;
+  const minute=Math.floor(+now/60000);
+  if(minute!==miniRegMinute){
+    miniRegMinute=minute;
+    if(usSession(now)==='reg'){
+      const date=zoned('America/New_York',now).date;
+      miniRegWindow={date,start:etMs(date,570),end:etMs(date,US_EARLY.has(date)?780:960)};
+    }else miniRegWindow=null;
+  }
+  return miniRegWindow?{...miniRegWindow,sym:u,now:+now}:null;
+}
+function miniRegEntry(w){const e=miniRegCache.get(w.sym);return e?.date===w.date?e:null;}
+function miniRegFresh(w){const e=miniRegEntry(w);return !!e&&Date.now()-e.at<5*60e3;}
+function loadMiniRegular(w,priority=0){
+  if(miniRegFresh(w))return Promise.resolve(miniRegEntry(w));
+  const key='mini-reg|'+w.sym+'|'+w.date;
+  if(miniRegPending.has(key)){if(priority)barPromote(key);return miniRegPending.get(key);}
+  const task=barSlot(async()=>{
+    const at=Date.now(), previous=miniRegEntry(w);let rows=previous?.rows||[];
+    try{
+      const j=await fetchJSON(miniBarsUrl(w.sym,w.date,addDays(w.date,1)),10000), bars=j?.barData?.priceBars;
+      if(Array.isArray(bars)){
+        const fresh=miniSessionRows(bars,w.start,Math.min(w.end-1,Date.now()));
+        rows=[...new Map([...rows,...fresh])].sort((a,b)=>a[0]-b[0]);
+      }
+    }catch(_){} // a failed/empty request still consumes this five-minute slot
+    const e={date:w.date,at,rows};
+    if((miniRegCache.get(w.sym)?.date||'')<=w.date)miniRegCache.set(w.sym,e);
+    return e;
+  },priority,key).finally(()=>miniRegPending.delete(key));
+  miniRegPending.set(key,task);return task;
+}
+function miniRegularSvg(w,q,price,W,H,{plain=false,area=false}={}){
+  const rows=miniRegEntry(w)?.rows.filter(p=>p[0]<=w.now)||[];
+  // A cached last price or baseline from an older date must not stand in for today's.
+  const live=price>0 && (q?.ts ? q.ts>=w.start && q.ts<w.end : q?.date===w.date);
+  const last=live?price:rows.at(-1)?.[1];
+  const base=q?.date===w.date&&!q.dayStale&&q.prev>0?q.prev:fpRegPrev(w.sym,w.date);
+  if(!(last>0)&&!(base>0))return '';
+  const points=rows.slice();
+  if(live){if(points.at(-1)?.[0]===w.now)points.pop();points.push([w.now,price]);}
+  const values=points.map(p=>p[1]), vals=base>0?[...values,base]:values;
+  const lo=Math.min(...vals),hi=Math.max(...vals),r=hi-lo||1;
+  const X=t=>((t-w.start)/(w.end-w.start)*W).toFixed(1),Y=v=>(H-2-(v-lo)/r*(H-4)).toFixed(1);
+  const col=base>0&&last<base?'var(--red)':'var(--green)';
+  const line=base>0?`<line x1="0" x2="${W}" y1="${Y(base)}" y2="${Y(base)}"/>`:'';
+  const path=vs=>vs.map((v,i)=>Number.isFinite(v)?`${i&&Number.isFinite(vs[i-1])?'L':'M'}${i?X(points[i][0]):0} ${Y(v)}`:'').join(' ');
+  // A lone opening bar plus the quote remains a dot, not a two-point trend.
+  const d=rows.length>=2?path(values):'';
+  const fill=area&&d?`<path class="a" d="${d} L${X(points.at(-1)[0])} ${H} L0 ${H} Z" fill="${col}"/>`:'';
+  const curve=d?`<path${area?' class="l"':''} d="${d}" stroke="${col}"/>`:last>0?`<circle cx="2" cy="${Y(last)}" r="2" fill="${col}"/>`:'';
+  const ema=plain||!d?'':MiniEMA.lines(values).map(l=>`<path data-mini-ema="${l.period}" d="${path(l.values)}" stroke="${l.color}" style="stroke-width:1.1"/>`).join('');
+  return `<svg${area?'':' class="spark"'} viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${line}${fill}${curve}${ema}</svg>`;
+}
 function miniUsWindow(now=new Date()){
   const kind=usSession(now); if(kind!=='pre'&&kind!=='post'&&kind!=='night') return null;
   const ny=zoned('America/New_York',now);
@@ -6026,6 +6086,15 @@ async function idxSpark(){
         const e=await loadMiniUs(ext);
         idxData.xsp[x.k]={sym:e.sym,ses:e.ses,at:e.at,pts:e.rows}; ch=true;
       }
+      continue;
+    }
+    const regular=!useFut&&miniRegular(q.sym,now);
+    if(regular){
+      const e=await loadMiniRegular(regular), sp=idxData.sp[x.k];
+      if(e.rows.length>=2&&(sp?.sym!==q.sym||sp.date!==e.date||sp.at!==e.at)){
+        const past=sp?.sym===q.sym?portPastSeries({d:sp.date,pts:sp.pts,past:sp.past},e.date):null;
+        idxData.sp[x.k]={sym:q.sym,date:e.date,at:e.at,pts:e.rows.map(p=>p[1]),past}; ch=true;
+      }else if(e.rows.length<2)ch=true; // a single bar can update the opening dot before the next quote
       continue;
     }
     const active=useFut?(()=>{const start=cmeIdxFutSession(now).openMs;return {ses:start,start};})():idxContinuous(q.sym,now);
@@ -6154,19 +6223,19 @@ function renderIdx(){
     const lvl = q.last, hp = q.prev > 0, c = hp ? lvl - q.prev : null, pc = hp ? c/q.prev*100 : null, up = hp ? c >= 0 : true;   // v343: prev null -> "—"   // v65: regular session level/change; extended move on its own line
     const xe = pr && !idxStockTile(x) ? (()=>{ const xl = q.etf ? pr.price : q.last*(1+pr.pct/100); return {kind:pr.kind, price:xl, chg:xl-q.last, pct:pr.pct}; })() : null;
     const cashOnly = !sessionLine && idxCashSpark(x,q);
-    const liveDate = cashOnly && usSession()==='reg' ? zoned('America/New_York',new Date()).date : q.date;
+    const now=new Date(), regular=!q.fut&&!sessionLine&&miniRegular(q.sym,now), hideFuturesCurve=q.fut&&usSession(now)==='reg';
     let pts = sp && sp.sym===q.sym && sp.date===q.date ? sp.pts.slice() : null;
-    if(cashOnly && (q.date!==liveDate || (pts?.length||0)<2)) pts=null;
-    const now=new Date(), active=!q.fut&&!sessionLine&&idxContinuous(q.sym,now), ext=idxStockMini(x,q,now);
+    if(cashOnly && (pts?.length||0)<2) pts=null;
+    const active=!q.fut&&!sessionLine&&idxContinuous(q.sym,now), ext=idxStockMini(x,q,now);
     if(active) pts=sp?.sym===q.sym&&sp.ses===active.ses&&sp.pts?.length ? [...sp.pts,q.last] : null;
     else if(pts && pts.length && !cl) pts.push(q.last);
-    const past = cashOnly && !pts && sp?.sym===q.sym ? portPastSeries({d:sp.date,pts:sp.pts,past:sp.past},liveDate) : null;
+    const past = !regular && cashOnly && !pts && sp?.sym===q.sym ? portPastSeries({d:sp.date,pts:sp.pts,past:sp.past},q.date) : null;
     let sPrev=q.prev,sUp=up;
     if(q.fut||sessionLine){const curve=idxFuturesSpark(x.k,now,sp);pts=curve.pts;sPrev=curve.prev;sUp=curve.up;}
     else if(ext){const c=idxData.xsp[x.k];pts=miniUsPrices(ext,c?.sym===ext.sym&&c.ses===ext.start?c.pts:[]);sPrev=ext.close;sUp=ext.ext.price>=ext.close;}
     const name = q.etf ? `${esc(dn)} <small>· ${esc(x.alt)}</small>` : esc(dn);   // v257 approved: user-added tiles show the ticker only (e.g. XLK), default indices keep their names
     return `<div class="idx${ac}" data-idx="${x.k}" role="button" tabindex="0" title="${esc(q.etf ? dn+I18n.p("ui-0306"," – לפי תעודת הסל ")+x.alt : dn+' ('+x.s+')')}${pr ? I18n.p("ui-0308"," · טרום מסחר לפי ")+esc(pr.src) : ''}">${ar}${xb(x)}${idxEditing?'<span class="idx-grip" aria-hidden="true">\u22EE\u22EE</span>':''}<div class="idx-n"><span class="idx-nt">${name}</span>${extLineHtml(xe, 'idx-e')}</div>`+
-      `<b class="idx-v num">${q.etf ? '$' : ''}${fmtLvl(lvl)}</b><div class="idx-c num ${cls(c)}">${hp ? (up?'+':'')+fmtLvl(c)+' ('+fmtPct(pc)+')' : '—'}</div>${past ? portPastChart(past,58,30) : (hp||ext) ? sparkSvg(pts, sPrev, sUp, 58, 30, true) : ''}${sessionLine ? futLine(x.k) : idxExtLine(x,q)}</div>`; }).join('');   // v382: top tiles draw the plain price line only, no EMA overlay lines (Ori 2026-12-06)
+      `<b class="idx-v num">${q.etf ? '$' : ''}${fmtLvl(lvl)}</b><div class="idx-c num ${cls(c)}">${hp ? (up?'+':'')+fmtLvl(c)+' ('+fmtPct(pc)+')' : '—'}</div>${regular ? miniRegularSvg(regular,q,lvl,58,30,{plain:true}) : hideFuturesCurve ? '' : past ? portPastChart(past,58,30) : (hp||ext) ? sparkSvg(pts, sPrev, sUp, 58, 30, true) : ''}${sessionLine ? futLine(x.k) : idxExtLine(x,q)}</div>`; }).join('');   // v382: top tiles draw the plain price line only, no EMA overlay lines (Ori 2026-12-06)
   idxFitNames();
 }
 // v372: a tile name that does not fit its cell shrinks (down to 68%) instead of ending in an ellipsis; measured after every render, on resize and once fonts are ready
@@ -6179,13 +6248,23 @@ const SPK_KEY = 'portfolioTracker.spark.v1', SPK_SESS = {us:['America/New_York',
 let spk = (()=>{ try{ return JSON.parse(localStorage.getItem(SPK_KEY)) || {}; }catch(e){ return {}; } })(), spkBusy = false;
 function spkSession(sym){ const m = marketOf(sym), q = state.quotes[sym]; if(!SPK_SESS[m] || !q || !q.date) return null; return {m, date:q.date, open: marketState(m).state==='open'}; }
 function positionMiniExt(sym){ const q=state.quotes[sym];return num(state.manual[sym])==null?miniUsQuote(sym,q?.price,preOf(q)):null; }
-function spkNeed(sym){ const ext=positionMiniExt(sym);if(ext)return !miniUsFresh(ext); const s = spkSession(sym); if(!s) return false; const e = spk[sym]; if(!e || e.d!==s.date) return true;
+function spkNeed(sym){ const ext=positionMiniExt(sym);if(ext)return !miniUsFresh(ext);
+  const regular=state.quotes[sym]&&miniRegular(sym);
+  if(regular){const e=miniRegEntry(regular);return !miniRegFresh(regular)||(e?.rows.length>=2&&(spk[sym]?.d!==e.date||spk[sym].at!==e.at));}
+  const s = spkSession(sym); if(!s) return false; const e = spk[sym]; if(!e || e.d!==s.date) return true;
   const n=Array.isArray(e.pts)?e.pts.length:0,wait=e.fails?Math.min(5*60e3,60e3*Math.pow(2,Math.min(e.fails-1,3))):n<2?60e3:5*60e3;
   if(e.fails || n<2) return Date.now()-(e.tried||e.at||0)>=wait;
   return s.open && Date.now()-e.at>=5*60e3; }
 const spkFmt = {}; function spkHM(ms, tz){ const f = spkFmt[tz] || (spkFmt[tz] = new Intl.DateTimeFormat('en-CA',{timeZone:tz, year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23'}));
   const o = Object.fromEntries(f.formatToParts(new Date(ms)).map(p=>[p.type, p.value])); return {d:`${o.year}-${o.month}-${o.day}`, hm:+(o.hour+o.minute)}; }
-async function spkFetch(sym){ const ext=positionMiniExt(sym);if(ext)return loadMiniUs(ext);const s = spkSession(sym); if(!s) return; const [tz, a, z] = SPK_SESS[s.m], k = isTaseSec(sym) ? 100 : 1;
+async function spkFetch(sym){ const ext=positionMiniExt(sym);if(ext)return loadMiniUs(ext);
+  const regular=state.quotes[sym]&&miniRegular(sym);
+  if(regular){
+    const e=await loadMiniRegular(regular), old=spk[sym];
+    if(e.rows.length>=2&&(!old||old.d<=e.date))spk[sym]={d:e.date,at:e.at,pts:e.rows.map(p=>p[1]),past:portPastSeries(old,e.date)};
+    return;
+  }
+  const s = spkSession(sym); if(!s) return; const [tz, a, z] = SPK_SESS[s.m], k = isTaseSec(sym) ? 100 : 1;
   const entry=spk[sym],old=entry?.d===s.date?entry:null,now=Date.now(), previous=portPastSeries(entry,s.date);
   const url = `https://ts-api.cnbc.com/harmony/app/bars/${encodeURIComponent(cnbcSymbol(sym))}/5M/${s.date.replace(/-/g,'')}000000/${addDays(s.date,1).replace(/-/g,'')}000000/adjusted/EST5EDT.json`;
   const past=previous;
@@ -6200,7 +6279,9 @@ async function spkFetch(sym){ const ext=positionMiniExt(sym);if(ext)return loadM
 function sparkCell(p){
   const ext=!p.manual&&positionMiniExt(p.sym);
   if(ext)return sparkSvg(miniUsPrices(ext,miniUsEntry(ext)?.rows||[]),ext.close,ext.ext.price>=ext.close,46,24);
-  const e = spk[p.sym], s = spkSession(p.sym), q = state.quotes[p.sym]; if(!s) return '';
+  const q=state.quotes[p.sym], regular=miniRegular(p.sym);
+  if(regular)return miniRegularSvg(regular,q,q?.price,46,24);
+  const e = spk[p.sym], s = spkSession(p.sym); if(!s) return '';
   const date=s.open ? spkHM(Date.now(),SPK_SESS[s.m][0]).d : s.date;
   if(!e || e.d!==date || e.pts.length<2 || !q || !q.prev || q.date!==date) return portPastChart(portPastSeries(e,date),46,24);
   const pts = e.pts.slice(); if(s.open && p.price!=null && !p.manual) pts.push(p.price); const last = pts[pts.length-1];
@@ -6829,15 +6910,19 @@ function lineSvg(pts, base, up, W, H, dashed){ if(!pts || pts.length < 2) return
 let mktRange = '1D',   // every chart starts on the daily (1D) range (a manual choice lasts for that visit only)
     mktIntervals = {}, mktEditing = false, mktTimer = null, mktSeq = 0;
 function instrumentMiniExt(it,q=iq(it)){return it.stock?miniUsQuote(it.q,q?.price,q?.ext):null;}
-function marketMiniLoad(it,range,iv){const ext=range==='1D'&&instrumentMiniExt(it);return ext?loadMiniUs(ext):instBars(it,range,iv);}
+function instrumentMiniRegular(it){return !it.fx&&!it.y&&!it.der&&it.type!=='crypto'?miniRegular(it.q):null;}
+function marketMiniLoad(it,range,iv){
+  const regular=range==='1D'&&instrumentMiniRegular(it),ext=!regular&&range==='1D'&&instrumentMiniExt(it);
+  return regular?loadMiniRegular(regular):ext?loadMiniUs(ext):instBars(it,range,iv);
+}
 function marketMiniRows(ext){
   const rows=miniUsEntry(ext)?.rows||[], pts=rows.length?rows:[[ext.start,ext.close]];
   return [...pts,[Math.max(pts.at(-1)[0]+1,ext.ext.ts||Date.now()),ext.ext.price]];
 }
 function mktCardHtml(it){ const q = iq(it), last = q ? q.price : null, key = instKey(it,mktRange,mktRange==='MTD'?mktIntervals[it.q]:null), c = instCache[key];
-  const ext=mktRange==='1D'&&instrumentMiniExt(it,q);
-  const pts=ext?marketMiniRows(ext):c?withLive(it,mktRange,c.pts):null,base=ext?ext.close:pts?instRangeBase(it,mktRange,pts):(mktRange==='1D'&&q?q.prev:null);
-  const ch = chgInst(it, mktRange==='MTD'?mtdLastPrice(pts):last, mktRange==='1D' ? (q && q.prev) : base), chart = pts && pts.length > 1 ? lineSvg(pts, base, ext?ext.ext.price>=ext.close:ch.c>=0, 160, 48, mktRange==='1D') : `<div class="nod">${c ? I18n.p("ui-0391","אין נתונים לטווח") : I18n.p("ui-0392","טוען…")}</div>`;
+  const regular=mktRange==='1D'&&instrumentMiniRegular(it),ext=!regular&&mktRange==='1D'&&instrumentMiniExt(it,q);
+  const pts=regular?null:ext?marketMiniRows(ext):c?withLive(it,mktRange,c.pts):null,base=ext?ext.close:pts?instRangeBase(it,mktRange,pts):(mktRange==='1D'&&q?q.prev:null);
+  const ch = chgInst(it, mktRange==='MTD'?mtdLastPrice(pts):last, mktRange==='1D' ? (q && q.prev) : base), chart = (regular ? miniRegularSvg(regular,q,last,160,48,{plain:true,area:true}) : pts && pts.length > 1 ? lineSvg(pts, base, ext?ext.ext.price>=ext.close:ch.c>=0, 160, 48, mktRange==='1D') : '') || `<div class="nod">${(regular?miniRegEntry(regular):c) ? I18n.p("ui-0391","אין נתונים לטווח") : I18n.p("ui-0392","טוען…")}</div>`;
   return `<div class="mc" role="button" tabindex="0" data-mk="${esc(it.k)}" aria-label="${esc(it.n)}"><span class="mn">${esc(it.n)} <span class="ms">${esc(it.sec ? it.sym : it.s)}</span></span><span class="mv">${fmtInst(it, q && q.ext ? q.ext.price : last)}</span>`+
     `<span class="mch ${cls(ch.c)}">${ch.t}</span>${ch.sub?`<small class="ybp ${cls(ch.c)}">${ch.sub}</small>`:''}${it.sec ? extLineHtml(q && q.ext, 'mce', true) : ''}${chart}${mktRange==='MAX'&&pts&&pts.length?I18n.p("ui-0393","<small class=\"note\">נתונים מ־")+new Date(pts[0][0]).getUTCFullYear()+I18n.p("ui-0394"," · כיסוי המקור, לא בהכרח מתחילת המסחר</small>"):''}${I18n.p("ui-0395","<span class=\"ed\"><button data-mv=\"up\" aria-label=\"הזזה למעלה\">▲</button><button data-mv=\"down\" aria-label=\"הזזה למטה\">▼</button><button data-mv=\"del\" class=\"del\" aria-label=\"הסרה\">✕</button></span></div>")}`; }
 function mktItems(){ return mktCfg.keys.map(mktInst).filter(Boolean); }
@@ -7780,7 +7865,9 @@ function wlCur(){ return wlData.lists.find(l=>l.id===wlData.cur) || wlData.lists
 function wlList(id){ return wlData.lists.find(l=>l.id===id); }
 function wlItems(){ const seen = new Set(), out = []; wlData.lists.forEach(l=>l.items.forEach(x=>{ if(!seen.has(x.sym)){ seen.add(x.sym); out.push(secInst(x)); } })); return out; }   // every list: header counts need quotes
 function watchSparkHtml(it){
- const q=iq(it),ext=instrumentMiniExt(it,q);
+ const q=iq(it),regular=instrumentMiniRegular(it);
+ if(regular){const ref=q||(it.sec&&state.quotes[it.sym]);return miniRegularSvg(regular,ref,ref?.price,48,24);}
+ const ext=instrumentMiniExt(it,q);
  if(ext)return sparkSvg(miniUsPrices(ext,miniUsEntry(ext)?.rows||[]),ext.close,ext.ext.price>=ext.close,48,24);
  const pq=it.sec&&!it.fx&&!it.y&&!it.der?state.quotes[it.sym]:null,ref=q||pq,c=instCache[instKey(it,'1D')];
  if(c&&(!c.day||ref?.date===c.day)){const pts=withLive(it,'1D',c.pts);if(pts.length>1)return sparkSvg(pts.map(p=>p[1]),q&&q.prev,!q||!q.prev||q.price>=q.prev,48,24);}
@@ -7905,7 +7992,9 @@ async function renderWatch(reuse=false){
     if(waiting.includes(it)||(ext&&!miniUsFresh(ext)))queue.push(it);
   }
   queue.splice(0,queue.length,...wlSorted(queue,wlEditing===listId,wlSortOf(listId)));drawWatch();}});
- const load=async it=>{if(!active())return;const ss=spkSession(it.sym),e=spk[it.sym],q=iq(it),ext=instrumentMiniExt(it,q);
+ const load=async it=>{if(!active())return;const regular=instrumentMiniRegular(it);
+  if(regular){await loadMiniRegular(regular,1);if(active())wlPatchSpark(it,listId);return;}
+  const ss=spkSession(it.sym),e=spk[it.sym],q=iq(it),ext=instrumentMiniExt(it,q);
   if(ext){await loadMiniUs(ext);if(active())wlPatchSpark(it,listId);return;}
   if(it.sec&&!it.fx&&!it.y&&!it.der&&ss&&e?.d===ss.date&&q?.date===ss.date&&e.pts?.length>1&&!spkNeed(it.sym)){wlPatchSpark(it,listId);return;}
   await instBars(it,'1D',undefined,1).catch(()=>{});if(active())wlPatchSpark(it,listId);
@@ -7920,7 +8009,7 @@ async function warmWatchViews(){
   const seen=new Set(),quoted=new Set();for(const L of wlData.lists.slice()){
    if(!active())break;const items=L.items.map(secInst);await instQuotes(items.filter(it=>{const k=it.q;if(quoted.has(k))return false;quoted.add(k);return true;}),active);if(!active())break;
    const jobs=wlSorted(items,wlEditing===L.id,wlSortOf(L.id)).slice(0,6).filter(it=>{const k=instKey(it,'1D');if(seen.has(k))return false;seen.add(k);return true;});
-   let i=0;await Promise.all([0,1].map(async()=>{while(active()&&i<jobs.length){const it=jobs[i++];await instBars(it,'1D',undefined,0).catch(()=>{});}}));
+   let i=0;await Promise.all([0,1].map(async()=>{while(active()&&i<jobs.length){const it=jobs[i++], regular=instrumentMiniRegular(it);await (regular?loadMiniRegular(regular):instBars(it,'1D',undefined,0)).catch(()=>{});}}));
   }
  }finally{watchWarmBusy=false;}
 }
@@ -11608,7 +11697,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 463;
+const APP_VER = 464;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{
