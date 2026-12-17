@@ -7,7 +7,7 @@ I18n.register({
 "הסתרת סכומים":"Hide amounts","מצב כהה":"Dark mode","מצב כהה / בהיר":"Dark / light mode","הגדרות":"Settings",
 "שינוי יומי":"Daily change","כיווץ שורת השווי":"Collapse portfolio summary","טרם עודכנו מחירים":"Prices not updated yet",
 "חיפוש נייר":"Search","חיפוש נייר להוספה":"Search for a security to add","איפוס לברירת המחדל - שני האריחים המקוריים":"Reset to the two original tiles","איפוס":"Reset",
-"מזומן":"Cash","פוזיציות":"Positions","תצוגת פוזיציות":"Position view","☰ מקוצר":"☰ Compact","▦ מלא":"▦ Full","🔥 מפת חום":"🔥 Heatmap",
+"מזומן":"Cash","פוזיציות":"Positions","תצוגת פוזיציות":"Position view","☰ טבלה":"☰ Table","⚙︎ עמודות":"⚙︎ Columns","▦ מלא":"▦ Full","🔥 מפת חום":"🔥 Heatmap",
 "מעבר למסך הביצועים":"Open performance","ביצועי התיק":"Portfolio performance","📊 ביצועים":"📊 Performance",
 "נייר":"Security","גרף":"Chart","אחוז מהתיק":"Portfolio weight","% בתיק":"Portfolio %","שווי פוזיציה":"Position value","שווי":"Value","מחיר":"Price","יומי":"Daily",
 "מפת חום – גודל לפי אחוז מהתיק, צבע לפי השינוי היומי":"Heatmap - size by portfolio weight, color by daily change",

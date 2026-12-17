@@ -68,7 +68,37 @@ h2 small{font-weight:500;color:var(--muted);font-size:.78rem}
 .cash-row .c .v{font-weight:700;font-size:1.1rem}
 .cash-row .c.negc{border-color:var(--bd-fecaca);background:var(--bg-fef2f2)}
 .pos-list{display:flex;flex-direction:column;gap:8px}
-.pos-list.compact{gap:6px}
+/* The table reuses the old Compact inset, row divider and type sizes. */
+#posTableControls .wl-pick{justify-content:center}
+#positionsCard:has(#posTableControls:not([hidden]))>#posCols{display:none}
+.pos-table-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;isolation:isolate}
+.pos-table{width:max-content;min-width:100%;border-collapse:separate;border-spacing:0;font-size:.748rem;font-weight:700}
+.pos-table th,.pos-table td{white-space:nowrap;border-bottom:1px solid var(--border);text-align:start}
+.pos-table td{padding:8px 8px;height:64px}
+.pos-table th{padding:0}
+.pos-table th button{display:block;width:100%;border:0;background:none;color:inherit;font:inherit;text-align:inherit;cursor:pointer;white-space:nowrap}
+.pos-table thead{position:relative;z-index:2;background:var(--card);transform:translateY(var(--pos-table-head-y,0px));color:var(--muted);font-size:.66rem;font-weight:600}
+.pos-table thead button{min-height:32px;padding:4px 8px}
+.pos-table thead th[aria-sort]{color:var(--primary-d)}
+.pos-table .pt-num{text-align:right;font-variant-numeric:tabular-nums}
+.pos-table td.pt-pct{font-size:.684rem;font-weight:600;color:var(--fg-334155)}
+.pos-table td.pt-dayPct{font-size:.814rem}
+.pos-table tbody tr{cursor:pointer}
+.pos-table .pt-symbol{position:sticky;inset-inline-start:0;z-index:1;width:100px;min-width:100px;max-width:100px;background:var(--card)}
+.pos-table thead .pt-symbol button{padding-inline-start:2px}
+.pos-table-scroll.pt-scrolled .pt-symbol{box-shadow:3px 0 5px -3px #0007}
+[dir=rtl] .pos-table-scroll.pt-scrolled .pt-symbol{box-shadow:-3px 0 5px -3px #0007}
+.pos-table .pt-open{display:flex;align-items:center;gap:4px;color:var(--text);padding:8px 2px;min-height:63px}
+.pos-table .pt-open .logo{width:26px;height:26px;flex:none}
+.pt-open>span:last-child{min-width:0;overflow:hidden}.pt-open strong,.pt-open small{display:block;overflow:hidden;text-overflow:ellipsis}
+.pt-open strong{font-size:.95rem;line-height:1.15}.pt-open small{font-size:.58rem;color:var(--muted);font-weight:400}
+@media(max-width:340px){.pos-table td.pt-pct{font-size:.63rem}.pt-open small{font-size:.54rem}}
+.pos-table-editor{padding:4px 0 12px}.pos-table-editor h4{margin:14px 0 0;color:var(--muted);font-size:.8rem}
+.pos-table-editor .nav-order-item{min-height:44px;padding:0;margin:0}
+.pos-table-editor .nav-order-item input[type=checkbox]{min-height:20px;margin:0}
+.pos-table-editor .nav-order-label{display:flex;align-items:center;align-self:stretch;cursor:pointer}
+.pos-table-editor .nav-order-grab{min-height:43px;padding:4px 12px;line-height:1.05}
+.pos-table-editor .btn-row{position:sticky;bottom:0;background:var(--bg-fff);padding:8px 0 4px;z-index:2}
 #positionsCard>.h2row:has(>#portCashActions:not([hidden])){display:grid;grid-template-columns:auto minmax(0,max-content)}
 /* Use the existing count row without making the Positions header taller. */
 #positionsCard>.h2row:has(+ #heatSum:not([hidden])){display:flex;position:relative}
@@ -1960,7 +1990,7 @@ body:has(#sheet.open[data-approved-size]) header.top .val-partial,body:has(.ib-b
     </div>
     <div id="splitSug"></div>
     <div class="card" id="cashCard"><h2 id="cashHead"><span class="logo" style="--lc:#0f766e" aria-hidden="true"><span>₪$</span></span><span>מזומן</span> <small id="fxSmall"></small><span class="chev" id="cashChev" aria-hidden="true"></span></h2><div class="cash-row" id="cashRow"></div></div>
-    <div class="card" id="positionsCard"><div class="h2row"><h2>פוזיציות <small id="posCount"></small></h2><div class="viewtgl" id="posView" role="group" aria-label="תצוגת פוזיציות"><button data-view="compact">☰ מקוצר</button><button data-view="full">▦ מלא</button><button data-view="heat">🔥 מפת חום</button></div><div role="group" id="portCashActions" hidden><button type="button" class="btn btn-light btn-sm" data-cash-entry="deposit">+</button><button type="button" class="btn btn-light btn-sm" data-cash-entry="withdraw">−</button></div></div><div class="heat-sum" id="heatSum" hidden></div><div class="pos-toolbar"><div class="port-tools" id="portTools"><span class="wl-to port-switch"><button type="button" class="wl-pick" id="portPick" aria-haspopup="listbox" aria-expanded="false" aria-label="בחירת תיק"><span id="psName">התיק הראשי</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="wl-pm" id="portMenu" role="listbox" aria-label="בחירת תיק" hidden></div></span><button type="button" id="btnPerfTop" aria-label="מעבר למסך הביצועים" title="ביצועי התיק">📊 ביצועים</button></div><div class="pos-sort" id="posSort" hidden></div></div><div class="pos-cols pgrid" id="posCols" aria-hidden="true" hidden><span class="hlg"></span><span class="pc-n">נייר</span><span class="pcol pc-s">גרף</span><span class="pcol pc-w" title="אחוז מהתיק">% בתיק</span><span class="pcol pc-m" title="שווי פוזיציה">שווי</span><span class="pcol pc-v" title="שווי פוזיציה">שווי</span><span class="pcol pc-p">מחיר</span><span class="pcol pc-d" id="posColD"><span>יומי</span></span></div><div class="heat-map pos-heat" id="heatMap" role="list" aria-label="מפת חום – גודל לפי אחוז מהתיק, צבע לפי השינוי היומי" hidden></div><div class="pos-list" id="posList"></div><div id="closedWrap"></div></div>
+    <div class="card" id="positionsCard"><div class="h2row"><h2>פוזיציות <small id="posCount"></small></h2><div class="viewtgl" id="posView" role="group" aria-label="תצוגת פוזיציות"><button data-view="compact">☰ טבלה</button><button data-view="full">▦ מלא</button><button data-view="heat">🔥 מפת חום</button></div><div role="group" id="portCashActions" hidden><button type="button" class="btn btn-light btn-sm" data-cash-entry="deposit">+</button><button type="button" class="btn btn-light btn-sm" data-cash-entry="withdraw">−</button></div></div><div class="heat-sum" id="heatSum" hidden></div><div class="pos-toolbar"><div class="port-tools" id="portTools"><span class="wl-to port-switch"><button type="button" class="wl-pick" id="portPick" aria-haspopup="listbox" aria-expanded="false" aria-label="בחירת תיק"><span id="psName">התיק הראשי</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="wl-pm" id="portMenu" role="listbox" aria-label="בחירת תיק" hidden></div></span><button type="button" id="btnPerfTop" aria-label="מעבר למסך הביצועים" title="ביצועי התיק">📊 ביצועים</button></div><div class="pos-sort" id="posSort" hidden></div><div class="pos-sort" id="posTableControls" hidden><span class="wl-to"><button type="button" id="posTableEdit" class="wl-pick" aria-haspopup="dialog">⚙︎ עמודות</button></span></div></div><div class="pos-cols pgrid" id="posCols" aria-hidden="true" hidden><span class="hlg"></span><span class="pc-n">נייר</span><span class="pcol pc-s">גרף</span><span class="pcol pc-w" title="אחוז מהתיק">% בתיק</span><span class="pcol pc-m" title="שווי פוזיציה">שווי</span><span class="pcol pc-v" title="שווי פוזיציה">שווי</span><span class="pcol pc-p">מחיר</span><span class="pcol pc-d" id="posColD"><span>יומי</span></span></div><div class="heat-map pos-heat" id="heatMap" role="list" aria-label="מפת חום – גודל לפי אחוז מהתיק, צבע לפי השינוי היומי" hidden></div><div class="pos-list" id="posList"></div><div id="closedWrap"></div></div>
   </section>
   <section class="tab" id="tab-perf">
     <div class="card">
@@ -3417,8 +3447,9 @@ function sortPositions(list){ const {k,d} = effSort(), f = SORT_FIELDS[k], sg = 
 // v238: holdings sorting in a floating list, matching the other app pickers; selecting the active choice reverses direction.
 let posSortMenu = false;
 const POS_SORT_NAMES = {weight:I18n.p("ux-0244","% מהתיק"),day:I18n.p("ux-0245","יומי %"),unreal:I18n.p("ux-0246","מעלות %"),cap:I18n.p("ux-0247","שווי שוק")};
-function renderSortBar(n){ const bar = $('posSort'), {k,d} = effSort(); bar.hidden = n < 2;
-  if(n < 2) posSortMenu = false;
+function renderSortBar(n){ const bar = $('posSort'); bar.hidden = n < 2 || posView()==='compact';
+  if(bar.hidden){ posSortMenu = false; return; }
+  const {k,d} = effSort();
   const arrow = d==='desc' ? '↓' : '↑', direction = d==='desc' ? I18n.p("ui-0099","מהגבוה לנמוך") : I18n.p("ui-0100","מהנמוך לגבוה");
   const html = `<span class="wl-to"><button type="button" class="wl-pick" data-possortmenu aria-haspopup="listbox" aria-expanded="${posSortMenu}${I18n.p("ui-0101","\" aria-label=\"מיון לפי ")}${POS_SORT_NAMES[k]} – ${direction}${I18n.p("ui-0102","\"><span>מיון: <b>")}${POS_SORT_NAMES[k]}</b> <i class="num">${arrow}${I18n.p("ui-0103","</i></span><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M6 9l6 6 6-6\"/></svg></button><div class=\"wl-pm\" role=\"listbox\" aria-label=\"מיון פוזיציות\"")}${posSortMenu?'':' hidden'}>${Object.entries(POS_SORT_NAMES).map(([key,name])=>`<button type="button" role="option" data-sort="${key}" class="${key===k?'on':''}" aria-selected="${key===k}"><span>${name}</span><small>${key===k?arrow+' ✓':''}</small></button>`).join('')}</div></span>`;
   if(bar.innerHTML!==html) bar.innerHTML = html;
@@ -4932,36 +4963,249 @@ function positionInlineBody(p,F){const cur=p.cur,short=p.qty<0,f=(k,tag='b')=>`<
           <div class="pc-kv">
             <div><span>${short?I18n.p("ui-0165","כמות בשורט"):I18n.p("ui-0166","כמות")}</span><b class="num">${fmtQtyP(Math.abs(p.qty))}${I18n.p("ui-0170","</b></div>\n            <div><span>מחיר</span>")}${f('price')}</div>
             <div><span>${short?I18n.p("ui-0167","מחיר שורט"):I18n.p("ui-0168","עלות ממוצעת")}</span><b class="num">${fmtMoney(p.avg,cur)}${I18n.p("ui-0171","</b></div>\n            <div><span>עלות</span>")}${f('cost')}${I18n.p("ui-0172","</div>\n            <div class=\"w\"><span>שווי</span><em>")}${f('mv')}${cur==='USD'?'<i class="sep">·</i>'+f('mvils2'):''}${I18n.p("ui-0173","</em></div>\n            <div class=\"w\"><span>% מהתיק</span>")}${f('hwd')}${I18n.p("ui-0174","</div>\n          </div>\n          <div class=\"pc-sec\"><h4>ביצועים</h4></div>\n          <div class=\"pc-kv\">\n            <div class=\"w\"><span>שינוי מעלות</span><em>")}${f('unra')}${f('unrp')}${I18n.p("ui-0175","</em></div>")}${I18n.p("ui-0176","\n          </div>\n          <div class=\"pc-sec\"><h4>מס</h4></div>\n          <div class=\"pc-kv\"><div class=\"w\"><span>עלות בשקלים למס</span>")}${f('costils')}${I18n.p("ui-0177","</div></div>\n          <div class=\"pc-sec\"><h4>גרף</h4></div>\n          <div class=\"pc-ch\" data-rch=\"")}${esc(p.sym)}"><div class="pc-ch-t"><button class="btn btn-sm btn-light" data-custom-chart="${esc(p.sym)}${I18n.p("ui-0178","\">טווח תאריכים</button><div class=\"seg sm\" data-rcr>")}${INST_RANGES.map(([v,l])=>`<button data-v="${v}">${l}</button>`).join('')}${I18n.p("ui-0179","</div></div>\n            <div class=\"pc-rchg\"><b data-pc-rchg class=\"num\"></b></div>\n            <div class=\"pc-ch-t\"><div class=\"seg sm ivseg\" data-rci></div><div class=\"seg sm cst\" data-rcs><button data-v=\"line\">קו</button><button data-v=\"candle\">נרות</button></div></div>\n            <div class=\"chart pc-chart\" style=\"height:180px\"><div class=\"chart-msg\">טוען גרף…</div></div><div class=\"note\" data-rccoverage hidden></div></div>\n          <div class=\"pc-btn\"><button class=\"btn btn-light btn-sm\" data-cact=\"open\">📄 פרטים מלאים</button><button class=\"btn btn-light btn-sm\" data-cact=\"buy\">🛒 קנייה</button><button class=\"btn btn-light btn-sm\" data-cact=\"sell\">💰 מכירה</button></div></div>").replace('<div class="pc-btn">',`<div class="pc-btn${secInst({sym:p.sym,type:p.asset.type||'stock',currency:p.cur}).stock?' has-finance':''}">${secInst({sym:p.sym,type:p.asset.type||'stock',currency:p.cur}).stock?portfolioFinanceActionHtml(p.sym):''}`)}`;}
+// Table preferences are device-local UI state, not part of a portfolio or its backup.
+const POS_TABLE_KEY = 'portfolioTracker.posTable.v1';
+const POS_TABLE_GROUPS = [
+  ['My position','הפוזיציה שלי',{
+    pct:['% of portfolio','% מהתיק','weight'], dayPct:['Day %','יומי %','pctChange'], dayAmt:['Day change','שינוי יומי','moneyChange'],
+    gainPct:['Gain %','רווח %','pctChange'], gainAmt:['Gain','רווח','moneyChange'], value:['Value','שווי','money'], cost:['Cost','עלות','money'],
+    price:['Price','מחיר','holdingPrice'], avg:['Avg price','מחיר ממוצע','money'], qty:['Qty','כמות','qty'],
+    type:['Type','סוג','text']
+  }],
+  ['Quote data','נתוני מסחר',{
+    open:['Open','פתיחה','quotePrice'], prev:['Prev close','סגירה קודמת','quotePrice'], dayRange:['Day range','טווח יומי','range'],
+    yh:['52W high','שיא 52 ש׳','quotePrice'], yl:['52W low','שפל 52 ש׳','quotePrice'], fromHigh:['% from 52W high','% מהשיא','percent'],
+    vol:['Volume','מחזור','big'], av10:['Avg vol 10D','מחזור ממוצע 10 י׳','big']
+  }],
+  ['Fundamentals','נתונים פונדמנטליים',{
+    mcap:['Market cap','שווי שוק','cap'], pe:['P/E','מכפיל רווח','number2'], fpe:['Fwd P/E','מכפיל עתידי','multiple'],
+    eps:['EPS','רווח למניה','quotePrice'], feps:['Fwd EPS','רווח למניה עתידי','quotePrice'], ps:['P/S','מכפיל מכירות','number3'],
+    pb:['P/B','מכפיל הון','multiple'], beta:['Beta','בטא','number2'], shs:['Shares out','מניות במחזור','big']
+  }],
+  ['Dividends & events','דיבידנד ואירועים',{
+    div:['Dividend','דיבידנד','quotePrice'], dy:['Div yield','תשואת דיבידנד','percent'], exd:['Ex-div date','תאריך אקס','date'],
+    earn:['Next earnings','דוח הבא','date']
+  }]
+];
+const POS_TABLE_COLS = Object.assign({symbol:['Symbol','סימול','text']}, ...POS_TABLE_GROUPS.map(g=>g[2]));
+const POS_TABLE_DEFAULT = ['pct','dayPct','dayAmt','gainPct','gainAmt','value','price','qty','earn','beta'];
+const posTableDefault = ()=>({version:1,cols:[...POS_TABLE_DEFAULT],sort:{key:'pct',dir:'desc'}});
+function posTableValidate(value){
+  const defaults=posTableDefault();
+  if(value?.version!==1 || !Array.isArray(value.cols)) return defaults;
+  const cols=[...new Set(value.cols.filter(k=>typeof k==='string'&&k!=='symbol'&&Object.hasOwn(POS_TABLE_COLS,k)))];
+  if(!cols.length) return defaults;
+  const sort=value.sort;
+  if((sort?.key==='symbol'||cols.includes(sort?.key)) && ['asc','desc'].includes(sort.dir)) return {version:1,cols,sort:{key:sort.key,dir:sort.dir}};
+  return {...defaults,cols}; // pct remains the fallback even when it is not visible
+}
+let posTablePrefs=(()=>{try{return posTableValidate(JSON.parse(localStorage.getItem(POS_TABLE_KEY)));}catch(_){return posTableDefault();}})();
+function posTableSave(value){
+  try{localStorage.setItem(POS_TABLE_KEY,JSON.stringify(value));}catch(_){toast(ptLabel('Could not save table preferences on this device','לא ניתן לשמור את הגדרות הטבלה במכשיר הזה'));return false;}
+  posTablePrefs=value;return true;
+}
+const ptLabel=(en,he)=>I18n.language==='en'?en:he;
+const ptCol=k=>ptLabel(...POS_TABLE_COLS[k]);
+const ptNum=v=>Number.isFinite(v)?v:null;
+const ptText=v=>typeof v==='string'&&v.trim()&& !/^(?:--?|—|N\/A)$/i.test(v.trim())?v.trim():null;
+function ptDate(f){
+  if(f===DET_DASH)return null;
+  const [d,m,y]=f.split('.').map(Number), t=new Date(Date.UTC(y,m-1,d));
+  return t.getUTCFullYear()===y&&t.getUTCMonth()===m-1&&t.getUTCDate()===d?y*10000+m*100+d:null;
+}
+function posTableRow(p, keys){
+  const q=state.quotes[p.sym]||{}, X=q.x||{}, a=p.asset;
+  const D=displayEconomicPosition(p), market=holdingMarketQuote(p.sym), ref=HISTORICAL_QUOTE_REFERENCE[p.sym];
+  const useRef=!p.manual&&(!market||market.stale)&&ref;
+  const priceCur=useRef?ref.cur:D.cur, price=useRef?ref.price:!p.manual&&!market?null:sessionLast(D);
+  const qCur=q.cur||a.currency||p.cur;
+  const it=secInst({sym:p.sym,type:a.type||'stock',currency:a.currency});
+  const detailQuote=keys.includes('mcap')||keys.includes('earn')?iq(it)||q:null;
+  const f=fundFor(it);
+  let fe=ptNum(X.feps);
+  if(fe!=null&&X.eps>0&&fe/X.eps<.25) fe=null;
+  const fpe=fe>0&&q.price>0?q.price/fe:fe==null&&X.fpe>0?X.fpe:null;
+  const vals={
+    symbol:p.sym,pct:D.weight,dayPct:D.dayPct,dayAmt:D.day,gainPct:D.unrealPct,gainAmt:D.unreal,
+    value:D.mv,cost:D.avg==null?null:Math.abs(p.qty)*D.avg,price,avg:D.avg,qty:p.qty,
+    type:TYPE_LABELS[a.type]||null,
+    open:X.open,prev:q.prev,dayRange:ptNum(X.low)!=null&&ptNum(X.high)!=null?X.low:null,yh:X.yh,yl:X.yl,
+    fromHigh:q.price>0&&X.yh>0?(q.price/X.yh-1)*100:null,vol:X.vol,av10:X.av10,
+    pe:X.pe,fpe:fpe>0&&fpe<10000?fpe:null,eps:X.eps,feps:fe,ps:X.ps,
+    pb:q.price>0&&f?.bv>0?q.price/f.bv:null,beta:f?.beta??X.beta,shs:X.shs??f?.sh,
+    div:X.div,dy:X.dy
+  };
+  function cell(k){
+    const kind=POS_TABLE_COLS[k][2];
+    if(kind==='cap'){
+      const cap=detCapValue(it,detailQuote,it.cur);
+      return {v:cap.value>0?convertCur(cap.value,cap.cur,dispCur()):null,text:cap.text};
+    }
+    if(kind==='date'){
+      const text=k==='earn'?detNextEarnings(it,detailQuote):detFmtDate(X.exd);
+      return {v:ptDate(text),text};
+    }
+    const raw=kind==='text'?ptText(vals[k]):ptNum(vals[k]);
+    if(raw==null||(kind==='big'&&raw<=0))return {v:null,text:DET_DASH};
+    let v=raw, text=raw, color='';
+    switch(kind){
+      case 'weight': text=fmtW(raw); break;
+      case 'pctChange': text=fmtPct(raw); color=cls(raw); break;
+      case 'moneyChange': text=fmtSigned(raw,D.cur); color=cls(raw); break;
+      case 'money': text=fmtMoney(raw,D.cur); break;
+      case 'holdingPrice': text=fmtHoldingPrice(raw,priceCur); v=convertCur(raw,priceCur,dispCur()); break;
+      case 'qty': text=fmtQtyP(raw); break;
+      case 'quotePrice': text=fmtPrice(raw,qCur); v=convertCur(raw,qCur,dispCur()); break;
+      case 'range': text=fmtPrice(raw,qCur)+' – '+fmtPrice(X.high,qCur); v=convertCur(raw,qCur,dispCur()); break;
+      case 'percent': text=detFmtN(raw,2)+'%'; break;
+      case 'big': text=detFmtBig(raw); break;
+      case 'number2': text=detFmtN(raw,2); break;
+      case 'number3': text=detFmtN(raw,3); break;
+      case 'multiple': text=detFmtN(raw,2)+'x'; break;
+    }
+    return {v,text,color};
+  }
+  return {sym:p.sym,name:ptText(a.name)||ptText(q.name)||'',cells:Object.fromEntries(keys.map(k=>[k,cell(k)]))};
+}
+let posTableFrame=0, posTableRedrawPending=false, posTableTouching=false, posTableReleaseFrame=0;
+let posTableIssLoad=false, posTableFundLoad=false;
+function posTablePin(){
+  if(posTableFrame)return;
+  posTableFrame=requestAnimationFrame(()=>{
+    posTableFrame=0;
+    const wrap=$('posTableScroll'), table=wrap?.firstElementChild;
+    if(!table||!wrap.clientWidth)return;
+    const r=table.getBoundingClientRect(), h=table.tHead.offsetHeight;
+    const top=document.querySelector('header.top').getBoundingClientRect().bottom;
+    // A horizontal overflow ancestor prevents native page-relative sticky top. Keep the
+    // original header inside that scroller, bounded to the table, with no second scrollport.
+    table.style.setProperty('--pos-table-head-y',Math.max(0,Math.min(top-r.top,r.height-h))+'px');
+  });
+}
+function renderPosTable(S){
+  posTableRedrawPending=false;
+  const list=$('posList'), {cols,sort}=posTablePrefs, keys=['symbol',...cols];
+  const repaint=()=>{
+    if(posView()!=='compact'||!$('posTableScroll'))return;
+    if(listTouch||posTableTouching)posTableRedrawPending=true;
+    else renderPosTable(computeAll());
+  };
+  if(cols.includes('mcap')&&!issData&&!posTableIssLoad){
+    posTableIssLoad=true;
+    etfIssuer().then(()=>{posTableIssLoad=false;if(issData&&posTablePrefs.cols.includes('mcap'))repaint();})
+      .catch(()=>{posTableIssLoad=false;});
+  }
+  if(cols.includes('pb')&&!fundData&&!posTableFundLoad){
+    posTableFundLoad=true;
+    fundLoad().then(()=>{posTableFundLoad=false;if(fundData&&posTablePrefs.cols.includes('pb'))repaint();})
+      .catch(()=>{posTableFundLoad=false;});
+  }
+  const ctrl=JSON.stringify([I18n.language,cols,sort]);
+  let wrap=$('posTableScroll');
+  if(!wrap){
+    list.innerHTML=`<div id="posTableScroll" class="pos-table-scroll"><table class="pos-table"><thead></thead><tbody></tbody></table></div>`;
+    wrap=$('posTableScroll');
+    wrap.addEventListener('scroll',()=>wrap.classList.toggle('pt-scrolled',Math.abs(wrap.scrollLeft)>1),{passive:true});
+  }
+  const table=wrap.firstElementChild, head=table.tHead, body=table.tBodies[0];
+  table.setAttribute('aria-label',ptLabel('Positions','פוזיציות'));
+  if(wrap.dataset.config!==ctrl){
+    const focused=document.activeElement?.dataset?.ptSort;
+    head.innerHTML=`<tr>${keys.map(k=>{
+      const on=sort.key===k, arrow=sort.dir==='desc'?'▼':'▲';
+      return `<th scope="col" class="${k==='symbol'?'pt-symbol':POS_TABLE_COLS[k][2]==='text'?'':'pt-num'}"${on?` aria-sort="${sort.dir==='desc'?'descending':'ascending'}"`:''}><button type="button" data-pt-sort="${k}">${esc(ptCol(k))}${on?` <span aria-hidden="true">${arrow}</span>`:''}</button></th>`;
+    }).join('')}</tr>`;
+    if(focused) head.querySelector(`[data-pt-sort="${focused}"]`)?.focus({preventScroll:true});
+    wrap.dataset.config=ctrl;
+  }
+  const locale=I18n.language==='en'?'en':'he';
+  const collator=new Intl.Collator(locale,{numeric:true,sensitivity:'base'});
+  const requested=keys.includes(sort.key)?keys:[...keys,sort.key];
+  const rows=S.positions.map(p=>posTableRow(p,requested));
+  rows.sort((a,b)=>{
+    const x=a.cells[sort.key].v,y=b.cells[sort.key].v;
+    if(x==null||y==null){if((x==null)!==(y==null))return x==null?1:-1;}
+    else {const cmp=typeof x==='string'?collator.compare(x,y):x-y;if(cmp)return sort.dir==='asc'?cmp:-cmp;}
+    return collator.compare(a.sym,b.sym);
+  });
+  const existing=new Map([...body.rows].map(tr=>[tr.dataset.ptSym,tr]));
+  rows.forEach((r,i)=>{
+    let tr=existing.get(r.sym);
+    if(!tr){tr=document.createElement('tr');tr.dataset.ptSym=r.sym;}
+    else existing.delete(r.sym);
+    const data=JSON.stringify([locale,keys,r.name,cols.map(k=>[r.cells[k].text,r.cells[k].color])]);
+    if(tr.dataset.cells!==data){
+      const focused=tr.contains(document.activeElement);
+      if(!tr.firstElementChild||tr.dataset.name!==r.name){
+        tr.innerHTML=`<th scope="row" class="pt-symbol"><button type="button" class="pt-open">${logoHtml(r.sym)}<span><strong><bdi dir="ltr">${esc(r.sym)}</bdi></strong>${r.name?`<small title="${esc(r.name)}">${esc(r.name)}</small>`:''}</span></button></th>`;
+        tr.dataset.name=r.name;
+      }
+      while(tr.cells.length>1)tr.deleteCell(-1);
+      tr.insertAdjacentHTML('beforeend',cols.map(k=>{
+        const c=r.cells[k], text=POS_TABLE_COLS[k][2]==='text';
+        return `<td class="${text?'':'pt-num pt-'+k}${c.color?' '+c.color:''}">${text?esc(c.text):`<bdi dir="ltr">${esc(c.text)}</bdi>`}</td>`;
+      }).join(''));
+      if(focused&&document.activeElement===document.body)tr.querySelector('button').focus({preventScroll:true});
+      tr.dataset.cells=data;
+    }
+    if(tr!==body.rows[i])body.insertBefore(tr,body.rows[i]||null);
+  });
+  existing.forEach(tr=>tr.remove());
+  posTablePin();
+}
+function posTableEditor(){
+  const draft=[...posTablePrefs.cols];let resetSort=false;
+  openSheet(`<div class="nav-order-editor pos-table-editor" id="posTableEditor"><h3>${ptLabel('Columns','עמודות')}</h3><div class="nav-order-help">${ptLabel('Drag checked columns to reorder them. Check a column to add it to the table.','גררו עמודות מסומנות כדי לשנות סדר. סמנו עמודה כדי להוסיף אותה לטבלה.')}</div><div id="posTableEditorRows"></div><div class="btn-row"><button type="button" class="btn btn-primary" id="posTableSave">${ptLabel('Save','שמור')}</button><button type="button" class="btn btn-light" data-close>${ptLabel('Cancel','ביטול')}</button><button type="button" class="btn btn-light" id="posTableReset">${ptLabel('Reset','איפוס')}</button></div></div>`);
+  const root=$('posTableEditorRows'), sheet=$('sheet');
+  function draw(focus){
+    navDragStop();
+    const row=(k,on)=>`<div class="nav-order-item"${on?` data-nav-key="${k}"`:''}><input id="posTableCheck-${k}" data-pt-check="${k}" type="checkbox"${on?' checked':''}${on&&draft.length===1?' disabled':''}><label class="nav-order-label" for="posTableCheck-${k}">${esc(ptCol(k))}</label>${on?`<button type="button" class="nav-order-grab" data-nav-grab="${k}" aria-label="${esc(ptLabel('Reorder ','שינוי סדר: ')+ptCol(k))}">≡</button>`:''}</div>`;
+    root.innerHTML=`<div id="posTableVisible">${draft.map(k=>row(k,true)).join('')}</div>`+POS_TABLE_GROUPS.map(([en,he,group])=>{
+      const off=Object.keys(group).filter(k=>!draft.includes(k));
+      return off.length?`<h4>${esc(ptLabel(en,he))}</h4>${off.map(k=>row(k,false)).join('')}`:'';
+    }).join('');
+    navDragBind($('posTableVisible'),draft,sheet);
+    root.querySelectorAll('[data-nav-grab]').forEach(b=>b.onkeydown=e=>{
+      if(e.key!=='ArrowUp'&&e.key!=='ArrowDown')return;
+      e.preventDefault();
+      const k=b.dataset.navGrab,i=draft.indexOf(k), j=i+(e.key==='ArrowUp'?-1:1);
+      if(j>=0&&j<draft.length){[draft[i],draft[j]]=[draft[j],draft[i]];draw(`[data-nav-grab="${k}"]`);}
+    });
+    if(focus)root.querySelector(focus)?.focus({preventScroll:true});
+  }
+  root.onchange=e=>{
+    const b=e.target.closest('[data-pt-check]');if(!b)return;
+    const k=b.dataset.ptCheck;
+    if(b.checked&&!draft.includes(k))draft.push(k);
+    else if(!b.checked&&draft.length>1) draft.splice(draft.indexOf(k),1);
+    draw(`#posTableCheck-${k}`);
+  };
+  $('posTableReset').onclick=()=>{resetSort=true;draft.splice(0,draft.length,...POS_TABLE_DEFAULT);draw();sheet.scrollTop=0;};
+  $('posTableSave').onclick=()=>{
+    const sort=resetSort?posTableDefault().sort:posTablePrefs.sort;
+    if(!posTableSave(posTableValidate({version:1,cols:draft,sort})))return;
+    closeSheet();renderPortfolio(computeAll());$('posTableEdit').focus({preventScroll:true});
+  };
+  draw();
+}
+
 function renderPortfolio(S){
   renderCash(S); renderSplitSug(); renderSortBar(S.positions.length);
-  S = Object.assign({}, S, {positions: sortPositions(S.positions)}); sortPending = null;
+  const tableView=posView()==='compact';
+  if(!tableView) S = Object.assign({}, S, {positions: sortPositions(S.positions)});
+  sortPending = null;
   $('posCount').textContent = S.positions.length ? String(S.positions.length) : '';
   // the change-from-cost % lives in the details (expanded row / detail sheet); the collapsed row shows it only while
   // sorting by it, so the order makes sense
   const showU = effSort().k==='unreal';
-  $('posCols').hidden = !S.positions.length; $('posColD').firstChild.textContent = showU ? I18n.p("ui-0181","יומי / מעלות") : I18n.p("ui-0182","יומי");
+  $('posTableControls').hidden = !tableView;
+  $('posCols').hidden = tableView || !S.positions.length; $('posColD').firstChild.textContent = showU ? I18n.p("ui-0181","יומי / מעלות") : I18n.p("ui-0182","יומי");
   if(!S.positions.length){
     $('posList').innerHTML = state.txs.length ? I18n.p("ui-0183","<div class=\"empty\">אין פוזיציות פתוחות</div>") :
       (isAllView() ? `<div class="empty"><div class="big">📚</div><div>${I18n.p("ui-1520","אין פוזיציות בתיקים. בחרו תיק כדי להוסיף עסקה.")}</div></div>` :
       `${I18n.p("ui-0184","<div class=\"empty\"><div class=\"big\">💼</div><div>התיק ריק. מתחילים בהפקדת מזומן ואז קנייה.</div>\n       <div class=\"btn-row\" style=\"margin-top:12px\"><button class=\"btn btn-primary\" data-new=\"deposit\">⬇️ הפקדה</button><button class=\"btn btn-light\" data-new=\"buy\">🛒 קנייה</button></div></div>")}`);
-  } else if(posView()==='compact'){
-    // compact: one slim row per holding (value + daily change); tap expands the details inline, state kept in ui.expanded
-    $('posList').innerHTML = S.positions.map(p=>{
-      const cur = p.cur, F = cardFields(p), f = (k, tag='b')=>`<${tag} data-f="${k}" class="${F[k][1]}">${F[k][0]}</${tag}>`, open = ui.expanded.has(p.sym), short = p.qty < 0;
-      shownPrice[p.sym] = sessionLast(p);
-      const tag = (short ? I18n.p("ui-0185","<span class=\"tag short\">שורט</span>") : p.manual ? I18n.p("ui-0186","<span class=\"tag manual\">ידני</span>") : p.est && !Object.hasOwn(HISTORICAL_QUOTE_REFERENCE,p.sym) ? I18n.p("ui-0187","<span class=\"tag err\">אין מחיר</span>") : '') + portPtags(p.sym);
-      return `<div class="pcard pc${open?' open':''}" data-sym="${esc(p.sym)}">
-        <button class="pc-h pgrid" data-ctoggle aria-expanded="${open}">
-          ${logoHtml(p.sym)}
-          <div class="pc-n"><div class="psym"><span class="ltr">${esc(p.sym)}</span>${tag}</div><div class="pname" title="${esc(p.asset.name||'')}">${esc(p.asset.name||'')}</div></div>
-          <div class="pcol pc-s" data-spark="${esc(p.sym)}">${sparkCell(p)}</div>
-          <div class="pcol pc-w">${f('hw','span')}</div>
-          <div class="pcol pc-v"><span data-f="mvr" class="${F.mvr[1]}">${F.mvr[0]}</span></div><div class="pcol pc-m num" data-mcap>${capT(posCap(p), cur)}</div>
-          <div class="pcol pc-d${showU?' two':''}">${f('hd')}${showU?f('hu'):''}${f('he','span')}${f('hp','span')}</div>
-        </button>
-        ${positionInlineBody(p,F)}</div>`;
-    }).join('');
-    requestAnimationFrame(rowChartsSync);
+  } else if(tableView){
+    renderPosTable(S);
   } else {
     $('posList').innerHTML = S.positions.map(p=>{
       const short = p.qty < 0, cur = p.cur, F = cardFields(p);
@@ -4983,7 +5227,6 @@ function renderPortfolio(S){
     }).join('');
     requestAnimationFrame(rowChartsSync);
   }
-  $('posList').classList.toggle('compact', posView()==='compact');
   document.documentElement.classList.toggle('pv-heat', posView()==='heat');
   syncCashPill();
   $('posView').querySelectorAll('[data-view]').forEach(b=>{ const on = b.dataset.view===posView(); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
@@ -5058,6 +5301,13 @@ $('closedWrap').addEventListener('click', e=>{
 });
 // Patch the existing cards in place (no re-render) and flash changed prices; returns false if the layout must be rebuilt
 function patchPortfolio(S){
+  if(posView()==='compact'){
+    if(!$('posTableScroll')||!S.positions.length)return false;
+    renderCash(S);
+    if(listTouch||posTableTouching) posTableRedrawPending=true;
+    else renderPosTable(S);
+    return true;
+  }
   const cards = $('posList').querySelectorAll('.pcard');
   if(cards.length !== S.positions.length || !cards.length) return false;
   if(($('posList').querySelector('.pcard.pc') ? 'compact' : 'full') !== posView()) return false;
@@ -5779,9 +6029,9 @@ function morphKids(a, b){ const A = [...a.childNodes], Bn = [...b.childNodes];
     morphKids(x, y); }
   for(let i=A.length-1;i>=Bn.length;i--) a.removeChild(A[i]); }
 const M = el=>({ set h(v){ morph(el, v); } });
-function renderHeat(S){ const map = $('heatMap'), sum = $('heatSum'); if(!map) return; const on = posView()==='heat';
+function renderHeat(S){ const map = $('heatMap'), sum = $('heatSum'); if(!map) return; const on = posView()==='heat', table = posView()==='compact';
   const items = S.positions.filter(p=>p.qty > 0 && p.weight > 0).map(p=>({sym:p.sym, v:p.weight, wt:p.weight, p:p.dayPct, pre:null})).sort((a,b)=>b.v-a.v);
-  map.hidden = !on || !items.length; sum.hidden = !items.length; $('posList').hidden = on; $('posSort').hidden = on || S.positions.length < 2; $('posCols').hidden = on || !S.positions.length;
+  map.hidden = !on || !items.length; sum.hidden = !items.length; $('posList').hidden = on; $('posSort').hidden = on || table || S.positions.length < 2; $('posCols').hidden = on || table || !S.positions.length;
   const up = items.filter(x=>x.p > 0.004).length, dn = items.filter(x=>x.p < -0.004).length; M(sum).h = `<span class="hs-ud"><b class="pos">▲${up}</b> <b class="neg">▼${dn}</b></span>`;   // v113: the 'גודל = % מהתיק · צבע = שינוי יומי' hint is gone; counts stay, in both views
   if(map.hidden){ heatKey = ''; return; }
   const W = map.clientWidth, H = map.clientHeight; if(!W || !H) return;
@@ -7718,12 +7968,19 @@ function fwdCells(it, q){ const X = (q && q.x) || {}, px = q && q.price, B = s=>
   const epsCell = [fe==null ? '--' : epsTxt, gr==null ? '' : B((gr>=0?'+':'')+gr.toFixed(1)+'%')+I18n.p("ui-0643"," לעומת TTM"), {ttl:I18n.p("ux-0573","רווח למניה צפוי (Forward EPS)"), tip:`${I18n.p("ux-0575","<p><b>רווח למניה צפוי</b> = הערכת קונצנזוס האנליסטים לרווח למניה ב־12 החודשים הבאים. והיא הבסיס למכפיל הרווח הצפוי.</p>")}${gr!=null ? `${I18n.p("ux-0574","<p>לעומת הרווח למניה ב־12 החודשים האחרונים (")}${B(fmtPrice(X.eps, cur))}): ${B((gr>=0?'+':'')+gr.toFixed(1)+'%')}.</p>` : ''}${I18n.p("ux-0576","<p>תחזית – לא נתון מדווח, ועשויה להשתנות.</p>")}${src}`}];
   return {pe:peCell, eps:epsCell}; }
 // ETF "שווי שוק" = the fund's total net assets (AUM) as published by the issuer, with its as-of date (holdings/issuer.json "netAssets", written daily by scripts/net-assets.cjs).
-// A US ETF without a verified issuer value shows "--" (CNBC's cap for funds is not net assets); non-US funds keep the quote cap. Sorting / position-cap columns are untouched (q.mcap).
+// A US ETF without a verified issuer value shows "--" (CNBC's cap for funds is not net assets); non-US funds keep the quote cap. Legacy position-cap fields still use q.mcap.
 function naInfo(it){ const t = String(it.sym||'').toUpperCase(), n = issData && issData.netAssets && issData.netAssets[t]; return n && n.v > 0 ? n : null; }
-function capCell(it, q, cur){ const n = naInfo(it), etf = it.type==='etf' || !!n;
-  if(n) return [fmtCap(n.v, 'USD'), n.asOf ? I18n.p("ui-0644","נכון ל־")+fmtDate(n.asOf) : '', {ttl:I18n.p("ux-0577","שווי שוק של קרן"), tip:I18n.p("ux-0578","<p>בקרנות סל מוצג <b>סך הנכסים המנוהלים בקרן</b> (Net Assets), כפי שהמנפיק מפרסם, עם תאריך הנתון. זה לא שווי ליחידה (NAV).</p>")}];
-  if(etf && marketOf(it.sym)==='us'){ if(!issData) etfIssuer().then(()=>{ if(detItem()) drawDet(); }); return DET_DASH; }
-  return q && q.mcap ? fmtCap(q.mcap, cur) : DET_DASH; }
+function detCapValue(it,q,cur){
+  const n=naInfo(it);
+  if(n)return {value:n.v,cur:'USD',text:fmtCap(n.v,'USD'),netAssets:n};
+  const needsIssuer=it.type==='etf'&&marketOf(it.sym)==='us';
+  if(needsIssuer||!q?.mcap)return {value:null,cur,text:DET_DASH,needsIssuer};
+  return {value:num(q.mcap),cur,text:fmtCap(q.mcap,cur)};
+}
+function capCell(it, q, cur){ const cap=detCapValue(it,q,cur), n=cap.netAssets;
+  if(n) return [cap.text, n.asOf ? I18n.p("ui-0644","נכון ל־")+fmtDate(n.asOf) : '', {ttl:I18n.p("ux-0577","שווי שוק של קרן"), tip:I18n.p("ux-0578","<p>בקרנות סל מוצג <b>סך הנכסים המנוהלים בקרן</b> (Net Assets), כפי שהמנפיק מפרסם, עם תאריך הנתון. זה לא שווי ליחידה (NAV).</p>")}];
+  if(cap.needsIssuer&&!issData) etfIssuer().then(()=>{ if(detItem()) drawDet(); });
+  return cap.text; }
 // Official issuer fund metrics (holdings/etf-metrics.json): fund P/E, P/B, expense ratio and holdings count as the issuer
 // publishes them, each with the official as-of date. Published portfolio statistics - never recomputed from the live price.
 // The 4th array element opts the cell into rendering its muted as-of small line; existing cells keep their current look.
@@ -7741,12 +7998,13 @@ function emCells(it){ const r = emInfo(it) || {};
     holdings: [hc(r.holdingsCount), asOf, {ttl:I18n.p("ui-1610","מספר החזקות"), tip:`<p class="ib-f">${I18n.p("ux-0748","מספר ההחזקות בתיק הקרן, כפי שהמנפיק מפרסם.")}</p>${srcLine}`}, 1]
   };
 }
-function detRows(it, q){ const X = (q && q.x) || {}, FC = fundCells(it, q), FW = fwdCells(it, q), cur = it.cur, pr = v=>v==null || !isFinite(v) ? DET_DASH : fmtPrice(v, cur), pc = (X.high!=null && X.low!=null && q && q.prev) ? (X.high-X.low)/q.prev*100 : null;
+function detNextEarnings(it,q){ return isFundDet(it)?DET_DASH:detFmtDate(q?.x?.ne); }
+function detRows(it, q, summaryQ=q){ const X = (q && q.x) || {}, FC = fundCells(it, q), FW = fwdCells(it, q), cur = it.cur, pr = v=>v==null || !isFinite(v) ? DET_DASH : fmtPrice(v, cur), pc = (X.high!=null && X.low!=null && q && q.prev) ? (X.high-X.low)/q.prev*100 : null;
   if(isFundDet(it)){ const EM = emCells(it); return [
     [I18n.p("ui-0645","פתיחה"), pr(X.open)], [I18n.p("ui-0646","סגירה קודמת"), pr(q && q.prev)], [I18n.p("ui-0647","טווח יומי %"), pc!=null ? pc.toFixed(2)+'%' : DET_DASH],
     [I18n.p("ui-0648","שיא 52 שבועות"), pr(X.yh)], [I18n.p("ui-0649","שפל 52 שבועות"), pr(X.yl)], [I18n.p("ui-0650","ווליום יומי"), FC.vol],
     [I18n.p("ui-1607","מכפיל רווח (קרן)"), EM.pe], [I18n.p("ui-1608","מכפיל הון (קרן)"), EM.pb], [I18n.p("ui-1609","דמי ניהול"), EM.ter],
-    [I18n.p("ui-1610","מספר החזקות"), EM.holdings], [I18n.p("ui-0658","מניות במחזור"), detFmtBig(X.shs)], [I18n.p("ui-0659","שווי שוק"), capCell(it, q, cur)],
+    [I18n.p("ui-1610","מספר החזקות"), EM.holdings], [I18n.p("ui-0658","מניות במחזור"), detFmtBig(X.shs)], [I18n.p("ui-0659","שווי שוק"), capCell(it, summaryQ, cur)],
     [I18n.p("ui-0660","דיבידנד"), pr(X.div)], [I18n.p("ui-0661","תשואת דיבידנד"), X.dy!=null ? X.dy.toFixed(2)+'%' : DET_DASH], [I18n.p("ui-0662","תאריך אקס-דיבידנד"), detFmtDate(X.exd)],
     [I18n.p("ui-0664","בטא"), FC.beta]]; }
   const a3 = av3m[it.sym]; return [
@@ -7755,9 +8013,9 @@ function detRows(it, q){ const X = (q && q.x) || {}, FC = fundCells(it, q), FW =
   [I18n.p("ui-0651","רווח למניה (EPS)"), pr(X.eps)], [I18n.p("ui-0652","מכפיל רווח (TTM)"), detFmtN(X.pe, 2)], [I18n.p("ui-0653","מכפיל רווח צפוי"), FW.pe],
   [I18n.p("ui-0654","רווח למניה צפוי"), FW.eps], [I18n.p("ui-0655","מכפיל הון (P/B)"), FC.pb], [I18n.p("ui-0656","מכפיל מכירות (P/S)"), detFmtN(X.ps, 3)],
   [I18n.p("ui-0657","הון עצמי למניה"), FC.bv],
-  [I18n.p("ui-0658","מניות במחזור"), detFmtBig(X.shs)], [I18n.p("ui-0659","שווי שוק"), capCell(it, q, cur)], ['Free Float', FC.fl],
+  [I18n.p("ui-0658","מניות במחזור"), detFmtBig(X.shs)], [I18n.p("ui-0659","שווי שוק"), capCell(it, summaryQ, cur)], ['Free Float', FC.fl],
   [I18n.p("ui-0660","דיבידנד"), pr(X.div)], [I18n.p("ui-0661","תשואת דיבידנד"), X.dy!=null ? X.dy.toFixed(2)+'%' : DET_DASH], [I18n.p("ui-0662","תאריך אקס-דיבידנד"), detFmtDate(X.exd)],
-  [I18n.p("ui-0663","דוח הבא"), detFmtDate(X.ne)], [I18n.p("ui-0664","בטא"), FC.beta]]; }
+  [I18n.p("ui-0663","דוח הבא"), detNextEarnings(it,summaryQ)], [I18n.p("ui-0664","בטא"), FC.beta]]; }
 // v161: the 'פרטים' grid is shared by the instrument sheet and the position sheet (תיק) – detItem() is whichever is open
 let posDet = null, posDetAt = 0;
 function detItem(){ return instSheet ? instSheet.it : (sheetSym ? posDet : null); }
@@ -7793,9 +8051,9 @@ function detailFinancialProvenance(it,g){
   if(cells[15]&&f&&f.fl)add(cells[15],(f.fls==='Y'?'Yahoo':'SEC-derived')+' · '+date(f.fld)+' · '+tx('הערכה','Estimate'));
 }
 
-function drawDet(){ const it = detItem(), g = $('isDetG'); if(!it || !g) return; detFundDataEnsure(it); const q = iq(it); updateCompanyCap(it,q||(sheetSym===it.sym?state.quotes[it.sym]:null));
+function drawDet(){ const it = detItem(), g = $('isDetG'); if(!it || !g) return; detFundDataEnsure(it); const q = iq(it), summaryQ=q||(sheetSym===it.sym?state.quotes[it.sym]:null); updateCompanyCap(it,summaryQ);
   g.classList.toggle('det-co', !!(isFundDet(it) || (it.sec && it.type==='stock' && !it.y && !naInfo(it) && !emInfo(it))));   // two-column layout for company cards and fund/ETF details (same detRows); 3-col nth-child rules are overridden below for .det-co
-  g.innerHTML = detRows(it, q).map(([l,v])=>{ if(Array.isArray(v)){ const [val, sub, t, showSub] = v, na = val==='--';
+  g.innerHTML = detRows(it, q, summaryQ).map(([l,v])=>{ if(Array.isArray(v)){ const [val, sub, t, showSub] = v, na = val==='--';
       return `<div class="fx"><span>${l}${t ? ib(t.tip, t.ttl, t.warn?'warn':'') : ''}</span><b class="num${na?' na':''}${l===I18n.p("ui-0665","מכפיל הון (P/B)") && val!==g.dataset.pbv ? ' tick' : ''}">${val}</b>${showSub && sub ? `<small>${sub}</small>` : ''}</div>`; }
     return `<div><span>${l}</span><b class="num${v===DET_DASH||v==='…'?' na':''}">${v}</b></div>`; }).join('');
   detailFinancialProvenance(it,g);
@@ -9708,7 +9966,7 @@ const NAV_ORDER_LABELS={news:['📰','חדשות'],watch:['👀','רשימת מ�
 let navOrderDraft=null,navVisibleDraft=null,moreOrderDraft=null,navDrag=null;
 function navDragStop(){const d=navDrag;if(!d)return;navDrag=null;cancelAnimationFrame(d.frame);d.ghost.remove();d.row.style.opacity='';d.row.classList.remove('dragging');try{if(d.list.hasPointerCapture(d.pointerId))d.list.releasePointerCapture(d.pointerId)}catch(_){}}
 function navDragMove(y){const d=navDrag;if(!d)return;d.y=y;d.ghost.style.top=(y-d.offset)+'px';const others=[...d.list.children].filter(r=>r!==d.row);const to=others.filter(r=>{const b=r.getBoundingClientRect();return y>b.top+b.height/2}).length;const from=d.draft.indexOf(d.key);if(from!==to){d.draft.splice(from,1);d.draft.splice(to,0,d.key);d.list.insertBefore(d.row,others[to]||null)}}
-function navDragBind(list,draft){list.onpointerdown=e=>{const handle=e.target.closest('[data-nav-grab]');if(!handle||e.button!==0||navDrag)return;e.preventDefault();const row=handle.closest('[data-nav-key]'),r=row.getBoundingClientRect(),ghost=row.cloneNode(true);ghost.classList.add('dragging','nav-order-ghost');ghost.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;box-sizing:border-box;pointer-events:none;z-index:10000;background:var(--card);margin:0`;ghost.setAttribute('aria-hidden','true');document.body.appendChild(ghost);row.style.opacity='.25';navDrag={key:row.dataset.navKey,row,list,draft,ghost,pointerId:e.pointerId,offset:e.clientY-r.top,y:e.clientY,frame:0};list.setPointerCapture(e.pointerId);const auto=()=>{const d=navDrag;if(!d)return;if(!list.isConnected){navDragStop();return}const top=Math.max(0,document.querySelector('header')?.getBoundingClientRect().bottom||0),bottom=Math.min(innerHeight,document.querySelector('nav.bottom')?.getBoundingClientRect().top||innerHeight),edge=48;let dy=0;if(d.y<top+edge)dy=-Math.min(12,Math.max(2,(top+edge-d.y)/4));else if(d.y>bottom-edge)dy=Math.min(12,Math.max(2,(d.y-bottom+edge)/4));if(dy)window.scrollBy(0,dy);navDragMove(d.y);if(navDrag)d.frame=requestAnimationFrame(auto)};navDrag.frame=requestAnimationFrame(auto)};list.onpointermove=e=>{if(!navDrag||e.pointerId!==navDrag.pointerId)return;e.preventDefault();navDragMove(e.clientY)};const stop=e=>{if(navDrag&&e.pointerId===navDrag.pointerId)navDragStop()};list.onpointerup=stop;list.onpointercancel=stop;list.onlostpointercapture=stop;}
+function navDragBind(list,draft,scroller){list.onpointerdown=e=>{const handle=e.target.closest('[data-nav-grab]');if(!handle||e.button!==0||navDrag)return;e.preventDefault();const row=handle.closest('[data-nav-key]'),r=row.getBoundingClientRect(),ghost=row.cloneNode(true);ghost.classList.add('dragging','nav-order-ghost');ghost.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;box-sizing:border-box;pointer-events:none;z-index:10000;background:var(--card);margin:0`;ghost.setAttribute('aria-hidden','true');document.body.appendChild(ghost);row.style.opacity='.25';navDrag={key:row.dataset.navKey,row,list,draft,ghost,pointerId:e.pointerId,offset:e.clientY-r.top,y:e.clientY,frame:0};list.setPointerCapture(e.pointerId);const auto=()=>{const d=navDrag;if(!d)return;if(!list.isConnected){navDragStop();return}const r=scroller?.getBoundingClientRect(),top=Math.max(0,r?.top??document.querySelector('header')?.getBoundingClientRect().bottom??0),bottom=Math.min(innerHeight,r?.bottom??document.querySelector('nav.bottom')?.getBoundingClientRect().top??innerHeight),edge=48;let dy=0;if(d.y<top+edge)dy=-Math.min(12,Math.max(2,(top+edge-d.y)/4));else if(d.y>bottom-edge)dy=Math.min(12,Math.max(2,(d.y-bottom+edge)/4));if(dy)(scroller||window).scrollBy(0,dy);navDragMove(d.y);if(navDrag)d.frame=requestAnimationFrame(auto)};navDrag.frame=requestAnimationFrame(auto)};list.onpointermove=e=>{if(!navDrag||e.pointerId!==navDrag.pointerId)return;e.preventDefault();navDragMove(e.clientY)};const stop=e=>{if(navDrag&&e.pointerId===navDrag.pointerId)navDragStop()};list.onpointerup=stop;list.onpointercancel=stop;list.onlostpointercapture=stop;}
 
 function navOrderValid(v){return Array.isArray(v)&&v.length===NAV_ORDER_DEFAULT.length&&new Set(v).size===v.length&&v.every(k=>NAV_ORDER_DEFAULT.includes(k))}
 function navOrderRead(){
@@ -11062,9 +11320,38 @@ document.addEventListener('click', e=>{ if(posSortMenu && !e.target.closest('#po
 });
 document.addEventListener('keydown', e=>{ if(e.key==='Escape' && posSortMenu){ posSortMenu = false; renderSortBar(computeAll().positions.length); $('posSort').querySelector('[data-possortmenu]')?.focus(); } if(e.key==='Escape' && (portMenuOpen||alPortMenuOpen)){ closePortMenus(); renderPortSwitch(); } });
 $('btnPerfTop').addEventListener('click', ()=>setTab('perf'));   // portfolio-toolbar performance shortcut: opens the same existing performance screen as the bottom-nav button
+$('posTableEdit').addEventListener('click',posTableEditor);
+window.addEventListener('scroll',posTablePin,{passive:true});
+window.addEventListener('resize',posTablePin,{passive:true});
+(new ResizeObserver(posTablePin)).observe(document.querySelector('header.top'));
 $('posList').addEventListener('pointerdown', ()=>{ listTouch = true; });
-['pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev, ()=>{ if(!listTouch) return; listTouch = false; if(sortPending) setTimeout(()=>{ if(sortPending && !listTouch) reorderCards(sortPending); }, 250); }));
+function flushPosTableAfterTouch(){
+  if(!posTableRedrawPending||listTouch||posTableTouching||posTableReleaseFrame)return;
+  posTableReleaseFrame=requestAnimationFrame(()=>{
+    posTableReleaseFrame=0;
+    if(!posTableRedrawPending||listTouch||posTableTouching)return;
+    posTableRedrawPending=false;
+    if(posView()==='compact'&&$('posTableScroll'))renderPosTable(computeAll());
+  });
+}
+['pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev, ()=>{
+  if(listTouch){listTouch=false;if(sortPending)setTimeout(()=>{if(sortPending&&!listTouch)reorderCards(sortPending);},250);}
+  flushPosTableAfterTouch();
+}));
+$('posList').addEventListener('touchstart',e=>{if(e.target.closest('#posTableScroll'))posTableTouching=true;},{passive:true});
+['touchend','touchcancel'].forEach(ev=>document.addEventListener(ev,e=>{
+  if(!posTableTouching||e.touches.length)return;
+  posTableTouching=false;listTouch=false;flushPosTableAfterTouch();
+},{passive:true}));
 $('posList').addEventListener('click', e=>{ if(e.target.closest('.ct-expand')) return; const n = e.target.closest('[data-new]'); if(n) return openTxForm(n.dataset.new);
+  const sorted=e.target.closest('[data-pt-sort]');
+  if(sorted){
+    const key=sorted.dataset.ptSort, prev=posTablePrefs.sort;
+    const dir=prev.key===key?(prev.dir==='asc'?'desc':'asc'):POS_TABLE_COLS[key][2]==='text'?'asc':'desc';
+    if(posTableSave({...posTablePrefs,sort:{key,dir}})) renderPosTable(computeAll());
+    return;
+  }
+  const tr=e.target.closest('[data-pt-sym]');if(tr)return openPosition(tr.dataset.ptSym);
   const cm = e.target.closest('.pcard.pc,.pcard.full-inline');
   if(cm){ const sym = cm.dataset.sym;
     if(e.target.closest('[data-ctoggle]')){ const o = !cm.classList.contains('open'); cm.classList.toggle('open', o); cm.querySelector('[data-ctoggle]').setAttribute('aria-expanded', o); if(o){rowRange[sym]='YTD';rowStyle[sym]='candle';const el=cm.querySelector('.pc-chart'),old=rowCharts.get(el);if(old){old.remove();rowCharts.delete(el)}ui.expanded.add(sym)} else ui.expanded.delete(sym); rowChartsSync(); return; }
