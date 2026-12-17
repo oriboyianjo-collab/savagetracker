@@ -6,6 +6,7 @@
 // Fails loudly if queue acknowledgement is unavailable. Durable Object alarms own readiness/delivery retries.
 const { execFileSync } = require('child_process');
 const fs = require('fs');
+const { createHash } = require('node:crypto');
 const path = require('path');
 require('../alerts-core.js');
 const pushScore = require('./push-score.cjs');
@@ -43,7 +44,27 @@ function alertReports(r0, r1, now = Date.now(), cap = 120) {
   return out.slice(0, cap);
 }
 
-// ST-PUSH-FILTER (Part A, review v1): score the already-read newest-80 list and attach
+// Use the exact commit range, not a refreshed timestamp, to find public-text changes anywhere in the feed.
+// Formatting, source metadata, translations' provenance, and array order alone aren't update alerts.
+const newsId = (item) => item && item['מזהה'];
+const publicText = (item) => JSON.stringify(['כותרת', 'כותרת_en', 'summary', 'summary_en', 'טקסט', 'טקסט_en']
+  .map((field) => String(item[field] ?? '').trim()));
+function newsCandidates(before, after) {
+  const previous = new Map((Array.isArray(before) ? before : []).filter(newsId).map(item => [newsId(item), item]));
+  const updates = new Map();
+  const revised = after.filter(item => {
+    const id = newsId(item), prior = previous.get(id);
+    if (!prior) return false;
+    const text = publicText(item);
+    if (text === publicText(prior)) return false;
+    updates.set(id, 'revision:' + id + ':' + createHash('sha256').update(text).digest('hex'));
+    return true;
+  });
+  const newest = globalThis.AlertsCore.newestNews(after);
+  return { items: [...revised, ...newest.filter(item => !updates.has(newsId(item)))], updates };
+}
+
+// ST-PUSH-FILTER (Part A, review v1): score the newest-80 list plus same-ID revisions and attach
 // score/type/push_title to COPIES for the Worker intent payload. This is notification-only: the
 // array read from news.json and the file on disk are never mutated, nothing is written back, and
 // items below the bar are omitted from the POST body only (they stay published in the app).
@@ -90,7 +111,13 @@ function scoreNewsForPush(items, opts = {}) {
   const relIds = new Set();
   const il = pushScore.ilParts(now);
   const st = opts.state === undefined ? undefined : opts.state;
+  const updates = opts.updates || new Map();
   if (st) {
+    // Drop an obsolete overnight payload rather than send both versions or release a now-quiet edit.
+    st.holds = st.holds.filter(h => {
+      const current = updates.get(newsId(h.payload));
+      return !current || h.id === current;
+    });
     if (st.day !== il.day) {   // Israel-midnight rollover: the count restarts, recent ids stay (re-sends must not double-count), holds survive
       st.day = il.day; st.count = 0; st.ids = st.ids.slice(-500); st.story = {};
     }
@@ -98,7 +125,12 @@ function scoreNewsForPush(items, opts = {}) {
     // the Israel-midnight rollover above and go out once it is no longer night, counted against the new day, up to 12
     if (!pushScore.isNightIL(il.minutes) && st.holds.length) {   // from 07:00: release up to 12, one by one; the rest never push (they stay in the feed)
       const rel = st.holds.splice(0, pushScore.NIGHT_RELEASE_MAX);
-      for (const h of rel) { out.push(h.payload); st.count++; if (h.id) { st.ids.push(h.id); relIds.add(h.id); } }
+      for (const h of rel) {
+        out.push(h.payload); st.count++;
+        if (h.id) { st.ids.push(h.id); relIds.add(h.id); }
+        const baseId = newsId(h.payload);
+        if (baseId && baseId !== h.id && !st.ids.includes(baseId)) st.ids.push(baseId);
+      }
       released = rel.length;
       if (st.holds.length) { warnFn('overnight hold overflow: ' + st.holds.length + ' held item(s) not released (feed unchanged)'); st.holds = []; }
     }
@@ -117,14 +149,14 @@ function scoreNewsForPush(items, opts = {}) {
       continue;
     }
     const payload = () => ({ ...item, score: r.score, score_type: r.type, push_title: title });
-    const id = item && item['מזהה'];
+    const baseId = newsId(item), id = updates.get(baseId) || baseId;
     if (!st) {   // no usable state: fixed 13/15 floor only
       if (pushScore.pushable(r, item, now)) out.push(payload()); else omitted++;
       continue;
     }
     if (id && relIds.has(id)) continue;                             // just released from the overnight hold; already in the payload
     if (id && st.ids.includes(id)) { seen++; continue; }                // v2: already sent in a previous run; only NEW items go in the payload (state is saved only after a successful POST, so a failed run re-sends them)
-    if (id && st.holds.some((h) => h.id === id)) continue;              // already held from tonight; it releases in the morning once
+    if (id && st.holds.some((h) => h.id === id || (!updates.has(baseId) && newsId(h.payload) === baseId))) continue;              // already held from tonight; it releases in the morning once
     if (item && item.suppress_push === true) { omitted++; continue; }   // read, never write
     if (pushScore.isFollowUp(item || {}) && r.score < pushScore.DUP_BYPASS) { omitted++; continue; }   // one story, one push
     const p = pushScore.targetsFor(il.weekend);
@@ -144,21 +176,24 @@ function scoreNewsForPush(items, opts = {}) {
     if (skey && r.score < pushScore.DUP_BYPASS && st.story[skey] != null && now.getTime() - st.story[skey] < pushScore.STORY_WINDOW_MS) { folded++; continue; }
     out.push(payload());
     st.count++; if (id) st.ids.push(id);
+    if (baseId && baseId !== id && !st.ids.includes(baseId)) st.ids.push(baseId);
     if (skey) st.story[skey] = now.getTime();
   }
   return { news: out, omitted, errors, held, capped, folded, released, seen };
 }
-module.exports = { alertReports, scoreNewsForPush, loadPushState, savePushState, freshState, STATE_FILE };
+module.exports = { newsCandidates, alertReports, scoreNewsForPush, loadPushState, savePushState, freshState, STATE_FILE };
 
 if (require.main === module) (async () => {
   if (!key)throw new Error('PUSH_NEWS_KEY missing; nothing queued');
   const after = arg('after') || 'HEAD', before = arg('before');
-  let news = [], reports = [];
+  let news = [], reports = [], updates;
   if(arg('test'))throw new Error('Test sends disabled; use local queue tests');
   {
     const n = show(after, 'news.json'); if(!Array.isArray(n))throw new Error('Exact triggering news version unavailable; refusing moving-main fallback');
-    // Full original records preserve IDs, versions and verified translations. Accepted intents persist beyond the newest-80 ingestion window.
-    if (Array.isArray(n)) news = globalThis.AlertsCore.newestNews(n);
+    // Full original records preserve IDs, clocks, versions and verified translations for public readiness checks.
+    const previousNews = show(before, 'news.json');
+    if (!Array.isArray(previousNews) && before && !/^0+$/.test(before)) warn('Previous news version unavailable; no same-ID revisions selected');
+    ({ items: news, updates } = newsCandidates(previousNews, n));
     const r1 = show(after, 'reports.json'), r0 = show(before, 'reports.json');
     if (Array.isArray(r1) && Array.isArray(r0)) reports = alertReports(r0, r1);   // only rows whose change can raise a new alert
 
@@ -170,7 +205,7 @@ if (require.main === module) (async () => {
   if (news.length) {
     try {
       st = loadPushState(new Date(commitTime));
-      const s = scoreNewsForPush(news, { now: new Date(commitTime), state: st });
+      const s = scoreNewsForPush(news, { now: new Date(commitTime), state: st, updates });
       // v2: state is saved after the POST succeeds (or when there is nothing to POST), so items of a failed run count as new again next run
       const parts = [];
       if (s.omitted) parts.push(s.omitted + ' below the bar');
@@ -207,5 +242,5 @@ if (require.main === module) (async () => {
     } catch (e) { if (e.fatal) throw e; console.log('push-news: attempt ' + i + ' ' + e.message); }
     if (i <= waits.length) await new Promise((x) => setTimeout(x, waits[i - 1] * 1000));
   }
-  throw new Error('Durable queue ingest failed after ' + (waits.length + 1) + ' attempts; event not confirmed queued (the next successful run re-sends the newest 80 items)');
+  throw new Error('Durable queue ingest failed after ' + (waits.length + 1) + ' attempts; event not confirmed queued (rerun this exact commit range to retry same-ID updates)');
 })().catch((e) => { warn(e.message); process.exitCode=1; });

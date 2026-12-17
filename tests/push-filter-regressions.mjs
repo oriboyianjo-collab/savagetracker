@@ -251,5 +251,49 @@ for (const withState of [false, true]) {
   }
 }
 
+// Same-ID edits can be older than the normal window. Test selection, suppression and replay locally.
+{
+  const old = { ...FIXTURE[0], 'מזהה': 'old', 'הועלה': '2026-11-01 10:00', 'טקסט_en': 'Proposed terms' };
+  const untouched = { ...old, 'מזהה': 'untouched' };
+  const quiet = { ...old, 'מזהה': 'quiet' };
+  const sourceOnly = { ...old, 'מזהה': 'source-only' };
+  const recent = Array.from({ length: 80 }, (_, i) => ({ ...FIXTURE[0], 'מזהה': 'recent-' + i }));
+  const before = [old, untouched, quiet, sourceOnly, ...recent];
+  const revised = { ...old, 'טקסט_en': 'Completed on revised terms' };
+  const after = [...recent, { ...sourceOnly, 'קישור': 'https://example.com/primary' }, untouched,
+    { ...old, 'מזהה': 'new-but-old' }, { ...quiet, 'טקסט_en': 'Quiet edit', suppress_push: true }, revised];
+  const snapshot = JSON.stringify(after);
+  const { items, updates } = pn.newsCandidates(before, after);
+  ok('same-ID: include English-body-only edits beyond 80, excluding unchanged, metadata-only and new archive rows',
+    items.length === 82 && updates.size === 2 && updates.has('old') && updates.has('quiet')
+    && !items.some(x => ['untouched', 'source-only', 'new-but-old'].includes(x['מזהה'])));
+  ok('same-ID: a revision already within the 80 appears once, and missing baseline never treats the archive as revised',
+    pn.newsCandidates(before, [...before, { ...revised, 'הועלה': '2026-12-02' }].filter(x => x !== old)).items.filter(x => x['מזהה'] === 'old').length === 1
+    && pn.newsCandidates(null, after).items.length === 80);
+  const state = st('2026-11-30', { ids: ['old', ...recent.map(x => x['מזהה'])] });
+  const opts = { rank: RANK, now: MON, state, updates, _score: () => ({ score: 50, type: 'other' }) };
+  const first = pn.scoreNewsForPush(items, opts);
+  ok('same-ID: an already-sent ID can send the revised original record, with ID and clocks intact; quiet edit stays quiet',
+    first.news.length === 1 && first.news[0]['מזהה'] === 'old' && first.news[0]['תאריך'] === old['תאריך']
+    && first.news[0]['הועלה'] === old['הועלה'] && first.news[0]['טקסט_en'] === revised['טקסט_en']
+    && state.count === 1 && JSON.stringify(after) === snapshot);
+  ok('same-ID: replay of the exact same version neither sends nor double-counts',
+    pn.scoreNewsForPush(items, opts).news.length === 0 && state.count === 1);
+  const next = pn.newsCandidates(after, after.map(x => x === revised ? { ...x, summary: 'A second update' } : x));
+  ok('same-ID: a second content revision of the same ID can send',
+    pn.scoreNewsForPush(next.items, { ...opts, updates: next.updates }).news.length === 1 && state.count === 2);
+  const overnight = st('2026-11-30', { holds: [{ id: 'old', payload: old }, { id: 'quiet', payload: quiet }] });
+  const release = pn.scoreNewsForPush(items.filter(x => updates.has(x['מזהה'])), { ...opts, state: overnight });
+  ok('same-ID: old overnight payloads do not precede the revision or escape explicit suppression',
+    release.news.length === 1 && release.news[0]['טקסט_en'] === revised['טקסט_en'] && release.released === 0);
+  const night = st('2026-11-30');
+  const held = pn.scoreNewsForPush([revised], { ...opts, state: night, now: new Date('2026-11-30T21:30:00Z'),
+    _score: () => ({ score: 16, type: 'other' }) });
+  const released = pn.scoreNewsForPush([revised], { ...opts, state: night });
+  ok('same-ID: revision held at night is released once and retains both dedup keys',
+    held.held === 1 && released.news.length === 1 && released.released === 1
+    && night.ids.includes('old') && night.ids.includes(updates.get('old')));
+}
+
 console.log(failed ? failed + ' FAILURES' : 'ALL PASS');
 process.exit(failed ? 1 : 0);
