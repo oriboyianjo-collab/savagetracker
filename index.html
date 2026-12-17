@@ -7235,31 +7235,14 @@ function renderFundList(){
     </div>` : ''}
   </div>`;
 }
-// Preserve the old rectangle: first size the two cards with the old row caps,
-// then use the rest of the Laggards rectangle without growing either card.
 function flCapScroll(root){
-  let down=null;
   root.querySelectorAll('.fl-scroll').forEach(sc=>{
     const rows = [...sc.children];
-    if(sc.closest('.fl-stage.dn')){
-      down=sc;
-      if(rows.length > 7){
-        const bottom = rows[6].getBoundingClientRect().bottom;
-        sc.style.maxHeight = Math.ceil(bottom - sc.getBoundingClientRect().top + sc.scrollTop) + 'px';
-      } else sc.style.maxHeight = '';
-      return;
-    }
-    if(rows.length > 10){
-      const step = rows[1].offsetTop - rows[0].offsetTop;
-      sc.style.maxHeight = Math.round(step*10 + step*0.55) + 'px';
+    if(rows.length > 7){
+      const bottom = rows[6].getBoundingClientRect().bottom;
+      sc.style.maxHeight = Math.ceil(bottom - sc.getBoundingClientRect().top + sc.scrollTop) + 'px';
     } else sc.style.maxHeight = '';
   });
-  if(down){
-    const stage=down.parentElement, padding=parseFloat(getComputedStyle(stage).paddingBottom)||0;
-    const bottom=stage.getBoundingClientRect().top+stage.clientTop+stage.clientHeight-padding;
-    const top=down.getBoundingClientRect().top;
-    if(bottom>top) down.style.maxHeight=Math.max(down.clientHeight,Math.floor(bottom-top))+'px';
-  }
 }
 // Live quote redraws replace the two lists with innerHTML; while a finger or fling is on a list that kills the scroll, so hold the redraw until the list is idle.
 let flBusyUntil = 0, flRetryT = 0;
