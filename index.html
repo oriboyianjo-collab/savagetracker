@@ -72,7 +72,7 @@ h2 small{font-weight:500;color:var(--muted);font-size:.78rem}
 #posTableControls .wl-pick{justify-content:center}
 #positionsCard:has(#posTableControls:not([hidden]))>#posCols{display:none}
 .pos-table-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;isolation:isolate}
-.pos-table{--pt-sort-end:calc(8px + 3px + .50rem);width:max-content;border-collapse:separate;border-spacing:0;font-size:.748rem;font-weight:700}
+.pos-table{--pt-sort-end:calc(8px + 3px + .50rem);width:max-content;border-collapse:separate;border-spacing:0}
 .pos-table th,.pos-table td{white-space:nowrap;border-bottom:1px solid var(--border);text-align:start}
 .pos-table td{padding:8px 8px;height:64px}
 .pos-table th{padding:0}
@@ -89,7 +89,10 @@ h2 small{font-weight:500;color:var(--muted);font-size:.78rem}
 .pos-table .pt-num{text-align:end;font-variant-numeric:tabular-nums}
 .pos-table td.pt-pct{font-size:.684rem;font-weight:600;color:var(--fg-334155)}
 .pos-table :is(.pt-dayPct,.pt-spark){text-align:center}
-.pos-table tbody tr{cursor:pointer}
+.pos-table tr[data-pt-sym]{cursor:pointer;font-size:.748rem;font-weight:700}
+.pos-table tr.pt-detail>td{padding:0;border-top:0;background:transparent;text-align:start;white-space:normal}
+.pt-detail-in{position:sticky;inset-inline-start:0;width:var(--pt-view-w,100vw);box-sizing:border-box;padding:0 8px 8px}
+.pt-detail-in .pcard{margin:0}
 .pos-table .pt-symbol{position:sticky;inset-inline-start:0;z-index:1;background:var(--card)}
 .pos-table thead .pt-symbol button{padding-inline-start:32px}
 .pos-table-scroll.pt-scrolled .pt-symbol{box-shadow:3px 0 5px -3px #0007}
@@ -5103,6 +5106,7 @@ function posTablePin(){
     posTableFrame=0;
     const wrap=$('posTableScroll'), table=wrap?.firstElementChild;
     if(!table||!wrap.clientWidth)return;
+    table.style.setProperty('--pt-view-w',wrap.clientWidth+'px');
     const r=table.getBoundingClientRect(), h=table.tHead.offsetHeight;
     const top=document.querySelector('header.top').getBoundingClientRect().bottom;
     // A horizontal overflow ancestor prevents native page-relative sticky top. Keep the
@@ -5152,6 +5156,7 @@ function renderPosTable(S){
     wrap.addEventListener('scroll',()=>wrap.classList.toggle('pt-scrolled',Math.abs(wrap.scrollLeft)>1),{passive:true});
   }
   const table=wrap.firstElementChild, head=table.tHead;
+  if(wrap.clientWidth) table.style.setProperty('--pt-view-w',wrap.clientWidth+'px');
   table.setAttribute('aria-label',ptLabel('Positions','פוזיציות'));
   if(wrap.dataset.config!==ctrl){
     const focused=document.activeElement?.dataset?.ptSort;
@@ -5179,12 +5184,17 @@ function patchPosTableRows(S,table,redraw=false){
     else {const cmp=typeof x==='string'?collator.compare(x,y):x-y;if(cmp)return sort.dir==='asc'?cmp:-cmp;}
     return collator.compare(a.sym,b.sym);
   });
-  const existing=new Map([...body.rows].map(tr=>[tr.dataset.ptSym,tr]));
-  rows.forEach((r,i)=>{
+  const existing=new Map(), details=new Map();
+  for(const tr of body.rows){
+    if(tr.dataset.ptDetail!==undefined) details.set(tr.dataset.ptDetail,tr);
+    else existing.set(tr.dataset.ptSym,tr);
+  }
+  let i=0, detailChanged=false;
+  rows.forEach(r=>{
     let tr=existing.get(r.sym);
     if(!tr){tr=document.createElement('tr');tr.dataset.ptSym=r.sym;}
     else existing.delete(r.sym);
-    const p=r.p, F=cols.includes('dayPct')?cardFields(p):null;
+    const p=r.p, expanded=ui.expanded.has(r.sym), F=(expanded||cols.includes('dayPct'))?cardFields(p):null;
     const dayField=k=>ptText(F[k][0])??'';
     const f=(k,tag='b')=>`<${tag} data-f="${k}" class="${F[k][1]}">${dayField(k)}</${tag}>`;
     if(!tr.firstElementChild||tr.dataset.name!==r.name){
@@ -5195,6 +5205,8 @@ function patchPosTableRows(S,table,redraw=false){
       if(focused&&document.activeElement===document.body)sym.firstElementChild.focus({preventScroll:true});
       tr.dataset.name=r.name;
     }
+    const toggle=tr.firstElementChild.firstElementChild;
+    if(toggle.getAttribute('aria-expanded')!==String(expanded)) toggle.setAttribute('aria-expanded',expanded);
     const shape=cols.join('|');
     if(tr.dataset.cells!==shape){
       const current=new Map([...tr.cells].slice(1).map(td=>[td.dataset.ptCol,td]));
@@ -5228,14 +5240,39 @@ function patchPosTableRows(S,table,redraw=false){
         if(el.textContent!==String(c.text))el.textContent=c.text;
       }
     });
+    if(tr!==body.rows[i])body.insertBefore(tr,body.rows[i]||null);
+    i++;
+    let detail=details.get(r.sym);
+    if(expanded){
+      if(!detail){
+        detail=document.createElement('tr');detail.className='pt-detail';detail.dataset.ptDetail=r.sym;
+        detail.insertCell();
+      }else details.delete(r.sym);
+      const cell=detail.cells[0];
+      if(cell.colSpan!==keys.length) cell.colSpan=keys.length;
+      // Rebuild only when something normally rendered as static panel markup changes.
+      const layout=JSON.stringify([locale,p.qty,p.avg,p.cur,p.asset.type,hidden()]);
+      if(detail.dataset.layout!==layout){
+        cell.innerHTML=`<div class="pt-detail-in"><div class="pcard pc open" data-sym="${esc(r.sym)}">${positionInlineBody(p,F)}</div></div>`;
+        detail.dataset.layout=layout;
+        detailChanged=true;
+      }else patchPositionFields(detail,F);
+      if(detail!==body.rows[i])body.insertBefore(detail,body.rows[i]||null);
+      i++;
+    }
     const old=shownPrice[p.sym], shown=sessionLast(p);
     if(!redraw&&old!=null&&shown!=null&&Math.abs(shown-old)>1e-9){
       flash(tr.querySelector('[data-f="hp"]'),shown-old);
+      if(expanded){
+        flash(detail.querySelector('[data-f="price"]'),shown-old);
+        if(!hidden()) flash(detail.querySelector('[data-f="mv"]'),(shown-old)*(p.qty<0?-1:1));
+      }
     }
     shownPrice[p.sym]=shown;
-    if(tr!==body.rows[i])body.insertBefore(tr,body.rows[i]||null);
   });
   existing.forEach(tr=>tr.remove());
+  details.forEach(tr=>{tr.remove();detailChanged=true;});
+  return detailChanged;
 }
 function posTableEditor(){
   const draft=[...posTablePrefs.cols];let resetSort=false;
@@ -5383,13 +5420,16 @@ $('closedWrap').addEventListener('click', e=>{
   const uh = e.target.closest('[data-cunhide]'); if(uh) return unhideClosed(uh.dataset.cunhide);
   if(e.target.closest('#toggleHiddenClosed')){ ui.showHiddenClosed = !ui.showHiddenClosed; renderClosed(computeAll()); }
 });
+function patchPositionFields(root,F){
+  for(const k in F){ const el = root.querySelector(`[data-f="${k}"]`); if(!el) continue; if(el.textContent!==F[k][0]) el.textContent = F[k][0]; if(el.className!==F[k][1]) el.className = F[k][1]; }
+}
 // Patch the existing cards in place (no re-render) and flash changed prices; returns false if the layout must be rebuilt
 function patchPortfolio(S){
   if(posView()==='compact'){
     if(!$('posTableScroll')||!S.positions.length)return false;
     renderCash(S);
     if(listTouch||posTableTouching) posTableRedrawPending=true;
-    else {patchPosTableRows(S,$('posTableScroll').firstElementChild);posTablePin();}
+    else {if(patchPosTableRows(S,$('posTableScroll').firstElementChild)) requestAnimationFrame(rowChartsSync);posTablePin();}
     return true;
   }
   const cards = $('posList').querySelectorAll('.pcard');
@@ -5401,7 +5441,7 @@ function patchPortfolio(S){
   S = Object.assign({}, S, {positions: order});
   S.positions.forEach((p,i)=>{
     const c = bySym.get(p.sym), F = cardFields(p);
-    for(const k in F){ const el = c.querySelector(`[data-f="${k}"]`); if(!el) continue; if(el.textContent!==F[k][0]) el.textContent = F[k][0]; el.className = F[k][1]; }
+    patchPositionFields(c,F);
     { const mc = c.querySelector('[data-mcap]'), t = capT(posCap(p), p.cur); if(mc && mc.textContent!==t) mc.textContent = t; }
     const old = shownPrice[p.sym];
     const shown = sessionLast(p);   // v373: flash from the displayed last (night/pre/after print when active), not the unchanged regular close
@@ -5601,7 +5641,11 @@ function xhAttach(el, c){ el.classList.add('xh-ok'); el.classList.remove('zoomed
   return c; }
 // v87: compact chart inside the expanded holding row – same chart as the stock screen (ranges, intervals, line/candle,
 // long-press crosshair, pinch-zoom); one live chart per open row, redrawn from the bar cache when the list is rebuilt
-const rowCharts = new Map(), rowRange = {}, rowStyle = {};   // rowRange / rowStyle: per-visit choices; every expand resets them to 1D + candles
+const rowCharts = new Map(), rowRange = {}, rowStyle = {};   // per-visit choices; every expand resets them to YTD + candles
+function resetRowChart(sym,el){
+  rowRange[sym]='YTD';rowStyle[sym]='candle';
+  const old=rowCharts.get(el);if(old){old.remove();rowCharts.delete(el);}
+}
 function rowChartsSync(){ rowCharts.forEach((c, el)=>{ if(!el.isConnected){ try{ c.remove(); }catch(e){} rowCharts.delete(el); } });
   document.querySelectorAll('#posList .pcard.pc.open .pc-ch,#posList .pcard.full-inline.open .pc-ch').forEach(b=>{ const el = b.querySelector('.pc-chart'); if(!rowCharts.has(el)) drawRowChart(b); }); }
 function paintRowRchg(box, it, range, pts){
@@ -11390,7 +11434,9 @@ $('btnPerfTop').addEventListener('click', ()=>setTab('perf'));   // portfolio-to
 $('posTableEdit').addEventListener('click',posTableEditor);
 window.addEventListener('scroll',posTablePin,{passive:true});
 window.addEventListener('resize',posTablePin,{passive:true});
-(new ResizeObserver(posTablePin)).observe(document.querySelector('header.top'));
+const posTableObserver=new ResizeObserver(posTablePin);
+posTableObserver.observe(document.querySelector('header.top'));
+posTableObserver.observe($('posList'));
 $('posList').addEventListener('pointerdown', ()=>{ listTouch = true; });
 function flushPosTableAfterTouch(){
   if(!posTableRedrawPending||listTouch||posTableTouching||posTableReleaseFrame)return;
@@ -11418,10 +11464,19 @@ $('posList').addEventListener('click', e=>{ if(e.target.closest('.ct-expand')) r
     if(posTableSave({...posTablePrefs,sort:{key,dir}})) renderPosTable(computeAll());
     return;
   }
-  const tr=e.target.closest('[data-pt-sym]');if(tr)return openPosition(tr.dataset.ptSym);
+  const tr=e.target.closest('[data-pt-sym]');
+  if(tr){
+    const sym=tr.dataset.ptSym, open=!ui.expanded.has(sym);
+    if(open) ui.expanded.add(sym); else ui.expanded.delete(sym);
+    patchPosTableRows(computeAll(),tr.closest('table'));
+    if(open) resetRowChart(sym,tr.nextElementSibling?.querySelector('.pc-chart'));
+    rowChartsSync();
+    posTablePin();
+    return;
+  }
   const cm = e.target.closest('.pcard.pc,.pcard.full-inline');
   if(cm){ const sym = cm.dataset.sym;
-    if(e.target.closest('[data-ctoggle]')){ const o = !cm.classList.contains('open'); cm.classList.toggle('open', o); cm.querySelector('[data-ctoggle]').setAttribute('aria-expanded', o); if(o){rowRange[sym]='YTD';rowStyle[sym]='candle';const el=cm.querySelector('.pc-chart'),old=rowCharts.get(el);if(old){old.remove();rowCharts.delete(el)}ui.expanded.add(sym)} else ui.expanded.delete(sym); rowChartsSync(); return; }
+    if(e.target.closest('[data-ctoggle]')){ const o = !cm.classList.contains('open'); cm.classList.toggle('open', o); cm.querySelector('[data-ctoggle]').setAttribute('aria-expanded', o); if(o){resetRowChart(sym,cm.querySelector('.pc-chart'));ui.expanded.add(sym)} else ui.expanded.delete(sym); rowChartsSync(); return; }
     const rb = e.target.closest('.pc-ch button'); if(rb){ const box = rb.closest('.pc-ch'), g = rb.parentElement.dataset;
       if('rcr' in g) rowRange[sym] = rb.dataset.v; else if('rci' in g) ivSet(rowRange[sym] || 'YTD', rb.dataset.v); else if('rcs' in g) rowStyle[sym] = rb.dataset.v; drawRowChart(box); return; }
     const a = e.target.closest('[data-cact]'); if(!a) return;
