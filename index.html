@@ -72,17 +72,19 @@ h2 small{font-weight:500;color:var(--muted);font-size:.78rem}
 #posTableControls .wl-pick{justify-content:center}
 #positionsCard:has(#posTableControls:not([hidden]))>#posCols{display:none}
 .pos-table-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;isolation:isolate}
-.pos-table{width:max-content;border-collapse:separate;border-spacing:0;font-size:.748rem;font-weight:700}
+.pos-table{--pt-sort-end:calc(8px + 3px + .50rem);width:max-content;border-collapse:separate;border-spacing:0;font-size:.748rem;font-weight:700}
 .pos-table th,.pos-table td{white-space:nowrap;border-bottom:1px solid var(--border);text-align:start}
 .pos-table td{padding:8px 8px;height:64px}
 .pos-table th{padding:0}
 .pos-table th button,.pos-table th .pt-heading{display:block;width:100%;border:0;background:none;color:inherit;font:inherit;text-align:inherit;white-space:nowrap}
 .pos-table th button{cursor:pointer}
-.pos-table .pt-sort-label{display:inline-flex;align-items:center;gap:3px}
-.pos-table .pt-sort-arrow{width:1em;text-align:center;font-size:.50rem;visibility:hidden}
+.pos-table .pt-sort-label{position:relative;display:inline-block}
+.pos-table .pt-sort-arrow{position:absolute;top:50%;transform:translateY(-50%);inset-inline-start:calc(100% + 3px);width:auto;font-size:.50rem;visibility:hidden}
 .pos-table th[aria-sort] .pt-sort-arrow{visibility:visible}
 .pos-table thead{position:relative;z-index:2;background:var(--card);transform:translateY(var(--pos-table-head-y,0px));color:var(--muted);font-size:.66rem;font-weight:600}
 .pos-table thead :is(button,.pt-heading){min-height:32px;padding:4px 8px;align-content:center}
+/* Day already has arrow room inside its centered pill width; Chart is not sortable. */
+.pos-table thead th:not(.pt-dayPct)>button,.pos-table td:not(.pt-dayPct,.pt-spark){padding-inline-end:var(--pt-sort-end)}
 .pos-table thead th[aria-sort]{color:var(--primary-d)}
 .pos-table .pt-num{text-align:end;font-variant-numeric:tabular-nums}
 .pos-table td.pt-pct{font-size:.684rem;font-weight:600;color:var(--fg-334155)}
@@ -92,7 +94,7 @@ h2 small{font-weight:500;color:var(--muted);font-size:.78rem}
 .pos-table thead .pt-symbol button{padding-inline-start:32px}
 .pos-table-scroll.pt-scrolled .pt-symbol{box-shadow:3px 0 5px -3px #0007}
 [dir=rtl] .pos-table-scroll.pt-scrolled .pt-symbol{box-shadow:-3px 0 5px -3px #0007}
-.pos-table .pt-open{display:flex;align-items:center;text-align:start;max-width:100px;gap:4px;color:var(--text);padding:8px 2px;min-height:63px}
+.pos-table .pt-symbol .pt-open{display:flex;align-items:center;text-align:start;max-width:100px;gap:4px;color:var(--text);padding:8px 2px;min-height:63px}
 .pos-table .pt-open .logo{width:26px;height:26px;flex:none}
 .pt-open>span:last-child{min-width:0;overflow:hidden}.pt-open strong,.pt-open small{display:block;overflow:hidden;text-overflow:ellipsis}
 .pt-open strong{font-size:.95rem;line-height:1.15}.pt-open small{font-size:.58rem;color:var(--muted);font-weight:400}
