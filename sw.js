@@ -1,7 +1,7 @@
 // Simple service worker: caches the app shell for offline use. Price APIs are never cached.
 // Company logos (Parqet / FMP image URLs – only a ticker in the URL) go to their own runtime cache, cache-first, capped at
 // LOGO_MAX entries (oldest dropped). It survives app updates (not tied to the shell version).
-const CACHE = 'portfolio-shell-v461';
+const CACHE = 'portfolio-shell-v462';
 const LOGO_CACHE = 'portfolio-logos-v1', LOGO_MAX = 120;
 const NEWS_ARCH_CACHE = 'savage-news-archive-v1', NEWS_ARCH_MAX = 96; // verified versioned pages; bounded across generations
 const AL_CACHE = 'savage-alerts-v1', AL_CFG = './__alerts/cfg';   // v187: alerts state shared with the page (prefs, ticker lists, seen keys, pending items) – on this device only
@@ -32,6 +32,7 @@ self.addEventListener('fetch', e => {
   }
   const isShell = url.origin === self.location.origin || url.href.startsWith('https://cdn.jsdelivr.net/') || url.href.startsWith('https://cdn.sheetjs.com/');
   if (!isShell) return; // live data (prices/FX): straight to network
+  if (/\/whatsnew\.json$/.test(url.pathname)) return; // Release notes always come from the network.
   if (/\/report-links-live\.json$/.test(url.pathname)) return; // v349: never cache; a future write-mode overlay must be fresh
   const shardSha=req.headers.get('X-Savage-News-SHA256')||'';
   if (/\/news-archive\/p\d{5}\.json$/.test(url.pathname) && /^[a-f0-9]{64}$/.test(shardSha) && url.searchParams.get('v')===shardSha.slice(0,12)) {

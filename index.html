@@ -264,6 +264,12 @@ button{font-family:inherit}
 .ic.buy{background:var(--bg-dbeafe)}.ic.sell{background:var(--bg-fce7f3)}.ic.deposit{background:var(--bg-d1fae5)}.ic.withdraw{background:var(--bg-fee2e2)}.ic.convert{background:var(--bg-fef3c7)}
 .ic.dividend{background:var(--bg-dcfce7)}.ic.interest{background:var(--bg-e0f2fe)}.ic.bonus{background:var(--bg-fae8ff)}.ic.tax{background:var(--bg-fee2e2)}.ic.taxrefund{background:var(--bg-d1fae5)}.ic.split{background:var(--bg-ede9fe)}.ic.fee{background:var(--bg-f1f5f9)}.ic.sharebonus{background:var(--bg-fae8ff)}
 .upd-bar{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:60;background:var(--bg-0f172a);color:#fff;border-radius:14px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.9rem;box-shadow:0 10px 30px rgba(0,0,0,.25)}.ic.taxacct{background:var(--bg-fef3c7)}
+.upd-bar:has(.upd-notes){flex-wrap:wrap}
+.upd-bar:has(.upd-notes)>span{flex:1 1 0;min-width:0}
+.upd-bar:has(.upd-notes)>#updReload{flex:none}
+.upd-notes{flex:1 1 100%;order:2;margin:4px 0 0;padding:0 18px 0 0;font-size:.82rem;line-height:1.35;opacity:.85}
+html[dir=ltr] .upd-notes{padding:0 0 0 18px}
+.upd-notes li{margin:0}
 .taxbox{margin-top:12px}.taxbox h3{font-size:.95rem;margin:0 0 6px}.taxbox .kv div.hl{background:var(--bg-ecfdf5)}
 .taxyr{background:var(--bg-f8fafc);border-radius:10px;padding:8px 10px;margin-top:8px}.taxyr .yh{font-weight:700;margin-bottom:4px}.taxyr .yg{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:.82rem}.taxyr .yg span{color:var(--muted)}.taxyr .yg b{text-align:left}.tag.taxi{background:var(--bg-fef3c7);color:var(--fg-92400e)}
 .tag.imp{background:var(--bg-ecfeff);color:var(--fg-155e75)}
@@ -11496,20 +11502,79 @@ if($('heatHead')) $('heatHead').addEventListener('click', e=>{ if(!heatOpen() &&
 $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hsym]'); if(t){ const sym = t.dataset.hsym, a0 = assetOf(sym)||{}; openInstSheet(secInst({sym, type:a0.type||'stock', currency:a0.currency}), '1D'); } });
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
+// Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
+const APP_VER = 462;
+const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
+function seenAppVersion(){
+  try{
+    const v=Number(localStorage.getItem(SEEN_VER_KEY));
+    if(Number.isSafeInteger(v)&&v>0) return v;
+  }catch(_){}
+  return APP_VER;
+}
+function markAppVersion(version){
+  try{localStorage.setItem(SEEN_VER_KEY,String(Math.max(version,seenAppVersion())));}catch(_){}
+}
+async function fetchWhatsNew(){
+  const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),3000);
+  try{
+    const response=await fetch('whatsnew.json?t='+Date.now(),{cache:'no-store',signal:controller.signal});
+    if(!response.ok) return [];
+    const data=await response.json();
+    if(!data||typeof data!=='object'||Array.isArray(data)) return [];
+    return Object.entries(data).flatMap(([k,value])=>{
+      const m=/^v([1-9]\d*)$/.exec(k), version=m?Number(m[1]):0;
+      return version&&Number.isSafeInteger(version)&&value&&typeof value==='object'&&!Array.isArray(value)?[[version,value]]:[];
+    }).sort((a,b)=>b[0]-a[0]);
+  }catch(_){return [];}
+  finally{clearTimeout(timer);}
+}
+function newestAppVersion(releases){return Math.max(APP_VER,releases[0]?.[0]||0);}
+function updateNoteLines(releases,seen){
+  const lang=I18n.language==='en'?'en':'he', lines=new Set();
+  for(const [version,notes] of releases){
+    if(version<=seen) break;
+    if(!Array.isArray(notes[lang])) continue;
+    for(const value of notes[lang]){
+      const line=typeof value==='string'?value.trim():'';
+      if(!line||line.length>45) continue;
+      lines.add(line);
+      if(lines.size===3) return lines;
+    }
+  }
+  return lines;
+}
 // PWA: manifest + service worker only when served over http(s); as a plain file:// page everything else still works
 window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); deferredInstall = e; if(ui.tab==='settings') renderSettings(); });
 if(/^https?:$/.test(location.protocol)){
   const l = document.createElement('link'); l.rel='manifest'; l.href='manifest.json'; document.head.appendChild(l);
-  if('serviceWorker' in navigator) window.addEventListener('load', ()=>{
+  window.addEventListener('load', ()=>{
+    // Take the snapshot before recording the load, so notes for a controller change
+    // in this same page are not hidden by the normal load's network response.
+    const seen=seenAppVersion();
+    markAppVersion(APP_VER);
+    if(!('serviceWorker' in navigator)) return;
     const had = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.register('sw.js', {updateViaCache:'none'}).then(reg=>{
       const check = ()=>reg.update().catch(()=>{});
       check(); document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) check(); }); setInterval(check, 30*60e3);
     }).catch(err=>console.warn('SW registration failed', err));
     let shown = false; // Never interrupt a screen, typing, chart, or form with an automatic update reload.
-    navigator.serviceWorker.addEventListener('controllerchange', ()=>{ if(!had || shown) return; shown = true;
+    navigator.serviceWorker.addEventListener('controllerchange', async ()=>{ if(!had || shown) return; shown = true;
+      const releases=await fetchWhatsNew();
       const b = document.createElement('div'); b.className = 'upd-bar'; b.setAttribute('role','status');
-      const drawUpdate=()=>{b.innerHTML = I18n.p("ui-1434","גרסה חדשה של האפליקציה מוכנה <button class=\"btn btn-primary\" id=\"updReload\">רענון</button>"); b.querySelector('#updReload').onclick=()=>location.reload();};
+      const drawUpdate=()=>{
+        b.innerHTML=I18n.p("ui-1434","גרסה חדשה של האפליקציה מוכנה <button class=\"btn btn-primary\" id=\"updReload\">רענון</button>");
+        const reload=b.querySelector('#updReload'), lines=updateNoteLines(releases,seen);
+        reload.onclick=()=>{markAppVersion(newestAppVersion(releases));location.reload();};
+        if(!lines.size) return; // Exact original banner when notes are unavailable.
+        const title=document.createElement('span'), list=document.createElement('ul');
+        while(b.firstChild!==reload) title.append(b.firstChild);
+        b.insertBefore(title,reload);
+        list.className='upd-notes';
+        for(const line of lines){const li=document.createElement('li');li.textContent=line;list.append(li);}
+        b.insertBefore(list,reload);
+      };
       drawUpdate();document.body.appendChild(b);I18n.bind(drawUpdate); });
   });
 }
