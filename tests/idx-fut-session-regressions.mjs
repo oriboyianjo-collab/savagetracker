@@ -85,8 +85,8 @@ assert.equal(flips.r,1); assert.equal(flips.s,1);                    // renderId
 assert.equal(sb2.idxFutFlipCheck(ET('2026-12-04T17:00:30')),false);  // steady state: no repeat
 assert.equal(flips.r,1);
 console.log('PASS session-flip detection re-renders and re-sparks once');
-assert.ok(html.includes('const ses = cmeIdxFutSession')); assert.ok(html.includes("useFut = f ? idxFutLive(x.k) && (usSession()!=='reg' || !idxCashOk(x)) : false"));
-assert.ok(html.includes('futPoll(); idxFutFlipCheck();'));
+assert.ok(html.includes('const ses = cmeIdxFutSession')); assert.ok(html.includes("useFut=f ? idxFutLive(x.k,now) && (usSession(now)!=='reg'||!idxCashOk(x)) : false"));
+assert.ok(html.includes('futPoll(); const flipped=idxFutFlipCheck();'));
 const sw=fs.readFileSync(new URL('../sw.js',import.meta.url),'utf8'); assert.ok(Number(sw.match(/portfolio-shell-v(\d+)/)[1])>=385);
 console.log('PASS wiring + sw.js v385');
 
@@ -98,26 +98,30 @@ assert.equal(futSessKind(ET('2026-12-04T17:30:00')),'after');      // kind only;
 console.log('PASS futSessKind: pre, after, Sunday evening night');
 
 // renderIdx with the real function: cash main number, session line, spark source
+const miniSrc=html.slice(html.indexOf('function miniSessionRows('),html.indexOf('function idxIsFx('));
+const fxSrc=html.slice(html.indexOf('function idxIsFx('),html.indexOf('function idxExtLine('));
 const rsrc=html.slice(html.indexOf('function renderIdx(){'),html.indexOf('// v372: a tile name that does not fit'));
-function mkRender(nowIso,data){
+function mkRender(nowIso,data,opt={}){
   const Real=Date, fixed=new Real(nowIso).getTime();
   class FD extends Real{constructor(...a){ if(a.length) super(...a); else super(fixed); } static now(){return fixed;}}
   const sparks=[]; const out={html:''};
   const fsrc=[cut('function addDays(ds, n){','}'),cut('function zoned(tz, now){','min:(+p.hour%24)*60 + +p.minute};\n}'),cut('const US_HOLIDAYS',"']);"),cut('const US_EARLY',"']);"),cut('const CME_IDX_FULL','15*60e3; }'),cut("const FUT = [{k:'spx'",';'),
-   cut('function usSession(now){',"'post' : 'closed';\n}"),cut('function futSessKind(now){','return \'\'; }'),cut('function idxCashOk(x){','}'),cut('function idxQ(x, now){','return null; }'),cut('function futLine(k, now){',"</div>`; }"),rsrc].join('\n');
-  const sb={Date:FD,Intl,console,idxData:data,tzFmt:{},idxDrag:null,idxEditing:false,
-   IDX:[{k:'spx',s:'.SPX',n:'S&P 500'},{k:'ndx',s:'.NDX',n:'Nasdaq 100'}],
+   cut('function usSession(now){',"'post' : 'closed';\n}"),cut('function futSessKind(now){','return \'\'; }'),cut('function idxCashOk(x){','}'),cut('function idxQ(x, now){','return null; }'),cut('function futLine(k, now){',"</div>`; }"),miniSrc,fxSrc,cut('function idxCashSpark(','; }'),rsrc].join('\n');
+  const sb={Date:FD,Intl,console,idxData:data,tzFmt:{},idxDrag:null,idxEditing:false, addDays:sandbox.addDays,
+   cnbcSymbol:s=>s,marketOf:()=> 'us',portSparkSessions:(bs,d)=>new Map([[d,bs.filter(b=>b.tradeTimeinMills>=fixed-2*3600e3).map(b=>b.close)]]),
+   fetchJSON:opt.fetchJSON,idxSave(){}, portPastSeries:()=>null,portPastChart:()=>'',spkHM:()=>({}),
+   IDX:opt.tiles||[{k:'spx',s:'.SPX',n:'S&P 500'},{k:'ndx',s:'.NDX',n:'Nasdaq 100'}],
    $:id=>({hidden:false,addEventListener(){}}),M:el=>({set h(v){out.html=v;}}),
-   idxDisplayName:x=>x.n,idxTileName:x=>x.n,esc:v=>String(v),I18n:{p:(k,t)=>t},preOf:()=>null,extLineHtml:()=>'',idxExtLine:()=>'',
+   idxDisplayName:x=>x.n,idxTileName:x=>x.n,esc:v=>String(v),I18n:{p:(k,t)=>t},preOf:q=>q?.pre||null,extLineHtml:()=>'',idxExtLine:()=>'',
    fmtLvl:v=>v==null?'—':v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),
    fmtPct:v=>(v>0?'+':'')+v.toFixed(2)+'%',cls:v=>v>0?'pos':v<0?'neg':'',
    sparkSvg:(pts,prev,up)=>{sparks.push({pts,prev,up});return '<svg class="spark"></svg>';},idxFitNames(){}};
   vm.runInNewContext(fsrc+';this.renderIdx=renderIdx',sb);
-  sb.renderIdx(); return {html:out.html,sparks};
+  sb.renderIdx(); return {html:out.html,sparks,sb};
 }
 const T=(ts)=>new Date(ts).getTime();
-function dat(nowIso,futTsIso){ const t=new Date(futTsIso).getTime(); return {q:{spx:{last:7297.07,prev:7405.98,sym:'.SPX',etf:false,status:'',date:'2026-12-04'},ndx:{last:26895.39,prev:27611.00,sym:'.NDX',etf:false,status:'',date:'2026-12-04'}},
-  fut:{spx:{price:7300.75,prev:7305.00,ts:t},ndx:{price:26814.25,prev:26938.25,ts:t}},sp:{spx:{sym:'.SPX',date:'2026-12-07',pts:[1,2,3]}},fsp:{spx:{sym:'@SP.1',date:'',pts:[7290,7295]},ndx:{sym:'@ND.1',date:'',pts:[26800,26810]}}}; }
+function dat(nowIso,futTsIso){ const t=new Date(futTsIso).getTime(); const ses=cmeIdxFutSession(new Date(t)).openMs; return {xsp:{},q:{spx:{last:7297.07,prev:7405.98,sym:'.SPX',etf:false,status:'',date:'2026-12-04'},ndx:{last:26895.39,prev:27611.00,sym:'.NDX',etf:false,status:'',date:'2026-12-04'}},
+  fut:{spx:{price:7300.75,prev:7305.00,ts:t},ndx:{price:26814.25,prev:26938.25,ts:t}},sp:{spx:{sym:'.SPX',date:'2026-12-07',pts:[1,2,3]}},fsp:{spx:{sym:'@SP.1',date:'',ses,pts:[7290,7295]},ndx:{sym:'@ND.1',date:'',ses,pts:[26800,26810]}}}; }
 // Mon 05:16 ET: cash close main number, session line with pre pill, futures spark vs settle
 let r=mkRender('2026-12-07T05:16:00-05:00',dat(0,'2026-12-07T05:15:00-05:00'));
 assert.ok(r.html.includes('<b class="idx-v num">26,895.39</b>')&&r.html.includes('<b class="idx-v num">7,297.07</b>'));
@@ -128,7 +132,7 @@ assert.ok(r.html.includes('<span class="xl is-pre">-0.06%</span> <small>ES 7,300
 assert.deepEqual(r.sparks.map(x=>x.prev),[26938.25,7305]);          // ndx first (rendered reversed), prev = futures settle
 assert.deepEqual(r.sparks.map(x=>x.up),[false,false]);              // colored by futures vs settle
 assert.deepEqual(r.sparks[0].pts,[26800,26810,26814.25]);
-console.log('PASS Mon 05:16 ET: cash close + change vs locked prior close, pre session line with futures % and price, 24h futures spark vs settle');
+console.log('PASS Mon 05:16 ET: cash close + change vs locked prior close, pre session line with futures % and price, active Globex spark vs settle');
 // no cash yet + futures live -> futures main number, no second line
 let d2=dat(0,'2026-12-07T05:15:00-05:00'); d2.q={}; r=mkRender('2026-12-07T05:16:00-05:00',d2);
 assert.ok(r.html.includes('<b class="idx-v num">26,814.25</b>')); assert.ok(!r.html.includes('idx-f'));
@@ -154,3 +158,36 @@ assert.ok(html.includes("usSession(now)==='reg'"));
 assert.ok(!html.includes('Object.assign(window,{renderIdx'));
 assert.ok(Number(sw.match(/portfolio-shell-v(\d+)/)[1])>=389);
 console.log('PASS wiring + sw.js v389');
+
+// Real idxSpark loader, with a time-locked provider fixture rather than external requests.
+const pre='2026-12-07T05:16:00-05:00', local=(d,t)=>ET(d+'T'+t+':00').getTime();
+const b=(d,t,close)=>({tradeTimeinMills:local(d,t),close});
+const premkt=dat(0,'2026-12-07T05:15:00-05:00');premkt.fsp={};
+const tiles=[{k:'spx',s:'.SPX',n:'S&P 500'},{k:'sec:AAPL',s:'AAPL',sym:'AAPL',n:'AAPL',type:'stock'}];
+premkt.q['sec:AAPL']={sym:'AAPL',date:'2026-12-04',status:'CLOSED',last:200,prev:198,pre:{price:195,kind:'pre',ts:local('2026-12-07','05:15')}};
+premkt.sp['sec:AAPL']={sym:'AAPL',date:'2026-12-04',pts:[197,199]};
+const requests=[];
+r=mkRender(pre,premkt,{tiles,fetchJSON:async url=>{requests.push(url);return {barData:{priceBars:url.includes('%40SP.1')?[
+  b('2026-12-06','17:59',1),b('2026-12-06','18:00',7308),b('2026-12-07','05:15',7301),b('2026-12-07','05:20',1)
+]:[b('2026-12-04','15:55',190),b('2026-12-07','03:55',201),b('2026-12-07','04:00',200),b('2026-12-07','05:15',196),b('2026-12-07','05:20',1)]}};}});
+await r.sb.idxSpark();
+assert.equal(premkt.fsp.spx.ses,local('2026-12-06','18:00'));
+assert.deepEqual([...premkt.fsp.spx.pts],[7308,7301]);
+assert.equal(premkt.xsp['sec:AAPL'].ses,local('2026-12-07','04:00'));
+assert.deepEqual(Array.from(premkt.xsp['sec:AAPL'].pts,p=>p[1]),[200,196]);
+assert.deepEqual(premkt.sp['sec:AAPL'].pts,[197,199]);
+assert.ok(requests.some(u=>u.includes('/AAPL/5M/20261206000000/20261208000000/adjusted/EST5EDT.json')));
+assert.equal(r.sparks.at(-1).prev,7305);assert.deepEqual([...r.sparks.at(-1).pts],[7308,7301,7300.75]);
+assert.equal(r.sparks.at(-2).prev,200);assert.deepEqual([...r.sparks.at(-2).pts],[200,196,195]);assert.equal(r.sparks.at(-2).up,false);
+await r.sb.idxSpark();assert.equal(requests.length,2,'five-minute cache coalesces immediate refresh');
+console.log('PASS actual pre-market requests and filters: Globex 18:00 ET, cash-date-independent AAPL 04:00 ET; close/settle and live tips; separate caches; TTL');
+const stale=dat(0,'2026-12-07T05:15:00-05:00');stale.fsp.spx.ses-=86400e3;stale.fsp.ndx.pts=[26000];
+r=mkRender(pre,stale);assert.deepEqual(r.sparks.map(c=>[...c.pts]),[[26938.25,26814.25],[7305,7300.75]]);
+assert.equal(r.sb.miniUsWindow(ET('2026-11-27T13:20:00')).start,local('2026-11-27','13:00'));
+assert.equal(r.sb.miniUsWindow(ET('2026-12-08T01:45:00')).start,local('2026-12-07','20:00'));
+assert.equal(r.sb.miniUsWindow(ET('2026-12-08T10:00:00')),null);
+assert.equal(r.sb.idxContinuous('@CL.1',ET('2026-12-08T18:30:00')).start,local('2026-12-08','18:00'));
+assert.equal(r.sb.idxContinuous('@LCO.1',ET('2026-12-08T18:30:00')).ses,'roll24');
+assert.equal(r.sb.idxContinuous('BTC.CM=',ET('2026-12-08T18:30:00')).start,local('2026-12-07','18:30'));
+assert.equal(r.sb.idxContinuous('.DXY',ET('2026-12-08T18:30:00')),null);
+console.log('PASS cached Globex rollover, thin start settle + tip, early close, overnight midnight, 24h crypto and commodities classification');

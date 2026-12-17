@@ -10,7 +10,7 @@ const src=[
  cut('function idxQ(x, now){','return null; }'),
  cut('function idxPurgeBad(){','return ch; }'),
  cut('function idxStockTile(x){',"!/^US\\d+Y$/.test(s); }"),
- cut('async function idxApply(q){','\n}\nasync function idxSpark'). replace(/\nasync function idxSpark$/,''),
+ cut('async function idxApply(q){','\n}\n// Cache one recent usable session').replace(/\n\/\/ Cache one recent usable session$/,''),
 ].join('\n');
 function mk(){
   const calls=[]; let release=null;
@@ -41,7 +41,7 @@ const cashQ=(p,pv)=>({'.SPX':{price:p,prev:pv,status:'REG_MKT',ts:1,date:'2026-1
   assert.equal(sb.idxData.q.spx,undefined);
   assert.equal(sb.idxQ({k:'spx',s:'.SPX'}),null);                                                   // no cash, futures not live here: "—", never SPY
   await sb.idxApply(cashQ(7297.07,7405.98)); assert.equal(sb.idxQ({k:'spx',s:'.SPX'}).sym,'.SPX');
-  assert.ok(html.includes("idxData.fsp = {};\nidxPurgeBad();"));
+  assert.ok(/idxData\.fsp = \{\};[^\n]*\nidxPurgeBad\(\);/.test(html));
   console.log('PASS (b) saved SPY/QQQ pairs purged at load and at idxApply start, cash pair accepted afterwards'); }
 // (c) live poll: price but no prev keeps the locked prev
 { const {sb}=mk(); await sb.idxApply(cashQ(7297.07,7405.98));

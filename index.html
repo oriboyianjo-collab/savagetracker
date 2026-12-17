@@ -5877,7 +5877,7 @@ if(!idxData.q) idxData.q = {}; if(!idxData.sp) idxData.sp = {};
 // v188: index futures line on the index tiles – ES=F (S&P 500) / NQ=F (Nasdaq 100), % vs the previous futures settle, all sessions.
 // Live ticks from the Yahoo streamer when it sends them; CNBC (@SP.1 / @ND.1, CORS-open, may be delayed) polled as the fallback / settle source.
 const FUT = [{k:'spx', y:'ES=F', c:'@SP.1', n:'ES'}, {k:'ndx', y:'NQ=F', c:'@ND.1', n:'NQ'}];
-if(!idxData.fut) idxData.fut = {}; if(!idxData.fsp) idxData.fsp = {};
+if(!idxData.fut) idxData.fut = {}; if(!idxData.fsp) idxData.fsp = {}; if(!idxData.xsp) idxData.xsp = {};
 idxPurgeBad();   // v390: saved SPY/QQQ pairs on the futures tiles are removed at load
 let futAt = 0, futBusy = false;
 async function futPoll(force){ if(futBusy || (!force && Date.now()-futAt < 20e3)) return; futBusy = true; futAt = Date.now();
@@ -5892,7 +5892,13 @@ async function futPoll(force){ if(futBusy || (!force && Date.now()-futAt < 20e3)
       if(!stale){ if(!d.ts || t >= d.ts || d.src!=='y'){ d.price = p; if(t) d.ts = t; else if(!d.ts) d.ts = Date.now(); d.src = 'c'; } }
       if(!stale || pvOk){ idxData.fut[f.k] = d; ch = true; } });
     if(ch){ idxSave(); renderIdx(); } }catch(e){} finally{ futBusy = false; } }
-setInterval(()=>{ if(!document.hidden){ futPoll(); idxFutFlipCheck(); } }, 30e3); setTimeout(()=>futPoll(), 0);
+setInterval(()=>{ if(!document.hidden){
+  futPoll(); const flipped=idxFutFlipCheck();
+  if(usSession()!=='reg'){
+    if(!flipped && IDX.some(x=>idxFutLive(x.k)||idxStockMini(x,idxData.q[x.k]))) idxSpark().catch(e=>console.warn('index sparkline',e.message));
+    if(ui.tab==='portfolio' && openSymbols().some(positionMiniExt)) spkRun().catch(()=>{});
+  }
+} }, 30e3); setTimeout(()=>futPoll(), 0);
 // session flips (Fri 17:00 ET close, daily break, early closes) arrive with no new ticks: re-render and re-spark when the live/closed state changes
 let idxFutState = null;
 function idxFutFlipCheck(now){ const cur = FUT.map(f=>idxFutLive(f.k, now)).join(',')+'|'+(usSession(now)==='reg'); if(idxFutState===null){ idxFutState = cur; return false; } if(cur!==idxFutState){ idxFutState = cur; renderIdx(); idxSpark().catch(e=>console.warn('index sparkline', e.message)); return true; } return false; }
@@ -5949,27 +5955,102 @@ function portPastChart(e, w, h){
   return sparkSvg(e.pts,null,true,w,h,true).replace('class="spark"','class="spark spark-past"').replace('aria-hidden="true"',`role="img" aria-label="${label}"`);
 }
 function idxCashSpark(x,q){ return (x.k==='spx'&&q.sym==='.SPX'||x.k==='ndx'&&q.sym==='.NDX')&&!q.fut&&!q.etf; }
+// Use absolute bar timestamps, not the provider's quote date, for active mini-chart windows.
+function miniSessionRows(bars,start,end){
+  const uniq=new Map();
+  for(const b of bars){ const t=Number(b.tradeTimeinMills), v=Number(b.close);
+    if(Number.isFinite(t)&&t>=start&&t<=end&&Number.isFinite(v)&&v>0) uniq.set(t,v);
+  }
+  return [...uniq].sort((a,b)=>a[0]-b[0]);
+}
+function miniBarsUrl(sym,from,to){ const ymd=d=>d.replace(/-/g,'')+'000000';
+  return `https://ts-api.cnbc.com/harmony/app/bars/${encodeURIComponent(cnbcSymbol(sym))}/5M/${ymd(from)}/${ymd(to)}/adjusted/EST5EDT.json`;
+}
+function miniUsWindow(now=new Date()){
+  const kind=usSession(now); if(kind!=='pre'&&kind!=='post'&&kind!=='night') return null;
+  const ny=zoned('America/New_York',now);
+  const start=kind==='pre'?etMs(ny.date,240):kind==='post'?etMs(ny.date,US_EARLY.has(ny.date)?780:960):etMs(ny.min<240?addDays(ny.date,-1):ny.date,1200);
+  return {start,date:ny.date};
+}
+function miniUsQuote(sym,close,ext,now=new Date()){
+  if(marketOf(sym)!=='us'||!(close>0)||!(ext?.price>0)) return null;
+  const w=miniUsWindow(now); return w?{...w,sym,close,ext}:null;
+}
+// A shared extended-session cache; the ordinary-day and previous-session caches stay separate.
+const miniUsCache=new Map(), miniUsPending=new Map();
+function miniUsEntry(x){const e=miniUsCache.get(x.sym);return e?.ses===x.start?e:null;}
+function miniUsFresh(x){const e=miniUsEntry(x);return !!e && Date.now()-e.at<(e.rows.length?5*60e3:60e3);}
+async function loadMiniUs(x){
+  if(miniUsFresh(x))return miniUsEntry(x);
+  const key=x.sym+'|'+x.start;
+  if(miniUsPending.has(key)) return miniUsPending.get(key);
+  const task=(async()=>{
+    const previous=miniUsEntry(x);let rows=previous?.rows||[];
+    try{ const j=await fetchJSON(miniBarsUrl(x.sym,addDays(x.date,-1),addDays(x.date,1)),10000), bars=j?.barData?.priceBars;
+      if(Array.isArray(bars)){const fresh=miniSessionRows(bars,x.start,Date.now());if(fresh.length>=rows.length)rows=fresh;}
+    }catch(_){}
+    const e={sym:x.sym,ses:x.start,at:Date.now(),rows};
+    if((miniUsCache.get(x.sym)?.ses||0)<=x.start) miniUsCache.set(x.sym,e);
+    return e;
+  })().finally(()=>miniUsPending.delete(key));
+  miniUsPending.set(key,task);return task;
+}
+function miniUsPrices(x,rows){return [...(rows.length?rows.map(p=>p[1]):[x.close]),x.ext.price];}
+function idxStockMini(x,q,now=new Date()){return q&&idxStockTile(x)?miniUsQuote(q.sym,q.last,preOf(q,now),now):null;}
+function idxFuturesSpark(k,now,entry){
+  const fd=idxData.fut[k], f=FUT.find(x=>x.k===k), ses=cmeIdxFutSession(now).openMs;
+  const bars=entry?.sym===f.c && entry.ses===ses && entry.pts?.length>=2?entry.pts:[fd.prev];
+  return {pts:[...bars,fd.price], prev:fd.prev, up:fd.price>=fd.prev};
+}
+function idxContinuous(sym,now=new Date()){
+  if(/\.CM=$/i.test(sym)) return {ses:'roll24',start:+now-24*3600e3};
+  if(!/^@/.test(sym)) return null;
+  // These NYMEX/COMEX contracts (and ES/NQ) normally start the evening Globex session at 18:00 ET.
+  // ICE, agriculture and other contracts with different hours retain the rolling chart.
+  const globex=/^@(?:SP|ND|CL|NG|RB|HO|GC|SI|HG|PL|PA)\.\d+$/i.test(sym)&&cmeIdxFutSession(now);
+  return globex?.open ? {ses:globex.openMs,start:globex.openMs} : {ses:'roll24',start:null};
+}
+let idxSparkBusy=false;
 async function idxSpark(){
-  let ch = false;
-  for(const x of IDX){ const f = FUT.find(v=>v.k===x.k), useFut = f ? idxFutLive(x.k) && (usSession()!=='reg' || !idxCashOk(x)) : false, q = useFut ? {sym:f.c, date:''} : idxData.q[x.k]; if(!q || (!useFut && !q.date)) continue;
-    const fut = useFut || /^@/.test(q.sym||'') || idxIsFx(q.sym), store = useFut ? idxData.fsp : idxData.sp, sp = store[x.k], open = useFut ? true : q.status==='REG_MKT';   // v381: futures (index futures, oil) trade almost around the clock: last 24 hours of bars, no 09:30-16:00 filter
-    if(sp && sp.sym===q.sym && sp.date===q.date && (fut ? Date.now()-sp.at < ((sp.pts&&sp.pts.length>1) ? 5*60e3 : 60e3) : (!open || Date.now()-sp.at < 5*60e3))) continue;
-    let url, st = '';
-    if(fut){ const ny = zoned('America/New_York', new Date()).date; url = `https://ts-api.cnbc.com/harmony/app/bars/${encodeURIComponent(q.sym)}/5M/${addDays(ny,-3).replace(/-/g,'')}000000/${addDays(ny,1).replace(/-/g,'')}000000/adjusted/EST5EDT.json`; }
-    else { st = q.date.replace(/-/g,''); url = `https://ts-api.cnbc.com/harmony/app/bars/${encodeURIComponent(q.sym)}/5M/${st}000000/${addDays(q.date,1).replace(/-/g,'')}000000/adjusted/EST5EDT.json`; }
-    try{ const j = await fetchJSON(url, 10000), bars = (j && j.barData && j.barData.priceBars) || []; let pts;
-      if(fut){ const tm = b=>+b.tradeTimeinMills||0, last = bars.reduce((m,b)=>Math.max(m,tm(b)),0); pts = last ? bars.filter(b=>tm(b)>=last-(idxIsFx(q.sym)?12:24)*3600e3).sort((a,b)=>tm(a)-tm(b)).map(b=>+b.close).filter(v=>v>0) : []; }
+  if(idxSparkBusy)return;
+  idxSparkBusy=true;
+  let ch=false;
+  try{for(const x of IDX){
+    const now=new Date(), f=FUT.find(v=>v.k===x.k);
+    const useFut=f ? idxFutLive(x.k,now) && (usSession(now)!=='reg'||!idxCashOk(x)) : false;
+    const q=useFut?{sym:f.c,date:''}:idxData.q[x.k]; if(!q)continue;
+    const ext=!useFut&&idxStockMini(x,q,now);
+    if(ext){
+      const cur=idxData.xsp[x.k];
+      if(!(cur?.sym===ext.sym&&cur.ses===ext.start&&+now-cur.at<(cur.pts?.length?5*60e3:60e3))){
+        const e=await loadMiniUs(ext);
+        idxData.xsp[x.k]={sym:e.sym,ses:e.ses,at:e.at,pts:e.rows}; ch=true;
+      }
+      continue;
+    }
+    const active=useFut?(()=>{const start=cmeIdxFutSession(now).openMs;return {ses:start,start};})():idxContinuous(q.sym,now);
+    const fx=idxIsFx(q.sym), store=useFut?idxData.fsp:idxData.sp, sp=store[x.k];
+    if(!active&&!q.date)continue;
+    if(sp?.sym===q.sym&&sp.date===q.date && (active?sp.ses===active.ses&&+now-sp.at<(sp.pts?.length>1?5*60e3:60e3):fx?+now-sp.at<(sp.pts?.length>1?5*60e3:60e3):q.status!=='REG_MKT'||+now-sp.at<5*60e3))continue;
+    const ny=zoned('America/New_York',now).date, from=active||fx?addDays(ny,-3):q.date, to=active||fx?addDays(ny,1):addDays(q.date,1);
+    try{const j=await fetchJSON(miniBarsUrl(q.sym,from,to),10000), bars=j?.barData?.priceBars||[];let pts;
+      if(active){
+        const end=active.start==null?bars.reduce((m,b)=>Math.max(m,Math.min(+now,+b.tradeTimeinMills||0)),0):+now;
+        pts=miniSessionRows(bars,active.start??(end-24*3600e3),end).map(p=>p[1]);
+      }
+      else if(fx){const tm=b=>+b.tradeTimeinMills||0,last=bars.reduce((m,b)=>Math.max(m,tm(b)),0);pts=last?bars.filter(b=>tm(b)>=last-12*3600e3).sort((a,b)=>tm(a)-tm(b)).map(b=>+b.close).filter(v=>v>0):[];}
       else if(idxCashSpark(x,q)){
-        const byDay = portSparkSessions(bars,q.date,'America/New_York',930,1600);
-        pts = byDay.get(q.date) || [];
-        const prev = sp?.sym===q.sym ? portPastSeries({d:sp.date,pts:sp.pts,past:sp.past},q.date) : null;
-        const cached = sp?.sym===q.sym && sp.date===q.date ? sp.pts : null;
-        store[x.k] = {sym:q.sym,date:q.date,at:Date.now(),pts:pts.length>=2||!cached||cached.length<2 ? pts : cached,
-          past:prev};
-        ch=true; continue;
-      } else pts = bars.filter(b=>{ const t = String(b.tradeTime||''), hm = +t.slice(8,12); return t.slice(0,8)===st && hm>=930 && hm<1600; }).map(b=>+b.close).filter(v=>v>0);
-      store[x.k] = {sym:q.sym, date:q.date, at:Date.now(), pts}; ch = true; }catch(e){ console.warn('index bars', x.s, e.message); } }
-  if(ch){ idxSave(); renderIdx(); }
+        const byDay=portSparkSessions(bars,q.date,'America/New_York',930,1600);
+        pts=byDay.get(q.date)||[];
+        const past=sp?.sym===q.sym?portPastSeries({d:sp.date,pts:sp.pts,past:sp.past},q.date):null;
+        const cached=sp?.sym===q.sym&&sp.date===q.date?sp.pts:null;
+        store[x.k]={sym:q.sym,date:q.date,at:Date.now(),pts:pts.length>=2||!cached||cached.length<2?pts:cached,past}; ch=true; continue;
+      }else {const st=q.date.replace(/-/g,'');pts=bars.filter(b=>{const t=String(b.tradeTime||''),hm=+t.slice(8,12);return t.slice(0,8)===st&&hm>=930&&hm<1600;}).map(b=>+b.close).filter(v=>v>0);}
+      if(active&&typeof active.ses==='number'&&sp?.sym===q.sym&&sp.ses===active.ses&&pts.length<2&&sp.pts?.length>=2)pts=sp.pts;
+      store[x.k]={sym:q.sym,date:q.date,at:Date.now(),pts,...(active?{ses:active.ses}:{})}; ch=true;
+    }catch(e){console.warn('index bars',x.s,e.message);}
+  }}finally{idxSparkBusy=false;}
+  if(ch){idxSave();renderIdx();}
 }
 function idxIsFx(sym){ const u = String(sym||'').toUpperCase(); return u==='.DXY' || /^[A-Z]{3,6}=$/.test(u); }   // v397 (Ori 2026-12-10 approved): currency pairs and DXY trade around the clock -> rolling last-12-hours chart
 // v398 (Ori 2026-12-10 approved preview): only stock and fund tiles (not indices, currencies, futures, crypto, yields) show the pre-market / after-hours line
@@ -5981,7 +6062,7 @@ function sparkSvg(pts, prev, up, W = 58, H = 30, plain){
   return MiniEMA.spark(pts,prev,up,W,H,plain);
 }
 $('idxRow').addEventListener('click', e=>{ if(e.target.closest('.idx-arrowbtn')){ idxEditing = !idxEditing; renderIdx(); return; } const del = e.target.closest('[data-idxdel]');
-  if(del){ const k = del.dataset.idxdel, i = IDX.findIndex(x=>x.k===k); if(i>=0){ IDX.splice(i,1); delete idxData.q[k]; delete idxData.sp[k]; idxListSave(); idxSave(); renderIdx(); } return; }
+  if(del){ const k = del.dataset.idxdel, i = IDX.findIndex(x=>x.k===k); if(i>=0){ IDX.splice(i,1); delete idxData.q[k]; delete idxData.sp[k]; delete idxData.xsp[k]; idxListSave(); idxSave(); renderIdx(); } return; }
   if(idxEditing) return;
   const t = e.target.closest('[data-idx]'); if(!t) return; const k = t.dataset.idx;
   let it = mktInst(k);
@@ -5995,6 +6076,7 @@ $('idxReset').onclick = ()=>{ if(!confirm(I18n.p("ui-0302","לאפס את האר
   const keep = {}; IDX_DEFAULT.forEach(x=>{ keep[x.k] = 1; });
   Object.keys(idxData.q).forEach(k=>{ if(!keep[k]) delete idxData.q[k]; });
   Object.keys(idxData.sp).forEach(k=>{ if(!keep[k]) delete idxData.sp[k]; });
+  Object.keys(idxData.xsp).forEach(k=>{ if(!keep[k]) delete idxData.xsp[k]; });
   idxEditing = false;   // tiles are back - the reset row hides until the arrow is tapped again or every tile is deleted
   idxListSave(); idxSave(); renderIdx();
   cnbcQuotes(IDX.map(x=>x.s)).then(q=>idxApply(q||{})).catch(e=>{ console.warn('index reset fetch', e.message); renderIdx(); }); };
@@ -6075,12 +6157,16 @@ function renderIdx(){
     const liveDate = cashOnly && usSession()==='reg' ? zoned('America/New_York',new Date()).date : q.date;
     let pts = sp && sp.sym===q.sym && sp.date===q.date ? sp.pts.slice() : null;
     if(cashOnly && (q.date!==liveDate || (pts?.length||0)<2)) pts=null;
-    if(pts && pts.length && !cl) pts.push(q.last);
+    const now=new Date(), active=!q.fut&&!sessionLine&&idxContinuous(q.sym,now), ext=idxStockMini(x,q,now);
+    if(active) pts=sp?.sym===q.sym&&sp.ses===active.ses&&sp.pts?.length ? [...sp.pts,q.last] : null;
+    else if(pts && pts.length && !cl) pts.push(q.last);
     const past = cashOnly && !pts && sp?.sym===q.sym ? portPastSeries({d:sp.date,pts:sp.pts,past:sp.past},liveDate) : null;
-    let sPrev = q.prev, sUp = up; if(sessionLine){ const fd = idxData.fut[x.k], ff = FUT.find(v=>v.k===x.k); pts = sp && ff && sp.sym===ff.c && sp.pts ? sp.pts.slice() : null; if(pts && pts.length) pts.push(fd.price); sPrev = fd.prev; sUp = fd.price >= fd.prev; }   // v389: session line -> the 24h futures spark, colored by futures vs settle
+    let sPrev=q.prev,sUp=up;
+    if(q.fut||sessionLine){const curve=idxFuturesSpark(x.k,now,sp);pts=curve.pts;sPrev=curve.prev;sUp=curve.up;}
+    else if(ext){const c=idxData.xsp[x.k];pts=miniUsPrices(ext,c?.sym===ext.sym&&c.ses===ext.start?c.pts:[]);sPrev=ext.close;sUp=ext.ext.price>=ext.close;}
     const name = q.etf ? `${esc(dn)} <small>· ${esc(x.alt)}</small>` : esc(dn);   // v257 approved: user-added tiles show the ticker only (e.g. XLK), default indices keep their names
     return `<div class="idx${ac}" data-idx="${x.k}" role="button" tabindex="0" title="${esc(q.etf ? dn+I18n.p("ui-0306"," – לפי תעודת הסל ")+x.alt : dn+' ('+x.s+')')}${pr ? I18n.p("ui-0308"," · טרום מסחר לפי ")+esc(pr.src) : ''}">${ar}${xb(x)}${idxEditing?'<span class="idx-grip" aria-hidden="true">\u22EE\u22EE</span>':''}<div class="idx-n"><span class="idx-nt">${name}</span>${extLineHtml(xe, 'idx-e')}</div>`+
-      `<b class="idx-v num">${q.etf ? '$' : ''}${fmtLvl(lvl)}</b><div class="idx-c num ${cls(c)}">${hp ? (up?'+':'')+fmtLvl(c)+' ('+fmtPct(pc)+')' : '—'}</div>${past ? portPastChart(past,58,30) : hp ? sparkSvg(pts, sPrev, sUp, 58, 30, true) : ''}${sessionLine ? futLine(x.k) : idxExtLine(x,q)}</div>`; }).join('');   // v382: top tiles draw the plain price line only, no EMA overlay lines (Ori 2026-12-06)
+      `<b class="idx-v num">${q.etf ? '$' : ''}${fmtLvl(lvl)}</b><div class="idx-c num ${cls(c)}">${hp ? (up?'+':'')+fmtLvl(c)+' ('+fmtPct(pc)+')' : '—'}</div>${past ? portPastChart(past,58,30) : (hp||ext) ? sparkSvg(pts, sPrev, sUp, 58, 30, true) : ''}${sessionLine ? futLine(x.k) : idxExtLine(x,q)}</div>`; }).join('');   // v382: top tiles draw the plain price line only, no EMA overlay lines (Ori 2026-12-06)
   idxFitNames();
 }
 // v372: a tile name that does not fit its cell shrinks (down to 68%) instead of ending in an ellipsis; measured after every render, on resize and once fonts are ready
@@ -6092,13 +6178,14 @@ addEventListener('resize',()=>idxFitNames()); try{ document.fonts && document.fo
 const SPK_KEY = 'portfolioTracker.spark.v1', SPK_SESS = {us:['America/New_York', 930, 1600], tase:['Asia/Jerusalem', 959, 1735], eu:['Europe/Berlin', 900, 1730]}; Object.values(ASIA_MK).forEach(x=>{ SPK_SESS[x[0]] = [x[1], x[2], x[3]]; });
 let spk = (()=>{ try{ return JSON.parse(localStorage.getItem(SPK_KEY)) || {}; }catch(e){ return {}; } })(), spkBusy = false;
 function spkSession(sym){ const m = marketOf(sym), q = state.quotes[sym]; if(!SPK_SESS[m] || !q || !q.date) return null; return {m, date:q.date, open: marketState(m).state==='open'}; }
-function spkNeed(sym){ const s = spkSession(sym); if(!s) return false; const e = spk[sym]; if(!e || e.d!==s.date) return true;
+function positionMiniExt(sym){ const q=state.quotes[sym];return num(state.manual[sym])==null?miniUsQuote(sym,q?.price,preOf(q)):null; }
+function spkNeed(sym){ const ext=positionMiniExt(sym);if(ext)return !miniUsFresh(ext); const s = spkSession(sym); if(!s) return false; const e = spk[sym]; if(!e || e.d!==s.date) return true;
   const n=Array.isArray(e.pts)?e.pts.length:0,wait=e.fails?Math.min(5*60e3,60e3*Math.pow(2,Math.min(e.fails-1,3))):n<2?60e3:5*60e3;
   if(e.fails || n<2) return Date.now()-(e.tried||e.at||0)>=wait;
   return s.open && Date.now()-e.at>=5*60e3; }
 const spkFmt = {}; function spkHM(ms, tz){ const f = spkFmt[tz] || (spkFmt[tz] = new Intl.DateTimeFormat('en-CA',{timeZone:tz, year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23'}));
   const o = Object.fromEntries(f.formatToParts(new Date(ms)).map(p=>[p.type, p.value])); return {d:`${o.year}-${o.month}-${o.day}`, hm:+(o.hour+o.minute)}; }
-async function spkFetch(sym){ const s = spkSession(sym); if(!s) return; const [tz, a, z] = SPK_SESS[s.m], k = isTaseSec(sym) ? 100 : 1;
+async function spkFetch(sym){ const ext=positionMiniExt(sym);if(ext)return loadMiniUs(ext);const s = spkSession(sym); if(!s) return; const [tz, a, z] = SPK_SESS[s.m], k = isTaseSec(sym) ? 100 : 1;
   const entry=spk[sym],old=entry?.d===s.date?entry:null,now=Date.now(), previous=portPastSeries(entry,s.date);
   const url = `https://ts-api.cnbc.com/harmony/app/bars/${encodeURIComponent(cnbcSymbol(sym))}/5M/${s.date.replace(/-/g,'')}000000/${addDays(s.date,1).replace(/-/g,'')}000000/adjusted/EST5EDT.json`;
   const past=previous;
@@ -6110,7 +6197,10 @@ async function spkFetch(sym){ const s = spkSession(sym); if(!s) return; const [t
   }catch(e){ // Preserve valid current and prior curves on an incomplete refresh.
     spk[sym]={d:s.date,at:old?.at||0,pts:Array.isArray(old?.pts)?old.pts:[],past,tried:now,fails:Math.min(6,(old?.fails||0)+1)};
   } }
-function sparkCell(p){ const e = spk[p.sym], s = spkSession(p.sym), q = state.quotes[p.sym]; if(!s) return '';
+function sparkCell(p){
+  const ext=!p.manual&&positionMiniExt(p.sym);
+  if(ext)return sparkSvg(miniUsPrices(ext,miniUsEntry(ext)?.rows||[]),ext.close,ext.ext.price>=ext.close,46,24);
+  const e = spk[p.sym], s = spkSession(p.sym), q = state.quotes[p.sym]; if(!s) return '';
   const date=s.open ? spkHM(Date.now(),SPK_SESS[s.m][0]).d : s.date;
   if(!e || e.d!==date || e.pts.length<2 || !q || !q.prev || q.date!==date) return portPastChart(portPastSeries(e,date),46,24);
   const pts = e.pts.slice(); if(s.open && p.price!=null && !p.manual) pts.push(p.price); const last = pts[pts.length-1];
@@ -6738,9 +6828,16 @@ function lineSvg(pts, base, up, W, H, dashed){ if(!pts || pts.length < 2) return
 // ---- market screen ----
 let mktRange = '1D',   // every chart starts on the daily (1D) range (a manual choice lasts for that visit only)
     mktIntervals = {}, mktEditing = false, mktTimer = null, mktSeq = 0;
+function instrumentMiniExt(it,q=iq(it)){return it.stock?miniUsQuote(it.q,q?.price,q?.ext):null;}
+function marketMiniLoad(it,range,iv){const ext=range==='1D'&&instrumentMiniExt(it);return ext?loadMiniUs(ext):instBars(it,range,iv);}
+function marketMiniRows(ext){
+  const rows=miniUsEntry(ext)?.rows||[], pts=rows.length?rows:[[ext.start,ext.close]];
+  return [...pts,[Math.max(pts.at(-1)[0]+1,ext.ext.ts||Date.now()),ext.ext.price]];
+}
 function mktCardHtml(it){ const q = iq(it), last = q ? q.price : null, key = instKey(it,mktRange,mktRange==='MTD'?mktIntervals[it.q]:null), c = instCache[key];
-  const pts = c ? withLive(it, mktRange, c.pts) : null, base = pts ? instRangeBase(it, mktRange, pts) : (mktRange==='1D' && q ? q.prev : null);
-  const ch = chgInst(it, mktRange==='MTD'?mtdLastPrice(pts):last, mktRange==='1D' ? (q && q.prev) : base), chart = pts && pts.length > 1 ? lineSvg(pts, base, ch.c >= 0, 160, 48, mktRange==='1D') : `<div class="nod">${c ? I18n.p("ui-0391","אין נתונים לטווח") : I18n.p("ui-0392","טוען…")}</div>`;
+  const ext=mktRange==='1D'&&instrumentMiniExt(it,q);
+  const pts=ext?marketMiniRows(ext):c?withLive(it,mktRange,c.pts):null,base=ext?ext.close:pts?instRangeBase(it,mktRange,pts):(mktRange==='1D'&&q?q.prev:null);
+  const ch = chgInst(it, mktRange==='MTD'?mtdLastPrice(pts):last, mktRange==='1D' ? (q && q.prev) : base), chart = pts && pts.length > 1 ? lineSvg(pts, base, ext?ext.ext.price>=ext.close:ch.c>=0, 160, 48, mktRange==='1D') : `<div class="nod">${c ? I18n.p("ui-0391","אין נתונים לטווח") : I18n.p("ui-0392","טוען…")}</div>`;
   return `<div class="mc" role="button" tabindex="0" data-mk="${esc(it.k)}" aria-label="${esc(it.n)}"><span class="mn">${esc(it.n)} <span class="ms">${esc(it.sec ? it.sym : it.s)}</span></span><span class="mv">${fmtInst(it, q && q.ext ? q.ext.price : last)}</span>`+
     `<span class="mch ${cls(ch.c)}">${ch.t}</span>${ch.sub?`<small class="ybp ${cls(ch.c)}">${ch.sub}</small>`:''}${it.sec ? extLineHtml(q && q.ext, 'mce', true) : ''}${chart}${mktRange==='MAX'&&pts&&pts.length?I18n.p("ui-0393","<small class=\"note\">נתונים מ־")+new Date(pts[0][0]).getUTCFullYear()+I18n.p("ui-0394"," · כיסוי המקור, לא בהכרח מתחילת המסחר</small>"):''}${I18n.p("ui-0395","<span class=\"ed\"><button data-mv=\"up\" aria-label=\"הזזה למעלה\">▲</button><button data-mv=\"down\" aria-label=\"הזזה למטה\">▼</button><button data-mv=\"del\" class=\"del\" aria-label=\"הסרה\">✕</button></span></div>")}`; }
 function mktItems(){ return mktCfg.keys.map(mktInst).filter(Boolean); }
@@ -6758,7 +6855,7 @@ async function renderMarket(){
   if(L.some(it=>!iqLive(it))) { await instQuotes(L); if(seq===mktSeq) drawMarket(); }
   await Promise.all(L.map(async it=>{try{
     const iv=range==='MTD'?await instChartInterval(it,range,undefined,false):undefined;
-    if(seq!==mktSeq)return; await instBars(it,range,iv); if(seq!==mktSeq)return;
+    if(seq!==mktSeq)return; await marketMiniLoad(it,range,iv); if(seq!==mktSeq)return;
     if(range==='MTD')mktIntervals[it.q]=iv;
     const el=$('mktGrid').querySelector(`[data-mk="${CSS.escape(it.k)}"]`); if(el)el.outerHTML=mktCardHtml(it);
   }catch(_){}}));
@@ -6769,7 +6866,7 @@ async function mktTick(){ if(document.hidden) return;
   else if(ui.tab==='market' && etfUi.sub==='fx'){ await instQuotes(fxItems(),null,true); drawFx(); }
   else if(ui.tab==='market'){ await Promise.all([instQuotes(glbItems().filter(i=>!i.fileSrc),null,true), loadIdxFile()]); drawGlb(); }
   else if(false){}
-  else if(ui.tab==='market'){ const L = mktItems(); await instQuotes(L); if(mktRange==='1D' || mktRange==='1W') await Promise.all(L.map(it=>instBars(it, mktRange).catch(()=>{}))); drawMarket(); }
+  else if(ui.tab==='market'){ const L = mktItems(); await instQuotes(L); if(mktRange==='1D' || mktRange==='1W') await Promise.all(L.map(it=>marketMiniLoad(it,mktRange).catch(()=>{}))); drawMarket(); }
   else if(ui.tab==='watch'){ await renderWatch(true); }
   if(instSheet) instSheetLive(); }
 function mktPoll(){ clearInterval(mktTimer); mktTimer = null; const rs = num(state.settings.refreshSec)||0;
@@ -7683,7 +7780,9 @@ function wlCur(){ return wlData.lists.find(l=>l.id===wlData.cur) || wlData.lists
 function wlList(id){ return wlData.lists.find(l=>l.id===id); }
 function wlItems(){ const seen = new Set(), out = []; wlData.lists.forEach(l=>l.items.forEach(x=>{ if(!seen.has(x.sym)){ seen.add(x.sym); out.push(secInst(x)); } })); return out; }   // every list: header counts need quotes
 function watchSparkHtml(it){
- const q=iq(it),pq=it.sec&&!it.fx&&!it.y&&!it.der?state.quotes[it.sym]:null,ref=q||pq,c=instCache[instKey(it,'1D')];
+ const q=iq(it),ext=instrumentMiniExt(it,q);
+ if(ext)return sparkSvg(miniUsPrices(ext,miniUsEntry(ext)?.rows||[]),ext.close,ext.ext.price>=ext.close,48,24);
+ const pq=it.sec&&!it.fx&&!it.y&&!it.der?state.quotes[it.sym]:null,ref=q||pq,c=instCache[instKey(it,'1D')];
  if(c&&(!c.day||ref?.date===c.day)){const pts=withLive(it,'1D',c.pts);if(pts.length>1)return sparkSvg(pts.map(p=>p[1]),q&&q.prev,!q||!q.prev||q.price>=q.prev,48,24);}
  const e=spk[it.sym],session=spkSession(it.sym);
  if(!it.fx&&!it.y&&!it.der&&it.sec&&ref?.date&&session&&e?.d===ref.date&&session.date===ref.date&&e.pts?.length>1){const pts=e.pts.slice();if(session.open&&Number.isFinite(ref.price))pts.push(ref.price);return sparkSvg(pts,ref.prev,pts[pts.length-1]>=ref.prev,48,24);}
@@ -7789,7 +7888,6 @@ function drawWatch(){ const priceBefore=watchPaintSignature===watchSignature()?w
 }
 function wlPatchSpark(it,listId){if(ui.tab!=='watch'||indicesVisible()||wlCur().id!==listId)return;
  if(wlPendingHtml!=null){wlPendingHtml=wlSecHtml(wlCur());return;}
- const q=iq(it),c=instCache[instKey(it,'1D')],pts=c?withLive(it,'1D',c.pts):[];
  const html=watchSparkHtml(it);
  document.querySelectorAll('#wlLists [data-ws="'+CSS.escape(it.sym)+'"] .pc-s').forEach(el=>{if(el.innerHTML!==html)el.innerHTML=html;});
 }
@@ -7800,8 +7898,15 @@ async function renderWatch(reuse=false){
  const listId=wlCur().id,its=wlCur().items.map(secInst);if(!its.length)return;
  const active=()=>epoch===watchLoadEpoch&&ui.tab==='watch'&&!indicesVisible()&&wlCur().id===listId;
  const queue=wlSorted(its.filter(it=>!!iq(it)),wlEditing===listId,wlSortOf(listId)),waiting=its.filter(it=>!iq(it));let quoteDone=false;
- const quotes=instQuotes(its,active).catch(()=>{}).then(()=>{quoteDone=true;if(active()){queue.push(...waiting);queue.splice(0,queue.length,...wlSorted(queue,wlEditing===listId,wlSortOf(listId)));drawWatch();}});
- const load=async it=>{if(!active())return;const ss=spkSession(it.sym),e=spk[it.sym],q=iq(it);
+ const quotes=instQuotes(its,active).catch(()=>{}).then(()=>{quoteDone=true;if(active()){const queued=new Set(queue.map(it=>it.q));
+  for(const it of its){
+    if(queued.has(it.q)) continue;
+    const ext=instrumentMiniExt(it);
+    if(waiting.includes(it)||(ext&&!miniUsFresh(ext)))queue.push(it);
+  }
+  queue.splice(0,queue.length,...wlSorted(queue,wlEditing===listId,wlSortOf(listId)));drawWatch();}});
+ const load=async it=>{if(!active())return;const ss=spkSession(it.sym),e=spk[it.sym],q=iq(it),ext=instrumentMiniExt(it,q);
+  if(ext){await loadMiniUs(ext);if(active())wlPatchSpark(it,listId);return;}
   if(it.sec&&!it.fx&&!it.y&&!it.der&&ss&&e?.d===ss.date&&q?.date===ss.date&&e.pts?.length>1&&!spkNeed(it.sym)){wlPatchSpark(it,listId);return;}
   await instBars(it,'1D',undefined,1).catch(()=>{});if(active())wlPatchSpark(it,listId);
  };
@@ -11503,7 +11608,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 462;
+const APP_VER = 463;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{
