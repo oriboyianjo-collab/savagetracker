@@ -45,23 +45,31 @@ function alertReports(r0, r1, now = Date.now(), cap = 120) {
 }
 
 // Use the exact commit range, not a refreshed timestamp, to find public-text changes anywhere in the feed.
-// Formatting, source metadata, translations' provenance, and array order alone aren't update alerts.
+// Formatting, source metadata, blanks filled by a backfill, and array order alone aren't update alerts.
 const newsId = (item) => item && item['מזהה'];
-const publicText = (item) => JSON.stringify(['כותרת', 'כותרת_en', 'summary', 'summary_en', 'טקסט', 'טקסט_en']
-  .map((field) => String(item[field] ?? '').trim()));
-function newsCandidates(before, after) {
+const REVISION_CAP = 3;
+const publicText = (item) => ['כותרת', 'כותרת_en', 'summary', 'summary_en', 'טקסט', 'טקסט_en']
+  .map((field) => String(item[field] ?? '').trim());
+function newsCandidates(before, after, log = console.log) {
   const previous = new Map((Array.isArray(before) ? before : []).filter(newsId).map(item => [newsId(item), item]));
-  const updates = new Map();
   const revised = after.filter(item => {
-    const id = newsId(item), prior = previous.get(id);
+    const prior = previous.get(newsId(item));
     if (!prior) return false;
     const text = publicText(item);
-    if (text === publicText(prior)) return false;
-    updates.set(id, 'revision:' + id + ':' + createHash('sha256').update(text).digest('hex'));
-    return true;
+    return publicText(prior).some((value, i) => value !== '' && value !== text[i]);
   });
-  const newest = globalThis.AlertsCore.newestNews(after);
-  return { items: [...revised, ...newest.filter(item => !updates.has(newsId(item)))], updates };
+  const newestNews = globalThis.AlertsCore.newestNews;
+  const selected = newestNews(revised, REVISION_CAP);
+  const skipped = revised.length - selected.length;
+  if (skipped) log(skipped + ' revisions skipped (cap)');
+  const updates = new Map(selected.map(item => {
+    const id = newsId(item);
+    const hash = createHash('sha256').update(JSON.stringify(publicText(item))).digest('hex');
+    return [id, 'revision:' + id + ':' + hash];
+  }));
+  // Don't let a capped revision re-enter through the ordinary newest-80 list.
+  const revisedIds = new Set(revised.map(newsId));
+  return { items: [...selected, ...newestNews(after).filter(item => !revisedIds.has(newsId(item)))], updates };
 }
 
 // ST-PUSH-FILTER (Part A, review v1): score the newest-80 list plus same-ID revisions and attach

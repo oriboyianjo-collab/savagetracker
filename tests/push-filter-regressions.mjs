@@ -253,7 +253,7 @@ for (const withState of [false, true]) {
 
 // Same-ID edits can be older than the normal window. Test selection, suppression and replay locally.
 {
-  const old = { ...FIXTURE[0], 'מזהה': 'old', 'הועלה': '2026-11-01 10:00', 'טקסט_en': 'Proposed terms' };
+  const old = { ...FIXTURE[0], 'מזהה': 'old', 'הועלה': '2026-11-01 10:00', summary: 'Initial summary', 'טקסט_en': 'Proposed terms' };
   const untouched = { ...old, 'מזהה': 'untouched' };
   const quiet = { ...old, 'מזהה': 'quiet' };
   const sourceOnly = { ...old, 'מזהה': 'source-only' };
@@ -293,6 +293,38 @@ for (const withState of [false, true]) {
   ok('same-ID: revision held at night is released once and retains both dedup keys',
     held.held === 1 && released.news.length === 1 && released.released === 1
     && night.ids.includes('old') && night.ids.includes(updates.get('old')));
+}
+
+// Filling blank translations is a backfill, not a revision. A real edit still qualifies alongside it.
+{
+  const old = { ...FIXTURE[0], 'מזהה': 'backfill', 'הועלה': '2026-11-01 10:00',
+    'כותרת_en': '', summary_en: '', 'טקסט_en': '' };
+  const filled = { ...old, 'כותרת_en': 'Headline', summary_en: 'Summary', 'טקסט_en': 'Body' };
+  const recent = Array.from({ length: 80 }, (_, i) => ({ ...FIXTURE[0], 'מזהה': 'new-' + i }));
+  const { items, updates } = pn.newsCandidates([old], [...recent, filled]);
+  ok('same-ID: filling three previously empty English fields on an old card does not select it',
+    items.length === 80 && !items.includes(filled) && updates.size === 0);
+  const changed = { ...filled, 'כותרת': 'עדכון מהותי' };
+  const mixed = pn.newsCandidates([old], [...recent, changed]);
+  ok('same-ID: a real change to previously non-empty text qualifies alongside a translation backfill',
+    mixed.items[0] === changed && mixed.updates.has('backfill'));
+}
+
+// Cap the same-ID lane, without allowing skipped revisions back in via the newest-80 lane.
+{
+  const card = (id, stamp) => ({ ...FIXTURE[0], 'מזהה': id, 'הועלה': stamp });
+  const before = [card('third', '2026-12-01 09:30'), card('skipped-old', '2026-11-30 23:55'),
+    card('first', '2026-12-01T19:00'), card('skipped-recent', '2026-12-01 09:00'), card('second', '2026-12-01 18:00')];
+  const added = card('new', '2026-12-01 18:45');
+  const after = [added, ...before.map(x => ({ ...x, 'כותרת': 'עדכון מהותי' }))];
+  const snapshot = JSON.stringify(after);
+  const logs = [];
+  const { items, updates } = pn.newsCandidates(before, after, message => logs.push(message));
+  ok('same-ID: cap picks the newest three by original upload time and keeps ordinary new items',
+    [...updates.keys()].join(',') === 'first,second,third'
+    && items.map(x => x['מזהה']).join(',') === 'first,second,third,new'
+    && JSON.stringify(after) === snapshot);
+  ok('same-ID: cap logs the exact skipped count once', logs.length === 1 && logs[0] === '2 revisions skipped (cap)');
 }
 
 console.log(failed ? failed + ' FAILURES' : 'ALL PASS');
