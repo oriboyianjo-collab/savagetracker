@@ -1,0 +1,72 @@
+name: Roll over news archive
+
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Verify and report without writing or pushing
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: news-rollover
+  cancel-in-progress: false
+
+jobs:
+  rollover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify, roll over, and republish if needed
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ "$DRY_RUN" = true ]; then
+            node scripts/news-rollover.cjs --dry-run
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4 5; do
+            node scripts/news-rollover.cjs
+            if [ -z "$(git status --porcelain -- news.json news-archive-frozen)" ]; then exit 0; fi
+            git add -- news.json news-archive-frozen
+            git commit -m 'news-rollover: move older news to frozen archive'
+            if git push origin HEAD:main; then
+              gh workflow run pages-queued.yml --ref main
+              exit 0
+            fi
+            if [ "$attempt" -eq 5 ]; then break; fi
+            candidate=$(git rev-parse HEAD)
+            if ! git pull --rebase origin main; then
+              # A concurrent append can conflict on the single-line JSON. Discard only
+              # this runner's proposed rollover, never resolve by choosing its news.json.
+              git rebase --abort
+            fi
+            if git merge-base --is-ancestor "$candidate" origin/main; then
+              # The push landed but its receipt was lost. Verify the fetched tree before publishing.
+              git reset --hard origin/main
+              node scripts/news-rollover.cjs --dry-run
+              gh workflow run pages-queued.yml --ref main
+              exit 0
+            fi
+            git reset --hard origin/main
+          done
+          echo 'Rollover push did not succeed after five attempts.' >&2
+          exit 1

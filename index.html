@@ -10499,10 +10499,63 @@ async function loadNews(){if(!$('newsList'))return;if(newsRequest){if(alFocus?.k
         if(!reuse)await newsApplyItems(newsMergeOlder(recent.items),{complete:newsIdx.pages.every(p=>newsPagesLoaded.has(newsPageKey(p))),tick,seq});
       }catch(_){if(seq===newsSeq){newsIdx=null;newsLoadState='offline';newsArchiveRetry();await newsApplyItems(recent.items,{tick,seq});}}
     }else{
-      try{const text=await get('news.json',60000);if(seq!==newsSeq)return;const j=JSON.parse(text),items=Array.isArray(j)?j:j?.items;if(!Array.isArray(items))throw new Error('Invalid news archive');newsLoadState='';newsRecentMeta=null;newsRecentRaw=null;newsIdx=null;await newsApplyItems(items,{complete:true,raw:text,tick,seq});}
-      catch(e){if(seq!==newsSeq)return;newsLoadState='offline';if(!newsItems.length){try{const items=newsFromMd(await get('news.md',4500));await newsApplyItems(items,{tick,seq});}catch(_){newsErr=e instanceof SyntaxError;}}newsAt=tick;newsRender();}
+      try{const text=await get('news.json',60000);if(seq!==newsSeq)return;const j=JSON.parse(text),items=Array.isArray(j)?j:j?.items;if(!Array.isArray(items))throw new Error('Invalid news archive');
+        const full=await newsFrozenFallback(items,get);if(seq!==newsSeq)return;
+        newsLoadState='';newsRecentMeta=null;newsRecentRaw=null;newsIdx=null;await newsApplyItems(full,{complete:true,raw:text,tick,seq});}
+      catch(e){if(seq!==newsSeq)return;newsLoadState='offline';newsArchiveComplete=false;newsRecentMeta=null;newsRecentRaw=null;newsIdx=null;if(!newsItems.length){try{const items=newsFromMd(await get('news.md',4500));await newsApplyItems(items,{tick,seq});}catch(_){newsErr=e instanceof SyntaxError;}}newsAt=tick;newsRender();}
     }
   })().finally(()=>{newsRequest=null;if(newsItems.length&&newsLanguage!==newsLang())loadNews();else if(seq===newsSeq&&newsRecentRaw!==null)newsRender();});return newsRequest;
+}
+// Full fallback only: frozen storage is ID-ordered, while display ties use original row positions.
+async function newsFrozenFallback(live,get){
+  const folder='news-archive-frozen/';
+  let raw;
+  try{raw=await get(folder+'manifest.json');}catch(e){if(e.message==='404')return live;throw e;}
+  const m=JSON.parse(raw),uint=n=>Number.isSafeInteger(n)&&n>=0;
+  if(!m||m.version!==1||m.page_size!==300||!uint(m.total)||!uint(m.max_id)||!Array.isArray(m.pages)||!Array.isArray(m.order)||!newsShaOK(m.links_sha256))throw new Error('Invalid frozen news manifest');
+  const rowId=o=>typeof o['מזהה']==='string'&&o['מזהה']!==''?o['מזהה']:null;
+  const num=id=>{const hit=/^n-([0-9]+)$/.exec(id||'');if(!hit)return null;const n=Number(hit[1]);if(!uint(n))throw new Error('Unsafe news ID');return n;};
+  const order=new Set();
+  for(const id of m.order){if(id!==null){if(typeof id!=='string'||!id||order.has(id)||num(id)>m.max_id)throw new Error('Invalid frozen display order');order.add(id);}}
+  let total=0,prior=-1;
+  for(const [i,p] of m.pages.entries()){
+    const id='p'+String(i+1).padStart(5,'0');
+    if(!p||!/^p[0-9]{5}$/.test(id)||p.id!==id||p.file!==folder+id+'.json'||!newsShaOK(p.sha256)||!uint(p.count)||p.count<1||p.count>300||(i+1<m.pages.length&&p.count!==300)||!uint(p.min_id)||!uint(p.max_id)||p.min_id<=prior||p.max_id<p.min_id||p.max_id>m.max_id)throw new Error('Invalid frozen news page list');
+    total+=p.count;prior=p.max_id;
+  }
+  if(total!==m.total)throw new Error('Invalid frozen news count');
+  const rowOK=o=>o&&typeof o==='object'&&!Array.isArray(o),frozen=new Map();
+  for(let i=0;i<m.pages.length;i+=6){
+    const batch=await Promise.all(m.pages.slice(i,i+6).map(async p=>{
+      const f=await newsGetJSON(p.file+'?v='+p.sha256.slice(0,12),p.sha256);
+      if(!f||f.version!==1||f.page!==Number(p.id.slice(1))||f.count!==p.count||!Array.isArray(f.items)||f.items.length!==p.count)throw new Error('Invalid frozen page '+p.id);
+      let prev=-1;
+      for(const [j,o] of f.items.entries()){
+        if(!rowOK(o))throw new Error('Invalid frozen news row');
+        const id=rowId(o),n=num(id);
+        if(n===null||n<=prev||(!j&&n!==p.min_id)||(j===p.count-1&&n!==p.max_id)||!order.has(id))throw new Error('Invalid frozen news ID order');
+        prev=n;
+      }
+      return f.items;
+    }));
+    for(const items of batch)for(const o of items)frozen.set(rowId(o),o);
+  }
+  const liveBy=new Map(),blanks=[];
+  for(const o of live){
+    if(!rowOK(o))throw new Error('Invalid live news row');
+    const id=rowId(o);
+    if(id===null){blanks.push(o);continue;}
+    if(liveBy.has(id)||(frozen.has(id)&&JSON.stringify(frozen.get(id))!==JSON.stringify(o)))throw new Error('Conflicting news ID '+id);
+    liveBy.set(id,o);
+  }
+  const items=[],used=new Set(),numeric=new Set(),liveOrder=[];
+  const add=o=>{if(!o)return;const id=rowId(o),n=num(id);if(n!==null&&numeric.has(n))throw new Error('Repeated numeric news ID');if(n!==null)numeric.add(n);items.push(o);used.add(o);if(!frozen.has(id))liveOrder.push(o);};
+  let blank=0;
+  for(const id of m.order)add(id===null?blanks[blank++]:liveBy.get(id)||frozen.get(id));
+  for(const o of live)if(!used.has(o))add(o);
+  const expected=live.filter(o=>!frozen.has(rowId(o)));
+  if(expected.length!==liveOrder.length||expected.some((o,i)=>o!==liveOrder[i]))throw new Error('Invalid live news order');
+  return items;
 }
 // Paged archive: cache by generation, not count. Backdated edits can change a full page.
 let newsIdx=null,newsRecentRaw=null,newsMoreBusy=false,newsMoreFailAt=0,newsMoreFails=0;const newsOlder=new Map(),newsPagesLoaded=new Set();
@@ -11697,7 +11750,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 464;
+const APP_VER = 465;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{

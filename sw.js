@@ -1,7 +1,7 @@
 // Simple service worker: caches the app shell for offline use. Price APIs are never cached.
 // Company logos (Parqet / FMP image URLs – only a ticker in the URL) go to their own runtime cache, cache-first, capped at
 // LOGO_MAX entries (oldest dropped). It survives app updates (not tied to the shell version).
-const CACHE = 'portfolio-shell-v464';
+const CACHE = 'portfolio-shell-v465';
 const LOGO_CACHE = 'portfolio-logos-v1', LOGO_MAX = 120;
 const NEWS_ARCH_CACHE = 'savage-news-archive-v1', NEWS_ARCH_MAX = 96; // verified versioned pages; bounded across generations
 const AL_CACHE = 'savage-alerts-v1', AL_CFG = './__alerts/cfg';   // v187: alerts state shared with the page (prefs, ticker lists, seen keys, pending items) – on this device only
@@ -26,6 +26,8 @@ self.addEventListener('fetch', e => {
     }))));
     return;
   }
+  // Frozen news metadata must not use an older cached generation alongside live news.json.
+  if (url.origin === self.location.origin && url.pathname.endsWith('/news-archive-frozen/manifest.json')) return;
   // Orientation metadata must not stay on a previous app-wide 'any' manifest.
   if (url.origin === self.location.origin && url.pathname.endsWith('/manifest.json')) {
     e.respondWith(fetch(req, {cache:'no-cache'}).then(r => { if(r.ok){const copy=r.clone();caches.open(CACHE).then(c=>c.put(req,copy));}return r; }).catch(()=>caches.match(req)));return;

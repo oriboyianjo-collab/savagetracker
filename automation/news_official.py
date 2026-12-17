@@ -18,6 +18,9 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "oriboyianjo-collab/savagetracker")
 API = os.environ.get("GITHUB_API", "https://api.github.com")
 BRANCH = "main"
 NEWS_PATH = "news.json"
+FROZEN_PREFIX = "news-archive-frozen/"
+FROZEN_MANIFEST = FROZEN_PREFIX + "manifest.json"
+FROZEN_LINKS = FROZEN_PREFIX + "links.txt"
 STATE_PATH = "automation/news-official-state.json"      # separate file, same commit as the round
 LOCAL_STATE, FLAGS_LOG, DRY_REPORT = "state.local.json", "flags_log.jsonl", "dry_run_report.jsonl"
 LATE_AFTER_HOURS = 4                                    # Ori 2026-11-22
@@ -212,6 +215,60 @@ def safety_check(old, new, n_cards):
     return (set(old_ids) <= set(new_ids) and len(new) == len(old) + n_cards and new[:len(old)] == old
             and len(set(new_ids)) == len(new_ids))
 
+def frozen_writer_state(gh, files):
+    """Read immutable indexes from the exact tree used for news.json, or fail closed."""
+    if FROZEN_MANIFEST not in files:
+        if any(p.startswith(FROZEN_PREFIX) for p in files):
+            raise RuntimeError("Frozen archive files exist but manifest.json is missing")
+        return 0, set()
+    try:
+        manifest = json.loads(gh.blob_bytes(files[FROZEN_MANIFEST]).decode("utf-8"))
+        def uint(x): return type(x) is int and 0 <= x <= 2 ** 53 - 1
+        def sha(s): return isinstance(s, str) and re.fullmatch(r"[0-9a-f]{64}", s) is not None
+        if (not isinstance(manifest, dict) or type(manifest.get("version")) is not int or manifest["version"] != 1
+            or type(manifest.get("page_size")) is not int or manifest["page_size"] != 300
+            or not uint(manifest.get("max_id")) or not uint(manifest.get("total"))
+            or not sha(manifest.get("links_sha256")) or not isinstance(manifest.get("pages"), list)
+            or not isinstance(manifest.get("order"), list)):
+            raise ValueError("invalid manifest header")
+        order = set()
+        for ident in manifest["order"]:
+            if ident is None: continue
+            if not isinstance(ident, str) or not ident or ident in order:
+                raise ValueError("invalid display order")
+            match = re.fullmatch(r"n-([0-9]+)", ident)
+            if match and int(match[1]) > manifest["max_id"]:
+                raise ValueError("display order exceeds max_id")
+            order.add(ident)
+        total, previous = 0, -1
+        for i, page in enumerate(manifest["pages"], 1):
+            page_id = f"p{i:05d}"
+            file = FROZEN_PREFIX + page_id + ".json"
+            if (i > 99999 or not isinstance(page, dict) or page.get("id") != page_id or page.get("file") != file
+                or file not in files or not sha(page.get("sha256")) or not uint(page.get("count"))
+                or not 1 <= page["count"] <= 300 or (i < len(manifest["pages"]) and page["count"] != 300)
+                or not uint(page.get("min_id")) or not uint(page.get("max_id"))
+                or not previous < page["min_id"] <= page["max_id"] <= manifest["max_id"]):
+                raise ValueError(f"invalid frozen page entry {page_id}")
+            total += page["count"]
+            previous = page["max_id"]
+        if total != manifest["total"]: raise ValueError("frozen total does not match page entries")
+        raw = gh.blob_bytes(files[FROZEN_LINKS])
+        if hashlib.sha256(raw).hexdigest() != manifest["links_sha256"]:
+            raise ValueError("links.txt SHA-256 mismatch")
+        txt = raw.decode("utf-8")
+        if not txt.endswith("\n") or "\r" in txt: raise ValueError("invalid links.txt format")
+        links = txt[:-1].split("\n") if txt != "\n" else []
+        if any(not link for link in links) or links != sorted(set(links), key=lambda x: x.encode("utf-16-be")):
+            raise ValueError("links.txt is not sorted and unique")
+        return manifest["max_id"], set(links)
+    except (KeyError, ValueError, TypeError, OSError) as exc:
+        raise RuntimeError(f"Unreadable or invalid frozen archive metadata: {exc}") from exc
+
+def next_news_id(news, frozen_max):
+    nums = [int(m.group(1)) for n in news if (m := re.fullmatch(r"n-([0-9]+)", str(n.get("מזהה", ""))))]
+    return max(max(nums, default=0), frozen_max) + 1
+
 # ---------------- the round
 def run_round(write):
     now_il = dt.datetime.now(IL); now_utc = now_il.astimezone(dt.timezone.utc)
@@ -236,7 +293,8 @@ def run_round(write):
         if STATE_PATH in files: state = json.loads(gh.blob_bytes(files[STATE_PATH]).decode("utf-8"))
         elif os.path.exists(LOCAL_STATE) and not write: state = json.load(open(LOCAL_STATE))
         else: state = None
-        known = {n.get("קישור") for n in news} | {s.get("url") for n in news for s in n.get("מקורות", [])}
+        frozen_max, frozen_links = frozen_writer_state(gh, files)
+        known = {n.get("קישור") for n in news} | {s.get("url") for n in news for s in n.get("מקורות", [])} | frozen_links
         all_feed_links = [e["link"] for _, es in feeds for e in es if e["link"]]
         out_files, cards = {}, []
         state_before = json.dumps(state, sort_keys=True) if state is not None else None
@@ -246,8 +304,7 @@ def run_round(write):
         else:
             start = dt.datetime.fromisoformat(state["first_run_utc"]); seen = set(state["seen_links"])
             old_links = list(state["seen_links"])
-            nums = [int(m.group(1)) for n in news if (m := re.match(r"n-(\d+)$", str(n.get("מזהה", ""))))]
-            nid = max(nums or [0]) + 1                       # ids are assigned only after the reload
+            nid = next_news_id(news, frozen_max)             # ids are assigned only after the exact-tree reload
             for src, es in feeds:
                 for e in es:
                     if not e["link"] or e["link"] in seen or e["link"] in known or not e["time"] or e["time"] <= start: continue

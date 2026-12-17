@@ -26,3 +26,49 @@ fs.writeFileSync(path.join(dir,'news.json'),JSON.stringify(mk(700,[{'מזהה':'
 run(dir);
 ['p00001','p00002'].forEach((id,k)=>assert.ok(fs.readFileSync(path.join(dir,'news-archive',id+'.json')).equals(closed[k]),id+' changed'));
 console.log('build-news-recent regressions passed');
+
+// Frozen storage sorts IDs, not the feed. Reconstruct original positions before the unchanged date sort.
+const fullDir=fs.mkdtempSync(path.join(os.tmpdir(),'nr-full-'));
+const splitDir=fs.mkdtempSync(path.join(os.tmpdir(),'nr-frozen-'));
+try{
+  const all=mk(2405);
+  // Explicit tied order contradicts numeric ID order, including a tie across the storage boundary.
+  const tie={date:'2029-10-04',uploaded:'2029-11-07 10:13'};
+  Object.assign(all[7],tie);Object.assign(all[2],tie);Object.assign(all[500],tie);
+  const [a]=all.splice(7,1);all.splice(1,0,a);
+  const backdated=all.at(-1);
+  Object.assign(backdated,{date:'2026-10-01',uploaded:'2026-10-01 00:01'});
+  const fixture=Buffer.from(JSON.stringify(all));
+  const published=d=>name=>fs.readFileSync(path.join(d,'news-archive',name));
+  const recent=d=>JSON.parse(fs.readFileSync(path.join(d,'news-recent.json')));
+  for(const d of [fullDir,splitDir])fs.writeFileSync(path.join(d,'news.json'),fixture);
+  run(fullDir);
+  execFileSync(process.execPath,[path.resolve('scripts/news-rollover.cjs'),'--initial'],{cwd:splitDir});
+  fs.mkdirSync(path.join(splitDir,'news-archive'));
+  fs.writeFileSync(path.join(splitDir,'news-archive/p99999.json'),'stale');
+  fs.writeFileSync(path.join(splitDir,'news-archive/keep.txt'),'unrelated');
+  run(splitDir);
+  assert(!fs.existsSync(path.join(splitDir,'news-archive/p99999.json')));
+  assert(fs.existsSync(path.join(splitDir,'news-archive/keep.txt')));
+  const index=JSON.parse(published(splitDir)('index.json'));
+  assert.equal(index.total,2405);assert.equal(recent(splitDir).total,2405);
+  const plannedDigest=crypto.createHash('sha256').update(fs.readFileSync(path.join(splitDir,'news.json')))
+    .update(fs.readFileSync(path.join(splitDir,'news-archive-frozen/manifest.json'))).digest('hex');
+  assert.equal(index.archive_sha256,plannedDigest);assert.equal(recent(splitDir).archive_sha256,plannedDigest);
+  for(const {id} of index.pages)assert(published(fullDir)(id+'.json').equals(published(splitDir)(id+'.json')),id);
+  assert.deepEqual(recent(splitDir).items,recent(fullDir).items);
+  assert.deepEqual(recent(splitDir).items.slice(0,3).map(x=>x['מזהה']),['n-7','n-2','n-500']);
+  const finalPage=JSON.parse(published(splitDir)('p00001.json'));
+  assert(finalPage.items.some(x=>x['מזהה']===backdated['מזהה']),'high ID remains in the older date page');
+  const livePath=path.join(splitDir,'news.json'),liveBytes=fs.readFileSync(livePath),live=JSON.parse(liveBytes);
+  fs.writeFileSync(livePath,JSON.stringify([...live,all[0]]));run(splitDir);
+  assert.equal(recent(splitDir).total,2405,'identical cross-storage duplicate counted once');
+  fs.writeFileSync(livePath,JSON.stringify([...live,{...all[0],title:'conflict'}]));
+  assert.throws(()=>run(splitDir),/Conflicting frozen duplicate/);
+  assert(!fs.existsSync(path.join(splitDir,'news-recent.json')));
+  fs.writeFileSync(livePath,liveBytes);run(splitDir);
+  fs.appendFileSync(path.join(splitDir,'news-archive-frozen/p00001.json'),'\n');
+  assert.throws(()=>run(splitDir),/SHA-256 mismatch/);
+  assert(!fs.existsSync(path.join(splitDir,'news-recent.json')));
+}finally{for(const d of [fullDir,splitDir])fs.rmSync(d,{recursive:true,force:true});}
+console.log('frozen build: full page parity, tie order, backdated high ID, duplicates, stale files and corruption passed');
