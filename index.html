@@ -2749,12 +2749,12 @@ Object.assign(CUR_SYM,{AUD:'A$',CAD:'C$',INR:'₹',BRL:'R$',SGD:'S$'});
 // v66: European securities (CNBC symbols SAP-DE, MC-FR, ASML-NL, NESN-CH, SHEL-GB …). Quotes stay in the listing currency for market
 // screens and the dated portfolio engine; original transaction currency is kept. Current market valuation uses
 // live FX from the same batched CNBC request. London quotes in pence (GBp) are divided by 100.
-const EU_SFX = {DE:'EUR', FF:'EUR', FR:'EUR', NL:'EUR', BE:'EUR', PT:'EUR', IE:'EUR', IT:'EUR', ES:'EUR', AT:'EUR', FI:'EUR', GR:'EUR', CH:'CHF', GB:'GBP', SE:'SEK', DK:'DKK', NO:'NOK', PL:'PLN', JP:'JPY', HK:'HKD', CN:'CNY', AU:'AUD', CA:'CAD', IN:'INR', BR:'BRL', SG:'SGD'};
+const EU_SFX = {DE:'EUR', FF:'EUR', FR:'EUR', NL:'EUR', BE:'EUR', PT:'EUR', IE:'EUR', IT:'EUR', ES:'EUR', AT:'EUR', FI:'EUR', GR:'EUR', CH:'CHF', GB:'GBP', SE:'SEK', DK:'DKK', NO:'NOK', PL:'PLN', JP:'JPY', HK:'HKD', CN:'CNY', AU:'AUD', CA:'CAD', V:'CAD', IN:'INR', BR:'BRL', SG:'SGD'};
 const FXQ = {EUR:['EUR=',0], GBP:['GBP=',0], CHF:['CHF=',1], SEK:['SEK=',1], DKK:['DKK=',1], NOK:['NOK=',1], PLN:['PLN=',1], JPY:['JPY=',1], HKD:['HKD=',1], CNY:['CNY=',1], AUD:['AUD=',0], CAD:['CAD=',1], INR:['INR=',1], BRL:['BRL=',1], SGD:['SGD=',1]};   // CNBC FX symbol, 1 = quoted per USD (invert)
 const FXX_KEY = 'portfolioTracker.fxx.v1';
 let fxxAsOf={};
 let fxx = (()=>{ try{ return JSON.parse(localStorage.getItem(FXX_KEY)) || {}; }catch(e){ return {}; } })();   // USD per 1 unit (market data only)
-function euCur(sym){ const m = String(sym||'').toUpperCase().match(/-([A-Z]{2})$/); return m && EU_SFX[m[1]] ? EU_SFX[m[1]] : null; }
+function euCur(sym){ const m = String(sym||'').toUpperCase().match(/-([A-Z]{1,2})$/); return m && EU_SFX[m[1]] ? EU_SFX[m[1]] : null; }
 function isEuSec(sym){ return !!euCur(sym); }   // any foreign (non-US, non-TASE) listing: Europe + Asia (v70)
 // v70: Japan (Tokyo: 7203.T-JP), Hong Kong (700-HK), mainland China A-shares (Shanghai 600519.SS-CN / Shenzhen 300750.SZ-CN) – CNBC symbols,
 // quoted in JPY/HKD/CNY and booked in USD like the European ones. Built-in directory (CNBC symlookup misses most of them): MSCI Japan + JPX
@@ -2951,7 +2951,7 @@ function extSessMark(){ const on = !!extAny(); if(document.documentElement.class
 const extSess = now=>{ const ss = usSession(now); return ss==='pre' || ss==='post' ? ss : null; };   // US extended session (pre / after-hours)
 const extAny = now=>{ const ss = usSession(now); return ss==='pre' || ss==='post' || ss==='night' ? ss : null; };   // v176: + overnight (20:00–04:00 ET)
 const extKind = now=>{ const ss = extAny(now); return ss==='post' ? 'after' : ss==='night' ? 'night' : 'pre'; };
-function marketOf(sym){ if(isCrypto(sym)) return 'crypto'; if(isTaseSec(sym) || isTaIndex(sym)) return 'tase'; const a = asiaMk(sym); if(a) return a[0]; if(/-(AU|CA|IN|BR|SG)$/.test(String(sym).toUpperCase()))return 'global';if(isEuSec(sym)) return 'eu'; return 'us'; }
+function marketOf(sym){ if(isCrypto(sym)) return 'crypto'; if(isTaseSec(sym) || isTaIndex(sym)) return 'tase'; const a = asiaMk(sym); if(a) return a[0]; if(/-(AU|CA|V|IN|BR|SG)$/.test(String(sym).toUpperCase()))return 'global';if(isEuSec(sym)) return 'eu'; return 'us'; }
 function marketState(m, now){
   if(m==='crypto') return {state:'open', label:'24/7'};if(m==='global')return {state:'unknown'};
   const am = Object.values(ASIA_MK).find(x=>x[0]===m);   // v70: Tokyo 09:00–15:30, HK 09:30–16:10, Shanghai/Shenzhen 09:30–15:00 local (lunch breaks + holidays not modelled)
@@ -6584,18 +6584,20 @@ document.addEventListener('click', e=>{
 const searchCache = {};
 async function searchSymbols(q, onUpdate){
   q = q.trim(); if(!q) return [];
+  // Map Canadian Yahoo tickers for CNBC only; leave other dotted tickers and the original search alone.
+  const cnQuery = q.replace(/^([A-Z0-9]+(?:\.[A-Z0-9]+)*)\.(V|TO)$/i, (_, ticker, suffix)=>ticker.toUpperCase()+(suffix.toUpperCase()==='V'?'-V':'-CA'));
   if(searchCache[q]) return searchCache[q];
   const localIndices = israelIndexSearch(q), out = [], localOut = [], cryptoOut = [];
   // Only the round search and tile picker opt into progressive identities. Never cache partial results.
   const snapshot = ()=>{
-    const Q=q.toUpperCase(), seen=new Set();
+    const Q=cnQuery.toUpperCase(), seen=new Set();
     return [...asiaSearch(q),...oilSearch(q),...localOut,...out,...cryptoOut,...localIndices].sort((a,b)=>Number(!!b.searchUS)-Number(!!a.searchUS)||(b.sym===Q)-(a.sym===Q)||(b.sym.startsWith(Q))-(a.sym.startsWith(Q)))
       .filter(o=>{const k=o.sym+'|'+(o.type==='crypto'?'c':'s');if(seen.has(k)) return false;seen.add(k);return true;}).slice(0,Math.max(12,localIndices.length));
   };
   const emit=()=>{if(onUpdate) onUpdate(snapshot());};
   const dirP=loadSecDir().catch(()=>null).then(D=>{if(D) localOut.push(...localSearch(D,q));emit();});
   const cnP=
-    fetchJSON('https://symlookup.cnbc.com/symservice/symlookup.do?prefix='+encodeURIComponent(q)+'&partnerid=20064&pgok=1&pgsize=30', 8000).catch(()=>null).then(cn=>{
+    fetchJSON('https://symlookup.cnbc.com/symservice/symlookup.do?prefix='+encodeURIComponent(cnQuery)+'&partnerid=20064&pgok=1&pgsize=30', 8000).catch(()=>null).then(cn=>{
   if(Array.isArray(cn)){
     cn.slice(1).forEach(x=>{
       if(!x.symbolName) return;
@@ -6735,7 +6737,7 @@ function iq(it){ if(it.der){ const a = mq[it.der.a], b = mq[it.der.b]; return a 
   const q = mq[String(it.q).toUpperCase()] || null; if(!q || !it.sec || marketOf(it.sym)!=='us') return q;
   const hl = haltOf(q); if(hl) return Object.assign({}, q, {hlt:hl});
   const pr = preOf(q); return pr ? Object.assign({}, q, {ext:{kind:pr.kind, price:pr.price, chg:pr.chg, pct:pr.pct, vol:pr.vol!=null?pr.vol:null, ts:pr.ts||null}}) : q; }   // v65: regular quote kept (change pill); extended price/line from .ext   // v49: US pre-market view (prev = prior close)
-function fmtInst(it, v){ if(v==null || !isFinite(v)) return '—'; if(it.y) return v.toFixed(it.dp||3)+'%'; if(israelIndexMeta(it.sym))return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); if(it.sec) return fmtPrice(v, it.cur);   // market price: never masked by the eye toggle
+function fmtInst(it, v){ if(v==null || !isFinite(v)) return '—'; if(it.y) return v.toFixed(it.dp||3)+'%'; if(israelIndexMeta(it.sym))return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); if(it.sec) return /-V$/.test(it.sym) ? fmtHoldingPrice(v, it.cur) : fmtPrice(v, it.cur);   // market price: never masked by the eye toggle
   return (it.u||'') + v.toLocaleString('en-US',{minimumFractionDigits:it.dp, maximumFractionDigits:it.dp}); }
 function chgInst(it, a, b){ if(a==null || b==null || !b) return {t:'—', c:0};
   const d = a-b; if(it.y){ const bp = d*100, pr = d/b*100; return {t:fmtPct(pr), sub:`<bdi dir="ltr">${bp>=0?'+':''}${bp.toFixed(1)}${I18n.p("ux-0352","</bdi> נ״ב")}`, c:d}; }
@@ -8457,7 +8459,7 @@ $('sheetBody').addEventListener('click', e=>{ const box = e.target.closest('.wl-
   if(e.target.closest('[data-wlnew]')){ const n = (prompt(I18n.p("ui-0682","שם הרשימה החדשה:"), `${I18n.p("ui-0683","רשימה ")}${wlData.lists.length+1}`)||'').trim(); if(!n) return; const L = {id:'w'+Date.now().toString(36), name:n.slice(0,40), items:[]}; wlData.lists.push(L); add(L); } });
 // ---- v66: global search (round button in the bottom nav) → the instrument's chart sheet; recent picks remembered (UI pref only) ----
 const RS_KEY = 'portfolioTracker.recentSearch.v1';
-let srchItems = [], srchTimer = null, srchSeq = 0;
+let srchItems = [], srchTimer = null, srchSeq = 0, srchDrawQuery = null;
 const srchRecent = ()=>{ const v = loadJ(RS_KEY); return Array.isArray(v) ? v.filter(x=>x && x.sym).slice(0,8) : []; };
 // v86: forex pairs in search + watchlists (CNBC quotes/bars, free). JPY/ILS and CHF/ILS have no CNBC symbol → computed from USD/ILS ÷ USD/JPY (per 100 yen) and USD/ILS ÷ USD/CHF
 const FX_DIR = [
@@ -8570,9 +8572,13 @@ function srchRowHtml(m, i){ const it = srchInst(m), q = iq(it), pct = q && q.pre
   const im=israelIndexMeta(m.sym);if(im){const p=q?.indexPct??null,stamp=q?.ts?new Date(q.ts).toLocaleString(I18n.language==='en'?'en-GB':'he-IL',{timeZone:'Asia/Jerusalem',year:'numeric',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'',age=q?.ts?Date.now()-q.ts:Infinity,status=!q?(I18n.language==='en'?'Quote unavailable':'ציטוט לא זמין'):age>30*60e3?(I18n.language==='en'?'Last quote':'ציטוט אחרון'):q.realTime?(I18n.language==='en'?'As of':'נכון ל־'):(I18n.language==='en'?'Delayed':'בהשהיה');return `<div class="wr srow" role="button" tabindex="0" data-si="${i}">${logoHtml(m.sym,false,'IL','#1b2c44')}<div class="pc-n"><div class="psym" style="white-space:normal;overflow-wrap:anywhere">${esc(israelIndexName(im))}</div><div class="pname">${I18n.language==='en'?'TASE index':'מדד בתל אביב'} · ${im.id}</div><div class="pname">CNBC · ${esc(status)} ${esc(stamp)}</div></div><div class="pcol pc-d"><b class="num ${cls(p)}">${p!=null?fmtPct(p):'—'}</b><span class="wl-p v num">${q?fmtInst(it,q.price):'—'}</span></div></div>`;}
 
   return `<div class="wr srow" role="button" tabindex="0" data-si="${i}">${logoHtml(it.sym)}<div class="pc-n"><div class="psym"><span class="ltr">${esc(it.sym)}</span>${m.ex ? `<span class="sx">${esc(m.ex)}</span>` : ''}</div><div class="pname">${esc(m.name||(q && q.name)||'')}${m.type && TYPE_LABELS[m.type] && m.type!=='stock' ? ` · ${TYPE_LABELS[m.type]}` : ''}</div></div>`+
-    `<div class="pcol pc-d"><b class="num ${cls(pct)}">${pct!=null ? fmtPct(pct) : ''}</b>${it.y && q && q.prev ? `<small class="ybp ${cls(pct)}">${chgInst(it, q.price, q.prev).sub}</small>` : ''}<span class="wl-p v num">${q ? (it.y ? fmtInst(it, q.price) : fmtPrice(q.price, q.cur||it.cur)) : ''}</span>${extLineHtml(q && (q.hlt ? {halt:q.hlt} : q.ext))}</div></div>`; }
-function drawSrch(){ const q = $('srchQ').value.trim(), el = $('srchRes'), R = srchRecent(); $('srchQx').hidden = !$('srchQ').value;
-  if(!q){ srchItems = R; el.innerHTML = R.length ? `${I18n.p("ui-0750","<div class=\"slbl\">חיפושים אחרונים <button class=\"lnk\" id=\"srchClr\">ניקוי</button></div><div class=\"srows\">")}${R.map(srchRowHtml).join('')}</div>` : I18n.p("ui-0751","<div class=\"news-empty\">הקלידו סימול או שם – לחיצה על תוצאה פותחת את הגרף.</div>"); return; }
+    `<div class="pcol pc-d"><b class="num ${cls(pct)}">${pct!=null ? fmtPct(pct) : ''}</b>${it.y && q && q.prev ? `<small class="ybp ${cls(pct)}">${chgInst(it, q.price, q.prev).sub}</small>` : ''}<span class="wl-p v num">${q ? (it.y || /-V$/.test(it.sym) ? fmtInst(it, q.price) : fmtPrice(q.price, q.cur||it.cur)) : ''}</span>${extLineHtml(q && (q.hlt ? {halt:q.hlt} : q.ext))}</div></div>`; }
+function drawSrch(){ const q = $('srchQ').value.trim(), el = $('srchRes'), R = srchRecent(), ov = $('srchOv');
+  const scrollTop = q===srchDrawQuery ? ov.scrollTop : 0;
+  srchDrawQuery = q;
+  const restoreScroll = ()=>{ if(ov.scrollTop!==scrollTop) ov.scrollTop = scrollTop; };
+  $('srchQx').hidden = !$('srchQ').value;
+  if(!q){ srchItems = R; el.innerHTML = R.length ? `${I18n.p("ui-0750","<div class=\"slbl\">חיפושים אחרונים <button class=\"lnk\" id=\"srchClr\">ניקוי</button></div><div class=\"srows\">")}${R.map(srchRowHtml).join('')}</div>` : I18n.p("ui-0751","<div class=\"news-empty\">הקלידו סימול או שם – לחיצה על תוצאה פותחת את הגרף.</div>"); restoreScroll(); return; }
   const FXH = srchFx = fxSearch(q), fxRow = (f, i)=>{ const it = fxInst(f), x = iq(it), pct = x && x.prev ? (x.price/x.prev-1)*100 : null;
     return `<div class="wr srow" role="button" tabindex="0" data-sfx="${i}"><span class="fxfl" aria-hidden="true">${f.fl}</span><div class="pc-n"><div class="psym"><span class="ltr">${esc(f.code)}${I18n.p("ui-0752","</span><span class=\"sx\">מט״ח</span></div><div class=\"pname\">")}${esc(f.n)}${staleTag(x) ? ' · '+staleTag(x) : ''}</div></div>`+
       `<div class="pcol pc-d"><b class="num ${cls(pct)}">${pct!=null ? fmtPct(pct) : ''}</b><span class="wl-p v num">${x ? x.price.toFixed(f.dp) : ''}</span></div></div>`; };
@@ -8580,7 +8586,7 @@ function drawSrch(){ const q = $('srchQ').value.trim(), el = $('srchRes'), R = s
   if(FXH.length && !FXH.every(f=>iq(fxInst(f)))) instQuotes(FXH.map(fxInst)).then(()=>{ if($('srchQ').value.trim()===q) drawSrch(); }).catch(()=>{});
   const usItems = srchItems.map((m,i)=>({m,i})).filter(x=>x.m.searchUS), otherItems = srchItems.map((m,i)=>({m,i})).filter(x=>!x.m.searchUS);
   const usH = usItems.length ? `<div class="slbl">${I18n.p("ui-0754","ניירות ערך")}</div><div class="srows">${usItems.map(x=>srchRowHtml(x.m,x.i)).join('')}</div>` : '';
-  el.innerHTML = usH + fxH + (otherItems.length ? `<div class="slbl">${FXH.length ? I18n.p("ui-0754","ניירות ערך") : I18n.p("ui-0755","תוצאות · לחיצה פותחת גרף")}</div><div class="srows">${otherItems.map(x=>srchRowHtml(x.m,x.i)).join('')}</div>` : (FXH.length || usItems.length) ? '' : `<div class="news-empty">${srchTimer ? I18n.p("ui-0756","מחפש…") : `${I18n.p("ui-0757","לא נמצאו תוצאות עבור „")}${esc(q)}”`}</div>`); drawReferenceSearch(q, el); }
+  el.innerHTML = usH + fxH + (otherItems.length ? `<div class="slbl">${FXH.length ? I18n.p("ui-0754","ניירות ערך") : I18n.p("ui-0755","תוצאות · לחיצה פותחת גרף")}</div><div class="srows">${otherItems.map(x=>srchRowHtml(x.m,x.i)).join('')}</div>` : (FXH.length || usItems.length) ? '' : `<div class="news-empty">${srchTimer ? I18n.p("ui-0756","מחפש…") : `${I18n.p("ui-0757","לא נמצאו תוצאות עבור „")}${esc(q)}”`}</div>`); drawReferenceSearch(q, el); restoreScroll(); }
 // Open reference discovery. Reference identities never enter quote, chart, watchlist or trade paths.
 let refCatalog = null, refLoading = null, refFailed = false, refMatches = [];
 function referenceLoad(){
@@ -8604,7 +8610,7 @@ function openReferenceSheet(r){
 $('srchRes').addEventListener('click',e=>{const b=e.target.closest('[data-ref]');if(b&&refMatches[+b.dataset.ref]) openReferenceSheet(refMatches[+b.dataset.ref]);});
 
 let srchFx = [];
-function srchOpen(){ const o = $('srchOv'); if(!o.hidden) return; moreClose(); o.hidden = false; document.body.classList.add('srch-on'); $('navSearch').classList.add('on'); $('srchQ').value = ''; srchItems = []; drawSrch();
+function srchOpen(){ const o = $('srchOv'); if(!o.hidden) return; moreClose(); o.hidden = false; document.body.classList.add('srch-on'); $('navSearch').classList.add('on'); $('srchQ').value = ''; srchItems = []; srchDrawQuery = null; drawSrch();
   navPush({t:'srch'}); setTimeout(()=>$('srchQ').focus(), 30); const R = srchRecent(); if(R.length) instQuotes(R.map(srchInst)).then(()=>{ if(!$('srchQ').value.trim() && !o.hidden) drawSrch(); }).catch(()=>{}); }
 function srchHide(){ const o = $('srchOv'); if(o.hidden) return; ++srchSeq; clearTimeout(srchTimer); srchTimer=null; o.hidden = true; document.body.classList.remove('srch-on'); $('navSearch').classList.remove('on'); $('srchQ').blur(); }
 function srchClose(){ navDrop('srch'); srchHide(); }
@@ -11829,7 +11835,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 468;
+const APP_VER = 469;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{
@@ -12680,10 +12686,10 @@ html.dark .al-tg{background:#334155}.al-tg::after{content:"";position:absolute;t
 <script>(()=>{const tab=sessionStorage.getItem('portfolioTracker.languageReturnTab');if(tab){sessionStorage.removeItem('portfolioTracker.languageReturnTab');if(tab==='settings')document.querySelector('#btnSet').click();}})();</script><script id="logo-safe-overlay-layout">
 (function(){
  const body=document.body,search=document.getElementById('srchOv'),sheet=document.getElementById('sheet'),sheetBody=document.getElementById('sheetBody'),header=document.querySelector('header.top'),nav=document.querySelector('nav.bottom'),V=window.visualViewport;
- let pending=false,was=false,saved=null,lastFocus=null;
+ let pending=false,revealOnLayout=false,was=false,saved=null,lastFocus=null;
  const toggle=(name,on)=>{if(body.classList.contains(name)!==on)body.classList.toggle(name,on)};
  const prop=(name,value)=>{if(body.style.getPropertyValue(name)!==value)body.style.setProperty(name,value)};
- function layout(){pending=false;
+ function layout(){pending=false;const revealFocus=revealOnLayout;revealOnLayout=false;
   const stock=sheet.classList.contains('open')&&!!sheetBody.querySelector('#isRange,#posRange,#bankOverlapReview');
   const active=!search.hidden||stock||!!document.querySelector('.ct-shell');
   if(active&&!was)saved={x:scrollX,y:scrollY,focus:lastFocus};
@@ -12695,16 +12701,18 @@ html.dark .al-tg{background:#334155}.al-tg::after{content:"";position:absolute;t
    const end=bottom+navHeight,height=Math.max(0,innerHeight-end-top);
    prop('--ov-top',top+'px');prop('--ov-bottom',bottom+'px');prop('--ov-end',end+'px');prop('--ov-height',height+'px');prop('--ov-width',innerWidth+'px');
    const el=document.activeElement;
-   if(el&&el.matches('input,textarea,select,[contenteditable=true]')&&el.closest('#srchOv,#sheet,.ct-shell')){
+   if(revealFocus&&el&&el.matches('input,textarea,select,[contenteditable=true]')&&el.closest('#srchOv,#sheet,.ct-shell')){
     const sc=el.closest('.ct-settings,.sheet,.sov');if(sc){const r=el.getBoundingClientRect(),b=sc.getBoundingClientRect();if(r.bottom>b.bottom-12)sc.scrollTop+=r.bottom-b.bottom+12;else if(r.top<b.top+12)sc.scrollTop+=r.top-b.top-12;}
    }
   }else if(was&&saved){const restore=saved;saved=null;window.scrollTo(restore.x,restore.y);if(restore.focus?.isConnected&&!restore.focus.closest('#sheet,#srchOv,.ct-shell'))restore.focus.focus({preventScroll:true});}
   was=active;
  }
  function queue(){if(!pending){pending=true;requestAnimationFrame(layout)}}
+ // A passive update can share a frame with focus/resize, but cannot request a scroll of its own.
+ function queueReveal(){revealOnLayout=true;queue()}
  document.addEventListener('pointerdown',e=>{if(!was)lastFocus=e.target.closest('button,[tabindex],input')||document.activeElement},true);
  new MutationObserver(queue).observe(body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden']});
- addEventListener('resize',queue,{passive:true});V?.addEventListener('resize',queue,{passive:true});V?.addEventListener('scroll',queue,{passive:true});document.addEventListener('focusin',queue);document.addEventListener('focusout',queue);
+ addEventListener('resize',queueReveal,{passive:true});V?.addEventListener('resize',queueReveal,{passive:true});V?.addEventListener('scroll',queue,{passive:true});document.addEventListener('focusin',queueReveal);document.addEventListener('focusout',queue);
  new ResizeObserver(queue).observe(header);queue();
 
 // Only the approved layouts expose the nav visually. Its taps keep the prior backdrop-close action.
