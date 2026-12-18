@@ -41,7 +41,7 @@ console.log('PASS #perfChart never gets a MiniSMA attach');
 // Source wiring.
 const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
 assert.ok(html.includes('<script src="./mini-sma.js"></script>'));assert.ok(html.includes('href="./mini-sma.css"'));
-assert.ok(html.includes('MiniEMA.attach(el,c);MiniSMA.attach(el,c);ChartTools.install(el,c);'));
+assert.ok(html.includes("MiniEMA.attach(el,c,period=>el.__legacyChartMA('EMA',period));MiniSMA.attach(el,c,period=>el.__legacyChartMA('SMA',period));ChartTools.install(el,c);"));
 assert.equal(html.split('setMiniPrefix(el').length-1,5);assert.equal(html.split('MiniEMA.setPrefix(').length-1,1);
 assert.equal(html.split('MiniSMA.mountControls(el)').length-1,1);
 assert.ok(html.includes("MiniEMA.mountControls(box.querySelector('[data-rci]')); MiniSMA.mountControls(box.querySelector('[data-rci]'));"));

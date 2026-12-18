@@ -98,8 +98,8 @@ feed=(iv,f,t)=>dailyFeed(iv,'20260901',t);delete T.instCache[key];fetchLog=[];aw
 console.log('PASS G cache: short entry stale for warm requests, warm entry fresh, pts never contains warm-up, short feed is not refetched');
 // ---- K: Expand & tools (must-fix 1): compact 1D fetch WITHOUT lookback, then workspaceInstrument must still return a warm-up
 const pick=(re)=>{const m=html.match(re);assert.ok(m,String(re));return m[0];};
-const wsSrc=[pick(/^async function workspaceInstrument\(.*$/m),pick(/^function barRows\(.*$/m),pick(/^const valid=.*$/m),pick(/^const val=d=>.*$/m),pick(/^function ema\(a,n\).*$/m),pick(/^function macd\(a\).*$/m)].join('\n');
-ctx.historyCoverage=()=>{};ctx.colors=['#fff'];ctx.document={createElement:()=>({dataset:{}})};
+const wsSrc=[html.slice(html.indexOf('async function workspaceInstrument('),html.indexOf('function volume(el,rows,source)')),pick(/^const SESSION_COLOR=.*$/m),html.slice(html.indexOf('function warmRows('),html.indexOf('// Add real off-hours')),html.slice(html.indexOf('function mergeSessions('),html.indexOf('function sessionsLegend(')),pick(/^function barRows\(.*$/m),pick(/^const valid=.*$/m),pick(/^const val=d=>.*$/m),pick(/^function ema\(a,n\).*$/m),pick(/^function macd\(a\).*$/m)].join('\n');
+ctx.historyCoverage=()=>{};ctx.extendedRows=async()=>[];ctx.window={};ctx.RANGE_DAYS={'3M':91,'6M':183};ctx.colors=['#fff'];ctx.document={createElement:()=>({dataset:{}})};
 vm.runInContext(wsSrc+'\n;globalThis.__w={workspaceInstrument,ema,macd,valid,val};',ctx);
 const WS=ctx.__w;
 // synthetic 5m regular-session feed (Dec = EST, UTC-5): 09:30-15:55 ET on weekdays 2026-11-16..2026-12-01
@@ -126,10 +126,10 @@ fetchLog=[];await WS.workspaceInstrument(stk,'1D','5M','candle');assert.equal(fe
 setCfg([50,0,0,0]);delete T.instCache[ikey];fetchLog=[];await T.instBars(stk,'1D','5M',0,{warm:true});assert.equal(fetchLog.length,1);
 await WS.workspaceInstrument(stk,'1D','5M','candle');assert.equal(fetchLog.length,1,'MiniEMA-on compact warm fetch (150 bars) already covers tools (105): no second fetch');
 // expand handler wiring
-assert.ok(/function expandChart[\s\S]{0,900}workspaceInstrument\(c\.it,c\.range,c\.iv,c\.style\)/.test(html.replace(/\n/g,' ')),'expandChart (pill and mini expand chip) opens through workspaceInstrument');
-assert.ok(/open\(s\)\}else if\(typeof toast/.test(html),'snap() fallback kept for portfolio/performance charts');
-const sw=fs.readFileSync(new URL('../sw.js',import.meta.url),'utf8');assert.ok(sw.includes("const CACHE = 'portfolio-shell-v358';"));
-console.log('PASS K Expand & tools: MiniEMA-off compact fetch is upgraded with warm-up, EMA20/MACD defined at first visible bar, warm cache reused, handler wired, SW cache v358');
+assert.match(html.slice(html.indexOf('async function expandChart'),html.indexOf('function mountExpand')), /workspaceInstrument\(ctx\.it,range,iv,style,prefs\)/);
+assert.match(html.slice(html.indexOf('async function expandChart'),html.indexOf('function mountExpand')), /open\(model\)/, 'snap() fallback kept for portfolio/performance charts');
+const sw=fs.readFileSync(new URL('../sw.js',import.meta.url),'utf8');assert.ok(Number(sw.match(/portfolio-shell-v(\d+)/)[1])>=358);
+console.log('PASS K Expand & tools: MiniEMA-off compact fetch is upgraded with warm-up, EMA20/MACD defined at first visible bar, warm cache reused, handler wired, SW cache >=v358');
 // ---- L: pre-market / closed day (no bars for the quote day): last-session fallback keeps its warm-up but still shows one session
 feed=(iv,f,t)=>intradayFeed(iv,f,t).filter(b=>!String(b.tradeTime).startsWith('20261201'));
 setCfg([0,0,0,0]);delete T.instCache[ikey];fetchLog=[];

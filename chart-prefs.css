@@ -1,0 +1,70 @@
+/* Charts Settings uses the app palette rather than a second theme. */
+#settingsCard:has(> .chp-page){background:none;border:0;box-shadow:none;padding:0}
+.chp-page{color:var(--text);margin:0 auto 18px;max-width:650px;font-size:.95rem}
+.chp-page h2,.chp-page h3,.chp-picker h3{margin:0;line-height:1.2;font-weight:800}
+.chp-page h2{font-size:1.2rem}.chp-page h3,.chp-picker h3{font-size:1.07rem}
+.chp-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chp-head{margin:1px 0 10px}
+.chp-page button,.chp-picker button{font:inherit;color:inherit;cursor:pointer;font-weight:700}
+.chp-page button:focus-visible,.chp-picker button:focus-visible,.chp-picker input:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.chp-pill,.chp-segment,.chp-picker input{border:1px solid var(--border);border-radius:999px;background:var(--card)}
+.chp-pill{padding:7px 12px;min-height:37px}
+.chp-head .chp-pill{background:var(--bg-f1f5f9)}
+.chp-segment{display:flex;padding:2px;gap:2px;flex:none;background:var(--bg);isolation:isolate}
+.chp-tabs{background:var(--card);width:100%;border-color:transparent}
+.chp-segment button,.chp-ranges button{padding:4px 10px;min-height:34px;border-radius:999px;border:1px solid transparent;background:none}
+.chp-segment button{flex:1;white-space:nowrap}
+.chp-segment button[aria-pressed=true]{background:var(--card);border-color:var(--border);color:var(--primary)}
+.chp-tabs button[aria-pressed=true]{background:var(--bg)}
+.chp-muted{color:var(--muted)}
+.chp-caption{margin:8px 2px 10px;font-size:.86rem;line-height:1.4}
+.chp-label{margin:9px 0 7px;font-weight:700;font-size:.88rem}
+.chp-card{background:var(--card);border-radius:15px;margin:0 0 8px;padding:11px 12px;box-shadow:0 1px 4px #0002}
+.chp-ranges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:0 0 9px}
+.chp-ranges button{border-color:var(--border);background:var(--bg);font-size:.86rem;padding-inline:0}
+.chp-ranges button[aria-pressed=true]{border-color:var(--primary);color:var(--primary);background:color-mix(in srgb,var(--primary) 14%, var(--card))}
+.chp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;margin-top:4px}
+.chp-page .chp-add{color:var(--primary);background:var(--bg);font-size:.80rem;padding-inline:10px;min-height:32px}
+.chp-toggle{width:100%;min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:5px;text-align:start;line-height:1.19;padding:4px 0;border:0;border-bottom:1px solid var(--border);background:none}
+.chp-page .chp-toggle{font-size:.84rem}.chp-toggle small{display:block;color:var(--muted);font-weight:400;font-size:.76rem;margin-top:3px}
+.chp-card>h3+.chp-toggle{margin-top:7px}.chp-card>.chp-toggle:last-of-type,.chp-grid .chp-toggle:nth-last-child(-n+2){border-bottom:0}
+.chp-card>.chp-row:last-child:not(:first-child){margin-top:7px}
+.chp-switch{position:relative;flex:none;width:36px;height:21px;border-radius:20px;background:var(--bg-f1f5f9);border:1px solid var(--border)}
+.chp-switch::before{content:'';position:absolute;width:15px;height:15px;top:2px;inset-inline-start:2px;border-radius:100%;background:var(--muted)}
+[aria-checked=true]>.chp-switch{background:#397ff0;border-color:#397ff0}
+[aria-checked=true]>.chp-switch::before{inset-inline-start:auto;inset-inline-end:2px;background:white}
+.chp-reset{width:100%;margin-top:1px}
+.chp-custom{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--border);font-size:.84rem}
+.chp-custom li{margin-top:5px}.chp-custom .chp-pill{min-height:30px;font-size:.77rem;color:var(--muted)}
+.chp-picker{width:min(390px,calc(100% - 28px));max-height:76dvh;overflow:auto;box-sizing:border-box;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:12px}
+.chp-picker::backdrop{background:#0009}.chp-picker input{font:inherit;color:inherit;padding:7px 10px}
+.chp-picker input[type=search]{width:100%;margin:7px 0}.chp-picker input[type=number]{width:5.5em}
+.chp-picker-list{display:grid;max-height:30dvh;overflow:auto}
+.chp-picker-list button{min-height:36px;text-align:start;background:none;border:0;border-bottom:1px solid var(--border)}
+.chp-picker-form:not([hidden]){display:grid;gap:5px;border-top:1px solid var(--border);padding-top:8px;margin-top:7px}
+.chp-inline-studies{margin:0 0 6px;display:grid;gap:3px}
+.chp-inline-pane{position:relative;height:88px;min-width:0}
+.chp-inline-pane>span{position:absolute;z-index:1;top:2px;inset-inline-start:6px;font-size:11px;color:var(--text);pointer-events:none}
+.chp-inline-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:4px 0;font-size:.72rem}
+.chp-inline-tools>span{font-weight:700}.chp-inline-tools button,.chp-inline-tools label{font:inherit}
+.chp-inline-tools button{border:1px solid var(--border);color:var(--text);background:var(--card);border-radius:20px;padding:2px 7px;cursor:pointer}
+.chp-inline-tools button[aria-pressed=false]{color:var(--muted);opacity:.75}
+.chp-inline-tools label{display:inline-flex;align-items:center;gap:2px}
+.chp-session-legend{font-size:.68rem;color:var(--muted);display:flex;gap:9px;padding:4px 0;flex-wrap:wrap}
+.chp-session-legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-inline-end:4px}
+
+#tab-settings:has(.chp-page)>.set-bar{display:none}
+html.dark .chp-page{--chp-active:#60a5fa}
+.chp-segment button[aria-pressed=true],.chp-ranges button[aria-pressed=true],.chp-page .chp-add{color:var(--chp-active,var(--primary))}
+.chp-head .chp-pill,.chp-switch{background:color-mix(in srgb,var(--muted) 16%,var(--card))}
+[aria-checked=true]>.chp-switch{background:#397ff0}
+#tab-settings:has(.chp-page){padding-bottom:20px}
+.ct-time .chp-chart-style .ct-choice{min-width:0}
+.ct-time .chp-chart-style{white-space:nowrap}
+@media(max-width:480px){
+  #isRange.seg,#posRange.seg,.pc-ch-t [data-rcr]{display:grid;grid-auto-flow:row;grid-template-columns:repeat(5,minmax(0,1fr));row-gap:4px}
+  #isRange.seg button,#posRange.seg button,.pc-ch-t [data-rcr] button{width:100%;min-height:30px;padding-inline:2px}
+  #posRange.seg{flex:1 1 100%}
+  .ct-time .chp-chart-style .ct-choice{min-width:0;padding-inline:5px}
+  .ct-time .chp-chart-style{font-size:0;gap:0}
+}

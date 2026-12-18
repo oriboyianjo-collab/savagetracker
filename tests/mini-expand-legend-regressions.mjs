@@ -59,10 +59,13 @@ console.log('PASS hosts: #isChart, .pc-chart, .ct-work .ct-price (first child of
 // --- index.html wiring ---
 assert.ok(html.includes("if(!b&&!(el.id==='isChart'||el.classList.contains('pc-chart'))){b=document.createElement('button')"));
 assert.ok(html.includes("b.addEventListener('click',e=>{e.stopPropagation();expandChart(el)})"));
-assert.ok(/async function expandChart\(el\)\{let s=snap\(el\);if\(s\)\{const c=s\.context;if\(c&&c\.it&&\(IV_OPT\[c\.range\]\|\|customRange\(c\.range\)\)\)\{try\{const m=await workspaceInstrument/.test(html));
+const expand=html.slice(html.indexOf('async function expandChart('),html.indexOf('function mountExpand('));
+assert.match(expand,/scopedPrefs\('large',ctx\.it\)/);
+assert.match(expand,/await workspaceInstrument\(ctx\.it,range,iv,style,prefs\)/);
+assert.match(expand,/open\(model\)/);
 assert.ok(html.includes("MiniEMA.mountControls(el); MiniSMA.mountControls(el); ChartTools.mountExpand(el); }"));
 assert.ok(html.includes("MiniSMA.mountControls(box.querySelector('[data-rci]')); ChartTools.mountExpand(box.querySelector('[data-rci]'));"));
-assert.ok(html.includes("window.ChartTools={install,mountExpand,expandChart,"));
+assert.ok(/window.ChartTools=\{[^}]*install,mountExpand,expandChart,/.test(html));
 assert.ok(html.includes('d="M9 3H4v5M15 3h5v5M9 21H4v-5M15 21h5v-5"'));
 assert.ok(html.includes('I18n.p("ui-0007","הגדלת הגרף וכלי ניתוח")'));
 assert.ok(!/\.ct-expand/.test(css));

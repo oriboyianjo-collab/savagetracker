@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-<script src="./i18n-runtime.js"></script><script src="./i18n-en.js"></script><script src="./content-language.js"></script><script src="./mini-ema.js"></script><script src="./mini-sma.js"></script><script src="./portfolio-currency.js?v=partial-value-1"></script><script src="./portfolio-fx.js"></script><script src="./portfolio-tax-fx.js"></script><link rel="stylesheet" href="./mini-ema.css"><link rel="stylesheet" href="./mini-sma.css">
+<script src="./i18n-runtime.js"></script><script src="./i18n-en.js"></script><script src="./chart-prefs.js"></script><link rel="stylesheet" href="./chart-prefs.css"><script src="./content-language.js"></script><script src="./mini-ema.js"></script><script src="./mini-sma.js"></script><script src="./portfolio-currency.js?v=partial-value-1"></script><script src="./portfolio-fx.js"></script><script src="./portfolio-tax-fx.js"></script><link rel="stylesheet" href="./mini-ema.css"><link rel="stylesheet" href="./mini-sma.css">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#1e3a8a">
@@ -2229,6 +2229,7 @@ const xTP=R=>R.c.map((c,i)=>(R.h[i]+R.l[i]+c)/3);
 const xMFV=R=>R.c.map((c,i)=>R.h[i]===R.l[i]?0:((c-R.l[i])-(R.h[i]-c))/(R.h[i]-R.l[i])*R.v[i]);
 const xShift=(a,k)=>{const o=XI_NULL(a.length);a.forEach((v,i)=>{const j=i+k;if(j>=0&&j<a.length)o[j]=v});return o};
 const XI_CAT=[
+ {id:'xprofile',n:'Volume profile · פרופיל נפח',k:'volume profile פרופיל נפח',t:'o',profile:1,vol:1,p:[],lbl:()=>I18n.language==='en'?'Volume profile':'פרופיל נפח'},
  {id:'cvde',n:'דלתא מצטברת (אומדן) · Cumulative Delta estimate',k:'cumulative delta cvd comulative delta דלתא מצטברת אומדן',t:'p',async:1,lv:[0],p:[],f:R=>R.cvd?[{v:R.cvd,c:'#22d3ee'}]:[],lbl:()=>I18n.p("ux-0003","דלתא מצטברת (אומדן)"),note:I18n.p("ux-0004","אומדן: נפח כל נר דקה של CNBC נספר כקנייה אם הסגירה מעל הפתיחה ומכירה אם מתחת (שווה = 0), ומצטבר מתחילת הטווח. סשן רגיל בלבד: נפח דקה מחוץ לו אצל CNBC לא אמין. לא נתוני עסקאות אמיתיים.")},
  {id:'cho',n:'Chaikin Oscillator · אוסילטור צ׳איקין',k:'chaikin oscillator אוסילטור צאיקין',t:'p',vol:1,hl:1,lv:[0],p:[['a',I18n.p("ux-0007","מהיר"),3],['b',I18n.p("ux-0008","איטי"),10]],f:(R,p)=>{let s=0;const ad=xMFV(R).map(x=>s+=x);return [{v:xOp(xEMA(ad,p.a),xEMA(ad,p.b),(x,y)=>x-y),c:'#38bdf8'}]},lbl:p=>'Chaikin '+p.a+','+p.b},
  {id:'eom',n:'EoM מנורמל בנפח ממוצע · לא EoM סטנדרטי',k:'ease of movement emv eom קלות תנועה',t:'p',vol:1,hl:1,lv:[0],p:[['n',I18n.p("ux-0011","תקופה"),14]],f:(R,p)=>{const m=R.v.reduce((s,x)=>s+x,0)/Math.max(1,R.v.length)||1,e=R.c.map((_,i)=>i&&R.v[i]>0&&R.h[i]>R.l[i]?((R.h[i]+R.l[i])/2-(R.h[i-1]+R.l[i-1])/2)/((R.v[i]/m)/(R.h[i]-R.l[i])):null);return [{v:xSMA(e,p.n),c:'#a3e635'}]},lbl:p=>'EoM '+p.n},
@@ -2279,22 +2280,216 @@ function macd(a){let f=ema(a,12),s=ema(a,26),m=a.map((_,i)=>f[i]!=null&&s[i]!=nu
 function profile(rows,n=24){let bars=rows.filter(d=>valid(d.volume)&&d.volume>=0),total=bars.reduce((s,d)=>s+d.volume,0);if(!total)return null;let lo=Math.min(...bars.map(d=>d.low??val(d))),hi=Math.max(...bars.map(d=>d.high??val(d)));if(!(hi>lo))return null;let step=(hi-lo)/n,bins=Array(n).fill(0);bars.forEach(d=>{let a=d.low??val(d),b=d.high??val(d);if(b<=a){bins[Math.min(n-1,Math.max(0,Math.floor((a-lo)/step)))]+=d.volume;return}for(let i=0;i<n;i++){let overlap=Math.max(0,Math.min(b,lo+(i+1)*step)-Math.max(a,lo+i*step));bins[i]+=d.volume*overlap/(b-a)}});return {lo,hi,step,bins,total}}
 function title(el){if(el.id==='miniChart')return I18n.p("ui-0001","תשואת התיק");if(el.id==='perfChart')return I18n.p("ui-0002","ביצועים והשוואות");if(el.id==='isChart')return typeof instSheet!=='undefined'&&instSheet?instSheet.it.n+' · '+(instSheet.it.sym||instSheet.it.q):I18n.p("ui-0003","גרף נייר");if(el.id==='posChartEl')return typeof sheetSym!=='undefined'?sheetSym:I18n.p("ui-0004","גרף פוזיציה");let p=el.closest('[data-rch]');return p?p.dataset.rch:I18n.p("ui-0005","גרף")}
 function snap(el){let X=el.__xh;if(!X||X.dead)return null;let items=(X.ctSeries||[]).filter(s=>s.options().priceScaleId!=='vol');let series=items.map((s,i)=>{try{let data=s.data().filter(d=>valid(val(d)));return {type:s.seriesType(),data,name:s.__ctName||'',markers:typeof s.markers==='function'?s.markers():[],color:s.options().color||s.options().lineColor||colors[i%colors.length]}}catch(e){return null}}).filter(s=>s&&s.data.length);if(!series.length)return null;return {title:title(el),series,volume:X.ctVolume||[],source:X.ctSource||'',portfolioMini:el.id==='miniChart',context:X.ctContext||null,coverage:el.dataset.coverage||'',pct:el.id==='miniChart'||el.id==='perfChart',mask:!!X.mask}}
-async function expandChart(el){let s=snap(el);if(s){const c=s.context;if(c&&c.it&&(IV_OPT[c.range]||customRange(c.range))){try{const m=await workspaceInstrument(c.it,c.range,c.iv,c.style);open(m);return}catch(_){}}open(s)}else if(typeof toast==='function')toast(I18n.p("ui-0008","אין עדיין נתוני גרף להגדלה"))}
+async function expandChart(el){
+ const model=snap(el),ctx=model?.context;
+ if(!model){toast(I18n.p("ui-0008","אין עדיין נתוני גרף להגדלה"));return;}
+ if(ctx?.it&&(IV_OPT[ctx.range]||customRange(ctx.range))){
+  const prefs=scopedPrefs('large',ctx.it), source=el.__xh;
+  try{
+   const range=prefs?.range??ctx.range, style=prefs?.style??ctx.style;
+   const iv=prefs?await instChartInterval(ctx.it,range,{warm:true,tools:prefLookback(prefs)}):ctx.iv;
+   const next=await workspaceInstrument(ctx.it,range,iv,style,prefs);
+   if(!source.dead&&el.isConnected)open(next); return;
+  }catch(err){if(prefs){if(!source.dead)toast(err.message||I18n.p("ui-0023","לא ניתן לטעון את הטווח"));return;}}
+ }
+ open(model);
+}
 function mountExpand(interval){if(!interval)return;const row=interval.parentElement;if(!row||!row.classList.contains('mini-ema-controls'))return;let b=row.querySelector(':scope > .mini-expand-open');if(!b){b=document.createElement('button');b.type='button';b.className='mini-expand-open';b.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H4v5M15 3h5v5M9 21H4v-5M15 21h5v-5"/></svg>';b.addEventListener('click',e=>{e.stopPropagation();const c=interval.id==='isIv'?document.getElementById('isChart'):interval.closest('.pc-ch')?.querySelector('.pc-chart');if(c)expandChart(c)});}const label=I18n.p("ui-0007","הגדלת הגרף וכלי ניתוח");b.setAttribute('aria-label',label);b.title=label;if(interval.nextElementSibling!==b)interval.after(b);const sample=interval.querySelector('button');if(sample){const r=sample.getBoundingClientRect();b.style.width=Math.max(38,r.width)+'px';b.style.height=Math.max(38,r.height)+'px';}}
 function install(el,c){let X=el.__xh;if(!X)return;X.ctSeries=[];
  ['addLineSeries','addAreaSeries','addCandlestickSeries','addBaselineSeries','addBarSeries','addHistogramSeries'].forEach(k=>{let f=c[k]&&c[k].bind(c);if(f)c[k]=(...args)=>{let s=f(...args);X.ctSeries.push(s);return s}});
  let r=c.removeSeries.bind(c);c.removeSeries=s=>{X.ctSeries=X.ctSeries.filter(x=>x!==s);return r(s)};
  let b=el.querySelector(':scope > .ct-expand');if(!b&&!(el.id==='isChart'||el.classList.contains('pc-chart'))){b=document.createElement('button');b.type='button';b.className='ct-expand';b.textContent=I18n.p("ui-0006","⛶ הגדלה וכלים");b.setAttribute('aria-label',I18n.p("ui-0007","הגדלת הגרף וכלי ניתוח"));b.addEventListener('pointerdown',e=>e.stopPropagation());b.addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});b.addEventListener('click',e=>{e.stopPropagation();expandChart(el)});   /* ST-EMA-WARMUP: instrument charts expand through workspaceInstrument so the tools get warm-up bars; others (portfolio/performance, position ranges outside IV_OPT) keep snap() */el.appendChild(b)} }
-function tradeMarkers(S,sym,iv){if(!sym||!S)return [];const data=S.data();if(!data.length)return [];const day=t=>typeof t==='string'?t:new Date(t*1000).toISOString().slice(0,10),daily=data.map(d=>({time:d.time,date:day(d.time)})),last=daily.at(-1).date,end=new Date(last+'T12:00:00Z');if(iv==='1W')end.setUTCDate(end.getUTCDate()+7);else if(iv==='1MO')end.setUTCMonth(end.getUTCMonth()+1);else end.setUTCDate(end.getUTCDate()+1);const upper=end.toISOString().slice(0,10);const out=sortedTxs().filter(t=>t.symbol===sym&&(t.type==='buy'||t.type==='sell')&&t.date>=daily[0].date&&t.date<upper&&t.date<=new Date().toISOString().slice(0,10)).map(t=>{let bar;if(iv==='1W'||iv==='1MO')bar=daily.filter(d=>d.date<=t.date).at(-1);else bar=daily.find(d=>d.date===t.date);return bar?{time:bar.time,position:t.type==='buy'?'belowBar':'aboveBar',color:t.type==='buy'?'#16a34a':'#ef4444',shape:t.type==='buy'?'arrowUp':'arrowDown',text:t.type==='buy'?'B':'S'}:null}).filter(Boolean).sort((a,b)=>String(a.time).localeCompare(String(b.time)));S.setMarkers(out);return out;}
-function context(el,it,range,iv,style){if(el?.__xh)el.__xh.ctContext={it,range,iv,style};}
-async function workspaceInstrument(it,range,iv,style){const raw=await instBars(it,range,iv,0,{warm:true,tools:true});if(raw.length<2)throw Error(I18n.p("ui-0009","אין מספיק נתונים בטווח הזה"));const candle=style==='candle'&&!it.y,pts=candle?raw:withLive(it,range,raw),off=ivIntra(iv)?-new Date().getTimezoneOffset()*60:0,rows=barRows(pts,'intraday',off);const seen=new Set(),data=rows.map(d=>candle?d:{time:d.time,value:d.close}).filter(d=>!seen.has(d.time)&&seen.add(d.time));const dummy=document.createElement('div');historyCoverage(dummy,null,range,raw,it);return {title:it.n+' · '+(it.sym||it.q),series:[{type:candle?'Candlestick':'Line',color:colors[0],data}],volume:barRows(raw,'intraday',off),source:'CNBC',coverage:dummy.dataset.coverage||'',context:{it,range,iv,style},warmup:(()=>{const c=instCache[instKey(it,range,iv)],pre=c&&c.full&&c.warmBars?c.full.slice(0,c.warmBars):[];return {values:pre.map(p=>p[1]),rows:barRows(pre,'intraday',off)}})()};}
+function tradeMarkers(S,sym,iv){if(!sym||!S)return [];const data=S.data();if(!data.length)return [];const day=t=>typeof t==='string'?t:new Date(t*1000).toISOString().slice(0,10),daily=data.filter(d=>!d.phase).map(d=>({time:d.time,date:day(d.time)}));if(!daily.length)return [];const last=daily.at(-1).date,end=new Date(last+'T12:00:00Z');if(iv==='1W')end.setUTCDate(end.getUTCDate()+7);else if(iv==='1MO')end.setUTCMonth(end.getUTCMonth()+1);else end.setUTCDate(end.getUTCDate()+1);const upper=end.toISOString().slice(0,10);const out=sortedTxs().filter(t=>t.symbol===sym&&(t.type==='buy'||t.type==='sell')&&t.date>=daily[0].date&&t.date<upper&&t.date<=new Date().toISOString().slice(0,10)).map(t=>{let bar;if(iv==='1W'||iv==='1MO')bar=daily.filter(d=>d.date<=t.date).at(-1);else bar=daily.find(d=>d.date===t.date);return bar?{time:bar.time,position:t.type==='buy'?'belowBar':'aboveBar',color:t.type==='buy'?'#16a34a':'#ef4444',shape:t.type==='buy'?'arrowUp':'arrowDown',text:t.type==='buy'?'B':'S'}:null}).filter(Boolean).sort((a,b)=>String(a.time).localeCompare(String(b.time)));S.setMarkers(out);return out;}
+function context(el,it,range,iv,style,prefs=null){if(el?.__xh)el.__xh.ctContext={it,range,iv,style,prefs};}
+const SESSION_COLOR={pre:'#60a5fa',post:'#a78bfa',night:'#94a3b8'};
+const extCache=new Map(),extPending=new Map();
+ChartPrefs.setCatalog(XI_CAT);
+function hasPosition(sym){return Math.abs(computeLedger().pos[sym]?.qty||0)>1e-9;}
+function previousLine(s,price){return s.createPriceLine({price,color:'#94a3b8',lineWidth:1,lineStyle:2,axisLabelVisible:false,title:I18n.p('ux-0579','סגירה')});}
+function prefLookback(prefs){return prefs ? Math.max(0,...ChartPrefs.studies(prefs).flatMap(study=>{
+ const values=Object.values(study.p).filter(Number.isInteger);
+ return study.id==='xmacd'||study.id==='kst'||study.id==='ich'?[values.reduce((sum,v)=>sum+v,0),55]:values;
+})) : 0;}
+function warmRows(it,range,iv,off){
+ const c=instCache[instKey(it,range,iv)];return barRows(c?.warmBars?c.full.slice(0,c.warmBars):[],'intraday',off);
+}
+// Add real off-hours trades to the 1D price series, with no invented volume.
+// CNBC often lacks overnight bars; the existing overnight quote feed can supply a timestamped print.
+async function extendedRows(it,range,raw,prefs){
+ if(!prefs?.extended||range!=='1D'||!priceVolumeInstrument(it)||marketOf(it.sym)!=='us'||!raw.length)return [];
+ const from=nyParts(raw[0][0]).d, now=Date.now(), quote=iq(it), to=nyParts(now).d;
+ const day=to<=addDays(from,3)?to:from, begin=etMs(addDays(from,-1),1200), end=Math.min(now,etMs(addDays(day,1),240));
+ const key=it.q+'|'+from+'|'+day;
+ let hit=extCache.get(key);
+ if(!hit||now-hit.at>5*60e3){
+  if(!extPending.has(key)) extPending.set(key,barSlot(async()=>{
+   const data=await fetchJSON(miniBarsUrl(it.q,addDays(from,-1),addDays(day,1)),10000).catch(()=>null), bars=data?.barData?.priceBars;
+   const rows=Array.isArray(bars)?bars.flatMap(b=>{
+    const t=Number(b.tradeTimeinMills), c=Number(b.close), date=new Date(t), phase=Number.isFinite(t)&&t>=begin&&t<=end?usSession(date):'closed';
+    if(!SESSION_COLOR[phase]||!(c>0))return [];
+    const o=Number(b.open)||c,h=Number(b.high)||Math.max(o,c),l=Number(b.low)||Math.min(o,c);
+    return [[t,c,o,h,l,null,phase]];
+   }):[];
+   const entry={at:Date.now(),rows};extCache.delete(key);extCache.set(key,entry);
+   if(extCache.size>80)extCache.delete(extCache.keys().next().value);
+   return entry;
+  },0,'chart-ext|'+key).finally(()=>extPending.delete(key)));
+  hit=await extPending.get(key);
+ }
+ const rows=hit.rows.slice(), print=quote?.ext, phase=print?.kind==='after'?'post':print?.kind;
+ if(SESSION_COLOR[phase]&&print.ts>=begin&&print.ts<=end&&print.price>0&&usSession(new Date(print.ts))===phase&&print.ts>rows.filter(p=>p[6]===phase).reduce((t,p)=>Math.max(t,p[0]),0)){
+  rows.push([print.ts,print.price,print.price,print.price,print.price,null,phase]);
+ }
+ return rows;
+}
+function mergeSessions(regular,extended){
+ if(!extended.length)return regular;
+ // Use one row per chart second and keep a regular row if a source repeats that time.
+ return [...new Map([...extended,...regular].map(p=>[Math.floor(p[0]/1000),p])).values()].sort((a,b)=>a[0]-b[0]);
+}
+function plotRows(pts,candle,off=0){
+ const seen=new Set();
+ return pts.map(p=>{
+  const time=Math.floor(p[0]/1000)+off, phase=p[6], color=SESSION_COLOR[phase];
+  return candle?{time,open:p[2]??p[1],high:p[3]??p[1],low:p[4]??p[1],close:p[1],...(color?{color,wickColor:color,phase}:{})}
+   :{time,value:p[1],...(color?{color,phase}:{})};
+ }).filter(d=>!seen.has(d.time)&&seen.add(d.time));
+}
+function sessionsLegend(el,data){
+ el.parentElement.querySelector(':scope > .chp-session-legend')?.remove();
+ const phases=new Set(data.map(d=>d.phase).filter(Boolean));if(!phases.size)return;
+ const legend=document.createElement('div');legend.className='chp-session-legend';
+ for(const [id,en,he]of [['pre','Pre','טרום'],['post','After','אחרי'],['night','Night','לילה']])if(phases.has(id)){
+  const item=document.createElement('span'), dot=document.createElement('i');dot.style.background=SESSION_COLOR[id];item.append(dot,I18n.language==='en'?en:he);legend.append(item);
+ }
+ el.after(legend);
+ const c=el.__xh?.c;if(c){const remove=c.remove.bind(c);c.remove=()=>{legend.remove();return remove();};}
+}
+async function workspaceInstrument(it,range,iv,style,prefs=null){
+ const raw=await instBars(it,range,iv,0,{warm:true,tools:prefs?Math.max(35,prefLookback(prefs)):true});
+ if(raw.length<2)throw Error(I18n.p("ui-0009","אין מספיק נתונים בטווח הזה"));
+ const candle=style==='candle'&&!it.y,off=ivIntra(iv)?-new Date().getTimezoneOffset()*60:0;
+ const ext=await extendedRows(it,range,raw,prefs), pts=mergeSessions(candle?raw:withLive(it,range,raw),ext);
+ const data=plotRows(pts,candle,off), dummy=document.createElement('div'),pre=warmRows(it,range,iv,off);
+ historyCoverage(dummy,null,range,raw,it);
+ return {title:it.n+' · '+(it.sym||it.q),series:[{type:candle?'Candlestick':'Line',color:colors[0],data}],volume:barRows(mergeSessions(raw,ext),'intraday',off),source:'CNBC',coverage:dummy.dataset.coverage||'',context:{it,range,iv,style,prefs},warmup:{values:pre.map(p=>p.close),rows:pre}};
+}
 function volume(el,rows,source){
  const X=el?.__xh;if(!X)return;
  X.ctVolume=rows;X.ctSource=source||'';
- if((el.id==='isChart'||el.matches('.pcard.pc .pc-chart'))&&X.ctContext)priceVolumeView(el,X.c,X.S,rows,X.ctContext.it,null);
+ if((el.id==='isChart'||el.matches('.pcard.pc .pc-chart')||ChartPrefs.has('small','volume')&&X.ctContext?.prefs&&(el.id==='posChartEl'||el.matches('.pc-chart')))&&X.ctContext)priceVolumeView(el,X.c,X.S,rows,X.ctContext.it,null,[],X.ctContext.prefs);
 }
-function barRows(raw,mode,off=0){return (raw||[]).map(p=>mode==='daily'?{time:p[0],open:p[1],high:p[2],low:p[3],close:p[4],volume:p[5]}:{time:Math.floor(p[0]/1000)+off,open:p[2]??p[1],high:p[3]??p[1],low:p[4]??p[1],close:p[1],volume:p[5]})}
-// CHANGE T: align reported volume to the primary series' time keys; never add time points.
+function barRows(raw,mode,off=0){return (raw||[]).map(p=>mode==='daily'?{time:p[0],open:p[1],high:p[2],low:p[3],close:p[4],volume:p[5]}:{time:Math.floor(p[0]/1000)+off,open:p[2]??p[1],high:p[3]??p[1],low:p[4]??p[1],close:p[1],volume:p[5]});}
+
+function xiCloud(c,T,va,vb,srs){
+ const renderer={draw(target){target.useMediaCoordinateSpace(({context:ctx,mediaSize:size})=>{
+  ctx.save();ctx.beginPath();ctx.rect(0,0,size.width,size.height);ctx.clip();let prev=null;
+  function fill(p,q,up){ctx.fillStyle=up?'rgba(52,211,153,.15)':'rgba(248,113,113,.15)';ctx.beginPath();ctx.moveTo(p.x,p.a);ctx.lineTo(q.x,q.a);ctx.lineTo(q.x,q.b);ctx.lineTo(p.x,p.b);ctx.closePath();ctx.fill()}
+  for(let i=0;i<T.length;i++){
+   if(va[i]==null||vb[i]==null||!Number.isFinite(va[i])||!Number.isFinite(vb[i])){prev=null;continue}
+   const x=c.timeScale().timeToCoordinate(T[i]),a=srs.priceToCoordinate(va[i]),b=srs.priceToCoordinate(vb[i]);
+   if(x==null||a==null||b==null){prev=null;continue}const p={x,a,b,d:va[i]-vb[i]};
+   if(prev&&p.x>=0&&prev.x<=size.width){if(prev.d*p.d<0){const t=prev.d/(prev.d-p.d),q={x:prev.x+(p.x-prev.x)*t,a:prev.a+(p.a-prev.a)*t,b:prev.b+(p.b-prev.b)*t};fill(prev,q,prev.d>=0);fill(q,p,p.d>=0)}else fill(prev,p,(prev.d+p.d)>=0)}prev=p;
+  }ctx.restore();
+ })}};
+ const view={zOrder:()=>'normal',renderer:()=>renderer};const primitive={attached:({requestUpdate})=>requestUpdate(),paneViews:()=>[view]};srs.attachPrimitive?.(primitive);
+}
+// Both chart sizes use the existing regular-session estimate and its feed caveat.
+async function estimatedDelta(ctx,rows){
+ const it=ctx?.it||{},q=it.q||it.sym;if(!q||!rows.length)throw Error('No minute bars');
+ const num=typeof rows[0].time==='number',off=num&&ivIntra(ctx.iv)?-new Date().getTimezoneOffset()*60:0;
+ const date=t=>num?new Date((t-off)*1000):new Date(t+'T00:00:00Z'), stamp=d=>d.toISOString().slice(0,10).replace(/-/g,'');
+ const from=stamp(new Date(+date(rows[0].time)-2*864e5)),to=stamp(new Date(Date.now()+2*864e5));
+ const j=await fetchJSON('https://ts-api.cnbc.com/harmony/app/bars/'+encodeURIComponent(cnbcSymbol(q))+'/1M/'+from+'000000/'+to+'000000/adjusted/EST5EDT.json',12000);
+ const minutes=(j?.barData?.priceBars||[]).filter(b=>{const hm=+String(b.tradeTime).slice(8,12);return +b.volume>0&&hm>=930&&hm<1600});
+ if(minutes.length<2)throw Error('No minute bars');
+ const times=rows.map(d=>d.time),sums=times.map(()=>0);
+ const key=b=>num?Math.floor(b.tradeTimeinMills/1000)+off:b.tradeTime.slice(0,4)+'-'+b.tradeTime.slice(4,6)+'-'+b.tradeTime.slice(6,8);
+ const locate=t=>{let lo=0,hi=times.length-1,i=-1;while(lo<=hi){const m=(lo+hi)>>1;if(times[m]<=t){i=m;lo=m+1}else hi=m-1}return i;};
+ let first=-1;
+ for(const b of minutes){const i=locate(key(b));if(i<0)continue;if(first<0)first=i;if(i<first)continue;const o=+b.open,c=+b.close,v=+b.volume;sums[i]+=c>o?v:c<o?-v:0;}
+ if(first<0)throw Error('No overlapping minute bars');
+ let cum=0;const d=stamp(date(times[first]));
+ return {values:times.map((_,i)=>i<first?null:(cum+=sums[i])),note:I18n.p("ui-0043","מ־")+d.slice(6,8)+'.'+d.slice(4,6)+(first>0?I18n.p("ui-0044"," (תחילת הטווח לא מכוסה)"):'')+I18n.p("ui-0045"," · סשן רגיל · נפח CNBC")};
+}
+function profileStudy(c,primary,rows){
+ if(!rows.some(d=>d.volume>0))return null;
+ const layer=c.addLineSeries({lineVisible:false,lastValueVisible:false,priceLineVisible:false});
+ layer.attachPrimitive?.({paneViews:()=>[{renderer:()=>({draw:target=>target.useMediaCoordinateSpace(({context,mediaSize})=>{
+  const range=c.timeScale().getVisibleLogicalRange(), r=range?rows.slice(Math.max(0,Math.ceil(range.from)),Math.floor(range.to)+1):rows, p=profile(r);
+  if(!p)return;
+  const peak=Math.max(...p.bins), right=mediaSize.width-2;
+  p.bins.forEach((v,i)=>{
+   if(!v)return;
+   const lo=primary.priceToCoordinate(p.lo+i*p.step),hi=primary.priceToCoordinate(p.lo+(i+1)*p.step),w=v/peak*Math.min(116,mediaSize.width*.25);
+   if(!Number.isFinite(lo)||!Number.isFinite(hi))return;
+   context.fillStyle=v===peak?'#f59e0b88':'#38bdf84d';context.fillRect(right-w,Math.min(lo,hi),w,Math.max(1,Math.abs(lo-hi)-1));
+  });
+ })})}]});
+ return layer;
+}
+function studyInputs(prices,rows,warm){
+ const map=new Map(rows.map(p=>[String(p.time),p]));
+ const visible=prices.map(d=>({...d,...map.get(String(d.time)),close:val(d)}));
+ const all=warm.concat(visible), price=d=>d.close??d.value;
+ return {visible,R:{c:all.map(price),h:all.map(d=>valid(d.high)?d.high:price(d)),l:all.map(d=>valid(d.low)?d.low:price(d)),o:all.map(d=>valid(d.open)?d.open:price(d)),v:all.map(d=>valid(d.volume)?d.volume:0),t:all.map(d=>d.time)}};
+}
+function inlineStudies(el,rows,warm,prefs,local=new Set()){
+ const X=el.__xh, requested=prefs?ChartPrefs.studies(prefs):[];
+ if(!X?.S||!requested.length)return;
+ const c=X.c, primary=X.S, toolbar=document.createElement('div'), panes=document.createElement('div');
+ toolbar.className='chp-inline-tools';toolbar.dir='ltr';panes.className='chp-inline-studies';el.before(toolbar);el.after(panes);
+ const attached=[], panelCharts=[];
+ const createPane=label=>{
+  const el=document.createElement('div'), title=document.createElement('span');el.className='chp-inline-pane'; title.textContent=label;el.append(title);panes.append(el);
+  const T=chartTheme(),ch=LightweightCharts.createChart(el,{autoSize:true,layout:{background:{color:T.bg},textColor:T.text},grid:{horzLines:{color:T.grid}},rightPriceScale:{minimumWidth:c.priceScale('right').width()},timeScale:c.options().timeScale,handleScroll:false,handleScale:false});
+  panelCharts.push(ch);return ch;
+ };
+ const scale=c.timeScale(),sync=range=>{if(range)panelCharts.forEach(ch=>{ch.priceScale('right').applyOptions({minimumWidth:c.priceScale('right').width()});ch.timeScale().setVisibleLogicalRange(range);});};
+ function cleanup(){attached.splice(0).forEach(s=>c.removeSeries(s));panelCharts.splice(0).forEach(ch=>ch.remove());panes.replaceChildren();}
+ const buttons=new Map();let cvd=null, cvdPending=false;
+ function render(){
+  if(X.dead)return;cleanup();
+  const prices=primary.data().filter(d=>valid(val(d))), {visible,R}=studyInputs(prices,rows,warm);
+  const hasHL=visible.some(d=>valid(d.high)&&valid(d.low)),hasVol=visible.some(d=>d.volume>0), W=warm.length;
+  for(const study of requested){
+   const def=XI_CAT.find(d=>d.id===study.id),label=def.lbl(study.p), b=buttons.get(study);
+   const on=!local.has(label);b.setAttribute('aria-pressed',String(on));b.style.removeProperty('border-color');b.removeAttribute('title');
+   if(!on)continue;
+   if(def.async){
+    if(cvd===null&&!cvdPending){cvdPending=true;estimatedDelta(X.ctContext,visible).then(x=>{cvd=x.values;},()=>{cvd=[];}).finally(()=>render());}
+    if(!cvd?.length){b.title=ChartPrefs.tr('unavailable');continue;}
+    R.cvd=Array(W).fill(null).concat(cvd);
+   }
+   if(def.vol&&!hasVol||def.hl&&!hasHL){b.title=ChartPrefs.tr('unavailable');continue;}
+   if(def.profile){const s=profileStudy(c,primary,visible);if(s)attached.push(s);continue;}
+   const out=def.f(R,study.p);
+   if(study.id==='xsma'&&study.p.n!==20&&out.length)out[0].c=study.p.n===50?'#22d3ee':study.p.n===200?'#c084fc':'#e2e8f0';
+   if(!out.some(x=>x.v.slice(W).some(Number.isFinite))){b.title=ChartPrefs.tr('unavailable');continue;}
+   const chart=def.t==='o'?c:createPane(label);b.style.borderColor=out[0].c;
+   const rendered=out.map((line,i)=>{
+    const opts={color:line.c,lineWidth:1.4,lastValueVisible:false,priceLineVisible:false,...(line.dots?{lineVisible:false,pointMarkersVisible:true,pointMarkersRadius:2}:{})};
+    const series=line.hist?chart.addHistogramSeries(opts):chart.addLineSeries(opts);
+    // Do not change the price scale for a moving average that is outside today's range.
+    if(/^(SMA|EMA) \d+$/.test(label))series.__ctName=label;
+    series.setData(prices.map((p,j)=>Number.isFinite(line.v[j+W])?{time:p.time,value:line.v[j+W]}:{time:p.time}));
+    if(chart===c)attached.push(series);
+    if(!i&&def.lv)def.lv.forEach(price=>series.createPriceLine({price,color:'#64748b',lineStyle:2,lineWidth:1,axisLabelVisible:false}));
+    return series;
+   });
+   if(def.cloud&&out.length>=4)xiCloud(c,R.t.slice(W),out[2].v.slice(W),out[3].v.slice(W),rendered[2]);
+  }
+  panes.hidden=!panelCharts.length;sync(scale.getVisibleLogicalRange());
+ }
+ for(const study of requested){
+  const def=XI_CAT.find(d=>d.id===study.id), text=def.lbl(study.p), b=document.createElement('button');
+  b.type='button';b.textContent=text;b.onclick=()=>{if(local.has(text))local.delete(text);else local.add(text);render();};
+  buttons.set(study,b);toolbar.append(b);
+ }
+ scale.subscribeVisibleLogicalRangeChange(sync);
+ const remove=c.remove.bind(c);c.remove=()=>{scale.unsubscribeVisibleLogicalRangeChange(sync);panelCharts.forEach(ch=>ch.remove());toolbar.remove();panes.remove();return remove();};
+ render();requestAnimationFrame(()=>{if(!X.dead)sync(scale.getVisibleLogicalRange());});
+}
 function priceVolumeInstrument(it){
  if(!it||it.y||it.fx||it.commodityQuote||['מדדים','מט״ח','סחורות','תשואות'].includes(it.g))return false;
  if(['index','fx','commodity','future','bond'].includes(it.type))return false;
@@ -2331,6 +2526,8 @@ const priceVolumeViews=new Set();
 const ctxPrefs={};
 const CTX_SET={avgCost:{k:'portfolioTracker.ctx.avgCost.v1',on:true},events:{k:'portfolioTracker.ctx.events.v1',on:true},hi52:{k:'portfolioTracker.ctx.hi52.v1',on:false},compare:{k:'portfolioTracker.ctx.compare.v1',on:false},volMa:{k:'portfolioTracker.ctx.volMa.v1',on:true},dollarVol:{k:'portfolioTracker.ctx.dollarVol.v1',on:false}};
 function ctxOn(id){const s=CTX_SET[id];if(!s)return false;if(id in ctxPrefs)return ctxPrefs[id];try{const v=localStorage.getItem(s.k);return v==null?s.on:(s.on?v!=='0':v==='1');}catch(_){return s.on;}}
+function legacyPrefs(scope){return {volume:priceVolumeOn,cost:scope==='large'?ctxOn('avgCost'):true,enabled:scope==='small'?ChartPrefs.inheritedMA(MiniSMA.config,MiniEMA.config):{}};}
+function scopedPrefs(scope,it){return it?.sec&&!israelIndexMeta(it.sym)&&['stock','etf','fund','cef','mutualfund'].includes(it.type) ? ChartPrefs.read(scope,legacyPrefs(scope)) : null;}
 function ctxSet(id,on){const s=CTX_SET[id];if(!s)return;ctxPrefs[id]=on;try{localStorage.setItem(s.k,on?'1':'0');}catch(_){ }}
 function priceVolumeToggle(on){
  priceVolumeOn=on;
@@ -2363,7 +2560,7 @@ function priceVolumeStats(data,prices,rows,warmRows,unit){
  for(const r of warmRows){const k=String(r.time);if(!source.has(k)&&!seen.has(k)){seen.add(k);push(r.volume,r.close);}}
  for(const r of prices){const k=String(r.time);if(seen.has(k))continue;seen.add(k);push(source.get(k)?.volume,r.close??r.value??source.get(k)?.close,byTime.get(k));}
 }
-function priceVolumeView(el,c,primary,rows,it,tools,warmRows=[]){
+function priceVolumeView(el,c,primary,rows,it,tools,warmRows=[],prefs=null){
  const X=el.__xh;if(!X||!primary||X.priceVolume)return;
  const big=!!tools,top=big?.82:.88, opacity=big?.45:.40,T=chartTheme(), opts=primary.options();
  const theme={up:opts.upColor||T.up,down:opts.downColor||T.down};
@@ -2377,7 +2574,7 @@ function priceVolumeView(el,c,primary,rows,it,tools,warmRows=[]){
  if(big){
   box=el.previousElementSibling?.classList.contains('mini-ma-legend')?el.previousElementSibling:null;
   tools.disabled=!data.length;
-  tools.addEventListener('click',()=>priceVolumeToggle(!priceVolumeOn));
+  tools.addEventListener('click',()=>{if(prefs){prefs.volume=!prefs.volume;view.draw();}else priceVolumeToggle(!priceVolumeOn);});
  }
  const legend=()=>{
   if(!big)return;
@@ -2397,15 +2594,16 @@ function priceVolumeView(el,c,primary,rows,it,tools,warmRows=[]){
   point:time=>valueByTime.get(String(time)),
   select(time){if(big&&selected!==time){selected=time;if(hist)legend();}},
   draw(){
-   if(tools)tools.setAttribute('aria-checked',String(priceVolumeOn&&!!data.length));
+   const on=prefs?.volume??priceVolumeOn;
+   if(tools)tools.setAttribute('aria-checked',String(on&&!!data.length));
    const nextMa=ctxOn('volMa'),changed=maOn!==nextMa;
    if(changed){maOn=nextMa;for(const p of data)p.color=p.color.slice(0,7)+alpha(p,maOn);}
-   if(priceVolumeOn&&data.length&&!hist){
+   if(on&&data.length&&!hist){
     hist=c.addHistogramSeries({priceScaleId:'vol',priceFormat:{type:'volume'},lastValueVisible:false,priceLineVisible:false,
       volumePane:pane(maOn)});
     hist.priceScale().applyOptions({scaleMargins:{top,bottom:0}});
     hist.setData(data);
-   }else if(hist&&!priceVolumeOn){c.removeSeries(hist);hist=null;}
+   }else if(hist&&!on){c.removeSeries(hist);hist=null;}
    else if(hist&&changed){hist.applyOptions({volumePane:pane(maOn)});hist.setData(data);}
    legend();X.priceContext?.volumeChanged();view.syncGeometry?.();
   }
@@ -2507,7 +2705,7 @@ function ctxEvents(sym,q,stock,facts,bar){
  }
  return events;
 }
-function priceContextView(el,c,primary,model,it,rowsMap){
+function priceContextView(el,c,primary,model,it,rowsMap,prefs){
  const X=el.__xh,vol=X.priceVolume,data=primary.data(),last=data.at(-1),ctx=model.context;
  const sym=it?.sym||'',fund=['etf','fund','cef','mutualfund'].includes(it?.type),eligible=!!sym&&priceVolumeInstrument(it)&&(fund||it.type==='stock');
  const stock=eligible&&!fund&&it.stock,quote=eligible?iq(it):null,T=chartTheme(),cmpColor='#fb923c';
@@ -2520,7 +2718,7 @@ function priceContextView(el,c,primary,model,it,rowsMap){
  let compareSeries=null,comparison=null,compareStarted=false,compareFailed=false,filings=null,filingsStarted=false;
  let avgLine=null,highLines=[],eventMap=new Map(),selected=null,dead=false,box,line,tip;
  const buttons={},stats={},control=new AbortController();
- const enabled=id=>!buttons[id].disabled&&ctxOn(id);
+ const enabled=id=>!buttons[id].disabled&&(id==='avgCost'&&prefs?prefs.cost:ctxOn(id));
  const signed=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(1)+'%';
  function renderLegend(){
   if(dead)return;
@@ -2618,7 +2816,7 @@ function priceContextView(el,c,primary,model,it,rowsMap){
  }
  for(const [id,b] of Object.entries(rowsMap)){
   buttons[id]=b;
-  b.addEventListener('click',()=>{ctxSet(id,!ctxOn(id));if(id==='volMa')for(const v of priceVolumeViews)v.draw();else apply(id);},{signal:control.signal});
+  b.addEventListener('click',()=>{if(id==='avgCost'&&prefs)prefs.cost=!prefs.cost;else ctxSet(id,!ctxOn(id));if(id==='volMa')for(const v of priceVolumeViews)v.draw();else apply(id);},{signal:control.signal});
  }
  X.priceContext={select(time){if(selected!==time){selected=time;renderLegend();}},volumeChanged(){switches();renderLegend();}};
  const remove=c.remove.bind(c);
@@ -2629,28 +2827,39 @@ function priceContextView(el,c,primary,model,it,rowsMap){
 function open(model,keep){if(active&&!keep)close();if(keep){keep.dead=true;keep.choiceObservers?.forEach(o=>o.disconnect());keep.ro?.disconnect();window.removeEventListener('resize',keep.orient);screen.orientation?.removeEventListener?.('change',keep.orient);keep.charts.forEach(c=>{try{c.remove()}catch(e){}})}if(!model.series.length||!model.series[0].data.length)return;
  const root=document.createElement('section');root.className='ct-work';root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label',I18n.p("ui-0010","גרף מוגדל וכלי ניתוח"));
  root.innerHTML=I18n.p("ui-0011","<div class=\"ct-head\"><strong></strong><button data-ct=\"rotate\">↻ רוחב / אורך</button><button data-ct=\"autoscale\">התאמת מחיר</button><button data-ct=\"fit\">איפוס תצוגה</button><button data-ct=\"close\" aria-label=\"סגירת גרף מוגדל\">✕ סגירה</button></div><div class=\"ct-time\" aria-label=\"טווח ואינטרוול\"></div><div class=\"ct-settings\" hidden><div class=\"ct-tools\"></div><div class=\"ct-fib\" hidden><label>עוגן א <input data-fa type=\"number\" step=\"any\"></label><label>עוגן ב <input data-fb type=\"number\" step=\"any\"></label><button data-ct=\"pick\">בחרו 2 נקודות</button><button data-ct=\"reverse\">החלפה</button><button data-ct=\"fibfit\">התאמה לרמות</button><label>זום מחיר <input data-fzoom type=\"range\" min=\"1\" max=\"8\" step=\"0.1\" value=\"1\" aria-label=\"זום ציר המחיר\"></label><small>המחיר הראשון הוא 0%, השני 100%</small></div><div class=\"ct-levels\" hidden aria-label=\"רמות פיבונאצ׳י ומחירים\"></div><div class=\"ct-legend\"></div><div class=\"ct-hint\" role=\"status\"></div></div><div class=\"ct-content\"><div class=\"ct-price chart\"></div><div class=\"ct-studies\" hidden><div class=\"ct-pane ct-rsi\" hidden><label>RSI 14 · 30 / 70</label></div><div class=\"ct-pane ct-macd\" hidden><label>MACD 12 / 26 / 9</label></div><div class=\"ct-pane ct-vol\" hidden><label>Volume · נפח מסחר מדווח</label></div></div></div>");
- root.querySelector('strong').textContent=model.title;let oldFocus=keep?keep.oldFocus:document.activeElement,oldOverflow=keep?keep.oldOverflow:document.body.style.overflow;const shell=keep?keep.shell:document.createElement('div');shell.className='ct-shell';if(keep)keep.root.replaceWith(root);else{shell.appendChild(root);document.body.appendChild(shell)}document.body.style.overflow='hidden';let A=active={root,shell,model,charts:[],enabled:new Set(),extra:[],fibs:[],oldFocus,oldOverflow,range:null,picking:[],dead:false};if(!keep&&model.context&&(model.context.range!=='YTD'||(model.context.style!=='candle'&&!model.context.it.y))){queueMicrotask(()=>{if(A.dead)return;ctx.style='candle';const rr=root.querySelector('[data-ct-range]');rr.value='YTD';rr.dispatchEvent(new Event('change'))})}else if(!keep&&!model.context&&!model.localRange){queueMicrotask(()=>{if(A.dead)return;const rr=root.querySelector('[data-ct-range]');rr.value='YTD';rr.dispatchEvent(new Event('change'))})}
+ root.querySelector('strong').textContent=model.title;let oldFocus=keep?keep.oldFocus:document.activeElement,oldOverflow=keep?keep.oldOverflow:document.body.style.overflow;const shell=keep?keep.shell:document.createElement('div');shell.className='ct-shell';if(keep)keep.root.replaceWith(root);else{shell.appendChild(root);document.body.appendChild(shell)}document.body.style.overflow='hidden';let A=active={root,shell,model,charts:[],enabled:new Set(),extra:[],fibs:[],oldFocus,oldOverflow,range:null,picking:[],dead:false};if(!keep&&model.context&&!model.context.prefs&&(model.context.range!=='YTD'||(model.context.style!=='candle'&&!model.context.it.y))){queueMicrotask(()=>{if(A.dead)return;ctx.style='candle';const rr=root.querySelector('[data-ct-range]');rr.value='YTD';rr.dispatchEvent(new Event('change'))})}else if(!keep&&!model.context&&!model.localRange){queueMicrotask(()=>{if(A.dead)return;const rr=root.querySelector('[data-ct-range]');rr.value='YTD';rr.dispatchEvent(new Event('change'))})}
  let T=chartTheme();function chart(el){let c=LightweightCharts.createChart(el,{autoSize:true,layout:{background:{color:T.bg},textColor:T.text,fontSize:11},grid:{vertLines:{visible:false},horzLines:{color:T.grid}},rightPriceScale:{borderVisible:false,minimumWidth:72},localization:{priceFormatter:model.pct?(v=>v.toFixed(2)+'%'):undefined},timeScale:{minBarSpacing:.001,rightOffset:0,borderVisible:false,timeVisible:model.context?ivIntra(model.context.iv):typeof model.series[0].data[0].time==='number'},handleScroll:{mouseWheel:true,pressedMouseMove:true,horzTouchDrag:true,vertTouchDrag:false},handleScale:{mouseWheel:true,pinch:true,axisPressedMouseMove:true}});xhAttach(el,c);if(el.__xh){el.__xh.pct=!!model.pct;el.__xh.mask=!!model.mask}A.charts.push(c);return c}
  let priceEl=root.querySelector('.ct-price'),c=chart(priceEl);A.c=c;A.priceEl=priceEl;
- model.series.forEach((s,i)=>{let candle=s.type==='Candlestick'||s.type==='Bar',S=candle?c.addCandlestickSeries({upColor:T.up,downColor:T.down,borderVisible:false,wickUpColor:T.up,wickDownColor:T.down}):c.addLineSeries({color:s.color||colors[i%colors.length],lineWidth:i?2:3,priceLineVisible:false,lastValueVisible:i===0});S.setData(s.data);if(s.markers?.length)S.setMarkers(s.markers);if(i===0){A.main=S;if(model.context?.it.sym)tradeMarkers(S,model.context.it.sym,model.context.iv)}});
+ const prefs=model.context?.prefs; if(prefs)c.priceScale('right').applyOptions({mode:prefs.scale==='log'?1:0});
+ model.series.forEach((s,i)=>{let candle=s.type==='Candlestick'||s.type==='Bar',S=candle?c.addCandlestickSeries({upColor:T.up,downColor:T.down,borderVisible:false,wickUpColor:T.up,wickDownColor:T.down}):c.addLineSeries({color:s.color||colors[i%colors.length],lineWidth:i?2:3,priceLineVisible:false,lastValueVisible:i===0});S.setData(s.data);if(s.markers?.length)S.setMarkers(s.markers);if(i===0){A.main=S;if(model.context?.it.sym&&(!prefs||prefs.trades&&hasPosition(model.context.it.sym)))tradeMarkers(S,model.context.it.sym,model.context.iv)}});
  const data=model.series[0].data,WU=model.warmup||{values:[],rows:[]},W=WU.values.length,a=WU.values.concat(data.map(val)),toData=arr=>data.map((d,i)=>arr[i+W]!=null&&valid(arr[i+W])?{time:d.time,value:arr[i+W]}:{time:d.time});   /* ST-EMA-WARMUP: indicators run on warm-up+visible, only visible times are plotted */A.data=data;A.values=a;if(window.refreshMiniMaLegend)window.refreshMiniMaLegend(priceEl,a);
  let vols=new Map(model.volume.map(d=>[String(d.time),d])),rows=data.map(d=>Object.assign({},d,vols.get(String(d.time))||{}));A.rows=rows;let hasVolume=rows.some(d=>valid(d.volume)&&d.volume>0),n=data.length+W;
  let definitions=[['sma','SMA 20',20],['ema','EMA 20',20],['bb','Bollinger 20 ±2σ',20],['rsi','RSI 14',15],['macd','MACD 12/26/9',34],['fib','פיבונאצ׳י',2],['profile','Volume profile',2]];
  root.querySelector('.ct-tools').innerHTML=definitions.map(([k,t,min])=>'<button data-ind="'+k+'" aria-pressed="false" '+((n<min||(k==='profile'&&!hasVolume))?'disabled':'')+'>'+t+'</button>').join('');
  const timebox=root.querySelector('.ct-time');
- const ctx=model.context;let local=model.localRange||'ALL';
+ const ctx=model.context;
+ const previous=ctx?.range==='1D'&&iq(ctx.it)?.prev;
+ if(prefs?.previous&&previous)previousLine(A.main,previous);
+ sessionsLegend(priceEl,data);
+ let local=model.localRange||'ALL';
  timebox.innerHTML=I18n.p("ui-0013","<label>טווח <select data-ct-range aria-label=\"טווח זמן\"></select></label>")+(ctx?I18n.p("ui-0014","<label>אינטרוול <select data-ct-iv aria-label=\"אינטרוול נרות\"></select></label>"):'')+I18n.p("ui-0015","<button data-ct=tools aria-expanded=false>כלי ניתוח ▾</button><span class=\"ct-time-status\" role=\"status\"></span>");
  const rr=timebox.querySelector('[data-ct-range]'),ii=timebox.querySelector('[data-ct-iv]'),status=timebox.querySelector('.ct-time-status');
  const choices=ctx?INST_RANGES:[['1W',I18n.p("ui-0016","שבוע")],['1M',I18n.p("ui-0017","חודש")],['MTD','MTD'],['YTD','YTD'],['1Y',I18n.p("ui-0018","שנה")],['ALL',I18n.p("ui-0019","כל הנתונים שנטענו")]];
  choices.forEach(([v,l])=>rr.add(new Option(l,v)));if(ctx&&customRange(ctx.range))rr.add(new Option(I18n.p("ui-0020","תאריכים שנבחרו"),ctx.range));rr.value=ctx?ctx.range:local;
+ const styleChoice=prefs?document.createElement('select'):null;
+ if(styleChoice){
+  styleChoice.setAttribute('aria-label',ChartPrefs.tr('style'));
+  for(const style of ['line','candle'])styleChoice.add(new Option(ChartPrefs.tr(style),style));
+  styleChoice.value=ctx.style; const label=document.createElement('label');label.className='chp-chart-style';label.append(document.createTextNode(' '),styleChoice);timebox.insertBefore(label,timebox.querySelector('[data-ct=tools]'));
+ }
  if(ii){(customRange(ctx.range)?['1D']:IV_OPT[ctx.range]).forEach(v=>ii.add(new Option(IV_LBL[v],v)));ii.value=ctx.iv;}
  async function changeTime(){
-  if(A.loading)return;A.loading=true;rr.disabled=true;if(ii)ii.disabled=true;status.textContent=I18n.p("ui-0021","טוען…");
+  if(A.loading)return;A.loading=true;rr.disabled=true;if(ii)ii.disabled=true;if(styleChoice)styleChoice.disabled=true;status.textContent=I18n.p("ui-0021","טוען…");
   try{
    let next;
    if(ctx){
-    const range=rr.value,iv=range===ctx.range?ii.value:range==='MTD'?await instChartInterval(ctx.it,range,{warm:true,tools:true}):ivOf(range);
-    next=await workspaceInstrument(ctx.it,range,iv,ctx.style);
+    const range=rr.value,iv=range===ctx.range?ii.value:range==='MTD'?await instChartInterval(ctx.it,range,{warm:true,tools:prefs?Math.max(35,prefLookback(prefs)):true}):ivOf(range);
+    next=await workspaceInstrument(ctx.it,range,iv,styleChoice?.value||ctx.style,prefs);
    }else{
     const original=model.original||model,last=original.series[0].data.at(-1).time,t=d=>typeof d==='number'?d*1000:Date.parse(d);
     const end=t(last),date=new Date(end),r=rr.value;
@@ -2664,17 +2873,18 @@ function open(model,keep){if(active&&!keep)close();if(keep){keep.dead=true;keep.
    }
    if(A.dead)return;if(!next.series[0]?.data.length)throw Error(I18n.p("ui-0022","אין נתונים בטווח הזה"));
    const enabled=[...A.enabled];open(next,A);enabled.forEach(k=>{const b=active.root.querySelector('[data-ind='+k+']');if(b&&!b.disabled)b.click()});
-  }catch(e){if(A.dead)return;status.textContent=e.message||I18n.p("ui-0023","לא ניתן לטעון את הטווח");rr.value=ctx?ctx.range:local;rr.disabled=false;if(ii)ii.disabled=false;A.loading=false;}
+  }catch(e){if(A.dead)return;status.textContent=e.message||I18n.p("ui-0023","לא ניתן לטעון את הטווח");rr.value=ctx?ctx.range:local;rr.disabled=false;if(ii)ii.disabled=false;if(styleChoice){styleChoice.disabled=false;styleChoice.value=ctx.style;}A.loading=false;}
  }
- rr.addEventListener('change',changeTime);ii?.addEventListener('change',changeTime);
+ rr.addEventListener('change',changeTime);ii?.addEventListener('change',changeTime);styleChoice?.addEventListener('change',changeTime);
  // In-chart choices rotate with the workspace; native OS select popups do not.
  let choicePanel=null,choiceOpener=null;
  function closeChoices(){if(choicePanel)choicePanel.remove();choicePanel=null;if(choiceOpener){choiceOpener.setAttribute('aria-expanded','false');choiceOpener.focus({preventScroll:true});}choiceOpener=null;}
- function chartChoice(select,label){if(!select)return;select.hidden=true;select.tabIndex=-1;select.setAttribute('aria-hidden','true');const parent=select.parentElement;parent.replaceChild(document.createTextNode(label+' '),parent.firstChild);const button=document.createElement('button');button.type='button';button.className='ct-choice';button.dataset.choice=select===rr?'range':'interval';button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-expanded','false');button.setAttribute('aria-label',label);button.textContent=(select.selectedOptions[0]?.text||label)+' ▾';parent.appendChild(button);
+ function chartChoice(select,label){if(!select)return;select.hidden=true;select.tabIndex=-1;select.setAttribute('aria-hidden','true');const parent=select.parentElement;parent.replaceChild(document.createTextNode(label+' '),parent.firstChild);const button=document.createElement('button');button.type='button';button.className='ct-choice';button.dataset.choice=select===rr?'range':select===ii?'interval':'style';button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-expanded','false');button.setAttribute('aria-label',label);button.textContent=(select.selectedOptions[0]?.text||label)+' ▾';parent.appendChild(button);
  const observer=new MutationObserver(()=>{button.disabled=select.disabled;button.textContent=(select.selectedOptions[0]?.text||label)+' ▾';});observer.observe(select,{attributes:true});A.choiceObservers=(A.choiceObservers||[]).concat(observer);
  button.addEventListener('click',e=>{e.stopPropagation();if(choiceOpener===button){closeChoices();return;}closeChoices();choiceOpener=button;button.setAttribute('aria-expanded','true');const panel=choicePanel=document.createElement('div');panel.className='ct-choice-panel';panel.setAttribute('role','dialog');panel.setAttribute('aria-label',label);panel.innerHTML='<div class="ct-choice-head"><b>'+label+I18n.p("ui-0024","</b><button type=\"button\" data-choice-close aria-label=\"סגירת בחירה\">✕</button></div><div class=\"ct-choice-options\"></div>");root.appendChild(panel);const options=panel.querySelector('.ct-choice-options');[...select.options].forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o.text;b.dataset.choiceValue=o.value;b.disabled=o.disabled;b.setAttribute('aria-pressed',String(o.selected));if(o.selected)b.classList.add('on');b.addEventListener('click',()=>{select.value=o.value;button.textContent=o.text+' ▾';closeChoices();select.dispatchEvent(new Event('change'));});options.appendChild(b);});panel.querySelector('[data-choice-close]').onclick=closeChoices;panel.querySelector('.on, .ct-choice-options button')?.focus({preventScroll:true});});
  }
  chartChoice(rr,I18n.p("ui-0025","טווח"));chartChoice(ii,I18n.p("ui-0026","אינטרוול"));
+ if(styleChoice)chartChoice(styleChoice,ChartPrefs.tr('style'));
  root.addEventListener('click',e=>{if(choicePanel&&!e.target.closest('.ct-choice-panel,.ct-choice'))closeChoices();});
  root.addEventListener('keydown',e=>{if(e.key==='Escape'&&choicePanel){e.preventDefault();e.stopImmediatePropagation();closeChoices();}},true);
 
@@ -2703,7 +2913,7 @@ function open(model,keep){if(active&&!keep)close();if(keep){keep.dead=true;keep.
  const volumeRow=document.createElement('div');volumeRow.className='ct-volume-switch';
  volumeRow.innerHTML='<span>Volume · <bdi dir="rtl">ווליום</bdi></span><button type="button" role="switch" aria-label="Volume · ווליום"><i aria-hidden="true"></i></button>';
  xiBox.prepend(volumeRow);
- const volumeView=priceVolumeView(priceEl,c,A.main,model.volume,ctx?.it,volumeRow.querySelector('button'),WU.rows);
+ const volumeView=priceVolumeView(priceEl,c,A.main,model.volume,ctx?.it,volumeRow.querySelector('button'),WU.rows,prefs);
  const contextRows={};let above=volumeRow;
  for(const [id,en,he] of [
   ['volMa','Volume average & unusual','ממוצע ווליום וחריגים'],['dollarVol','Dollar volume','מחזור בדולרים'],
@@ -2716,7 +2926,7 @@ function open(model,keep){if(active&&!keep)close();if(keep){keep.dead=true;keep.
   const button=contextRows[id]=row.querySelector('button');button.dataset.ctx=id;button.setAttribute('aria-label',en+' · '+he);
   above.after(row);above=row;
  }
- A.priceContext=priceContextView(priceEl,c,A.main,model,ctx?.it,contextRows);
+ A.priceContext=priceContextView(priceEl,c,A.main,model,ctx?.it,contextRows,prefs);
  if(volumeView)volumeView.syncGeometry=()=>requestAnimationFrame(()=>{if(!A.dead)drawProfile();});
  const xiS=document.createElement('input');xiS.type='search';xiS.className='ix-s';xiS.placeholder=I18n.p("ui-0037","חיפוש אינדיקטור… (RSI, ממוצע, בולינגר)");xiS.setAttribute('aria-label',I18n.p("ui-0038","חיפוש אינדיקטור"));xiS.autocomplete='off';
  const xiL=document.createElement('div');xiL.className='ix-l';xiL.hidden=true;xiL.setAttribute('role','listbox');
@@ -2729,31 +2939,14 @@ function open(model,keep){if(active&&!keep)close();if(keep){keep.dead=true;keep.
  A.xi=[];A.xiSeries=[];A.xp=[];A.xiOpen=null;
  function xiClear(){A.xiSeries.forEach(([ch,s])=>{try{ch.removeSeries(s)}catch(e){}});A.xiSeries=[];A.xp.forEach(p=>{const i=A.charts.indexOf(p.chart);if(i>=0)A.charts.splice(i,1);try{p.chart.remove()}catch(e){}p.el.remove()});A.xp=[]}
  function xiSub(C){C.timeScale().subscribeVisibleLogicalRangeChange(r=>{if(!r||syncing||A.dead)return;syncing=true;A.range=r;A.charts.forEach(q=>{if(q!==C)try{q.timeScale().setVisibleLogicalRange(r)}catch(e){}});syncing=false;drawProfile()})}
- function cvdLoad(){A.cvdState='loading';(async()=>{try{const ctx=model.context||{},it=ctx.it||{},q=it.q||it.sym;if(!q||!rows.length)throw Error('x');
-  const num=typeof rows[0].time==='number',off=num&&typeof ivIntra==='function'&&ivIntra(ctx.iv)?-new Date().getTimezoneOffset()*60:0,pad=n=>String(n).padStart(2,'0'),f8=d=>d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate()),
-  dOf=t=>new Date(num?(t-off)*1000:Date.parse(t+'T00:00:00Z')),from=new Date(dOf(rows[0].time).getTime()-864e5*2),to=new Date(Date.now()+864e5*2),sym=typeof cnbcSymbol==='function'?cnbcSymbol(q):q;
-  const r=await fetch('https://ts-api.cnbc.com/harmony/app/bars/'+encodeURIComponent(sym)+'/1M/'+f8(from)+'000000/'+f8(to)+'000000/adjusted/EST5EDT.json',{cache:'no-store'});if(!r.ok)throw Error('http');
-  const j=await r.json(),mb=((j.barData||{}).priceBars||[]).filter(b=>{const hm=+String(b.tradeTime).slice(8,12);return +b.volume>0&&hm>=930&&hm<1600});if(A.dead)return;if(mb.length<2)throw Error('none');
-  const T=rows.map(d=>d.time),key=b=>num?Math.floor(b.tradeTimeinMills/1000)+off:b.tradeTime.slice(0,4)+'-'+b.tradeTime.slice(4,6)+'-'+b.tradeTime.slice(6,8),
-  at=k=>{let lo=0,hi=T.length-1,res=-1;while(lo<=hi){const m=(lo+hi)>>1;if(T[m]<=k){res=m;lo=m+1}else hi=m-1}return res},sum=T.map(()=>0);let first=-1;
-  mb.forEach(b=>{const k=key(b),i=at(k);if(i<0)return;if(first<0)first=i;if(i<first)return;const o=+b.open,c=+b.close,v=+b.volume;sum[i]+=c>o?v:c<o?-v:0});
-  if(first<0||first>=T.length)throw Error('none');let cum=0;A.cvdR=T.map((_,i)=>i<first?null:(cum+=sum[i]));const d0=f8(dOf(T[first]));
-  A.cvdNote=I18n.p("ui-0043","מ־")+d0.slice(6,8)+'.'+d0.slice(4,6)+(first>0?I18n.p("ui-0044"," (תחילת הטווח לא מכוסה)"):'')+I18n.p("ui-0045"," · סשן רגיל · נפח CNBC");A.cvdState='ok'}catch(e){if(A.dead)return;A.cvdState='none';A.cvdWhy=I18n.p("ui-0046","אין נתוני דקה לנייר או לטווח הזה")}xiButtons();xiRender()})()}
- function xiCloud(c,T,va,vb,srs){
- const renderer={draw(target){target.useMediaCoordinateSpace(({context:ctx,mediaSize:size})=>{
-  ctx.save();ctx.beginPath();ctx.rect(0,0,size.width,size.height);ctx.clip();let prev=null;
-  function fill(p,q,up){ctx.fillStyle=up?'rgba(52,211,153,.15)':'rgba(248,113,113,.15)';ctx.beginPath();ctx.moveTo(p.x,p.a);ctx.lineTo(q.x,q.a);ctx.lineTo(q.x,q.b);ctx.lineTo(p.x,p.b);ctx.closePath();ctx.fill()}
-  for(let i=0;i<T.length;i++){
-   if(va[i]==null||vb[i]==null||!Number.isFinite(va[i])||!Number.isFinite(vb[i])){prev=null;continue}
-   const x=c.timeScale().timeToCoordinate(T[i]),a=srs.priceToCoordinate(va[i]),b=srs.priceToCoordinate(vb[i]);
-   if(x==null||a==null||b==null){prev=null;continue}const p={x,a,b,d:va[i]-vb[i]};
-   if(prev&&p.x>=0&&prev.x<=size.width){if(prev.d*p.d<0){const t=prev.d/(prev.d-p.d),q={x:prev.x+(p.x-prev.x)*t,a:prev.a+(p.a-prev.a)*t,b:prev.b+(p.b-prev.b)*t};fill(prev,q,prev.d>=0);fill(q,p,p.d>=0)}else fill(prev,p,(prev.d+p.d)>=0)}prev=p;
-  }ctx.restore();
- })}};
- const view={zOrder:()=>'normal',renderer:()=>renderer};const primitive={attached:({requestUpdate})=>requestUpdate(),paneViews:()=>[view]};srs.attachPrimitive(primitive);
-}
+ function cvdLoad(){
+  A.cvdState='loading';
+  estimatedDelta(model.context,rows).then(result=>{
+   if(A.dead)return;A.cvdR=result.values;A.cvdNote=result.note;A.cvdState='ok';xiButtons();xiRender();
+  },()=>{if(A.dead)return;A.cvdState='none';A.cvdWhy=I18n.p("ui-0046","אין נתוני דקה לנייר או לטווח הזה");xiButtons();xiRender();});
+ }
   function xiRender(){xiClear();const fr=WU.rows.concat(rows),R={c:a,h:fr.map(d=>valid(d.high)?d.high:val(d)),l:fr.map(d=>valid(d.low)?d.low:val(d)),o:fr.map(d=>valid(d.open)?d.open:val(d)),v:fr.map(d=>valid(d.volume)?d.volume:0),t:WU.rows.map(d=>d.time).concat(data.map(d=>d.time)),cvd:A.cvdR?Array(W).fill(null).concat(A.cvdR):null},studies=root.querySelector('.ct-studies');
-  A.xi.forEach(it=>{const d=xiDef(it.id);if(!it.on||!d||xiWhy(d))return;if(d.async){if(!A.cvdState){cvdLoad();return}if(A.cvdState!=='ok')return}let out;try{out=d.f(R,it.p)}catch(e){return}if(it.col)out.forEach(s=>{s.c=it.col});
+  A.xi.forEach(it=>{const d=xiDef(it.id);if(!it.on||!d||xiWhy(d))return;if(d.profile){const s=profileStudy(c,A.main,rows);if(s)A.xiSeries.push([c,s]);return}if(d.async){if(!A.cvdState){cvdLoad();return}if(A.cvdState!=='ok')return}let out;try{out=d.f(R,it.p)}catch(e){return}if(it.col)out.forEach(s=>{s.c=it.col});
    if(d.t==='o'){const series=out.map(s=>{const o=c.addLineSeries(s.dots?{color:s.c,lineVisible:false,pointMarkersVisible:true,pointMarkersRadius:2,priceLineVisible:false,lastValueVisible:false}:{color:s.c,lineWidth:1,priceLineVisible:false,lastValueVisible:false});o.setData(toData(s.v));A.xiSeries.push([c,o]);return o});if(d.cloud&&out.length>=4)xiCloud(c,R.t.slice(W),out[2].v.slice(W),out[3].v.slice(W),series[2]);return}
    const el=document.createElement('div');el.className='ct-pane ct-xp';const lb=document.createElement('label');if(d.async&&A.cvdNote){lb.style.cssText='white-space:normal;max-width:calc(100% - 70px);line-height:1.35';const l1=document.createElement('bdi'),l2=document.createElement('bdi');l1.dir=l2.dir='rtl';l1.style.display=l2.style.display='block';l1.textContent=xiLbl(it);l2.style.fontSize='10px';l2.textContent=A.cvdNote.replace(/ · /g,' ‧ ');lb.style.background='rgba(11,18,32,.72)';lb.style.padding='1px 4px';lb.style.borderRadius='4px';lb.style.textAlign='right';lb.append(l1,l2)}else lb.textContent=xiLbl(it);el.appendChild(lb);studies.appendChild(el);const ch=chart(el);xiSub(ch);
    out.forEach(s=>{let o;if(s.hist){o=ch.addHistogramSeries({priceLineVisible:false,lastValueVisible:false});o.setData(toData(s.v).map((p,i,arr)=>p.value==null?p:{...p,color:(i&&arr[i-1].value!=null&&p.value<arr[i-1].value?'#f87171':'#34d399')+'cc'}))}else{o=ch.addLineSeries({color:s.c,lineWidth:2,priceLineVisible:false,lastValueVisible:false,...(d.async?{priceFormat:{type:'custom',minMove:1,formatter:v=>{const a=Math.abs(v),f=(x,u)=>(Math.round(x*100)/100)+u;return (v<0?'-':'')+(a>=1e9?f(a/1e9,'B'):a>=1e6?f(a/1e6,'M'):a>=1e3?f(a/1e3,'K'):String(Math.round(a)))}}}:{})});o.setData(toData(s.v))}A.xiSeries.push([ch,o]);if(!s.hist&&d.lv&&s===out[0])d.lv.forEach(p=>o.createPriceLine({price:p,color:'#64748b',lineStyle:2,lineWidth:1,axisLabelVisible:false,title:''}));if(s.hist&&d.lv)d.lv.forEach(p=>o.createPriceLine({price:p,color:'#64748b',lineStyle:2,lineWidth:1,axisLabelVisible:false,title:''}))});
@@ -2778,6 +2971,7 @@ function open(model,keep){if(active&&!keep)close();if(keep){keep.dead=true;keep.
   if(b.dataset.xi){const it=A.xi.find(x=>x.u===b.dataset.xi);it.on=!it.on;if(it.on)xiRetryCvd(it.id);A.xiOpen=it.on?it.u:(A.xiOpen===it.u?null:A.xiOpen);xiSync();return}
   if(b.dataset.xdel!=null){A.xi=A.xi.filter(x=>x.u!==A.xiOpen);A.xiOpen=null;xiSync();return}
   if(b.dataset.xapply!=null){const it=A.xi.find(x=>x.u===A.xiOpen),d=xiDef(it.id);xiP.querySelectorAll('[data-xk]').forEach(i=>{const v=+i.value,q=d.p.find(z=>z[0]===i.dataset.xk);if(Number.isFinite(v)&&v>0&&(q[2]%1!==0||Number.isInteger(v)))it.p[i.dataset.xk]=v});xiSync()}});
+ if(!keep&&prefs){A.xi=ChartPrefs.studies(prefs).map((it,i)=>({...it,u:it.id+'#'+(i+1),on:true}));xiN=A.xi.length;xiSync();}
  if(keep&&keep.xi){try{A.xi=keep.xi.map(x=>({id:x.id,u:x.u||x.id,col:x.col,p:{...x.p},on:x.on}));xiN=Math.max(0,...A.xi.map(x=>+String(x.u).split('#')[1]||0));A.xiOpen=keep.xiOpen&&A.xi.some(x=>x.id===keep.xiOpen)?keep.xiOpen:null;xiSync()}catch(e){console.warn('xi restore failed', e);A.xi=[];try{xiSync()}catch(_){}}}
  root.addEventListener('click',async e=>{let b=e.target.closest('button');if(!b)return;let k=b.dataset.ind;if(k){A.enabled.has(k)?A.enabled.delete(k):A.enabled.add(k);b.classList.toggle('on',A.enabled.has(k));b.setAttribute('aria-pressed',String(A.enabled.has(k)));redraw();if(k==='fib'&&A.enabled.has('fib'))fitFib();xiChips();return}   /* v229: toggling an indicator keeps the tools panel open until the user closes it */if(b.dataset.level!=null){const p=A.levelValues[+b.dataset.level].price,span=Math.abs(+fb.value- +fa.value)/Math.max(1,+fz.value);setPriceWindow(p-span/2,p+span/2);levels.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));dismissTools();return}switch(b.dataset.ct){case'tools':{const panel=root.querySelector('.ct-settings');panel.hidden=!panel.hidden;b.setAttribute('aria-expanded',String(!panel.hidden));b.textContent=panel.hidden?I18n.p("ui-0071","כלי ניתוח ▾"):I18n.p("ui-0072","סגירת כלים ▴");break}case'close':close();break;case'autoscale':autoPrice();dismissTools();break;case'fit':autoPrice();A.autoFit=true;priceEl.classList.remove('zoomed');fitWidth();dismissTools();break;case'fibfit':fitFib();dismissTools();break;case'rotate':await fullscreen(A);break;case'reverse':{let x=fa.value;fa.value=fb.value;fb.value=x;fib();fitFib();break}case'pick':dismissTools();A.picking=[];A.pick=true;priceEl.classList.add('ct-pick');hint.textContent=I18n.p("ui-0073","לחצו על שתי נקודות מחיר בגרף: 0% ואז 100%");root.querySelector('.ct-pick-status')?.remove();const pickStatus=document.createElement('div');pickStatus.className='ct-pick-status';pickStatus.textContent=I18n.p("ui-0074","בחרו בגרף נקודה ראשונה (0%)");root.querySelector('.ct-content').appendChild(pickStatus);break}});
  fa.addEventListener('input',()=>{fib();fitFib()});fb.addEventListener('input',()=>{fib();fitFib()});fz.addEventListener('input',()=>{const x=+fa.value,y=+fb.value,mid=A.priceWindow?(A.priceWindow.lo+A.priceWindow.hi)/2:(x+y)/2,half=Math.abs(y-x)/2/+fz.value;if(half)setPriceWindow(mid-half,mid+half)});priceEl.addEventListener('pointerdown',e=>{if(!A.pick)return;e.preventDefault();e.stopImmediatePropagation();const y=chartPoint(priceEl,e.clientX,e.clientY).y,band=priceEl.__xh?.priceVolume?.bandTop();if(band&&y>=c.paneSize().height*band)return;let p=A.main.coordinateToPrice(y);if(!valid(p))return;A.picking.push(p);const pickStatus=root.querySelector('.ct-pick-status');if(pickStatus)pickStatus.textContent=I18n.p("ui-0075","בחרו בגרף נקודה שנייה (100%)");if(A.picking.length===2){fa.value=A.picking[0].toFixed(4);fb.value=A.picking[1].toFixed(4);A.pick=false;root.querySelector('.ct-pick-status')?.remove();priceEl.classList.remove('ct-pick');fib();fitFib();hint.textContent=baseHint}},true);
@@ -2805,9 +2999,9 @@ document.addEventListener('keydown',e=>{if(active&&e.key==='Escape'){const picke
 })();
 
 // Small overview charts open this same workspace; public bars are fetched only for the chosen instrument.
-document.addEventListener('click',async e=>{if(active||!e.target.closest('svg')||e.target.closest('.ct-work'))return;let el=e.target.closest('[data-ws],[data-es],[data-spark],[data-mk],[data-idx]');if(!el)return;let it;if(el.dataset.mk)it=mktInst(el.dataset.mk);else if(el.dataset.idx)it=mktInst(el.dataset.idx);else {let sym=el.dataset.ws||el.dataset.es||el.dataset.spark;let a=assetOf(sym)||{};it=secInst({sym,name:a.name,type:a.type||'stock',currency:a.currency})}if(!it)return;e.preventDefault();e.stopImmediatePropagation();if(!iq(it))await instQuotes([it]);try{open(await workspaceInstrument(it,'1D',ivOf('1D'),'candle'))}catch(err){openInstSheet(it,'1D')}},true);
+document.addEventListener('click',async e=>{if(active||!e.target.closest('svg')||e.target.closest('.ct-work'))return;let el=e.target.closest('[data-ws],[data-es],[data-spark],[data-mk],[data-idx]');if(!el)return;let it;if(el.dataset.mk)it=mktInst(el.dataset.mk);else if(el.dataset.idx)it=mktInst(el.dataset.idx);else {let sym=el.dataset.ws||el.dataset.es||el.dataset.spark;let a=assetOf(sym)||{};it=secInst({sym,name:a.name,type:a.type||'stock',currency:a.currency})}if(!it)return;e.preventDefault();e.stopImmediatePropagation();if(!iq(it))await instQuotes([it]);try{const prefs=scopedPrefs('large',it),range=prefs?.range??'1D',iv=await instChartInterval(it,range,{warm:true,tools:prefLookback(prefs)});open(await workspaceInstrument(it,range,iv,prefs?.style??'candle',prefs));}catch(err){openInstSheet(it,'1D')}},true);
 lockApp();document.addEventListener('visibilitychange',()=>{if(!document.hidden)lockApp()});window.addEventListener('pageshow',lockApp);window.addEventListener('focus',lockApp);document.addEventListener('pointerdown',lockApp,{once:true,passive:true});try{screen.orientation?.addEventListener?.('change',()=>{if(!active&&!/^portrait/.test(screen.orientation.type))lockApp()})}catch(e){}
-window.ChartTools={install,mountExpand,expandChart,volume,context,tradeMarkers,barRows,open,close,isOpen:()=>!!active,lookback:()=>Math.max(35,...((active&&active.xi)||[]).flatMap(x=>Object.values(x.p||{}).filter(v=>Number.isFinite(v)&&v>0))),math:{sma,ema,rsi,macd,profile}};
+window.ChartTools={legacyPrefs,scopedPrefs,extendedRows,mergeSessions,plotRows,sessionsLegend,prefLookback,warmRows,hasPosition,previousLine,inlineStudies,install,mountExpand,expandChart,volume,context,tradeMarkers,barRows,open,close,isOpen:()=>!!active,lookback:()=>Math.max(35,...((active&&active.xi)||[]).flatMap(x=>Object.values(x.p||{}).filter(v=>Number.isFinite(v)&&v>0))),math:{sma,ema,rsi,macd,profile}};
 })();
 
 // ====================== constants ======================
@@ -5631,7 +5825,7 @@ function renderTxList(){
 
 // ---------- performance tab ----------
 let perfChart = null, perfToken = 0, perfLive = null;
-const RANGE_DAYS = {'1W':7,'1M':30,'3M':91,'1Y':365,'5Y':1826,'ALL':99999};
+const RANGE_DAYS = {'1W':7,'1M':30,'3M':91,'6M':183,'1Y':365,'5Y':1826,'ALL':99999,'MAX':99999};
 function lwOk(){ return typeof LightweightCharts!=='undefined'; }
 // ---- theme (light / dark / auto) ----
 const THEME_KEY = 'portfolioTracker.theme', mqDark = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : {matches:false, addEventListener(){}};
@@ -5732,7 +5926,9 @@ function xhAttach(el, c){ el.classList.add('xh-ok'); el.classList.remove('zoomed
 // long-press crosshair, pinch-zoom); one live chart per open row, redrawn from the bar cache when the list is rebuilt
 const rowCharts = new Map(), rowRange = {}, rowStyle = {};   // per-visit choices; every expand resets them to YTD + candles
 function resetRowChart(sym,el){
-  rowRange[sym]='YTD';rowStyle[sym]='candle';
+  const a=assetOf(sym)||{},prefs=ChartTools.scopedPrefs('small',secInst({sym,type:a.type||'stock',currency:a.currency}));
+  rowRange[sym]=prefs?.range??'YTD';rowStyle[sym]=prefs?.style??'candle';
+  if(el?.closest('.pc-ch'))el.closest('.pc-ch').__chartStudyOff=null;
   const old=rowCharts.get(el);if(old){old.remove();rowCharts.delete(el);}
 }
 function rowChartsSync(){ rowCharts.forEach((c, el)=>{ if(!el.isConnected){ try{ c.remove(); }catch(e){} rowCharts.delete(el); } });
@@ -5757,29 +5953,38 @@ function paintRowRchg(box, it, range, pts){
   el.innerHTML = ch.t;
   el.className = 'num '+cls(ch.c);
 }
-async function drawRowChart(box){ const sym = box.dataset.rch, a = assetOf(sym) || {}, it = secInst({sym, type:a.type||'stock', currency:a.currency}), R = rowRange[sym] || 'YTD', el = box.querySelector('.pc-chart');
-  const seq = (box.__seq = (box.__seq||0) + 1), cnd = (rowStyle[sym] || 'candle')==='candle';
+async function drawRowChart(box){ const sym = box.dataset.rch, a = assetOf(sym) || {}, it = secInst({sym, type:a.type||'stock', currency:a.currency}), prefs=ChartTools.scopedPrefs('small',it),R = rowRange[sym] || prefs?.range || 'YTD', el = box.querySelector('.pc-chart');
+  const seq = (box.__seq = (box.__seq||0) + 1), cnd = (rowStyle[sym] || prefs?.style || 'candle')==='candle';
   box.querySelectorAll('[data-rcr] button').forEach(b=>b.classList.toggle('on', b.dataset.v===R)); box.querySelectorAll('[data-rcs] button').forEach(b=>b.classList.toggle('on', b.dataset.v===(cnd?'candle':'line')));
   const old = rowCharts.get(el); if(old){ try{ old.remove(); }catch(e){} rowCharts.delete(el); } el.querySelectorAll('.tv-lightweight-charts, table').forEach(x=>x.remove());
   historyCoverage(el,box.querySelector('[data-rccoverage]'),'',[]); const msg = el.querySelector('.chart-msg'); msg.style.display = 'flex'; msg.textContent = I18n.p("ui-0262","טוען גרף…");
   const iv=R==='MTD'?await instChartInterval(it,R,{warm:true}):ivOf(R); if(seq!==box.__seq || !el.isConnected)return;
   box.querySelector('[data-rci]').innerHTML = IV_OPT[R].map(v=>`<button data-v="${v}" class="${v===iv?'on':''}">${IV_LBL[v]}</button>`).join(''); MiniEMA.mountControls(box.querySelector('[data-rci]')); MiniSMA.mountControls(box.querySelector('[data-rci]')); ChartTools.mountExpand(box.querySelector('[data-rci]'));
-  if(!iqLive(it)) await instQuotes([it]); const pts = withLive(it, R, await instBars(it, R, iv, 0, {warm:true})); if(seq!==box.__seq || !el.isConnected) return;
+  if(!iqLive(it)) await instQuotes([it]);
+  const raw=await instBars(it,R,iv,0,{warm:true,tools:ChartTools.prefLookback(prefs)}),pts=withLive(it,R,raw);
+  const extended=await ChartTools.extendedRows(it,R,raw,prefs);if(seq!==box.__seq||!el.isConnected)return;
   paintRowRchg(box, it, R, pts);
   historyCoverage(el,box.querySelector('[data-rccoverage]'),R,instCache[instKey(it,R,iv)]?.pts||[],it); if(pts.length < 2 || !lwOk()){ msg.textContent = I18n.p("ui-0263","אין נתונים לטווח הזה"); return; } msg.style.display = 'none';
-  const intr = ivIntra(iv), off = -new Date().getTimezoneOffset()*60, c = makeChart(el, false); rowCharts.set(el, c); setMiniPrefix(el, prefixCloses(it,R,iv));
+  const intr = ivIntra(iv), off = -new Date().getTimezoneOffset()*60, c = makeChart(el, false, false, prefs); rowCharts.set(el, c); setMiniPrefix(el, prefixCloses(it,R,iv));
   c.applyOptions({timeScale:{timeVisible:intr, secondsVisible:false}, localization:{locale:I18n.locale, priceFormatter:v=>Math.abs(v)>=10000 ? v.toLocaleString('en-US',{maximumFractionDigits:0}) : v.toFixed(Math.abs(v)<10 ? 3 : 2)}});
-  const q = iq(it), up = pts[pts.length-1][1] >= (R==='1D' ? ((q||{}).prev || pts[0][1]) : pts[0][1]), T = chartTheme(), seen = new Set(), tt = p=>Math.floor(p[0]/1000) + (intr ? off : 0); let s;
-  if(cnd){ s = c.addCandlestickSeries(candleOpts()); s.setData(instCache[instKey(it, R, iv)].pts.map(p=>({time:tt(p), open:p[2]??p[1], high:p[3]??p[1], low:p[4]??p[1], close:p[1]})).filter(d=>!seen.has(d.time) && seen.add(d.time))); }
-  else { s = c.addAreaSeries({lineColor:up ? T.up : T.down, topColor:up ? 'rgba(16,185,129,.22)' : 'rgba(239,68,68,.22)', bottomColor:'rgba(0,0,0,0)', lineWidth:2, priceLineVisible:false}); s.setData(pts.map(p=>({time:tt(p), value:p[1]})).filter(d=>!seen.has(d.time) && seen.add(d.time))); }
-  if(R==='1D' && q && q.prev) s.createPriceLine({price:q.prev, color:'#94a3b8', lineWidth:1, lineStyle:2, axisLabelVisible:false, title:I18n.p("ux-0288","סגירה")});
-  const pos = computeAll().positions.find(x=>x.sym===sym); if(pos && pos.avg > 0 && pos.qty > 0) s.createPriceLine({price:pos.avg, color:'#f59e0b', lineWidth:1, lineStyle:1, axisLabelVisible:true, title:I18n.p("ux-0289","עלות")});
-  ChartTools.tradeMarkers(s,sym,iv);ChartTools.context(el,it,R,iv,cnd?'candle':'line');ChartTools.volume(el,ChartTools.barRows(instCache[instKey(it,R,iv)]?.pts||[], 'intraday', intr?off:0),'CNBC'); c.timeScale().fitContent(); }
-function makeChart(el, pctMode, money){
+  const q=iq(it), up=pts.at(-1)[1]>=(R==='1D'?q?.prev||pts[0][1]:pts[0][1]),T=chartTheme(),offset=intr?off:0;
+  const primary=cnd?c.addCandlestickSeries(candleOpts()):c.addAreaSeries({lineColor:up?T.up:T.down,topColor:up?'rgba(16,185,129,.22)':'rgba(239,68,68,.22)',bottomColor:'rgba(0,0,0,0)',lineWidth:2,priceLineVisible:false});
+  const data=ChartTools.plotRows(ChartTools.mergeSessions(cnd?raw:pts,extended),cnd,offset),rows=ChartTools.barRows(ChartTools.mergeSessions(raw,extended),'intraday',offset);
+  primary.setData(data);
+  if((!prefs||prefs.previous)&&R==='1D'&&q?.prev)ChartTools.previousLine(primary,q.prev);
+  const pos=computeAll().positions.find(x=>x.sym===sym);
+  if((!prefs||prefs.cost)&&pos?.avg>0&&(pos.qty>1e-9||ChartPrefs.has('small','cost')&&pos.qty< -1e-9))primary.createPriceLine({price:convertCur(pos.avg,pos.cur,it.cur||pos.cur),color:'#f59e0b',lineWidth:1,lineStyle:1,axisLabelVisible:!hidden(),title:I18n.p("ux-0289","עלות")});
+  if(!prefs||prefs.trades&&ChartTools.hasPosition(sym))ChartTools.tradeMarkers(primary,sym,iv);
+  ChartTools.context(el,it,R,iv,cnd?'candle':'line',prefs);
+  ChartTools.volume(el,rows,'CNBC');ChartTools.sessionsLegend(el,data);
+  ChartTools.inlineStudies(el,rows,ChartTools.warmRows(it,R,iv,offset),prefs,box.__chartStudyOff??=new Set());
+  c.timeScale().fitContent();
+}
+function makeChart(el, pctMode, money, prefs=null){
   const mask = money && hidden();
   const T = chartTheme(), c = xhAttach(el, LightweightCharts.createChart(el, {autoSize:true, layout:{background:{color:T.bg}, textColor:T.text, fontFamily:'system-ui, Roboto, Arial', fontSize:11},
     grid:{vertLines:{visible:false}, horzLines:{color:T.grid}}, rightPriceScale:{borderVisible:false, visible:!mask}, timeScale:{borderVisible:false, fixLeftEdge:true, fixRightEdge:true},
-    crosshair:{mode:0}, localization:{locale:I18n.locale, priceFormatter: mask ? (()=>MASK) : pctMode ? (v=>v.toFixed(1)+'%') : (v=>Math.abs(v)>=10000 ? (v/1000).toFixed(1)+'K' : v.toFixed(Math.abs(v)<10?2:0))}})); chartReg.add(c); const rm = c.remove.bind(c); c.remove = ()=>{ chartReg.delete(c); return rm(); }; if(el.__xh){el.__xh.pct=!!pctMode;el.__xh.mask=!!mask} if(el.id!=='perfChart'){MiniEMA.attach(el,c);MiniSMA.attach(el,c);ChartTools.install(el,c);} return c;   // removed charts leave the theme registry
+    crosshair:{mode:0}, localization:{locale:I18n.locale, priceFormatter: mask ? (()=>MASK) : pctMode ? (v=>v.toFixed(1)+'%') : (v=>Math.abs(v)>=10000 ? (v/1000).toFixed(1)+'K' : v.toFixed(Math.abs(v)<10?2:0))}})); chartReg.add(c); const rm = c.remove.bind(c); c.remove = ()=>{ chartReg.delete(c); return rm(); }; if(el.__xh){el.__xh.pct=!!pctMode;el.__xh.mask=!!mask} if(el.id!=='perfChart'){el.__legacyChartMA=(kind,period)=>ChartPrefs.useLegacyMA(prefs,kind,period);MiniEMA.attach(el,c,period=>el.__legacyChartMA('EMA',period));MiniSMA.attach(el,c,period=>el.__legacyChartMA('SMA',period));ChartTools.install(el,c);} return c;   // removed charts leave the theme registry
 }
 // ---- end-of-line return labels (shared by the ביצועים tab and the main-screen chart) ----
 // One colored label per line at its last point, showing that line's % return, drawn over the right price scale. Our own HTML
@@ -5826,7 +6031,7 @@ let perfYtd = null;
 function ytdStart(){ return today().slice(0,4)+'-01-01'; }
 function mtdStart(){ return today().slice(0,7)+'-01'; }
 function mtdPreviousStart(){ return addDays(mtdStart(),-1).slice(0,7)+'-01'; }
-function chartRangeStart(range){ return range==='MTD' ? mtdStart() : range==='YTD' ? ytdStart() : addDays(today(), -RANGE_DAYS[range]); }
+function chartRangeStart(range){ return range==='MAX' ? '1900-01-01' : range==='MTD' ? mtdStart() : range==='YTD' ? ytdStart() : addDays(today(), -RANGE_DAYS[range]); }
 function portfolioMtdLabel(){ return I18n.language==='en' ? 'Portfolio month to date' : 'התיק מתחילת החודש'; }
 function ytdBase(all){ return rangeBase(all, ytdStart()); }
 function rangeBase(all, rStart){
@@ -6747,7 +6952,7 @@ const MKT_CAT = [
 const MKT_BY = Object.fromEntries(MKT_CAT.map(x=>[x.k, x]));
 const MKT_DEFAULT = ['spx','ndx','gold','silver','btc','wti','brent','us10y','us30y'];
 const MKT_KEY = 'portfolioTracker.market.v1', WL_KEY = 'portfolioTracker.watch.v1';
-const INST_RANGES = [['1D',I18n.p("ui-0373","יום")],['1W',I18n.p("ui-0374","שבוע")],['1M',I18n.p("ui-0375","חודש")],['MTD','MTD'],['YTD','YTD'],['1Y',I18n.p("ui-0376","שנה")],['5Y',I18n.p("ui-0377","5 שנים")],['MAX',I18n.p("ui-0378","מקסימום")]];
+const INST_RANGES = [['1D',I18n.p("ui-0373","יום")],['1W',I18n.p("ui-0374","שבוע")],['1M',I18n.p("ui-0375","חודש")],['MTD','MTD'],['3M','3M'],['6M','6M'],['YTD','YTD'],['1Y',I18n.p("ui-0376","שנה")],['5Y',I18n.p("ui-0377","5 שנים")],['MAX',I18n.p("ui-0378","מקסימום")]];
 function loadJ(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
 function cleanMkt(c){ c = c && Array.isArray(c.keys) ? c : {keys:MKT_DEFAULT.slice(), meta:{}}; c.meta = c.meta || {};
   c.keys = c.keys.filter((k,i,a)=>a.indexOf(k)===i && (MKT_BY[k] || (/^sec:/.test(k) && c.meta[k] && c.meta[k].sym))); return c; }
@@ -6823,7 +7028,7 @@ function chgInst(it, a, b){ if(a==null || b==null || !b) return {t:'—', c:0};
   const abs = israelIndexMeta(it.sym) ? (d>=0?'+':'')+d.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}) : it.sec ? fmtSignedRaw(d, it.cur, Math.abs(d)<1 ? 3 : 2) : (d>=0?'+':'') + d.toLocaleString('en-US',{minimumFractionDigits:it.dp, maximumFractionDigits:it.dp});
   const p=d/b*100, pct=p<0&&p>-100&&p.toFixed(2)==='-100.00'?p.toFixed(6)+'%':fmtPct(p); return {t:`${abs} (${pct})`, c:d}; }
 // ---- bars ----
-const instCache = {}, INST_TTL = {'1D':5*60e3, '1W':15*60e3, '1M':3*3600e3, 'MTD':3*3600e3, 'YTD':3*3600e3, '1Y':6*3600e3, '5Y':12*3600e3, 'MAX':24*3600e3};
+const instCache = {}, INST_TTL = {'1D':5*60e3, '1W':15*60e3, '1M':3*3600e3, 'MTD':3*3600e3, '3M':3*3600e3, '6M':3*3600e3, 'YTD':3*3600e3, '1Y':6*3600e3, '5Y':12*3600e3, 'MAX':24*3600e3};
 let barQ = [], barRunning = 0;
 const instPending=new Map();
 function barPromote(key){ const j=barQ.find(x=>x.key===key);if(j){j.priority=1;barQ.sort((a,b)=>b.priority-a.priority);} }
@@ -6831,8 +7036,8 @@ function barSlot(fn,priority=0,key=''){ return new Promise((res,rej)=>{const job
 const nyFmt = new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23'});
 function nyParts(ms){ const o = Object.fromEntries(nyFmt.formatToParts(new Date(ms)).map(p=>[p.type, p.value])); return {d:`${o.year}-${o.month}-${o.day}`, hm:+(o.hour+o.minute)}; }
 // v69: bar interval per range – only what CNBC serves (1M/5M/10M/30M/1H intraday ≈ last 3 months, 1D/1W/1MO) and sensible for the range
-const IV_OPT = {'1D':['1M','5M','10M','30M','1H'], '1W':['5M','10M','30M','1H','1D'], '1M':['30M','1H','1D'], 'MTD':['30M','1H','1D'], 'YTD':['1D','1W'], '1Y':['1D','1W'], '5Y':['1D','1W','1MO'], 'MAX':['1D','1W','1MO']};
-const IV_DEF = {'1D':'5M', '1W':'1H', '1M':'1D', 'MTD':'1D', 'YTD':'1D', '1Y':'1D', '5Y':'1D', 'MAX':'1D'}, IV_LBL = {'1M':'1m','5M':'5m','10M':'10m','30M':'30m','1H':'1h','1D':'1D','1W':'1W','1MO':'1M'}, IV_KEY = 'portfolioTracker.chartIv.v1';
+const IV_OPT = {'1D':['1M','5M','10M','30M','1H'], '1W':['5M','10M','30M','1H','1D'], '1M':['30M','1H','1D'], 'MTD':['30M','1H','1D'], '3M':['1D','1W'], '6M':['1D','1W'], 'YTD':['1D','1W'], '1Y':['1D','1W'], '5Y':['1D','1W','1MO'], 'MAX':['1D','1W','1MO']};
+const IV_DEF = {'1D':'5M', '1W':'1H', '1M':'1D', 'MTD':'1D', '3M':'1D', '6M':'1D', 'YTD':'1D', '1Y':'1D', '5Y':'1D', 'MAX':'1D'}, IV_LBL = {'1M':'1m','5M':'5m','10M':'10m','30M':'30m','1H':'1h','1D':'1D','1W':'1W','1MO':'1M'}, IV_KEY = 'portfolioTracker.chartIv.v1';
 const customRange=r=>/^CUSTOM:\d{4}-\d{2}-\d{2}:\d{4}-\d{2}-\d{2}$/.test(r||'')?{from:r.split(':')[1],to:r.split(':')[2]}:null;
 const ivOf = range=>{ if(customRange(range))return '1D';const m = loadJ(IV_KEY) || {}, v = m[range]; return IV_OPT[range].includes(v) ? v : IV_DEF[range]; };
 // Count sessions reported by the feed, not weekdays: holidays and exchange calendars differ.
@@ -6851,7 +7056,7 @@ const instKey = (it, range, iv)=>it.q+'|'+range+(iv && iv!==IV_DEF[range] ? '|'+
 // kept in instCache[key].full (never in .pts) and used only to seed indicators; the plotted series, return %, high/low and coverage stay on .pts.
 function maxLookbackBars(tools){ let n=0; try{ (MiniEMA.config||[]).forEach(c=>{ if(c.enabled && c.period>0 && c.period>n) n=c.period; }); (MiniSMA.config||[]).forEach(c=>{ if(c.enabled && c.period>0 && c.period>n) n=c.period; }); }catch(e){}
   if(tools){ try{ n=Math.max(n, ChartTools.lookback()); }catch(e){ n=Math.max(n,35); } } return n; }
-function warmupNeeded(iv, tools){ const n=maxLookbackBars(tools); return n ? Math.min(750, 3*n) : 0; }
+function warmupNeeded(iv, tools){ const n=Math.max(maxLookbackBars(tools===true), typeof tools==='number'?tools:0); return n ? Math.min(750, 3*n) : 0; }
 function warmupFrom(startDate, iv, needed){ if(!(needed>0)) return startDate;
   const per={'1M':390,'5M':78,'10M':39,'30M':13,'1H':6.5}[iv]; let days;
   if(iv==='1W') days=needed*7+14; else if(iv==='1MO') days=needed*31+31; else if(per) days=Math.ceil(Math.ceil(needed/per)*1.7+7); else days=Math.ceil(needed*1.7+14);
@@ -6910,7 +7115,7 @@ async function instBarsLoad(it, range, iv, priority=0, need=0){
   const dailyBase = month&&ivIntra(iv) ? (await instBars(it,range,'1D',priority)).findLast(p=>p[0]<monthTime&&p[0]>=priorStart) : null;
   return barSlot(async()=>{
     const q = iq(it), td = today(), day = q && q.date ? q.date : td, ymd = d=>d.replace(/-/g,'')+'000000';
-    const cr=customRange(range); const spec = cr?['1D',cr.from,addDays(cr.to,1)]:range==='1D' ? [iv, day, addDays(day,1)] : range==='1W' ? [iv, addDays(td,-7), addDays(td,1)] : [iv, range==='1M' ? addDays(td,-31) : month ? addDays(month,-10) : range==='YTD' ? (td.slice(0,4)-1)+'-12-24' : range==='1Y' ? addDays(td,-366) : range==='MAX' ? '1900-01-01' : addDays(td,-1827), addDays(td,1)];
+    const cr=customRange(range); const spec = cr?['1D',cr.from,addDays(cr.to,1)]:range==='1D' ? [iv, day, addDays(day,1)] : range==='1W' ? [iv, addDays(td,-7), addDays(td,1)] : [iv, range==='1M' ? addDays(td,-31) : month ? addDays(month,-10) : range==='YTD' ? (td.slice(0,4)-1)+'-12-24' : range==='3M'||range==='6M' ? addDays(td,-RANGE_DAYS[range]) : range==='1Y' ? addDays(td,-366) : range==='MAX' ? '1900-01-01' : addDays(td,-1827), addDays(td,1)];
     if(cr&&it.q==='SQQQ'&&cr.from<'2020-08-17'){spec[1]=cr.from<'2020-08-14'?cr.from:'2020-08-14';spec[2]=cr.to<'2020-08-17'?'2020-08-18':spec[2];}
     const k = isTaseSec(it.q) ? 100 : 1;
     let pts = [], prefix = [];
@@ -8465,36 +8670,52 @@ async function loadAv3m(it){ const sym = it.sym; if(sym in av3m) return; av3m[sy
   { const d = detItem(); if(d && d.sym===sym){ drawDet(); obVolDraw(); } } }
 document.addEventListener('click', e=>{ const b = e.target.closest('[data-det]'); if(!b) return; detOpen = !detOpen; try{ localStorage.setItem(DET_KEY, detOpen?'1':'0'); }catch(_){}
   b.setAttribute('aria-expanded', String(detOpen)); b.querySelector('i').textContent = detOpen ? '▴' : '▾'; $('isDetG').hidden = !detOpen; if(detOpen) drawDet(); });
-function instSheetLive(){ const S = instSheet; if(S && $('isV')){ const a = $('isAsof'), q0 = iq(S.it); if(a){const stamp=tileQuoteStamp(S.it,q0);a.textContent=(israelIndexMeta(S.it.sym)?' · CNBC · '+(!q0?(I18n.language==='en'?'Quote unavailable':'ציטוט לא זמין'):q0.realTime?'':(I18n.language==='en'?'Delayed':'בהשהיה')):'')+(stamp?' · '+stamp:'');} } if(!S || !$('isV')) return; const it = S.it, q = iq(it); updateCompanyCap(it,q); const c = instCache[instKey(it, S.range, S.iv)], pts = c ? withLive(it, S.range, c.pts) : [], base = S.range==='1D' ? (q && q.prev) : instRangeBase(it, S.range, pts);
+function instSheetLive(){ const S = instSheet; if(S && $('isV')){ const a = $('isAsof'), q0 = iq(S.it); if(a){const stamp=tileQuoteStamp(S.it,q0);a.textContent=(israelIndexMeta(S.it.sym)?' · CNBC · '+(!q0?(I18n.language==='en'?'Quote unavailable':'ציטוט לא זמין'):q0.realTime?'':(I18n.language==='en'?'Delayed':'בהשהיה')):'')+(stamp?' · '+stamp:'');} } if(!S || !$('isV')) return; S.avgLine?.applyOptions({axisLabelVisible:!hidden()}); const it = S.it, q = iq(it); updateCompanyCap(it,q); const c = instCache[instKey(it, S.range, S.iv)], pts = c ? withLive(it, S.range, c.pts) : [], base = S.range==='1D' ? (q && q.prev) : instRangeBase(it, S.range, pts);
   const end=customRange(S.range)?(pts.length?pts[pts.length-1][1]:null):(q?q.price:null); const ch = chgInst(it, S.range==='MTD'?mtdLastPrice(pts):end, base), indexLive=israelIndexMeta(it.sym)&&!customRange(S.range), hd=indexLive?chgInst(it,q?.price,q?.prev):ch; $('isV').textContent = fmtInst(it, end); $('isC').innerHTML = hd.t + (indexLive?'<small style="display:block;font-size:.65em">'+(I18n.language==='en'?'Daily change':'שינוי יומי')+'</small>':hd.sub ? `<small class="ybp ${cls(hd.c)}">${hd.sub}</small>` : ''); $('isC').className = 'num '+cls(hd.c)+''; { const _oh = $('obRchg'); if(_oh){ const _sq = it.sec && marketOf(it.sym)==='us' ? obSessQuote(q) : (q && q.price!=null ? {price:q.price, pct:q.prev ? (q.price/q.prev-1)*100 : null, kind:'reg'} : null), _pc = _sq ? _sq.pct : null; _oh.innerHTML = _pc!=null ? `<b class="num ${cls(_pc)}">${fmtPct(_pc)}</b><span class="num" data-ob-kind="${_sq.kind}">${fmtInst(it, _sq.price)}</span>` : ''; } } { const e = it.sec && q && q.ext && S.range==='1D' ? q.ext : null, hl = it.sec && q && q.hlt, xp = $('isXP'), xc = $('isXC'); if(xp && xc){ xp.innerHTML = e ? `<span class="xl num ${cls(e.chg)}">${fmtInst(it, e.price)}</span>` : ''; xc.innerHTML = hl ? `<span class="xl" style="display:inline-block">${haltChip(hl, q.hsym)}</span>` : e ? `<span class="xl num ${cls(e.chg)}"><i class="xbd xbd-${e.kind}">${e.kind}</i>${chgInst(it, e.price, e.price-e.chg).t}</span>` : ''; } }   // v165: extended-hours price right under the price, its change right under the daily change (aligned columns)
   const vals = (S.range==='MTD'?pts.filter(p=>p[0]>=Date.parse(mtdStart())):pts).map(p=>p[1]); $('isStats').innerHTML = [[S.range==='MTD'?(I18n.language==='en'?'Previous month close':'סגירת החודש הקודם'):israelIndexMeta(it.sym)&&S.range!=='1D'?(I18n.language==='en'?'Range starting level':'רמה בתחילת הטווח'):customRange(S.range)?I18n.p("ui-0667","סגירה ראשונה בטווח"):I18n.p("ui-0668","סגירה קודמת"), fmtInst(it, S.range==='MTD'||israelIndexMeta(it.sym)&&S.range!=='1D'?base:customRange(S.range)?(pts.length?pts[0][1]:null):(q && q.prev))], [I18n.p("ui-0669","שינוי בטווח"), ch.t], [I18n.p("ui-0670","גבוה בטווח"), vals.length ? fmtInst(it, Math.max(...vals)) : '—'], [I18n.p("ui-0671","נמוך בטווח"), vals.length ? fmtInst(it, Math.min(...vals)) : '—']].map(([l,v])=>`<div><span>${l}</span><b>${v}</b></div>`).join('');
   instReturnChoiceSync();
   if($('isDetG') && detOpen){ drawDet(); fundLoad(); } loadAv3m(it); obVolDraw();
-  if(!customRange(S.range)&&S.series && S.bar && q && q.price!=null&&(S.range!=='MTD'||mtdLastPrice(c?.pts)!=null&&mtdQuote(q))&&(!israelIndexMeta(it.sym)||ivIntra(S.iv)||new Date(S.bar.time*1000).toISOString().slice(0,10)===q.date)){ const b = S.bar; b.close = q.price; b.high = Math.max(b.high, q.price); b.low = Math.min(b.low, q.price); try{ S.series.update(Object.assign({}, b)); }catch(e){} }
+  if(!customRange(S.range)&&S.series && S.bar && q && q.price!=null && (S.series.data().at(-1)?.time===S.bar.time)&&(S.range!=='MTD'||mtdLastPrice(c?.pts)!=null&&mtdQuote(q))&&(!israelIndexMeta(it.sym)||ivIntra(S.iv)||new Date(S.bar.time*1000).toISOString().slice(0,10)===q.date)){ const b = S.bar; b.close = q.price; b.high = Math.max(b.high, q.price); b.low = Math.min(b.low, q.price); try{ S.series.update(Object.assign({}, b)); }catch(e){} }
   else if(!customRange(S.range)&&S.series && !S.bar && q && q.price!=null && pts.length && (S.range!=='MTD'||mtdQuote(q))){ const t = Math.floor(pts[pts.length-1][0]/1000) + S.off; if(t >= S.lastT){ try{ S.series.update({time:t, value:q.price}); S.lastT = t; }catch(e){} } } }
 function drawIvSeg(){ const S = instSheet, el = $('isIv'); if(!S || !el) return; el.innerHTML = (customRange(S.range)?['1D']:IV_OPT[S.range]).map(v=>`<button data-iv="${v}" class="${v===S.iv?'on':''}">${IV_LBL[v]}</button>`).join(''); MiniEMA.mountControls(el); MiniSMA.mountControls(el); ChartTools.mountExpand(el); }
 async function drawInstChart(){ const S = instSheet; if(!S) return; const it = S.it, el = $('isChart'), seq = ++S.seq;
   $('isRange').querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.v===S.range));
   const cnd = !it.y && (S.style || 'candle')==='candle'; if($('isStyle')) $('isStyle').querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.v===(cnd?'candle':'line')));
-  if(posChart){ posChart.remove(); posChart = null; } S.series = null; S.bar = null; el.querySelectorAll('.tv-lightweight-charts, table').forEach(x=>x.remove());
+  if(posChart){ posChart.remove(); posChart = null; } S.series = null; S.bar = null;S.avgLine=null; el.querySelectorAll('.tv-lightweight-charts, table').forEach(x=>x.remove());
   historyCoverage(el,$('isCoverage'),'',[]); const msg = $('isMsg'); msg.style.display = 'flex'; msg.textContent = I18n.p("ui-0672","טוען גרף…");
   if(!iqLive(it)) await instQuotes([it]);
   const range=S.range, iv=range==='MTD'?await instChartInterval(it,range,{warm:true}):ivOf(range); if(seq!==S.seq || instSheet!==S)return;
-  S.iv = iv; drawIvSeg(); const pts = withLive(it, range, await instBars(it, range, iv, 0, {warm:true})); if(seq!==S.seq || instSheet!==S) return;
+  S.iv=iv; drawIvSeg();
+  const prefs=S.chartPrefs, raw=await instBars(it,range,iv,0,{warm:true,tools:ChartTools.prefLookback(prefs)}),pts=withLive(it,range,raw);
+  const extended=await ChartTools.extendedRows(it,range,raw,prefs);if(seq!==S.seq||instSheet!==S)return;
   historyCoverage(el,$('isCoverage'),S.range,instCache[instKey(it,S.range,S.iv)]?.pts||[],it); instSheetLive(); if(pts.length < 2 || !lwOk()){ msg.textContent = I18n.p("ui-0673","אין נתונים לטווח הזה"); return; } msg.style.display = 'none';
   const intr = ivIntra(S.iv), off = -new Date().getTimezoneOffset()*60;   // show Israel wall-clock times on the axis
-  posChart = makeChart(el, false); setMiniPrefix(el, prefixCloses(it,S.range,S.iv)); posChart.applyOptions({timeScale:{timeVisible:intr, secondsVisible:false}, localization:{locale:I18n.locale, priceFormatter:v=>it.y ? v.toFixed(3)+'%' : Math.abs(v)>=10000 ? v.toLocaleString('en-US',{maximumFractionDigits:0}) : v.toFixed(Math.abs(v)<10 ? 3 : 2)}});
+  posChart = makeChart(el, false, false, prefs); setMiniPrefix(el, prefixCloses(it,S.range,S.iv)); posChart.applyOptions({timeScale:{timeVisible:intr, secondsVisible:false}, localization:{locale:I18n.locale, priceFormatter:v=>it.y ? v.toFixed(3)+'%' : Math.abs(v)>=10000 ? v.toLocaleString('en-US',{maximumFractionDigits:0}) : v.toFixed(Math.abs(v)<10 ? 3 : 2)}});
   const up = pts[pts.length-1][1] >= (S.range==='1D' ? ((iq(it)||{}).prev || pts[0][1]) : pts[0][1]), T = chartTheme(), col = up ? T.up : T.down;
-  const seen = new Set(), raw = cnd ? instCache[instKey(it, S.range, S.iv)].pts : pts; let s, data;
-  if(cnd){ s = posChart.addCandlestickSeries(candleOpts()); data = raw.map(p=>({time:Math.floor(p[0]/1000) + (intr ? off : 0), open:p[2]!=null?p[2]:p[1], high:p[3]!=null?p[3]:p[1], low:p[4]!=null?p[4]:p[1], close:p[1]})).filter(d=>!seen.has(d.time) && seen.add(d.time));
-    const lb = data[data.length-1], q0 = iq(it); S.bar = Object.assign({}, lb); if(!customRange(S.range)&&q0 && q0.price!=null&&(S.range!=='MTD'||mtdLastPrice(raw)!=null&&mtdQuote(q0))&&(!israelIndexMeta(it.sym)||intr||new Date(lb.time*1000).toISOString().slice(0,10)===q0.date)){ S.bar.close = q0.price; S.bar.high = Math.max(lb.high, q0.price); S.bar.low = Math.min(lb.low, q0.price); data[data.length-1] = Object.assign({}, S.bar); } }
-  else { s = posChart.addAreaSeries({lineColor:col, topColor:up ? 'rgba(16,185,129,.22)' : 'rgba(239,68,68,.22)', bottomColor:'rgba(0,0,0,0)', lineWidth:2, priceLineVisible:false});
-    data = pts.map(p=>({time:Math.floor(p[0]/1000) + (intr ? off : 0), value:p[1]})).filter(d=>!seen.has(d.time) && seen.add(d.time)); }
-  s.setData(data); ChartTools.tradeMarkers(s,it.sym,S.iv);ChartTools.context(el,it,S.range,S.iv,cnd?'candle':'line');ChartTools.volume(el,ChartTools.barRows(instCache[instKey(it,S.range,S.iv)]?.pts||[],'intraday',intr?off:0),'CNBC'); S.series = s; S.off = intr ? off : 0; S.lastT = data[data.length-1].time;
-  const q = iq(it); if(S.range==='1D' && q && q.prev) s.createPriceLine({price:q.prev, color:'#94a3b8', lineWidth:1, lineStyle:2, axisLabelVisible:false, title:I18n.p("ux-0579","סגירה")});
-  { const P = computeAll().positions.find(x=>x.sym===it.sym); if(P && Math.abs(P.qty)>1e-9 && P.avg) s.createPriceLine({price:convertCur(P.avg, P.cur, it.cur||P.cur), color:'#f59e0b', lineWidth:1, lineStyle:2, axisLabelVisible:!hidden(), title:P.qty<0?I18n.p("ux-0611","מחיר שורט"):I18n.p("ux-0612","עלות")}); }
-  posChart.timeScale().fitContent(); }
-function openInstSheet(it, range){ openSheet(instSheetHtml(it)); instSheet = {it, range:israelIndexMeta(it.sym)?(range||'1M'):'YTD', style:'candle', seq:0}; if(it.sec&&!israelIndexMeta(it.sym)&&it.type!=='crypto') loadAbout(it.sym); if(it.sec&&!israelIndexMeta(it.sym)) obMount(it.sym);   // Instrument sheets open on YTD except Israeli indices, which retain the verified month of daily history. v175: the order-book mount had been swallowed by this comment since v172
+  const offset=intr?off:0;
+  const s=cnd?posChart.addCandlestickSeries(candleOpts()):posChart.addAreaSeries({lineColor:col,topColor:up?'rgba(16,185,129,.22)':'rgba(239,68,68,.22)',bottomColor:'rgba(0,0,0,0)',lineWidth:2,priceLineVisible:false});
+  const data=ChartTools.plotRows(ChartTools.mergeSessions(cnd?raw:pts,extended),cnd,offset);
+  const q=iq(it), lb=data.findLast(d=>!d.phase);
+  if(cnd&&lb){
+   S.bar={...lb}; if(!customRange(range)&&q?.price!=null&&(range!=='MTD'||mtdLastPrice(raw)!=null&&mtdQuote(q))&&(!israelIndexMeta(it.sym)||intr||new Date(lb.time*1000).toISOString().slice(0,10)===q.date)){
+    S.bar.close=q.price;S.bar.high=Math.max(lb.high,q.price);S.bar.low=Math.min(lb.low,q.price);data[data.indexOf(lb)]={...S.bar};
+   }
+  }
+  s.setData(data); S.series=s; S.off=offset; S.lastT=data.at(-1).time;
+  if(!prefs||prefs.trades&&ChartTools.hasPosition(it.sym))ChartTools.tradeMarkers(s,it.sym,iv);
+  if((!prefs||prefs.previous)&&range==='1D'&&q?.prev)ChartTools.previousLine(s,q.prev);
+  const P=computeAll().positions.find(x=>x.sym===it.sym);
+  if((!prefs||prefs.cost)&&P&&Math.abs(P.qty)>1e-9&&P.avg)S.avgLine=s.createPriceLine({price:convertCur(P.avg,P.cur,it.cur||P.cur),color:'#f59e0b',lineWidth:1,lineStyle:2,axisLabelVisible:!hidden(),title:P.qty<0?I18n.p("ux-0611","מחיר שורט"):I18n.p("ux-0612","עלות")});
+  const rows=ChartTools.barRows(ChartTools.mergeSessions(raw,extended),'intraday',offset);
+  ChartTools.context(el,it,range,iv,cnd?'candle':'line',prefs);ChartTools.volume(el,rows,'CNBC');ChartTools.sessionsLegend(el,data);
+  ChartTools.inlineStudies(el,rows,ChartTools.warmRows(it,range,iv,offset),prefs,S.studyOff??=new Set());
+  posChart.timeScale().fitContent();
+}
+function openInstSheet(it, range){
+  const chartPrefs=ChartTools.scopedPrefs('small',it);openSheet(instSheetHtml(it));
+  instSheet={it,range:israelIndexMeta(it.sym)?(range||'1M'):chartPrefs?.range??'YTD',style:chartPrefs?.style??'candle',chartPrefs,seq:0};
+  if(it.sec&&!israelIndexMeta(it.sym)&&it.type!=='crypto')loadAbout(it.sym);
+  if(it.sec&&!israelIndexMeta(it.sym))obMount(it.sym);
   // v84: buy / sell straight from any instrument screen (search, watchlist, market, news, reports) – pre-filled symbol, currency and live price
   $('sheetBody').querySelectorAll('[data-istx]').forEach(b=>b.onclick = ()=>{ const q = iq(it), bookingCur=isEuSec(it.sym)?'USD':it.cur, pr = q && q.price!=null ? convertCur(q.price,q.cur,bookingCur) : null, ty = b.dataset.istx, h = computeAll().positions.find(p=>p.sym===it.sym);
     openTxForm(ty, {symbol:it.sym, currency:bookingCur, assetType:it.type, date:today(), ...(ty==='sell' && h && h.qty>0 ? {qty:h.qty} : {}), ...(pr!=null ? {price: pr<10 ? Math.round(pr*10000)/10000 : Math.round(pr*100)/100} : {})}, null, null); });
@@ -8976,11 +9197,13 @@ function posReturnChoiceSync(){const root=$('isReturnChoice');if(!root||!$('posR
 function openHeldSheet(sym){ const back = heldSheetBack; heldSheetBack = null;
   if(back && String(back.sym).toUpperCase()===String(sym).toUpperCase()){ const a0 = assetOf(sym)||{}; openInstSheet(secInst({sym, type:a0.type||'stock', currency:a0.currency}), back.range); return; }
   openPosition(sym); }
-function openPosition(sym){ heldSheetBack = null; posReturnMode='price';ui.posRange='YTD'; ui.posStyle='candle';
+function openPosition(sym){ heldSheetBack = null; posReturnMode='price';
   const S = computeAll(), p = S.positions.find(x=>x.sym===sym) || S.closed.find(x=>x.sym===sym); if(!p) return;
   const cur = p.cur, short = p.qty<0, open = Math.abs(p.qty)>1e-9, q = state.quotes[sym]||{};
+  const prefs=ChartTools.scopedPrefs('small',secInst({sym,type:p.asset.type||'stock',currency:cur}));
+  ui.posRange=prefs?.range??'YTD';ui.posStyle=prefs?.style??'candle';
   openSheet(`<h3><span>${logoHtml(sym, true)}<span class="ltr">${esc(sym)}</span>${short?I18n.p("ui-0933","<span class=\"tag short\">שורט</span>"):''}${I18n.p("ui-0941","</span><button class=\"x\" data-close aria-label=\"סגירה\">✕</button></h3>\n    <div class=\"muted\" style=\"margin:-8px 0 10px;font-size:.85rem\">")}<div style="position:relative">${esc(p.asset.name||'')}${companyCapHtml(secInst({sym,type:p.asset.type||'stock',currency:cur}),mq[sym]||q)}</div></div>
-    <div class="ctrls"><div class="seg sm" id="posRange">${['1D','1M','MTD','3M','YTD','1Y','5Y'].map(r=>`<button data-v="${r}" class="${r===ui.posRange?'on':''}">${{'1D':I18n.p("ux-0605","יום"),'1M':I18n.p("ux-0606","חודש"),'MTD':'MTD','3M':I18n.p("ux-0607","3 ח׳"),'YTD':'YTD','1Y':I18n.p("ux-0608","שנה"),'5Y':I18n.p("ux-0609","5 שנים")}[r]}</button>`).join('')}</div>
+    <div class="ctrls"><div class="seg sm" id="posRange">${['1D','1W','1M','MTD','3M','6M','YTD','1Y','5Y','MAX'].map(r=>`<button data-v="${r}" class="${r===ui.posRange?'on':''}">${{'1D':I18n.p("ux-0605","יום"),'1M':I18n.p("ux-0606","חודש"),'MTD':'MTD','3M':I18n.p("ux-0607","3 ח׳"),'YTD':'YTD','1Y':I18n.p("ux-0608","שנה"),'5Y':I18n.p("ux-0609","5 שנים")}[r]||r}</button>`).join('')}</div>
       <div class="seg sm" id="posStyle" style="flex:0 0 auto"><button data-v="line" class="${ui.posStyle==='line'?'on':''}${I18n.p("ui-0942","\">קו</button><button data-v=\"candle\" class=\"")}${ui.posStyle==='candle'?'on':''}${I18n.p("ui-0943","\">נרות</button></div></div>\n    <div class=\"chart\" id=\"posChartEl\" style=\"height:260px\"><div class=\"chart-msg\" id=\"posMsg\">טוען גרף…</div></div>\n    <div class=\"rchg\" id=\"posRchg\"></div>")}${obHtml(sym)}
     <div class="kv" style="margin-top:10px" id="posKv">${posKvHtml(p)}</div>
     <div class="note" id="posInfo">${posInfoHtml(p)}</div>
@@ -9078,7 +9301,8 @@ function updatePosLive(){
   const L = posLive; if(!posChart || !L) return;
   const pr = priceOf(L.sym); if(pr.price==null || pr.manual || L.mtd&&!mtdQuote(state.quotes[L.sym])) return;
   const price = convertCur(pr.price, assetOf(L.sym).currency, L.hcur), m = marketOf(L.sym), d = marketDate(m);if(m==='global')return;
-  if(L.intra){ renderPosRchg(price); const b = L.bar; b.close = price; b.high = Math.max(b.high, price); b.low = Math.min(b.low, price); try{ L.series.update(L.candle ? Object.assign({}, b) : {time:b.time, value:price}); }catch(e){} return; }   // v172: 1D – only the last bar follows the live price
+  if(L.intra){
+    if(L.series.data().at(-1)?.phase)return; renderPosRchg(price); const b = L.bar; b.close = price; b.high = Math.max(b.high, price); b.low = Math.min(b.low, price); try{ L.series.update(L.candle ? Object.assign({}, b) : {time:b.time, value:price}); }catch(e){} return; }   // v172: 1D – only the last bar follows the live price
   renderPosRchg(price);
   let b = L.bar;
   if(b.time !== d){ if(marketState(m).state!=='open' || d < b.time) return; b = {time:d, open:price, high:price, low:price, close:price}; }   // first tick of a new session
@@ -9100,25 +9324,28 @@ async function drawPosIntraday(sym, seq, month=null){   // The 1D and early-mont
   { const _rc=$('posRchg'); if(_rc) _rc.innerHTML=''; const _rh=$('obRchg'); if(_rh) _rh.innerHTML=''; }
   if(!iqLive(it)) await instQuotes([it]);
   const range=month?'MTD':'1D', iv=month?'1H':ivOf('1D');
-  const fetched=await instBars(it,range,iv,0,{warm:true}); if(seq!==posSeq || el!==$('posChartEl')) return true;
+  const prefs=ChartTools.scopedPrefs('small',it),fetched=await instBars(it,range,iv,0,{warm:true,tools:ChartTools.prefLookback(prefs)});
+  const ext=await ChartTools.extendedRows(it,range,fetched,prefs);if(seq!==posSeq||el!==$('posChartEl'))return true;
   const raw=month?fetched.filter(p=>p[0]>=Date.parse(month.from)):fetched;
   if(month&&raw.length<2)return false;   // short or unavailable hourly feed: retain the existing daily history chart
   if(!raw.length){ posNoteX = I18n.p("ui-1001"," · אין נתוני תוך־יום לנייר זה – מוצג YTD"); ui.posRange = 'YTD'; $('posRange').querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.v===ui.posRange)); return drawPosChart(sym); }
   if(posChart){ posChart.remove(); posChart = null; }
   msg.style.display = 'none';
-  const cnd = ui.posStyle==='candle', off = -new Date().getTimezoneOffset()*60, q = iq(it), T = chartTheme(), seen = new Set(), tt = p=>Math.floor(p[0]/1000) + off;
-  posChart = makeChart(el, false); setMiniPrefix(el, prefixCloses(it,range,iv).concat(month&&mtdBasePrice(fetched)!=null?[mtdBasePrice(fetched)]:[])); posChart.applyOptions({timeScale:{timeVisible:true, secondsVisible:false}, localization:{locale:I18n.locale, priceFormatter:v=>Math.abs(v)>=10000 ? v.toLocaleString('en-US',{maximumFractionDigits:0}) : v.toFixed(Math.abs(v)<10 ? 3 : 2)}});
-  let s, data; const base=month?month.base?.[4]:q?.prev, up=raw[raw.length-1][1]>=(base||raw[0][1]);
-  if(cnd){ s = posChart.addCandlestickSeries(candleOpts()); data = raw.map(p=>({time:tt(p), open:p[2]??p[1], high:p[3]??p[1], low:p[4]??p[1], close:p[1]})).filter(d=>!seen.has(d.time) && seen.add(d.time)); }
-  else { s = posChart.addAreaSeries({lineColor:up ? T.up : T.down, topColor:up ? 'rgba(16,185,129,.22)' : 'rgba(239,68,68,.22)', bottomColor:'rgba(0,0,0,0)', lineWidth:2, priceLineVisible:false}); data = raw.map(p=>({time:tt(p), value:p[1]})).filter(d=>!seen.has(d.time) && seen.add(d.time)); }
-  s.setData(data);
-  ChartTools.context(el, it, range, iv, cnd?'candle':'line'); ChartTools.volume(el, ChartTools.barRows(raw, 'intraday', off), 'CNBC');
-  if(base) s.createPriceLine({price:base, color:'#94a3b8', lineWidth:1, lineStyle:2, axisLabelVisible:false, title:I18n.p("ux-0610","סגירה")});
-  const P = computeLedger().pos[sym];
-  let avgLine = null;
-  if(P && Math.abs(P.qty)>1e-9 && P.avg){ avgLine = s.createPriceLine({price:convertCur(P.avg, P.cur, cur), color:'#f59e0b', lineWidth:1, lineStyle:2, axisLabelVisible:!hidden(), title:P.qty<0?I18n.p("ux-0611","מחיר שורט"):I18n.p("ux-0612","עלות")}); }
-  const mks = ChartTools.tradeMarkers(s, sym, iv), lb = data[data.length-1];
-  posLive = {sym, series:s, candle:cnd, intra:true, hcur:cur, bar:Object.assign({}, lb), base, baseDate:month?.base?.[0]||null, ytd:false, mtd:!!month, day:!month, avgLine, avgVis:!hidden()};
+  const cnd=ui.posStyle==='candle',off=-new Date().getTimezoneOffset()*60,q=iq(it),T=chartTheme();
+  posChart=makeChart(el,false,false,prefs);setMiniPrefix(el,prefixCloses(it,range,iv).concat(month&&mtdBasePrice(fetched)!=null?[mtdBasePrice(fetched)]:[]));
+  posChart.applyOptions({timeScale:{timeVisible:true,secondsVisible:false},localization:{locale:I18n.locale,priceFormatter:v=>Math.abs(v)>=10000?v.toLocaleString('en-US',{maximumFractionDigits:0}):v.toFixed(Math.abs(v)<10?3:2)}});
+  const base=month?month.base?.[4]:q?.prev,up=raw.at(-1)[1]>=(base||raw[0][1]);
+  const s=cnd?posChart.addCandlestickSeries(candleOpts()):posChart.addAreaSeries({lineColor:up?T.up:T.down,topColor:up?'rgba(16,185,129,.22)':'rgba(239,68,68,.22)',bottomColor:'rgba(0,0,0,0)',lineWidth:2,priceLineVisible:false});
+  const combined=ChartTools.mergeSessions(raw,ext),data=ChartTools.plotRows(combined,cnd,off),rows=ChartTools.barRows(combined,'intraday',off);
+  s.setData(data);ChartTools.context(el,it,range,iv,cnd?'candle':'line',prefs);
+  ChartTools.volume(el,rows,'CNBC');ChartTools.sessionsLegend(el,data);
+  ChartTools.inlineStudies(el,rows,ChartTools.warmRows(it,range,iv,off),prefs,el.__chartStudyOff??=new Set());
+  if(base&&(month||!prefs||prefs.previous))ChartTools.previousLine(s,base);
+  const P=computeLedger().pos[sym];let avgLine=null;
+  if((!prefs||prefs.cost)&&P&&Math.abs(P.qty)>1e-9&&P.avg)avgLine=s.createPriceLine({price:convertCur(P.avg,P.cur,cur),color:'#f59e0b',lineWidth:1,lineStyle:2,axisLabelVisible:!hidden(),title:P.qty<0?I18n.p("ux-0611","מחיר שורט"):I18n.p("ux-0612","עלות")});
+  if(!prefs||prefs.trades&&ChartTools.hasPosition(sym))ChartTools.tradeMarkers(s,sym,iv);
+  const lb=data.findLast(d=>!d.phase);
+  posLive={sym,series:s,candle:cnd,intra:true,hcur:cur,bar:{...lb},base,baseDate:month?.base?.[0]||null,ytd:false,mtd:!!month,day:!month,avgLine,avgVis:!hidden()};
   renderPosRchg((!month||mtdQuote(q))&&q?.price!=null ? q.price : raw.at(-1)[1]); updatePosLive();
   posChart.timeScale().fitContent();
   if(month)posNoteX='';
@@ -9133,8 +9360,9 @@ async function drawPosChart(sym){
   if(ui.posRange==='1D') return drawPosIntraday(sym, seq);
   const ytd = ui.posRange==='YTD', mtd = ui.posRange==='MTD', from = chartRangeStart(ui.posRange);
   if(mtd && $('posRchg')) $('posRchg').textContent='';
-  const needW = warmupNeeded('1D'), padFrom = addDays(from, -10), wFrom = needW ? warmupFrom(from, '1D', needW) : padFrom;   // ST-EMA-WARMUP: never later than today's 10-day pad
-  const h = await getHistory(sym, wFrom < padFrom ? wFrom : padFrom);
+  const it=secInst({sym,type:assetOf(sym)?.type||'stock',currency:assetOf(sym)?.currency}),prefs=ChartTools.scopedPrefs('small',it);
+  const needW = warmupNeeded('1D',ChartTools.prefLookback(prefs)), padFrom = addDays(from, -10), wFrom = needW ? warmupFrom(from, '1D', needW) : padFrom;   // ST-EMA-WARMUP: never later than today's 10-day pad
+  const h = await getHistory(sym, ui.posRange==='MAX'?'1900-01-01':wFrom < padFrom ? wFrom : padFrom);
   if(el!==$('posChartEl') || seq!==posSeq) return;
   if(posChart){ posChart.remove(); posChart=null; }
   const hAdj = h ? splitAdjBars(sym, h.bars) : [], bars = h ? hAdj.filter(b=>b[0]>=from) : [];
@@ -9146,16 +9374,18 @@ async function drawPosChart(sym){
   }
   if(!bars.length){ msg.textContent=I18n.p("ui-1004","אין היסטוריית מחירים זמינה לנייר זה"); return; }
   msg.style.display='none';
-  posChart = makeChart(el, false);
+  posChart = makeChart(el, false, false, prefs);
   { const pre = hAdj.filter(b=>b[0] < from).map(b=>b[4]); setMiniPrefix(el, needW ? pre.slice(-needW) : pre); }
   let s;
   if(ui.posStyle==='candle' && h.ohlc){ s = posChart.addCandlestickSeries({upColor:chartTheme().up, downColor:chartTheme().down, borderVisible:false, wickUpColor:chartTheme().up, wickDownColor:chartTheme().down}); s.setData(bars.map(b=>({time:b[0], open:b[1], high:b[2], low:b[3], close:b[4]}))); }
   else { s = posChart.addAreaSeries({lineColor:chartTheme().line, topColor:'rgba(37,99,235,.25)', bottomColor:'rgba(37,99,235,.02)', lineWidth:2}); s.setData(bars.map(b=>({time:b[0], value:b[4]}))); }
-  ChartTools.context(el,secInst({sym,type:assetOf(sym)?.type||'stock',currency:h.cur}),ui.posRange,'1D',ui.posStyle);ChartTools.volume(el,ChartTools.barRows(bars,'daily'),h.source||'');
+  ChartTools.context(el,secInst({sym,type:it.type,currency:h.cur}),ui.posRange,'1D',ui.posStyle,prefs);
+  const rows=ChartTools.barRows(bars,'daily');ChartTools.volume(el,rows,h.source||'');
+  ChartTools.inlineStudies(el,rows,ChartTools.barRows(hAdj.filter(b=>b[0]<from).slice(-Math.max(1,needW)),'daily'),prefs,el.__chartStudyOff??=new Set());
   const P = computeLedger().pos[sym];
   let avgLine = null;
-  if(P && Math.abs(P.qty)>1e-9 && P.avg){ avgLine = s.createPriceLine({price:convertCur(P.avg, P.cur, h.cur), color:'#94a3b8', lineWidth:1, lineStyle:2, axisLabelVisible:!hidden(), title:P.qty<0?I18n.p("ux-0613","מחיר שורט"):I18n.p("ux-0614","עלות")}); }
-  const mks=ChartTools.tradeMarkers(s,sym,'1D');
+  if((!prefs||prefs.cost)&&P && Math.abs(P.qty)>1e-9 && P.avg){ avgLine = s.createPriceLine({price:convertCur(P.avg, P.cur, h.cur), color:'#94a3b8', lineWidth:1, lineStyle:2, axisLabelVisible:!hidden(), title:P.qty<0?I18n.p("ux-0613","מחיר שורט"):I18n.p("ux-0614","עלות")}); }
+  if(!prefs||prefs.trades&&ChartTools.hasPosition(sym))ChartTools.tradeMarkers(s,sym,'1D');
   const lb = bars[bars.length-1]; posLive = {sym, series:s, candle: ui.posStyle==='candle' && h.ohlc, hcur:h.cur, bar:{time:lb[0], open:lb[1], high:lb[2], low:lb[3], close:lb[4]}, base:baseBar?.[4], baseDate:baseBar?.[0], ytd, mtd, avgLine, avgVis:!hidden()};
   renderPosRchg(lb[4]); updatePosLive();   // live quote right away
   posChart.timeScale().fitContent();
@@ -9207,6 +9437,14 @@ ${I18n.p("ui-1033","\n    <div class=\"set-sec al-row\" id=\"alRow\" role=\"butt
   }));
   $('settingsCard').querySelectorAll('[data-app-language]').forEach(b=>b.onclick=()=>{if(!I18n.select(b.dataset.appLanguage))return;renderAll();renderSettings();renderEye();renderLiveStatus();try{alBadge();alSync();alPushSoon();}catch(_){}});
   const navSec=document.createElement('button');navSec.type='button';navSec.className='set-sec al-row nav-order-row';navSec.id='navOrderOpen';navSec.innerHTML=`<div><h4>↔ ${I18n.language==='en'?'Bottom bar &amp; More order':'סדר הסרגל ותפריט עוד'}</h4><div class="al-sub">${I18n.language==='en'?'Choose button positions':'בחירת המיקום של הכפתורים'}</div></div><span class="al-chev">‹</span>`;$('languageSection').after(navSec);navSec.onclick=navOrderOpen;
+  const chartsSec=navSec.cloneNode(false); chartsSec.id='chartsSettingsOpen';
+  chartsSec.innerHTML='<div><h4></h4><div class="al-sub"></div></div><span class="al-chev">‹</span>';
+  chartsSec.querySelector('h4').textContent='📈 '+ChartPrefs.tr('title');
+  chartsSec.querySelector('.al-sub').textContent=ChartPrefs.tr('sub');
+  navSec.after(chartsSec); chartsSec.onclick=()=>{
+    ChartPrefs.render($('settingsCard'),{legacy:ChartTools.legacyPrefs,toast,back:closeChartsSettings});
+    window.scrollTo(0,0); backLayerSync(); $('chartsSettingsPage').querySelector('button').focus({preventScroll:true});
+  };
 
   renderFeeInfer();
   // v187: the theme (header ☀️/🌙) and live-refresh (saved refreshSec kept as is) pickers left this screen; 🔔 alerts took their place
@@ -10680,7 +10918,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape' && moreClose(true)){
 let prevTab = 'portfolio';
 const TAB_KEY = 'portfolioTracker.tab';   // v57: current tab per session – a reload / pull-to-refresh comes back to it; a new app launch opens on תיק
 function openSettings(){ if(ui.tab==='settings') return; prevTab = ui.tab; try{ sessionStorage.setItem(TAB_KEY+'.prev', prevTab); }catch(e){} setTab('settings'); }
-function closeSettings(){if(navOrderDraft){navOrderClose();return;} const e = NAV[NAV.length-1]; if(e && e.t==='tab'){ navBack(); return; } if(ui.tab==='settings') setTab(prevTab||'portfolio'); }
+function closeChartsSettings(){ if(!$('chartsSettingsPage'))return; $('chartIndicatorPicker')?.close(); renderSettings(); backLayerSync(); $('chartsSettingsOpen')?.focus(); }
+function closeSettings(){if($('chartsSettingsPage')){closeChartsSettings();return;}if(navOrderDraft){navOrderClose();return;} const e = NAV[NAV.length-1]; if(e && e.t==='tab'){ navBack(); return; } if(ui.tab==='settings') setTab(prevTab||'portfolio'); }
 function setTab(tab,{pushHistory=true,reportScroll=null}={}){if(tab==='tx')tab='ov';   // legacy transactions id remains an alias for Overlap
   moreClose();
   if(navOrderDraft&&tab!=='settings'){navDragStop();navOrderDraft=null;navVisibleDraft=null;moreOrderDraft=null;navDrop('navOrder')} try{ repPopClose(); }catch(_){}
@@ -12084,7 +12323,7 @@ $('posList').addEventListener('click', e=>{ if(e.target.closest('.ct-expand')) r
   const cm = e.target.closest('.pcard.pc,.pcard.full-inline');
   if(cm){ const sym = cm.dataset.sym;
     if(e.target.closest('[data-ctoggle]')){ const o = !cm.classList.contains('open'); cm.classList.toggle('open', o); cm.querySelector('[data-ctoggle]').setAttribute('aria-expanded', o); if(o){resetRowChart(sym,cm.querySelector('.pc-chart'));ui.expanded.add(sym)} else ui.expanded.delete(sym); rowChartsSync(); return; }
-    const rb = e.target.closest('.pc-ch button'); if(rb){ const box = rb.closest('.pc-ch'), g = rb.parentElement.dataset;
+    const rb = e.target.closest('.pc-ch [data-rcr] button,.pc-ch [data-rci] button,.pc-ch [data-rcs] button'); if(rb){ const box = rb.closest('.pc-ch'), g = rb.parentElement.dataset;
       if('rcr' in g) rowRange[sym] = rb.dataset.v; else if('rci' in g) ivSet(rowRange[sym] || 'YTD', rb.dataset.v); else if('rcs' in g) rowStyle[sym] = rb.dataset.v; drawRowChart(box); return; }
     const a = e.target.closest('[data-cact]'); if(!a) return;
     if(a.dataset.cact==='open'){ const a0=assetOf(sym)||{}; return openInstSheet(secInst({sym, type:a0.type||'stock', currency:a0.currency}), '1D'); }
@@ -12102,7 +12341,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 471;
+const APP_VER = 472;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{
@@ -12144,7 +12383,7 @@ function updateNoteLines(releases,seen){
   return lines;
 }
 // PWA: manifest + service worker only when served over http(s); as a plain file:// page everything else still works
-window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); deferredInstall = e; if(ui.tab==='settings') renderSettings(); });
+window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); deferredInstall = e; if(ui.tab==='settings'&&!$('chartsSettingsPage')&&!navOrderDraft) renderSettings(); });
 if(/^https?:$/.test(location.protocol)){
   const l = document.createElement('link'); l.rel='manifest'; l.href='manifest.json'; document.head.appendChild(l);
   window.addEventListener('load', ()=>{
@@ -12512,6 +12751,7 @@ for(const event of ['focusin','input','change','click'])document.addEventListene
 },true);
 function backLayerSync(){const found=new Map(),add=(key,el,close)=>{if(backLayerVisible(el))found.set(key,{el,close})};
  add('footnote-reader',$('fnReader'),()=>fnCloseReader());
+ add('charts-settings',$('chartsSettingsPage'),closeChartsSettings);
  // Register parent edit surfaces before their nested menus/autocomplete.
  if(idxEditing)add('index-edit',$('idxEditBar'),()=>{idxEditing=false;$('idxAc').classList.remove('open');$('idxSearch').blur();renderIdx()});
  if(mktEditing)add('market-edit',$('mktEditBar'),()=>{mktEditing=false;drawMarket()});
