@@ -486,6 +486,9 @@ def extract_kpis(tpl, text, x):
         actual_text = current_text if len(qsec) == 1 else re.split(
             r'^(?:First|Second|Third|Fourth) Quarter[^\n]*(?:Guidance|Outlook)\s*$|^Conference Call\s*$',
             qsec[1], maxsplit=1, flags=re.I | re.M)[0]
+        # Some exhibits use two-cell layout tables for headings and bullets.
+        # Rejoin only a bullet marker and its single prose cell; keep actual data tables excluded.
+        actual_text = re.sub(r'^[•·◦▪●⁃] \| ([^|\n]+)$', r'• \1', actual_text, flags=re.M)
         actuals = [s for s in sentences(actual_text) if not re.search(
             r'\b(?:expect\w*|estimat\w*|guidance|forecast\w*|project\w*|target\w*|would|will|prior[- ]year|year ago)\b', s, re.I)]
         candidates = list(_semis_table_facts(current_text)) + actuals

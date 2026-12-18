@@ -113,6 +113,29 @@ class Extraction(unittest.TestCase):
                 'First Quarter Fiscal 2027 Guidance\nCapital expenditures were $80 million.')
         self.assertEqual(rows(X.extract('semis', text, '8-K'), 'kpis')['capex']['v'], '$127.2M')
 
+    def test_semis_reads_two_cell_bullet_layout_but_not_data_tables(self):
+        marvell = X.html_to_text("""<table>
+          <tr><td>·</td><td>Q3 gross margin: 52.8% GAAP gross margin; 58.4% non-GAAP gross margin.</td></tr>
+          <tr><td>·</td><td>GAAP gross margin is expected to be 55.3%.</td></tr>
+          <tr><td>GAAP gross margin</td><td>52.7%</td><td>50.8%</td></tr>
+        </table>""")
+        self.assertIn('· | Q3 gross margin:', marvell)
+        got = rows(X.valid_item(X.extract('semis', marvell, '8-K EX-99.1')), 'kpis')
+        self.assertEqual({k: r['v'] for k, r in got.items()}, {'gaap_gross_margin': '52.8%'})
+
+        photronics = X.html_to_text("""<p>Full Year Fiscal 2026 Results</p>
+          <table><tr><td>•</td><td>Capital expenditures were $257.6 million.</td></tr></table>
+          <p>Fourth Quarter Fiscal 2026 Results</p>
+          <table><tr><td>•</td><td>Capital expenditures were $127.2 million.</td></tr></table>
+          <p>First Quarter Fiscal 2027 Guidance</p>
+          <table><tr><td>•</td><td>Capital expenditures are expected to be $80 million.</td></tr></table>""")
+        self.assertIn('• | Capital expenditures were $127.2 million.', photronics)
+        got = rows(X.valid_item(X.extract('semis', photronics, '8-K EX-99.1')), 'kpis')
+        self.assertEqual({k: r['v'] for k, r in got.items()}, {'capex': '$127.2M'})
+
+        not_prose = '• | GAAP gross margin was 17% | 22%\nGAAP gross margin | 44% | 40%\n• | GAAP gross margin is expected to be 30%.'
+        self.assertEqual(X.extract('semis', not_prose, '8-K'), [])
+
     def test_crwv_exact(self):
         b = blocks_of('cloud_data_center', 'crwv_ex991.html')
         self.assertEqual(sent(b, 'backlog'), {'amount': '$132.5'})
