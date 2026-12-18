@@ -23,10 +23,15 @@ MONTHS = {m: i for i, m in enumerate(
 MON_ABBR = {k[:3]: v for k, v in MONTHS.items()}
 MON_RE = r'(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?'
 DATE_RE = re.compile(MON_RE + r'\s+(\d{1,2})\s*,?\s*((?:19|20)\d{2})?', re.I)
+SLASH_DATE = re.compile(r'(\d{1,2})/(\d{1,2})/((?:19|20)\d{2}|\d{2})')
 YEAR_RE = re.compile(r'(?<![\d,.$])((?:19|20)\d{2})(?![\d,.%])')
 NUM_RE = re.compile(r'(\(\s*)?\$?\s*(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*(\))?|(?<![\w.])([—–\-]+)(?![\w.])')
+_ORDINAL = r'(?:1st|2nd|3rd|4th|first|second|third|fourth)'
+QUARTER_HDR = re.compile(
+    rf"(?:{_ORDINAL}\s+(?:qtr|quarter)\.?|FQ\s*[1-4]\s*[-–’' ]\s*\d{{2,4}})", re.I)
 GROUP_RE = re.compile(
-    r'(three|3)[\s-]+months?|quarters?\s+ended|(?:first|second|third|fourth)\s+quarter|q[1-4]\b|13[\s-]+weeks?|twelve[\s-]+weeks?|12[\s-]+weeks?|sixteen[\s-]+weeks?|16[\s-]+weeks?'
+    rf'{_ORDINAL}\s+(?:qtr\b\.?|quarter\b)|\bqtr\b\.?|'
+    r'(three|3)[\s-]+months?|quarters?\s+ended|q[1-4]\b|13[\s-]+weeks?|twelve[\s-]+weeks?|12[\s-]+weeks?|sixteen[\s-]+weeks?|16[\s-]+weeks?'
     r'|thirteen[\s-]+weeks?|fourteen[\s-]+weeks?|14[\s-]+weeks?|three[\s-]+month[\s-]+periods?'
     r'|(?P<long>(six|nine|twelve|6|9|12)[\s-]+months?|(twenty|thirty|forty|fifty)[\s-]+\w+[\s-]+weeks?|years?\s+ended|fiscal\s+years?|year[\s-]+to[\s-]+date|ytd|(26|39|40|52|53)[\s-]+weeks?|twenty|thirty|fifty|full[\s-]+year)',
     re.I)
@@ -39,7 +44,7 @@ def _header_cell(c):
     return FOOTNOTE_MARK_RE.sub('', c)
 
 
-UNIT_RE = re.compile(r'in\s+(thousands|millions|billions)|\(\s*(thousands|millions|billions)\b(?=\s*[,)])|\(\s*(000)\s*\'?s?\s*\)|000\'?s?\s+omitted|\$\s*(000)\'?s|\(\s*\$\s*(000)\b|(thousands|millions)\s+of\s+(?:u\.?s\.?\s+)?dollars', re.I)
+UNIT_RE = re.compile(r'in\s+(?:\$\s*)?(thousands|millions|billions)|\(\s*(thousands|millions|billions)\b(?=\s*[,)])|\(\s*(000)\s*\'?s?\s*\)|000\'?s?\s+omitted|\$\s*(000)\'?s|\(\s*\$\s*(000)\b|(thousands|millions)\s+of\s+(?:u\.?s\.?\s+)?dollars', re.I)
 SCALE = {'thousands': 1e3, '000': 1e3, 'millions': 1e6, 'billions': 1e9}
 NON_GAAP = re.compile(r'non[\s-]*gaap|reconciliation|adjusted|pro\s*forma|segment', re.I)
 
@@ -159,12 +164,31 @@ def _mkdate(mon, day, year):
 PERIOD_HDR = re.compile(r'^\s*(?:\d{1,2}|[a-z]+)[\s-]+(?:weeks?|months?)\s+ended\b[^\d]*$', re.I)
 
 
+def _slash_dates(cells):
+    # Require at least two complete US-style date cells and no other numeric cells.
+    # Text-only labels such as "Change" are allowed between date columns.
+    matches = [SLASH_DATE.fullmatch(c.strip()) for c in cells if re.search(r'\d', c)]
+    if len(matches) < 2 or not all(matches):
+        return None
+    dates = []
+    try:
+        for m in matches:
+            month, day, year = map(int, m.groups())
+            if len(m.group(3)) == 2:
+                year += 2000 if year < 70 else 1900
+            dates.append(date(year, month, day))
+    except ValueError:
+        return None
+    return dates
+
+
 def _is_header_row(r):
     lab = r[0].strip()
     cells = [c.strip() for c in r if c.strip()]
-    if cells and all(PERIOD_HDR.match(c) for c in cells):         # "13 weeks ended | 39 weeks ended": digits, but a header
+    # Some period labels contain digits that would otherwise look like data.
+    if cells and all(PERIOD_HDR.match(c) or QUARTER_HDR.fullmatch(c) for c in cells):
         return True
-    if YEAR_RE.fullmatch(lab) or DATE_RE.search(' '.join(r)) or re.match(r'^[\d$(),.\s—–-]+$', lab):
+    if _slash_dates(cells) or YEAR_RE.fullmatch(lab) or DATE_RE.search(' '.join(r)) or re.match(r'^[\d$(),.\s—–-]+$', lab):
         return True
     rest = [c for c in r[1:] if not YEAR_RE.fullmatch(c.strip())]
     text = re.sub(r'\(\s*\d\s*\)', ' ', ' '.join(rest))
@@ -202,7 +226,10 @@ def parse_table(table):
         full = [d for d in dates if d.group(3)]
         rest = DATE_RE.sub(' ', joined)
         years = YEAR_RE.findall(rest)
-        if full and not years and len(full) >= 2:
+        slash_dates = _slash_dates(r)
+        if slash_dates:
+            cols = slash_dates
+        elif full and not years and len(full) >= 2:
             cols = [_mkdate(d.group(1), d.group(2), d.group(3)) for d in full]
         elif years and not dates and len(years) >= 2 and all(
                 YEAR_RE.fullmatch(_header_cell(c).strip()) or not re.search(r'\d', _header_cell(c)) for c in r):

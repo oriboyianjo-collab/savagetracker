@@ -78,6 +78,41 @@ def sent(blocks, sid):
 class Extraction(unittest.TestCase):
     """Strict expected values on real SEC excerpts (see fixtures/README.md), with negative asserts."""
 
+    def test_micron_verified_semis_metrics(self):
+        exhibit = REPO / 'sec-report-tool/financials/fixtures/mu-q1fy27-ex991-slim.html'
+        text = X.html_to_text(exhibit.read_text(encoding='utf-8'))
+        # SEC inline footnote markup becomes spaced when html_to_text joins text nodes.
+        self.assertIn('GAAP (1) | Non-GAAP (2)', text)
+        self.assertIn('FQ2-27 | GAAP (1) Outlook | Non-GAAP (2) Outlook', text)
+        self.assertEqual(C.classify(3674, text)[0], 'semis')
+        source = '8-K EX-99.1'
+        got = rows(X.valid_item(X.extract('semis', text, source)), 'kpis')
+        self.assertEqual(got, {
+            k: {'key': k, 'v': v, 'x': source} for k, v in {
+                'gaap_gross_margin': '86.7%', 'next_quarter_revenue': '$68B ± $1.5B',
+                'next_quarter_gaap_eps': '$43.15 ± $1.00', 'net_capex': '$11.73B',
+            }.items()
+        })
+        # An annual or skipped-quarter outlook, or non-GAAP-first table, cannot fill GAAP guidance.
+        for altered in (text.replace('FQ2-27 | GAAP', 'FQ3-27 | GAAP'),
+                        text.replace('FQ2-27 | GAAP (1) Outlook | Non-GAAP (2) Outlook',
+                                     'FQ2-27 | Non-GAAP (2) Outlook | GAAP (1) Outlook')):
+            bad = rows(X.extract('semis', altered, source), 'kpis')
+            self.assertNotIn('next_quarter_gaap_eps', bad)
+            self.assertNotIn('next_quarter_revenue', bad)
+
+    def test_semis_does_not_swap_guidance_prior_or_non_gaap_for_actuals(self):
+        text = ('Non-GAAP gross margin was 78%. GAAP gross margin is expected to be 68%.\n'
+                'Prior-year HBM revenue was $10 billion. We estimate NAND revenue was $9 billion.\n'
+                'GAAP diluted earnings per share was $2.04. Revenue was $60 billion.')
+        self.assertEqual(X.extract('semis', text, '8-K'), [])
+        self.assertEqual(rows(X.extract('semis', 'Q3 Gross Margin: 52.8% GAAP gross margin; 58.4% non-GAAP gross margin.', '8-K'), 'kpis')
+                         ['gaap_gross_margin']['v'], '52.8%')
+        text = ('Full Year Fiscal 2026 Results\nCapital expenditures were $257.6 million.\n'
+                'Fourth Quarter Fiscal 2026 Results\nCapital expenditures were $127.2 million.\n'
+                'First Quarter Fiscal 2027 Guidance\nCapital expenditures were $80 million.')
+        self.assertEqual(rows(X.extract('semis', text, '8-K'), 'kpis')['capex']['v'], '$127.2M')
+
     def test_crwv_exact(self):
         b = blocks_of('cloud_data_center', 'crwv_ex991.html')
         self.assertEqual(sent(b, 'backlog'), {'amount': '$132.5'})

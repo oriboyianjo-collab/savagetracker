@@ -9,13 +9,18 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import rs_dictionary as D  # noqa: E402
 
 FIRST_ID = 1539
+SEMIS_FIRST_ID = 1645
+# Keep the published summary string IDs stable as semiconductor rows are added.
+SEMIS_ROWS = ('gaap_gross_margin', 'next_quarter_revenue', 'next_quarter_gaap_eps',
+              'data_center_revenue', 'hbm_revenue', 'dram_revenue', 'nand_revenue',
+              'inventory_days', 'net_capex', 'capex')
 
 
 def entries():
     """Ordered list of (key, he, en); ids assigned sequentially from ui-1539."""
     out = [('title',) + D.TITLE, ('source',) + D.SOURCE]
     out += [('lab.' + k, he, en) for k, (he, en) in D.LABELS.items()]
-    out += [('row.' + k, he, en) for k, (he, en, _kind) in D.ROWS.items()]
+    out += [('row.' + k, he, en) for k, (he, en, _kind) in D.ROWS.items() if k not in SEMIS_ROWS]
     out += [('sent.' + k, he, en) for k, (he, en) in D.SENTENCES.items()]
     out += [('area.' + k, he, en) for k, (he, en) in D.AREAS.items()]
     out += [('ind.' + k, he, en) for k, (he, en) in D.INDICATIONS.items()]
@@ -26,7 +31,11 @@ def entries():
 
 
 def ids():
-    return {k: ('ui-%04d' % (FIRST_ID + i), he, en) for i, (k, he, en) in enumerate(entries())}
+    out = {k: ('ui-%04d' % (FIRST_ID + i), he, en) for i, (k, he, en) in enumerate(entries())}
+    for i, k in enumerate(SEMIS_ROWS, SEMIS_FIRST_ID):
+        he, en, _kind = D.ROWS[k]
+        out['row.' + k] = ('ui-%04d' % i, he, en)
+    return out
 
 
 def js_block():

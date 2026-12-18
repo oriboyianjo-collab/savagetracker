@@ -52,4 +52,19 @@ assert(he2.includes('<h4>Report summary</h4>') && he2.includes('Source: official
 uen.RS.months['2026-11'].items['CRWV|2026-11-10'] = crwv;
 assert(uen.rsumHtml({ symbol: 'CRWV', date: '2026-11-10' }).includes('<p>Outside the US this includes India, Indonesia and Spain.</p>'), 'English country join');
 assert(he2.includes('FDA approved <bdi dir="ltr">WELTRUZA</bdi> in the US in October <bdi dir="ltr">2026</bdi>.'), 'English sentence');
+const mu = {t:'semis',b:[{k:'rows',lab:'kpis',rows:[
+  {key:'gaap_gross_margin',v:'86.7%'},
+  {key:'next_quarter_revenue',v:'$68B ± $1.5B'},
+  {key:'next_quarter_gaap_eps',v:'$43.15 ± $1.00'},
+  {key:'net_capex',v:'$11.73B'},
+]}]};
+for (const {engine, labels} of [
+  {engine:ui, labels:['שיעור רווח גולמי (GAAP)','תחזית הכנסות לרבעון הבא (GAAP)','תחזית רווח מדולל למניה לרבעון הבא (GAAP)','השקעות הוניות נטו']},
+  {engine:uen, labels:['Gross margin (GAAP)','Next-quarter revenue guidance (GAAP)','Next-quarter diluted EPS guidance (GAAP)','Net capital expenditures']},
+]) {
+  engine.RS.months['2026-12']={items:{'MU|2026-12-17':mu}};
+  const html = engine.rsumHtml({symbol:'MU',date:'2026-12-17'});
+  for (const label of labels) assert.ok(html.includes(label),label);
+  assert.ok(html.includes('$43.15 ± $1.00'));
+}
 console.log('PASS rsum UI');

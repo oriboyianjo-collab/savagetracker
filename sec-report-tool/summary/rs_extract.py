@@ -381,6 +381,71 @@ def extract_pharma(text, x, ctx=None):
     return blocks
 
 
+_NUMBER = r'\d+(?:,\d{3})*(?:\.\d+)?'
+_DOLLARS = rf'\$\s*({_NUMBER})\s*(billion|million)\b'
+_GAAP_WORD = r'(?<![\w\-‐‑–])(?<!non )GAAP'
+_MARGIN = (rf'{_GAAP_WORD} gross margin\s*(?:was\s+|of\s+|:\s*)?(\d+(?:\.\d+)?)\s*%'
+           rf'|(?<![\d.])(\d+(?:\.\d+)?)\s*%\s+{_GAAP_WORD} gross margin\b')
+_QUARTER_RESULTS = (r'^(?:First|Second|Third|Fourth) Quarter (?:of )?Fiscal (?:Year )?20\d{2} '
+                    r'Results$')
+_FQ = r'FQ([1-4])[- ](\d{2})'
+_GAAP_HEADER = r'GAAP(?:\s*\(\d+\))?'
+
+
+def _semis_table_facts(text):
+    """Read only explicitly identified GAAP columns in a quarterly results/outlook layout.
+
+    Require the current/previous/prior-year period labels and a next-quarter header,
+    so a historical column, non-GAAP reconciliation or annual outlook cannot stand in.
+    """
+    lines = text.splitlines()
+    current = None
+    for i, line in enumerate(lines):
+        if line == 'Quarterly Financial Results' and i + 2 < len(lines):
+            headers = lines[i + 1].split(' | ')[-2:]
+            periods = lines[i + 2].split(' | ')
+            if (len(headers) != 2 or not re.fullmatch(_GAAP_HEADER, headers[0], re.I)
+                    or not re.fullmatch('Non-' + _GAAP_HEADER, headers[1], re.I)
+                    or len(periods) != 6 or periods[:3] != periods[3:]):
+                continue
+            qs = [re.fullmatch(_FQ, period, re.I) for period in periods[:3]]
+            if not all(qs):
+                continue
+            quarter, year = map(int, qs[0].groups())
+            prior_q = (quarter - 1, year) if quarter > 1 else (4, (year - 1) % 100)
+            if tuple(map(int, qs[1].groups())) != prior_q or tuple(map(int, qs[2].groups())) != (quarter, (year - 1) % 100):
+                continue
+            current = (quarter, year)
+            for j in range(i + 3, len(lines) - 1):
+                cells = lines[j].split(' | ')
+                if len(cells) != 7:
+                    break
+                if cells[0] == 'Gross margin':
+                    rates = lines[j + 1].split(' | ')
+                    if len(rates) == 7 and rates[0] == 'Percent of revenue' and re.fullmatch(r'\d+(?:\.\d+)?%', rates[1]):
+                        yield 'GAAP gross margin: ' + rates[1]
+                    break
+        if line not in ('Business Outlook', 'Financial Outlook') or not current:
+            continue
+        quarter, year = current
+        next_q = (quarter + 1, year) if quarter < 4 else (1, (year + 1) % 100)
+        # At most one introductory line before the table, and explicitly labelled basis.
+        for j in range(i + 1, min(i + 3, len(lines))):
+            head = re.fullmatch(rf'{_FQ} \| {_GAAP_HEADER} Outlook \| Non-{_GAAP_HEADER} Outlook', lines[j], re.I)
+            if not head or tuple(map(int, head.groups())) != next_q:
+                continue
+            for row in lines[j + 1:]:
+                cells = row.split(' | ')
+                if len(cells) != 3:
+                    break
+                metric, gaap, _non_gaap = cells
+                if metric == 'Revenue':
+                    yield 'GAAP next-quarter revenue guidance: ' + gaap
+                elif metric == 'Diluted earnings per share':
+                    yield 'GAAP next-quarter diluted EPS guidance: ' + gaap
+            break
+
+
 _KPI = {
     'banks': [('nim', r'net interest margin[^.%]{0,60}?(\d+\.\d+)\s*%')],
     'insurance': [('combined_ratio', r'combined ratio[^.%]{0,60}?(\d+(?:\.\d+)?)\s*%')],
@@ -391,24 +456,60 @@ _KPI = {
     'industrials': [('book_to_bill', r'book[- ]to[- ]bill[^.]{0,40}?(\d+\.\d+)'), ('backlog', r'backlog[^.$]{0,60}?\$\s*([\d.]+)\s*(billion|million)')],
     'autos': [('deliveries', r'deliver(?:ed|ies)[^.]{0,40}?([\d,]{4,})\s*vehicles')],
     'telecom': [('subscribers', r'(?:total )?subscribers[^.]{0,40}?([\d.]+)\s*(million)')],
+    'semis': [
+        ('gaap_gross_margin', _MARGIN),
+        ('next_quarter_revenue', rf'\bGAAP next-quarter revenue guidance: {_DOLLARS}\s*±\s*{_DOLLARS}$'),
+        ('next_quarter_gaap_eps', rf'\bGAAP next-quarter diluted EPS guidance: \$\s*({_NUMBER})\s*±\s*\$\s*({_NUMBER})$'),
+        ('data_center_revenue', rf'\bdata cent(?:er|re) revenue\s+(?:was|of|reached)\s+{_DOLLARS}'),
+        ('hbm_revenue', rf'\bHBM revenue\s+(?:was|of|reached)\s+{_DOLLARS}'),
+        ('dram_revenue', rf'\bDRAM revenue\s+(?:was|of|reached)\s+{_DOLLARS}'),
+        ('nand_revenue', rf'\bNAND revenue\s+(?:was|of|reached)\s+{_DOLLARS}'),
+        ('inventory_days', r'\b(?:days of inventory|inventory days)\s+(?:was|were)\s+(\d+)\b(?![.,]\d)'),
+        ('net_capex', rf'\bcapital expenditures,? net(?:\(\d+\))?\s+(?:was|were|of|totaled)\s+{_DOLLARS}'),
+        ('capex', rf'\bcapital expenditures\s+(?:was|were|of|totaled)\s+{_DOLLARS}'),
+    ],
 }
 
 
 def extract_kpis(tpl, text, x):
+    patterns = _KPI.get(tpl)
+    if not patterns:
+        return []
     rows = []
-    for key, rx in _KPI.get(tpl, []):
-        for s in sentences(text):
+    if tpl == 'semis':
+        # Prefer basis/period-labelled table values. For prose, do not treat guidance or
+        # a prior-year comparison as a reported current-quarter metric.
+        current_text = re.split(r'^\s*(?:Forward[- ]Looking Statements|Safe Harbor)\s*$', text, maxsplit=1, flags=re.I | re.M)[0]
+        # Full-year releases can list a full-year capex first. When a distinct
+        # quarterly results subsection is present, only use its prose actuals.
+        qsec = re.split(_QUARTER_RESULTS, current_text, maxsplit=1, flags=re.I | re.M)
+        actual_text = current_text if len(qsec) == 1 else re.split(
+            r'^(?:First|Second|Third|Fourth) Quarter[^\n]*(?:Guidance|Outlook)\s*$|^Conference Call\s*$',
+            qsec[1], maxsplit=1, flags=re.I | re.M)[0]
+        actuals = [s for s in sentences(actual_text) if not re.search(
+            r'\b(?:expect\w*|estimat\w*|guidance|forecast\w*|project\w*|target\w*|would|will|prior[- ]year|year ago)\b', s, re.I)]
+        candidates = list(_semis_table_facts(current_text)) + actuals
+    else:
+        candidates = sentences(text)
+    for key, rx in patterns:
+        for s in candidates:
             m = re.search(rx, s, re.I)
             if not m:
                 continue
             g = [v for v in m.groups() if v]
-            if key in ('nim', 'combined_ratio', 'occupancy'):
+            if key in ('nim', 'combined_ratio', 'occupancy', 'gaap_gross_margin'):
                 v = '%s%%' % g[0]
             elif key == 'comp_sales':
                 neg = bool(m.group(2)) or bool(m.group(1) and re.search(r'decreas|down|declin', m.group(1), re.I))
                 v = '%s%s%%' % ('\u2212' if neg else '+', m.group(3))
-            elif key in ('rpo', 'arr', 'backlog'):
+            elif key in ('rpo', 'arr', 'backlog', 'data_center_revenue', 'hbm_revenue', 'dram_revenue', 'nand_revenue', 'net_capex', 'capex'):
                 v = _money(g[0], g[1])
+            elif key == 'next_quarter_revenue':
+                v = '%s ± %s' % (_money(g[0], g[1]), _money(g[2], g[3]))
+            elif key == 'next_quarter_gaap_eps':
+                v = '$%s ± $%s' % (g[0], g[1])
+            elif key == 'inventory_days':
+                v = g[0]  # The label says days in both languages.
             elif key == 'subscribers':
                 v = '%sM' % g[0]
             else:

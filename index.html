@@ -11102,7 +11102,65 @@ async function loadFinFacts(sym){ if(!sym) return null; if(Object.prototype.hasO
 function restoreFinYearButton(){ const p=$('finDHead')&&$('finDHead').querySelector('.report-pick'); if(!p||!finDocPick.year) return; const select=p.querySelector('select'); if(!select||![...select.options].some(o=>o.value===String(finDocPick.year))) return; if(select.value!==String(finDocPick.year)){ select.value=String(finDocPick.year); const txt=p.querySelector('[data-pdf-year-text]'); if(txt) txt.textContent=select.value; p.querySelectorAll('[data-pdf-year]').forEach(b=>{ const on=b.dataset.pdfYear===select.value; b.classList.toggle('on',on); b.setAttribute('aria-selected',String(on)); const sm=b.querySelector('small'); if(sm) sm.textContent=on?'✓':''; }); const act=p.querySelector('[data-pdf-actions]'); if(act) act.innerHTML=reportPdfActions(p.dataset.pdfNone?PDF_NONE_ACTIONS:reportPdfTargets(p)); } }
 function highlightFinButtons(){ const p=$('finDHead')&&$('finDHead').querySelector('.report-pick'); if(!p) return; p.querySelectorAll('[data-pdf-fy],[data-pdf-quarter],[data-pdf-q]').forEach(b=>b.classList.remove('on')); const use=finDocPick.period; if(use==='FY'){ const b=p.querySelector('[data-pdf-fy]'); if(b) b.classList.add('on'); } else if(use&&use.charAt(0)==='Q'){ const b=p.querySelector('[data-pdf-quarter="'+use.slice(1)+'"]'); if(b) b.classList.add('on'); const q=p.querySelector('[data-pdf-q]'); if(q) q.classList.add('on'); } }
 function onFinPeriodPick(year,period){ if(!finSel||!$('finDetail')||$('finDetail').hidden) return; if(year) finPick.year=String(year); if(period){ finPick.period=period; } else if(year){ const data=finFactsCache[finSel], ymap=data&&data.p&&data.p[year]; if(ymap&&finPick.period&&ymap[finPick.period]); else if(ymap&&ymap.FY) finPick.period='FY'; else if(ymap) finPick.period=['Q4','Q3','Q2','Q1'].find(k=>ymap[k])||finPick.period; } paintFinTpl(); }
-function paintFinTpl(){ const el=$('finDTpl'); if(!el) return; const data=finFactsCache[finSel]; el.innerHTML=finDataControls(data)+finTplHtml(finChoose(data,finPick.year,finPick.period),data); }
+let finPubReports=null, finPubPending=null, finPubRetryAt=0;
+const FIN_PUB_FMT = new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+function finReportDay(value){
+  const d=typeof value==='string'?value.trim():'';
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(d)) return '';
+  const t=Date.parse(d);
+  return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===d?d:'';
+}
+function finPublicationDay(rec,sym,rows){
+  const fallback=finReportDay(rec?.d);
+  if(!fallback||rec.src==='pr'||!/^10-[QK](?:\/A)?$/.test(rec.f||'')) return fallback;
+  const now=today(), end=finReportDay(rec.e), exact=new Set(), near=new Set();
+  let closest=8;
+  for(const row of rows||[]){
+    if(!row||pickK(row,REP_K,'symbol').toUpperCase()!==sym) continue;
+    const day=finReportDay(row['תאריך']??pickK(row,REP_K,'date'));
+    if(!day||day>fallback||day>now) continue;
+    const confirmation=typeof row['אימות_פרסום_SEC']==='string'?row['אימות_פרסום_SEC'].trim():'';
+    // Estimate-only calendar rows are not publication evidence. A reported zero is an actual.
+    if(!confirmation&&dnVal(pickK(row,REP_K,'eps'))===null&&dnVal(pickK(row,REP_K,'rev'))===null) continue;
+    if(rec.a&&confirmation===rec.a){exact.add(day);continue;}
+    const quarter=finReportDay(row['רבעון_מסתיים']);
+    if(!end||!quarter) continue;
+    const gap=Math.abs(Date.parse(quarter)-Date.parse(end))/86400000;
+    if(gap>7||gap>closest) continue;
+    if(gap<closest){near.clear();closest=gap;}
+    near.add(day);
+  }
+  const matches=exact.size?exact:near;
+  return matches.size===1?[...matches][0]:fallback;
+}
+function finPublicationLabel(rec,sym,rows){
+  const day=finPublicationDay(rec,sym,rows);
+  return !day?'':I18n.language==='en'?FIN_PUB_FMT.format(new Date(day)):fmtDate(day);
+}
+function finReportRows(){return ntData.rep?.items?.length?ntData.rep.items:finPubReports;}
+function loadFinReportRows(){
+  if(finReportRows()||Date.now()<finPubRetryAt) return;
+  if(finPubPending) return finPubPending;
+  finPubPending=fetch('reports.json',{cache:'no-cache'}).then(r=>{
+    if(!r.ok) throw new Error('Reports HTTP '+r.status);
+    return r.json();
+  }).then(data=>{
+    const rows=Array.isArray(data)?data:data?.items;
+    if(!Array.isArray(rows)) throw new Error('Invalid reports data');
+    finPubReports=rows;
+    // Refresh only the date, without resetting the open period picker or repainting a stale symbol.
+    if(ui.tab!=='fin'||!finSel||$('finDetail').hidden) return;
+    const dateEl=$('finDTpl')?.querySelector('[data-fin-pub-date]');
+    if(!dateEl) return;
+    const {rec}=finChoose(finFactsCache[finSel],finPick.year,finPick.period);
+    const published=finPublicationLabel(rec,finSel,finReportRows());
+    dateEl.hidden=!published;
+    dateEl.querySelector('bdi').textContent=published;
+  }).catch(()=>{finPubRetryAt=Date.now()+60000;}).finally(()=>{finPubPending=null;});
+  return finPubPending;
+}
+function paintFinTpl(){ const el=$('finDTpl'); if(!el) return; const data=finFactsCache[finSel]; const view=finChoose(data,finPick.year,finPick.period); el.innerHTML=finDataControls(data)+finTplHtml(view,data);
+  if(view.rec?.src!=='pr'&&/^10-[QK](?:\/A)?$/.test(view.rec?.f||'')) loadFinReportRows(); }
 // Table controls deliberately have no report symbol or document URLs.
 function finDataControls(data){
   const ys=Object.keys(data?.p||{}).filter(y=>Object.keys(data.p[y]).some(k=>/^(FY|Q[1-4])$/.test(k)&&data.p[y][k])).sort((a,b)=>b-a);
@@ -11119,6 +11177,7 @@ function finDataControls(data){
 function finTplHtml(view,data){
   const cur=(data&&data.cur)||'USD', rec=view&&view.rec||null, year=view&&view.year, period=view&&view.period;
   const label=year&&period?I18n.p("ui-1501","דוח: ")+finLabel(year,period):'';
+  const published=finPublicationLabel(rec,finSel,finReportRows());
   const prevYear=year?String(Number(year)-1):null, yoyRec=prevYear&&period?finPeriodRec(data,prevYear,period):null, qoqRec=finQoqRec(data,year,period);
   const colA=period&&year?finLabel(year,period):'—', colB=period&&prevYear?finLabel(prevYear,period):'—';
   const money=(row,key)=>finMoney(row&&row[key],cur);
@@ -11132,7 +11191,7 @@ function finTplHtml(view,data){
   const qoqPair=key=>period==='FY'?muted()+muted():(signed(qoq(key))+muted());
   const rate=I18n.p("ui-1293","שיעור (מחושב)");
   const prSrc=rec&&rec.src==='pr'?`<div class="rpt-src">${esc(I18n.p("fin-pr-0001","מהודעה לעיתונות"))}</div>`:'';   // 8-K press-release quarter until the 10-Q/10-K XBRL replaces it
-  return (label?`<div class="rpt-label"${prSrc?' style="margin-bottom:2px"':''}>${esc(label)}</div>`:'')+prSrc+`<div class="fin-grid">`
+  return (label?`<div class="rpt-label"${prSrc?' style="margin-bottom:2px"':''}>${esc(label)}<span data-fin-pub-date${published?'':' hidden'}> · <bdi dir="ltr">${esc(published)}</bdi></span></div>`:'')+prSrc+`<div class="fin-grid">`
     +`<div></div><div class="colh"><span class="num">${esc(colA)}</span></div><div class="colh"><span class="num">${esc(colB)}</span></div>`
     +metric(I18n.p("ui-1295","הכנסות"))+cell(money(rec,'r'))+cell(money(yoyRec,'r'))+sub('Y/Y')+yoyPair('r')+sub('Q/Q')+qoqPair('r')
     +gap+metric(I18n.p("ui-1297","רווח תפעולי"))+cell(money(rec,'o'))+cell(money(yoyRec,'o'))+sub(rate)+cell(margin(rec,'o'))+cell(margin(yoyRec,'o'))+sub('Y/Y')+yoyPair('o')+sub('Q/Q')+qoqPair('o')
@@ -11268,8 +11327,18 @@ const RS_STR = {
   "mon.10": () => I18n.p("ui-1604", "אוקטובר"),
   "mon.11": () => I18n.p("ui-1605", "נובמבר"),
   "mon.12": () => I18n.p("ui-1606", "דצמבר"),
+  "row.gaap_gross_margin": () => I18n.p("ui-1645", "שיעור רווח גולמי (GAAP)"),
+  "row.next_quarter_revenue": () => I18n.p("ui-1646", "תחזית הכנסות לרבעון הבא (GAAP)"),
+  "row.next_quarter_gaap_eps": () => I18n.p("ui-1647", "תחזית רווח מדולל למניה לרבעון הבא (GAAP)"),
+  "row.data_center_revenue": () => I18n.p("ui-1648", "הכנסות ממרכזי נתונים"),
+  "row.hbm_revenue": () => I18n.p("ui-1649", "הכנסות מ־HBM"),
+  "row.dram_revenue": () => I18n.p("ui-1650", "הכנסות מ־DRAM"),
+  "row.nand_revenue": () => I18n.p("ui-1651", "הכנסות מ־NAND"),
+  "row.inventory_days": () => I18n.p("ui-1652", "ימי מלאי"),
+  "row.net_capex": () => I18n.p("ui-1653", "השקעות הוניות נטו"),
+  "row.capex": () => I18n.p("ui-1654", "השקעות הוניות"),
 };
-const RS_ROWKIND = {"active": "he", "contracted": "he", "outside_us": "he", "ye_target": "he", "combined": "he", "nim": "he", "comp_sales": "he", "combined_ratio": "he", "occupancy": "he", "ffo": "ltr", "rpo": "ltr", "arr": "ltr", "book_to_bill": "he", "backlog": "he", "deliveries": "he", "launched": "he", "in_production": "he", "reg.us": "he", "reg.eu": "he", "reg.intl": "he", "subscribers": "he"};
+const RS_ROWKIND = {"active": "he", "contracted": "he", "outside_us": "he", "ye_target": "he", "combined": "he", "nim": "he", "comp_sales": "he", "combined_ratio": "he", "occupancy": "he", "ffo": "ltr", "rpo": "ltr", "arr": "ltr", "book_to_bill": "he", "backlog": "he", "deliveries": "he", "launched": "he", "in_production": "he", "reg.us": "he", "reg.eu": "he", "reg.intl": "he", "subscribers": "he", "gaap_gross_margin": "he", "next_quarter_revenue": "he", "next_quarter_gaap_eps": "he", "data_center_revenue": "he", "hbm_revenue": "he", "dram_revenue": "he", "nand_revenue": "he", "inventory_days": "he", "net_capex": "he", "capex": "he"};
 const RS = {idx: null, idxAt: 0, idxP: null, months: {}, loading: {}};
 const rsSlot = (k, v)=>{
   if(Array.isArray(v)){ const t = v.map(c=>{ const f = RS_STR['cty.'+c]; return esc(f ? f() : c); }), he = I18n.language!=='en';
@@ -11750,7 +11819,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 465;
+const APP_VER = 466;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{

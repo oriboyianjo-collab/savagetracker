@@ -45,6 +45,16 @@ ROWS = {
     'reg.eu': ('אירופה', 'Europe', 'he'),
     'reg.intl': ('שווקים בינלאומיים', 'International Markets', 'he'),
     'subscribers': ('מנויים', 'Subscribers', 'he'),
+    'gaap_gross_margin': ('שיעור רווח גולמי (GAAP)', 'Gross margin (GAAP)', 'he'),
+    'next_quarter_revenue': ('תחזית הכנסות לרבעון הבא (GAAP)', 'Next-quarter revenue guidance (GAAP)', 'he'),
+    'next_quarter_gaap_eps': ('תחזית רווח מדולל למניה לרבעון הבא (GAAP)', 'Next-quarter diluted EPS guidance (GAAP)', 'he'),
+    'data_center_revenue': ('הכנסות ממרכזי נתונים', 'Data center revenue', 'he'),
+    'hbm_revenue': ('הכנסות מ־HBM', 'HBM revenue', 'he'),
+    'dram_revenue': ('הכנסות מ־DRAM', 'DRAM revenue', 'he'),
+    'nand_revenue': ('הכנסות מ־NAND', 'NAND revenue', 'he'),
+    'inventory_days': ('ימי מלאי', 'Days of inventory', 'he'),
+    'net_capex': ('השקעות הוניות נטו', 'Net capital expenditures', 'he'),
+    'capex': ('השקעות הוניות', 'Capital expenditures', 'he'),
 }
 # regions: the filing's own names stay Latin; they are never translated
 # sentence templates: id -> (he, en); slots in {braces}; Latin/number slots are wrapped in <bdi> by the renderer

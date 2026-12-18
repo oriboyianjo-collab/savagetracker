@@ -71,6 +71,52 @@ class NvdaFixture(unittest.TestCase):
         self.assertIsNone(apply_release(xb, got, '0001045810-26-000088', '2026-11-17'))
 
 
+class December17HeaderFixtures(unittest.TestCase):
+    def test_micron_release_merges_into_current_fiscal_quarter(self):
+        # Prior quarter figures from the pre-existing XBRL-backed MU shard, not the exhibit.
+        mu = {'v': 1, 'sym': 'MU', 'cik': '0000723125', 'cur': 'USD', 'latest': ['2026', 'Q4'], 'p': {'2026': {
+            'Q1': {'f': '10-Q', 'd': '2025-12-18', 'e': '2025-11-27', 'a': '0000723125-25-000046',
+                   'r': 13643e6, 'o': 6136e6, 'n': 5240e6, 'da': 2212e6},
+            'Q4': {'f': '10-K', 'd': '2026-10-09', 'e': '2026-09-03', 'r': 54229e6},
+        }}}
+        html = (DIR / 'fixtures' / 'mu-q1fy27-ex991-slim.html').read_text(encoding='utf-8')
+        notes = []
+        parsed = pr.extract(html, quarter_records(mu), notes)
+        self.assertIsNotNone(parsed, notes)
+        self.assertEqual(parsed['scale'], 1e6)
+        updated = apply_release(mu, parsed, '0000723125-26-000042', '2026-12-17')
+        self.assertEqual(updated['latest'], ['2027', 'Q1'])
+        rec = updated['p']['2027']['Q1']
+        self.assertEqual((rec['e'], rec['r'], rec['o'], rec['n']), ('2026-12-03', 63613e6, 52763e6, 47211e6))
+        mu['p']['2026']['Q1'].update(r=12000e6, n=4200e6)
+        self.assertIsNone(pr.extract(html, quarter_records(mu)))
+
+    def test_more_quarter_header_notations(self):
+        self.assertTrue(pr._is_header_row(['1st Qtr.', '4th Qtr.', 'first quarter']))
+        self.assertTrue(pr._is_header_row(['', 'FQ 1 – 2027', "FQ4'26", 'FQ 1 26']))
+        self.assertFalse(pr._is_header_row(['Revenue', '1st Qtr.', '13,643']))
+        self.assertEqual([m[0] for m in pr.GROUP_RE.finditer('1st Qtr. 4th Qtr Qtr.')],
+                         ['1st Qtr.', '4th Qtr', 'Qtr.'])
+
+    def test_slash_date_layouts_preserve_quarter_ytd_and_unit_guards(self):
+        rows = [['Revenue', '$572.9', '$551.1', '4%', '$789.7', '$776.7', '2%'],
+                ['Operating income (loss)', '85.5', '82.9', '3%', '(6.7)', '(9.3)', '28%'],
+                ['Net income (loss)', '$62.7', '$55.9', '12%', '$(8.5)', '$(15.2)', '44%']]
+        prior = [('2026', 'Q2', {'e': '2025-11-30', 'r': 551.1e6, 'o': 82.9e6, 'n': 55.9e6})]
+        # The two real header dialects: mixed quarter/YTD with or without Change columns.
+        for dates in (['11/30/2026', '11/30/2025', 'Change', '11/30/2026', '11/30/2025', 'Change'],
+                      ['11/30/26', '11/30/25', '11/30/26', '11/30/25']):
+            with self.subTest(dates=dates):
+                hdr = [['Three months ended', 'Six months ended'], dates]
+                html = table('Consolidated Statements of Operations (In $ Millions)', hdr, rows)
+                got = pr.extract(html, prior)
+                self.assertIsNotNone(got)
+                self.assertEqual((got['e'], got['r'], got['o'], got['n']), ('2026-11-30', 572.9e6, 85.5e6, 62.7e6))
+                self.assertIsNone(pr.extract(html.replace('$ Millions', '$ Thousands'), prior))
+        self.assertFalse(pr._is_header_row(['Operating income', '11/30/26', '11/30/25', '123']))
+        self.assertIsNone(pr._slash_dates(['2/30/26', '11/30/25']))
+
+
 class FailSafe(unittest.TestCase):
     ROWS = [['Revenue', '$', '115,844', '$', '57,006', '$', '293,681', '$', '147,811'],
             ['Operating income', '77,520', '36,010', '194,791', '86,088'],
