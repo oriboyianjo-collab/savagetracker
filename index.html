@@ -1632,6 +1632,62 @@ nav.bottom #mx-popover .mx-item:active{background:color-mix(in srgb,var(--text) 
 .mx-icon{display:grid;place-items:center;flex:none;inline-size:1em;block-size:1em;font-size:20px;line-height:1}
 .mx-icon svg{display:block;inline-size:100%;block-size:100%}
 .mx-name{flex:1;min-inline-size:0;text-align:start;font-size:13px;font-weight:600;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* v470: The Footnote editorial journal. */
+#tab-footnote{
+  --fn-head:#0f172a;--fn-copy:#334155;--fn-muted:#475569;--fn-gold:#765820;
+  --fn-rule:rgba(15,23,42,.16);--fn-pill:rgba(15,23,42,.26);
+  --fn-serif:Georgia,'Times New Roman',Times,serif;
+  max-inline-size:630px;margin-inline:auto;padding:14px 8px 18px;color:var(--fn-copy);overflow-wrap:anywhere;
+}
+html.dark #tab-footnote{
+  --fn-head:#f3f4f6;--fn-copy:#cbd5e1;--fn-muted:#94a3b8;--fn-gold:#c8b88a;
+  --fn-rule:rgba(255,255,255,.12);--fn-pill:rgba(255,255,255,.2);
+}
+.fn-mast,.fn-reader-head{border-block-end:1px solid var(--fn-rule);position:relative}
+.fn-mast::after,.fn-reader-head::after{content:'';position:absolute;inset-inline:0;inset-block-end:3px;border-block-end:1px solid var(--fn-rule);pointer-events:none}
+.fn-mast{padding:8px 0 17px;text-align:center}
+.fn-mast h1,.fn-title,.fn-body h2{font-family:var(--fn-serif);font-weight:700;color:var(--fn-head)}
+.fn-mast h1{font-size:32px;line-height:1.1;margin:6px 0 3px}
+.fn-kicker{margin:0;color:var(--fn-gold);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.fn-subtitle{margin:0;color:var(--fn-muted);font-size:13px}
+.fn-count,.fn-ticker{display:inline-block;border:1px solid var(--fn-pill);border-radius:6px;padding:2px 7px;color:var(--fn-copy);font-size:11px;line-height:1.3;white-space:nowrap}
+.fn-count{position:absolute;top:4px;right:0;font-variant-numeric:tabular-nums}
+#tab-footnote [hidden]{display:none}
+.fn-status{padding:24px 0;text-align:center;color:var(--fn-muted);font-size:13px}
+.fn-entry{position:relative;padding:13px 0 14px;border-block-end:1px solid var(--fn-rule)}
+.fn-lead{padding:19px 0 20px;border:0;text-align:center}
+.fn-row-top,.fn-meta{display:flex;align-items:center;gap:8px}
+.fn-row-top{justify-content:space-between;min-block-size:20px}
+.fn-meta{margin:7px 0 0;flex-wrap:wrap;color:var(--fn-copy);font-size:12px}
+.fn-lead .fn-meta{justify-content:center;margin-block-start:10px}
+.fn-entry h2.fn-title{display:block;font-size:21px;line-height:1.2;margin:4px 0}
+.fn-entry.fn-lead h2.fn-title{font-size:28px;line-height:1.15;margin:6px auto;max-inline-size:520px}
+.fn-open,.fn-back,.fn-ticker-btn{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer}
+.fn-open{text-align:inherit}
+.fn-open::after{content:'';position:absolute;inset:0}
+.fn-open:focus-visible{outline:none}
+.fn-open:focus-visible::after{outline:2px solid var(--primary);outline-offset:2px}
+.fn-summary{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13px;line-height:1.45;color:var(--fn-muted);margin:0}
+.fn-lead .fn-summary{max-inline-size:440px;margin-inline:auto;-webkit-line-clamp:3;color:var(--fn-copy);font-size:13.5px;line-height:1.5}
+.fn-more-label{text-align:center;border-block:1px solid var(--fn-rule);padding:7px 0}
+.fn-back{font-size:13px;font-weight:600;min-block-size:40px;display:inline-flex;gap:5px;align-items:center;color:var(--fn-muted)}
+.fn-back-arrow{font-size:21px;line-height:1}
+.fn-back:dir(rtl) .fn-back-arrow{transform:scaleX(-1)}
+.fn-reader-bar{margin-block:-5px 6px}
+.fn-reader-head{padding-block-end:18px}
+.fn-reader h1.fn-title{font-size:clamp(29px,8.1vw,40px);line-height:1.12;margin:6px 0 9px}
+.fn-deck{font-size:14px;line-height:1.55;margin:0;color:var(--fn-muted)}
+.fn-reader .fn-meta{margin-block-start:9px}
+.fn-ticker-btn{border:1px solid var(--fn-pill);border-radius:6px;padding:5px 8px;font-size:11px;color:var(--fn-copy)}
+.fn-ticker-btn:hover,.fn-ticker-btn:focus-visible{color:var(--fn-head);border-color:var(--primary)}
+.fn-body{padding-block-start:16px;color:var(--fn-copy);font-size:16px;line-height:1.72}
+.fn-body :is(p,ul,blockquote){margin:0 0 14px}
+.fn-body h2{display:block;font-size:22px;line-height:1.22;margin:18px 0 6px}
+.fn-body h2:first-child{margin-block-start:0}
+.fn-body ul{padding-inline-start:1.3em}
+.fn-body blockquote{border-inline-start:2px solid var(--fn-pill);padding-inline-start:12px;color:var(--fn-muted);font-style:italic}
+
 #mkSub{position:sticky;top:var(--markets-header-h,50px);z-index:19;padding-block-start:8px;background:var(--bg)}
 #ovBack{margin-inline-start:auto;white-space:nowrap}
 html[dir=ltr] .ib-bg.ov-info .ib-card{direction:ltr;text-align:left}
@@ -2099,6 +2155,22 @@ body:has(#sheet.open[data-approved-size]) header.top .val-partial,body:has(.ib-b
   <section class="tab" id="tab-fin"><div id="finWrap"><div class="card"><div class="h2row"><h2>פיננסים</h2><div class="fin-tools"><button type="button" class="wl-pick fin-search-btn" id="finSearchBtn" aria-label="חיפוש" aria-expanded="false" aria-controls="finSearchRow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button><div class="pos-sort fin-sort"><span class="wl-to"><button type="button" class="wl-pick" id="finSortBtn" aria-haspopup="listbox" aria-expanded="false"><span>מיון: <b id="finSortName">שווי שוק</b> <i class="num">↓</i></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="wl-pm" role="listbox" id="finSortMenu" hidden><button type="button" role="option" data-fsort="cap" class="on" aria-selected="true"><span>שווי שוק</span><small>↓ ✓</small></button><button type="button" role="option" data-fsort="az" aria-selected="false"><span>א-ב</span><small></small></button></div></span></div></div></div><div id="ftFin"><div class="news-sr fin-sr" id="finSearchRow" hidden><input type="search" id="finSearchQ" placeholder="חיפוש סימול / חברה" autocomplete="off" enterkeyhint="search" aria-label="חיפוש סימול / חברה"><button id="finSearchQx" aria-label="ניקוי" hidden>✕</button></div><div class="fin-h"><span></span><span>נייר</span><span class="pcol">שווי שוק</span><span class="pcol">מחיר</span><span class="pcol">יומי</span></div><div class="pos-list" id="finList"><div class="muted">טוען…</div></div><button type="button" class="btn btn-light fin-more" id="finMore" hidden>הצג עוד</button></div></div></div><div id="finDetail" hidden><div class="set-bar"><h2 id="finDTitle"></h2><button class="btn set-back" id="finBack" aria-label="חזרה">חזרה ←</button></div><div class="card fin-dhead" id="finDHead"></div><div class="card fin-tpl" id="finDTpl"></div></div></section>
   <section class="tab" id="tab-rep"><div class="card"><h2>דוחות</h2><div id="ntRep"><div class="rbar"><button class="rsi" id="repSi" aria-label="חיפוש דוחות">🔍</button><div class="rqw" id="repQw" hidden><input id="repQ" type="text" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="חיפוש סימול / חברה" aria-label="חיפוש דוחות"><button id="repQx" aria-label="סגירת חיפוש">✕</button></div><div class="rpills" id="repPills" role="toolbar" aria-label="סינון ומיון דוחות"></div></div><div class="rpop" id="repPop" hidden role="menu"></div><div class="rfil" id="repFil"></div><div id="repList"><div class="muted">טוען…</div></div></div></div></section>
   <section class="tab" id="tab-cal"><div class="card"><h2>יומן כלכלי</h2><div id="ntCal"><div class="cfil" id="calFil"></div><div id="calList"><div class="muted">טוען…</div></div><p class="econ-cal-src" id="calSrc" style="font-size:.68rem;color:var(--muted);margin:12px 4px 4px;line-height:1.45"><span>מקורות רשמיים: הלשכה לסטטיסטיקת עבודה (BLS), הלשכה לניתוח כלכלי (BEA), הלשכה לסטטיסטיקה (Census), הפדרל ריזרב, EIA, משרד העבודה ומשרד האוצר האמריקאיים ו-Eurostat. הנתונים מתעדכנים אוטומטית מהמקור הרשמי.</span><br><span dir="ltr" lang="en" style="display:block;text-align:left">BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov. This product uses the Bureau of Economic Analysis (BEA) Data API but is not endorsed or certified by BEA. This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau.</span></p></div></div></section>
+  <section class="tab" id="tab-footnote" aria-label="The Footnote">
+    <div id="fnFeed">
+      <header class="fn-mast">
+        <p class="fn-kicker" lang="en" dir="ltr">Savage Tracker Journal</p>
+        <span class="fn-count" id="fnCount" hidden></span>
+        <h1 id="fnTitle" lang="en" dir="ltr" tabindex="-1">The Footnote</h1>
+        <p class="fn-subtitle" id="fnSubtitle"></p>
+      </header>
+      <p class="fn-status" id="fnStatus" role="status" hidden></p>
+      <div id="fnEntries"></div>
+    </div>
+    <div class="fn-reader" id="fnReader" hidden>
+      <div class="fn-reader-bar"><button class="fn-back" id="fnBack" type="button"><span class="fn-back-arrow" aria-hidden="true">‹</span><span id="fnBackLabel"></span></button></div>
+      <article id="fnArticle"></article>
+    </div>
+  </section>
 </main>
 
 <div id="mx-scrim" hidden></div>
@@ -10278,6 +10350,154 @@ function bankApply(){
   return bankSaveToTarget(R);
 }
 
+// ====================== The Footnote (v470) ======================
+const fnText=(en,he)=>I18n.language==='en'?en:he;
+let fnItems=null, fnError=false, fnRequest=null, fnReader=null, fnFeedScroll=0;
+function fnNormalize(items){
+  const seen=new Set();
+  const text=v=>typeof v==='string'?v.trim():'';
+  return items.flatMap(row=>{
+    if(!row || typeof row!=='object')return [];
+    const id=text(row.id),title=text(row.title),summary=text(row.summary),date=text(row.date);
+    const stamp=new Date(date+'T00:00:00Z');
+    if(!id || !title || seen.has(id) || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(+stamp) || stamp.toISOString().slice(0,10)!==date)return [];
+    seen.add(id);
+    const body=Array.isArray(row.body)?row.body.filter(p=>typeof p==='string'):text(row.body);
+    const lang=row.lang==='he'||row.lang==='en'?row.lang:/[\u0590-\u05ff]/.test(title+' '+summary)?'he':'en';
+    const words=((Array.isArray(body)?body.join(' '):body).trim()||summary).match(/[\p{L}\p{N}]+/gu)||[];
+    const readMinutes=Number.isFinite(row.readMinutes)&&row.readMinutes>0?Math.max(1,Math.round(row.readMinutes)):Math.max(1,Math.ceil(words.length/220));
+    return [{id,title,summary,date,stamp,body,lang,dir:lang==='he'?'rtl':'ltr',readMinutes,
+      featured:row.featured===true, ticker:text(row.ticker).toUpperCase(),category:text(row.category)||'COMPANY REVIEW',author:text(row.author)}];
+  }).sort((a,b)=>b.date.localeCompare(a.date));
+}
+function fnBody(body){
+  if(Array.isArray(body))return body.map(p=>p.trim()).filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('');
+  // Parse only the three editorial marks; article text is always plain text, never HTML.
+  const out=[];
+  let lines=[],kind='';
+  const flush=()=>{
+    if(!lines.length)return;
+    if(kind==='list')out.push(`<ul>${lines.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`);
+    else out.push(`<${kind}>${esc(lines.join(' '))}</${kind}>`);
+    lines=[];
+  };
+  for(const raw of body.split(/\r?\n/)){
+    const line=raw.trim();
+    if(!line){flush();continue;}
+    const mark=line.match(/^(##|-|>)\s+(.+)$/);
+    const next=mark?({'##':'h2','-':'list','>':'blockquote'})[mark[1]]:'p';
+    if(next!==kind || next==='h2')flush();
+    kind=next;lines.push(mark?mark[2]:line);
+  }
+  flush();return out.join('');
+}
+function fnTicker(item,interactive=false){
+  if(!item.ticker)return '';
+  const name=esc(item.ticker);
+  return interactive && /^[A-Z0-9][A-Z0-9.-]{0,19}$/.test(item.ticker)
+    ? `<button type="button" class="fn-ticker-btn" id="fnTicker" dir="ltr" aria-label="${esc(fnText('Open stock details for ','פתיחת פרטי מניה: ')+item.ticker)}">${name}</button>`
+    : `<bdi class="fn-ticker" dir="ltr">${name}</bdi>`;
+}
+function fnMeta(item,author=false){
+  const date=new Intl.DateTimeFormat(I18n.locale,{month:'short',day:'numeric',timeZone:'UTC'}).format(item.stamp);
+  return `<span lang="${I18n.language}" dir="${I18n.language==='he'?'rtl':'ltr'}"><time datetime="${item.date}">${esc(date)}</time> · ${item.readMinutes} ${fnText('min read','דק׳ קריאה')}${author&&item.author?` · <bdi>${esc(item.author)}</bdi>`:''}</span>`;
+}
+function fnEntry(item,lead=false){
+  const kicker=`<p class="fn-kicker" dir="auto">${esc(item.category)}</p>`;
+  const summary=item.summary?`<p class="fn-summary">${esc(item.summary)}</p>`:'';
+  return `<article class="fn-entry${lead?' fn-lead':''}" lang="${item.lang}" dir="${item.dir}">
+    ${lead?kicker:`<div class="fn-row-top">${kicker}${fnTicker(item)}</div>`}
+    <h2 class="fn-title"><button type="button" class="fn-open" data-fn-id="${esc(item.id)}">${esc(item.title)}</button></h2>
+    ${summary}<p class="fn-meta">${lead?fnTicker(item):''}${fnMeta(item)}</p>
+  </article>`;
+}
+function fnRenderFeed(){
+  $('fnSubtitle').textContent=fnText('Company deep dives','סקירות עומק על חברות');
+  const count=$('fnCount'),status=$('fnStatus'),entries=$('fnEntries');
+  count.hidden=!fnItems?.length;
+  if(fnItems?.length){
+    count.textContent=String(fnItems.length);
+    count.setAttribute('aria-label',fnText(`Articles: ${fnItems.length}`,`כתבות: ${fnItems.length}`));
+  }
+  status.textContent=fnError?fnText('Could not refresh the journal. Pull down to try again.','לא ניתן לרענן את היומן. משכו מטה לניסיון נוסף.')
+    :fnItems===null?fnText('Loading journal…','היומן נטען…')
+    :fnItems.length?'':fnText('No articles published yet.','עדיין לא פורסמו כתבות.');
+  status.hidden=!status.textContent;
+  const lead=fnItems?.find(item=>item.featured)||fnItems?.[0];
+  if(!lead){entries.replaceChildren();return;}
+  const rest=fnItems.filter(item=>item!==lead);
+  const html=fnEntry(lead,true)+(rest.length?`<p class="fn-kicker fn-more-label">${fnText('More from the journal','עוד מהיומן')}</p>`+rest.map(item=>fnEntry(item)).join(''):'');
+  entries.innerHTML=html;
+}
+async function loadFootnote(){
+  fnRequest?.abort();
+  const request=fnRequest=new AbortController();
+  const timer=setTimeout(()=>request.abort(),12000);
+  if(fnItems===null && !fnError)fnRenderFeed();
+  try{
+    const r=await fetch(`footnote.json?t=${Date.now()}`,{cache:'no-cache',signal:request.signal});
+    if(!r.ok)throw new Error('Journal unavailable');
+    const data=await r.json();
+    if(!Array.isArray(data?.items))throw new Error('Invalid journal');
+    if(fnRequest!==request)return;
+    fnItems=fnNormalize(data.items);fnError=false;
+  }catch(_){if(fnRequest!==request)return;fnError=true;}
+  finally{clearTimeout(timer);}
+  fnRequest=null;fnRenderFeed();
+}
+function fnRenderReader(item){
+  $('fnBackLabel').textContent=fnText('Back','חזרה');
+  $('fnArticle').lang=item.lang;$('fnArticle').dir=item.dir;
+  $('fnArticle').innerHTML=`<header class="fn-reader-head">
+    <p class="fn-kicker" dir="auto">${esc(item.category)}</p>
+    <h1 class="fn-title" id="fnReaderTitle" tabindex="-1">${esc(item.title)}</h1>
+    ${item.summary?`<p class="fn-deck">${esc(item.summary)}</p>`:''}
+    <div class="fn-meta">${fnTicker(item,true)}${fnMeta(item,true)}</div>
+  </header><div class="fn-body">${fnBody(item.body)}</div>`;
+}
+function fnOpenReader(item){
+  fnFeedScroll=window.scrollY;fnReader=item;
+  fnRenderReader(item);$('fnFeed').hidden=true;$('fnReader').hidden=false;
+  window.scrollTo({top:0,behavior:'instant'});$('fnReaderTitle').focus({preventScroll:true});
+}
+function fnCloseReader(restore=true){
+  if(!fnReader)return;
+  const id=fnReader.id;
+  fnReader=null;$('fnReader').hidden=true;$('fnFeed').hidden=false;
+  if(!restore)return;
+  const scroll=fnFeedScroll;
+  const target=[...$('fnEntries').querySelectorAll('[data-fn-id]')].find(b=>b.dataset.fnId===id)||$('fnTitle');
+  target.focus({preventScroll:true});
+  window.scrollTo({top:scroll,behavior:'instant'});
+  requestAnimationFrame(()=>{if(ui.tab==='footnote'&&!fnReader)window.scrollTo({top:scroll,behavior:'instant'});});
+}
+async function fnOpenStock(button){
+  if(button.getAttribute('aria-busy')==='true'||!fnReader)return;
+  const item=fnReader;
+  const key=s=>s.replace(/-IL$/,'.TA').replace(/\.V$/,'-V').replace(/\.TO$/,'-CA');
+  const ticker=key(item.ticker),isStock=m=>m&&(m.type==='stock'||m.type==='etf');
+  button.setAttribute('aria-busy','true');
+  try{
+    const dir=await loadSecDir().catch(()=>null);
+    const us=dir?.bySym.get(ticker),il=ticker.endsWith('.TA')?dir?.ilSym.get(ticker.slice(0,-3)):null;
+    const local=us?usEntry(us):il?ilEntry(il):null;
+    const stock=(isStock(local)?local:null)|| (await searchSymbols(ticker)).find(m=>isStock(m)&&key(m.sym)===ticker);
+    if(fnReader!==item || ui.tab!=='footnote' || !button.isConnected || moreIsOpen() || !$('srchOv').hidden || $('sheet').classList.contains('open'))return;
+    if(stock){openInstSheet(srchInst(stock));return;}
+    toast(fnText('Stock details are not available.','פרטי המניה אינם זמינים.'));
+  }catch(_){
+    if(fnReader===item && ui.tab==='footnote' && button.isConnected)toast(fnText('Stock details are not available.','פרטי המניה אינם זמינים.'));
+  }finally{button.removeAttribute('aria-busy');}
+}
+$('fnEntries').addEventListener('click',e=>{
+  const button=e.target.closest('[data-fn-id]');
+  const item=button&&fnItems?.find(it=>it.id===button.dataset.fnId);
+  if(item)fnOpenReader(item);
+});
+$('fnBack').addEventListener('click',()=>fnCloseReader());
+$('fnArticle').addEventListener('click',e=>{const button=e.target.closest('#fnTicker');if(button)fnOpenStock(button);});
+I18n.bind(()=>{if(ui.tab==='footnote'){fnRenderFeed();if(fnReader)fnRenderReader(fnReader);}});
+
 // ====================== navigation ======================
 
 function navOrderTranslate(root){if(I18n.language!=='en')return;const words={'סדר הסרגל התחתון':'Bottom bar order','✨ תפריט עוד':'✨ More menu','גררו כדי לקבוע את סדר התפריט.':'Drag to set the menu order.','גררו שורה למיקום הרצוי.':'Drag a row to the position you want.','בטלו סימון כדי להסתיר כפתור, וסמנו כדי להחזיר.':'Uncheck to hide a button; check to restore it.','בחרו לפחות כפתור אחד כדי לשמור.':'Select at least one button to save.','החלקה בין המסכים תעבור לפי הסדר שתבחרו.':'Screen swipes follow your chosen order.','שמירה':'Save','ביטול':'Cancel','איפוס לסדר המקורי':'Reset to original order','חפיפה':'Overlap','פיננסים':'Financials','חדשות':'News','חיפוש':'Search','שוק':'Markets','רשימת מעקב':'Watchlist','תיק':'Portfolio'};const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.nodeValue.trim();const label=words[t]||(n.parentElement.matches('#moreOrderList .nav-order-label')?I18n.t(t):t);if(label!==t)n.nodeValue=n.nodeValue.replace(t,()=>label);}root.querySelectorAll('[aria-label]').forEach(n=>{const source=n.getAttribute('aria-label');let m=source.match(/^הצגת (.+) בסרגל$/);if(m)n.setAttribute('aria-label','Show '+(words[m[1]]||m[1])+' in bottom bar');m=source.match(/^גרירת (.+) לשינוי המיקום$/);if(m)n.setAttribute('aria-label','Drag '+(words[m[1]]||I18n.t(m[1]))+' to reorder');});}
@@ -10364,7 +10584,8 @@ const MORE_PAGES = [
   {key:'market', icon:'🌐', label:'שווקים', open:()=>setTab('market')},
   {key:'rep', icon:'📊', label:'דוחות', open:()=>setTab('rep')},
   {key:'ov', icon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2" stroke="rgba(139,151,168,.6)" stroke-width="2.6" pathLength="100" stroke-dasharray="66.7 100" transform="rotate(-120 12 12)"/><circle cx="12" cy="12" r="5.2" stroke="#34d399" stroke-width="2.6" pathLength="100" stroke-dasharray="66.7 100" transform="rotate(60 12 12)"/></svg>', label:'אוברלאפ', open:()=>setTab('ov')},
-  {key:'cal', icon:'🗓️', label:'יומן כלכלי', open:()=>setTab('cal')}
+  {key:'cal', icon:'🗓️', label:'יומן כלכלי', open:()=>setTab('cal')},
+  {key:'footnote', icon:'✒️', label:'The Footnote', open:e=>{setTab('footnote');if(e.detail===0)$('fnTitle').focus({preventScroll:true});}}
 ];
 const MORE_ORDER_KEY='portfolioTracker.moreOrder.v1';
 const MORE_PAGE_BY_KEY=new Map(MORE_PAGES.map(p=>[p.key,p]));
@@ -10421,6 +10642,7 @@ function setTab(tab,{pushHistory=true,reportScroll=null}={}){if(tab==='tx')tab='
   if(navOrderDraft&&tab!=='settings'){navDragStop();navOrderDraft=null;navVisibleDraft=null;moreOrderDraft=null;navDrop('navOrder')} try{ repPopClose(); }catch(_){}
   if(!$('srchOv').hidden) srchClose();   // v66: a tab tap closes the search overlay
   try{ sessionStorage.setItem(TAB_KEY, tab); }catch(e){}
+  if(ui.tab==='footnote')fnCloseReader(false);
   if(!navRestoring && (tab!=='fin' || finSel)) navDrop('finD');   // v239: closing the finance detail by a tab switch is not a back step
   if(pushHistory && !navRestoring && tab!==ui.tab) navPush({t:'tab', tab:ui.tab});   // v87: tab switches are steps the back button retraces
   if(tab==='watch'){ wlSwapCancel(); wlMenu = null; wlGlide = null; wlLastCur = null; const strip = $('wlTabs').querySelector('.wltabs'); if(strip) strip.scrollLeft = 0; const first = wlData.lists[0]; if(first && wlData.cur!==first.id){ wlData.cur = first.id; saveWl(); } }   // v122: every watch-tab entry starts on the leftmost saved list; redraws and list swipes keep their selection
@@ -10452,6 +10674,7 @@ function setTab(tab,{pushHistory=true,reportScroll=null}={}){if(tab==='tx')tab='
   if(tab==='news')loadNewsTab();
   if(tab==='rep' && reportScroll==null){repEnter=true;loadNt('rep');}
   if(tab==='cal'){calEnter=true;loadNt('cal');}
+  if(tab==='footnote')loadFootnote();
   mktPoll();
 }
 // ---- News tab (v53): news.json (or news.md) uploaded by the owner to the same site; always fetched fresh ----
@@ -11835,7 +12058,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 469;
+const APP_VER = 470;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{
@@ -12244,6 +12467,7 @@ for(const event of ['focusin','input','change','click'])document.addEventListene
  if(event!=='focusin')d.edited=true;
 },true);
 function backLayerSync(){const found=new Map(),add=(key,el,close)=>{if(backLayerVisible(el))found.set(key,{el,close})};
+ add('footnote-reader',$('fnReader'),()=>fnCloseReader());
  // Register parent edit surfaces before their nested menus/autocomplete.
  if(idxEditing)add('index-edit',$('idxEditBar'),()=>{idxEditing=false;$('idxAc').classList.remove('open');$('idxSearch').blur();renderIdx()});
  if(mktEditing)add('market-edit',$('mktEditBar'),()=>{mktEditing=false;drawMarket()});
@@ -12323,6 +12547,7 @@ new MutationObserver(()=>backLayerSync()).observe(document.body,{subtree:true,ch
       const jobs = [refreshPrices(false, false, true)];
       if(ui.tab==='news') jobs.push(Promise.resolve().then(()=>loadNewsTab()));
       else if(ui.tab==='cal') jobs.push(Promise.resolve().then(()=>loadNt('cal')));
+      else if(ui.tab==='footnote') jobs.push(loadFootnote());
       else if(ui.tab==='market' || ui.tab==='watch') jobs.push(Promise.resolve().then(()=>mktTick()));
       await Promise.race([Promise.allSettled(jobs), new Promise(r=>setTimeout(r, 15000))]);
     }catch(e){ console.warn('pull refresh', e); }

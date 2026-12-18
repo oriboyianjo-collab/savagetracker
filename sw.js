@@ -1,7 +1,7 @@
 // Simple service worker: caches the app shell for offline use. Price APIs are never cached.
 // Company logos (Parqet / FMP image URLs – only a ticker in the URL) go to their own runtime cache, cache-first, capped at
 // LOGO_MAX entries (oldest dropped). It survives app updates (not tied to the shell version).
-const CACHE = 'portfolio-shell-v469';
+const CACHE = 'portfolio-shell-v470';
 const LOGO_CACHE = 'portfolio-logos-v1', LOGO_MAX = 120;
 const NEWS_ARCH_CACHE = 'savage-news-archive-v1', NEWS_ARCH_MAX = 96; // verified versioned pages; bounded across generations
 const AL_CACHE = 'savage-alerts-v1', AL_CFG = './__alerts/cfg';   // v187: alerts state shared with the page (prefs, ticker lists, seen keys, pending items) – on this device only
@@ -58,6 +58,7 @@ self.addEventListener('fetch', e => {
   }
   if (url.pathname.includes('/news-archive/')) return;
   if (/\/news(?:-recent)?\.(json|md)$/.test(url.pathname)) return; // v53: owner-edited news – always from the network, never cached
+  if (/\/footnote\.json$/.test(url.pathname)) return; // The Footnote editorial feed always uses the network.
   if (/\/holdings\/[^/]+\.json$/.test(url.pathname)) return; // v111: daily issuer-holdings file (public ETF data) – always from the network, never cached
   if (/\/fundamentals\.json$/.test(url.pathname)) return; // v112: daily public fundamentals file (SEC / Yahoo company data) – always from the network, never cached
   if (/\/financials\/[^/]+\.json$/.test(url.pathname)) return; // Finance-tab SEC figures – always from the network, never cached
