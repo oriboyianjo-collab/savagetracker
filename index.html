@@ -624,6 +624,7 @@ html.dark .bchip{filter:brightness(1.25)}
 nav.bottom .nav-srch{flex:0 0 60px;justify-content:flex-start;padding:0}
 nav.bottom .nav-srch>span{width:50px;height:50px;margin-top:-25px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#6366f1);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(59,130,246,.45),0 0 0 4px var(--bg-fff)}
 nav.bottom .nav-srch.on>span{background:linear-gradient(135deg,#2563eb,#4f46e5)}
+nav.bottom button,nav.bottom button:focus,nav.bottom button:focus-visible,nav.bottom button:active{outline:none;-webkit-tap-highlight-color:transparent}
 .sov{position:fixed;left:0;right:0;top:0;bottom:calc(var(--nav-h) + var(--safe-b));z-index:29;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;padding:14px 0 18px}
 .sov[hidden]{display:none}.sov-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.sov-h h3{margin:0;font-size:1.05rem}
 .sov-in input{font-size:1rem!important}.slbl{display:flex;justify-content:space-between;align-items:center;font-size:.74rem;color:var(--muted);margin:12px 2px 4px}.lnk{border:0;background:none;color:var(--primary);font:inherit;font-size:.74rem;cursor:pointer}
@@ -11828,7 +11829,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 467;
+const APP_VER = 468;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{
