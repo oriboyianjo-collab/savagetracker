@@ -1652,7 +1652,15 @@ html.dark #tab-footnote{
 .fn-kicker{margin:0;color:var(--fn-gold);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 .fn-subtitle{margin:0;color:var(--fn-muted);font-size:13px}
 .fn-count,.fn-ticker{display:inline-block;border:1px solid var(--fn-pill);border-radius:6px;padding:2px 7px;color:var(--fn-copy);font-size:11px;line-height:1.3;white-space:nowrap}
-.fn-count{position:absolute;top:4px;right:0;font-variant-numeric:tabular-nums}
+.fn-count{font-variant-numeric:tabular-nums}
+.fn-mast-top{display:flex;align-items:center;justify-content:space-between;direction:ltr;min-block-size:32px;margin-block-end:8px}
+html[dir] .fn-mast-top .nlang,html[dir] .fn-reader-bar .nlang{margin:0}
+.fn-mast-top .nlang button,.fn-reader-bar .nlang button{font-size:.78rem;padding:6px 12px;min-height:32px}
+.fn-reader-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-block:14px 10px}
+.fn-lead[dir=rtl]{text-align:right}
+.fn-lead[dir=rtl] .fn-meta{justify-content:flex-start}
+.fn-lead[dir=rtl] h2.fn-title,.fn-entry.fn-lead[dir=rtl] h2.fn-title{margin-inline:0}
+.fn-lead[dir=rtl] .fn-summary{margin-inline:0}
 #tab-footnote [hidden]{display:none}
 .fn-status{padding:24px 0;text-align:center;color:var(--fn-muted);font-size:13px}
 .fn-entry{position:relative;padding:13px 0 14px;border-block-end:1px solid var(--fn-rule)}
@@ -1674,7 +1682,6 @@ html.dark #tab-footnote{
 .fn-back{font-size:13px;font-weight:600;min-block-size:40px;display:inline-flex;gap:5px;align-items:center;color:var(--fn-muted)}
 .fn-back-arrow{font-size:21px;line-height:1}
 .fn-back:dir(rtl) .fn-back-arrow{transform:scaleX(-1)}
-.fn-reader-bar{margin-block:-5px 6px}
 .fn-reader-head{padding-block-end:18px}
 .fn-reader h1.fn-title{font-size:clamp(29px,8.1vw,40px);line-height:1.12;margin:6px 0 9px}
 .fn-deck{font-size:14px;line-height:1.55;margin:0;color:var(--fn-muted)}
@@ -2159,7 +2166,7 @@ body:has(#sheet.open[data-approved-size]) header.top .val-partial,body:has(.ib-b
     <div id="fnFeed">
       <header class="fn-mast">
         <p class="fn-kicker" lang="en" dir="ltr">Savage Tracker Journal</p>
-        <span class="fn-count" id="fnCount" hidden></span>
+        <div class="fn-mast-top"><div class="nlang" id="fnLangSeg" role="group" dir="ltr" aria-label="Article language"><button type="button" data-fnl="he" aria-pressed="false">עב</button><button type="button" data-fnl="en" aria-pressed="false">EN</button></div><span class="fn-count" id="fnCount" hidden></span></div>
         <h1 id="fnTitle" lang="en" dir="ltr" tabindex="-1">The Footnote</h1>
         <p class="fn-subtitle" id="fnSubtitle"></p>
       </header>
@@ -2167,7 +2174,7 @@ body:has(#sheet.open[data-approved-size]) header.top .val-partial,body:has(.ib-b
       <div id="fnEntries"></div>
     </div>
     <div class="fn-reader" id="fnReader" hidden>
-      <div class="fn-reader-bar"><button class="fn-back" id="fnBack" type="button"><span class="fn-back-arrow" aria-hidden="true">‹</span><span id="fnBackLabel"></span></button></div>
+      <div class="fn-reader-bar"><button class="fn-back" id="fnBack" type="button"><span class="fn-back-arrow" aria-hidden="true">‹</span><span id="fnBackLabel"></span></button><div class="nlang" id="fnLangSegReader" role="group" dir="ltr" aria-label="Article language"><button type="button" data-fnl="he" aria-pressed="false">עב</button><button type="button" data-fnl="en" aria-pressed="false">EN</button></div></div>
       <article id="fnArticle"></article>
     </div>
   </section>
@@ -10350,8 +10357,39 @@ function bankApply(){
   return bankSaveToTarget(R);
 }
 
-// ====================== The Footnote (v470) ======================
-const fnText=(en,he)=>I18n.language==='en'?en:he;
+// ====================== The Footnote (v470, language toggle v471) ======================
+const FNLANG_KEY='portfolioTracker.footnoteLang';
+function fnLang(){
+  try{
+    const v=localStorage.getItem(FNLANG_KEY);if(v==='he'||v==='en')return v;
+    const n=localStorage.getItem('portfolioTracker.newsLang');if(n==='he'||n==='en')return n;
+  }catch(_){}
+  return 'en';
+}
+const fnText=(en,he)=>fnLang()==='en'?en:he;
+const fnList=()=>fnItems?fnItems.filter(item=>item.lang===fnLang()):fnItems;
+function fnLangCtl(){
+  const cur=fnLang();
+  for(const id of ['fnLangSeg','fnLangSegReader']){
+    const c=$(id);if(!c)continue;
+    c.setAttribute('aria-label',fnText('Article language','שפת הכתבות'));
+    c.querySelectorAll('[data-fnl]').forEach(b=>{const on=b.dataset.fnl===cur;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
+  }
+}
+function fnPair(item,lang){
+  const base=item.id.replace(/-(en|he)$/,'');
+  return fnItems?.find(it=>it.lang===lang&&(it.id===base+'-'+lang||(lang==='en'&&it.id===base)))||null;
+}
+function fnSetLang(lang){
+  if(lang!=='he'&&lang!=='en'||lang===fnLang())return;
+  const open=fnReader;
+  try{localStorage.setItem(FNLANG_KEY,lang);}catch(_){}
+  const pair=open?fnPair(open,lang):null;
+  fnLangCtl();
+  if(open&&pair){fnReader=pair;fnRenderReader(pair);window.scrollTo({top:0,behavior:'instant'});}
+  else if(open){fnCloseReader(false);window.scrollTo({top:0,behavior:'instant'});}
+  fnRenderFeed();
+}
 let fnItems=null, fnError=false, fnRequest=null, fnReader=null, fnFeedScroll=0;
 function fnNormalize(items){
   const seen=new Set();
@@ -10399,8 +10437,8 @@ function fnTicker(item,interactive=false){
     : `<bdi class="fn-ticker" dir="ltr">${name}</bdi>`;
 }
 function fnMeta(item,author=false){
-  const date=new Intl.DateTimeFormat(I18n.locale,{month:'short',day:'numeric',timeZone:'UTC'}).format(item.stamp);
-  return `<span lang="${I18n.language}" dir="${I18n.language==='he'?'rtl':'ltr'}"><time datetime="${item.date}">${esc(date)}</time> · ${item.readMinutes} ${fnText('min read','דק׳ קריאה')}${author&&item.author?` · <bdi>${esc(item.author)}</bdi>`:''}</span>`;
+  const date=new Intl.DateTimeFormat(fnLang()==='he'?'he-IL':'en-US',{month:'short',day:'numeric',timeZone:'UTC'}).format(item.stamp);
+  return `<span lang="${fnLang()}" dir="${fnLang()==='he'?'rtl':'ltr'}"><time datetime="${item.date}">${esc(date)}</time> · ${item.readMinutes} ${fnText('min read','דק׳ קריאה')}${author&&item.author?` · <bdi>${esc(item.author)}</bdi>`:''}</span>`;
 }
 function fnEntry(item,lead=false){
   const kicker=`<p class="fn-kicker" dir="auto">${esc(item.category)}</p>`;
@@ -10412,21 +10450,26 @@ function fnEntry(item,lead=false){
   </article>`;
 }
 function fnRenderFeed(){
+  fnLangCtl();
+  const list=fnList(),lang=fnLang();
   $('fnSubtitle').textContent=fnText('Company deep dives','סקירות עומק על חברות');
+  $('fnSubtitle').lang=lang;$('fnSubtitle').dir=lang==='he'?'rtl':'ltr';
   const count=$('fnCount'),status=$('fnStatus'),entries=$('fnEntries');
-  count.hidden=!fnItems?.length;
-  if(fnItems?.length){
-    count.textContent=String(fnItems.length);
-    count.setAttribute('aria-label',fnText(`Articles: ${fnItems.length}`,`כתבות: ${fnItems.length}`));
+  status.lang=lang;status.dir=lang==='he'?'rtl':'ltr';
+  entries.dir=lang==='he'?'rtl':'ltr';
+  count.hidden=!list?.length;
+  if(list?.length){
+    count.textContent=String(list.length);
+    count.setAttribute('aria-label',fnText(`Articles: ${list.length}`,`כתבות: ${list.length}`));
   }
   status.textContent=fnError?fnText('Could not refresh the journal. Pull down to try again.','לא ניתן לרענן את היומן. משכו מטה לניסיון נוסף.')
     :fnItems===null?fnText('Loading journal…','היומן נטען…')
-    :fnItems.length?'':fnText('No articles published yet.','עדיין לא פורסמו כתבות.');
+    :list.length?'':fnText('No articles in English yet.','עדיין אין כתבות בעברית.');
   status.hidden=!status.textContent;
-  const lead=fnItems?.find(item=>item.featured)||fnItems?.[0];
+  const lead=list?.find(item=>item.featured)||list?.[0];
   if(!lead){entries.replaceChildren();return;}
-  const rest=fnItems.filter(item=>item!==lead);
-  const html=fnEntry(lead,true)+(rest.length?`<p class="fn-kicker fn-more-label">${fnText('More from the journal','עוד מהיומן')}</p>`+rest.map(item=>fnEntry(item)).join(''):'');
+  const rest=list.filter(item=>item!==lead);
+  const html=fnEntry(lead,true)+(rest.length?`<p class="fn-kicker fn-more-label" lang="${lang}">${fnText('More from the journal','עוד מהיומן')}</p>`+rest.map(item=>fnEntry(item)).join(''):'');
   entries.innerHTML=html;
 }
 async function loadFootnote(){
@@ -10446,7 +10489,7 @@ async function loadFootnote(){
   fnRequest=null;fnRenderFeed();
 }
 function fnRenderReader(item){
-  $('fnBackLabel').textContent=fnText('Back','חזרה');
+  $('fnBackLabel').textContent=fnText('Back','חזרה');fnLangCtl();
   $('fnArticle').lang=item.lang;$('fnArticle').dir=item.dir;
   $('fnArticle').innerHTML=`<header class="fn-reader-head">
     <p class="fn-kicker" dir="auto">${esc(item.category)}</p>
@@ -10491,10 +10534,11 @@ async function fnOpenStock(button){
 }
 $('fnEntries').addEventListener('click',e=>{
   const button=e.target.closest('[data-fn-id]');
-  const item=button&&fnItems?.find(it=>it.id===button.dataset.fnId);
+  const item=button&&fnList()?.find(it=>it.id===button.dataset.fnId);
   if(item)fnOpenReader(item);
 });
 $('fnBack').addEventListener('click',()=>fnCloseReader());
+$('tab-footnote').addEventListener('click',e=>{const b=e.target.closest('[data-fnl]');if(b)fnSetLang(b.dataset.fnl);});
 $('fnArticle').addEventListener('click',e=>{const button=e.target.closest('#fnTicker');if(button)fnOpenStock(button);});
 I18n.bind(()=>{if(ui.tab==='footnote'){fnRenderFeed();if(fnReader)fnRenderReader(fnReader);}});
 
@@ -12058,7 +12102,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 470;
+const APP_VER = 471;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{
