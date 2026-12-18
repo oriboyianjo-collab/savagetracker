@@ -1651,11 +1651,22 @@ html.dark #tab-footnote{
 .fn-mast h1{font-size:32px;line-height:1.1;margin:6px 0 3px}
 .fn-kicker{margin:0;color:var(--fn-gold);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 .fn-subtitle{margin:0;color:var(--fn-muted);font-size:13px}
-.fn-count,.fn-ticker{display:inline-block;border:1px solid var(--fn-pill);border-radius:6px;padding:2px 7px;color:var(--fn-copy);font-size:11px;line-height:1.3;white-space:nowrap}
-.fn-count{font-variant-numeric:tabular-nums}
-.fn-mast-top{display:flex;align-items:center;justify-content:space-between;direction:ltr;min-block-size:32px;margin-block-end:8px}
-html[dir] .fn-mast-top .nlang,html[dir] .fn-reader-bar .nlang{margin:0}
-.fn-mast-top .nlang button,.fn-reader-bar .nlang button{font-size:.78rem;padding:6px 12px;min-height:32px}
+.fn-ticker{display:inline-block;border:1px solid var(--fn-pill);border-radius:6px;padding:2px 7px;color:var(--fn-copy);font-size:11px;line-height:1.3;white-space:nowrap}
+.fn-search{display:flex;justify-content:center;margin-block-start:2px}
+.fn-search-pill,.fn-search-bar{box-sizing:border-box;display:flex;align-items:center;gap:5px;border:1px solid var(--fn-pill);color:var(--fn-muted)}
+.fn-search-icon{flex:none;inline-size:12px;block-size:12px}
+.fn-search-pill{gap:4px;border-radius:999px;background:none;padding:0 5px;min-block-size:21px;font:inherit;font-size:11px;line-height:1;cursor:pointer}
+.fn-search-bar{inline-size:min(312px,100%);min-block-size:27px;padding-inline-start:7px;border-radius:7px;background:color-mix(in srgb,var(--fn-head) 1.5%,transparent)}
+#fnSearchInput{appearance:none;flex:1;inline-size:0;min-inline-size:0;min-block-size:0;margin:0;padding:0;border:0;border-radius:0;background:none;color:var(--fn-head);font:inherit;font-size:12px;line-height:1.3;text-align:start}
+#fnSearchInput::placeholder{color:var(--fn-muted);opacity:1}
+.fn-search-bar input::-webkit-search-cancel-button{display:none}
+#fnSearchInput:focus{outline:none}
+.fn-search-clear{display:grid;place-items:center;flex:none;inline-size:24px;block-size:25px;padding:0;border:0;border-radius:6px;background:none;color:inherit;font:inherit;font-size:14px;line-height:1;cursor:pointer}
+.fn-search-bar:focus-within{border-color:color-mix(in srgb,var(--fn-muted) 39%,transparent)}
+.fn-search-pill,.fn-search-clear{touch-action:manipulation}
+.fn-search-pill:focus-visible,.fn-search-clear:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
+html[dir] .fn-reader-bar .nlang{margin:0}
+.fn-reader-bar .nlang button{font-size:.78rem;padding:6px 12px;min-height:32px}
 .fn-reader-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-block:14px 10px}
 .fn-lead[dir=rtl]{text-align:right}
 .fn-lead[dir=rtl] .fn-meta{justify-content:flex-start}
@@ -2166,9 +2177,16 @@ body:has(#sheet.open[data-approved-size]) header.top .val-partial,body:has(.ib-b
     <div id="fnFeed">
       <header class="fn-mast">
         <p class="fn-kicker" lang="en" dir="ltr">Savage Tracker Journal</p>
-        <div class="fn-mast-top"><div class="nlang" id="fnLangSeg" role="group" dir="ltr" aria-label="Article language"><button type="button" data-fnl="he" aria-pressed="false">עב</button><button type="button" data-fnl="en" aria-pressed="false">EN</button></div><span class="fn-count" id="fnCount" hidden></span></div>
         <h1 id="fnTitle" lang="en" dir="ltr" tabindex="-1">The Footnote</h1>
         <p class="fn-subtitle" id="fnSubtitle"></p>
+        <div class="fn-search" id="fnSearch">
+          <button type="button" class="fn-search-pill" id="fnSearchPill" aria-controls="fnSearchBar"><svg class="fn-search-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4"/><path d="m9.5 9.5 3.5 3.5"/></svg><span id="fnSearchLabel"></span></button>
+          <div class="fn-search-bar" id="fnSearchBar" role="search" hidden>
+            <svg class="fn-search-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4"/><path d="m9.5 9.5 3.5 3.5"/></svg>
+            <input id="fnSearchInput" type="search" enterkeyhint="search" autocomplete="off">
+            <button type="button" class="fn-search-clear" id="fnSearchClear">×</button>
+          </div>
+        </div>
       </header>
       <p class="fn-status" id="fnStatus" role="status" hidden></p>
       <div id="fnEntries"></div>
@@ -10595,7 +10613,7 @@ function bankApply(){
   return bankSaveToTarget(R);
 }
 
-// ====================== The Footnote (v470, language toggle v471) ======================
+// ====================== The Footnote (v470, language toggle v471, search v473) ======================
 const FNLANG_KEY='portfolioTracker.footnoteLang';
 function fnLang(){
   try{
@@ -10608,11 +10626,9 @@ const fnText=(en,he)=>fnLang()==='en'?en:he;
 const fnList=()=>fnItems?fnItems.filter(item=>item.lang===fnLang()):fnItems;
 function fnLangCtl(){
   const cur=fnLang();
-  for(const id of ['fnLangSeg','fnLangSegReader']){
-    const c=$(id);if(!c)continue;
-    c.setAttribute('aria-label',fnText('Article language','שפת הכתבות'));
-    c.querySelectorAll('[data-fnl]').forEach(b=>{const on=b.dataset.fnl===cur;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
-  }
+  const c=$('fnLangSegReader');
+  c.setAttribute('aria-label',fnText('Article language','שפת הכתבות'));
+  c.querySelectorAll('[data-fnl]').forEach(b=>{const on=b.dataset.fnl===cur;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
 }
 function fnPair(item,lang){
   const base=item.id.replace(/-(en|he)$/,'');
@@ -10687,23 +10703,42 @@ function fnEntry(item,lead=false){
     ${summary}<p class="fn-meta">${lead?fnTicker(item):''}${fnMeta(item)}</p>
   </article>`;
 }
+const fnSearchText=value=>value.normalize('NFC').toLowerCase();
+function fnMatches(item,query){
+  const sibling=fnPair(item,item.lang==='he'?'en':'he');
+  const body=Array.isArray(item.body)?item.body.join(' '):item.body;
+  return [item.title,item.ticker,item.category,item.summary,item.author,body,sibling?.ticker,sibling?.title]
+    .some(value=>value&&fnSearchText(value).includes(query));
+}
+function fnToggleSearch(open){
+  const pill=$('fnSearchPill'),bar=$('fnSearchBar'),input=$('fnSearchInput');
+  if(!open){input.value='';fnRenderResults();}
+  pill.hidden=open;bar.hidden=!open;
+  (open?input:pill).focus({preventScroll:true});
+}
 function fnRenderFeed(){
   fnLangCtl();
-  const list=fnList(),lang=fnLang();
-  $('fnSubtitle').textContent=fnText('Company deep dives','סקירות עומק על חברות');
-  $('fnSubtitle').lang=lang;$('fnSubtitle').dir=lang==='he'?'rtl':'ltr';
-  const count=$('fnCount'),status=$('fnStatus'),entries=$('fnEntries');
-  status.lang=lang;status.dir=lang==='he'?'rtl':'ltr';
-  entries.dir=lang==='he'?'rtl':'ltr';
-  count.hidden=!list?.length;
-  if(list?.length){
-    count.textContent=String(list.length);
-    count.setAttribute('aria-label',fnText(`Articles: ${list.length}`,`כתבות: ${list.length}`));
-  }
+  const lang=fnLang(),dir=lang==='he'?'rtl':'ltr';
+  const subtitle=$('fnSubtitle'),search=$('fnSearch'),input=$('fnSearchInput');
+  subtitle.textContent=fnText('Company deep dives','סקירות עומק על חברות');
+  subtitle.lang=search.lang=lang;subtitle.dir=search.dir=dir;
+  $('fnSearchLabel').textContent=fnText('Search','חיפוש');
+  input.placeholder=fnText('Search reviews, tickers, keywords...','חיפוש סקירות, טיקרים, מילות מפתח...');
+  input.setAttribute('aria-label',input.placeholder);
+  fnRenderResults();
+}
+function fnRenderResults(){
+  const input=$('fnSearchInput'),status=$('fnStatus'),entries=$('fnEntries');
+  const query=fnSearchText(input.value.trim()),lang=fnLang();
+  const list=fnList(),matches=query?list?.filter(item=>fnMatches(item,query)):list;
+  $('fnSearchClear').setAttribute('aria-label',input.value?fnText('Clear search','ניקוי חיפוש'):fnText('Close search','סגירת חיפוש'));
+  status.lang=lang;status.dir=entries.dir=lang==='he'?'rtl':'ltr';
   status.textContent=fnError?fnText('Could not refresh the journal. Pull down to try again.','לא ניתן לרענן את היומן. משכו מטה לניסיון נוסף.')
     :fnItems===null?fnText('Loading journal…','היומן נטען…')
-    :list.length?'':fnText('No articles in English yet.','עדיין אין כתבות בעברית.');
+    :matches.length?'':query?fnText('No matching reviews','לא נמצאו סקירות תואמות')
+    :fnText('No articles in English yet.','עדיין אין כתבות בעברית.');
   status.hidden=!status.textContent;
+  if(query){entries.innerHTML=matches?.map(item=>fnEntry(item)).join('')||'';return;}
   const lead=list?.find(item=>item.featured)||list?.[0];
   if(!lead){entries.replaceChildren();return;}
   const rest=list.filter(item=>item!==lead);
@@ -10775,8 +10810,18 @@ $('fnEntries').addEventListener('click',e=>{
   const item=button&&fnList()?.find(it=>it.id===button.dataset.fnId);
   if(item)fnOpenReader(item);
 });
+$('fnSearchPill').addEventListener('click',()=>fnToggleSearch(true));
+$('fnSearchInput').addEventListener('input',fnRenderResults);
+$('fnSearchClear').addEventListener('click',()=>{
+  const input=$('fnSearchInput');
+  if(input.value){input.value='';fnRenderResults();input.focus({preventScroll:true});}
+  else fnToggleSearch(false);
+});
+$('fnFeed').addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!e.isComposing&&!$('fnSearchBar').hidden){e.preventDefault();e.stopPropagation();fnToggleSearch(false);}
+});
 $('fnBack').addEventListener('click',()=>fnCloseReader());
-$('tab-footnote').addEventListener('click',e=>{const b=e.target.closest('[data-fnl]');if(b)fnSetLang(b.dataset.fnl);});
+$('fnLangSegReader').addEventListener('click',e=>{const b=e.target.closest('[data-fnl]');if(b)fnSetLang(b.dataset.fnl);});
 $('fnArticle').addEventListener('click',e=>{const button=e.target.closest('#fnTicker');if(button)fnOpenStock(button);});
 I18n.bind(()=>{if(ui.tab==='footnote'){fnRenderFeed();if(fnReader)fnRenderReader(fnReader);}});
 
@@ -12341,7 +12386,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 472;
+const APP_VER = 473;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{
@@ -12425,7 +12470,8 @@ if(/^https?:$/.test(location.protocol)){
   const set = v=>{ if(on===v) return; on = v; document.body.classList.toggle('kb-on', v); };
   const lift = el=>{ if(!el || !el.isConnected) return; const box = el.closest('.sheet') ? null : document.querySelector('header.top'), off = box ? box.getBoundingClientRect().bottom + 8 : 12;
     const sc = el.closest('.sheet-body,#sheetBody,.sheet') || null; if(sc && sc.scrollHeight > sc.clientHeight){ sc.scrollTop += el.getBoundingClientRect().top - sc.getBoundingClientRect().top - 12; return; }
-    if(!el.closest('#srchOv')) window.scrollBy({top: el.getBoundingClientRect().top - off, behavior:'auto'}); };
+    // Footnote search is already at the top of its feed; keep its masthead and clear button in place.
+    if(el.id!=='fnSearchInput'&&!el.closest('#srchOv')) window.scrollBy({top: el.getBoundingClientRect().top - off, behavior:'auto'}); };
   addEventListener('resize', ()=>{ const h = H(); if(h > maxH) maxH = h; if(on){ if(h < maxH - 120) shrunk = true; else if(shrunk){ shrunk = false; set(false); } } }, {passive:true});
   V && V.addEventListener('resize', ()=>dispatchEvent(new Event('resize')));
   maxH = H();
