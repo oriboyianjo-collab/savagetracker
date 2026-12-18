@@ -46,3 +46,4 @@ I18n.registerIds({"ui-1639":"How fund overlap works","ui-1640":"Choose two funds
 I18n.registerIds({"ui-1642":"Show fewer"});
 I18n.registerIds({"ui-1643":"Portfolio value 31.12","ui-1644":"FX rate of {date}"});
 I18n.registerIds({"ui-1645": "Gross margin (GAAP)", "ui-1646": "Next-quarter revenue guidance (GAAP)", "ui-1647": "Next-quarter diluted EPS guidance (GAAP)", "ui-1648": "Data center revenue", "ui-1649": "HBM revenue", "ui-1650": "DRAM revenue", "ui-1651": "NAND revenue", "ui-1652": "Days of inventory", "ui-1653": "Net capital expenditures", "ui-1654": "Capital expenditures"});
+I18n.registerIds({"ui-1655":"Financials ›"});

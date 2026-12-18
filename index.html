@@ -652,6 +652,7 @@ body.srch-on{overflow:hidden}
 .rrow .rnote2 b{font-weight:800;color:inherit}.rrow .rnote2 .rmore2{font-style:normal;font-weight:700;color:var(--primary);font-size:.66rem}
 .rsum{grid-column:1/-1;margin:6px 0 4px;margin-inline-start:37px;padding:8px 10px 7px;background:rgba(59,130,246,.10);border:1px solid rgba(59,130,246,.28);border-radius:12px;text-align:start;min-width:0;direction:rtl;unicode-bidi:isolate}
 html[dir=ltr] .rsum{direction:ltr}
+.rfin-link{grid-column:1/-1;justify-self:start;margin:4px 0 2px;margin-inline-start:37px;padding:3px 10px;font-size:.72rem;font-weight:600;color:#60a5fa;background:rgba(59,130,246,.10);border:1px solid rgba(59,130,246,.28);border-radius:999px;line-height:1.4;cursor:pointer}
 .rsum h4{margin:0 0 5px;font-size:.72rem;font-weight:800;color:var(--primary);letter-spacing:.01em}
 .rsum p{margin:0 0 4px;font-size:.68rem;line-height:1.4;color:var(--text)}
 .rsum .rsum-lab{margin:4px 0 1px;font-size:.66rem;color:var(--muted)}
@@ -8632,7 +8633,7 @@ function navBack(){ if(moreClose(true))return true; backLayerSync();const layer=
   try{ if(e.t==='tab'){ if($('sheet').classList.contains('open')) closeSheet(); setTab(e.tab); }
     else if(e.t==='navOrder'){navOrderDraft=null;renderSettings();}
     else if(e.t==='srch') srchHide();
-    else if(e.t==='finD'){ finSel=null; renderFin(); }   // v239: the finance detail is a back step
+    else if(e.t==='finD'){ finSel=null; renderFin(); if(e.reportScroll!=null) setTab('rep',{reportScroll:e.reportScroll}); }
     else if(e.t==='alerts') alClose();   // v239: the alerts views are back steps (list -> alerts -> settings)
     else if(e.t==='imgv') imgvHide();
     else if(e.t==='rpop') repPopClose(true);
@@ -10408,13 +10409,13 @@ let prevTab = 'portfolio';
 const TAB_KEY = 'portfolioTracker.tab';   // v57: current tab per session – a reload / pull-to-refresh comes back to it; a new app launch opens on תיק
 function openSettings(){ if(ui.tab==='settings') return; prevTab = ui.tab; try{ sessionStorage.setItem(TAB_KEY+'.prev', prevTab); }catch(e){} setTab('settings'); }
 function closeSettings(){if(navOrderDraft){navOrderClose();return;} const e = NAV[NAV.length-1]; if(e && e.t==='tab'){ navBack(); return; } if(ui.tab==='settings') setTab(prevTab||'portfolio'); }
-function setTab(tab){if(tab==='tx')tab='ov';   // legacy transactions id remains an alias for Overlap
+function setTab(tab,{pushHistory=true,reportScroll=null}={}){if(tab==='tx')tab='ov';   // legacy transactions id remains an alias for Overlap
   moreClose();
   if(navOrderDraft&&tab!=='settings'){navDragStop();navOrderDraft=null;navVisibleDraft=null;moreOrderDraft=null;navDrop('navOrder')} try{ repPopClose(); }catch(_){}
   if(!$('srchOv').hidden) srchClose();   // v66: a tab tap closes the search overlay
   try{ sessionStorage.setItem(TAB_KEY, tab); }catch(e){}
   if(!navRestoring && (tab!=='fin' || finSel)) navDrop('finD');   // v239: closing the finance detail by a tab switch is not a back step
-  if(!navRestoring && tab!==ui.tab) navPush({t:'tab', tab:ui.tab});   // v87: tab switches are steps the back button retraces
+  if(pushHistory && !navRestoring && tab!==ui.tab) navPush({t:'tab', tab:ui.tab});   // v87: tab switches are steps the back button retraces
   if(tab==='watch'){ wlSwapCancel(); wlMenu = null; wlGlide = null; wlLastCur = null; const strip = $('wlTabs').querySelector('.wltabs'); if(strip) strip.scrollLeft = 0; const first = wlData.lists[0]; if(first && wlData.cur!==first.id){ wlData.cur = first.id; saveWl(); } }   // v122: every watch-tab entry starts on the leftmost saved list; redraws and list swipes keep their selection
   if(tab==='market' && ui.tab!=='market') mktRange = '1D';
   if((tab==='perf'||tab==='portfolio') && ui.tab!==tab){ ui.perfRange = 'YTD'; syncRangeChips(); }   // v66: the performance tab always opens on YTD   // v51: reset to daily on every entry
@@ -10425,7 +10426,9 @@ function setTab(tab){if(tab==='tx')tab='ov';   // legacy transactions id remains
   document.querySelectorAll('section.tab').forEach(s=>s.classList.toggle('on', s.id==='tab-'+tab));
   navActive();
   const gs = $('btnSet'); if(gs){ gs.classList.toggle('on', tab==='settings'); gs.setAttribute('aria-pressed', String(tab==='settings')); }
-  window.scrollTo({top:0});
+  if(reportScroll==null) window.scrollTo({top:0});
+  // Defer until after the browser's own popstate scroll restoration.
+  else requestAnimationFrame(()=>{ if(ui.tab==='rep') window.scrollTo({top:reportScroll,behavior:'instant'}); });
   if(tab==='perf'){ renderPerf(); pvApply(); } else destroyPerf();
   if(tab==='fin'){ finSel=null; renderFin(); }
   if(tab==='portfolio'){ renderMini(); heatKey = ''; renderHeat(computeAll()); } else destroyMini();
@@ -10440,7 +10443,7 @@ function setTab(tab){if(tab==='tx')tab='ov';   // legacy transactions id remains
   }
   if(tab==='market')renderMarket();
   if(tab==='news')loadNewsTab();
-  if(tab==='rep'){repEnter=true;loadNt('rep');}
+  if(tab==='rep' && reportScroll==null){repEnter=true;loadNt('rep');}
   if(tab==='cal'){calEnter=true;loadNt('cal');}
   mktPoll();
 }
@@ -11200,9 +11203,12 @@ function finTplHtml(view,data){
     +'</div>'; }
 
 function openFinancials(sym){
-  if($('sheet').classList.contains('open'))closeSheet();setTab('fin');
   const ticker=String(sym||'').toUpperCase();if(!ticker)return;
-  finSel=ticker;if(!navRestoring)navPush({t:'finD'});drawFinDetail();
+  if($('sheet').classList.contains('open'))closeSheet();
+  const reportScroll=ui.tab==='rep' ? window.scrollY : null;
+  // The board remains mounted. Return to the same board view in one Back step.
+  setTab('fin',{pushHistory:reportScroll==null});
+  finSel=ticker;if(!navRestoring)navPush({t:'finD',reportScroll});drawFinDetail();
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-stock-finance]');if(b?.dataset.stockFinance)openFinancials(b.dataset.stockFinance);});
 async function drawFinDetail(){ const r=(finSorted().find(x=>x[0]===finSel))||[finSel,null,finSel];
@@ -11237,7 +11243,7 @@ document.addEventListener('click', e=>{
   const fqx=e.target.closest('#finSearchQx'); if(fqx){ finQuery=''; $('finSearchQ').value=''; $('finSearchQx').hidden=true; finShown=FIN_PAGE; drawFinList(); finQuoteVisible(); $('finSearchQ').focus(); return; }
   if(!e.target.closest('.fin-sort')){ const m=$('finSortMenu'); if(m&&!m.hidden){ m.hidden=true; $('finSortBtn').setAttribute('aria-expanded','false'); } }
   const fm=e.target.closest('#finMore'); if(fm){ finShown+=FIN_PAGE; drawFinList(); finQuoteVisible(); return; }
-  const fb=e.target.closest('#finBack'); if(fb){ navDrop('finD'); finSel=null; renderFin(); return; }
+  const fb=e.target.closest('#finBack'); if(fb){ if(NAV.at(-1)?.t==='finD' && NAV.at(-1).reportScroll!=null) navBack(); else { navDrop('finD'); finSel=null; renderFin(); } return; }
 });
 $('finSearchQ').addEventListener('input', ()=>{ finQuery=$('finSearchQ').value; $('finSearchQx').hidden=!finQuery.trim(); finShown=FIN_PAGE; drawFinList(); finQuoteVisible(); });
 
@@ -11382,7 +11388,6 @@ function drawReports(){ const repReset=repEnter; const D = ntData.rep, el = $('r
   const L = D.items.map(o=>{ const r = {}; for(const k in REP_K) r[k] = pickK(o, REP_K, k);r.view={};for(const k of ContentLanguage.HUMAN.reports)r.view[k]=ContentLanguage.displayText('reports',o,k,I18n.language); r.symbol = r.symbol.toUpperCase(); r.d = ntDate(r.date); r.tag = held.has(r.symbol) ? I18n.p("ui-1306","בתיק") : watched.has(r.symbol) ? I18n.p("ui-1307","במעקב") : ''; r.ixs = idxOf(o); r.hasIdx = hasIdxKey(o); return r; }).filter(r=>r.company || r.symbol);
   if(L.some(r=>!r.ixs.length && !r.hasIdx) && (!idxMem || Date.now()-idxMem.at > 20*3600e3)) loadIdxMem().then(m=>{ if(m && ui.tab==='rep') drawReports(); });
   L.forEach(r=>{ if(!r.ixs.length && !r.hasIdx) r.ixs = memOf(r.symbol); });
-  rsEnsure(L);
   const ixL = {}; L.forEach(r=>{ r.ixs.forEach(x=>{ if(!ixL[x.k]) ixL[x.k] = x.l; }); r.ix = r.ixs.length ? r.ixs.map(x=>x.k) : ['other']; });
   const ixOrd = [...new Set(L.flatMap(r=>r.ixs.map(x=>x.k)))].sort((a,b)=>{ const i = k=>{ const j = IDX_AL.findIndex(x=>x[0]===k); return j<0 ? 99 : j; }; return i(a)-i(b) || (ixL[a]<ixL[b]?-1:1); });
   if(ntFil.idx!=='all' && ntFil.idx!=='other' && !ixOrd.includes(ntFil.idx)) ntFil.idx = 'all';
@@ -11536,8 +11541,9 @@ function drawReports(){ const repReset=repEnter; const D = ntData.rep, el = $('r
     const whyHtml = ()=> whyL.length ? ib(whyL.map(x=>`<div>${esc(x)}</div>`).join(''), I18n.p("ui-1389","למה אין השוואה לצפי"), 'warn') : '';
     return `<article class="rrow${(ec||rc) ? ' r-'+(ec||rc) : ''}"${r.symbol ? ` data-rsym="${esc(r.symbol)}" data-rname="${esc(r.view.company)}" data-rdate="${esc(r.d)}" data-rday="${esc(String(r.date||'').slice(0,10))}" role="button" tabindex="0"` : ''}>${r.symbol ? logoHtml(r.symbol) : '<span></span>'}`+
       `<div class="rn"><div class="r1"><b class="ltr">${esc(r.symbol || r.view.company)}</b>${releaseClock}${ti}${r.tag ? `<span class="rtag">${r.tag}</span>` : ''}<span class="rix">${ix}</span>${whyHtml(r)}</div><small class="rmeta"><span class="rcompany">${esc(shortN(r.symbol ? r.view.company : ''))}${r.quarter ? ' · '+esc(r.quarter) : ''}</span>${ntFil.sort==='cap' && multiDay ? '<bdi class="rdate num">'+esc(fmtDate(r.d))+'</bdi>' : ''}${ntFil.sort==='cap' ? '<bdi class="rcap num">'+(r.capV ? fmtCap(r.capV) : I18n.p("ui-1390","שווי לא ידוע"))+'</bdi>' : ''}</small>${callHtml}</div>`+
-      `<div class="rv">${val('EPS', r.epsEst, r.eps, ec, eu ? null : surp(e2, e1), E, tagB(r.epsEstB, r.epsB, r.epsCur||r.epsActCur), false, null, false, eu, srcOf(r.epsEstB))}</div><div class="rv">${val(I18n.p("ui-1391","הכנסות"), r.revEst, r.rev, rc, isRng ? null : surp(r2, r1), R, tagB(r.revEstB, r.revB, r.revCur||r.revActCur), true, RR, isRng, ru, srcOf(r.revEstB))}</div>${link}`+rsumHtml(r)+
-      (r.note ? `<div class="rnote2" role="button" tabindex="0" aria-expanded="false" data-rnote><span>${repNoteHtml(r.view.note)}</span>${r.view.note.length > 90 || (r.view.note.match(/\n/g)||[]).length >= 2 ? I18n.p("ui-1392","<i class=\"rmore2\">עוד ▾</i>") : ''}</div>` : '')+`</article>`; };
+      `<div class="rv">${val('EPS', r.epsEst, r.eps, ec, eu ? null : surp(e2, e1), E, tagB(r.epsEstB, r.epsB, r.epsCur||r.epsActCur), false, null, false, eu, srcOf(r.epsEstB))}</div><div class="rv">${val(I18n.p("ui-1391","הכנסות"), r.revEst, r.rev, rc, isRng ? null : surp(r2, r1), R, tagB(r.revEstB, r.revB, r.revCur||r.revActCur), true, RR, isRng, ru, srcOf(r.revEstB))}</div>${link}`+
+      (r.note ? `<div class="rnote2" role="button" tabindex="0" aria-expanded="false" data-rnote><span>${repNoteHtml(r.view.note)}</span>${r.view.note.length > 90 || (r.view.note.match(/\n/g)||[]).length >= 2 ? I18n.p("ui-1392","<i class=\"rmore2\">עוד ▾</i>") : ''}</div>` : '')+
+      (r.symbol ? `<button type="button" class="rfin-link" data-stock-finance="${esc(r.symbol)}">${I18n.p("ui-1655","פיננסים ›")}</button>` : '')+`</article>`; };
   const grp = (A)=>{ let h = '', last = null; A.forEach(r=>{ if(r.d!==last){ last = r.d; h += `<div class="rday">${dayHead(r.d)}</div>`; } h += card(r); }); return h; };
   // v186: in market-cap sort the list is one global ranking – no day/section group headers; the card shows its date when the filter spans days
   const multiDay = new Set(M.map(r=>r.d)).size > 1;
@@ -11613,8 +11619,11 @@ $('repSi').addEventListener('click', ()=>{ repPopClose(); repSearchUi(true); set
 $('repQx').addEventListener('click', ()=>{ $('repQ').value = ''; ntFil.q = ''; repShow = 60; repSearchUi(false); drawReports(); });
 $('repFil').addEventListener('click', e=>{ const b = e.target.closest('[data-rf],[data-rd],[data-ri],[data-rt],[data-rdate]'); if(!b) return; repPopClose(); if(b.hasAttribute('data-rdate')){openRepDateRange();return;} if(b.dataset.rt) ntFil.tm = b.dataset.rt; if(b.dataset.rf) ntFil.rep = b.dataset.rf; if(b.dataset.rd) ntFil.day = b.dataset.rd; if(b.dataset.ri) ntFil.idx = b.dataset.ri; repShow = 60; drawReports(); });
 $('repList').addEventListener('click', e=>{ const n = e.target.closest('[data-rnote]'); if(n){ e.preventDefault(); e.stopPropagation(); const o = !n.classList.contains('open'); n.classList.toggle('open', o); n.setAttribute('aria-expanded', String(o)); const mo = n.querySelector('.rmore2'); if(mo) mo.textContent = o ? I18n.p("ui-1420","פחות ▴") : I18n.p("ui-1421","עוד ▾"); return; } }, true);
-$('repList').addEventListener('click', e=>{ if(e.target.closest('[data-rnote]')) return; if(e.target.closest('[data-rmore]')){ repShow += 60; drawReports(); return; } if(e.target.closest('a')) return;
+$('repList').addEventListener('click', e=>{ if(e.target.closest('[data-rnote],[data-stock-finance]')) return; if(e.target.closest('[data-rmore]')){ repShow += 60; drawReports(); return; } if(e.target.closest('a')) return;
   const c = e.target.closest('[data-rsym]'); if(c) openInstSheet(srchInst({sym:c.dataset.rsym, name:c.dataset.rname||'', type:'stock'}), '1D'); });
+$('repList').addEventListener('keydown', e=>{
+  if((e.key==='Enter' || e.key===' ') && e.target.matches('article.rrow[data-rsym]')){ e.preventDefault(); if(!e.repeat)e.target.click(); }
+});
 $('calFil').addEventListener('click', e=>{ const b = e.target.closest('[data-cf]'); if(!b) return; const c=b.dataset.cf; if(c==='imp') ntFil.calImportant=!ntFil.calImportant; else if(c==='US'||c==='EU') ntFil.calRegions=ntFil.calRegions.includes(c)?ntFil.calRegions.filter(x=>x!==c):[...ntFil.calRegions,c]; drawCal(); });
 // v111: calendar note collapse – tap the note or עוד ▾ to expand, פחות ▴ to collapse (same pattern as report notes)
 $('calList').addEventListener('click', e=>{ const hit = e.target.closest('.cnote, .cmore'); if(!hit) return; const small = hit.closest('small'), cn = small && small.querySelector('.cnote'); if(!cn) return; e.preventDefault(); e.stopPropagation(); const o = !cn.classList.contains('open'); cn.classList.toggle('open', o); cn.setAttribute('aria-expanded', String(o)); const mo = small.querySelector('.cmore'); if(mo) mo.textContent = o ? I18n.p("ui-1422","פחות ▴") : I18n.p("ui-1423","עוד ▾"); });
@@ -11819,7 +11828,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 466;
+const APP_VER = 467;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{
