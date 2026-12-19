@@ -105,7 +105,7 @@ function mkRender(nowIso,data,opt={}){
   const Real=Date, fixed=new Real(nowIso).getTime();
   class FD extends Real{constructor(...a){ if(a.length) super(...a); else super(fixed); } static now(){return fixed;}}
   const sparks=[]; const out={html:''};
-  const fsrc=[cut('function addDays(ds, n){','}'),cut('function zoned(tz, now){','min:(+p.hour%24)*60 + +p.minute};\n}'),cut('const US_HOLIDAYS',"']);"),cut('const US_EARLY',"']);"),cut('const CME_IDX_FULL','15*60e3; }'),cut("const FUT = [{k:'spx'",';'),
+  const fsrc=[cut('function addDays(ds, n){','}'),cut('function usTradingDay(','settling:false}; }'),cut('function zoned(tz, now){','min:(+p.hour%24)*60 + +p.minute};\n}'),cut('const US_HOLIDAYS',"']);"),cut('const US_EARLY',"']);"),cut('const CME_IDX_FULL','15*60e3; }'),cut("const FUT = [{k:'spx'",';'),
    cut('function usSession(now){',"'post' : 'closed';\n}"),cut('function futSessKind(now){','return \'\'; }'),cut('function idxCashOk(x){','}'),cut('function idxQ(x, now){','return null; }'),cut('function futLine(k, now){',"</div>`; }"),miniSrc,fxSrc,cut('function idxCashSpark(','; }'),rsrc].join('\n');
   const sb={Date:FD,Intl,console,idxData:data,tzFmt:{},idxDrag:null,idxEditing:false, addDays:sandbox.addDays,
    cnbcSymbol:s=>s,marketOf:()=> 'us',OFFH_IDX:/^\.(SPX|NDX|DJI|RUT|IXIC)$/,fpUsLocked:s=>!/^[@.]|=/.test(s),fpRegPrev:()=>null,barSlot:fn=>fn(),portSparkSessions:(bs,d)=>new Map([[d,bs.filter(b=>b.tradeTimeinMills>=fixed-2*3600e3).map(b=>b.close)]]),

@@ -12,11 +12,8 @@ for(const lang of ['en','he'])assert.ok(releases[`v${appVersion}`][lang].every(n
 assert.doesNotMatch(source.match(/<header class="top">[\s\S]*?<\/header>/)[0],/bugReportOpen/);
 assert.match(source,/<div id="mx-scroll">\s*<button type="button" class="mx-item" id="bugReportOpen" aria-haspopup="dialog" aria-controls="bugReport">/);
 const regularPill=source.match(/nav\.bottom #mx-popover \.mx-item\{([^}]*)\}/)[1];
-const bugPill=source.match(/nav\.bottom #mx-popover #bugReportOpen\{([^}]*)\}/)[1];
 assert.match(regularPill,/block-size:38px/);
-for(const setting of ['flex:none','block-size:23px','min-height:23px','height:23px','align-items:center','padding-inline:10px','gap:5px','margin-block-start:-1px'])assert.ok(bugPill.includes(setting),setting);
-assert.match(source,/#bugReportOpen \.mx-icon\{inline-size:13px;block-size:13px\}/);
-assert.match(source,/#bugReportOpen \.mx-name\{font-size:12px\}/);
+assert.doesNotMatch(source,/#bugReportOpen\s*(?:\.mx-(?:icon|name)\s*)?\{/,'Report a Bug inherits the same pill, icon and label rules as every More item');
 const dialogHtml=source.match(/<dialog id="bugReport"[\s\S]*?<\/dialog>/)[0];
 assert.match(dialogHtml,/lang="en" dir="ltr"/);
 assert.match(dialogHtml,/<textarea id="bugReportText" maxlength="2000" required/);

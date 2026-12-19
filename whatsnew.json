@@ -1,4 +1,8 @@
 {
+  "v483": {
+    "he": ["תיקון צבע גרף קטן לפי מחיר הסגירה", "דיווח באג בגודל רגיל בתפריט More"],
+    "en": ["Match mini-chart color to official close", "Restore the standard Bug Report pill"]
+  },
   "v482": {
     "he": ["כפתור דיווח הבאגים הוקטן בתפריט More"],
     "en": ["Compact bug report button in More menu"]
