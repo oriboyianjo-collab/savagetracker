@@ -1659,6 +1659,15 @@ html.dark #tab-footnote mark { background:#facc15; color:#111827; }
 .fn-mast h1{font-size:32px;line-height:1.1;margin:6px 0 3px}
 .fn-kicker{margin:0;color:var(--fn-gold);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 .fn-subtitle{margin:0;color:var(--fn-muted);font-size:13px}
+.fn-disclosure{color:var(--fn-muted);font-size:12px;line-height:1.5}
+.fn-feed-disclosure{max-inline-size:470px;margin:7px auto 6px}
+.fn-reader-disclosure{border-block-start:1px solid var(--fn-rule);margin-block-start:18px;padding-block-start:10px;text-align:start}
+.fn-reader-disclosure p{margin:8px 0 0;color:var(--fn-copy)}
+.fn-reader-disclosure summary,.fn-terms>summary{cursor:pointer;touch-action:manipulation}
+.fn-reader-disclosure summary:focus-visible,.fn-terms>summary:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.fn-terms>summary{font-size:.92rem;font-weight:700}
+.fn-terms h4{margin-block:12px 6px}
+.fn-terms p{margin:0 0 8px;font-size:.82rem;line-height:1.5;text-align:start;color:var(--muted)}
 .fn-ticker{display:inline-block;border:1px solid var(--fn-pill);border-radius:6px;padding:2px 7px;color:var(--fn-copy);font-size:11px;line-height:1.3;white-space:nowrap}
 .fn-search{display:flex;justify-content:center;margin-block-start:2px}
 .fn-search-pill,.fn-search-bar{box-sizing:border-box;display:flex;align-items:center;gap:5px;border:1px solid var(--fn-pill);color:var(--fn-muted)}
@@ -2225,6 +2234,7 @@ body:has(#sheet.open[data-approved-size]) header.top .val-partial,body:has(.ib-b
         <p class="fn-kicker" lang="en" dir="ltr">Savage Tracker Journal</p>
         <h1 id="fnTitle" lang="en" dir="ltr" tabindex="-1">The Footnote</h1>
         <p class="fn-subtitle" id="fnSubtitle"></p>
+        <p class="fn-disclosure fn-feed-disclosure" id="fnFeedDisclosure"></p>
         <div class="fn-search" id="fnSearch">
           <button type="button" class="fn-search-pill" id="fnSearchPill" aria-controls="fnSearchBar"><svg class="fn-search-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4"/><path d="m9.5 9.5 3.5 3.5"/></svg><span id="fnSearchLabel"></span></button>
           <div class="fn-search-bar" id="fnSearchBar" role="search" hidden>
@@ -2240,6 +2250,12 @@ body:has(#sheet.open[data-approved-size]) header.top .val-partial,body:has(.ib-b
     <div class="fn-reader" id="fnReader" hidden>
       <div class="fn-reader-bar"><button class="fn-back" id="fnBack" type="button"><span class="fn-back-arrow" aria-hidden="true">‹</span><span id="fnBackLabel"></span></button><div class="nlang" id="fnLangSegReader" role="group" dir="ltr" aria-label="Article language"><button type="button" data-fnl="he" aria-pressed="false">עב</button><button type="button" data-fnl="en" aria-pressed="false">EN</button></div></div>
       <article id="fnArticle"></article>
+      <footer class="fn-disclosure fn-reader-disclosure" id="fnReaderDisclosure">
+        <details>
+          <summary></summary>
+          <p></p>
+        </details>
+      </footer>
     </div>
   </section>
 </main>
@@ -9569,7 +9585,9 @@ ${I18n.p("ui-1033","\n    <div class=\"set-sec al-row\" id=\"alRow\" role=\"butt
   chartsSec.innerHTML='<div><h4></h4><div class="al-sub"></div></div><span class="al-chev">‹</span>';
   chartsSec.querySelector('h4').textContent='📈 '+ChartPrefs.tr('title');
   chartsSec.querySelector('.al-sub').textContent=ChartPrefs.tr('sub');
-  navSec.after(chartsSec); chartsSec.onclick=()=>{
+  navSec.after(chartsSec);
+  chartsSec.insertAdjacentHTML('afterend',fnTermsHtml());
+  chartsSec.onclick=()=>{
     ChartPrefs.render($('settingsCard'),{legacy:ChartTools.legacyPrefs,toast,back:closeChartsSettings});
     window.scrollTo(0,0); backLayerSync(); $('chartsSettingsPage').querySelector('button').focus({preventScroll:true});
   };
@@ -10725,6 +10743,25 @@ function bankApply(){
 
 // ====================== The Footnote (v470, language toggle v471, search v473) ======================
 const FNLANG_KEY='portfolioTracker.footnoteLang';
+// Editorial must reassess the personal-interest statement before publishing future articles.
+const FN_DISCLOSURE = {
+  he: {
+    short: "מידע כללי וניתוח שוק בלבד. אינו ייעוץ השקעות ואינו תחליף לייעוץ המתחשב בנסיבותיו האישיות של כל אדם. לבעל האתר אין עניין אישי בניירות הערך המסוקרים.",
+    full: "התוכן במדור זה הוא מידע כללי וניתוח שוק בלבד, אינו ייעוץ השקעות, שיווק השקעות או המלצה לקנות, למכור או להחזיק נייר ערך כלשהו, ואינו תחליף לייעוץ המתחשב בנתונים ובצרכים האישיים של כל אדם. בעל האתר אינו בעל רישיון ייעוץ השקעות. לבעל האתר אין עניין אישי בניירות הערך המסוקרים. המידע מבוסס על מקורות פומביים ועשוי לכלול טעויות; אין התחייבות לעדכון. כל פעולה על סמך התוכן היא באחריות הקורא בלבד."
+  },
+  en: {
+    short: "General market information and analysis only. Not investment advice and not a substitute for advice tailored to each person's individual circumstances. The site owner has no personal interest in the securities covered.",
+    full: "This content is general market information and analysis only. It is not investment advice, investment marketing, or a recommendation to buy, sell or hold any security, and it is not a substitute for advice that takes into account each person's individual circumstances and needs. The site owner is not a licensed investment adviser. The site owner has no personal interest in the securities covered. The information is based on public sources and may contain errors; there is no obligation to update it. Any action taken based on this content is the reader's sole responsibility."
+  }
+};
+function fnTermsHtml(){
+  const appLang=I18n.language==='en'?'en':'he',other=appLang==='en'?'he':'en';
+  return `<details class="set-sec fn-terms" id="fnTerms">
+    <summary>${appLang==='en'?'Terms of Use':'תנאי שימוש'}</summary>
+    <h4 lang="en" dir="ltr">The Footnote</h4>
+    ${[appLang,other].map(lang=>`<p lang="${lang}" dir="${lang==='he'?'rtl':'ltr'}">${esc(FN_DISCLOSURE[lang].full)}</p>`).join('')}
+  </details>`;
+}
 function fnLang(){
   try{
     const v=localStorage.getItem(FNLANG_KEY);if(v==='he'||v==='en')return v;
@@ -10906,7 +10943,9 @@ function fnRenderFeed(){
   const lang=fnLang(),dir=lang==='he'?'rtl':'ltr';
   const subtitle=$('fnSubtitle'),search=$('fnSearch'),input=$('fnSearchInput');
   subtitle.textContent=fnText('Company deep dives','סקירות עומק על חברות');
-  subtitle.lang=search.lang=lang;subtitle.dir=search.dir=dir;
+  const disclosure=$('fnFeedDisclosure');
+  subtitle.lang=search.lang=disclosure.lang=lang;subtitle.dir=search.dir=disclosure.dir=dir;
+  disclosure.textContent=FN_DISCLOSURE[lang].short;
   $('fnSearchLabel').textContent=fnText('Search','חיפוש');
   input.placeholder=fnText('Search reviews, tickers, keywords...','חיפוש סקירות, טיקרים, מילות מפתח...');
   input.setAttribute('aria-label',input.placeholder);
@@ -10963,6 +11002,10 @@ function fnRenderReader(item){
     ${item.summary?`<p class="fn-deck">${fnHl(item.summary,query)}</p>`:''}
     <div class="fn-meta">${fnTicker(item,true,query)}${fnMeta(item,true,query)}</div>
   </header><div class="fn-body">${fnBody(item.body,query)}</div>`;
+  const disclosure=$('fnReaderDisclosure'),copy=FN_DISCLOSURE[item.lang];
+  disclosure.lang=item.lang;disclosure.dir=item.dir;
+  disclosure.querySelector('summary').textContent=copy.short;
+  disclosure.querySelector('p').textContent=copy.full;
 }
 function fnOpenReader(item){
   fnFeedScroll=window.scrollY;fnReader=item;
@@ -10973,6 +11016,7 @@ function fnCloseReader(restore=true){
   if(!fnReader)return;
   const id=fnReader.id;
   fnReader=null;$('fnReader').hidden=true;$('fnArticle').replaceChildren();$('fnFeed').hidden=false;
+  $('fnReaderDisclosure').querySelector('details').open=false;
   if(!restore)return;
   const scroll=fnFeedScroll;
   const target=[...$('fnEntries').querySelectorAll('[data-fn-id]')].find(b=>b.dataset.fnId===id)||$('fnTitle');
@@ -12584,7 +12628,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 483;
+const APP_VER = 484;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{
