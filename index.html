@@ -10653,6 +10653,7 @@ function fnNormalize(items){
   return items.flatMap(row=>{
     if(!row || typeof row!=='object')return [];
     const id=text(row.id),title=text(row.title),summary=text(row.summary),date=text(row.date);
+    const time=typeof row.time==='string'&&/^\d{2}:\d{2}$/.test(row.time)?row.time:'';
     const stamp=new Date(date+'T00:00:00Z');
     if(!id || !title || seen.has(id) || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(+stamp) || stamp.toISOString().slice(0,10)!==date)return [];
     seen.add(id);
@@ -10660,9 +10661,9 @@ function fnNormalize(items){
     const lang=row.lang==='he'||row.lang==='en'?row.lang:/[\u0590-\u05ff]/.test(title+' '+summary)?'he':'en';
     const words=((Array.isArray(body)?body.join(' '):body).trim()||summary).match(/[\p{L}\p{N}]+/gu)||[];
     const readMinutes=Number.isFinite(row.readMinutes)&&row.readMinutes>0?Math.max(1,Math.round(row.readMinutes)):Math.max(1,Math.ceil(words.length/220));
-    return [{id,title,summary,date,stamp,body,lang,dir:lang==='he'?'rtl':'ltr',readMinutes,
+    return [{id,title,summary,date,time,stamp,body,lang,dir:lang==='he'?'rtl':'ltr',readMinutes,
       featured:row.featured===true, ticker:text(row.ticker).toUpperCase(),category:text(row.category)||'COMPANY REVIEW',author:text(row.author)}];
-  }).sort((a,b)=>b.date.localeCompare(a.date));
+  }).sort((a,b)=>b.date.localeCompare(a.date)||b.time.localeCompare(a.time));
 }
 const fnSearchText=value=>value.normalize('NFC').toLowerCase();
 const fnSearchQuery=()=>fnSearchText($('fnSearchInput').value.trim());
@@ -10748,7 +10749,7 @@ function fnTicker(item,interactive=false,query=''){
 }
 function fnMeta(item,author=false,query=''){
   const date=new Intl.DateTimeFormat(fnLang()==='he'?'he-IL':'en-US',{month:'short',day:'numeric',timeZone:'UTC'}).format(item.stamp);
-  return `<span lang="${fnLang()}" dir="${fnLang()==='he'?'rtl':'ltr'}"><time datetime="${item.date}">${esc(date)}</time> · ${item.readMinutes} ${fnText('min read','דק׳ קריאה')}${author&&item.author?` · <bdi>${fnHl(item.author,query)}</bdi>`:''}</span>`;
+  return `<span lang="${fnLang()}" dir="${fnLang()==='he'?'rtl':'ltr'}"><time datetime="${item.date}">${esc(date)}</time>${item.time?` · <bdi dir="ltr">${esc(item.time)}</bdi>`:''} · ${item.readMinutes} ${fnText('min read','דק׳ קריאה')}${author&&item.author?` · <bdi>${fnHl(item.author,query)}</bdi>`:''}</span>`;
 }
 function fnEntry(item,lead=false,query=''){
   const kicker=`<p class="fn-kicker" dir="auto">${fnHl(item.category,query)}</p>`;
@@ -12446,7 +12447,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 474;
+const APP_VER = 475;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{
