@@ -72,6 +72,43 @@ function newsCandidates(before, after, log = console.log) {
   return { items: [...selected, ...newestNews(after).filter(item => !revisedIds.has(newsId(item)))], updates };
 }
 
+// ST-83 (19.12.2026): since 18.12 the news publisher writes suppress_push:true on live items too, which muted every news push.
+// Narrow exception: ignore suppress_push ONLY for an item that is (a) newly added in this exact commit range (its ID was not in
+// the previous news.json), (b) not a historical backfill (history_insert !== true), (c) uploaded after the fix cutoff below,
+// (d) uploaded within the last 24h, and (e) not sourced from more than one day earlier. Everything already published stays muted,
+// so deploying this cannot burst old items. Score bar, daily cap, night bar and same-story dedup still apply unchanged.
+const LIVE_SUPPRESS_BYPASS_AFTER = Date.parse('2026-12-19T16:00:00Z');   // 19.12.2026 18:00 Israel
+function israelWallMs(v) {
+  const m = String(v || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?/);
+  if (!m) return NaN;   // date-only or missing: cannot prove freshness, no bypass
+  const guess = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0));
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Jerusalem', hourCycle: 'h23',
+    year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' })
+    .formatToParts(new Date(guess)).map(p => [p.type, p.value]));
+  const asUtc = Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour % 24, +parts.minute, +parts.second);
+  return guess - (asUtc - guess);
+}
+function liveSuppressBypass(item, freshIds, now) {
+  if (!item || item.history_insert === true) return false;
+  const id = newsId(item);
+  if (!id || !(freshIds instanceof Set) || !freshIds.has(id)) return false;
+  const up = israelWallMs(item['הועלה'] || item['תאריך']);
+  if (!Number.isFinite(up) || up <= LIVE_SUPPRESS_BYPASS_AFTER) return false;
+  const t = now.getTime();
+  if (up > t + 3600e3 || t - up > 24 * 3600e3) return false;
+  const spd = String(item.source_published_date || '').slice(0, 10);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(spd)) {
+    const upDay = String(item['הועלה'] || item['תאריך']).slice(0, 10);
+    if ((Date.parse(upDay) - Date.parse(spd)) / 864e5 > 1) return false;
+  }
+  return true;
+}
+function freshNewsIds(before, after) {
+  if (!Array.isArray(before) || !Array.isArray(after)) return new Set();
+  const had = new Set(before.filter(newsId).map(newsId));
+  return new Set(after.filter(newsId).map(newsId).filter(id => !had.has(id)));
+}
+
 // ST-PUSH-FILTER (Part A, review v1): score the newest-80 list plus same-ID revisions and attach
 // score/type/push_title to COPIES for transport metadata, separate from public rows. The
 // array read from news.json and the file on disk are never mutated, nothing is written back, and
@@ -159,13 +196,16 @@ function scoreNewsForPush(items, opts = {}) {
     const payload = () => ({ ...item, score: r.score, score_type: r.type, push_title: title });
     const baseId = newsId(item), id = updates.get(baseId) || baseId;
     if (!st) {   // no usable state: fixed 13/15 floor only
-      if (pushScore.pushable(r, item, now)) out.push(payload()); else omitted++;
+      const bypass = item && item.suppress_push === true && liveSuppressBypass(item, opts.freshIds, now);
+      if (item && item.history_insert === true) omitted++;
+      else if (pushScore.pushable(r, bypass ? { ...item, suppress_push: false } : item, now)) out.push(payload()); else omitted++;
       continue;
     }
     if (id && relIds.has(id)) continue;                             // just released from the overnight hold; already in the payload
     if (id && st.ids.includes(id)) { seen++; continue; }                // v2: already sent in a previous run; only NEW items go in the payload (state is saved only after a successful POST, so a failed run re-sends them)
+    if (item && item.history_insert === true) { omitted++; continue; }   // ST-83: historical backfill never pushes
     if (id && st.holds.some((h) => h.id === id || (!updates.has(baseId) && newsId(h.payload) === baseId))) continue;              // already held from tonight; it releases in the morning once
-    if (item && item.suppress_push === true) { omitted++; continue; }   // read, never write
+    if (item && item.suppress_push === true && !liveSuppressBypass(item, opts.freshIds, now)) { omitted++; continue; }   // read, never write (ST-83 narrow exception)
     if (pushScore.isFollowUp(item || {}) && r.score < pushScore.DUP_BYPASS) { omitted++; continue; }   // one story, one push
     const p = pushScore.targetsFor(il.weekend);
     if (st.count >= p.cap && r.score < pushScore.DUP_BYPASS) { capped++; continue; }   // hard cap: a full stop below 80; score >= 80 still goes (and counts, so the day may close slightly over the cap)
@@ -189,7 +229,7 @@ function scoreNewsForPush(items, opts = {}) {
   }
   return { news: out, omitted, errors, held, capped, folded, released, seen };
 }
-module.exports = { footnoteCandidates, publicationPayload, newsCandidates, alertReports, scoreNewsForPush, loadPushState, savePushState, freshState, STATE_FILE };
+module.exports = { liveSuppressBypass, freshNewsIds, LIVE_SUPPRESS_BYPASS_AFTER, footnoteCandidates, publicationPayload, newsCandidates, alertReports, scoreNewsForPush, loadPushState, savePushState, freshState, STATE_FILE };
 
 // A complete pair is one publication. Missing/unavailable snapshots never replay the archive.
 function footnoteCandidates(before,after){
@@ -223,6 +263,7 @@ if (require.main === module) (async () => {
     const previousNews = show(before, 'news.json');
     if (!Array.isArray(previousNews) && before && !/^0+$/.test(before)) warn('Previous news version unavailable; no same-ID revisions selected');
     ({ items: news, updates } = newsCandidates(previousNews, n));
+    var freshIds = freshNewsIds(previousNews, n);
     const r1 = show(after, 'reports.json'), r0 = show(before, 'reports.json');
     if (Array.isArray(r1) && Array.isArray(r0)) reports = alertReports(r0, r1);   // only rows whose change can raise a new alert
 
@@ -234,7 +275,7 @@ if (require.main === module) (async () => {
   if (news.length) {
     try {
       st = loadPushState(new Date(commitTime));
-      const s = scoreNewsForPush(news, { now: new Date(commitTime), state: st, updates });
+      const s = scoreNewsForPush(news, { now: new Date(commitTime), state: st, updates, freshIds: typeof freshIds === 'undefined' ? new Set() : freshIds });
       // v2: state is saved after the POST succeeds (or when there is nothing to POST), so items of a failed run count as new again next run
       const parts = [];
       if (s.omitted) parts.push(s.omitted + ' below the bar');

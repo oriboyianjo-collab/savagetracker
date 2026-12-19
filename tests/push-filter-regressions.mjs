@@ -327,5 +327,25 @@ for (const withState of [false, true]) {
   ok('same-ID: cap logs the exact skipped count once', logs.length === 1 && logs[0] === '2 revisions skipped (cap)');
 }
 
+// ST-83: suppress_push is ignored only for newly added, live, fresh items uploaded after the fix cutoff.
+{
+  const base = { ...FIXTURE[0], history_insert: false, suppress_push: true };
+  const before = Array.from({ length: 80 }, (_, i) => ({ ...base, 'מזהה': 'old-' + i, 'הועלה': '2026-12-19 17:00', 'תאריך': '2026-12-19 17:00' }));
+  const now = new Date('2026-12-19T17:01:00Z');   // 19:01 Israel, after the 18:00 cutoff
+  const item = (id, extra = {}) => ({ ...base, 'מזהה': id, 'הועלה': '2026-12-19 19:00', 'תאריך': '2026-12-19 19:00', source_published_date: '2026-12-19', ...extra });
+  const kept = (added, prev = before) => {
+    const after = [...added, ...prev];
+    const { items, updates } = pn.newsCandidates(prev, after);
+    return pn.scoreNewsForPush(items, { rank: RANK, now, state: st('2026-12-19'), updates, freshIds: pn.freshNewsIds(prev, after), _score: () => ({ score: 60, type: 'other' }) }).news.map(x => x['מזהה']);
+  };
+  ok('ST-83: already-published live items with suppress_push stay muted', kept([]).length === 0);
+  ok('ST-83: a new live item uploaded after the cutoff is scored normally despite suppress_push', kept([item('live-new')]).join() === 'live-new');
+  ok('ST-83: a new backfill item (history_insert true) never pushes', kept([item('back-new', { history_insert: true })]).length === 0);
+  ok('ST-83: a new live item uploaded before the cutoff stays muted', kept([item('pre-cutoff', { 'הועלה': '2026-12-19 18:00', 'תאריך': '2026-12-19 18:00' })]).length === 0);
+  ok('ST-83: a new live item sourced more than one day earlier stays muted', kept([item('old-source', { source_published_date: '2026-12-15' })]).length === 0);
+  ok('ST-83: a new live item with a date-only upload stamp stays muted', kept([item('date-only', { 'הועלה': '2026-12-19', 'תאריך': '2026-12-19' })]).length === 0);
+  ok('ST-83: without a previous news.json nothing is treated as newly added', pn.freshNewsIds(null, before).size === 0);
+}
+
 console.log(failed ? failed + ' FAILURES' : 'ALL PASS');
 process.exit(failed ? 1 : 0);
