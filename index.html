@@ -1644,6 +1644,8 @@ html.dark #tab-footnote{
   --fn-head:#f3f4f6;--fn-copy:#cbd5e1;--fn-muted:#94a3b8;--fn-gold:#c8b88a;
   --fn-rule:rgba(255,255,255,.12);--fn-pill:rgba(255,255,255,.2);
 }
+#tab-footnote mark { background:#fde047; color:#1f2937; border-radius:3px; padding:0 1px; }
+html.dark #tab-footnote mark { background:#facc15; color:#111827; }
 .fn-mast,.fn-reader-head{border-block-end:1px solid var(--fn-rule);position:relative}
 .fn-mast::after,.fn-reader-head::after{content:'';position:absolute;inset-inline:0;inset-block-end:3px;border-block-end:1px solid var(--fn-rule);pointer-events:none}
 .fn-mast{padding:8px 0 17px;text-align:center}
@@ -10662,15 +10664,69 @@ function fnNormalize(items){
       featured:row.featured===true, ticker:text(row.ticker).toUpperCase(),category:text(row.category)||'COMPANY REVIEW',author:text(row.author)}];
   }).sort((a,b)=>b.date.localeCompare(a.date));
 }
-function fnBody(body){
-  if(Array.isArray(body))return body.map(p=>p.trim()).filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('');
+const fnSearchText=value=>value.normalize('NFC').toLowerCase();
+const fnSearchQuery=()=>fnSearchText($('fnSearchInput').value.trim());
+function fnHighlightRanges(text,query){
+  if(!query)return [];
+  const folded=fnSearchText(text);
+  let k=folded.indexOf(query);
+  if(k===-1)return [];
+  // Lowercasing can expand a character (e.g. İ). Map folded offsets back to text.
+  const starts=[],ends=[];
+  if(folded.length!==text.length){
+    let i=0;
+    for(const ch of text){
+      const end=i+ch.length;
+      for(let n=0;n<ch.toLowerCase().length;n++){starts.push(i);ends.push(end);}
+      i=end;
+    }
+  }
+  const ranges=[];
+  while(k!==-1){
+    const start=starts[k]??k,end=ends[k+query.length-1]??(k+query.length);
+    ranges.push([start,end]);
+    let next=k+query.length;
+    while(starts[next]<end)next++;
+    k=folded.indexOf(query,next);
+  }
+  return ranges;
+}
+function fnHl(raw,query,body=false,joinLines=false){
+  if(!query&&!body)return esc(raw);
+  const text=query?raw.normalize('NFC'):raw;
+  const display=joinLines?text.replace(/\n/g,' '):text;
+  const ranges=fnHighlightRanges(display,query);
+  const slice=(a,b)=>esc(display.slice(a,b));
+  const piece=(a,b)=>{
+    let out='',at=a;
+    for(const [start,end] of ranges){
+      if(end<=a)continue;
+      if(start>=b)break;
+      const l=Math.max(start,a),r=Math.min(end,b);
+      out+=slice(at,l)+'<mark>'+slice(l,r)+'</mark>';at=r;
+    }
+    return out+slice(at,b);
+  };
+  if(!body)return ranges.length?piece(0,display.length):esc(raw);
+  // As in News, only paired **text** is markup. Match it before joining body lines.
+  const bold=/\*\*([^*\n]+)\*\*/g;
+  let out='',at=0,m;
+  while((m=bold.exec(text))){
+    out+=piece(at,m.index)+'<strong>'+piece(m.index+2,bold.lastIndex-2)+'</strong>';
+    at=bold.lastIndex;
+  }
+  return out+piece(at,text.length);
+}
+function fnBody(body,query){
+  if(Array.isArray(body))return body.map(p=>p.trim()).filter(Boolean).map(p=>`<p>${fnHl(p,query,true)}</p>`).join('');
   // Parse only the three editorial marks; article text is always plain text, never HTML.
   const out=[];
   let lines=[],kind='';
   const flush=()=>{
     if(!lines.length)return;
-    if(kind==='list')out.push(`<ul>${lines.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`);
-    else out.push(`<${kind}>${esc(lines.join(' '))}</${kind}>`);
+    if(kind==='list')out.push(`<ul>${lines.map(t=>`<li>${fnHl(t,query,true)}</li>`).join('')}</ul>`);
+    else if(kind==='h2')out.push(`<h2>${fnHl(lines[0],query)}</h2>`);
+    else out.push(`<${kind}>${fnHl(lines.join('\n'),query,true,true)}</${kind}>`);
     lines=[];
   };
   for(const raw of body.split(/\r?\n/)){
@@ -10683,27 +10739,26 @@ function fnBody(body){
   }
   flush();return out.join('');
 }
-function fnTicker(item,interactive=false){
+function fnTicker(item,interactive=false,query=''){
   if(!item.ticker)return '';
-  const name=esc(item.ticker);
+  const name=fnHl(item.ticker,query);
   return interactive && /^[A-Z0-9][A-Z0-9.-]{0,19}$/.test(item.ticker)
     ? `<button type="button" class="fn-ticker-btn" id="fnTicker" dir="ltr" aria-label="${esc(fnText('Open stock details for ','פתיחת פרטי מניה: ')+item.ticker)}">${name}</button>`
     : `<bdi class="fn-ticker" dir="ltr">${name}</bdi>`;
 }
-function fnMeta(item,author=false){
+function fnMeta(item,author=false,query=''){
   const date=new Intl.DateTimeFormat(fnLang()==='he'?'he-IL':'en-US',{month:'short',day:'numeric',timeZone:'UTC'}).format(item.stamp);
-  return `<span lang="${fnLang()}" dir="${fnLang()==='he'?'rtl':'ltr'}"><time datetime="${item.date}">${esc(date)}</time> · ${item.readMinutes} ${fnText('min read','דק׳ קריאה')}${author&&item.author?` · <bdi>${esc(item.author)}</bdi>`:''}</span>`;
+  return `<span lang="${fnLang()}" dir="${fnLang()==='he'?'rtl':'ltr'}"><time datetime="${item.date}">${esc(date)}</time> · ${item.readMinutes} ${fnText('min read','דק׳ קריאה')}${author&&item.author?` · <bdi>${fnHl(item.author,query)}</bdi>`:''}</span>`;
 }
-function fnEntry(item,lead=false){
-  const kicker=`<p class="fn-kicker" dir="auto">${esc(item.category)}</p>`;
-  const summary=item.summary?`<p class="fn-summary">${esc(item.summary)}</p>`:'';
+function fnEntry(item,lead=false,query=''){
+  const kicker=`<p class="fn-kicker" dir="auto">${fnHl(item.category,query)}</p>`;
+  const summary=item.summary?`<p class="fn-summary">${fnHl(item.summary,query)}</p>`:'';
   return `<article class="fn-entry${lead?' fn-lead':''}" lang="${item.lang}" dir="${item.dir}">
-    ${lead?kicker:`<div class="fn-row-top">${kicker}${fnTicker(item)}</div>`}
-    <h2 class="fn-title"><button type="button" class="fn-open" data-fn-id="${esc(item.id)}">${esc(item.title)}</button></h2>
-    ${summary}<p class="fn-meta">${lead?fnTicker(item):''}${fnMeta(item)}</p>
+    ${lead?kicker:`<div class="fn-row-top">${kicker}${fnTicker(item,false,query)}</div>`}
+    <h2 class="fn-title"><button type="button" class="fn-open" data-fn-id="${esc(item.id)}">${fnHl(item.title,query)}</button></h2>
+    ${summary}<p class="fn-meta">${lead?fnTicker(item,false,query):''}${fnMeta(item,!!query,query)}</p>
   </article>`;
 }
-const fnSearchText=value=>value.normalize('NFC').toLowerCase();
 function fnMatches(item,query){
   const sibling=fnPair(item,item.lang==='he'?'en':'he');
   const body=Array.isArray(item.body)?item.body.join(' '):item.body;
@@ -10712,7 +10767,7 @@ function fnMatches(item,query){
 }
 function fnToggleSearch(open){
   const pill=$('fnSearchPill'),bar=$('fnSearchBar'),input=$('fnSearchInput');
-  if(!open){input.value='';fnRenderResults();}
+  if(!open){input.value='';fnSearchChanged();}
   pill.hidden=open;bar.hidden=!open;
   (open?input:pill).focus({preventScroll:true});
 }
@@ -10729,7 +10784,7 @@ function fnRenderFeed(){
 }
 function fnRenderResults(){
   const input=$('fnSearchInput'),status=$('fnStatus'),entries=$('fnEntries');
-  const query=fnSearchText(input.value.trim()),lang=fnLang();
+  const query=fnSearchQuery(),lang=fnLang();
   const list=fnList(),matches=query?list?.filter(item=>fnMatches(item,query)):list;
   $('fnSearchClear').setAttribute('aria-label',input.value?fnText('Clear search','ניקוי חיפוש'):fnText('Close search','סגירת חיפוש'));
   status.lang=lang;status.dir=entries.dir=lang==='he'?'rtl':'ltr';
@@ -10738,7 +10793,7 @@ function fnRenderResults(){
     :matches.length?'':query?fnText('No matching reviews','לא נמצאו סקירות תואמות')
     :fnText('No articles in English yet.','עדיין אין כתבות בעברית.');
   status.hidden=!status.textContent;
-  if(query){entries.innerHTML=matches?.map(item=>fnEntry(item)).join('')||'';return;}
+  if(query){entries.innerHTML=matches?.map(item=>fnEntry(item,false,query)).join('')||'';return;}
   const lead=list?.find(item=>item.featured)||list?.[0];
   if(!lead){entries.replaceChildren();return;}
   const rest=list.filter(item=>item!==lead);
@@ -10762,14 +10817,15 @@ async function loadFootnote(){
   fnRequest=null;fnRenderFeed();
 }
 function fnRenderReader(item){
+  const query=fnSearchQuery();
   $('fnBackLabel').textContent=fnText('Back','חזרה');fnLangCtl();
   $('fnArticle').lang=item.lang;$('fnArticle').dir=item.dir;
   $('fnArticle').innerHTML=`<header class="fn-reader-head">
-    <p class="fn-kicker" dir="auto">${esc(item.category)}</p>
-    <h1 class="fn-title" id="fnReaderTitle" tabindex="-1">${esc(item.title)}</h1>
-    ${item.summary?`<p class="fn-deck">${esc(item.summary)}</p>`:''}
-    <div class="fn-meta">${fnTicker(item,true)}${fnMeta(item,true)}</div>
-  </header><div class="fn-body">${fnBody(item.body)}</div>`;
+    <p class="fn-kicker" dir="auto">${fnHl(item.category,query)}</p>
+    <h1 class="fn-title" id="fnReaderTitle" tabindex="-1">${fnHl(item.title,query)}</h1>
+    ${item.summary?`<p class="fn-deck">${fnHl(item.summary,query)}</p>`:''}
+    <div class="fn-meta">${fnTicker(item,true,query)}${fnMeta(item,true,query)}</div>
+  </header><div class="fn-body">${fnBody(item.body,query)}</div>`;
 }
 function fnOpenReader(item){
   fnFeedScroll=window.scrollY;fnReader=item;
@@ -10779,7 +10835,7 @@ function fnOpenReader(item){
 function fnCloseReader(restore=true){
   if(!fnReader)return;
   const id=fnReader.id;
-  fnReader=null;$('fnReader').hidden=true;$('fnFeed').hidden=false;
+  fnReader=null;$('fnReader').hidden=true;$('fnArticle').replaceChildren();$('fnFeed').hidden=false;
   if(!restore)return;
   const scroll=fnFeedScroll;
   const target=[...$('fnEntries').querySelectorAll('[data-fn-id]')].find(b=>b.dataset.fnId===id)||$('fnTitle');
@@ -10811,10 +10867,14 @@ $('fnEntries').addEventListener('click',e=>{
   if(item)fnOpenReader(item);
 });
 $('fnSearchPill').addEventListener('click',()=>fnToggleSearch(true));
-$('fnSearchInput').addEventListener('input',fnRenderResults);
+function fnSearchChanged(){
+  fnRenderResults();
+  if(fnReader)fnRenderReader(fnReader);
+}
+$('fnSearchInput').addEventListener('input',fnSearchChanged);
 $('fnSearchClear').addEventListener('click',()=>{
   const input=$('fnSearchInput');
-  if(input.value){input.value='';fnRenderResults();input.focus({preventScroll:true});}
+  if(input.value){input.value='';fnSearchChanged();input.focus({preventScroll:true});}
   else fnToggleSearch(false);
 });
 $('fnFeed').addEventListener('keydown',e=>{
@@ -12386,7 +12446,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 473;
+const APP_VER = 474;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{
