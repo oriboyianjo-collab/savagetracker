@@ -1,11 +1,11 @@
 // Simple service worker: caches the app shell for offline use. Price APIs are never cached.
 // Company logos (Parqet / FMP image URLs – only a ticker in the URL) go to their own runtime cache, cache-first, capped at
 // LOGO_MAX entries (oldest dropped). It survives app updates (not tied to the shell version).
-const CACHE = 'portfolio-shell-v476';
+const CACHE = 'portfolio-shell-v477';
 const LOGO_CACHE = 'portfolio-logos-v1', LOGO_MAX = 120;
 const NEWS_ARCH_CACHE = 'savage-news-archive-v1', NEWS_ARCH_MAX = 96; // verified versioned pages; bounded across generations
-const AL_CACHE = 'savage-alerts-v1', AL_CFG = './__alerts/cfg';   // v187: alerts state shared with the page (prefs, ticker lists, seen keys, pending items) – on this device only
-const SHELL = ['./portfolio-currency.js?v=partial-value-1','./portfolio-fx.js','./portfolio-tax-fx.js','./mini-ema.js','./mini-ema.css','./mini-sma.js','./mini-sma.css','./chart-tools.css?v=267','./', './index.html', './logos/spdr.png', './logos/ishares.png', './manifest.json', './icon-192.png?v=33', './icon-512.png?v=33', './icon-maskable-512.png?v=33', './apple-touch-icon.png?v=33', './logo.svg?v=33', './favicon-32.png?v=33', './tax-data.json?v=33', './alerts-core.js?v=272', './badge-mono-96.png','./i18n-runtime.js','./i18n-en.js','./content-language.js',
+const AL_CACHE = 'savage-alerts-v1', AL_CFG = './__alerts/cfg', AL_FOOTNOTE = './__alerts/footnote';   // v187: alerts state shared with the page (prefs, ticker lists, seen keys, pending items) – on this device only
+const SHELL = ['./portfolio-currency.js?v=partial-value-1','./portfolio-fx.js','./portfolio-tax-fx.js','./mini-ema.js','./mini-ema.css','./mini-sma.js','./mini-sma.css','./chart-tools.css?v=267','./', './index.html', './logos/spdr.png', './logos/ishares.png', './manifest.json', './icon-192.png?v=33', './icon-512.png?v=33', './icon-maskable-512.png?v=33', './apple-touch-icon.png?v=33', './logo.svg?v=33', './favicon-32.png?v=33', './tax-data.json?v=33', './alerts-core.js?v=273', './badge-mono-96.png','./i18n-runtime.js','./i18n-en.js','./content-language.js',
   './sc-charts.js', './chart-prefs.js', './chart-prefs.css',
   'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js'];   // Excel reader for the bank-file import (code only; files are parsed on the device)
 self.addEventListener('install', e => {
@@ -81,12 +81,12 @@ self.addEventListener('fetch', e => {
 });
 
 // ---- v187: alerts (news / earnings reports / price moves) ----
-try{ importScripts('./alerts-core.js?v=272','./content-language.js'); }catch(e){}
+try{ importScripts('./alerts-core.js?v=273','./content-language.js'); }catch(e){}
 const alGet = () => caches.open(AL_CACHE).then(c=>c.match(AL_CFG)).then(r=>r ? r.json() : null).catch(()=>null);
 const alPut = cfg => caches.open(AL_CACHE).then(c=>c.put(AL_CFG, new Response(JSON.stringify(cfg), {headers:{'Content-Type':'application/json'}}))).catch(()=>null);
 const alNotifyText = (s, lang) => (self.AlertsCore && self.AlertsCore.notifyText) ? self.AlertsCore.notifyText(s, lang) : (s||'');
-// Ori 2026-12-10: no title line on any alert, only the body text
-const alShow = it => self.registration.showNotification('', {body: alNotifyText(it.body||'', it.lang), icon:'icon-192.png', badge:'badge-mono-96.png', tag: it.key, lang:it.lang==='en'?'en':'he', dir:it.lang==='en'?'ltr':'rtl',
+// News and Footnote titles use the shared mapping; other notification titles stay as they were.
+const alShow = it => self.registration.showNotification(self.AlertsCore?.notificationTitle?.(it) ?? '', {body: alNotifyText(it.body||'', it.lang), icon:'icon-192.png', badge:'badge-mono-96.png', tag: it.key, lang:it.lang==='en'?'en':'he', dir:it.lang==='en'?'ltr':'rtl',
   data:{url: self.registration.scope + '?al=' + encodeURIComponent(it.kind||'') + '&s=' + encodeURIComponent(it.sym||'') + '&k=' + encodeURIComponent(it.key||'')}});
 async function alAdd(items, fromPush){   // record in the shared state (the page merges “pending” into its in-app list) and notify
   const cfg = (await alGet()) || {}; cfg.seen = cfg.seen||[]; cfg.pending = cfg.pending||[];
@@ -98,6 +98,37 @@ async function alAdd(items, fromPush){   // record in the shared state (the page
   if(fresh.length > 4) await alShow({key:'more|'+Date.now(), kind:'news', title:'🔔 עוד '+(fresh.length-4)+' התראות', body:'פתחו את האפליקציה לרשימה המלאה'});
   return fresh.length;
 }
+// Web Push and the local fallback share one per-review receipt. The first local read is a silent baseline.
+let alFootnoteWork=Promise.resolve();
+const alFootnoteQueue=fn=>{const next=alFootnoteWork.then(fn);alFootnoteWork=next.catch(()=>{});return next;};
+async function alFootnoteState(){
+  const cache=await caches.open(AL_CACHE);
+  const state=await cache.match(AL_FOOTNOTE).then(r=>r?.json()).catch(()=>null)||{known:null,delivered:[]};
+  const save=()=>cache.put(AL_FOOTNOTE,new Response(JSON.stringify(state),{headers:{'Content-Type':'application/json'}}));
+  return {state,save};
+}
+async function alFootnoteDeliver(it,state,save){
+  if(!/^fn\|[a-z0-9][a-z0-9-]{0,95}$/.test(it.key||'')||state.delivered.includes(it.key))return;
+  await alAdd([it],true);
+  state.delivered=[...state.delivered,it.key].slice(-800);
+  await save();
+}
+function alFootnotePoll(){return alFootnoteQueue(async()=>{
+  const cfg=await alGet();
+  if(!cfg?.prefs||!self.AlertsCore?.footnotePairs)return;
+  const {state,save}=await alFootnoteState();
+  if(!cfg.prefs.on||cfg.prefs.footnote===false||cfg.footnoteRemote){if(state.known!==null){state.known=null;await save();}return;}
+  const res=await fetch(new URL('footnote.json',self.registration.scope),{cache:'no-cache'}).catch(()=>null);
+  const feed=res?.ok?await res.json().catch(()=>null):null;
+  if(!Array.isArray(feed?.items))return;
+  const pairs=self.AlertsCore.footnotePairs(feed.items);
+  if(state.known){
+    const known=new Set(state.known);
+    for(const it of self.AlertsCore.footnoteAlerts(pairs.filter(p=>!known.has(p.id)),cfg.prefs,cfg.footnoteLang||cfg.lang))await alFootnoteDeliver(it,state,save);
+  }
+  state.known=pairs.map(p=>p.id);await save();
+});}
+self.addEventListener('message', e=>{if(e.data?.checkFootnote)e.waitUntil(alFootnotePoll());});
 async function alPeriodic(){   // background check (Chrome/Android installed PWA only; the browser decides how often)
   const cfg = await alGet(); if(!cfg || !cfg.prefs || !cfg.prefs.on || !self.AlertsCore) return;
   const get = f => fetch(f, {cache:'no-store'}).then(r=>r.ok ? r.json() : []).catch(()=>[]);
@@ -106,10 +137,17 @@ async function alPeriodic(){   // background check (Chrome/Android installed PWA
   let englishReadyIds=[];if(cfg.lang==='en'&&self.ContentLanguage){const c=await self.ContentLanguage.prepare('news',news),pending=new Set(c.pending.map(x=>x.id));englishReadyIds=news.filter(x=>typeof x['מזהה']==='string'&&x['מזהה']&&!pending.has(self.ContentLanguage.originalIdentity('news',x))).map(x=>x['מזהה']);}let items = self.AlertsCore.detect({news, reports,lang:cfg.lang,englishReadyIds,prefs:cfg.prefs, hold:cfg.hold, watch:cfg.watch, muted:cfg.muted}).map(x=>Object.assign({lang:cfg.lang==='en'?'en':'he'},x));
   if(!cfg.init){ cfg.init = true; cfg.seen = (cfg.seen||[]).concat(items.filter(i=>i.base).map(i=>i.key)); await alPut(cfg); items = items.filter(i=>!i.base); }   // first run: don't flood with old news
   await alAdd(items, false);
+  await alFootnotePoll();
 }
 self.addEventListener('periodicsync', e => { if(e.tag === 'savage-alerts') e.waitUntil(alPeriodic()); });
 self.addEventListener('push', e => {   // Web Push from the Cloudflare Worker: {key, kind, sym, title, body}
   let d = {}; try{ d = e.data ? e.data.json() : {}; }catch(_){ d = {title: e.data ? e.data.text() : ''}; }
+  if(d.kind==='footnote'){
+    e.waitUntil(alFootnoteQueue(async()=>{
+      const cfg=await alGet();if(!cfg?.prefs?.on||cfg.prefs.footnote===false)return;
+      const {state,save}=await alFootnoteState();await alFootnoteDeliver(d,state,save);
+    }));return;
+  }
   if(!d.title) d.title = 'Savage Tracker'; if(!d.key) d.key = 'p|' + Date.now();
   e.waitUntil(alAdd([d], true).then(n => n ? null : alShow(d)));   // already shown by the page / periodic check (same key) -> not shown twice
 });

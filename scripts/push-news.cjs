@@ -73,7 +73,7 @@ function newsCandidates(before, after, log = console.log) {
 }
 
 // ST-PUSH-FILTER (Part A, review v1): score the newest-80 list plus same-ID revisions and attach
-// score/type/push_title to COPIES for the Worker intent payload. This is notification-only: the
+// score/type/push_title to COPIES for transport metadata, separate from public rows. The
 // array read from news.json and the file on disk are never mutated, nothing is written back, and
 // items below the bar are omitted from the POST body only (they stay published in the app).
 // Fail-safe: a scorer exception is logged, the push for THAT item is skipped, the rest continue,
@@ -113,7 +113,7 @@ function savePushState(s) {
 function scoreNewsForPush(items, opts = {}) {
   const rank = opts.rank || pushScore.loadRank(opts.rankFile);
   const now = opts.now != null ? new Date(opts.now) : new Date();
-  const scoreFn = opts._score || pushScore.score, buildFn = opts._build || pushScore.build;
+  const scoreFn = opts._score || pushScore.score;
   const warnFn = opts.warn || warn;
   const out = []; let omitted = 0, errors = 0, held = 0, capped = 0, folded = 0, released = 0, seen = 0;
   const relIds = new Set();
@@ -150,7 +150,7 @@ function scoreNewsForPush(items, opts = {}) {
     try {
       const sa = pushScore.toScorerArticle(item);
       r = scoreFn(sa, { rank });
-      title = buildFn(sa, r);
+      title = globalThis.AlertsCore.newsNotificationTitle(item);
     } catch (e) {
       errors++;
       warnFn('scorer failed for ' + ((item && item['מזהה']) || '?') + ': ' + e.message + '; push skipped for this item');
@@ -189,14 +189,35 @@ function scoreNewsForPush(items, opts = {}) {
   }
   return { news: out, omitted, errors, held, capped, folded, released, seen };
 }
-module.exports = { newsCandidates, alertReports, scoreNewsForPush, loadPushState, savePushState, freshState, STATE_FILE };
+module.exports = { footnoteCandidates, publicationPayload, newsCandidates, alertReports, scoreNewsForPush, loadPushState, savePushState, freshState, STATE_FILE };
+
+// A complete pair is one publication. Missing/unavailable snapshots never replay the archive.
+function footnoteCandidates(before,after){
+  if(!Array.isArray(before?.items)||!Array.isArray(after?.items))return [];
+  const pair=globalThis.AlertsCore.footnotePairs;
+  const had=new Set(pair(before.items).map(row=>row.id));
+  return pair(after.items).filter(row=>!had.has(row.id));
+}
+
+// Keep notification metadata beside the exact public rows; schema 2 hashes each row as-is.
+function publicationPayload(commit,commitTime,news,reports,footnotes=[]){
+  const newsMeta=[];
+  const publicNews=news.map(({score,score_type,push_title:_,...item})=>{
+    newsMeta.push({id:newsId(item),score,score_type,push_title:globalThis.AlertsCore.newsNotificationTitle(item)});
+    return item;
+  });
+  return {schema:2,commit,commitTime,news:publicNews,reports,newsMeta,footnotes};
+}
 
 if (require.main === module) (async () => {
   if (!key)throw new Error('PUSH_NEWS_KEY missing; nothing queued');
   const after = arg('after') || 'HEAD', before = arg('before');
-  let news = [], reports = [], updates;
+  let news = [], reports = [], footnotes = [], updates;
   if(arg('test'))throw new Error('Test sends disabled; use local queue tests');
-  {
+  const changed=before&&git('diff','--name-only',before,after,'--','news.json','reports.json','footnote.json');
+  const footnoteOnly=typeof changed==='string'&&changed.trim()==='footnote.json';
+  footnotes=footnoteCandidates(show(before,'footnote.json'),show(after,'footnote.json'));
+  if(!footnoteOnly){
     const n = show(after, 'news.json'); if(!Array.isArray(n))throw new Error('Exact triggering news version unavailable; refusing moving-main fallback');
     // Full original records preserve IDs, clocks, versions and verified translations for public readiness checks.
     const previousNews = show(before, 'news.json');
@@ -206,7 +227,7 @@ if (require.main === module) (async () => {
     if (Array.isArray(r1) && Array.isArray(r0)) reports = alertReports(r0, r1);   // only rows whose change can raise a new alert
 
   }
-  if (!news.length && !reports.length) { console.log('push-news: nothing to send (0 new items; feed unchanged)'); return; }
+  if (!news.length && !reports.length && !footnotes.length) { console.log('push-news: nothing to send (0 new items; feed unchanged)'); return; }
   const commit=git('rev-parse',after)?.trim();if(!commit)throw new Error('Exact commit unavailable');
   const commitTime=Number(git('show','-s','--format=%ct',after)?.trim())*1000;
   let st = null;
@@ -232,8 +253,8 @@ if (require.main === module) (async () => {
       news = [];
     }
   }
-  if (!news.length && !reports.length) { if (st) savePushState(st); console.log('push-news: nothing to send (0 new items; feed unchanged)'); return; }
-  const body = JSON.stringify({ schema:2, commit, commitTime, news, reports });
+  if (!news.length && !reports.length && !footnotes.length) { if (st) savePushState(st); console.log('push-news: nothing to send (0 new items; feed unchanged)'); return; }
+  const body = JSON.stringify(publicationPayload(commit, commitTime, news, reports, footnotes));
   if(Buffer.byteLength(body)>1000000)throw new Error('Publication intent exceeds safe request size');
   // Retry transient failures (network, 429, 5xx such as a Cloudflare daily-limit 500) with backoff: ~3.5 min in total.
   // Fail fast only on a definite configuration answer from the Worker (401 key, 404 route, JSON 503 "not configured").

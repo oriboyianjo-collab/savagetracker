@@ -44,6 +44,49 @@
     if(/^(OpenAI|ONYX)\b/.test(title))return 'micro';
     return '';
   }
+  const titleTicker = value => {
+    const sym=typeof value==='string'?value.trim().toUpperCase():'';
+    return /^[A-Z][A-Z0-9.\-]{0,14}$/.test(sym)?sym:'';
+  };
+  function newsNotificationTitle(item){
+    if(item?.kind==='footnote')return 'The Footnote';
+    if(!item||newsCategory(item)==='macro')return 'News';
+    const symbols=Array.isArray(item.symbols)?item.symbols:[];
+    const ticker=titleTicker(item.ticker)||symbols.map(titleTicker).find(Boolean)||newsSyms(item)[0];
+    return ticker?ticker+' News':'News';
+  }
+  function notificationTitle(item,fallback=''){
+    if(item.kind==='footnote')return 'The Footnote';
+    if(item.kind!=='news'||String(item.key||'').startsWith('more|'))return fallback;
+    const title=item.notificationTitle||item.title;
+    if(title==='News'||title==='The Footnote'||/^[A-Z][A-Z0-9.\-]{0,14} News$/.test(title))return title;
+    const ticker=titleTicker(item.sym);
+    return ticker?ticker+' News':'News';
+  }
+  function footnotePairs(items){
+    const pairs=new Map();
+    for(const row of Array.isArray(items)?items:[]){
+      const id=typeof row?.id==='string'?row.id.trim():'';
+      const title=typeof row?.title==='string'?row.title.trim():'';
+      const suffix=/-(en|he)$/.exec(id)?.[1];
+      const lang=row?.lang==='en'||row?.lang==='he'?row.lang:suffix||(/[\u0590-\u05ff]/.test(title)?'he':'en');
+      const base=id.replace(/-(en|he)$/,'');
+      if(!/^[a-z0-9][a-z0-9-]{0,95}$/.test(base)||!title||(suffix&&suffix!==lang))continue;
+      const pair=pairs.get(base)||{id:base};
+      if(!pair[lang]||(suffix&&pair[lang].id===base))pair[lang]={id,lang,title,ticker:titleTicker(row.ticker),
+        summary:typeof row.summary==='string'?row.summary.trim():''};
+      pairs.set(base,pair);
+    }
+    return [...pairs.values()].filter(p=>p.en&&p.he);
+  }
+  function footnoteAlerts(pairs,prefs,lang){
+    if(prefs?.on===false||prefs?.footnote===false)return [];
+    return pairs.map(pair=>{
+      const row=lang==='he'?pair.he:pair.en;
+      return {key:'fn|'+pair.id,kind:'footnote',sym:row.ticker,title:'The Footnote',
+        body:(row.ticker?row.ticker+' — ':'')+row.title,lang:row.lang};
+    });
+  }
   const has = v => v!=null && String(v).trim()!=='' && !/^(לא|n\/?a|-|—)$/i.test(String(v).trim());
   const when = m => m==='before' ? 'לפני פתיחת המסחר' : m==='after' ? 'אחרי סגירת המסחר' : '';
   // -> [{key, kind:'news'|'rep', sym, title, body, base}]  (base=true: “already happened” type, swallowed on the very first run)
@@ -69,7 +112,7 @@
       if(!personal&&!syms.length&&!broad)return;
       const t = String(x['כותרת']||'').trim(); if(!t) return;
       const key='n|'+H(t+'|'+(x['הועלה']||x['תאריך']||'')); if(NEWS_REPAIR_BASELINE.has(key))return;
-      out.push({key, kind:'news', sym:syms[0]||'', title:syms.length ? (en?'📰 News about ':'📰 חדשות על ')+syms.join(', ') : (en?'📰 News':'📰 חדשות'), body:displayNews(x).slice(0,180), base:true});
+      out.push({key, kind:'news', sym:syms[0]||'', notificationTitle:newsNotificationTitle(x), title:syms.length ? (en?'📰 News about ':'📰 חדשות על ')+syms.join(', ') : (en?'📰 News':'📰 חדשות'), body:displayNews(x).slice(0,180), base:true});
     });
     const today = ilDate(0), tmr = ilDate(1), old = ilDate(-3), hr = ilHour();
     (Array.isArray(o.reports)?o.reports:[]).forEach(r=>{
@@ -91,5 +134,5 @@
     if(s.charAt(0)===RLM || s.charAt(0)===RLE) return s;
     return RLM+RLE+s+PDF;
   }
-  g.AlertsCore = {SECTORS,newsSelection,taggedSymbols,newsSectors,matchNews,newsCategory,detect, newsSyms, ilDate, H, newestNews, notifyText};
+  g.AlertsCore = {SECTORS,newsSelection,taggedSymbols,newsSectors,matchNews,newsCategory,newsNotificationTitle,notificationTitle,footnotePairs,footnoteAlerts,detect, newsSyms, ilDate, H, newestNews, notifyText};
 })(typeof self!=='undefined' ? self : globalThis);

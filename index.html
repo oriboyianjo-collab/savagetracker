@@ -10646,13 +10646,14 @@ function fnSetLang(lang){
   if(lang!=='he'&&lang!=='en'||lang===fnLang())return;
   const open=fnReader;
   try{localStorage.setItem(FNLANG_KEY,lang);}catch(_){}
+  if(alP?.on){alSync();alPushSoon();}
   const pair=open?fnPair(open,lang):null;
   fnLangCtl();
   if(open&&pair){fnReader=pair;fnRenderReader(pair);window.scrollTo({top:0,behavior:'instant'});}
   else if(open){fnCloseReader(false);window.scrollTo({top:0,behavior:'instant'});}
   fnRenderFeed();
 }
-let fnItems=null, fnError=false, fnRequest=null, fnReader=null, fnFeedScroll=0;
+let fnItems=null, fnError=false, fnRequest=null, fnReader=null, fnFeedScroll=0, fnAlertTarget=null;
 function fnNormalize(items){
   const seen=new Set();
   const text=v=>typeof v==='string'?v.trim():'';
@@ -10822,6 +10823,13 @@ async function loadFootnote(){
   }catch(_){if(fnRequest!==request)return;fnError=true;}
   finally{clearTimeout(timer);}
   fnRequest=null;fnRenderFeed();
+  if(ui.tab==='footnote'&&fnAlertTarget&&!fnError){
+    const base=fnAlertTarget;
+    fnAlertTarget=null;
+    const matches=fnItems.filter(item=>item.id.replace(/-(en|he)$/,'')===base);
+    const item=matches.find(item=>item.lang===fnLang())||matches[0];
+    if(item)fnOpenReader(item);
+  }
 }
 function fnRenderReader(item){
   const query=fnSearchQuery();
@@ -11037,7 +11045,7 @@ function setTab(tab,{pushHistory=true,reportScroll=null}={}){if(tab==='tx')tab='
   if(navOrderDraft&&tab!=='settings'){navDragStop();navOrderDraft=null;navVisibleDraft=null;moreOrderDraft=null;navDrop('navOrder')} try{ repPopClose(); }catch(_){}
   if(!$('srchOv').hidden) srchClose();   // v66: a tab tap closes the search overlay
   try{ sessionStorage.setItem(TAB_KEY, tab); }catch(e){}
-  if(ui.tab==='footnote')fnCloseReader(false);
+  if(ui.tab==='footnote'){fnCloseReader(false);if(tab!=='footnote')fnAlertTarget=null;}
   if(!navRestoring && (tab!=='fin' || finSel)) navDrop('finD');   // v239: closing the finance detail by a tab switch is not a back step
   if(pushHistory && !navRestoring && tab!==ui.tab) navPush({t:'tab', tab:ui.tab});   // v87: tab switches are steps the back button retraces
   if(tab==='watch'){ wlSwapCancel(); wlMenu = null; wlGlide = null; wlLastCur = null; const strip = $('wlTabs').querySelector('.wltabs'); if(strip) strip.scrollLeft = 0; const first = wlData.lists[0]; if(first && wlData.cur!==first.id){ wlData.cur = first.id; saveWl(); } }   // v122: every watch-tab entry starts on the leftmost saved list; redraws and list swipes keep their selection
@@ -12453,7 +12461,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 476;
+const APP_VER = 477;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{
@@ -12985,7 +12993,7 @@ new MutationObserver(()=>backLayerSync()).observe(document.body,{subtree:true,ch
 // Everything is stored on this device (localStorage + a small cache shared with sw.js). Optional Web Push via the owner's Cloudflare Worker (OB_URL):
 // used only if <worker>/push/vapid answers; otherwise the in-app / periodic check below is the only source.
 var AL_KEY = 'portfolioTracker.alerts', AL_SEEN = 'portfolioTracker.alertsSeen', AL_LIST = 'portfolioTracker.alertsList', AL_CACHE = 'savage-alerts-v1', AL_CFG = './__alerts/cfg';
-var AL_DEF = {on:false, newsHold:true, newsWatch:false, newsAll:false, newsMacro:false, repBefore:true, repMorning:true, repPub:true, pxOn:false, pxDef:5, px:{}, muted:[]};
+var AL_DEF = {on:false, newsHold:true, newsWatch:false, newsAll:false, newsMacro:false, footnote:true, repBefore:true, repMorning:true, repPub:true, pxOn:false, pxDef:5, px:{}, muted:[]};
 var alP = Object.assign({}, AL_DEF, loadJ(AL_KEY)||{}), alSeen = loadJ(AL_SEEN)||{init:false, keys:[]}, alList = Array.isArray(loadJ(AL_LIST)) ? loadJ(AL_LIST) : [];
 var alView = null, alFilter = 'all', alLastData = 0, alPushOk = false;
 // v190: inside the Android app wrapper (WebView) window.SavageNative exists: native notification permission + notify(), and the app runs the 15-minute background check itself
@@ -13035,8 +13043,11 @@ function alSyms(){ let hold = [], watch = [];
   return {hold, watch: watch.filter(s=>!hold.includes(s))}; }
 async function alCacheGet(){ try{ const r = await (await caches.open(AL_CACHE)).match(AL_CFG); return r ? await r.json() : null; }catch(e){ return null; } }
 async function alCachePut(cfg){ try{ await (await caches.open(AL_CACHE)).put(AL_CFG, new Response(JSON.stringify(cfg), {headers:{'Content-Type':'application/json'}})); }catch(e){} }
+const alFootnoteRemote=()=>!!(alPushOk||alFcmOk);
 async function alSync(){   // merge what the service worker found (periodic sync / push) and hand it the current prefs + ticker lists
   if(alSN){   // app wrapper: the native background job keeps its own seen/pending state – merge it, then hand it the current prefs + tickers
+    const web=await alCacheGet();
+    if(web&&web.footnoteRemote!==alFootnoteRemote())await alCachePut({...web,footnoteRemote:alFootnoteRemote()});
     let c = {}; try{ c = JSON.parse(alSN.takePending()||'{}')||{}; }catch(e){}
     const S = alSyms();
     (c.seen||[]).forEach(k=>{ if(!alSeen.keys.includes(k)) alSeen.keys.push(k); });
@@ -13048,10 +13059,11 @@ async function alSync(){   // merge what the service worker found (periodic sync
   (c.seen||[]).forEach(k=>{ if(!alSeen.keys.includes(k)) alSeen.keys.push(k); });
   (c.pending||[]).forEach(it=>{ if(!alList.some(a=>a.key===it.key)) alList.unshift({key:it.key, kind:it.kind, sym:it.sym, title:it.title, body:it.body, t:it.t||Date.now(), read:false}); });
   alList.sort((a,b)=>b.t-a.t); if(c.init) alSeen.init = true;
-  await alCachePut({lang:I18n.language, prefs:pnPayload(), hold:S.hold, watch:S.watch, muted:alP.muted, seen:alSeen.keys.slice(-800), init:alSeen.init, pending:[]});
+  await alCachePut({lang:I18n.language, footnoteLang:fnLang(), footnoteRemote:alFootnoteRemote(), prefs:pnPayload(), hold:S.hold, watch:S.watch, muted:alP.muted, seen:alSeen.keys.slice(-800), init:alSeen.init, pending:[]});
   alSave(); alBadge(); }
 async function alNotify(it){
-  const title = (window.AlertsCore && AlertsCore.notifyText) ? AlertsCore.notifyText(it.title, I18n.language) : (it.title||'');
+  const existingTitle = (window.AlertsCore && AlertsCore.notifyText) ? AlertsCore.notifyText(it.title, I18n.language) : (it.title||'');
+  const title = window.AlertsCore?.notificationTitle?.(it, existingTitle) ?? existingTitle;
   const body = (window.AlertsCore && AlertsCore.notifyText) ? AlertsCore.notifyText(it.body||'', I18n.language) : (it.body||'');
   if(alSN){ if(!alP.on || alSNPerm()!=='granted') return;
     try{ alSN.notify(title, body, alScope()+'?al='+encodeURIComponent(it.kind||'')+'&s='+encodeURIComponent(it.sym||'')+'&k='+encodeURIComponent(it.key||''), it.key||''); }catch(e){} return; }
@@ -13080,6 +13092,7 @@ async function alCheckData(force){   // v192: news.json every 60 s while the app
     try{ const h = await fetch('reports.json', {method:'HEAD', cache:'no-cache'}), tag = (h.ok && (h.headers.get('etag') || h.headers.get('last-modified'))) || '';
       sameRep = !force && !!tag && tag===alRepTag; if(tag) alRepTag = tag; if(!sameRep) reports = await getRep(); }catch(e){ sameRep = false; reports = await getRep(); } }
   await alSync();
+  if(!alSN&&!alFootnoteRemote())navigator.serviceWorker?.controller?.postMessage({checkFootnote:true});
   if(sameNews && sameRep) return;   // nothing new since the last check
   const S = alSyms();let englishReadyIds=[];if(I18n.language==='en'){const coverage=await ContentLanguage.prepare('news',news);const pending=new Set(coverage.pending.map(x=>x.id));englishReadyIds=news.filter(x=>typeof x['מזהה']==='string'&&x['מזהה']&&!pending.has(ContentLanguage.originalIdentity('news',x))).map(x=>x['מזהה']);} let items = AlertsCore.detect({news, reports, lang:I18n.language,englishReadyIds,prefs:pnPayload(), hold:S.hold, watch:S.watch, muted:alP.muted});
   if(!alSeen.init){ alSeen.init = true; items.filter(i=>i.base).forEach(i=>{ if(!alSeen.keys.includes(i.key)) alSeen.keys.push(i.key); }); items = items.filter(i=>!i.base); alSave(); }
@@ -13091,18 +13104,19 @@ function alCheckPx(){   // live quotes the app already has – no extra requests
     out.push({key:'x|'+sym+'|'+d+'|'+(pct>0?'u':'d'), kind:'px', sym, title:(pct>0?'📈 ':'📉 ')+sym+' '+(pct>0?'+':'')+pct.toFixed(1)+(I18n.language==='en'?'% today':'% היום'), body:(I18n.language==='en'?'Alert threshold crossed (':'חצתה את סף ההתראה (')+thr+'%)'}); });
   alAdd(out); }
 var alFcmOk = false, alFcmSent = '';
+function alSetFcmOk(ok){if(alFcmOk!==ok){alFcmOk=ok;alSync();}}
 async function alFcm(on){   // v192: Android app (1.3+): register this device's Firebase token with the Worker so alerts arrive within seconds even when the app is closed; silently skipped when the app / Worker has no FCM
   if(!alSN || typeof OB_URL==='undefined') return;
   let tok = ''; try{ tok = alSN.fcmToken ? alSN.fcmToken() : ''; }catch(e){}
-  if(!tok){ alFcmOk = false; return; }
+  if(!tok){ alSetFcmOk(false); return; }
   try{
-    if(!on){ if(alFcmSent){ fetch(OB_URL+'/push/v2/fcm-unregister', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({token:tok})}).catch(()=>{}); } alFcmOk = false; alFcmSent = ''; return; }
+    if(!on){ if(alFcmSent){ fetch(OB_URL+'/push/v2/fcm-unregister', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({token:tok})}).catch(()=>{}); } alSetFcmOk(false); alFcmSent = ''; return; }
     if(alSNPerm()!=='granted') return;
-    const S = alSyms(), body = JSON.stringify({token:tok, lang:I18n.language, prefs:pnPayload(), hold:S.hold, watch:S.watch, muted:alP.muted});
-    if(body===alFcmSent){ alFcmOk = true; return; }
-    const res = await fetch(OB_URL+'/push/v2/fcm-register', {method:'POST', headers:{'Content-Type':'application/json'}, body}); alFcmOk = res.ok; if(res.ok) alFcmSent = body;
+    const S = alSyms(), body = JSON.stringify({token:tok, lang:I18n.language, footnoteLang:fnLang(), prefs:pnPayload(), hold:S.hold, watch:S.watch, muted:alP.muted});
+    if(body===alFcmSent){ alSetFcmOk(true); return; }
+    const res = await fetch(OB_URL+'/push/v2/fcm-register', {method:'POST', headers:{'Content-Type':'application/json'}, body}); alSetFcmOk(res.ok); if(res.ok) alFcmSent = body;
     if(alView==='set') alRender();
-  }catch(e){ alFcmOk = false; } }
+  }catch(e){ alSetFcmOk(false); } }
 window.addEventListener('savagenative-fcm', ()=>{ alFcm(alP.on); });   // the app got a (new) Firebase token
 async function alPush(sub){   // optional: Web Push through the owner's Worker; silently skipped when the Worker has no /push routes
   if(alSN) return alFcm(sub);   // app wrapper: no Web Push in a WebView – Firebase push (v1.3+) + the native background job replace it
@@ -13113,8 +13127,8 @@ async function alPush(sub){   // optional: Web Push through the owner's Worker; 
     const r = await fetch(OB_URL+'/push/v2/vapid', {cache:'no-store'}); if(!r.ok) return; const j = await r.json(); if(!j || !j.key) return;
     const k = Uint8Array.from(atob(j.key.replace(/-/g,'+').replace(/_/g,'/')+'=='.slice(0,(4-j.key.length%4)%4)), c=>c.charCodeAt(0));
     let s = await reg.pushManager.getSubscription(); if(!s) s = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:k});
-    const S = alSyms(), body = JSON.stringify({sub:s.toJSON(), lang:I18n.language, prefs:pnPayload(), hold:S.hold, watch:S.watch, muted:alP.muted});
-    const res = await fetch(OB_URL+'/push/v2/subscribe', {method:'POST', headers:{'Content-Type':'application/json'}, body}); alPushOk = res.ok;
+    const S = alSyms(), body = JSON.stringify({sub:s.toJSON(), lang:I18n.language, footnoteLang:fnLang(), prefs:pnPayload(), hold:S.hold, watch:S.watch, muted:alP.muted});
+    const res = await fetch(OB_URL+'/push/v2/subscribe', {method:'POST', headers:{'Content-Type':'application/json'}, body}); alPushOk = res.ok;alSync();
     if(alView==='set') alRender();
   }catch(e){ alPushOk = false; } }
 var alPushT = null; var alPushSoon = ()=>{ clearTimeout(alPushT); alPushT = setTimeout(()=>alPush(alP.on), 1500); };
@@ -13127,14 +13141,14 @@ async function alMaster(on){
     alP.on = on; alSave(); alSync(); alFcm(on); if(on) alCheckData(true); alRender(); return; }
   if(on && 'Notification' in window && Notification.permission==='default'){ try{ await Notification.requestPermission(); }catch(e){} }
   alP.on = on; alSave(); if(on && 'Notification' in window && Notification.permission==='denied') toast(I18n.p("ui-1439","ההרשאה להתראות חסומה בדפדפן – ההתראות יופיעו רק ברשימה באפליקציה"));
-  alPeriodic(on); alPush(on); alSync(); if(on) alCheckData(true); alRender(); }
+  alPeriodic(on); alPush(on); alSync().then(()=>{navigator.serviceWorker?.controller?.postMessage({checkFootnote:true});}); if(on) alCheckData(true); alRender(); }
 function alBadge(){ const b = $('alRowN'); if(b){ b.textContent = ''; b.hidden = true; } const s = $('alRowSub'); if(s) s.textContent = I18n.p("ui-1440","חדשות, דוחות, תנועות מחיר") + (alP.on ? '' : I18n.p("ui-1441"," · כבוי")); }
 function alOpen(v){ const t = $('tab-settings'); if(!t) return; const wasH = $('alertsCard').hidden, wasV = alView; alView = v||'set'; if(!navRestoring && (wasH || (wasV==='set' && alView==='list'))) navPush({t:'alerts'});   // v239: alerts views are back steps
  t.querySelector('.set-bar').style.display = 'none'; $('settingsCard').hidden = true; $('alertsCard').hidden = false; alRender(); window.scrollTo(0,0); }
 function alClose(){ if(alView==='list'){ alOpen('set'); return; } alView = null; const t = $('tab-settings'); if(!t) return; t.querySelector('.set-bar').style.display = ''; $('settingsCard').hidden = false; $('alertsCard').hidden = true; alBadge(); window.scrollTo(0,0); }
 var alTg = (id, on, dis)=>`<input type="checkbox" class="al-tg" data-al="${id}" ${on?'checked':''} ${dis?'disabled':''} aria-label="${id}">`;
 var alLi = (txt, sub, id, dim)=>`<label class="al-li"${dim?' style="opacity:.45"':''}><div>${txt}${sub?`<small>${sub}</small>`:''}</div>${alTg(id, alP[id], !alP.on || !!dim)}</label>`;
-var alIc = k => k==='news' ? '📰' : k==='rep' ? '📊' : k==='px' ? '📈' : '🔔';
+var alIc = k => k==='footnote' ? '✒️' : k==='news' ? '📰' : k==='rep' ? '📊' : k==='px' ? '📈' : '🔔';
 function alAgo(t){ const m = Math.round((Date.now()-t)/60e3); if(m<1) return I18n.p("ui-1443","עכשיו"); if(m<60) return I18n.p("ui-1444","לפני ")+m+I18n.p("ui-1445"," ד׳"); const h = Math.round(m/60); if(h<24) return I18n.p("ui-1446","לפני ")+h+I18n.p("ui-1447"," שע׳"); return new Date(t).toLocaleDateString(I18n.locale, {day:'numeric', month:'numeric'})+' '+new Date(t).toLocaleTimeString(I18n.locale, {hour:'2-digit', minute:'2-digit'}); }
 let alertStockOpen=false;
 function alRender(){ const c = $('alertsCard'); if(!c || !alView) return;
@@ -13147,7 +13161,8 @@ function alRender(){ const c = $('alertsCard'); if(!c || !alView) return;
       ${alList.length?`${I18n.p("ui-1456","<button class=\"btn btn-light btn-block\" id=\"alClear\" style=\"margin-top:10px\">🗑️ ניקוי הרשימה</button>")}`:''}</div>`;
   } else {
     const S = alSyms(), syms = S.hold.concat(S.watch), n = alUnread(), perm = alSN ? alSNPerm() : 'Notification' in window ? Notification.permission : 'unsupported';
-    c.innerHTML = bar(I18n.p("ui-1457","🔔 התראות")) + alPortPickerHtml() + `${I18n.p("ui-1487","\n      <div class=\"set-sec al-row\" id=\"alToList\" role=\"button\" tabindex=\"0\"><div><h4>📬 רשימת ההתראות</h4><div class=\"al-sub\">")}${alList[0] ? I18n.p("ui-1459","אחרונה: ")+esc(alList[0].title) : I18n.p("ui-1460","עדיין אין התראות")}</div></div><span class="al-chev">‹</span>${I18n.p("ui-1488","</div>\n      <div class=\"set-sec\"><label class=\"al-li\"><div><b>הפעלת התראות</b><small>")}${alSN ? (perm==='granted' ? I18n.p("ui-1461","התראות דרך האפליקציה פעילות") : perm==='denied' ? I18n.p("ui-1462","⚠️ ההרשאה חסומה – אפשרו התראות בהגדרות האפליקציה") : I18n.p("ui-1463","התראות דרך האפליקציה (מבקש הרשאה)")) : perm==='denied' ? I18n.p("ui-1464","⚠️ ההרשאה חסומה בדפדפן – רק רשימה באפליקציה") : perm==='unsupported' ? I18n.p("ui-1465","צריך את גרסת האפליקציה 1.2 ומעלה") : I18n.p("ui-1466","התראות למכשיר (מבקש הרשאה)")}</small></div>${alTg('on', alP.on)}${I18n.p("ui-1489","</label></div>\n      <div class=\"set-sec\"><h4>📰 חדשות</h4>")}${alLi(I18n.p("ui-1467","על המניות שלי"),'', 'newsHold', alP.newsAll || alP.newsMacro)}${alLi(I18n.p("ui-1468","על רשימת המעקב"),'', 'newsWatch', alP.newsAll || alP.newsMacro)}${alLi(I18n.p("ui-1469","חדשות מאקרו בלבד"), '', 'newsMacro')}${alLi(I18n.p("ui-1470","כל חדשה שעולה"), '', 'newsAll')}${I18n.p("ui-1490","</div>\n      <div class=\"set-sec\"><h4>📊 דוחות כספיים</h4>")}${alLi(I18n.p("ui-1471","יום לפני הדוח"),'', 'repBefore')}${alLi(I18n.p("ui-1472","בבוקר יום הדוח"),'', 'repMorning')}${alLi(I18n.p("ui-1473","דוח פורסם"),'', 'repPub')}${I18n.p("ui-1491","</div>\n      <div class=\"set-sec\"><h4>📈 תנועת מחיר יומית</h4>")}${alLi(I18n.p("ui-1474","התראה כשמניה זזה מעל הסף"), '', 'pxOn')}${I18n.p("ui-1492","\n        <div class=\"al-li\"><div>סף ברירת מחדל</div><input class=\"al-pct\" id=\"alPxDef\" inputmode=\"decimal\" value=\"")}${num(alP.pxDef)||''}" placeholder="%" ${alP.on?'':'disabled'}></div></div>
+    const footnoteToggle=`<div class="set-sec"><label class="al-li"><div><b>The Footnote</b><small>${pnText('התראה על סקירה חדשה','Alert me about new reviews')}</small></div><input type="checkbox" class="al-tg" data-al="footnote" aria-label="The Footnote" ${alP.footnote!==false?'checked':''} ${alP.on?'':'disabled'}></label></div>`;
+    c.innerHTML = bar(I18n.p("ui-1457","🔔 התראות")) + alPortPickerHtml() + `${I18n.p("ui-1487","\n      <div class=\"set-sec al-row\" id=\"alToList\" role=\"button\" tabindex=\"0\"><div><h4>📬 רשימת ההתראות</h4><div class=\"al-sub\">")}${alList[0] ? I18n.p("ui-1459","אחרונה: ")+esc(alList[0].title) : I18n.p("ui-1460","עדיין אין התראות")}</div></div><span class="al-chev">‹</span>${I18n.p("ui-1488","</div>\n      <div class=\"set-sec\"><label class=\"al-li\"><div><b>הפעלת התראות</b><small>")}${alSN ? (perm==='granted' ? I18n.p("ui-1461","התראות דרך האפליקציה פעילות") : perm==='denied' ? I18n.p("ui-1462","⚠️ ההרשאה חסומה – אפשרו התראות בהגדרות האפליקציה") : I18n.p("ui-1463","התראות דרך האפליקציה (מבקש הרשאה)")) : perm==='denied' ? I18n.p("ui-1464","⚠️ ההרשאה חסומה בדפדפן – רק רשימה באפליקציה") : perm==='unsupported' ? I18n.p("ui-1465","צריך את גרסת האפליקציה 1.2 ומעלה") : I18n.p("ui-1466","התראות למכשיר (מבקש הרשאה)")}</small></div>${alTg('on', alP.on)}</label></div>${footnoteToggle}<div class="set-sec"><h4>📰 ${pnText("חדשות","News")}</h4>${alLi(I18n.p("ui-1467","על המניות שלי"),'', 'newsHold', alP.newsAll || alP.newsMacro)}${alLi(I18n.p("ui-1468","על רשימת המעקב"),'', 'newsWatch', alP.newsAll || alP.newsMacro)}${alLi(I18n.p("ui-1469","חדשות מאקרו בלבד"), '', 'newsMacro')}${alLi(I18n.p("ui-1470","כל חדשה שעולה"), '', 'newsAll')}${I18n.p("ui-1490","</div>\n      <div class=\"set-sec\"><h4>📊 דוחות כספיים</h4>")}${alLi(I18n.p("ui-1471","יום לפני הדוח"),'', 'repBefore')}${alLi(I18n.p("ui-1472","בבוקר יום הדוח"),'', 'repMorning')}${alLi(I18n.p("ui-1473","דוח פורסם"),'', 'repPub')}${I18n.p("ui-1491","</div>\n      <div class=\"set-sec\"><h4>📈 תנועת מחיר יומית</h4>")}${alLi(I18n.p("ui-1474","התראה כשמניה זזה מעל הסף"), '', 'pxOn')}${I18n.p("ui-1492","\n        <div class=\"al-li\"><div>סף ברירת מחדל</div><input class=\"al-pct\" id=\"alPxDef\" inputmode=\"decimal\" value=\"")}${num(alP.pxDef)||''}" placeholder="%" ${alP.on?'':'disabled'}></div></div>
       <details class="set-sec al-stock-fold" ${alertStockOpen?'open':''}${I18n.p("ui-1493","><summary><b>לפי מניה <small>")}${syms.length}${I18n.p("ui-1494"," ניירות</small></b><span class=\"fold-show\">הרחבה ▾</span><span class=\"fold-hide\">כיווץ ▴</span></summary>")}${syms.length ? `${I18n.p("ui-1475","<div class=\"al-note\">מתג = התראות למניה (חדשות, דוחות, מחיר). אחוז ריק = סף ברירת המחדל.</div>")}` + syms.map(s=>`<div class="al-li"><span class="al-sym">${esc(s)}</span><input class="al-pct" data-px="${esc(s)}" inputmode="decimal" value="${num(alP.px[s])!=null?num(alP.px[s]):''}" placeholder="${num(alP.pxDef)||'—'}%" ${alP.on?'':'disabled'}>${`<input type="checkbox" class="al-tg" data-mute="${esc(s)}" ${alP.muted.includes(s)?'':'checked'} ${alP.on?'':'disabled'} aria-label="${esc(s)}">`}</div>`).join('') : I18n.p("ui-1476","<div class=\"al-note\">אין עדיין מניות בתיק או ברשימת המעקב.</div>")}</details>
       ${alSN ? `${I18n.p("ui-1481","<div class=\"set-sec\"><button class=\"btn btn-light btn-block\" id=\"alTest\">🔔 שליחת התראת בדיקה</button><button class=\"btn btn-light btn-block\" id=\"alSys\" style=\"margin-top:8px\">⚙️ הגדרות התראות במערכת</button></div>\n      <div class=\"al-note\">ℹ️ ")}${perm==='granted' ? I18n.p("ui-1477","התראות דרך האפליקציה פעילות") : I18n.p("ui-1478","התראות דרך האפליקציה")} – ${alFcmOk ? I18n.p("ui-1479","✓ מחובר להתראות מיידיות: חדשות ודוחות מגיעים תוך שניות, גם כשהאפליקציה סגורה. כגיבוי, בדיקה ברקע גם כל ~15 דקות.") : I18n.p("ui-1480","חדשות ודוחות נבדקים ברקע בערך כל 15 דקות, גם כשהאפליקציה סגורה (אנדרואיד עשוי לעכב במצב חיסכון בסוללה).")}${I18n.p("ui-1482"," התראות מחיר נבדקות רק כשהאפליקציה פתוחה.</div>")}` : `${I18n.p("ui-1485","<div class=\"al-note\">ℹ️ הבדיקה רצה כשהאפליקציה פתוחה, וגם ברקע כשהדפדפן מאפשר (אנדרואיד, אפליקציה מותקנת – לא בזמן קבוע). ")}${alPushOk ? I18n.p("ui-1483","✓ מחובר לשרת ההתראות – התראות מגיעות גם כשהאפליקציה סגורה (חדשות ודוחות).") : I18n.p("ui-1484","שרת התראות (Cloudflare) עוד לא פעיל – ההתראות לא מובטחות כשהאפליקציה סגורה.")}${I18n.p("ui-1486"," התראות מחיר נבדקות רק כשהאפליקציה פתוחה.</div>")}`}`;
   }
@@ -13184,6 +13199,12 @@ function alReveal(){ try{ const f = alFocus; if(!f) return;
 }catch(e){ console.warn('alReveal', e); } }
 function alGoto(kind, sym, key){
   try{ alClearPins(); }catch(_){}
+  if(kind==='footnote'){
+    alFocus=null;
+    fnAlertTarget=/^fn\|([a-z0-9][a-z0-9-]{0,95})$/.exec(key||'')?.[1]||null;
+    if($('sheet').classList.contains('open'))closeSheet();
+    setTab('footnote');return;
+  }
   if(kind==='fin'){alFocus=null;openFinancials(sym);return;}
   if(kind==='px' || (!kind && sym)){ alFocus=null;
     const ticker=String(sym||'').toUpperCase(),asset=assetOf(ticker),watch=wlItems().find(it=>it.sym===ticker);
@@ -13223,6 +13244,7 @@ window.SavageAlerts = {add:items=>alAdd(items), unread:()=>alUnread(), sync:()=>
     if(t.dataset.pnList){const n=pnPrefs();if(n.watchLists===null)n.watchLists=wlData.lists.map(l=>l.id);n.watchLists=n.watchLists.filter(x=>x!==t.dataset.pnList);if(t.checked)n.watchLists.push(t.dataset.pnList);pnChanged();return;}
     if(t.dataset.pnSector){const n=pnPrefs();n.sectors=n.sectors.filter(x=>x!==t.dataset.pnSector);if(t.checked)n.sectors.push(t.dataset.pnSector);pnChanged();return;}
     if(t.dataset.al==='on'){ alMaster(t.checked); return; }
+    if(t.dataset.al==='footnote'){alP.footnote=t.checked;alSave();alSync().then(()=>{navigator.serviceWorker?.controller?.postMessage({checkFootnote:true});});alPushSoon();return;}
     if(t.dataset.al==='newsMacro'){ alP.newsMacro=t.checked;if(t.checked)alP.newsAll=false;alSave();alRender();(t.checked ? alSwallowNews() : Promise.resolve()).then(()=>{alPushSoon();alSync();});return; }
     if(t.dataset.al==='newsAll'){ alP.newsAll = t.checked;if(t.checked)alP.newsMacro=false; alSave(); alRender(); (t.checked ? alSwallowNews() : Promise.resolve()).then(()=>{ alPushSoon(); alSync(); }); return; }
     if(t.dataset.al){ alP[t.dataset.al] = t.checked; alSave(); alPushSoon(); alSync(); if(t.dataset.al==='pxOn') alCheckPx(); else alCheckData(true); return; }
@@ -13247,7 +13269,7 @@ I18n.bind(()=>{INST_RANGES[0][1]=I18n.p("ui-0373","יום");INST_RANGES[1][1]=I1
   b.addEventListener('click', e=>{ e.stopPropagation(); v=!v; try{ localStorage.setItem(K, v?'1':'0'); }catch(_){} ap(v); });
   top.addEventListener('click', e=>{ if(v && !e.target.closest('button')){ v=false; try{ localStorage.setItem(K,'0'); }catch(_){} ap(false); } }); })();
 </script>
-<script src="alerts-core.js?v=272"></script>
+<script src="alerts-core.js?v=273"></script>
 <style>
 .al-row{display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:10px}
 .al-row h4{margin:0}.al-sub{font-size:.78rem;color:var(--muted);margin-top:3px}.al-chev{color:var(--primary);font-size:1.5rem;line-height:1}
