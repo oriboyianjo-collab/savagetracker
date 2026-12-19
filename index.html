@@ -1633,6 +1633,12 @@ nav.bottom #mx-popover .mx-item{
   background:color-mix(in srgb,var(--card) 97%,transparent);backdrop-filter:blur(12px);
   box-shadow:0 4px 14px rgba(0,0,0,.35);
 }
+nav.bottom #mx-popover #bugReportOpen{
+  flex:none;block-size:23px;min-height:23px;height:23px;align-items:center;
+  padding-inline:10px;gap:5px;margin-block-start:-1px;
+}
+nav.bottom #mx-popover #bugReportOpen .mx-icon{inline-size:13px;block-size:13px}
+nav.bottom #mx-popover #bugReportOpen .mx-name{font-size:12px}
 nav.bottom #mx-popover .mx-item[aria-current="page"]{color:var(--primary-d);background:color-mix(in srgb,var(--primary) 12%,transparent)}
 nav.bottom #mx-popover .mx-item:active{background:color-mix(in srgb,var(--text) 9%,transparent)}
 .mx-icon{display:grid;place-items:center;flex:none;inline-size:1em;block-size:1em;font-size:20px;line-height:1}
@@ -12522,7 +12528,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 481;
+const APP_VER = 482;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{
