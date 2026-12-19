@@ -2083,11 +2083,43 @@ html[lang=en] .hcard>.hctl{grid-column:1;grid-row:1}
 body.kb-on header.top .val-partial,body.watch-near-full header.top .val-partial,body.overlay-logo-safe header.top .val-partial,
 body:has(#sheet.open[data-approved-size]) header.top .val-partial,body:has(.ib-bg.open.approved-fee-info) header.top .val-partial{display:none}
 </style>
+<style id="bug-report-style">
+.hcard>.top-row{direction:ltr;justify-content:flex-end;gap:7px}
+#bugReportOpen{display:grid;place-items:center;flex:0 0 36px;height:36px;border:0;padding:0;border-radius:50%;background:transparent;color:#a8bad4;cursor:pointer;position:relative}
+#bugReportOpen::before{content:'';position:absolute;inset:4px;border-radius:50%;background:#243044;border:1px solid #455979;pointer-events:none}
+#bugReportOpen svg{position:relative;width:18px;height:18px}
+@media(max-width:370px){.hcard>.top-row{gap:4px}.hcard>.top-row .brand span{font-size:15px}.hcard>.top-row .brand img{width:28px;height:28px}#bugReportOpen{flex-basis:32px}}
+#bugReportOpen:hover::before,#bugReportOpen:focus-visible::before{background:#32455f}
+#bugReport{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(356px,calc(100% - 28px));max-height:calc(100% - 28px);max-height:calc(100dvh - 28px);overflow:auto;overscroll-behavior:contain;padding:17px 17px 16px;border:1px solid #3b4a63;border-radius:21px;background:#182235;color:#e5e9f0;box-shadow:0 18px 55px #02061799;color-scheme:dark;font-family:system-ui,sans-serif;text-align:left}
+#bugReport::backdrop{background:#070c17bf}
+#bugReport h2{font:750 23px/1.17 system-ui,sans-serif;letter-spacing:-.25px;margin:0;padding-right:41px;color:inherit}
+#bugReport .br-intro{margin:7px 0 11px;color:#aebbd0;font-size:14px}
+#bugReport label{display:block;margin:0 0 7px;font-size:13px;font-weight:650}
+#bugReport .br-input{position:relative}
+#bugReportText{display:block;width:100%;height:84px;resize:none;padding:8px 11px 24px;border:1px solid #5f789f;border-radius:11px;background:#101a2a;color:#e5e9f0;font:400 16px/1.38 system-ui,sans-serif}
+#bugReportText:focus{outline:1px solid #82b4ff;border-color:#82b4ff;outline-offset:0}
+#bugReportCount{position:absolute;right:11px;bottom:5px;color:#aebbd0;font-size:11px;pointer-events:none}
+#bugReport .br-note{margin:12px 0 0;color:#aebbd0;font-size:11px;line-height:1.55}
+#bugReport .br-actions{margin-top:12px;display:flex;gap:8px;justify-content:flex-end;align-items:center}
+#bugReport .br-status{min-height:16px;margin:3px 0 0;font-size:12px;color:#ffb4aa}
+#bugReport[data-state=sending] .br-status{color:#b9d9ff}
+#bugReport[data-state=sent] .br-status{color:#78e3bf}
+#bugReport button{cursor:pointer;font:650 14px system-ui,sans-serif;color:inherit}
+#bugReport button:disabled{cursor:default}
+#bugReportClose{position:absolute;right:12px;top:11px;width:40px;height:40px;border:0;border-radius:50%;background:transparent;font-size:20px!important}
+#bugReportClose::before{content:'';position:absolute;inset:4px;border-radius:50%;background:#253248}
+#bugReportClose span{position:relative}
+#bugReportCancel,#bugReportSend{min-height:44px;min-width:83px;border:1px solid #3b4a63;border-radius:12px;padding:0 14px;background:transparent}
+#bugReportSend{background:#225fd6;border-color:#438aff;color:white}
+#bugReport[data-state=idle] #bugReportSend:disabled{opacity:.55}
+#bugReport[data-state=sending] #bugReportSend{background:#203858;color:#b9d9ff;border-color:#466486}
+#bugReport[data-state=sent] #bugReportSend{background:#143935;color:#78e3bf;border-color:#376f61}
+</style>
 </head>
 <body><dialog id="wlOrderDialog" aria-labelledby="wlOrderTitle"><h3 id="wlOrderTitle">סדר הרשימות</h3><p>גררו את הידית כדי לשנות את סדר הרשימות</p><div id="wlOrderRows"></div><div class="wl-orderactions"><button type="button" id="wlOrderSave">שמירה</button><button type="button" id="wlOrderCancel">ביטול</button></div></dialog>
 <header class="top">
   <div class="wrap"><div class="hcard">
-    <div class="top-row"><h1 class="brand"><img src="logo.svg?v=33" alt="" width="40" height="40"><span>Savage Tracker</span></h1></div>
+    <div class="top-row"><button type="button" id="bugReportOpen" lang="en" aria-label="Report a Bug" title="Report a Bug" aria-haspopup="dialog" aria-controls="bugReport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="14" rx="5"/><path d="m8 3 2 4m6-4-2 4m-2 1v12M3 8l4 2m-4 4h4m-4 6 4-3m14-9-4 2m4 4h-4m4 6-4-3"/></svg></button><h1 class="brand"><img src="logo.svg?v=33" alt="" width="40" height="40"><span>Savage Tracker</span></h1></div>
     <div class="hctl" role="toolbar" aria-label="פעולות"><button class="hb cur-btn" id="btnCur" aria-pressed="false" aria-label="מטבע התצוגה" title="הצגת התיק בשקלים או בדולרים"><span class="cs" data-c="ILS">₪</span><span class="cs" data-c="USD">$</span></button><i class="hdiv"></i><button class="hb" id="btnEye" aria-pressed="false" aria-label="הסתרת סכומים" title="הסתרת סכומים"><svg class="ic ic-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="ic ic-eyeoff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.9 4.24A9.1 9.1 0 0 1 12 4c6.5 0 10 8 10 8a17.6 17.6 0 0 1-2.16 3.19"/><path d="M6.61 6.61A17.4 17.4 0 0 0 2 12s3.5 8 10 8a9.7 9.7 0 0 0 5.39-1.61"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="2" y1="2" x2="22" y2="22"/></svg></button><i class="hdiv"></i><button class="hb" id="btnTheme" aria-label="מצב כהה" title="מצב כהה / בהיר"><svg class="ic ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="ic ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2M12 20.5v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1.5 12h2M20.5 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></button><i class="hdiv"></i><button class="hb" id="btnSet" aria-label="הגדרות" title="הגדרות" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
     <div class="tot-wrap"><div class="tot-row"><div class="tot-val num" id="hTotal">₪0</div></div>
     <div class="tot-day"><span class="tp-l" id="hDayLbl">שינוי יומי</span><b class="tp-v num" id="hDayPct">—</b><span class="tp-a num" id="hDay">—</span></div><span class="tp-pre" id="hDayPre" hidden></span></div>
@@ -2097,6 +2129,19 @@ body:has(#sheet.open[data-approved-size]) header.top .val-partial,body:has(.ib-b
     <button class="hmin" id="hMin" aria-expanded="true" aria-label="כיווץ שורת השווי">⌃</button><div class="upd"><span id="hUpd">טרם עודכנו מחירים</span><span id="hLive"></span></div>
   </div></div>
 </header>
+<dialog id="bugReport" lang="en" dir="ltr" aria-labelledby="bugReportTitle" aria-describedby="bugReportIntro" data-state="idle">
+  <button type="button" id="bugReportClose" aria-label="Close" autofocus><span aria-hidden="true">×</span></button>
+  <h2 id="bugReportTitle">Report a Bug</h2>
+  <p class="br-intro" id="bugReportIntro">Tell us what happened.</p>
+  <form id="bugReportForm">
+    <label for="bugReportText">Message</label>
+    <div class="br-input"><textarea id="bugReportText" maxlength="2000" required autocomplete="off" aria-describedby="bugReportNote" placeholder="Describe the issue"></textarea><span id="bugReportCount" aria-hidden="true">0 / 2,000</span></div>
+    <div hidden aria-hidden="true"><input id="bugReportWebsite" type="text" tabindex="-1" autocomplete="off"></div>
+    <p class="br-note" id="bugReportNote">Auto-attached: app version, current tab, language.<br>No portfolio or account data.</p>
+    <p id="bugReportStatus" class="br-status" role="status" aria-live="polite"></p>
+    <div class="br-actions"><button type="button" id="bugReportCancel">Cancel</button><button type="submit" id="bugReportSend" disabled>Send</button></div>
+  </form>
+</dialog>
 <main class="wrap">
   <section class="tab on" id="tab-portfolio">
     <div class="idxwrap" id="idxWrap" hidden>
@@ -12461,7 +12506,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 478;
+const APP_VER = 479;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{
@@ -12861,6 +12906,7 @@ function backLayerVisible(el){if(!el?.isConnected||el.closest('[hidden]'))return
 function backFormValue(root){return JSON.stringify([...root.querySelectorAll('input,textarea,select')].filter(el=>!['button','submit','search'].includes(el.type)).map(el=>[el.id||el.name,el.type==='checkbox'||el.type==='radio'?el.checked:el.value]).concat([...root.querySelectorAll('form button.on,#txType button.on')].map(el=>[el.dataset.type||el.id||el.textContent,true])));}
 function backMayClose(root){
  if(!root)return true;
+ if(root.id==='bugReport')return root.dataset.state!=='sending'; // Draft stays in memory on close.
  let dirty=false;
  if(root.id==='settingsCard'&&navOrderDraft){const cfg=navOrderRead();dirty=JSON.stringify([navOrderDraft,navVisibleDraft,moreOrderDraft])!==JSON.stringify([cfg.order,cfg.visible,moreOrderRead()]);}
  else if(root.id==='wlOrderDialog')dirty=JSON.stringify(wlOrderDraft)!==JSON.stringify(wlData.lists.map(l=>l.id));
@@ -12910,6 +12956,64 @@ function backLayerSync(){const found=new Map(),add=(key,el,close)=>{if(backLayer
  for(const [key,value]of found){if(!backLayers.has(key)){NAV.push({t:'layer',key});window.__backInterrupt?.()}backLayers.set(key,value)}
 }
 document.addEventListener('close',e=>{if(e.target.matches('dialog'))backDrafts.delete(e.target)},true);
+
+// Bug reports only. Do not serialize app state, page URL, account data, or holdings.
+(function initBugReport(){
+  const dialog=$('bugReport'), open=$('bugReportOpen'), close=$('bugReportClose'), cancel=$('bugReportCancel');
+  const form=$('bugReportForm'), text=$('bugReportText'), send=$('bugReportSend'), status=$('bugReportStatus');
+  const tabs=new Set(['portfolio','watch','news','perf','market','fin','rep','cal','ov','settings','footnote']);
+  let pending=null;
+  function update(){
+    $('bugReportCount').textContent=`${text.value.length.toLocaleString('en-US')} / 2,000`;
+    send.disabled=dialog.dataset.state!=='idle'||!text.value.trim()||text.value.length>2000;
+  }
+  function setState(state,message=''){
+    dialog.dataset.state=state;
+    status.textContent=message;
+    send.textContent=state==='sent'?'✓ Sent':state==='sending'?'Sending...':'Send';
+    text.readOnly=state!=='idle';
+    close.disabled=cancel.disabled=state==='sending';
+    cancel.textContent=state==='sent'?'Close':'Cancel';
+    update();
+  }
+  open.addEventListener('click',()=>{
+    if(dialog.open)return;
+    dialog.showModal();
+    backLayerSync();
+  });
+  function dismiss(){if(backMayClose(dialog))dialog.close();}
+  close.addEventListener('click',dismiss);
+  cancel.addEventListener('click',dismiss);
+  dialog.addEventListener('close',()=>{
+    if(dialog.dataset.state==='sent')setState('idle');
+    backLayerSync();
+    open.focus({preventScroll:true});
+  });
+  text.addEventListener('input',()=>{pending=null;status.textContent='';update();});
+  form.addEventListener('submit',async event=>{
+    event.preventDefault();
+    if(send.disabled)return;
+    setState('sending','Sending report.');
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),18000);
+    try{
+      pending ||= {requestId:crypto.randomUUID(),message:text.value,website:$('bugReportWebsite').value,
+        diagnostics:{appVersion:APP_VER,currentTab:tabs.has(ui.tab)?ui.tab:'unknown',language:I18n.language==='en'?'en':'he'}};
+      const response=await fetch(OB_URL+'/bug-report',{
+        method:'POST',mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',
+        headers:{'Content-Type':'application/json'},body:JSON.stringify(pending),signal:controller.signal
+      });
+      if(response.status===429){setState('idle','Too many attempts. Wait a minute, then try again.');return;}
+      const result=response.ok?await response.json():null;
+      if(result?.sent!==true)throw new Error('Report not confirmed');
+      pending=null;
+      form.reset();
+      setState('sent','Report sent.');
+      cancel.focus();
+    }catch(_){setState('idle','Could not confirm delivery. Your draft is still here.');}
+    finally{clearTimeout(timer);}
+  });
+}());
 document.addEventListener('cancel',e=>{if(e.target.matches('dialog')&&!backMayClose(e.target))e.preventDefault()},true);
 new MutationObserver(()=>backLayerSync()).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','open','class','aria-expanded']});
 
