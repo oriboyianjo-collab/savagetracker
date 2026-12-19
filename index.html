@@ -5364,7 +5364,8 @@ const POS_TABLE_GROUPS = [
   ['Quote data','נתוני מסחר',{
     spark:['Chart','גרף','chart'], open:['Open','פתיחה','quotePrice'], prev:['Prev close','סגירה קודמת','quotePrice'], dayRange:['Day range','טווח יומי','range'],
     yh:['52W high','שיא 52 ש׳','quotePrice'], yl:['52W low','שפל 52 ש׳','quotePrice'], fromHigh:['% from 52W high','% מהשיא','percent'],
-    vol:['Volume','מחזור','big'], av10:['Avg vol 10D','מחזור ממוצע 10 י׳','big']
+    vol:['Volume','מחזור','big'], av10:['Avg vol 10D','מחזור ממוצע 10 י׳','big'],
+    av30:['Avg vol 30D','מחזור ממוצע 30 י׳','big'], av3m:['Avg vol 3M','מחזור ממוצע 3 ח׳','big']
   }],
   ['Fundamentals','נתונים פונדמנטליים',{
     mcap:['Market cap','שווי שוק','cap'], pe:['P/E','מכפיל רווח','number2'], fpe:['Fwd P/E','מכפיל עתידי','multiple'],
@@ -5424,6 +5425,7 @@ function posTableRow(p, keys){
     type:TYPE_LABELS[a.type]||null,
     open:X.open,prev:q.prev,dayRange:ptNum(X.low)!=null&&ptNum(X.high)!=null?X.low:null,yh:X.yh,yl:X.yl,
     fromHigh:q.price>0&&X.yh>0?(q.price/X.yh-1)*100:null,vol:X.vol,av10:X.av10,
+    av30:av30[it.sym]??null,av3m:av3m[it.sym]??null,
     pe:X.pe,fpe:fpe>0&&fpe<10000?fpe:null,eps:X.eps,feps:fe,ps:X.ps,
     pb:q.price>0&&f?.bv>0?q.price/f.bv:null,beta:f?.beta??X.beta,shs:X.shs??f?.sh,
     div:X.div,dy:X.dy
@@ -5465,6 +5467,32 @@ function posTableRow(p, keys){
 let posTableFrame=0, posTableRedrawPending=false, posTableTouching=false, posTableReleaseFrame=0;
 let posTableIssLoad=false, posTableFundLoad=false, posTableMetricsLoad=false, posTableEarnLoad=false;
 const posTableEarnAsked=new Set();
+let posTableAvgLoading=0, posTableAvgFrame=0;
+const posTableAvgActive=()=>ui.tab==='portfolio'&&posView()==='compact'&&posTablePrefs.cols.some(k=>k==='av30'||k==='av3m');
+function posTableRepaint(){
+  if(posView()!=='compact'||!$('posTableScroll'))return;
+  if(listTouch||posTableTouching)posTableRedrawPending=true;
+  else renderPosTable(computeAll());
+}
+function posTableAvgRefresh(sym){
+  if(posTableAvgFrame||!posTableAvgActive())return;
+  const table=$('posTableScroll');
+  if(!table||(sym&&!table.querySelector(`[data-pt-sym="${CSS.escape(sym)}"]`)))return;
+  posTableAvgFrame=requestAnimationFrame(()=>{
+    posTableAvgFrame=0;
+    if(posTableAvgActive())posTableRepaint();
+  });
+}
+function posTableLoadAvg(positions){
+  if(!posTableAvgActive())return;
+  for(const p of positions){
+    if(posTableAvgLoading>=4)break;
+    const it=secInst({sym:p.sym,type:p.asset.type||'stock',currency:p.asset.currency});
+    if(it.sym in av3m)continue; // shared cache also marks Details and table requests that are in flight
+    posTableAvgLoading++;
+    loadAv3m(it).catch(()=>{}).finally(()=>{posTableAvgLoading--;posTableAvgRefresh();});
+  }
+}
 function posTablePin(){
   if(posTableFrame)return;
   posTableFrame=requestAnimationFrame(()=>{
@@ -5482,25 +5510,20 @@ function posTablePin(){
 function renderPosTable(S){
   posTableRedrawPending=false;
   const list=$('posList'), {cols,sort}=posTablePrefs, keys=['symbol',...cols];
-  const repaint=()=>{
-    if(posView()!=='compact'||!$('posTableScroll'))return;
-    if(listTouch||posTableTouching)posTableRedrawPending=true;
-    else renderPosTable(computeAll());
-  };
   const earn=cols.includes('earn'), usEarn=earn&&S.positions.some(p=>marketOf(p.sym)==='us');
   if((cols.includes('mcap')||usEarn)&&!issData&&!posTableIssLoad){
     posTableIssLoad=true;
-    etfIssuer().then(()=>{posTableIssLoad=false;if(issData&&posTablePrefs.cols.some(k=>k==='mcap'||k==='earn'))repaint();})
+    etfIssuer().then(()=>{posTableIssLoad=false;if(issData&&posTablePrefs.cols.some(k=>k==='mcap'||k==='earn'))posTableRepaint();})
       .catch(()=>{posTableIssLoad=false;});
   }
   if(cols.includes('pb')&&!fundData&&!posTableFundLoad){
     posTableFundLoad=true;
-    fundLoad().then(()=>{posTableFundLoad=false;if(fundData&&posTablePrefs.cols.includes('pb'))repaint();})
+    fundLoad().then(()=>{posTableFundLoad=false;if(fundData&&posTablePrefs.cols.includes('pb'))posTableRepaint();})
       .catch(()=>{posTableFundLoad=false;});
   }
   if(usEarn&&!emData&&!posTableMetricsLoad){
     posTableMetricsLoad=true;
-    etfMetrics().then(()=>{posTableMetricsLoad=false;if(emData&&posTablePrefs.cols.includes('earn'))repaint();})
+    etfMetrics().then(()=>{posTableMetricsLoad=false;if(emData&&posTablePrefs.cols.includes('earn'))posTableRepaint();})
       .catch(()=>{posTableMetricsLoad=false;});
   }
   if(earn&&!posTableEarnLoad){
@@ -5510,7 +5533,7 @@ function renderPosTable(S){
     if(items.length){
       items.forEach(it=>posTableEarnAsked.add(it.q));
       posTableEarnLoad=true;
-      instQuotes(items).catch(()=>{}).finally(()=>{posTableEarnLoad=false;if(posTablePrefs.cols.includes('earn'))repaint();});
+      instQuotes(items).catch(()=>{}).finally(()=>{posTableEarnLoad=false;if(posTablePrefs.cols.includes('earn'))posTableRepaint();});
     }
   }
   const ctrl=JSON.stringify([I18n.language,cols,sort]);
@@ -5538,6 +5561,7 @@ function renderPosTable(S){
   requestAnimationFrame(rowChartsSync);
 }
 function patchPosTableRows(S,table,redraw=false){
+  posTableLoadAvg(S.positions);
   const {cols,sort}=posTablePrefs, keys=['symbol',...cols], body=table.tBodies[0], showU=sort.key==='gainPct';
   const locale=I18n.language==='en'?'en':'he';
   const collator=new Intl.Collator(locale,{numeric:true,sensitivity:'base'});
@@ -8632,7 +8656,7 @@ function instSheetHtml(it){ const held = it.sec && computeAll().positions.some(p
 
 // ---- v102: 'פרטים' – Webull-style key stats (3 columns, label above value). Only CNBC data the app already requests (+ 3M avg volume from the CNBC daily bars); '--' when missing ----
 const DET_KEY = 'portfolioTracker.detOpen.v1'; let detOpen = localStorage.getItem(DET_KEY)!=='0';
-const DET_DASH = '--', av3m = {}, av3mWin = {};
+const DET_DASH = '--', av3m = {}, av3mWin = {}, av30 = {};
 
 function aboutCardHtml(){ return `<div class="about" id="isAbout" hidden><div class="about-t"><span>🏢 ${I18n.p("ui-1523","על החברה")}</span></div><div class="about-b"><p class="about-txt" id="isAboutTxt"></p><button class="about-more" type="button" id="isAboutMore" hidden></button><p class="about-src" id="isAboutSrc"></p></div></div>`; }
 let aboutOpen = false, aboutData = null, aboutSym = '';
@@ -8810,7 +8834,12 @@ async function loadAv3m(it){ const sym = it.sym; if(sym in av3m) return; av3m[sy
     const usD = marketDate('us').replace(/-/g,'');   // full sessions only: today's possibly-partial bar never enters the average
     const rows = ((j.barData||{}).priceBars||[]).map(b=>({d:String(b.tradeTime).slice(0,8), v:num(b.volume)})).filter(x=>x.v>0 && x.d.length===8 && x.d<usD);
     av3m[sym] = rows.length >= 20 ? rows.reduce((a,b)=>a+b.v,0)/rows.length : null;
-    av3mWin[sym] = {from: fromS, to: rows.length ? rows[rows.length-1].d.replace(/(\d{4})(\d{2})(\d{2})/,'$1-$2-$3') : ymd(to), n: rows.length}; }catch(e){ av3m[sym] = null; }
+    av3mWin[sym] = {from: fromS, to: rows.length ? rows[rows.length-1].d.replace(/(\d{4})(\d{2})(\d{2})/,'$1-$2-$3') : ymd(to), n: rows.length};
+    const from30 = addDays(ymd(to),-30).replace(/-/g,'');
+    const rows30 = rows.filter(b=>b.d>=from30);
+    av30[sym] = rows30.length >= 5 ? rows30.reduce((a,b)=>a+b.v,0)/rows30.length : null;
+  }catch(e){ av3m[sym] = null; av30[sym] = null; }
+  posTableAvgRefresh(sym);
   { const d = detItem(); if(d && d.sym===sym){ drawDet(); obVolDraw(); } } }
 document.addEventListener('click', e=>{ const b = e.target.closest('[data-det]'); if(!b) return; detOpen = !detOpen; try{ localStorage.setItem(DET_KEY, detOpen?'1':'0'); }catch(_){}
   b.setAttribute('aria-expanded', String(detOpen)); b.querySelector('i').textContent = detOpen ? '▴' : '▾'; $('isDetG').hidden = !detOpen; if(detOpen) drawDet(); });
@@ -11230,7 +11259,11 @@ function setTab(tab,{pushHistory=true,reportScroll=null}={}){if(tab==='tx')tab='
   else requestAnimationFrame(()=>{ if(ui.tab==='rep') window.scrollTo({top:reportScroll,behavior:'instant'}); });
   if(tab==='perf'){ renderPerf(); pvApply(); } else destroyPerf();
   if(tab==='fin'){ finSel=null; renderFin(); }
-  if(tab==='portfolio'){ renderMini(); heatKey = ''; renderHeat(computeAll()); } else destroyMini();
+  if(tab==='portfolio'){
+    renderMini(); heatKey = '';
+    const S=computeAll(); renderHeat(S);
+    if(posTableAvgActive()&&$('posTableScroll'))renderPosTable(S);
+  } else destroyMini();
   if(tab==='settings') renderSettings();
   const funds=$('etfCard');
   if(tab==='ov'){
@@ -12628,7 +12661,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 484;
+const APP_VER = 485;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{
