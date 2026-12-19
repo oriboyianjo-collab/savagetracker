@@ -263,13 +263,19 @@ button{font-family:inherit}
 .tx .amt{text-align:left;font-weight:700;font-size:.9rem}
 .ic.buy{background:var(--bg-dbeafe)}.ic.sell{background:var(--bg-fce7f3)}.ic.deposit{background:var(--bg-d1fae5)}.ic.withdraw{background:var(--bg-fee2e2)}.ic.convert{background:var(--bg-fef3c7)}
 .ic.dividend{background:var(--bg-dcfce7)}.ic.interest{background:var(--bg-e0f2fe)}.ic.bonus{background:var(--bg-fae8ff)}.ic.tax{background:var(--bg-fee2e2)}.ic.taxrefund{background:var(--bg-d1fae5)}.ic.split{background:var(--bg-ede9fe)}.ic.fee{background:var(--bg-f1f5f9)}.ic.sharebonus{background:var(--bg-fae8ff)}
-.upd-bar{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:60;background:var(--bg-0f172a);color:#fff;border-radius:14px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.9rem;box-shadow:0 10px 30px rgba(0,0,0,.25)}.ic.taxacct{background:var(--bg-fef3c7)}
-.upd-bar:has(.upd-notes){flex-wrap:wrap}
-.upd-bar:has(.upd-notes)>span{flex:1 1 0;min-width:0}
-.upd-bar:has(.upd-notes)>#updReload{flex:none}
-.upd-notes{flex:1 1 100%;order:2;margin:4px 0 0;padding:0 18px 0 0;font-size:.82rem;line-height:1.35;opacity:.85}
-html[dir=ltr] .upd-notes{padding:0 0 0 18px}
-.upd-notes li{margin:0}
+.ic.taxacct{background:var(--bg-fef3c7)}
+.upd-bar{position:fixed;z-index:60;bottom:calc(87px + var(--safe-b));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;width:224px;max-width:calc(100vw - 32px);min-height:176px;isolation:isolate;padding:17px 13px 13px;border:1px solid #c7d3ed;border-radius:19px;background:linear-gradient(144deg,#f3f6ff,#eaf0fc 72%);color:#15203a;text-align:center;box-shadow:0 12px 28px #22315233,inset 0 1px 0 #fff}
+.upd-bar:not(:has(.upd-notes)){min-height:122px}
+.upd-bar:has(.upd-notes li:only-child){min-height:154px}
+.upd-title{margin:0;color:inherit;font-size:18px;line-height:1.19;letter-spacing:-.42px;font-weight:750;text-wrap:balance}
+.upd-notes{width:100%;margin:8px 0 0;padding-block:6px;padding-inline:21px 8px;border:1px solid #c8d4ed;border-radius:8px;background:#e0e8f9;color:#344360;text-align:start;font-size:11.3px;line-height:1.45;font-weight:520;list-style:disc;overflow-wrap:anywhere}
+.upd-notes li::marker{color:#3657c9}
+.upd-actions{margin-top:auto;padding-top:12px}
+#updReload{display:inline-flex;align-items:center;justify-content:center;appearance:none;width:115px;min-height:39px;padding:0 10px;border:1px solid #7488ff;border-radius:18px;background:linear-gradient(100deg,#3063e7,#5750e5);color:#fff;box-shadow:0 4px 13px #304dc74d;font:inherit;font-size:13px;font-weight:670;line-height:1;cursor:pointer}
+#updReload:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+html.dark .upd-bar{border-color:#3a4a75;background:linear-gradient(144deg,#222b49,#141d2f 72%);color:#f7f9ff;box-shadow:0 12px 28px #070917d9,inset 0 1px 0 #849bff2b}
+html.dark .upd-notes{border-color:#34436274;background:#0d172dad;color:#bfcde4}
+html.dark .upd-notes li::marker{color:#809dfd}
 .taxbox{margin-top:12px}.taxbox h3{font-size:.95rem;margin:0 0 6px}.taxbox .kv div.hl{background:var(--bg-ecfdf5)}
 .taxyr{background:var(--bg-f8fafc);border-radius:10px;padding:8px 10px;margin-top:8px}.taxyr .yh{font-weight:700;margin-bottom:4px}.taxyr .yg{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:.82rem}.taxyr .yg span{color:var(--muted)}.taxyr .yg b{text-align:left}.tag.taxi{background:var(--bg-fef3c7);color:var(--fg-92400e)}
 .tag.imp{background:var(--bg-ecfeff);color:var(--fg-155e75)}
@@ -12447,7 +12453,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 475;
+const APP_VER = 476;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{
@@ -12483,7 +12489,7 @@ function updateNoteLines(releases,seen){
       const line=typeof value==='string'?value.trim():'';
       if(!line||line.length>45) continue;
       lines.add(line);
-      if(lines.size===3) return lines;
+      if(lines.size===2) return lines;
     }
   }
   return lines;
@@ -12508,16 +12514,20 @@ if(/^https?:$/.test(location.protocol)){
       const releases=await fetchWhatsNew();
       const b = document.createElement('div'); b.className = 'upd-bar'; b.setAttribute('role','status');
       const drawUpdate=()=>{
-        b.innerHTML=I18n.p("ui-1434","גרסה חדשה של האפליקציה מוכנה <button class=\"btn btn-primary\" id=\"updReload\">רענון</button>");
-        const reload=b.querySelector('#updReload'), lines=updateNoteLines(releases,seen);
+        const en=I18n.language==='en', lines=updateNoteLines(releases,seen);
+        const title=document.createElement('h2');
+        title.className='upd-title';title.textContent=en?'New Version Is Up':'גרסה חדשה עלתה';
+        const reload=document.createElement('button'),actions=document.createElement('div');
+        actions.className='upd-actions';actions.append(reload);
+        reload.type='button';reload.id='updReload';reload.textContent=en?'Refresh':'רענון';
         reload.onclick=()=>{markAppVersion(newestAppVersion(releases));location.reload();};
-        if(!lines.size) return; // Exact original banner when notes are unavailable.
-        const title=document.createElement('span'), list=document.createElement('ul');
-        while(b.firstChild!==reload) title.append(b.firstChild);
-        b.insertBefore(title,reload);
-        list.className='upd-notes';
-        for(const line of lines){const li=document.createElement('li');li.textContent=line;list.append(li);}
-        b.insertBefore(list,reload);
+        b.lang=en?'en':'he';b.dir=en?'ltr':'rtl';b.replaceChildren(title);
+        if(lines.size){
+          const list=document.createElement('ul');list.className='upd-notes';
+          for(const line of lines){const li=document.createElement('li');li.textContent=line;list.append(li);}
+          b.append(list);
+        }
+        b.append(actions);
       };
       drawUpdate();document.body.appendChild(b);I18n.bind(drawUpdate); });
   });
