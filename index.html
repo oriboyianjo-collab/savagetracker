@@ -1709,8 +1709,7 @@ html[dir] .fn-reader-bar .nlang{margin:0}
 .fn-ticker-btn:hover,.fn-ticker-btn:focus-visible{color:var(--fn-head);border-color:var(--primary)}
 .fn-body{padding-block-start:16px;color:var(--fn-copy);font-size:16px;line-height:1.72}
 .fn-body :is(p,ul,blockquote){margin:0 0 14px}
-.fn-body h2{display:block;font-size:22px;line-height:1.22;margin:18px 0 6px}
-.fn-body h2:first-child{margin-block-start:0}
+.fn-body .fn-subhead{display:block;color:var(--fn-head);font-size:17px;font-weight:700;line-height:1.35;margin-block:20px 6px;margin-inline:0}
 .fn-body ul{padding-inline-start:1.3em}
 .fn-body blockquote{border-inline-start:2px solid var(--fn-pill);padding-inline-start:12px;color:var(--fn-muted);font-style:italic}
 
@@ -10766,25 +10765,44 @@ function fnHl(raw,query,body=false,joinLines=false){
   }
   return out+piece(at,text.length);
 }
+function fnSubheadText(line){return line.trim().match(/^##[^\S\r\n]+(.+)$/)?.[1]||'';}
+function fnSubhead(title,query){return `<h2 class="fn-subhead">${fnHl(title,query,true)}</h2>`;}
 function fnBody(body,query){
-  if(Array.isArray(body))return body.map(p=>p.trim()).filter(Boolean).map(p=>`<p>${fnHl(p,query,true)}</p>`).join('');
+  // Array entries are already paragraphs. Split only around standalone headings;
+  // do not turn ordinary array text into lists or quotes.
+  if(Array.isArray(body))return body.map(paragraph=>{
+    const out=[];
+    let lines=[];
+    const flush=()=>{
+      const text=lines.join('\n').trim();
+      if(text)out.push(`<p>${fnHl(text,query,true)}</p>`);
+      lines=[];
+    };
+    for(const line of paragraph.split(/\r?\n/)){
+      const heading=fnSubheadText(line);
+      if(heading){flush();out.push(fnSubhead(heading,query));}
+      else lines.push(line);
+    }
+    flush();return out.join('');
+  }).join('');
   // Parse only the three editorial marks; article text is always plain text, never HTML.
   const out=[];
   let lines=[],kind='';
   const flush=()=>{
     if(!lines.length)return;
     if(kind==='list')out.push(`<ul>${lines.map(t=>`<li>${fnHl(t,query,true)}</li>`).join('')}</ul>`);
-    else if(kind==='h2')out.push(`<h2>${fnHl(lines[0],query)}</h2>`);
+    else if(kind==='h2')out.push(fnSubhead(lines[0],query));
     else out.push(`<${kind}>${fnHl(lines.join('\n'),query,true,true)}</${kind}>`);
     lines=[];
   };
   for(const raw of body.split(/\r?\n/)){
     const line=raw.trim();
     if(!line){flush();continue;}
-    const mark=line.match(/^(##|-|>)\s+(.+)$/);
-    const next=mark?({'##':'h2','-':'list','>':'blockquote'})[mark[1]]:'p';
+    const heading=fnSubheadText(line);
+    const mark=line.match(/^(-|>)\s+(.+)$/);
+    const next=heading?'h2':mark?(mark[1]==='-'?'list':'blockquote'):'p';
     if(next!==kind || next==='h2')flush();
-    kind=next;lines.push(mark?mark[2]:line);
+    kind=next;lines.push(heading||(mark?mark[2]:line));
   }
   flush();return out.join('');
 }
@@ -10801,7 +10819,8 @@ function fnMeta(item,author=false,query=''){
 }
 function fnEntry(item,lead=false,query=''){
   const kicker=`<p class="fn-kicker" dir="auto">${fnHl(item.category,query)}</p>`;
-  const summary=item.summary?`<p class="fn-summary">${fnHl(item.summary,query)}</p>`:'';
+  const preview=item.summary.split(/\r?\n/).map(line=>fnSubheadText(line)||line).join('\n');
+  const summary=preview?`<p class="fn-summary">${fnHl(preview,query)}</p>`:'';
   return `<article class="fn-entry${lead?' fn-lead':''}" lang="${item.lang}" dir="${item.dir}">
     ${lead?kicker:`<div class="fn-row-top">${kicker}${fnTicker(item,false,query)}</div>`}
     <h2 class="fn-title"><button type="button" class="fn-open" data-fn-id="${esc(item.id)}">${fnHl(item.title,query)}</button></h2>
@@ -12503,7 +12522,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 480;
+const APP_VER = 481;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{
