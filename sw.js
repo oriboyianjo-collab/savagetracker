@@ -1,7 +1,7 @@
 // Simple service worker: caches the app shell for offline use. Price APIs are never cached.
 // Company logos (Parqet / FMP image URLs – only a ticker in the URL) go to their own runtime cache, cache-first, capped at
 // LOGO_MAX entries (oldest dropped). It survives app updates (not tied to the shell version).
-const CACHE = 'portfolio-shell-v477';
+const CACHE = 'portfolio-shell-v478';
 const LOGO_CACHE = 'portfolio-logos-v1', LOGO_MAX = 120;
 const NEWS_ARCH_CACHE = 'savage-news-archive-v1', NEWS_ARCH_MAX = 96; // verified versioned pages; bounded across generations
 const AL_CACHE = 'savage-alerts-v1', AL_CFG = './__alerts/cfg', AL_FOOTNOTE = './__alerts/footnote';   // v187: alerts state shared with the page (prefs, ticker lists, seen keys, pending items) – on this device only
@@ -85,8 +85,8 @@ try{ importScripts('./alerts-core.js?v=273','./content-language.js'); }catch(e){
 const alGet = () => caches.open(AL_CACHE).then(c=>c.match(AL_CFG)).then(r=>r ? r.json() : null).catch(()=>null);
 const alPut = cfg => caches.open(AL_CACHE).then(c=>c.put(AL_CFG, new Response(JSON.stringify(cfg), {headers:{'Content-Type':'application/json'}}))).catch(()=>null);
 const alNotifyText = (s, lang) => (self.AlertsCore && self.AlertsCore.notifyText) ? self.AlertsCore.notifyText(s, lang) : (s||'');
-// News and Footnote titles use the shared mapping; other notification titles stay as they were.
-const alShow = it => self.registration.showNotification(self.AlertsCore?.notificationTitle?.(it) ?? '', {body: alNotifyText(it.body||'', it.lang), icon:'icon-192.png', badge:'badge-mono-96.png', tag: it.key, lang:it.lang==='en'?'en':'he', dir:it.lang==='en'?'ltr':'rtl',
+// The overflow title is localized here; news and Footnote retain the shared mapping.
+const alShow = it => self.registration.showNotification(it.kind==='more' ? alNotifyText(it.title, it.lang) : (self.AlertsCore?.notificationTitle?.(it) ?? ''), {body: alNotifyText(it.body||'', it.lang), icon:'icon-192.png', badge:'badge-mono-96.png', tag: it.key, lang:it.lang==='en'?'en':'he', dir:it.lang==='en'?'ltr':'rtl',
   data:{url: self.registration.scope + '?al=' + encodeURIComponent(it.kind||'') + '&s=' + encodeURIComponent(it.sym||'') + '&k=' + encodeURIComponent(it.key||'')}});
 async function alAdd(items, fromPush){   // record in the shared state (the page merges “pending” into its in-app list) and notify
   const cfg = (await alGet()) || {}; cfg.seen = cfg.seen||[]; cfg.pending = cfg.pending||[];
@@ -95,7 +95,10 @@ async function alAdd(items, fromPush){   // record in the shared state (the page
   cfg.seen = cfg.seen.slice(-800); cfg.pending = cfg.pending.slice(-60);
   await alPut(cfg);
   await Promise.all(fresh.slice(0, 4).map(alShow));
-  if(fresh.length > 4) await alShow({key:'more|'+Date.now(), kind:'news', title:'🔔 עוד '+(fresh.length-4)+' התראות', body:'פתחו את האפליקציה לרשימה המלאה'});
+  if(fresh.length > 4){ const en=cfg.lang==='en', more=fresh.length-4;
+    await alShow({key:'more|'+Date.now(), kind:'more', lang:en?'en':'he',
+      title:en?'🔔 '+more+' more alerts':'🔔 עוד '+more+' התראות',
+      body:en?'Open the app for the full list':'פתחו את האפליקציה לרשימה המלאה'}); }
   return fresh.length;
 }
 // Web Push and the local fallback share one per-review receipt. The first local read is a silent baseline.
@@ -129,12 +132,22 @@ function alFootnotePoll(){return alFootnoteQueue(async()=>{
   state.known=pairs.map(p=>p.id);await save();
 });}
 self.addEventListener('message', e=>{if(e.data?.checkFootnote)e.waitUntil(alFootnotePoll());});
+async function alNewsRemote(cfg){
+  if(cfg.newsRemote ?? cfg.footnoteRemote)return true; // Older cached configs have only footnoteRemote.
+  try{ return !!(await self.registration.pushManager?.getSubscription()); }
+  catch(e){ return true; } // Do not poll news if subscription status cannot be checked.
+}
 async function alPeriodic(){   // background check (Chrome/Android installed PWA only; the browser decides how often)
-  const cfg = await alGet(); if(!cfg || !cfg.prefs || !cfg.prefs.on || !self.AlertsCore) return;
+  let cfg = await alGet(); if(!cfg || !cfg.prefs || !cfg.prefs.on || !self.AlertsCore) return;
   const get = f => fetch(f, {cache:'no-store'}).then(r=>r.ok ? r.json() : []).catch(()=>[]);
-  const [recent, reports] = await Promise.all([get('./news-recent.json'), get('./reports.json')]);   // v349: the 50 newest, not the 25 MB archive
-  const news = Array.isArray(recent) ? recent : (recent && Array.isArray(recent.items) ? recent.items : []);
-  let englishReadyIds=[];if(cfg.lang==='en'&&self.ContentLanguage){const c=await self.ContentLanguage.prepare('news',news),pending=new Set(c.pending.map(x=>x.id));englishReadyIds=news.filter(x=>typeof x['מזהה']==='string'&&x['מזהה']&&!pending.has(self.ContentLanguage.originalIdentity('news',x))).map(x=>x['מזהה']);}let items = self.AlertsCore.detect({news, reports,lang:cfg.lang,englishReadyIds,prefs:cfg.prefs, hold:cfg.hold, watch:cfg.watch, muted:cfg.muted}).map(x=>Object.assign({lang:cfg.lang==='en'?'en':'he'},x));
+  const newsRemote = await alNewsRemote(cfg);
+  const [recent, reports] = await Promise.all([newsRemote?[]:get('./news-recent.json'), get('./reports.json')]);
+  let news = Array.isArray(recent) ? recent : (recent && Array.isArray(recent.items) ? recent.items : []);
+  let englishReadyIds=[];if(news.length&&cfg.lang==='en'&&self.ContentLanguage){const c=await self.ContentLanguage.prepare('news',news),pending=new Set(c.pending.map(x=>x.id));englishReadyIds=news.filter(x=>typeof x['מזהה']==='string'&&x['מזהה']&&!pending.has(self.ContentLanguage.originalIdentity('news',x))).map(x=>x['מזהה']);}
+  // The page may have synced a newer config while the feeds were loading.
+  if(news.length){ cfg = (await alGet()) || cfg;
+    if(await alNewsRemote(cfg))news=[]; }
+  let items = self.AlertsCore.detect({news, reports,lang:cfg.lang,englishReadyIds,prefs:cfg.prefs, hold:cfg.hold, watch:cfg.watch, muted:cfg.muted}).map(x=>Object.assign({lang:cfg.lang==='en'?'en':'he'},x));
   if(!cfg.init){ cfg.init = true; cfg.seen = (cfg.seen||[]).concat(items.filter(i=>i.base).map(i=>i.key)); await alPut(cfg); items = items.filter(i=>!i.base); }   // first run: don't flood with old news
   await alAdd(items, false);
   await alFootnotePoll();

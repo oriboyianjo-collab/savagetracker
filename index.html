@@ -12461,7 +12461,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 477;
+const APP_VER = 478;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{
@@ -13010,7 +13010,8 @@ const pnText=(he,en)=>I18n.language==='en'?en:he;
 function pnStockAllowed(m){return !!m&&!m.free&&['stock','etf'].includes(m.type)&&/^[A-Z][A-Z0-9.\-]{0,14}$/.test(m.sym);}
 function pnPrefs(){if(!alP.newsSelection||alP.newsSelection.version!==1)alP.newsSelection={version:1,legacy:true,mode:alP.newsAll?'all':alP.newsMacro?'macro':'personal',push:!!(alP.newsAll||alP.newsMacro||alP.newsHold||alP.newsWatch),hold:!!alP.newsHold,watch:!!alP.newsWatch,watchLists:null,symbols:[],sectors:[]};return alP.newsSelection;}
 function pnPayload(){const n=pnPrefs(),S=alSyms(),lists=wlData.lists.filter(l=>n.watchLists===null||n.watchLists.includes(l.id));return Object.assign({},alP,{newsSelection:Object.assign({},n,{holdSymbols:S.hold,watchSymbols:n.legacy?S.watch:[...new Set(lists.flatMap(l=>l.items.map(i=>i.sym)))]})});}
-function pnNativePrefs(){const p=pnPayload();if(p.newsSelection.mode==='personal'){return Object.assign({},p,{newsHold:false,newsWatch:false,newsAll:false,newsMacro:false});}return Object.assign({},p,{newsAll:p.newsSelection.push&&p.newsSelection.mode==='all',newsMacro:p.newsSelection.push&&p.newsSelection.mode==='macro',newsHold:false,newsWatch:false});}
+// The installed APK uses these legacy flags; the FCM registration still uses pnPayload().
+function pnNativePrefs(){return Object.assign({},pnPayload(),{newsHold:false,newsWatch:false,newsAll:false,newsMacro:false});}
 let pnNewsExpanded=false,pnInboxExpanded=false;
 function pnInboxHtml(){const L=alList.filter(a=>alFilter==='all'||a.kind===alFilter);return `<div class="set-sec"><div style="display:flex;justify-content:space-between;align-items:center"><div class="al-f" id="alF">${[['all',I18n.p("ui-1450","הכל")],['news',I18n.p("ui-1451","חדשות")],['rep',I18n.p("ui-1452","דוחות")],['px',I18n.p("ui-1453","מחיר")]].map(([k,l])=>`<button data-f="${k}" class="${alFilter===k?'on':''}">${l}</button>`).join('')}</div></div>
       ${alUnread()?`${I18n.p("ui-1454","<button class=\"btn btn-light btn-block\" id=\"alReadAll\" style=\"margin-bottom:8px\">✓ סמן הכל כנקרא</button>")}`:''}
@@ -13044,22 +13045,30 @@ function alSyms(){ let hold = [], watch = [];
 async function alCacheGet(){ try{ const r = await (await caches.open(AL_CACHE)).match(AL_CFG); return r ? await r.json() : null; }catch(e){ return null; } }
 async function alCachePut(cfg){ try{ await (await caches.open(AL_CACHE)).put(AL_CFG, new Response(JSON.stringify(cfg), {headers:{'Content-Type':'application/json'}})); }catch(e){} }
 const alFootnoteRemote=()=>!!(alPushOk||alFcmOk);
+async function alNewsRemote(){
+  if(alSN||alFootnoteRemote())return true;
+  // An existing browser subscription can receive pushes before this page re-registers it.
+  try{ const reg=await navigator.serviceWorker?.getRegistration();
+    return !!(await reg?.pushManager?.getSubscription())||alFootnoteRemote();
+  }catch(e){ return true; } // If push status is unknown, do not risk a duplicate news alert.
+}
 async function alSync(){   // merge what the service worker found (periodic sync / push) and hand it the current prefs + ticker lists
   if(alSN){   // app wrapper: the native background job keeps its own seen/pending state – merge it, then hand it the current prefs + tickers
-    const web=await alCacheGet();
-    if(web&&web.footnoteRemote!==alFootnoteRemote())await alCachePut({...web,footnoteRemote:alFootnoteRemote()});
     let c = {}; try{ c = JSON.parse(alSN.takePending()||'{}')||{}; }catch(e){}
     const S = alSyms();
     (c.seen||[]).forEach(k=>{ if(!alSeen.keys.includes(k)) alSeen.keys.push(k); });
     (c.pending||[]).forEach(it=>{ if(it && it.key && !alList.some(a=>a.key===it.key)) alList.unshift({key:it.key, kind:it.kind, sym:it.sym, title:it.title, body:it.body, t:it.t||Date.now(), read:false}); });
     alList.sort((a,b)=>b.t-a.t); if(c.init) alSeen.init = true;
     try{ alSN.setAlertConfig(JSON.stringify({lang:I18n.language, prefs:pnNativePrefs(), hold:S.hold, watch:S.watch, muted:alP.muted, seen:alSeen.keys.slice(-800), init:alSeen.init})); }catch(e){}
+    const web=await alCacheGet();
+    if(web&&(web.newsRemote!==true||web.footnoteRemote!==alFootnoteRemote()))await alCachePut({...web,newsRemote:true,footnoteRemote:alFootnoteRemote()});
     alSave(); alBadge(); if(alView==='list') alRender(); return; }
-  if(!('caches' in window)) return; const c = (await alCacheGet()) || {}, S = alSyms();
+  if(!('caches' in window)) return;
+  const newsRemote = await alNewsRemote(), c = (await alCacheGet()) || {}, S = alSyms();
   (c.seen||[]).forEach(k=>{ if(!alSeen.keys.includes(k)) alSeen.keys.push(k); });
   (c.pending||[]).forEach(it=>{ if(!alList.some(a=>a.key===it.key)) alList.unshift({key:it.key, kind:it.kind, sym:it.sym, title:it.title, body:it.body, t:it.t||Date.now(), read:false}); });
   alList.sort((a,b)=>b.t-a.t); if(c.init) alSeen.init = true;
-  await alCachePut({lang:I18n.language, footnoteLang:fnLang(), footnoteRemote:alFootnoteRemote(), prefs:pnPayload(), hold:S.hold, watch:S.watch, muted:alP.muted, seen:alSeen.keys.slice(-800), init:alSeen.init, pending:[]});
+  await alCachePut({lang:I18n.language, footnoteLang:fnLang(), footnoteRemote:alFootnoteRemote(), newsRemote, prefs:pnPayload(), hold:S.hold, watch:S.watch, muted:alP.muted, seen:alSeen.keys.slice(-800), init:alSeen.init, pending:[]});
   alSave(); alBadge(); }
 async function alNotify(it){
   const existingTitle = (window.AlertsCore && AlertsCore.notifyText) ? AlertsCore.notifyText(it.title, I18n.language) : (it.title||'');
@@ -13081,11 +13090,11 @@ async function alSwallowNews(){   // v191: “every new item” switched on – 
     AlertsCore.detect({news, reports:[], prefs:{newsAll:true}, hold:S.hold, watch:S.watch, muted:alP.muted}).forEach(i=>{ if(!alSeen.keys.includes(i.key)) alSeen.keys.push(i.key); }); alSave(); }catch(e){} }
 var alLastRep = 0, alNewsTag = '', alRepTag = '';
 async function alRecentNews(){ const r = await fetch('news-recent.json', {cache:'no-cache'}); if(!r.ok) return null; const j = await r.json(); return {tag: r.headers.get('etag') || r.headers.get('last-modified') || '', items: Array.isArray(j) ? j : (Array.isArray(j.items) ? j.items : [])}; }
-async function alCheckData(force){   // v192: news.json every 60 s while the app is visible (conditional request: ~0 bytes when unchanged); the 7 MB reports.json at most every 10 minutes
+async function alCheckData(force){   // Visible-page fallback: recent news only without remote push; reports keep their own 10-minute cadence.
   if(!alP.on || !window.AlertsCore) return; if(!force && Date.now()-alLastData < 45e3) return; alLastData = Date.now();
   const needRep = force || Date.now()-alLastRep >= 10*60e3; if(needRep) alLastRep = Date.now();
-  let news = [], reports = [], sameNews = false;
-  try{ const nr = await alRecentNews();   // news-recent.json (50 newest, ~53 KB); the 25 MB news.json is never fetched here
+  let news = [], reports = [], sameNews = await alNewsRemote();
+  if(!sameNews)try{ const nr = await alRecentNews();   // news-recent.json (50 newest, ~53 KB); the 25 MB news.json is never fetched here
     if(nr){ sameNews = !force && !!nr.tag && nr.tag===alNewsTag; alNewsTag = nr.tag; if(!sameNews) news = nr.items; } }catch(e){}
   let sameRep = !needRep;
   if(needRep){ const getRep = ()=>fetch('reports.json', {cache:'no-store'}).then(r=>r.ok ? r.json() : []).catch(()=>[]);
@@ -13094,7 +13103,10 @@ async function alCheckData(force){   // v192: news.json every 60 s while the app
   await alSync();
   if(!alSN&&!alFootnoteRemote())navigator.serviceWorker?.controller?.postMessage({checkFootnote:true});
   if(sameNews && sameRep) return;   // nothing new since the last check
-  const S = alSyms();let englishReadyIds=[];if(I18n.language==='en'){const coverage=await ContentLanguage.prepare('news',news);const pending=new Set(coverage.pending.map(x=>x.id));englishReadyIds=news.filter(x=>typeof x['מזהה']==='string'&&x['מזהה']&&!pending.has(ContentLanguage.originalIdentity('news',x))).map(x=>x['מזהה']);} let items = AlertsCore.detect({news, reports, lang:I18n.language,englishReadyIds,prefs:pnPayload(), hold:S.hold, watch:S.watch, muted:alP.muted});
+  const S = alSyms();let englishReadyIds=[];if(news.length&&I18n.language==='en'){const coverage=await ContentLanguage.prepare('news',news);const pending=new Set(coverage.pending.map(x=>x.id));englishReadyIds=news.filter(x=>typeof x['מזהה']==='string'&&x['מזהה']&&!pending.has(ContentLanguage.originalIdentity('news',x))).map(x=>x['מזהה']);}
+  // Registration may have finished during the feed requests or language check.
+  if(news.length&&await alNewsRemote())news=[];
+  let items = AlertsCore.detect({news, reports, lang:I18n.language,englishReadyIds,prefs:pnPayload(), hold:S.hold, watch:S.watch, muted:alP.muted});
   if(!alSeen.init){ alSeen.init = true; items.filter(i=>i.base).forEach(i=>{ if(!alSeen.keys.includes(i.key)) alSeen.keys.push(i.key); }); items = items.filter(i=>!i.base); alSave(); }
   alAdd(items); alSync(); }
 function alCheckPx(){   // live quotes the app already has – no extra requests
@@ -13122,7 +13134,7 @@ async function alPush(sub){   // optional: Web Push through the owner's Worker; 
   if(alSN) return alFcm(sub);   // app wrapper: no Web Push in a WebView – Firebase push (v1.3+) + the native background job replace it
   try{ if(!('serviceWorker' in navigator) || !('PushManager' in window) || typeof OB_URL==='undefined') return;
     const reg = await navigator.serviceWorker.ready;
-    if(!sub){ const s = await reg.pushManager.getSubscription(); if(s){ fetch(OB_URL+'/push/v2/unsubscribe', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({endpoint:s.endpoint})}).catch(()=>{}); await s.unsubscribe(); } alPushOk = false; return; }
+    if(!sub){ const s = await reg.pushManager.getSubscription(); if(s){ fetch(OB_URL+'/push/v2/unsubscribe', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({endpoint:s.endpoint})}).catch(()=>{}); await s.unsubscribe(); } alPushOk = false; alSync(); return; }
     if(Notification.permission!=='granted') return;
     const r = await fetch(OB_URL+'/push/v2/vapid', {cache:'no-store'}); if(!r.ok) return; const j = await r.json(); if(!j || !j.key) return;
     const k = Uint8Array.from(atob(j.key.replace(/-/g,'+').replace(/_/g,'/')+'=='.slice(0,(4-j.key.length%4)%4)), c=>c.charCodeAt(0));
@@ -13253,7 +13265,8 @@ window.SavageAlerts = {add:items=>alAdd(items), unread:()=>alUnread(), sync:()=>
     if(t.dataset.px){ const v = num(t.value); if(v>0) alP.px[t.dataset.px] = v; else delete alP.px[t.dataset.px]; alSave(); return; } });
   if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e=>{ if(e.data && e.data.alertOpen) alFromUrl(e.data.alertOpen); });
   if(alFromUrl(location.href)) try{ history.replaceState(history.state, '', location.pathname); }catch(e){}
-  setTimeout(()=>{ alSync(); alCheckData(true); if(alP.on) alPush(true); }, 4000);
+  if(alSN) alSync(); // Turn off native news polling as soon as the updated page opens.
+  setTimeout(()=>{ if(alP.on) alPush(true); if(!alSN) alSync(); alCheckData(true); }, 4000);
   setInterval(()=>{ if(!document.hidden){ alCheckPx(); alCheckData(false); } }, 60e3);
   document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) setTimeout(()=>{ alSync(); alCheckData(false); alCheckPx(); }, 1500); });
 })();

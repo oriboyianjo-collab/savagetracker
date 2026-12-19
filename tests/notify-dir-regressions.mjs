@@ -31,7 +31,9 @@ const sw = read('sw.js');
 const html = read('index.html');
 ok('sw alShow prefixes through notifyText', sw.includes('alNotifyText(it.title, it.lang)') && sw.includes('alNotifyText(it.body||\'\', it.lang)'));
 ok('page alNotify prefixes through notifyText', html.includes('AlertsCore.notifyText(it.title, I18n.language)') && html.includes("AlertsCore.notifyText(it.body||'', I18n.language)"));
-ok('sw cache bumped and alerts-core query matches', sw.includes("const CACHE = 'portfolio-shell-v324'") && sw.includes('alerts-core.js?v=271') && html.includes('alerts-core.js?v=271') && !sw.includes('alerts-core.js?v=270') && !html.includes('alerts-core.js?v=270'));
+const appVersion = html.match(/const APP_VER = (\d+);/)?.[1];
+const coreQuery = html.match(/alerts-core\.js\?v=\d+/)?.[0];
+ok('sw cache matches the app version and alerts-core query', !!appVersion && !!coreQuery && sw.includes("const CACHE = 'portfolio-shell-v"+appVersion+"';") && sw.match(/alerts-core\.js\?v=\d+/g)?.every(query=>query===coreQuery));
 
 if (failed) { console.log(failed + ' failed'); process.exit(1); }
 console.log('all notify-dir checks passed');
