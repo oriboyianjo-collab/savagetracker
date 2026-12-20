@@ -306,8 +306,11 @@ function expectedByNow(minutes, weekend) {
 // Dynamic floor (v2): T = clamp(T0 + 0.4 x (sent - expectedByNow), floor, ceiling). Ahead of pace the
 // bar rises toward Tmax; behind, it sinks so a quiet afternoon still delivers the best remaining items.
 function dynamicFloor(sentToday, now) {
-  const p = ilParts(now), t = targetsFor(p.weekend);
-  const x = t.t0 + PACE_K * (sentToday - expectedByNow(p.minutes, p.weekend));
+  const p = ilParts(now);
+  // Use weekday pacing during the day; preserve the existing weekend overnight hold thresholds.
+  const weekendPace = p.weekend && isNightIL(p.minutes);
+  const t = targetsFor(weekendPace);
+  const x = t.t0 + PACE_K * (sentToday - expectedByNow(p.minutes, weekendPace));
   return Math.max(t.tmin, Math.min(t.tmax, x));
 }
 

@@ -67,9 +67,10 @@ function newsCandidates(before, after, log = console.log) {
     const hash = createHash('sha256').update(JSON.stringify(publicText(item))).digest('hex');
     return [id, 'revision:' + id + ':' + hash];
   }));
-  // Don't let a capped revision re-enter through the ordinary newest-80 list.
-  const revisedIds = new Set(revised.map(newsId));
-  return { items: [...selected, ...newestNews(after).filter(item => !revisedIds.has(newsId(item)))], updates };
+  // Keep explicit revisions separate. The ordinary newest-80 lane may only alert on IDs
+  // first published in this verified commit range; a lower score floor must not replay older IDs.
+  const freshIds = freshNewsIds(before, after);
+  return { items: [...selected, ...newestNews(after).filter(item => freshIds.has(newsId(item)))], updates };
 }
 
 // ST-83 (19.12.2026): since 18.12 the news publisher writes suppress_push:true on live items too, which muted every news push.
@@ -182,6 +183,7 @@ function scoreNewsForPush(items, opts = {}) {
     const cut = now.getTime() - pushScore.STORY_WINDOW_MS;
     for (const k of Object.keys(st.story)) if (!(st.story[k] > cut)) delete st.story[k];
   }
+  const openingCount = st ? st.count : null;
   for (const item of items) {
     let r = null, title = null;
     try {
@@ -227,7 +229,7 @@ function scoreNewsForPush(items, opts = {}) {
     if (baseId && baseId !== id && !st.ids.includes(baseId)) st.ids.push(baseId);
     if (skey) st.story[skey] = now.getTime();
   }
-  return { news: out, omitted, errors, held, capped, folded, released, seen };
+  return { news: out, omitted, errors, held, capped, folded, released, seen, openingCount };
 }
 module.exports = { liveSuppressBypass, freshNewsIds, LIVE_SUPPRESS_BYPASS_AFTER, footnoteCandidates, publicationPayload, newsCandidates, alertReports, scoreNewsForPush, loadPushState, savePushState, freshState, STATE_FILE };
 
@@ -252,13 +254,14 @@ function publicationPayload(commit,commitTime,news,reports,footnotes=[]){
 if (require.main === module) (async () => {
   if (!key)throw new Error('PUSH_NEWS_KEY missing; nothing queued');
   const after = arg('after') || 'HEAD', before = arg('before');
-  let news = [], reports = [], footnotes = [], updates;
+  let news = [], reports = [], footnotes = [], updates, scoreNews = false;
   if(arg('test'))throw new Error('Test sends disabled; use local queue tests');
   const changed=before&&git('diff','--name-only',before,after,'--','news.json','reports.json','footnote.json');
   const footnoteOnly=typeof changed==='string'&&changed.trim()==='footnote.json';
   footnotes=footnoteCandidates(show(before,'footnote.json'),show(after,'footnote.json'));
   if(!footnoteOnly){
     const n = show(after, 'news.json'); if(!Array.isArray(n))throw new Error('Exact triggering news version unavailable; refusing moving-main fallback');
+    scoreNews = n.length > 0;   // preserve overnight release even when no new IDs qualify for the candidate list
     // Full original records preserve IDs, clocks, versions and verified translations for public readiness checks.
     const previousNews = show(before, 'news.json');
     if (!Array.isArray(previousNews) && before && !/^0+$/.test(before)) warn('Previous news version unavailable; no same-ID revisions selected');
@@ -268,14 +271,22 @@ if (require.main === module) (async () => {
     if (Array.isArray(r1) && Array.isArray(r0)) reports = alertReports(r0, r1);   // only rows whose change can raise a new alert
 
   }
-  if (!news.length && !reports.length && !footnotes.length) { console.log('push-news: nothing to send (0 new items; feed unchanged)'); return; }
+  if (!scoreNews && !reports.length && !footnotes.length) { console.log('push-news: nothing to send (0 new items; feed unchanged)'); return; }
   const commit=git('rev-parse',after)?.trim();if(!commit)throw new Error('Exact commit unavailable');
   const commitTime=Number(git('show','-s','--format=%ct',after)?.trim())*1000;
   let st = null;
-  if (news.length) {
+  if (scoreNews) {
     try {
       st = loadPushState(new Date(commitTime));
-      const s = scoreNewsForPush(news, { now: new Date(commitTime), state: st, updates, freshIds: typeof freshIds === 'undefined' ? new Set() : freshIds });
+      const now = new Date(commitTime), il = pushScore.ilParts(now);
+      const s = scoreNewsForPush(news, { now, state: st, updates, freshIds: typeof freshIds === 'undefined' ? new Set() : freshIds });
+      const weekendPace = il.weekend && pushScore.isNightIL(il.minutes);
+      const pace = pushScore.targetsFor(weekendPace);
+      const dynamic = pushScore.dynamicFloor(s.openingCount ?? 0, now);
+      const effective = st ? (pushScore.isNightIL(il.minutes) ? Math.max(dynamic, pace.nbar) : dynamic) : pushScore.floorFor(now);
+      console.log('push-news: score policy ' + (il.weekend ? 'weekend' : 'weekday') + ' ' + (pushScore.isNightIL(il.minutes) ? 'night' : 'day')
+        + ' / ' + (st ? (weekendPace ? 'weekend' : 'weekday') + ' pacing / minimum ' + pace.tmin : 'fixed fallback')
+        + ' / effective opening floor ' + Number(effective.toFixed(4)) + ' / opening count ' + (s.openingCount ?? 'n/a'));
       // v2: state is saved after the POST succeeds (or when there is nothing to POST), so items of a failed run count as new again next run
       const parts = [];
       if (s.omitted) parts.push(s.omitted + ' below the bar');
