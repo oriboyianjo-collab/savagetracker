@@ -327,24 +327,39 @@ for (const withState of [false, true]) {
   ok('same-ID: cap logs the exact skipped count once', logs.length === 1 && logs[0] === '2 revisions skipped (cap)');
 }
 
-// ST-83: suppress_push is ignored only for newly added, live, fresh items uploaded after the fix cutoff.
+// Explicit no-push is binding for fresh items, backfills and existing overnight holds.
 {
-  const base = { ...FIXTURE[0], history_insert: false, suppress_push: true };
-  const before = Array.from({ length: 80 }, (_, i) => ({ ...base, 'מזהה': 'old-' + i, 'הועלה': '2026-12-19 17:00', 'תאריך': '2026-12-19 17:00' }));
-  const now = new Date('2026-12-19T17:01:00Z');   // 19:01 Israel, after the 18:00 cutoff
-  const item = (id, extra = {}) => ({ ...base, 'מזהה': id, 'הועלה': '2026-12-19 19:00', 'תאריך': '2026-12-19 19:00', source_published_date: '2026-12-19', ...extra });
-  const kept = (added, prev = before) => {
-    const after = [...added, ...prev];
-    const { items, updates } = pn.newsCandidates(prev, after);
-    return pn.scoreNewsForPush(items, { rank: RANK, now, state: st('2026-12-19'), updates, freshIds: pn.freshNewsIds(prev, after), _score: () => ({ score: 60, type: 'other' }) }).news.map(x => x['מזהה']);
-  };
-  ok('ST-83: already-published live items with suppress_push stay muted', kept([]).length === 0);
-  ok('ST-83: a new live item uploaded after the cutoff is scored normally despite suppress_push', kept([item('live-new')]).join() === 'live-new');
-  ok('ST-83: a new backfill item (history_insert true) never pushes', kept([item('back-new', { history_insert: true })]).length === 0);
-  ok('ST-83: a new live item uploaded before the cutoff stays muted', kept([item('pre-cutoff', { 'הועלה': '2026-12-19 18:00', 'תאריך': '2026-12-19 18:00' })]).length === 0);
-  ok('ST-83: a new live item sourced more than one day earlier stays muted', kept([item('old-source', { source_published_date: '2026-12-15' })]).length === 0);
-  ok('ST-83: a new live item with a date-only upload stamp stays muted', kept([item('date-only', { 'הועלה': '2026-12-19', 'תאריך': '2026-12-19' })]).length === 0);
-  ok('ST-83: without a previous news.json nothing is treated as newly added', pn.freshNewsIds(null, before).size === 0);
+  const before = [{ ...FIXTURE[0], 'מזהה': 'already-live' }];
+  const now = new Date('2026-12-19T17:01:00Z');   // 19:01 Israel, daytime, after the former ST-83 cutoff
+  const item = (id, extra = {}) => ({ ...FIXTURE[0], 'מזהה': id, history_insert: false,
+    'הועלה': '2026-12-19 19:00', 'תאריך': '2026-12-19 19:00', source_published_date: '2026-12-19', ...extra });
+  const suppressed = item('fresh-suppressed', { suppress_push: true });
+  const archived = item('fresh-backfill', { history_insert: true, suppress_push: false });
+  const unsuppressed = item('fresh-unsuppressed');
+  const explicitFalse = item('fresh-explicit-false', { suppress_push: false });
+  const after = [...before, suppressed, archived, unsuppressed, explicitFalse];
+  const { items, updates } = pn.newsCandidates(before, after);
+  const opts = { rank: RANK, now, updates,
+    _score: () => ({ score: 90, type: 'other' }) };
+  const state = st('2026-12-19');
+  const r = pn.scoreNewsForPush(items, { ...opts, state });
+  const ids = r.news.map(x => x['מזהה']);
+  ok('no-push: fresh same-day explicit suppression cannot be bypassed, even at score 90',
+    items.includes(suppressed) && !ids.includes('fresh-suppressed') && !state.ids.includes('fresh-suppressed'));
+  ok('no-push: fresh items with an absent or false flag remain eligible',
+    ids.includes('fresh-unsuppressed') && ids.includes('fresh-explicit-false'));
+  ok('no-push: a historical insert stays muted even with suppress_push=false',
+    items.includes(archived) && !ids.includes('fresh-backfill') && !state.ids.includes('fresh-backfill'));
+  ok('no-push: only the two eligible fresh items increment the daily count', state.count === 2);
+  const fallback = pn.scoreNewsForPush(items, { ...opts, state: null }).news.map(x => x['מזהה']);
+  ok('no-push: missing pacing state still honors both flags and passes unsuppressed items',
+    fallback.length === 2 && fallback.includes('fresh-unsuppressed') && fallback.includes('fresh-explicit-false'));
+  const overnight = st('2026-12-19', { holds: [suppressed, archived, unsuppressed, explicitFalse]
+    .map(payload => ({ id: payload['מזהה'], payload })) });
+  const release = pn.scoreNewsForPush([], { ...opts, state: overnight, mutedHoldIds: new Set(['fresh-explicit-false']) });
+  ok('no-push: overnight release skips previously held suppressed or historical items and a now-muted hold',
+    release.released === 1 && release.news[0]?.['מזהה'] === 'fresh-unsuppressed' && overnight.count === 1 && !overnight.holds.length);
+  ok('no-push: without a previous news.json nothing is treated as newly added', pn.freshNewsIds(null, before).size === 0);
 }
 
 console.log(failed ? failed + ' FAILURES' : 'ALL PASS');

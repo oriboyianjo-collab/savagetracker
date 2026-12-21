@@ -73,37 +73,6 @@ function newsCandidates(before, after, log = console.log) {
   return { items: [...selected, ...newestNews(after).filter(item => freshIds.has(newsId(item)))], updates };
 }
 
-// ST-83 (19.12.2026): since 18.12 the news publisher writes suppress_push:true on live items too, which muted every news push.
-// Narrow exception: ignore suppress_push ONLY for an item that is (a) newly added in this exact commit range (its ID was not in
-// the previous news.json), (b) not a historical backfill (history_insert !== true), (c) uploaded after the fix cutoff below,
-// (d) uploaded within the last 24h, and (e) not sourced from more than one day earlier. Everything already published stays muted,
-// so deploying this cannot burst old items. Score bar, daily cap, night bar and same-story dedup still apply unchanged.
-const LIVE_SUPPRESS_BYPASS_AFTER = Date.parse('2026-12-19T16:00:00Z');   // 19.12.2026 18:00 Israel
-function israelWallMs(v) {
-  const m = String(v || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?/);
-  if (!m) return NaN;   // date-only or missing: cannot prove freshness, no bypass
-  const guess = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0));
-  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Jerusalem', hourCycle: 'h23',
-    year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' })
-    .formatToParts(new Date(guess)).map(p => [p.type, p.value]));
-  const asUtc = Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour % 24, +parts.minute, +parts.second);
-  return guess - (asUtc - guess);
-}
-function liveSuppressBypass(item, freshIds, now) {
-  if (!item || item.history_insert === true) return false;
-  const id = newsId(item);
-  if (!id || !(freshIds instanceof Set) || !freshIds.has(id)) return false;
-  const up = israelWallMs(item['הועלה'] || item['תאריך']);
-  if (!Number.isFinite(up) || up <= LIVE_SUPPRESS_BYPASS_AFTER) return false;
-  const t = now.getTime();
-  if (up > t + 3600e3 || t - up > 24 * 3600e3) return false;
-  const spd = String(item.source_published_date || '').slice(0, 10);
-  if (/^\d{4}-\d{2}-\d{2}$/.test(spd)) {
-    const upDay = String(item['הועלה'] || item['תאריך']).slice(0, 10);
-    if ((Date.parse(upDay) - Date.parse(spd)) / 864e5 > 1) return false;
-  }
-  return true;
-}
 function freshNewsIds(before, after) {
   if (!Array.isArray(before) || !Array.isArray(after)) return new Set();
   const had = new Set(before.filter(newsId).map(newsId));
@@ -148,6 +117,8 @@ function savePushState(s) {
     fs.writeFileSync(STATE_FILE, JSON.stringify(s));   // notification state only; a torn file falls back to the fixed floor next run
   } catch (e) { warn('push state save failed: ' + e.message); }
 }
+const pushMuted = (item) => item && (item.suppress_push === true || item.history_insert === true);
+
 function scoreNewsForPush(items, opts = {}) {
   const rank = opts.rank || pushScore.loadRank(opts.rankFile);
   const now = opts.now != null ? new Date(opts.now) : new Date();
@@ -161,7 +132,9 @@ function scoreNewsForPush(items, opts = {}) {
   if (st) {
     // Drop an obsolete overnight payload rather than send both versions or release a now-quiet edit.
     st.holds = st.holds.filter(h => {
-      const current = updates.get(newsId(h.payload));
+      const id = newsId(h.payload);
+      if (pushMuted(h.payload) || opts.mutedHoldIds?.has(id)) return false;
+      const current = updates.get(id);
       return !current || h.id === current;
     });
     if (st.day !== il.day) {   // Israel-midnight rollover: the count restarts, recent ids stay (re-sends must not double-count), holds survive
@@ -198,16 +171,13 @@ function scoreNewsForPush(items, opts = {}) {
     const payload = () => ({ ...item, score: r.score, score_type: r.type, push_title: title });
     const baseId = newsId(item), id = updates.get(baseId) || baseId;
     if (!st) {   // no usable state: fixed 13/15 floor only
-      const bypass = item && item.suppress_push === true && liveSuppressBypass(item, opts.freshIds, now);
-      if (item && item.history_insert === true) omitted++;
-      else if (pushScore.pushable(r, bypass ? { ...item, suppress_push: false } : item, now)) out.push(payload()); else omitted++;
+      if (!pushMuted(item) && pushScore.pushable(r, item, now)) out.push(payload()); else omitted++;
       continue;
     }
     if (id && relIds.has(id)) continue;                             // just released from the overnight hold; already in the payload
     if (id && st.ids.includes(id)) { seen++; continue; }                // v2: already sent in a previous run; only NEW items go in the payload (state is saved only after a successful POST, so a failed run re-sends them)
-    if (item && item.history_insert === true) { omitted++; continue; }   // ST-83: historical backfill never pushes
+    if (pushMuted(item)) { omitted++; continue; }   // Explicit suppression and historical backfills never push.
     if (id && st.holds.some((h) => h.id === id || (!updates.has(baseId) && newsId(h.payload) === baseId))) continue;              // already held from tonight; it releases in the morning once
-    if (item && item.suppress_push === true && !liveSuppressBypass(item, opts.freshIds, now)) { omitted++; continue; }   // read, never write (ST-83 narrow exception)
     if (pushScore.isFollowUp(item || {}) && r.score < pushScore.DUP_BYPASS) { omitted++; continue; }   // one story, one push
     const p = pushScore.targetsFor(il.weekend);
     if (st.count >= p.cap && r.score < pushScore.DUP_BYPASS) { capped++; continue; }   // hard cap: a full stop below 80; score >= 80 still goes (and counts, so the day may close slightly over the cap)
@@ -231,7 +201,7 @@ function scoreNewsForPush(items, opts = {}) {
   }
   return { news: out, omitted, errors, held, capped, folded, released, seen, openingCount };
 }
-module.exports = { liveSuppressBypass, freshNewsIds, LIVE_SUPPRESS_BYPASS_AFTER, footnoteCandidates, publicationPayload, newsCandidates, alertReports, scoreNewsForPush, loadPushState, savePushState, freshState, STATE_FILE };
+module.exports = { freshNewsIds, footnoteCandidates, publicationPayload, newsCandidates, alertReports, scoreNewsForPush, loadPushState, savePushState, freshState, STATE_FILE };
 
 // A complete pair is one publication. Missing/unavailable snapshots never replay the archive.
 function footnoteCandidates(before,after){
@@ -254,7 +224,7 @@ function publicationPayload(commit,commitTime,news,reports,footnotes=[]){
 if (require.main === module) (async () => {
   if (!key)throw new Error('PUSH_NEWS_KEY missing; nothing queued');
   const after = arg('after') || 'HEAD', before = arg('before');
-  let news = [], reports = [], footnotes = [], updates, scoreNews = false;
+  let news = [], reports = [], footnotes = [], updates, mutedHoldIds, scoreNews = false;
   if(arg('test'))throw new Error('Test sends disabled; use local queue tests');
   const changed=before&&git('diff','--name-only',before,after,'--','news.json','reports.json','footnote.json');
   const footnoteOnly=typeof changed==='string'&&changed.trim()==='footnote.json';
@@ -266,7 +236,8 @@ if (require.main === module) (async () => {
     const previousNews = show(before, 'news.json');
     if (!Array.isArray(previousNews) && before && !/^0+$/.test(before)) warn('Previous news version unavailable; no same-ID revisions selected');
     ({ items: news, updates } = newsCandidates(previousNews, n));
-    var freshIds = freshNewsIds(previousNews, n);
+    // A flag-only edit need not produce a news candidate, but must still mute an existing hold.
+    mutedHoldIds = new Set(n.filter(pushMuted).map(newsId));
     const r1 = show(after, 'reports.json'), r0 = show(before, 'reports.json');
     if (Array.isArray(r1) && Array.isArray(r0)) reports = alertReports(r0, r1);   // only rows whose change can raise a new alert
 
@@ -279,7 +250,7 @@ if (require.main === module) (async () => {
     try {
       st = loadPushState(new Date(commitTime));
       const now = new Date(commitTime), il = pushScore.ilParts(now);
-      const s = scoreNewsForPush(news, { now, state: st, updates, freshIds: typeof freshIds === 'undefined' ? new Set() : freshIds });
+      const s = scoreNewsForPush(news, { now, state: st, updates, mutedHoldIds });
       const weekendPace = il.weekend && pushScore.isNightIL(il.minutes);
       const pace = pushScore.targetsFor(weekendPace);
       const dynamic = pushScore.dynamicFloor(s.openingCount ?? 0, now);
