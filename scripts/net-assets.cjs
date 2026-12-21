@@ -1,5 +1,5 @@
 // Total net assets (AUM) per ETF from the issuers' own public fund data. Used by fetch-issuer-holdings.cjs -> holdings/issuer.json "netAssets".
-// Only values an issuer publishes together with an as-of date. Any failure of one issuer leaves the previous values in place.
+// Dated issuer data only; Direxion weight-implied estimates carry a separate method marker. Failures leave previous values in place.
 // Sources: iShares product screener (all US iShares ETFs), SSGA/SPDR fund finder, Global X and First Trust fund pages, NEOS official dated fund overview, YieldMax official fund details, Defiance official dated fund directory, VistaShares dated fund details, Volatility Shares dated Net Assets, and Timothy Plan dated Fund Details (source precision retained).
 const fs = require('fs'), path = require('path');
 const UA = {'User-Agent': 'Mozilla/5.0 (compatible; savage-tracker-netassets)', 'Accept': '*/*'};
@@ -85,10 +85,11 @@ function parseTimothy(h,t,src){const clean=s=>s.replace(/<[^>]*>/g,' ').replace(
 async function timothy(names,log){const links=Object.entries(timothyLinks(await get('https://timothyplan.com/',40000),names)),out={};let i=0,blocked=false;await Promise.all(Array.from({length:2},async()=>{while(i<links.length&&!blocked){const[t,url]=links[i++];try{const r=parseTimothy(await get(url,30000),t,url);if(r)out[t]=r;else log('NA   Timothy Plan gap',t);}catch(e){log('NA   Timothy Plan error',t,e.message);if(/HTTP (403|429)\b/.test(e.message))blocked=true;}}}));log('NA   Timothy Plan',Object.keys(out).length+'/'+links.length,blocked?'stopped on source access response':'');return out;}
 
 async function pool(items, n, fn){ const res = []; let i = 0; await Promise.all(Array.from({length: n}, async () => { while(i < items.length){ const k = items[i++]; try{ const r = await fn(k); if(r) res.push([k, r]); }catch(e){} } })); return res; }
-module.exports = async function fetchNetAssets(root, log = console.log){ const out = {};
+module.exports = async function fetchNetAssets(root, log = console.log, prior = {}){ const out = {};
   for(const [name, fn] of [['iShares', ishares], ['SSGA', ssga]]){ try{ const r = await fn(); Object.assign(out, r); log('NA   ' + name, Object.keys(r).length); }catch(e){ log('NA   ' + name + ' error', e.message); } }
   let names = []; try{ names = JSON.parse(fs.readFileSync(path.join(root, 'securities-us.json'), 'utf8')).d || []; }catch(e){}
   const etfs = names.filter(x => x && x[2] === 1);
+  Object.assign(out,await require('./net-assets-extra.cjs').extraNetAssets(get,etfs,{...prior,...out},log));
   try{ const r = parseNeos(await get('https://neosfunds.com/', 40000), etfs); Object.assign(out, r); log('NA   NEOS', Object.keys(r).length); }catch(e){ log('NA   NEOS error', e.message); }
   try{ Object.assign(out,await yieldmax(etfs,log)); }catch(e){log('NA   YieldMax error',e.message);}
   try{const r=parseDefiance(JSON.parse(await get('https://www.defianceetfs.com/wp-json/defiance/v1/etfs-explore',40000)),etfs);Object.assign(out,r);log('NA   Defiance',Object.keys(r).length);}catch(e){log('NA   Defiance error',e.message);}

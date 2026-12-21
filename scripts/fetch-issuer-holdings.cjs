@@ -148,7 +148,7 @@ const ORDER = ['ishares', 'roundhill', 'ssga', 'ark', 'direxion', 'defiance', 'f
   const missing=Object.keys(roster).filter(t=>!funds[t]||funds[t].stale);
   const out = {version: 1, generated: prev.generated || new Date().toISOString(), note: 'Public ETF holdings from each issuer\'s official file – see holdings/README.md. rows = [symbol, name, weight % of net assets]', funds, missing, topTenOnly, coverage:report};
   // total net assets (AUM) with as-of date from the issuers' own public data (scripts/net-assets.cjs); previous values stay when an issuer is unreachable
-  let na = prev.netAssets || {}; if(!HOLDINGS_ONLY) try{ const fresh = await require('./net-assets.cjs')(ROOT, log); if(Object.keys(fresh).length) na = Object.assign({}, na, fresh); }catch(e){ log('net assets error', e.message); }
+  let na = prev.netAssets || {}; if(!HOLDINGS_ONLY) try{ const fresh = await require('./net-assets.cjs')(ROOT, log, na); if(Object.keys(fresh).length) na = Object.assign({}, na, fresh); }catch(e){ log('net assets error', e.message); }
   // official issuer fund metrics (scripts/fetch-etf-metrics.cjs) -> holdings/etf-metrics.json; QQQ/VOO AUM merge into netAssets. Failures keep last good rows.
   if(!HOLDINGS_ONLY) try{ const em = await require('./fetch-etf-metrics.cjs')(ROOT, log); const emNa = em && em.netAssets || {}; if(Object.keys(emNa).length) na = Object.assign({}, na, emNa); }catch(e){ log('etf metrics error', e.message); }
   out.netAssets = na;

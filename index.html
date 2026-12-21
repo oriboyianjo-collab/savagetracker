@@ -3189,7 +3189,7 @@ const FXQ = {EUR:['EUR=',0], GBP:['GBP=',0], CHF:['CHF=',1], SEK:['SEK=',1], DKK
 const FXX_KEY = 'portfolioTracker.fxx.v1';
 let fxxAsOf={};
 let fxx = (()=>{ try{ return JSON.parse(localStorage.getItem(FXX_KEY)) || {}; }catch(e){ return {}; } })();   // USD per 1 unit (market data only)
-function euCur(sym){ const m = String(sym||'').toUpperCase().match(/-([A-Z]{1,2})$/); return m && EU_SFX[m[1]] ? EU_SFX[m[1]] : null; }
+function euCur(sym){ const m = cnbcSymbol(String(sym||'').toUpperCase()).match(/-([A-Z]{1,2})$/); return m && EU_SFX[m[1]] ? EU_SFX[m[1]] : null; }
 function isEuSec(sym){ return !!euCur(sym); }   // any foreign (non-US, non-TASE) listing: Europe + Asia (v70)
 // v70: Japan (Tokyo: 7203.T-JP), Hong Kong (700-HK), mainland China A-shares (Shanghai 600519.SS-CN / Shenzhen 300750.SZ-CN) – CNBC symbols,
 // quoted in JPY/HKD/CNY and booked in USD like the European ones. Built-in directory (CNBC symlookup misses most of them): MSCI Japan + JPX
@@ -3265,7 +3265,7 @@ const israelSearchKey = s=>String(s||'').normalize('NFKC').toLowerCase().replace
 function israelIndexSearch(q){const k=israelSearchKey(q);if(!k)return [];return ISRAEL_INDICES.filter(x=>[x.he,x.en,x.sym,x.id,'ישראל מדדי ישראל בורסת תל אביב israel israeli indices tase tel aviv'].some(v=>israelSearchKey(v).includes(k))).map(x=>({sym:x.sym,name:israelIndexName(x),type:'index',currency:'ILS',ex:I18n.language==='en'?'TASE index':'מדד בתל אביב',israelId:x.id}));}
 function israelIndexQuote(q){const numeric=v=>/^[+-]?[\d,]+(?:\.\d+)?%?$/.test(String(v||'').trim());let pct=numeric(q.change_pct)?num(String(q.change_pct).replace('%','')):null;const last=num(q.last),change=numeric(q.change)?num(q.change):null;if(pct==null&&last>0&&change!=null&&last-change>0)pct=change/(last-change)*100;return {pct,prev:change!=null&&last-change>0?last-change:pct!=null&&last>0?last/(1+pct/100):null};}
 function isTaIndex(sym){ return /^\.TA/i.test(sym) || !!israelIndexMeta(sym); }
-function cnbcSymbol(sym){ return /\.TA$/i.test(sym) ? sym.replace(/\.TA$/i,'-IL') : sym; }
+function cnbcSymbol(sym){ return String(sym||'').replace(/\.TA$/i,'-IL').replace(/\.TO$/i,'-CA').replace(/\.V$/i,'-V'); }
 // CNBC timestamps look like "2026-10-18T09:01:16.000-0400" (intraday) or "2026-10-16" (date only = previous session)
 function parseTs(s){ if(!s || !/T\d/.test(s)) return null; const t = Date.parse(String(s).replace(/([+-]\d\d)(\d\d)$/,'$1:$2')); return isFinite(t) ? t : null; }
 // ---- market hours ----
@@ -3386,7 +3386,7 @@ function extSessMark(){ const on = !!extAny(); if(document.documentElement.class
 const extSess = now=>{ const ss = usSession(now); return ss==='pre' || ss==='post' ? ss : null; };   // US extended session (pre / after-hours)
 const extAny = now=>{ const ss = usSession(now); return ss==='pre' || ss==='post' || ss==='night' ? ss : null; };   // v176: + overnight (20:00–04:00 ET)
 const extKind = now=>{ const ss = extAny(now); return ss==='post' ? 'after' : ss==='night' ? 'night' : 'pre'; };
-function marketOf(sym){ if(isCrypto(sym)) return 'crypto'; if(isTaseSec(sym) || isTaIndex(sym)) return 'tase'; const a = asiaMk(sym); if(a) return a[0]; if(/-(AU|CA|V|IN|BR|SG)$/.test(String(sym).toUpperCase()))return 'global';if(isEuSec(sym)) return 'eu'; return 'us'; }
+function marketOf(sym){ if(isCrypto(sym)) return 'crypto'; if(isTaseSec(sym) || isTaIndex(sym)) return 'tase'; const a = asiaMk(sym); if(a) return a[0]; if(/-(AU|CA|V|IN|BR|SG)$/.test(cnbcSymbol(String(sym).toUpperCase())))return 'global';if(isEuSec(sym)) return 'eu'; return 'us'; }
 function marketState(m, now){
   if(m==='crypto') return {state:'open', label:'24/7'};if(m==='global')return {state:'unknown'};
   const am = Object.values(ASIA_MK).find(x=>x[0]===m);   // v70: Tokyo 09:00–15:30, HK 09:30–16:10, Shanghai/Shenzhen 09:30–15:00 local (lunch breaks + holidays not modelled)
@@ -3908,7 +3908,7 @@ function effSort(){ return posSort(); }
 // day = daily %, unreal = unrealized P/L % vs cost. Holdings without a number (no quote yet) always go last; ties by symbol.
 // market cap = market data (CNBC mktcapView), never masked; compared in USD so ₪ and $ holdings sort together
 function posCap(p){ const q = state.quotes[p.sym]; if(!(q && num(q.mcap) > 0)) return null; const v = num(q.mcap); return q.cur && p.cur && q.cur!==p.cur && FXQ[q.cur] ? convertCur(v, q.cur, p.cur) : v; }   // v70: listing-currency cap → the row currency
-function posCapUSD(p){ const v = posCap(p); return v==null ? null : (p.cur==='ILS' ? convertCur(v, 'ILS', 'USD') : v); }
+function posCapUSD(p){ const v = posCap(p); return v==null ? null : convertCur(v,p.cur,'USD'); }
 function sortPositions(list){ const {k,d} = effSort(), f = SORT_FIELDS[k], sg = d==='asc' ? 1 : -1, val = (o)=>typeof f==='function' ? f(o) : o[f];
   return list.slice().sort((a,b)=>{ const x = val(a), y = val(b), nx = x==null || !isFinite(x), ny = y==null || !isFinite(y);
     if(nx || ny) return nx===ny ? (a.sym<b.sym?-1:1) : (nx?1:-1);
@@ -4546,7 +4546,9 @@ async function cnbcQuotes(symbols, opts){   // v339: opts.raw = caller only need
   const out = {};
   for(let i=0;i<symbols.length;i+=40){
     const chunk = symbols.slice(i,i+40);
-    const url = 'https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols='+encodeURIComponent(chunk.map(cnbcSymbol).join('|'))+'&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json&events=1';
+    const byVendor = new Map();
+    for(const sym of chunk){ const k=cnbcSymbol(sym).toUpperCase(); if(!byVendor.has(k))byVendor.set(k,[]); byVendor.get(k).push(sym.toUpperCase()); }
+    const url = 'https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols='+encodeURIComponent([...byVendor.keys()].join('|'))+'&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json&events=1';
     const j = await fetchJSON(url);
     let arr = j && j.FormattedQuoteResult && j.FormattedQuoteResult.FormattedQuote; if(arr && !Array.isArray(arr)) arr=[arr];
     (arr||[]).forEach(q=>{
@@ -4555,7 +4557,8 @@ async function cnbcQuotes(symbols, opts){   // v339: opts.raw = caller only need
       // after the close CNBC rolls previous_day_closing to today's close (it then equals last), while "change" keeps the session's
       // move vs the real prior close – so the prior close is last − change whenever CNBC gives a change
       const chg = num(q.change), hasChg = chg!=null && /^[+-]?[\d,.]+$/.test(String(q.change).trim()); if(hasChg) prev = last - chg;   // v344: UNCH / empty change marks an unreliable post-close quote
-      const orig = chunk.find(s=>cnbcSymbol(s).toUpperCase()===String(q.symbol).toUpperCase()) || q.symbol;
+      const keys=byVendor.get(cnbcSymbol(String(q.symbol||'')).toUpperCase())||[String(q.symbol||'').toUpperCase()];
+      const orig=keys[0]; if(!orig)return;
       let cur = q.currencyCode==='ILS'||q.currencyCode==='USD' ? q.currencyCode : (isTaIndex(orig)?'ILS':'USD');
       const pence = /^(GBp|GBX)$/.test(q.currencyCode||'') || (!q.currencyCode && euCur(orig)==='GBP'), k = isTaseSec(orig) || pence ? 100 : 1;
       if(isEuSec(orig)) cur = pence ? 'GBP' : (FXQ[q.currencyCode] ? q.currencyCode : euCur(orig));   // v66: listing currency (pence → pounds)
@@ -4565,7 +4568,7 @@ async function cnbcQuotes(symbols, opts){   // v339: opts.raw = caller only need
       if(k===1 && E && (E.type==='PRE_MKT' || E.type==='POST_MKT')){ const pl = num(E.last), ts = parseTs(E.last_time); if(pl!=null && pl>0 && ts){ const chg = pl - last; pre = {price:pl, chg, pct: last ? chg/last*100 : null, ts, kind: E.type==='POST_MKT' ? 'after' : 'pre', vol: parseCap(E.volume)}; } }   // v64: + after-hours; both vs the regular 'last' (pre: prior close, after: today's close)
       const ev = q.EventData || {}, px = v=>{ const n = num(v); return n==null ? null : n/k; }, pn = v=>{ const n = num(v); return n==null ? null : n; }, big = v=>parseCap(v);
       const X = {open:px(q.open), high:px(q.high), low:px(q.low), yh:px(q.yrhiprice), yl:px(q.yrloprice), av10:big(q.tendayavgvol), eps:px(q.eps), feps:px(q.feps), pe:pn(q.pe), fpe:pn(q.fpe), ps:k>1 ? null : pn(q.psales), shs:big(q.sharesout), div:px(q.dividend)||px(ev.div_amount), dy:pn(String(q.dividendyield||'').replace('%','')), beta:pn(q.beta), exd:ev.div_ex_date||'', ne:ev.next_earnings_date||'', vol:big(q.volume)};   // v102: key-stats for the 'details' section (CNBC fields; TASE prices are in agorot -> /100)
-      out[String(orig).toUpperCase()] = {x:X, barCurrency:pence?'GBX':q.currencyCode==='GBP'?'GBP':undefined, pre, extVol:pre && pre.vol!=null ? {kind:pre.kind, ts:pre.ts, vol:pre.vol} : null, mcap: mc!=null ? (pence ? mc : mc/k) : null, price:last, prev, pdc, cur, name:q.name||'', time:q.last_time||'', ts:parseTs(q.last_time), date:String(q.last_time||'').slice(0,10), realTime:String(q.realTime)==='true', status:q.curmktstatus||'', idx:/INDEX/i.test(String(q.type||''))||undefined, halt: k===1 && (/suspend/i.test(q.curmktstatus||'') ? 'Suspended' : (String(ev.is_halted).toUpperCase()==='Y' || /halt/i.test(q.curmktstatus||'')) ? 'Halted' : ''), hsym:String(orig).toUpperCase(), source:'CNBC', contract:String(q.altSymbol||''), issueId:String(q.issue_id||''), hasChg};
+      out[String(orig).toUpperCase()] = {x:X, barCurrency:pence?'GBX':q.currencyCode==='GBP'?'GBP':undefined, pre, extVol:pre && pre.vol!=null ? {kind:pre.kind, ts:pre.ts, vol:pre.vol} : null, mcap: mc!=null ? (pence ? mc : mc/k) : null, price:last, prev, pdc, cur, name:q.name||'', time:q.last_time||'', ts:parseTs(q.last_time), date:String(q.last_time||'').slice(0,10), realTime:String(q.realTime)==='true', status:q.curmktstatus||'', idx:/INDEX/i.test(String(q.type||''))||undefined, etf:q.subType==='Exchange Traded Fund'||undefined, halt: k===1 && (/suspend/i.test(q.curmktstatus||'') ? 'Suspended' : (String(ev.is_halted).toUpperCase()==='Y' || /halt/i.test(q.curmktstatus||'')) ? 'Halted' : ''), hsym:String(orig).toUpperCase(), source:'CNBC', contract:String(q.altSymbol||''), issueId:String(q.issue_id||''), hasChg};
       { const o = out[String(orig).toUpperCase()], sy = String(orig).toUpperCase();   // v225: after the close CNBC reports change=UNCH and previous_day_closing=last -> keep the last regular session's prior close until the next session
         const offEl = offhEligible(sy, o, k, opts); if(offEl) o.offh = true;   // v339: US stock/ETF outside the regular session -> daily pair comes from completed bars below, never from CNBC last/change
         if(k===1 && !offEl && !isUsTreasuryYield(sy) && (PLK_IDX.has(sy) || !/^[.@]|=/.test(sy)) && o.date){   // v341: + .SPX/.NDX/.DJI/.RUT (never VIX); v340: ONE locked prior close per symbol from the last completed daily bar; a CNBC last-change value never overwrites it
@@ -4593,7 +4596,9 @@ async function cnbcQuotes(symbols, opts){   // v339: opts.raw = caller only need
       if(israelIndexMeta(orig)){ const z=israelIndexQuote(q); Object.assign(out[String(orig).toUpperCase()],{indexPct:z.pct,prev:z.prev}); }
       { const o = out[String(orig).toUpperCase()], sy = String(orig).toUpperCase();   // v235: VIX keeps streaming live outside the regular session
         if(k===1 && o.idx && o.pdc>0 && o.date && isVixSym(sy)) iclTrack(sy, o.date, o.pdc); }
-      { const o = out[String(orig).toUpperCase()]; if(o.halt) haltRefine(o.hsym); }   // v167: halted -> ask the Cboe book status (existing worker) whether it is a halt or a suspension
+      { const o = out[String(orig).toUpperCase()]; if(o.halt) haltRefine(o.hsym);
+        // A Toronto listing may be saved under its Yahoo or CNBC ticker. Keep both app keys when requested together.
+        for(const alias of keys.slice(1))out[alias]={...o,x:{...o.x},hsym:alias}; }   // v167: halted -> ask the Cboe book status (existing worker) whether it is a halt or a suspension
     });
   }
   const fillBars = async ()=>{
@@ -5532,7 +5537,7 @@ function posTableRow(p, keys){
   function cell(k){
     const kind=POS_TABLE_COLS[k][2];
     if(kind==='cap'){
-      const cap=detCapValue(it,detailQuote,it.cur);
+      const cap=detCapValue(it,detailQuote,it.cur,q);
       const text=ptText(cap.text)??'';
       return {v:text&&cap.value>0?convertCur(cap.value,cap.cur,dispCur()):null,text};
     }
@@ -7206,7 +7211,7 @@ function mktInst(k){ if(MKT_BY[k]){ const c = MKT_BY[k]; return Object.assign({q
 // v356: market quotes persist in localStorage (portfolioTracker.mq.v1) as compact records so the first Market paint shows the last level and change with no network.
 // On load every US-locked symbol is gated to the expected session (locks / displayed pair of that session, else price only with '—' change); other symbols keep their
 // last pair for 5 days. Loaded entries carry cached:true until a network answer replaces them.
-const MQ_KEY = 'portfolioTracker.mq.v1', MQ_CAP = 400, MQ_FIELDS = ['price','prev','pdc','date','ts','cur','dayStale','status','name','source','time','idx','fileSrc'];
+const MQ_KEY = 'portfolioTracker.mq.v1', MQ_CAP = 400, MQ_FIELDS = ['price','prev','pdc','date','ts','cur','dayStale','status','name','source','time','idx','fileSrc','mcap','etf'];
 function mqLastSession(k, o){   // a cached non-US pair is kept only while no newer weekday session can have happened since its own date; never for 24/7 crypto
   if(!(o.prev>0) || o.dayStale || /\.CM=$/.test(k)) return false;
   const d = /^\d{4}-\d{2}-\d{2}$/.test(o.date||'') ? o.date : (o.ts>0 ? new Date(o.ts).toISOString().slice(0,10) : null), td = today(); if(!d || d > td) return false;
@@ -8472,7 +8477,7 @@ function wlTableRow(it,keys){
     let v=k==='symbol'?it.sym:ptNum(values[k]),text='';
     if(k==='price'&&v!=null){text=fmtInst(it,v);v=it.y?v:convertCur(v,cur,dispCur());}
     else if(k==='mcap'){
-      const cap=detCapValue(it,q,cur);v=cap.value>0?convertCur(cap.value,cap.cur,dispCur()):null;text=v==null?'':cap.text;
+      const cap=detCapValue(it,q,cur);v=cap.value>0?convertCur(cap.value,cap.cur,dispCur()):null;text=cap.text;
     }else if(WL_TABLE_COLS[k][2]==='date'){
       const raw=k==='earn'?(ptFund(it)?DET_DASH:detNextEarnings(it,q)):detFmtDate(X.exd);
       v=ptDate(raw);
@@ -8848,7 +8853,7 @@ document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && OB.t)
 let instSheet = null;
 // Company market cap reuses the existing listing-currency quote; funds retain their separate AUM display.
 function companyCapText(it, q){
-  if(!it || !it.sec || it.type!=='stock' || it.y || israelIndexMeta(it.sym) || q?.idx || naInfo(it)) return '';
+  if(!it || !it.sec || it.type!=='stock' || it.y || israelIndexMeta(it.sym) || q?.idx || q?.etf || naInfo(it)) return '';
   const v=num(q?.mcap), cur=q?.cur || it.cur;
   if(!(v>0) || !isFinite(v) || !cur) return '';
   const [d,u]=v>=1e12?[1e12,'T']:v>=1e9?[1e9,'B']:v>=1e6?[1e6,'M']:v>=1e3?[1e3,'K']:[1,''];
@@ -8977,15 +8982,21 @@ function fwdCells(it, q){ const X = (q && q.x) || {}, px = q && q.price, B = s=>
 // ETF "שווי שוק" = the fund's total net assets (AUM) as published by the issuer, with its as-of date (holdings/issuer.json "netAssets", written daily by scripts/net-assets.cjs).
 // A US ETF without a verified issuer value shows "--" (CNBC's cap for funds is not net assets); non-US funds keep the quote cap. Legacy position-cap fields still use q.mcap.
 function naInfo(it){ const t = String(it.sym||'').toUpperCase(), n = issData && issData.netAssets && issData.netAssets[t]; return n && n.v > 0 ? n : null; }
-function detCapValue(it,q,cur){
+function detCapValue(it,q,cur,holdingQuote){
   const n=naInfo(it);
-  if(n)return {value:n.v,cur:'USD',text:fmtCap(n.v,'USD'),netAssets:n};
-  const needsIssuer=it.type==='etf'&&marketOf(it.sym)==='us';
-  if(needsIssuer||!q?.mcap)return {value:null,cur,text:DET_DASH,needsIssuer};
-  return {value:num(q.mcap),cur,text:fmtCap(q.mcap,cur)};
+  if(n)return {value:n.v,cur:'USD',text:(n.method==='issuer-weight-implied'?'≈':'')+fmtCap(n.v,'USD'),netAssets:n};
+  const needsIssuer=marketOf(it.sym)==='us'&&(it.type==='etf'||q?.etf||holdingQuote?.etf);
+  const capQuote=[q,holdingQuote].find(x=>Number.isFinite(x?.mcap)&&x.mcap>0);
+  if(needsIssuer||!capQuote)return {value:null,cur,text:DET_DASH,needsIssuer};
+  const c=capQuote.cur||cur, value=capQuote.mcap;
+  return {value,cur:c,text:fmtCap(value,c)};
 }
-function capCell(it, q, cur){ const cap=detCapValue(it,q,cur), n=cap.netAssets;
-  if(n) return [cap.text, n.asOf ? I18n.p("ui-0644","נכון ל־")+fmtDate(n.asOf) : '', {ttl:I18n.p("ux-0577","שווי שוק של קרן"), tip:I18n.p("ux-0578","<p>בקרנות סל מוצג <b>סך הנכסים המנוהלים בקרן</b> (Net Assets), כפי שהמנפיק מפרסם, עם תאריך הנתון. זה לא שווי ליחידה (NAV).</p>")}];
+function capCell(it, q, cur, holdingQuote){ const cap=detCapValue(it,q,cur,holdingQuote), n=cap.netAssets;
+  if(n?.method==='issuer-weight-implied'){
+    const en=I18n.language==='en', date=n.asOf?fmtDate(n.asOf):'';
+    return [cap.text, (en?'Estimate · holdings file: ':'אומדן · קובץ החזקות: ')+date, {ttl:en?'Estimated net assets':'אומדן נכסים נטו', tip:en?'<p>Estimated from matching position values and weights in the issuer’s dated holdings file. This is not the published NAV per share or the exchange market cap.</p>':'<p>אומדן לפי שווי פוזיציות ומשקלן בקובץ ההחזקות של המנפיק. זה לא ה־NAV ליחידה ולא שווי שוק מהבורסה.</p>'}, 1];
+  }
+  if(n) return [cap.text, n.asOf ? I18n.p("ui-0644","נכון ל־")+fmtDate(n.asOf) : '', {ttl:I18n.p("ux-0577","שווי שוק של קרן"), tip:I18n.p("ux-0578","<p>בקרנות סל מוצג <b>סך הנכסים המנוהלים בקרן</b> (Net Assets), כפי שהמנפיק מפרסם, עם תאריך הנתון. זה לא שווי ליחידה (NAV).</p>")}, 1];
   if(cap.needsIssuer&&!issData) etfIssuer().then(()=>{ if(detItem()) drawDet(); });
   return cap.text; }
 // Official issuer fund metrics (holdings/etf-metrics.json): fund P/E, P/B, expense ratio and holdings count as the issuer
@@ -9006,12 +9017,12 @@ function emCells(it){ const r = emInfo(it) || {};
   };
 }
 function detNextEarnings(it,q){ return isFundDet(it)?DET_DASH:detFmtDate(q?.x?.ne); }
-function detRows(it, q, summaryQ=q){ const X = (q && q.x) || {}, FC = fundCells(it, q), FW = fwdCells(it, q), cur = it.cur, pr = v=>v==null || !isFinite(v) ? DET_DASH : fmtPrice(v, cur), pc = (X.high!=null && X.low!=null && q && q.prev) ? (X.high-X.low)/q.prev*100 : null;
+function detRows(it, q, summaryQ=q, holdingQuote){ const X = (q && q.x) || {}, FC = fundCells(it, q), FW = fwdCells(it, q), cur = it.cur, pr = v=>v==null || !isFinite(v) ? DET_DASH : fmtPrice(v, cur), pc = (X.high!=null && X.low!=null && q && q.prev) ? (X.high-X.low)/q.prev*100 : null;
   if(isFundDet(it)){ const EM = emCells(it); return [
     [I18n.p("ui-0645","פתיחה"), pr(X.open)], [I18n.p("ui-0646","סגירה קודמת"), pr(q && q.prev)], [I18n.p("ui-0647","טווח יומי %"), pc!=null ? pc.toFixed(2)+'%' : DET_DASH],
     [I18n.p("ui-0648","שיא 52 שבועות"), pr(X.yh)], [I18n.p("ui-0649","שפל 52 שבועות"), pr(X.yl)], [I18n.p("ui-0650","ווליום יומי"), FC.vol],
     [I18n.p("ui-1607","מכפיל רווח (קרן)"), EM.pe], [I18n.p("ui-1608","מכפיל הון (קרן)"), EM.pb], [I18n.p("ui-1609","דמי ניהול"), EM.ter],
-    [I18n.p("ui-1610","מספר החזקות"), EM.holdings], [I18n.p("ui-0658","מניות במחזור"), detFmtBig(X.shs)], [I18n.p("ui-0659","שווי שוק"), capCell(it, summaryQ, cur)],
+    [I18n.p("ui-1610","מספר החזקות"), EM.holdings], [I18n.p("ui-0658","מניות במחזור"), detFmtBig(X.shs)], [I18n.p("ui-0659","שווי שוק"), capCell(it, summaryQ, cur, holdingQuote)],
     [I18n.p("ui-0660","דיבידנד"), pr(X.div)], [I18n.p("ui-0661","תשואת דיבידנד"), X.dy!=null ? X.dy.toFixed(2)+'%' : DET_DASH], [I18n.p("ui-0662","תאריך אקס-דיבידנד"), detFmtDate(X.exd)],
     [I18n.p("ui-0664","בטא"), FC.beta]]; }
   const a3 = av3m[it.sym]; return [
@@ -9020,7 +9031,7 @@ function detRows(it, q, summaryQ=q){ const X = (q && q.x) || {}, FC = fundCells(
   [I18n.p("ui-0651","רווח למניה (EPS)"), pr(X.eps)], [I18n.p("ui-0652","מכפיל רווח (TTM)"), detFmtN(X.pe, 2)], [I18n.p("ui-0653","מכפיל רווח צפוי"), FW.pe],
   [I18n.p("ui-0654","רווח למניה צפוי"), FW.eps], [I18n.p("ui-0655","מכפיל הון (P/B)"), FC.pb], [I18n.p("ui-0656","מכפיל מכירות (P/S)"), detFmtN(X.ps, 3)],
   [I18n.p("ui-0657","הון עצמי למניה"), FC.bv],
-  [I18n.p("ui-0658","מניות במחזור"), detFmtBig(X.shs)], [I18n.p("ui-0659","שווי שוק"), capCell(it, summaryQ, cur)], ['Free Float', FC.fl],
+  [I18n.p("ui-0658","מניות במחזור"), detFmtBig(X.shs)], [I18n.p("ui-0659","שווי שוק"), capCell(it, summaryQ, cur, holdingQuote)], ['Free Float', FC.fl],
   [I18n.p("ui-0660","דיבידנד"), pr(X.div)], [I18n.p("ui-0661","תשואת דיבידנד"), X.dy!=null ? X.dy.toFixed(2)+'%' : DET_DASH], [I18n.p("ui-0662","תאריך אקס-דיבידנד"), detFmtDate(X.exd)],
   [I18n.p("ui-0663","דוח הבא"), detNextEarnings(it,summaryQ)], [I18n.p("ui-0664","בטא"), FC.beta]]; }
 // v161: the 'פרטים' grid is shared by the instrument sheet and the position sheet (תיק) – detItem() is whichever is open
@@ -9035,8 +9046,9 @@ function detailFinancialProvenance(it,g){
   n.dataset.symbol=String(it.sym);n.hidden=g.hidden;
   n.style.cssText='padding:10px 12px;margin:0 0 10px;border:1px solid var(--border);border-radius:10px;font-size:12px;line-height:1.65;background:var(--bg-soft)';
   n.replaceChildren();const line=(text,bold=false,warn=false)=>{const e=document.createElement(bold?'b':'div');e.textContent=text;e.dir='auto';if(bold)e.style.fontSize='13px';if(warn)e.style.color='#e9b76c';n.append(e)};
-  if(isFundDet(it)){ const r=emInfo(it);   // funds have no company report: one muted source line instead of the company-report banner, and no cell blanking
+  if(isFundDet(it)){ const r=emInfo(it), n=naInfo(it);   // funds have no company report
     if(r && r.asOf){ line(tx('נתוני קרן נכון ל־','Fund data as of ')+date(r.asOf)+' · '+r.issuer,true); line(tx('מקור: קובץ רשמי של המנפיק (לא דוח חברה)','Source: official issuer file (not a company report)')); }
+    else if(n?.asOf){ line((n.method==='issuer-weight-implied'?tx('אומדן נכסים נטו מקובץ החזקות: ','Net assets estimate from holdings file: '):tx('נכסים נטו נכון ל־','Net assets as of '))+date(n.asOf)+' · '+n.issuer,true); }
     else line(tx('אין עדיין נתוני קרן מהמנפיק','No issuer fund data yet'),false,true);
     return; }
   // Latest-report proof is intentionally unavailable until the source-qualified producer ships.
@@ -9058,9 +9070,9 @@ function detailFinancialProvenance(it,g){
   if(cells[15]&&f&&f.fl)add(cells[15],(f.fls==='Y'?'Yahoo':'SEC-derived')+' · '+date(f.fld)+' · '+tx('הערכה','Estimate'));
 }
 
-function drawDet(){ const it = detItem(), g = $('isDetG'); if(!it || !g) return; detFundDataEnsure(it); const q = iq(it), summaryQ=q||(sheetSym===it.sym?state.quotes[it.sym]:null); updateCompanyCap(it,summaryQ);
+function drawDet(){ const it = detItem(), g = $('isDetG'); if(!it || !g) return; detFundDataEnsure(it); const q = iq(it), holdingQuote=sheetSym===it.sym?state.quotes[it.sym]:null, summaryQ=q||holdingQuote; updateCompanyCap(it,q?.mcap>0?q:holdingQuote);
   g.classList.toggle('det-co', !!(isFundDet(it) || (it.sec && it.type==='stock' && !it.y && !naInfo(it) && !emInfo(it))));   // two-column layout for company cards and fund/ETF details (same detRows); 3-col nth-child rules are overridden below for .det-co
-  g.innerHTML = detRows(it, q, summaryQ).map(([l,v])=>{ if(Array.isArray(v)){ const [val, sub, t, showSub] = v, na = val==='--';
+  g.innerHTML = detRows(it, q, summaryQ, holdingQuote).map(([l,v])=>{ if(Array.isArray(v)){ const [val, sub, t, showSub] = v, na = val==='--';
       return `<div class="fx"><span>${l}${t ? ib(t.tip, t.ttl, t.warn?'warn':'') : ''}</span><b class="num${na?' na':''}${l===I18n.p("ui-0665","מכפיל הון (P/B)") && val!==g.dataset.pbv ? ' tick' : ''}">${val}</b>${showSub && sub ? `<small>${sub}</small>` : ''}</div>`; }
     return `<div><span>${l}</span><b class="num${v===DET_DASH||v==='…'?' na':''}">${v}</b></div>`; }).join('');
   detailFinancialProvenance(it,g);
@@ -13114,7 +13126,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 488;
+const APP_VER = 489;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{
