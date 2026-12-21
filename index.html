@@ -11120,10 +11120,13 @@ function fnToggleBookmark(item,button){
   }
 }
 // The audio producer may add audio.{summary,full} = {src, durationSeconds} to an English
-// footnote.json row. Each src is a published MP3 relative to this app under footnote-audio/.
+// footnote.json row. Accept local MP3s and the exact first-party hosted media route.
 function fnNormalizeAudio(raw){
   const track=t=>{
-    if(!t || typeof t.src!=='string' || !/^footnote-audio\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.mp3$/.test(t.src))return null;
+    if(!t || typeof t.src!=='string'||t.src!==t.src.trim())return null;
+    const local=/^footnote-audio\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.mp3$/.test(t.src);
+    const hosted=/^https:\/\/github\.com\/oriboyianjo-collab\/savagetracker\/releases\/download\/footnote-audio\/[A-Za-z0-9_-]+\.mp3$/.test(t.src);
+    if(!local&&!hosted)return null;
     if(!Number.isFinite(t.durationSeconds)||t.durationSeconds<1)return null;
     return {src:t.src,durationSeconds:t.durationSeconds};
   };
@@ -13126,7 +13129,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 489;
+const APP_VER = 490;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{
