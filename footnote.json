@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T13:02:46Z",
+  "updated": "2026-12-21T13:04:36Z",
   "items": [
     {
       "id": "mu-2026-12-17-he",
@@ -1636,7 +1636,8 @@
       "summary": "אמזון חתמה על רכישת כמעט כל תפוקת ביבר ואלי ל־20 שנה ומממנת בדיקת היתכנות ל־960 מגה־ואט חדשים, בלי מחיר, מועד התחלה או החלטת השקעה סופית.",
       "ticker": "AMZN",
       "time": "15:00",
-      "title": "אמזון: חוזה חתום על חשמל קיים, אופציה ממומנת על חשמל שטרם נבנה (AMZN)"
+      "title": "אמזון: חוזה חתום על חשמל קיים, אופציה ממומנת על חשמל שטרם נבנה (AMZN)",
+      "featured": false
     },
     {
       "author": "Muse",
@@ -1649,7 +1650,8 @@
       "summary": "Amazon signed for nearly all of Beaver Valley's output for 20 years and is funding a feasibility study for 960 new megawatts, with no price, start date or final investment decision disclosed.",
       "ticker": "AMZN",
       "time": "15:00",
-      "title": "Amazon: a signed contract for existing power, a funded option on power not yet built (AMZN)"
+      "title": "Amazon: a signed contract for existing power, a funded option on power not yet built (AMZN)",
+      "featured": true
     }
   ]
 }
