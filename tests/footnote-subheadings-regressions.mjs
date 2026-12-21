@@ -6,8 +6,10 @@ const read=file=>fs.readFileSync(new URL('../'+file,import.meta.url),'utf8');
 const html=read('index.html');
 const between=(start,end)=>{const a=html.indexOf(start),b=html.indexOf(end,a+start.length);assert.ok(a>=0&&b>a);return html.slice(a,b);};
 const esc=html.match(/^function esc\(s\).*$/m)[0];
-const ctx=vm.createContext({fnText:en=>en,fnLang:()=> 'en'});
-vm.runInContext(esc+'\n'+between('const fnSearchText=','function fnMatches('),ctx);
+const ctx=vm.createContext({fnText:en=>en,fnLang:()=> 'en',localStorage:{getItem:()=> '["saved-story"]'}});
+vm.runInContext(esc+'\n'+between('const FN_SAVED_KEY=', '// Editorial must')+
+  between('const fnArticleKey=', 'function fnPair(')+between('let fnSavedOnly=', 'function fnRenderSavedToggle(')+
+  between('const fnSearchText=','function fnMatches('),ctx);
 const h=text=>`<h2 class="fn-subhead">${text}</h2>`;
 
 assert.equal(ctx.fnBody('Opening\n## **Advertising** & <em>capex</em>\r\n## Next\n\nClose','advertising'),
@@ -27,6 +29,11 @@ for(const lead of [false,true]){
   const card=ctx.fnEntry(item,lead,'advertising');
   assert.match(card,/<p class="fn-summary"><mark>Advertising<\/mark> &lt;b&gt;today&lt;\/b&gt;\nMore\nInline ## remains<\/p>/);
   assert.doesNotMatch(card,/class="fn-subhead"|## Advertising|## More/);
+  assert.match(card, /data-fn-save="test-en" aria-pressed="false" aria-label="Bookmark: A plain title"/);
+  for(const lang of ['en','he']){
+    const saved=ctx.fnEntry({...item,id:`saved-story-${lang}`,lang,title:'A "title" & more'},lead);
+    assert.match(saved, /aria-pressed="true" aria-label="Bookmark: A &quot;title&quot; &amp; more"/);
+  }
 }
 assert.match(html,/\.fn-body \.fn-subhead\{[^}]*color:var\(--fn-head\);[^}]*font-size:17px;[^}]*font-weight:700;[^}]*line-height:1.35;[^}]*margin-block:20px 6px/);
 const v=html.match(/^const APP_VER = (\d+);$/m)[1];
