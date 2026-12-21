@@ -1733,6 +1733,39 @@ html[dir] .fn-reader-bar .nlang{margin:0}
 .fn-reader-head{padding-block-end:18px}
 .fn-reader h1.fn-title{font-size:clamp(29px,8.1vw,40px);line-height:1.12;margin:6px 0 9px}
 .fn-deck{font-size:14px;line-height:1.55;margin:0;color:var(--fn-muted)}
+/* The Footnote: English article audio, editorial strip. */
+.fn-audio{margin-block:8px 15px;padding-block-end:2px;font-family:"Noto Sans",Arial,system-ui,sans-serif;border-block-end:1px solid var(--fn-rule);direction:ltr}
+.fn-audio button{appearance:none;box-sizing:border-box;border:0;background:none;padding:0;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}
+.fn-audio :is(button,input):focus-visible{outline:2px solid var(--fn-gold);outline-offset:2px}
+.fn-audio-row,.fn-audio-tracks,.fn-audio-actions{display:flex;align-items:center}
+.fn-audio-row{gap:7px;min-block-size:44px}
+.fn-audio .fn-audio-toggle{display:grid;place-items:center;flex:none;inline-size:42px;block-size:44px;color:var(--fn-gold)}
+.fn-audio-toggle span{box-sizing:border-box;display:grid;place-items:center;inline-size:36px;block-size:36px;border:1px solid color-mix(in srgb,var(--fn-gold) 65%,transparent);border-radius:50%}
+.fn-audio-toggle svg{display:block;inline-size:14px;block-size:14px;fill:currentColor}
+.fn-audio [data-pause-icon],.fn-audio[data-playing] [data-play-icon]{display:none}
+.fn-audio[data-playing] [data-pause-icon]{display:block}
+.fn-audio-tracks{gap:20px;font-size:13px;font-variant-numeric:tabular-nums;color:var(--fn-muted)}
+.fn-audio-tracks::before{content:'';order:1;inline-size:1px;block-size:14px;background:var(--fn-rule)}
+.fn-audio-tracks button:last-child{order:2}
+.fn-audio-tracks button{min-block-size:44px;white-space:nowrap}
+.fn-audio-tracks span{position:relative}
+.fn-audio-tracks [aria-pressed=true]{color:var(--fn-gold);font-weight:600}
+.fn-audio-tracks [aria-pressed=true] span::after{content:'';position:absolute;inset-inline:0;inset-block-end:-8px;border-block-end:1px solid currentColor}
+.fn-audio-controls[hidden],.fn-audio-status[hidden]{display:none}
+.fn-audio-seek{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;font-size:11px;font-variant-numeric:tabular-nums}
+.fn-audio-seek span{min-inline-size:3ch}
+.fn-audio-seek [data-total]{color:var(--fn-muted);text-align:end}
+#tab-footnote .fn-audio-seek input{appearance:none;box-sizing:border-box;cursor:pointer;margin:0;padding:0;border:0;border-radius:0;min-height:0;inline-size:100%;block-size:28px;background:transparent}
+.fn-audio-seek input::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(to right,var(--fn-gold) var(--fn-progress,0%),var(--fn-pill) var(--fn-progress,0%))}
+.fn-audio-seek input::-moz-range-track{height:4px;border-radius:4px;background:var(--fn-pill)}
+.fn-audio-seek input::-moz-range-progress{height:4px;border-radius:4px;background:var(--fn-gold)}
+.fn-audio-seek input::-webkit-slider-thumb{appearance:none;inline-size:9px;block-size:9px;margin-top:-2.5px;border:0;border-radius:50%;background:var(--fn-gold)}
+.fn-audio-seek input::-moz-range-thumb{inline-size:9px;block-size:9px;border:0;border-radius:50%;background:var(--fn-gold)}
+.fn-audio-actions{gap:14px;padding-block-end:1px;font-size:12px;font-weight:600}
+.fn-audio-actions button{min-inline-size:44px;block-size:37px}
+.fn-audio-actions .fn-audio-rate{display:grid;place-items:center;min-inline-size:54px;margin-inline-start:auto;color:var(--fn-gold)}
+.fn-audio-rate span{display:grid;place-items:center;min-inline-size:54px;min-block-size:28px;border-radius:99px;border:1px solid var(--fn-rule);background:color-mix(in srgb,var(--fn-copy) 5%,transparent)}
+.fn-audio-status{margin:2px 0 7px;font-size:12px;color:var(--fn-muted)}
 .fn-reader .fn-meta{margin-block-start:9px}
 .fn-ticker-btn{border:1px solid var(--fn-pill);border-radius:6px;padding:5px 8px;font-size:11px;color:var(--fn-copy)}
 .fn-ticker-btn:hover,.fn-ticker-btn:focus-visible{color:var(--fn-head);border-color:var(--primary)}
@@ -10898,6 +10931,139 @@ function fnToggleBookmark(item,button){
     });
   }
 }
+// The audio producer may add audio.{summary,full} = {src, durationSeconds} to an English
+// footnote.json row. Each src is a published MP3 relative to this app under footnote-audio/.
+function fnNormalizeAudio(raw){
+  const track=t=>{
+    if(!t || typeof t.src!=='string' || !/^footnote-audio\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.mp3$/.test(t.src))return null;
+    if(!Number.isFinite(t.durationSeconds)||t.durationSeconds<1)return null;
+    return {src:t.src,durationSeconds:t.durationSeconds};
+  };
+  const summary=track(raw?.summary),full=track(raw?.full);
+  return summary && full && summary.src!==full.src ? {summary,full} : null;
+}
+let fnAudioPlayer=null;
+function fnAudioClock(seconds){
+  const total=Math.floor(Math.max(0,seconds));
+  return `${Math.floor(total/60)}:${String(total%60).padStart(2,'0')}`;
+}
+function fnStopAudio(){
+  fnAudioPlayer?.destroy();
+  fnAudioPlayer=null;
+}
+function fnCreateAudio(item){
+  const root=document.createElement('section');
+  root.className='fn-audio';root.lang='en';root.dir='ltr';root.setAttribute('aria-label','Article audio');
+  root.innerHTML=`<div class="fn-audio-row">
+    <button type="button" class="fn-audio-toggle" aria-label="Play summary"><span aria-hidden="true">
+      <svg viewBox="0 0 16 16" data-play-icon><path d="M3 0.5 15 8 3 15.5Z"/></svg>
+      <svg viewBox="0 0 16 16" data-pause-icon><rect x="2" y="1" width="4.5" height="14" rx="1"/><rect x="9.5" y="1" width="4.5" height="14" rx="1"/></svg>
+    </span></button>
+    <div class="fn-audio-tracks" role="group" aria-label="Audio version">
+      <button type="button" data-track="summary" aria-pressed="true"><span></span></button>
+      <button type="button" data-track="full" aria-pressed="false"><span></span></button>
+    </div>
+  </div><div class="fn-audio-controls" hidden>
+    <div class="fn-audio-seek"><span data-elapsed>0:00</span><input type="range" aria-label="Playback position" min="0" max="1" step="0.1" value="0" disabled><span data-total></span></div>
+    <div class="fn-audio-actions">
+      <button type="button" data-skip="-15" aria-label="Back 15 seconds" disabled>-15s</button>
+      <button type="button" data-skip="15" aria-label="Forward 15 seconds" disabled>+15s</button>
+      <button type="button" class="fn-audio-rate" aria-label="Playback speed: 1x"><span>1x</span></button>
+    </div>
+  </div><p class="fn-audio-status" role="status" hidden></p><audio preload="none" hidden></audio>`;
+  const q=s=>root.querySelector(s);
+  const media=q('audio'),toggle=q('.fn-audio-toggle'),controls=q('.fn-audio-controls');
+  const scrub=q('input'),elapsed=q('[data-elapsed]'),total=q('[data-total]');
+  const speed=q('.fn-audio-rate'),status=q('.fn-audio-status');
+  const skips=[...root.querySelectorAll('[data-skip]')];
+  const tracks=[...root.querySelectorAll('[data-track]')],labels={summary:'Summary',full:'Full'};
+  const rates=[1,1.25,1.5],session=navigator.mediaSession;
+  const sessionActions=new Set();
+  let selected='summary',rate=0,active=false,requested=0,dead=false,ownsSession=false;
+  const duration=()=>Number.isFinite(media.duration)&&media.duration>0 ? media.duration : 0;
+  const seekable=()=>duration()>0 && !media.error;
+  const isPlaying=()=>!media.paused&&!media.ended&&!media.error;
+  function showError(message){status.hidden=!message;status.textContent=message;}
+  function applyRate(){media.defaultPlaybackRate=rates[rate];media.playbackRate=rates[rate];}
+  function seek(seconds){if(seekable()&&Number.isFinite(seconds))media.currentTime=Math.min(duration(),Math.max(0,seconds));}
+  function render(){
+    if(dead)return;
+    const playing=isPlaying(),actual=duration(),end=actual||item.audio[selected].durationSeconds;
+    const pos=Math.min(end,media.currentTime||0),canSeek=seekable();
+    root.toggleAttribute('data-playing',playing);
+    toggle.setAttribute('aria-label',`${playing?'Pause':'Play'} ${labels[selected].toLowerCase()}`);
+    controls.hidden=!active;
+    scrub.disabled=!canSeek;skips.forEach(b=>b.disabled=!canSeek);
+    scrub.max=end;scrub.value=pos;
+    scrub.style.setProperty('--fn-progress',`${pos/end*100}%`);
+    scrub.setAttribute('aria-valuetext',`${fnAudioClock(pos)} of ${fnAudioClock(end)}`);
+    elapsed.textContent=fnAudioClock(pos);total.textContent=fnAudioClock(end);
+    if(ownsSession){
+      session.playbackState=playing?'playing':'paused';
+      try{if(canSeek)session.setPositionState({duration:actual,playbackRate:rates[rate],position:pos});else session.setPositionState();}catch(_){}
+    }
+  }
+  function clearSession(){
+    if(!ownsSession)return;
+    for(const name of sessionActions){try{session.setActionHandler(name,null);}catch(_){}}
+    sessionActions.clear();ownsSession=false;
+    session.metadata=null;session.playbackState='none';
+    try{session.setPositionState();}catch(_){}
+  }
+  function setSession(){
+    if(!session)return;
+    if(!ownsSession){
+      ownsSession=true;
+      const actions={play, pause:()=>media.pause(),stop:()=>{media.pause();seek(0);clearSession();},
+        seekbackward:e=>seek(media.currentTime-(e.seekOffset??15)),seekforward:e=>seek(media.currentTime+(e.seekOffset??15)),
+        seekto:e=>seek(e.seekTime)};
+      for(const [name,run] of Object.entries(actions)){
+        try{session.setActionHandler(name,run);sessionActions.add(name);}catch(_){}
+      }
+    }
+    if(typeof MediaMetadata==='function')session.metadata=new MediaMetadata({title:item.title,artist:'The Footnote',album:labels[selected]});
+  }
+  function play(){
+    if(dead)return;
+    active=true;showError('');
+    if(!media.hasAttribute('src')){media.src=item.audio[selected].src;applyRate();}
+    else if(media.error){media.load();applyRate();}
+    const request=++requested;
+    media.play().catch(error=>{
+      if(dead||request!==requested||error.name==='AbortError')return;
+      showError('Audio could not play. Tap Play to retry.');render();
+    });
+    render();
+  }
+  toggle.addEventListener('click',()=>{if(isPlaying())media.pause();else play();});
+  tracks.forEach(button=>{
+    const key=button.dataset.track,seconds=Math.round(item.audio[key].durationSeconds);
+    button.firstElementChild.textContent=`${labels[key]} · ${key==='full' && seconds%60===0 ? `${seconds/60}m` : fnAudioClock(seconds)}`;
+    button.addEventListener('click',()=>{
+      if(selected===key)return;
+      const resume=isPlaying();++requested;media.pause();
+      media.removeAttribute('src');media.load();selected=key;
+      tracks.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+      clearSession();showError('');
+      if(resume)play();else render();
+    });
+  });
+  scrub.addEventListener('input',()=>seek(Number(scrub.value)));
+  skips.forEach(button=>button.addEventListener('click',()=>seek(media.currentTime+Number(button.dataset.skip))));
+  speed.addEventListener('click',()=>{
+    rate=(rate+1)%rates.length;applyRate();
+    speed.firstElementChild.textContent=`${rates[rate]}x`;
+    speed.setAttribute('aria-label',`Playback speed: ${rates[rate]}x`);render();
+  });
+  media.addEventListener('playing',()=>{if(!dead&&isPlaying()){setSession();render();}});
+  for(const event of ['timeupdate','loadedmetadata','durationchange','seeking','pause','play','ended'])media.addEventListener(event,render);
+  media.addEventListener('error',()=>{
+    if(dead||!media.error||!media.hasAttribute('src'))return;
+    clearSession();showError('Audio could not play. Tap Play to retry.');render();
+  });
+  render();
+  return {root,item,destroy(){dead=true;++requested;media.pause();media.removeAttribute('src');media.load();clearSession();root.remove();}};
+}
 function fnNormalize(items){
   const seen=new Set();
   const text=v=>typeof v==='string'?v.trim():'';
@@ -10913,7 +11079,8 @@ function fnNormalize(items){
     const words=((Array.isArray(body)?body.join(' '):body).trim()||summary).match(/[\p{L}\p{N}]+/gu)||[];
     const readMinutes=Number.isFinite(row.readMinutes)&&row.readMinutes>0?Math.max(1,Math.round(row.readMinutes)):Math.max(1,Math.ceil(words.length/220));
     return [{id,title,summary,date,time,stamp,body,lang,dir:lang==='he'?'rtl':'ltr',readMinutes,
-      featured:row.featured===true, ticker:text(row.ticker).toUpperCase(),category:text(row.category)||'COMPANY REVIEW',author:text(row.author)}];
+      featured:row.featured===true, ticker:text(row.ticker).toUpperCase(),category:text(row.category)||'COMPANY REVIEW',author:text(row.author),
+      audio:lang==='en'?fnNormalizeAudio(row.audio):null}];
   }).sort((a,b)=>b.date.localeCompare(a.date)||b.time.localeCompare(a.time));
 }
 const fnSearchText=value=>value.normalize('NFC').toLowerCase();
@@ -11110,13 +11277,19 @@ async function loadFootnote(){
 function fnRenderReader(item){
   const query=fnSearchQuery();
   $('fnBackLabel').textContent=fnText('Back','חזרה');fnLangCtl();fnRenderReaderBookmark(item);
-  $('fnArticle').lang=item.lang;$('fnArticle').dir=item.dir;
-  $('fnArticle').innerHTML=`<header class="fn-reader-head">
+  if(fnAudioPlayer?.item!==item)fnStopAudio();
+  const article=$('fnArticle');
+  article.lang=item.lang;article.dir=item.dir;
+  article.innerHTML=`<header class="fn-reader-head">
     <p class="fn-kicker" dir="auto">${fnHl(item.category,query)}</p>
     <h1 class="fn-title" id="fnReaderTitle" tabindex="-1">${fnHl(item.title,query)}</h1>
     ${item.summary?`<p class="fn-deck">${fnHl(item.summary,query)}</p>`:''}
     <div class="fn-meta">${fnTicker(item,true,query)}${fnMeta(item,true,query)}</div>
   </header><div class="fn-body">${fnBody(item.body,query)}</div>`;
+  if(item.lang==='en'&&item.audio){
+    fnAudioPlayer??=fnCreateAudio(item);
+    article.querySelector('.fn-title').after(fnAudioPlayer.root);
+  }
   const disclosure=$('fnReaderDisclosure'),copy=FN_DISCLOSURE[item.lang];
   disclosure.lang=item.lang;disclosure.dir=item.dir;
   disclosure.querySelector('summary').textContent=copy.short;
@@ -11130,6 +11303,7 @@ function fnOpenReader(item){
 function fnCloseReader(restore=true){
   if(!fnReader)return;
   const id=fnReader.id;
+  fnStopAudio();
   fnReader=null;$('fnReader').hidden=true;$('fnArticle').replaceChildren();$('fnFeed').hidden=false;
   $('fnReaderDisclosure').querySelector('details').open=false;
   if(!restore)return;
@@ -12757,7 +12931,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 486;
+const APP_VER = 487;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{
