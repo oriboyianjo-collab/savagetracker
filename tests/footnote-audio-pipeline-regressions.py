@@ -123,7 +123,7 @@ class TestFootnotePipeline(unittest.TestCase):
         self.assertIn('Tape\nSales rose nearly twenty-six billion dollars.', scripts(original)['full'])
 
     def test_ranking_limits_pair_publication_and_retries(self):
-        rows = [foreign(), article(0, date='2026-12-22')] + [article(n) for n in range(1, 103)]
+        rows = [foreign(), article(0, date='2026-12-22')] + [article(n) for n in range(1, 203)]
         feed = {'items': rows, 'updated': 'untouched', 'unknown': {'a': 1}}
         store = MemoryRelease()
         verify_calls = []
@@ -131,12 +131,23 @@ class TestFootnotePipeline(unittest.TestCase):
             self.assertGreater(size, 0)
             verify_calls.append(key)
         ranked = p.latest(feed)
-        self.assertEqual([r['id'] for r in ranked[:2]], ['article-000-en', 'article-102-en'])
-        self.assertEqual(len(ranked), 100)
+        self.assertEqual([r['id'] for r in ranked[:2]], ['article-000-en', 'article-202-en'])
+        self.assertEqual(len(ranked), 200)
+        self.assertEqual(ranked[-1]['id'], 'article-004-en')
+        self.assertNotIn('article-003-en', {r['id'] for r in ranked})
+        # Protect both tracks for the 200th newest item; the 201st is eligible
+        # for the existing retirement grace, not immediate deletion.
+        boundary = MemoryRelease()
+        for row in (ranked[-1], article(3)):
+            for key, _ in p.recipe(row).values():
+                boundary.objects[key] = (10, 100, NOW - timedelta(days=3))
+        victims, labels = p.retirement(feed, boundary, NOW)
+        self.assertEqual(victims, [])
+        self.assertEqual(labels, {key: int(NOW.timestamp()) for key, _ in p.recipe(article(3)).values()})
         source_copy = deepcopy(feed)
         candidate = p.prepare(feed, store, render, 2, verify)
         with_audio = [r for r in candidate['items'] if 'audio' in r]
-        self.assertEqual([r['id'] for r in with_audio], ['article-000-en', 'article-102-en'])
+        self.assertEqual([r['id'] for r in with_audio], ['article-000-en', 'article-202-en'])
         self.assertEqual(verify_calls, store.puts)
         self.assertEqual(feed, source_copy)
         self.assertTrue(p.same_content(feed, candidate))
