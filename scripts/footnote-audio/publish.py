@@ -1,0 +1,112 @@
+"""Automate the audio-only update in a clean checkout on the Footnote runner."""
+from datetime import datetime, timezone
+import os
+from pathlib import Path
+import subprocess
+
+import pipeline
+
+FEED = 'footnote.json'
+
+
+def git(root, *args, check=True):
+    return subprocess.run(['git', *args], cwd=root, check=check, capture_output=True, timeout=90)
+
+
+def latest_main(root):
+    git(root, 'fetch', '--no-tags', 'origin', 'refs/heads/main:refs/remotes/origin/main')
+    return git(root, 'rev-parse', 'refs/remotes/origin/main').stdout.decode().strip()
+
+
+def publish_candidate(root, base, raw, candidate):
+    """Commit only an audio change; never replay it on an edited feed."""
+    before = pipeline.read_feed(raw)
+    after = pipeline.read_feed(candidate)
+    if not pipeline.same_content(before, after):
+        raise RuntimeError('candidate changed written Footnote content')
+    if before == after:
+        return 'unchanged'
+    target_ids = {row['id'] for row in pipeline.latest(before)}
+    for old, new in zip(before['items'], after['items']):
+        if new.get('audio') == old.get('audio') or 'audio' not in new:
+            continue
+        if new['id'] not in target_ids or new.get('lang') != 'en':
+            raise RuntimeError('candidate audio is outside the English retention window')
+        audio = new['audio']
+        recipe = pipeline.recipe(new)
+        if not isinstance(audio, dict) or set(audio) != set(pipeline.TRACKS):
+            raise RuntimeError('candidate is missing a managed summary/full pair')
+        for name in pipeline.TRACKS:
+            track = audio[name]
+            if (not isinstance(track, dict) or set(track) != {'src', 'durationSeconds'} or
+                    track['src'] != pipeline.MEDIA + recipe[name][0] or
+                    type(track['durationSeconds']) not in (int, float) or
+                    not 1 <= track['durationSeconds'] <= pipeline.MAX_DURATION + 1):
+                raise RuntimeError('candidate contains invalid managed audio metadata')
+
+    for _ in range(3):
+        tip = latest_main(root)
+        if git(root, 'merge-base', '--is-ancestor', base, tip, check=False).returncode:
+            raise RuntimeError('main history moved outside the starting lineage')
+        current = git(root, 'show', f'{tip}:{FEED}').stdout
+        if current == candidate:
+            return 'published'
+        if current != raw:
+            return 'stale'
+        if git(root, 'diff', '--name-only', base, tip, '--', 'scripts/footnote-audio/').stdout:
+            raise RuntimeError('Footnote audio code changed during rendering; retry on the new checkout')
+        git(root, 'switch', '--detach', tip)
+        (root / FEED).write_bytes(candidate)
+        git(root, 'add', '--', FEED)
+        if git(root, 'diff', '--cached', '--name-only', '-z').stdout != b'footnote.json\0':
+            raise RuntimeError('refusing to stage any file other than Footnote')
+        git(root, 'commit', '-m', 'Footnote: publish English audio metadata')
+        if git(root, 'push', 'origin', 'HEAD:refs/heads/main', check=False).returncode == 0:
+            return 'published'
+        if latest_main(root) == tip:
+            raise RuntimeError('Footnote audio push failed without a competing update')
+    raise RuntimeError('concurrent main updates prevented Footnote audio publication')
+
+
+def public_audio_pending(raw, published):
+    def managed_rows(data):
+        rows = pipeline.read_feed(data)['items']
+        return {row['id']: row['audio'] for row in rows if row.get('lang') == 'en' and list(pipeline.managed(row.get('audio')))}
+    return managed_rows(raw) != managed_rows(published)
+
+
+def run(root):
+    if git(root, 'status', '--porcelain', '--untracked-files=no').stdout:
+        raise RuntimeError('require a clean Footnote checkout')
+    checked_out = git(root, 'rev-parse', 'HEAD').stdout.decode().strip()
+    base = latest_main(root)
+    if git(root, 'diff', '--name-only', checked_out, base, '--', 'scripts/footnote-audio/').stdout:
+        raise RuntimeError('Footnote audio code changed during startup; retry on the new checkout')
+    git(root, 'switch', '--detach', base)
+    raw = (root / FEED).read_bytes()
+    feed = pipeline.read_feed(raw)
+    releases = pipeline.GitHubReleases()
+    if pipeline.live_bytes() == raw:
+        deleted, relabeled = pipeline.prune(raw, feed, releases, apply=True, now=datetime.now(timezone.utc))
+        print(f'Footnote Audio retention: {deleted} deleted, {relabeled} labels updated')
+
+    synth = None
+
+    def render(text, output):
+        nonlocal synth
+        if synth is None:
+            synth = pipeline.Synthesizer()
+        return synth.render(text, output)
+
+    candidate = pipeline.prepare(feed, releases, render, max_articles=2)
+    result = publish_candidate(root, base, raw, pipeline.encode_json(candidate))
+    print(f'Footnote Audio: {result}')
+    # A bot push does not trigger Pages. Also recover an earlier failed dispatch
+    # when main still has managed audio metadata that Pages has not published.
+    if result == 'published' or (result == 'unchanged' and public_audio_pending(raw, pipeline.live_bytes())):
+        with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as outputs:
+            outputs.write('pages=true\n')
+
+
+if __name__ == '__main__':
+    run(Path.cwd())
