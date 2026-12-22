@@ -202,9 +202,12 @@ def public_get(url, headers):
 def verify_range(key, size):
     if not KEY.fullmatch(key) or not 2 <= size <= MAX_TRACK_BYTES:
         raise ValueError('invalid managed audio asset')
+    # Fetch a bounded whole-track range to validate the bytes, then prove seeking
+    # works with a second range whose bytes must match the validated track.
     for offset in sorted({0, size // 2 if size >= 4 else 0}):
-        last = offset + 1
-        headers = {'Range': f'bytes={offset}-{last}', 'Accept-Encoding': 'identity', 'Cache-Control': 'no-cache'}
+        last = offset + 1 if offset else size - 1
+        headers = {'Range': f'bytes={offset}-{last if offset else ""}',
+                   'Accept-Encoding': 'identity', 'Cache-Control': 'no-cache'}
         # The public URL redirects to a signed CDN URL. Forward only these public headers.
         try:
             response = public_get(MEDIA + key, headers)
@@ -219,9 +222,23 @@ def verify_range(key, size):
                     raise RuntimeError('unexpected GitHub release download redirect') from None
             response = public_get(target, headers)
         with response:
+            # GitHub's download CDN can serve valid MP3s as generic binary data.
             if (response.status != 206 or response.headers.get('Content-Range') != f'bytes {offset}-{last}/{size}' or
-                    response.headers.get_content_type() != 'audio/mpeg' or len(response.read(3)) != 2):
+                    response.headers.get_content_type() not in ('audio/mpeg', 'application/octet-stream')):
                 raise RuntimeError('public release did not return the expected MP3 byte range')
+            length = last - offset + 1
+            data = response.read(length + 1)
+            if len(data) != length or (offset and data != track[offset:last + 1]):
+                raise RuntimeError('public release did not return the expected MP3 byte range')
+        if offset == 0:
+            track = data
+            # Use the existing FFmpeg dependency. Force MP3 input, decode to a
+            # null sink, and require actual output; a filename or ID3 tag is not proof.
+            result = subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-xerror', '-abort_on', 'empty_output',
+                                     '-protocol_whitelist', 'pipe', '-f', 'mp3', '-i', 'pipe:0',
+                                     '-map', '0:a:0', '-f', 'null', '-'], input=track, capture_output=True, timeout=30)
+            if result.returncode:
+                raise RuntimeError('public release bytes did not decode as MP3')
 
 
 def api_id(record):

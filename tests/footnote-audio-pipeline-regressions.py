@@ -5,6 +5,7 @@ from io import BytesIO
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import urlencode
+import subprocess
 import sys
 import unittest
 from unittest.mock import patch
@@ -196,35 +197,75 @@ class TestFootnotePipeline(unittest.TestCase):
             self.assertEqual(p.prune(raw, feed, store, apply=True, now=NOW + timedelta(hours=24)), (1, 0))
         self.assertEqual(store.deletes, [obsolete])
 
+    @classmethod
+    def setUpClass(cls):
+        # Generate real MP3 bytes so the tests exercise decoding, not just headers.
+        cls.mp3 = subprocess.check_output([
+            'ffmpeg', '-nostdin', '-v', 'error', '-f', 'lavfi', '-i', 'sine=frequency=440:sample_rate=24000',
+            '-t', '1', '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '64k', '-f', 'mp3', 'pipe:1',
+        ], timeout=10)
+
+    def range_response(self, offset=0, *, mime='audio/mpeg', status=206, span=None, data=None):
+        size = len(self.mp3)
+        last = offset + 1 if offset else size - 1
+        body = BytesIO(self.mp3[offset:last + 1] if data is None else data)
+        body.status = status
+        body.headers = Message()
+        body.headers['Content-Range'] = span or f'bytes {offset}-{last}/{size}'
+        body.headers['Content-Type'] = mime
+        return body
+
     def test_range_keeps_range_through_redirect_and_rejects_other_hosts(self):
         url = 'https://release-assets.githubusercontent.com/github-production-release-asset/example?signature=stub'
         key, _ = p.recipe(article(1))['summary']
+        size = len(self.mp3)
+        midpoint = size // 2
 
         def redirect(target):
             headers = Message()
             headers['Location'] = target
             return HTTPError(p.MEDIA + key, 302, 'redirect', headers, BytesIO())
 
-        def response(span):
-            body = BytesIO(b'ab')
-            body.status = 206
-            body.headers = Message()
-            body.headers['Content-Range'] = f'bytes {span}/20'
-            body.headers['Content-Type'] = 'audio/mpeg'
-            return body
+        for mime in ('audio/mpeg', 'application/octet-stream'):
+            with self.subTest(mime=mime), patch.object(p, 'public_get', side_effect=[
+                    redirect(url), self.range_response(mime=mime),
+                    redirect(url), self.range_response(midpoint, mime=mime)]) as get:
+                p.verify_range(key, size)
+                calls = [(call.args[0], call.args[1]['Range']) for call in get.call_args_list]
+                seek = f'bytes={midpoint}-{midpoint + 1}'
+                self.assertEqual(calls, [(p.MEDIA + key, 'bytes=0-'), (url, 'bytes=0-'),
+                                         (p.MEDIA + key, seek), (url, seek)])
+        for target in ('https://release-assets.githubusercontent.com@outside.test/',
+                       'http://release-assets.githubusercontent.com/file', url + '#fragment'):
+            with self.subTest(target=target), patch.object(p, 'public_get', side_effect=redirect(target)) as get:
+                with self.assertRaisesRegex(RuntimeError, 'unexpected GitHub'):
+                    p.verify_range(key, size)
+                self.assertEqual(get.call_count, 1)
+        for invalid_key in (key[:-4] + '.zip', key + '?x=1', '../' + key):
+            with self.subTest(key=invalid_key), patch.object(p, 'public_get') as get:
+                with self.assertRaisesRegex(ValueError, 'invalid managed audio asset'):
+                    p.verify_range(invalid_key, size)
+                get.assert_not_called()
 
-        with patch.object(p, 'public_get', side_effect=[redirect(url), response('0-1'), redirect(url), response('10-11')]) as get:
-            p.verify_range(key, 20)
-        calls = [(call.args[0], call.args[1].get('Range')) for call in get.call_args_list]
-        self.assertEqual(calls, [(p.MEDIA + key, 'bytes=0-1'), (url, 'bytes=0-1'),
-                                 (p.MEDIA + key, 'bytes=10-11'), (url, 'bytes=10-11')])
-        with patch.object(p, 'public_get', side_effect=redirect('https://release-assets.githubusercontent.com@outside.test/')) as get:
-            with self.assertRaisesRegex(RuntimeError, 'unexpected GitHub'):
-                p.verify_range(key, 20)
-            self.assertEqual(get.call_count, 1)
-        with patch.object(p, 'public_get', return_value=response('2-3')):
+    def test_range_rejects_bad_headers_lengths_and_bytes(self):
+        key, _ = p.recipe(article(1))['summary']
+        size = len(self.mp3)
+        for fields in ({'status': 200}, {'span': f'bytes 1-{size - 1}/{size}'}, {'mime': 'text/html'},
+                       {'data': self.mp3[:-1]}, {'data': self.mp3 + b'\0'}):
+            with self.subTest(fields=list(fields)), patch.object(p, 'public_get', return_value=self.range_response(**fields)):
+                with self.assertRaisesRegex(RuntimeError, 'expected MP3 byte range'):
+                    p.verify_range(key, size)
+        for mime in ('audio/mpeg', 'application/octet-stream'):
+            # A plausible-looking ID3 header with no audio frames must fail, even with exact length.
+            non_audio = b'ID3\x04\x00\x00\x00\x00\x00\x00'.ljust(size, b'\0')
+            with self.subTest(mime=mime), patch.object(p, 'public_get', return_value=self.range_response(mime=mime, data=non_audio)):
+                with self.assertRaisesRegex(RuntimeError, 'did not decode as MP3'):
+                    p.verify_range(key, size)
+        midpoint = size // 2
+        wrong = bytes(byte ^ 0xff for byte in self.mp3[midpoint:midpoint + 2])
+        with patch.object(p, 'public_get', side_effect=[self.range_response(), self.range_response(midpoint, data=wrong)]):
             with self.assertRaisesRegex(RuntimeError, 'expected MP3 byte range'):
-                p.verify_range(key, 20)
+                p.verify_range(key, size)
 
     def test_releases_api_requests_and_managed_asset_labels(self):
         key, _ = p.recipe(article(1))['summary']
@@ -232,6 +273,8 @@ class TestFootnotePipeline(unittest.TestCase):
                      content_type='audio/mpeg', browser_download_url=p.MEDIA + key)
         patched = dict(asset, label=p.asset_label(1.25, 100))
         self.assertIsNone(p.managed_asset({**asset, 'label': None}))
+        with self.assertRaisesRegex(RuntimeError, 'unexpected metadata'):
+            p.managed_asset({**asset, 'content_type': 'application/octet-stream'})
         initial_page = [{**asset, 'name': str(i)} for i in range(100)]
         release = dict(id=57, tag_name=p.TAG, draft=False, immutable=False)
         with patch.dict(p.os.environ, {'GITHUB_TOKEN': 'test-only'}),                 patch.object(p.GitHubReleases, 'request', side_effect=[release, initial_page, [], asset, patched, None]) as req,                 p.tempfile.TemporaryDirectory() as scratch:
