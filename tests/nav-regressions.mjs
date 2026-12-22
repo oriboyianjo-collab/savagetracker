@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import vm from 'node:vm';
 const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
 assert.ok(html.includes('list.setPointerCapture(e.pointerId)'),'reorder capture must remain on the stable list');
 assert.ok(!html.includes('b.setPointerCapture(e.pointerId)'),'moving handles must not own capture');
@@ -14,3 +15,32 @@ assert.match(watchSwipe,/nav\.bottom,\.wl-table-scroll/,'the bottom bar and side
 assert.match(watchSwipe,/wlData\.cur=next\.id;saveWl\(\)/,'swiping outside the table can still change Watchlist lists');
 assert.doesNotMatch(watchSwipe,/setTab\(/,'Watchlist list navigation cannot switch an app tab');
 console.log('PASS stable drag capture/cleanup/finger geometry, tap-only tab navigation and native table scrolling');
+
+const watchSwitch=html.match(/<div class="seg mkt-mode" id="watchMode"[^>]*>(.*?)<\/div>/)?.[1];
+assert.ok(watchSwitch,'Watchlist switch exists');
+const buttons=[...watchSwitch.matchAll(/<button\b[^>]+data-wm-mode="([^"]+)"[^>]*>([^<]+)<\/button>/g)];
+assert.equal([...watchSwitch.matchAll(/<button\b/g)].length,2,'exactly two top buttons');
+assert.deepEqual(buttons.map(b=>b.slice(1)),[['list','👀 הרשימה שלי'],['indices','🧩 מדדים']]);
+const english=fs.readFileSync(new URL('../i18n-en.js',import.meta.url),'utf8');
+assert.ok(html.includes('"👀 הרשימה שלי":"👀 My watchlist"'));
+assert.ok(english.includes('"🧩 מדדים":"🧩 Indices"'));
+const restore=html.slice(html.indexOf('const WATCH_MODE_KEY='),html.indexOf('let etfUi ='));
+const save=html.match(/^function saveWatchMode\(mode\).*$/m)[0];
+function restoreWatchMode(mode,canWrite=true){
+  const stored=new Map(mode===null?[]:[['portfolioTracker.watchMode',mode]]);
+  const sessionStorage={getItem:key=>stored.get(key)??null,setItem:(key,value)=>{
+    if(!canWrite)throw new Error('storage not writable');
+    stored.set(key,value);
+  }};
+  const result=vm.runInNewContext(`${restore}\n${save}\n[watchMode,savedWatchMode];`,{sessionStorage});
+  return [...result,stored.get('portfolioTracker.watchMode')??null];
+}
+assert.deepEqual(restoreWatchMode('leaders'),['indices',true,'indices']);
+assert.deepEqual(restoreWatchMode('leaders',false),['indices',true,'leaders'],'restore works even if saving the migration fails');
+assert.deepEqual(restoreWatchMode('indices'),['indices',true,'indices']);
+assert.deepEqual(restoreWatchMode('list'),['list',true,'list']);
+assert.deepEqual(restoreWatchMode('unknown'),['list',false,'unknown']);
+assert.deepEqual(restoreWatchMode(null),['list',false,null]);
+assert.match(html,/const mode = etfMap\.t, bub/,'Indices uses its saved display');
+assert.match(html,/data-mapt="list"/,'the gear still offers List');
+console.log('PASS two Watchlist modes, HE/EN labels, legacy Leaders migration and retained Indices List view');

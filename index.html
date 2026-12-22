@@ -303,7 +303,6 @@ html,body{overscroll-behavior-x:none;overscroll-behavior-y:contain}.xh-ok{touch-
 #watchListCard .wl-heading,#wlCount{white-space:nowrap}
 #wlSortTxt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #watchListCard:has(.wl-table) #wlSortBtn{padding-inline:7px;font-size:.72rem}
-#watchMode button{padding-inline:3px;font-size:clamp(.60rem,2.65vw,.78rem);white-space:nowrap}
 .wl-table{min-width:100%}.wl-table .pt-open{min-width:92px}
 .wl-table tr[data-wl-table-row]{font-size:.748rem;font-weight:700}
 .wl-table tr[data-wl-table-row] .pt-open{cursor:pointer}
@@ -2273,7 +2272,7 @@ body:has(#sheet.open[data-approved-size]) header.top .val-partial,body:has(.ib-b
       <div class="ib-src" id="mktInfoSrc">מקור: CNBC (זמן אמת / מעוכב לפי הנייר). מניות ארה״ב – מסחר רגיל בלבד. תשואות אג״ח: השינוי בנקודות בסיס (נ״ב).</div></div>
   </section>
   <section class="tab" id="tab-watch">
-    <div class="seg mkt-mode" id="watchMode" role="group" aria-label="תצוגת רשימת המעקב"><button type="button" data-wm-mode="list" aria-controls="watchListCard" aria-pressed="true" class="on">👀 הרשימה שלי</button><button type="button" data-wm-mode="indices" aria-controls="etfCard" aria-pressed="false">🧩 מדדים / קרנות</button><button type="button" data-wm-mode="leaders" aria-controls="etfCard" aria-pressed="false">מובילות ויורדות</button></div>
+    <div class="seg mkt-mode" id="watchMode" role="group" aria-label="תצוגת רשימת המעקב"><button type="button" data-wm-mode="list" aria-controls="watchListCard" aria-pressed="true" class="on">👀 הרשימה שלי</button><button type="button" data-wm-mode="indices" aria-controls="etfCard" aria-pressed="false">🧩 מדדים</button></div>
     <div class="card" id="watchListCard"><div class="h2row"><h2><span class="wl-heading">רשימות מעקב</span> <small id="wlCount"></small></h2><div class="wl-header-actions"><button type="button" class="btn btn-light btn-sm" id="wlColumns" aria-haspopup="dialog">עמודות</button><button class="btn btn-light btn-sm" id="wlNew" aria-label="רשימה חדשה" title="רשימה חדשה"><span aria-hidden="true" style="display:inline-block;transform:scale(2)">+</span></button></div></div>
       <div class="wl-addbox"><div class="wl-addrow"><div class="wl-editcontrol"><button type="button" id="wlEditBtn" aria-label="אפשרויות עריכת הרשימה" aria-haspopup="menu" aria-expanded="false">⋮</button><div id="wlTabs"></div></div>
         <div class="wl-fld wl-fld-srch"><span class="wl-lab">הוספת נייר</span>
@@ -2360,7 +2359,7 @@ body:has(#sheet.open[data-approved-size]) header.top .val-partial,body:has(.ib-b
 <div class="toast" id="toast"></div>
 <input type="file" id="fileImport" accept="application/json,.json" hidden>
 <input type="file" id="fileBank" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" hidden>
-<script>I18n.register({"מובילות ויורדות":"Leaders & Laggards","עמודות":"Columns","🧩 מדדים / קרנות":"🧩 Indices / Funds","עוד":"More","שווקים":"Markets","דוחות":"Earnings","אוברלאפ":"Overlap","יומן כלכלי":"Economic calendar","👀 הרשימה שלי":"👀 My watchlist","תצוגת רשימת המעקב":"Watchlist view"});I18n.captureStatic();</script>
+<script>I18n.register({"עמודות":"Columns","עוד":"More","שווקים":"Markets","דוחות":"Earnings","אוברלאפ":"Overlap","יומן כלכלי":"Economic calendar","👀 הרשימה שלי":"👀 My watchlist","תצוגת רשימת המעקב":"Watchlist view"});I18n.captureStatic();</script>
 <script>
 (function(){
 'use strict';
@@ -7860,12 +7859,16 @@ const saveEtfHidden = ()=>{ try{ localStorage.setItem(ETF_HIDE_KEY, JSON.stringi
 const ETF_UI_KEY = 'portfolioTracker.etfUi.v1', ETF_KEY = 'portfolioTracker.etfHold.v1', ETF_TTL = 6*3600e3, ETF_SCHEMA = 5;
 const WATCH_MODE_KEY='portfolioTracker.watchMode';
 let watchMode='list', savedWatchMode=false;
-try{ const mode=sessionStorage.getItem(WATCH_MODE_KEY); if(['list','indices','leaders'].includes(mode)){watchMode=mode;savedWatchMode=true;} }catch(_){}
+try{
+  const mode=sessionStorage.getItem(WATCH_MODE_KEY);
+  if(mode==='leaders')saveWatchMode('indices');
+  else if(mode==='list'||mode==='indices'){watchMode=mode;savedWatchMode=true;}
+}catch(_){}
 let etfUi = Object.assign({sub:'glob', sel:'XLI', view:'list'}, loadJ(ETF_UI_KEY)||{});
 const legacyMarketsIndices=etfUi.mode==='etf';
 delete etfUi.mode;
 if(!ETFS.includes(etfUi.sel)) etfUi.sel = ETFS[0];   // first visible fund, not a possibly-hidden one
-const indicesVisible=()=>ui.tab==='watch'&&watchMode!=='list';
+const indicesVisible=()=>ui.tab==='watch'&&watchMode==='indices';
 let etfData = loadJ(ETF_KEY) || {}, etfErr = {}, etfSeq = 0, etfHeatKey = '';
 const saveEtfUi = ()=>{ try{ localStorage.setItem(ETF_UI_KEY, JSON.stringify(etfUi)); }catch(e){} };
 // row = [symbol, name, weight%, nq]; nq=1 → a position with no tradable ticker (private fund, line not matched): shown by name, no quote
@@ -8184,7 +8187,7 @@ let flBusyUntil = 0, flRetryT = 0;
 function flDefer(){ const w = flBusyUntil - Date.now(); if(w <= 0) return false; clearTimeout(flRetryT); flRetryT = setTimeout(drawEtfSel, w + 30); return true; }
 function drawEtfSel(){ const el = $('etfPick'); if(!el) return; if(ovUi.open){ renderOv(); return; } const t = etfUi.sel;
   const ord = [...ETFS].sort((a,b)=>{ const pa = fsPct(a), pb = fsPct(b); return (pa==null)-(pb==null) || (pb||0)-(pa||0); });
-  const mode = ui.tab==='watch'&&watchMode==='leaders'?'list':etfMap.t, bub = mode==='bub', list = mode==='list', perRow = etfMap.n;   // v344: third map mode 'list' (fund leaders list)
+  const mode = etfMap.t, bub = mode==='bub', list = mode==='list', perRow = etfMap.n;   // v344: third map mode 'list' (fund leaders list)
   const bszW = ($('etfTiles')||{}).clientWidth || 320;   // v266: keep the 44px floor so labels always fit; enlarge only above it, and cap so perRow bubbles + gaps fit the row
   const bsz = p=>{ const base = 44 + Math.min(Math.abs(p==null?0:p), 9)*3.8; return Math.min(Math.max(44, Math.round(base * 4/perRow)), Math.floor((bszW - (perRow-1)*6)/perRow)); };
   const btile = x=>{ const p = fsPct(x), e = fsExt(x), dm = bsz(p), col = heatColor(p); return `<div class="fb" style="--fund-pct:${Math.min(.75,(.56+dm/420)*.86).toFixed(3)}rem"><button class="ft${x===t?' on':''}" data-etf="${x}" aria-pressed="${x===t}" aria-label="${ETF_LBL[x]||x} ${p!=null ? fmtPct(p) : ''}${e ? ' '+e.kind+' '+fmtPct(e.pct) : ''}" style="width:${dm}px;height:${dm}px;background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.3),rgba(255,255,255,0) 62%),${col};box-shadow:0 0 14px ${col.replace('rgb(','rgba(').replace(')',',.45)')}"><b class="ltr" style="font-size:${(0.6 + dm/330).toFixed(2)}rem">${ETF_LBL[x]||x}</b><span class="num" style="font-size:${(0.56 + dm/420).toFixed(2)}rem">${p!=null ? fmtPct(p) : '—'}</span>${etfEditOpen ? `<span class="ft-del" data-edel="${x}${I18n.p("ui-0503","\" role=\"button\" aria-label=\"הסרת ")}${ETF_LBL[x]||x}${I18n.p("ui-0504"," מהרשימה\">✕</span>")}` : ''}</button>${fundSessionHtml(e)}</div>`; };
@@ -8504,7 +8507,7 @@ function applyMktMode(){
   $('mktCard').hidden = true;
   $('comCard').hidden=etfUi.sub!=='com'; $('glbCard').hidden=etfUi.sub!=='glob'; $('fxCard').hidden=etfUi.sub!=='fx'; }
 function applyWatchMode(){
-  const indices=watchMode!=='list';
+  const indices=watchMode==='indices';
   $('watchMode').querySelectorAll('button').forEach(b=>{const on=b.dataset.wmMode===watchMode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
   $('watchListCard').hidden=indices;
   $('etfCard').hidden=ui.tab!=='ov'&&!indices;
@@ -8530,7 +8533,7 @@ function resetEtfMap(){
  etfMap={t:'bub',n:4};etfCust=[];etfHidden=[];saveEtfMap();saveEtfCust();saveEtfHidden();
  etfUi.sel='XLI';saveEtfUi();etfHeatKey='';etfMenuOpen=false;etfAddOpen=false;drawEtfAdd();renderEtf();toast(I18n.p("ui-0547","המפה אופסה לברירת המחדל"));
 }
-$('etfCard').addEventListener('click', e=>{ if(e.target.closest('[data-ovopen]')){ setTab('ov'); return; } if(ovUi.open){ ovClick(e); return; } if(e.target.closest('[data-ereset]')){resetEtfMap();return;} const mt = e.target.closest('[data-mapt]'); if(mt){ const ok = {bub:1, heat:1, list:1}; etfMap.t = ok[mt.dataset.mapt] ? mt.dataset.mapt : 'bub'; saveEtfMap(); if(ui.tab==='watch'&&watchMode==='leaders'){saveWatchMode('indices');applyWatchMode();} drawEtfSel(); return; } const rw = e.target.closest('[data-rows]'); if(rw){ etfMap.n = Math.min(6, Math.max(2, Math.round(+rw.dataset.rows)||4)); saveEtfMap(); drawEtfSel(); return; } if(e.target.closest('[data-eadd]')){ etfAddOpen = !etfAddOpen; drawEtfAdd(true); drawEtfSel(); return; } if(e.target.closest('[data-eedit]')){ etfEditOpen = !etfEditOpen; etfAddOpen = etfEditOpen; drawEtfAdd(); drawEtfSel(); return; } const d = e.target.closest('[data-edel]'); if(d){ e.preventDefault(); e.stopPropagation(); etfRemoveAny(d.dataset.edel); return; } if(etfEditOpen) return; const b = e.target.closest('[data-etf]'); if(!b || b.dataset.etf===etfUi.sel) return; etfUi.sel = b.dataset.etf; etfMenuOpen = false; saveEtfUi(); etfHeatKey = ''; renderEtf(); });   // v104: the tile map always stays open; the picked tile is marked and the holdings are below it
+$('etfCard').addEventListener('click', e=>{ if(e.target.closest('[data-ovopen]')){ setTab('ov'); return; } if(ovUi.open){ ovClick(e); return; } if(e.target.closest('[data-ereset]')){resetEtfMap();return;} const mt = e.target.closest('[data-mapt]'); if(mt){ const ok = {bub:1, heat:1, list:1}; etfMap.t = ok[mt.dataset.mapt] ? mt.dataset.mapt : 'bub'; saveEtfMap(); drawEtfSel(); return; } const rw = e.target.closest('[data-rows]'); if(rw){ etfMap.n = Math.min(6, Math.max(2, Math.round(+rw.dataset.rows)||4)); saveEtfMap(); drawEtfSel(); return; } if(e.target.closest('[data-eadd]')){ etfAddOpen = !etfAddOpen; drawEtfAdd(true); drawEtfSel(); return; } if(e.target.closest('[data-eedit]')){ etfEditOpen = !etfEditOpen; etfAddOpen = etfEditOpen; drawEtfAdd(); drawEtfSel(); return; } const d = e.target.closest('[data-edel]'); if(d){ e.preventDefault(); e.stopPropagation(); etfRemoveAny(d.dataset.edel); return; } if(etfEditOpen) return; const b = e.target.closest('[data-etf]'); if(!b || b.dataset.etf===etfUi.sel) return; etfUi.sel = b.dataset.etf; etfMenuOpen = false; saveEtfUi(); etfHeatKey = ''; renderEtf(); });   // v104: the tile map always stays open; the picked tile is marked and the holdings are below it
 $('etfHd').addEventListener('click', e=>{ if(e.target.closest('[data-ecissue]')){ const t = etfUi.sel; window.open(`https://github.com/${ISS_REPO}/issues/new?title=${encodeURIComponent('ETF: '+t)}&body=${encodeURIComponent(I18n.p("ui-0548","נוצר מהאפליקציה – לחצו Submit new issue. הקרן תתווסף לעדכון היומי מקובץ המנפיק."))}`, '_blank', 'noopener'); toast(I18n.p("ui-0549","נפתח GitHub – לחצו Submit new issue")); return; } if(e.target.closest('[data-ecdel]')){ etfRemoveCust(etfUi.sel); return; } if(e.target.closest('[data-ecm]')){ etfMenuOpen = !etfMenuOpen; drawEtf(); } });
 $('etfView').addEventListener('click', e=>{ const b = e.target.closest('[data-ev]'); if(!b || b.dataset.ev===etfUi.view) return; etfUi.view = b.dataset.ev; saveEtfUi(); etfHeatKey = ''; renderEtf(); });
 $('etfCard').addEventListener('click', e=>{ if(ovUi.open) return; const r = e.target.closest('[data-es]'); if(!r || r.dataset.es.charAt(0)==='~') return; const sym = r.dataset.es, d = etfData[etfUi.sel], row = d && d.rows.find(x=>x[0]===sym);
@@ -13286,7 +13289,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 491;
+const APP_VER = 492;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{
