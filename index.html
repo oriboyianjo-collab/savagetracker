@@ -1379,6 +1379,7 @@ html:not(.dark) .fl-split-x.neg{ color:#b91c1c; }
 .pgrid .pc-s .spark path{stroke-width:1.36;vector-effect:non-scaling-stroke;shape-rendering:geometricPrecision}
 .pgrid .pc-s .spark line{vector-effect:non-scaling-stroke;stroke-width:1;opacity:.55}
 .pgrid:not(.pos-cols)>.pc-m{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.pc-m>.home-share-label{display:block;color:var(--muted);font-size:.66rem;line-height:1.18;white-space:normal}
 @media(max-width:370px){.pcard .pgrid>.pc-d>b:first-child{font-size:.74rem;letter-spacing:-.25px;padding-inline:1px}.pos-cols>.pc-d{font-size:.56rem}.pos-cols>.pc-w{font-size:.59rem}}
 @media(max-width:340px){.pcard .pgrid>.pc-d>b:first-child{font-size:.67rem}.h2row:has(+.heat-sum){flex-wrap:wrap;row-gap:7px}}
 /* v240 preview: aligned percentage, chart and price centres on shared tracks. */
@@ -4539,17 +4540,158 @@ function computeAll(){
 // ====================== live quotes ======================
 // CNBC "mktcapView" like "5.005T" / "674.565B" (TASE in agorot: divided by 100 by the caller)
 function parseCap(v){ const m = String(v||'').replace(/,/g,'').match(/^\s*([\d.]+)\s*([KMBT])?\s*$/i); if(!m) return null; const n = parseFloat(m[1]); if(!isFinite(n) || n<=0) return null; return n*({K:1e3,M:1e6,B:1e9,T:1e12}[String(m[2]||'').toUpperCase()]||1); }
+// Only the shares used for the new home-listing fallback add a label to cap-only surfaces.
+function homeShareLabel(q){
+  if(!q?.homeShareCap || !(q.x?.shs>0)) return '';
+  const en = I18n.language==='en', title = en?'Shares outstanding':'מניות במחזור';
+  return `<span class="home-share-label" dir="${en?'ltr':'rtl'}" title="${title}"><bdi dir="ltr">${esc(detFmtBig(q.x.shs))}</bdi> ${en?'shares':'מניות'}</span>`;
+}
+function posCapHtml(p){
+  const cap = capT(posCap(p),p.cur);
+  return cap ? esc(cap)+homeShareLabel(state.quotes[p.sym]) : '';
+}
 function capT(v, cur){ const t = fmtCap(v, cur); return t==='—' ? '' : t; }   // v61: row market-cap line – empty (hidden) when unknown
 function fmtCap(v, cur){ if(v==null || !isFinite(v) || v<=0) return '—'; const [d,u] = v>=1e12 ? [1e12,'T'] : v>=1e9 ? [1e9,'B'] : v>=1e6 ? [1e6,'M'] : [1e3,'K']; const x = v/d, t = x>=100 ? x.toFixed(0) : x>=10 ? x.toFixed(1) : x.toFixed(2);
   return cur==='ILS' ? '₪'+t+u : cur&&cur!=='USD'?(CUR_SYM[cur]||cur+' ')+t+u:t+u+'$'; }
+const HOME_SHARE_KEY = 'portfolioTracker.homeShareSym.v1';
+const HOME_SHARE_TTL = 7*86400e3, HOME_SHARE_VALUE_TTL = 6*3600e3, HOME_SHARE_RETRY = 5*60e3, HOME_SHARE_LIMIT = 400;
+const homeShareSym = /^[A-Z0-9][A-Z0-9.-]*-(CA|V)$/;
+const homeShares = Object.assign(Object.create(null), (()=>{
+  try{ return JSON.parse(localStorage.getItem(HOME_SHARE_KEY)) || {}; }catch(e){ return {}; }
+})());
+const homeSharePending = new Map(), homeShareRetry = new Map();
+function cnbcRestQuoteUrl(symbols){
+  return 'https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols='+encodeURIComponent(symbols.join('|'))+'&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json&events=1';
+}
+function homeShareSave(){
+  const now = Date.now();
+  const keys = Object.keys(homeShares).filter(s=>now-homeShares[s]?.ts<HOME_SHARE_TTL).sort((a,b)=>homeShares[b].ts-homeShares[a].ts).slice(0,HOME_SHARE_LIMIT);
+  const keep = new Set(keys);
+  for(const s of Object.keys(homeShares)) if(!keep.has(s)) delete homeShares[s];
+  try{ localStorage.setItem(HOME_SHARE_KEY, JSON.stringify(homeShares)); }catch(e){}
+}
+async function homeShareQuoteBatch(symbols){
+  if(!symbols.length) return new Map();
+  const quotes = new Map();
+  for(let i=0;i<symbols.length;i+=40){
+    const j = await fetchJSON(cnbcRestQuoteUrl(symbols.slice(i,i+40)), 3500);
+    const rows = j?.FormattedQuoteResult?.FormattedQuote;
+    if(!rows || typeof rows!=='object') throw new Error('Invalid CNBC quote response');
+    for(const q of Array.isArray(rows) ? rows : [rows]){
+      const sym = String(q?.symbol||'').toUpperCase();
+      // Do not map aliases or the requested ticker to an echoed NYSE quote.
+      if(String(q?.code)==='0' && homeShareSym.test(sym)) quotes.set(sym,q);
+    }
+  }
+  return quotes;
+}
+function homeShareQty(quotes, sym, issuer){
+  const q = quotes.get(sym);
+  // restQuote IDs must match exactly, including type; symbol and positive shares are also required.
+  return q && q.issuer_id===issuer ? parseCap(q.sharesout) : null;
+}
+async function homeShareFind(jobs, settle){
+  const needsName = [];
+  const primary = await homeShareQuoteBatch([...new Set(jobs.map(j=>j.cached || j.sym+'-CA'))]);
+  for(const j of jobs){
+    const sym = j.cached || j.sym+'-CA', shares = homeShareQty(primary,sym,j.issuer);
+    if(shares>0) settle(j,{sym,shares}); else needsName.push(j);
+  }
+  let cursor = 0;
+  async function lookup(){
+    while(cursor<needsName.length){
+      const j = needsName[cursor++];
+      if(!j.name) continue; // missing inputs are not a definitive miss
+      try{
+        const rows = await fetchJSON('https://symlookup.cnbc.com/symservice/symlookup.do?prefix='+encodeURIComponent(j.name)+'&partnerid=20064&pgok=1&pgsize=30', 3500);
+        if(!Array.isArray(rows)) continue;
+        // The two endpoint schemas may represent a numeric ID as a string; compare exact decimal text here.
+        j.matches = [...new Set(rows.filter(q=>q?.issueType==='STOCK' && String(q.issuerId)===String(j.issuer))
+          .map(q=>String(q.symbolName||'').toUpperCase()).filter(s=>homeShareSym.test(s)))].sort((a,b)=>Number(b.endsWith('-CA'))-Number(a.endsWith('-CA')));
+        if(!j.matches.length && !j.cached) settle(j,{sym:null});
+      }catch(e){ /* no negative cache on network or provider errors */ }
+    }
+  }
+  await Promise.all(Array.from({length:Math.min(4,needsName.length)},lookup));
+  const next = [...new Set(needsName.flatMap(j=>(j.matches||[]).filter(sym=>!(homeShareQty(primary,sym,j.issuer)>0))))];
+  const secondary = await homeShareQuoteBatch(next);
+  for(const j of needsName){
+    if(!j.matches?.length) continue;
+    for(const sym of j.matches){
+      const shares = homeShareQty(primary,sym,j.issuer) || homeShareQty(secondary,sym,j.issuer);
+      if(shares>0){ settle(j,{sym,shares}); break; }
+    }
+    // A plausible home listing with no verified share count can recover later.
+  }
+}
+function homeShareApply(o, last, shares){
+  if(!(o.price>0) || o.mcap!=null || o.x.shs!=null || !(shares>0) || !Number.isFinite(last*shares)) return false;
+  o.mcap = last*shares;
+  o.x.shs = shares;
+  o.homeShareCap = true;
+  return true;
+}
+function homeShareEnrich(items, repaint){
+  const now = Date.now(), jobs = new Map(), ready = [];
+  const notify = (sym,o)=>{
+    if(ready.push([sym,o])===1) queueMicrotask(()=>{ try{ repaint(ready.splice(0)); }catch(e){} });
+  };
+  let saveQueued = false;
+  const settle = (j, found)=>{
+    const {key,resolve} = jobs.get(j), ts = Date.now();
+    jobs.delete(j);
+    homeSharePending.delete(key);
+    if(found){
+      homeShares[j.sym] = {...found,issuer:j.issuer,ts};
+      if(!saveQueued){ saveQueued = true; queueMicrotask(()=>{ saveQueued = false; homeShareSave(); }); }
+    } else homeShareRetry.set(key,ts+HOME_SHARE_RETRY);
+    resolve(found);
+  };
+  for(const j of items){
+    const {sym,issuer,o,last} = j, e = homeShares[sym], key = JSON.stringify([sym,issuer]);
+    if(e?.issuer===issuer && e.ts<=now && now-e.ts<HOME_SHARE_TTL){
+      if(e.sym===null) continue;
+      if(homeShareSym.test(e.sym||'')){
+        if(now-e.ts<HOME_SHARE_VALUE_TTL && Number.isFinite(e.shares) && homeShareApply(o,last,e.shares)) continue;
+        j.cached = e.sym;
+      }
+    }
+    if(homeShareRetry.get(key)>now) continue;
+    let p = homeSharePending.get(key);
+    if(!p){
+      p = new Promise(resolve=>jobs.set(j,{key,resolve}));
+      homeSharePending.set(key,p);
+    }
+    // Never put optional lookups in the path that returns price, FX or prior-close data.
+    void p.then(e=>{ if(e && homeShareApply(o,last,e.shares)) notify(sym,o); }).catch(()=>{});
+  }
+  if(jobs.size){
+    for(const [key,until] of homeShareRetry) if(until<=now) homeShareRetry.delete(key);
+    const all = [...jobs.keys()];
+    void homeShareFind(all,settle).catch(()=>{}).then(()=>{ for(const j of jobs.keys()) settle(j); });
+  }
+}
+function homeShareRepaint(changes){
+  const held = changes.some(([sym,o])=>state.quotes[sym]===o);
+  const market = new Set(changes.filter(([sym,o])=>mq[sym]===o).map(([sym])=>sym));
+  if(held){ save(); if(!document.hidden) livePatch(); }
+  if(market.size){
+    mqSaveSoon();
+    if(!document.hidden){
+      yPatchWatch(market);
+      yPatchMarket(market);
+      const detail = detItem();
+      if(detail && market.has(String(detail.q).toUpperCase())) drawDet();
+    }
+  }
+}
 async function cnbcQuotes(symbols, opts){   // v339: opts.raw = caller only needs non-price fields (no off-hours daily-bar pair)
-  const out = {};
+  const out = {}, shareCandidates = new Map();
   for(let i=0;i<symbols.length;i+=40){
     const chunk = symbols.slice(i,i+40);
     const byVendor = new Map();
     for(const sym of chunk){ const k=cnbcSymbol(sym).toUpperCase(); if(!byVendor.has(k))byVendor.set(k,[]); byVendor.get(k).push(sym.toUpperCase()); }
-    const url = 'https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols='+encodeURIComponent([...byVendor.keys()].join('|'))+'&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json&events=1';
-    const j = await fetchJSON(url);
+    const j = await fetchJSON(cnbcRestQuoteUrl([...byVendor.keys()]));
     let arr = j && j.FormattedQuoteResult && j.FormattedQuoteResult.FormattedQuote; if(arr && !Array.isArray(arr)) arr=[arr];
     (arr||[]).forEach(q=>{
       if(!q || String(q.code)!=='0') return;
@@ -4593,6 +4735,14 @@ async function cnbcQuotes(symbols, opts){   // v339: opts.raw = caller only need
                 else { o.prev = null; o.plkCand = cand; o.plkPend = true; o.dayStale = true; if(ref!=null && cand!=null) plkGuardOhl(sy, o, cand, ref); } } }
             if(o.price!=null) lastGood[sy] = {price:o.price, prev:o.prev, ts:o.ts, x:{open:o.x&&o.x.open, high:o.x&&o.x.high, low:o.x&&o.x.low}};   // v342
           } } }
+      const sym = String(orig).toUpperCase(), o = out[sym], issuer = q.issuer_id;
+      if(!opts?.raw && byVendor.has(sym) && marketOf(orig)==='us' && o.cur==='USD' && (!q.currencyCode || q.currencyCode==='USD') &&
+         /^[A-Z][A-Z0-9.-]*$/.test(sym) && String(q.type).toUpperCase()==='STOCK' &&
+         !/fund|etf|etn|preferred|depositary|warrant|right|unit|\b(?:adr|ads)\b/i.test(q.subType||'') &&
+         o.mcap==null && X.shs==null && last>0 && o.price>0 && ['string','number'].includes(typeof issuer) && /^[1-9]\d*$/.test(String(issuer)) &&
+         !isIndexOrFund(sym,assetOf(sym).type)){
+        shareCandidates.set(sym,{sym,issuer,o,last,name:String(q.name||'').trim()});
+      }
       if(israelIndexMeta(orig)){ const z=israelIndexQuote(q); Object.assign(out[String(orig).toUpperCase()],{indexPct:z.pct,prev:z.prev}); }
       { const o = out[String(orig).toUpperCase()], sy = String(orig).toUpperCase();   // v235: VIX keeps streaming live outside the regular session
         if(k===1 && o.idx && o.pdc>0 && o.date && isVixSym(sy)) iclTrack(sy, o.date, o.pdc); }
@@ -4601,6 +4751,7 @@ async function cnbcQuotes(symbols, opts){   // v339: opts.raw = caller only need
         for(const alias of keys.slice(1))out[alias]={...o,x:{...o.x},hsym:alias}; }   // v167: halted -> ask the Cboe book status (existing worker) whether it is a halt or a suspension
     });
   }
+  homeShareEnrich([...shareCandidates.values()].filter(j=>out[j.sym]===j.o),homeShareRepaint);
   const fillBars = async ()=>{
   { const pend = Object.entries(out).filter(([s,o])=>o.plkPend && !(plkFail[s] > Date.now()));   // v340: no locked prior close yet -> last completed daily bar before the quote's session date, then locked for the session
     for(let i=0;i<pend.length;i+=6) await Promise.all(pend.slice(i,i+6).map(async ([s,o])=>{ let ok = false; try{ const bars = await cnbcBars(cnbcSymbol(s), addDays(today(),-12)); const pb = bars.filter(b=>b[0] < o.date).pop(); if(pb && pb[4]>0){ o.prev = pb[4]; delete o.dayStale; plkSet(s, o.date, pb[4]); pclSet(s, o.date, pb[4]); plkGuardOhl(s, o, o.plkCand, pb[4]); ok = true; } }catch(e){} if(!ok) plkFail[s] = Date.now()+60000; delete o.plkPend; delete o.plkCand; })); }
@@ -5826,7 +5977,7 @@ function renderPortfolio(S){
       const f = k=>`<b data-f="${k}" class="${F[k][1]}">${F[k][0]}</b>`;
       return `<div class="pcard full-inline${ui.expanded.has(p.sym)?' open':''}" data-sym="${esc(p.sym)}"><button class="full-inline-head" data-ctoggle aria-expanded="${ui.expanded.has(p.sym)}">
         <div class="pgrid">${logoHtml(p.sym)}<div class="pc-n" style="min-width:0"><div class="psym"><span class="ltr">${esc(p.sym)}</span>${tags.join('')}</div><div class="pname" title="${esc(p.asset.name||'')}">${esc(p.asset.name||'')}</div></div>
-          <div class="pcol pc-s" data-spark="${esc(p.sym)}">${sparkCell(p)}</div><div class="pcol pc-w"><span data-f="hw" class="${F.hw[1]}">${F.hw[0]}</span></div><div class="pcol pc-v"><span data-f="mvr" class="${F.mvr[1]}">${F.mvr[0]}</span></div><div class="pcol pc-m num" data-mcap>${capT(posCap(p), cur)}</div>
+          <div class="pcol pc-s" data-spark="${esc(p.sym)}">${sparkCell(p)}</div><div class="pcol pc-w"><span data-f="hw" class="${F.hw[1]}">${F.hw[0]}</span></div><div class="pcol pc-v"><span data-f="mvr" class="${F.mvr[1]}">${F.mvr[0]}</span></div><div class="pcol pc-m num" data-mcap>${posCapHtml(p)}</div>
           <div class="pcol pc-p"><span data-f="hp" class="${F.hp[1]}">${F.hp[0]}</span></div><div class="pcol pc-d${showU?' two':''}">${f('hd')}${showU?f('hu'):''}<span data-f="he" class="${F.he[1]}">${F.he[0]}</span></div></div>
         <div class="pmeta">
           ${TYPE_LABELS[p.asset.type] ? `<span class="tag">${esc(TYPE_LABELS[p.asset.type])}</span>` : ''}
@@ -5930,7 +6081,7 @@ function patchPortfolio(S){
   S.positions.forEach((p,i)=>{
     const c = bySym.get(p.sym), F = cardFields(p);
     patchPositionFields(c,F);
-    { const mc = c.querySelector('[data-mcap]'), t = capT(posCap(p), p.cur); if(mc && mc.textContent!==t) mc.textContent = t; }
+    { const mc = c.querySelector('[data-mcap]'), t = posCapHtml(p); if(mc && mc.innerHTML!==t) mc.innerHTML = t; }
     const old = shownPrice[p.sym];
     const shown = sessionLast(p);   // v373: flash from the displayed last (night/pre/after print when active), not the unchanged regular close
     if(old!=null && shown!=null && Math.abs(shown-old) > 1e-9){ flash(c.querySelector('[data-f="hp"]'), shown-old); flash(c.querySelector('[data-f="price"]'), shown-old); if(!hidden()) flash(c.querySelector('[data-f="mv"]'), (shown-old)*(p.qty<0?-1:1)); }
@@ -8859,8 +9010,14 @@ function companyCapText(it, q){
   const [d,u]=v>=1e12?[1e12,'T']:v>=1e9?[1e9,'B']:v>=1e6?[1e6,'M']:v>=1e3?[1e3,'K']:[1,''];
   return (CUR_SYM[cur] || cur+' ')+(v/d).toFixed(2)+u;
 }
-function companyCapHtml(it, q){ const t=companyCapText(it,q); return `<div id="companyCap" style="position:absolute;inset-inline-start:0;top:100%;font-size:.65rem;line-height:1;white-space:nowrap"${t?'':' hidden'}>${t ? (I18n.language==='en'?'Market cap':'שווי שוק')+': <span class="num" dir="ltr">'+esc(t)+'</span>' : ''}</div>`; }
-function updateCompanyCap(it,q){ const el=$('companyCap'); if(!el)return; const t=companyCapText(it,q); el.hidden=!t; el.innerHTML=t ? (I18n.language==='en'?'Market cap':'שווי שוק')+': <span class="num" dir="ltr">'+esc(t)+'</span>' : ''; }
+function companyCapLine(it,q){
+  const t = companyCapText(it,q);
+  if(!t) return '';
+  const shares = homeShareLabel(q);
+  return (I18n.language==='en'?'Market cap':'שווי שוק')+': <span class="num" dir="ltr">'+esc(t)+'</span>'+(shares?' · '+shares:'');
+}
+function companyCapHtml(it, q){ const line=companyCapLine(it,q); return `<div id="companyCap" style="position:absolute;inset-inline-start:0;top:100%;font-size:.65rem;line-height:1;white-space:nowrap"${line?'':' hidden'}>${line}</div>`; }
+function updateCompanyCap(it,q){ const el=$('companyCap'); if(!el)return; const line=companyCapLine(it,q); el.hidden=!line; el.innerHTML=line; }
 function stockFinanceButtonHtml(sym){return `<div class="btn-row stock-finance-row"><button type="button" class="btn btn-light stock-finance" data-stock-finance="${esc(sym)}"><svg viewBox="0 0 28 28" width="20" height="20" aria-hidden="true"><rect x="2" y="15" width="6" height="11" rx="1" fill="#60a5fa"/><rect x="11" y="8" width="6" height="18" rx="1" fill="#34d399"/><rect x="20" y="2" width="6" height="24" rx="1" fill="#60a5fa"/></svg><span>${I18n.language==='en'?'Stock financials':'פיננסים למניה'}</span></button></div>`;}
 
 // Approved UI only. No Total Return data, methodology or saved preference is implied.
@@ -9031,7 +9188,7 @@ function detRows(it, q, summaryQ=q, holdingQuote){ const X = (q && q.x) || {}, F
   [I18n.p("ui-0651","רווח למניה (EPS)"), pr(X.eps)], [I18n.p("ui-0652","מכפיל רווח (TTM)"), detFmtN(X.pe, 2)], [I18n.p("ui-0653","מכפיל רווח צפוי"), FW.pe],
   [I18n.p("ui-0654","רווח למניה צפוי"), FW.eps], [I18n.p("ui-0655","מכפיל הון (P/B)"), FC.pb], [I18n.p("ui-0656","מכפיל מכירות (P/S)"), detFmtN(X.ps, 3)],
   [I18n.p("ui-0657","הון עצמי למניה"), FC.bv],
-  [I18n.p("ui-0658","מניות במחזור"), detFmtBig(X.shs)], [I18n.p("ui-0659","שווי שוק"), capCell(it, summaryQ, cur, holdingQuote)], ['Free Float', FC.fl],
+  [I18n.p("ui-0658","מניות במחזור"), detFmtBig(X.shs??holdingQuote?.x?.shs)], [I18n.p("ui-0659","שווי שוק"), capCell(it, summaryQ, cur, holdingQuote)], ['Free Float', FC.fl],
   [I18n.p("ui-0660","דיבידנד"), pr(X.div)], [I18n.p("ui-0661","תשואת דיבידנד"), X.dy!=null ? X.dy.toFixed(2)+'%' : DET_DASH], [I18n.p("ui-0662","תאריך אקס-דיבידנד"), detFmtDate(X.exd)],
   [I18n.p("ui-0663","דוח הבא"), detNextEarnings(it,summaryQ)], [I18n.p("ui-0664","בטא"), FC.beta]]; }
 // v161: the 'פרטים' grid is shared by the instrument sheet and the position sheet (תיק) – detItem() is whichever is open
@@ -9706,7 +9863,7 @@ function updatePosSheet(S){
   if(sheetPrice!=null && p.price!=null && Math.abs(p.price-sheetPrice)>1e-9){ const dir = p.price-sheetPrice;
     flash(box.querySelector('[data-k="price"]'), dir); if(!hidden()) flash(box.querySelector('[data-k="mv"]'), dir*(p.qty<0?-1:1)); }
   sheetPrice = p.price;
-  if(posDet) updateCompanyCap(posDet,iq(posDet)||state.quotes[sheetSym]);
+  if(posDet){ const q = iq(posDet); updateCompanyCap(posDet,q?.mcap>0?q:state.quotes[sheetSym]); }
   if(posDet && $('isDetG')){ if(detOpen) drawDet(); const now = Date.now(); if(now - posDetAt > 15000){ posDetAt = now; const d = posDet; instQuotes([d]).then(()=>{ if(sheetSym===d.sym && posDet===d) drawDet(); }).catch(()=>{}); } }   // v161: live details
 }
 function marketDate(m){ const am = Object.values(ASIA_MK).find(x=>x[0]===m); return zoned(am ? am[1] : m==='tase' ? 'Asia/Jerusalem' : m==='eu' ? 'Europe/Berlin' : 'America/New_York').date; }
@@ -13129,7 +13286,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 490;
+const APP_VER = 491;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{

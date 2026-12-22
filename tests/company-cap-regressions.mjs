@@ -1,7 +1,7 @@
 import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
 const s=fs.readFileSync('index.html','utf8'), el={};
-const ctx={num:v=>v==null?null:Number(v),isFinite,CUR_SYM:{USD:'$',ILS:'₪',GBP:'£'},israelIndexMeta:s=>s==='TA35',naInfo:it=>it.sym==='KNOWNETF',esc:s=>String(s).replaceAll('<','&lt;'),I18n:{language:'he'},$:()=>el};
-vm.createContext(ctx);vm.runInContext(s.slice(s.indexOf('function companyCapText('),s.indexOf('function instSheetHtml(')),ctx);
+const ctx={detFmtBig:v=>Math.round(v/1e6)+'M',num:v=>v==null?null:Number(v),isFinite,CUR_SYM:{USD:'$',ILS:'₪',GBP:'£'},israelIndexMeta:s=>s==='TA35',naInfo:it=>it.sym==='KNOWNETF',esc:s=>String(s).replaceAll('<','&lt;'),I18n:{language:'he'},$:()=>el};
+vm.createContext(ctx);vm.runInContext(s.slice(s.indexOf('function homeShareLabel('),s.indexOf('function posCapHtml('))+s.slice(s.indexOf('function companyCapText('),s.indexOf('function instSheetHtml(')),ctx);
 const it={sec:true,type:'stock',sym:'AXON',cur:'USD'},q={mcap:24695000000,cur:'USD'};
 assert.equal(ctx.companyCapText(it,q),'$24.70B');
 assert.equal(ctx.companyCapText(it,{mcap:1230000,cur:'ILS'}),'₪1.23M');
@@ -14,6 +14,6 @@ assert.equal(ctx.companyCapText(it,{...q,idx:true}),'');assert.equal(ctx.company
 ctx.updateCompanyCap(it,q);assert.equal(el.hidden,false);assert.match(el.innerHTML,/שווי שוק/);assert.match(el.innerHTML,/dir="ltr">\$24.70B/);
 ctx.I18n.language='en';ctx.updateCompanyCap(it,{...q,mcap:27000000000});assert.match(el.innerHTML,/Market cap.*\$27.00B/);
 ctx.updateCompanyCap(it,{...q,mcap:null});assert.equal(el.hidden,true);assert.equal(el.innerHTML,'');
-assert.match(s,/companyCapHtml\(it,iq\(it\)\)/);assert.match(s,/companyCapHtml\(secInst\(\{sym,type:p.asset.type/);assert.match(s,/updateCompanyCap\(posDet,iq\(posDet\)\|\|state.quotes\[sheetSym\]\)/);
+assert.match(s,/companyCapHtml\(it,iq\(it\)\)/);assert.match(s,/companyCapHtml\(secInst\(\{sym,type:p.asset.type/);assert.match(s,/updateCompanyCap\(posDet,q\?\.mcap>0\?q:state.quotes\[sheetSym\]\)/);
 for(const m of s.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi))if(!/src=|type="(?:module|application\/json|importmap)"/.test(m[1]))new vm.Script(m[2]);
 console.log('PASS company cap: live existing value/currency, HE/EN + LTR numbers, unknown hidden, noncompany exclusion, both shared detail sheets, all inline syntax');
