@@ -4,9 +4,9 @@ const KEY='portfolioTracker.datedFx.v1',DAY=864e5;
 const validDate=d=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(d||''))return false;const t=Date.parse(d+'T12:00:00Z');return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===d};
 const shift=(d,n)=>new Date(Date.parse(d+'T12:00:00Z')+n*DAY).toISOString().slice(0,10);
 class DatedFx{
- constructor({storage,fetchJSON,now=()=>new Date().toISOString().slice(0,10)}={}){this.storage=storage;this.fetchJSON=fetchJSON;this.now=now;this.inflight=new Map();this.version=0;try{this.cache=JSON.parse(storage?.getItem(KEY))||{}}catch(_){this.cache={}}this.rebuild();}
+ constructor({storage,fetchJSON,cacheKey=KEY,now=()=>new Date().toISOString().slice(0,10)}={}){this.storage=storage;this.cacheKey=cacheKey;this.fetchJSON=fetchJSON;this.now=now;this.inflight=new Map();this.version=0;try{this.cache=JSON.parse(storage?.getItem(this.cacheKey))||{}}catch(_){this.cache={}}this.rebuild();}
  rebuild(){const series={},coverage={};for(const [cur,c]of Object.entries(this.cache)){if(!c.rows?.length)continue;series[cur]=c.rows;coverage[cur]={from:c.from,to:c.to}}this.book=new root.PortfolioCurrency.FxBook(series,coverage);this.version++;}
- save(){try{this.storage?.setItem(KEY,JSON.stringify(this.cache))}catch(_){/* no quota-based data deletion */}}
+ save(){try{this.storage?.setItem(this.cacheKey,JSON.stringify(this.cache))}catch(_){/* no quota-based data deletion */}}
  rate(...args){return this.book.rate(...args)}
  async ensure(currencies,from,to=this.now()){
   if(!validDate(from)||!validDate(to)||from>to)return;

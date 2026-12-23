@@ -63,7 +63,8 @@ try{
     for(const [sym] of fixtures)hist[sym]={nativeVersion:1,bars:[['2026-12-21',100]]};
     state.fx={rate:3.6,prev:3.2,updated:Date.now()}; fxx={EUR:1.2};
     datedFx.cache={ILS:{from:d,to:'2026-12-22',rows:[{date:d,rate:3.2},{date:'2026-12-21',rate:3.2},{date:'2026-12-22',rate:3.6}]},EUR:{from:d,to:'2026-12-22',rows:[{date:d,rate:1/1.1},{date:'2026-12-21',rate:1/1.1},{date:'2026-12-22',rate:1/1.2}]}};
-    datedFx.rebuild(); FXH.on=false; drawPosChart=()=>{}; ui.expanded.add('NVDA'); renderAll();
+    datedFx.rebuild(); displayFx.cache={INR:{from:d,to:'2026-12-22',rows:[{date:'2026-12-22',rate:85}]},PLN:{from:d,to:'2026-12-22',rows:[{date:'2026-12-22',rate:4}]}};
+    displayFx.rebuild(); FXH.on=false; drawPosChart=()=>{}; ui.expanded.add('NVDA'); renderAll();
   })()`);
   const read=()=>evalApp(`(()=>{
     const t=(el,sel)=>el.querySelector(sel)?.textContent.trim();
@@ -74,7 +75,8 @@ try{
     const details=Object.fromEntries(computeAll().positions.map(p=>{const x=document.createElement('div');x.innerHTML=posKvHtml(p);return [p.sym,Object.fromEntries(['price','day','mv','unreal','avg'].map(k=>[k,t(x,'[data-k='+k+']')]))];}));
     return {base:dispCur(),lang:I18n.language,header:[t(document,'#hDay'),t(document,'#hDayPct')],rows:Object.fromEntries(rows),order:rows.map(([sym])=>sym),card:t(card,'[data-f=price]'),details};
   })()`);
-  const toggle=()=>evalApp("document.querySelector('#btnCur').click(); 1");
+  const select=code=>evalApp(`(()=>{const b=$('btnCur');if($('curChoices').hidden)b.click();$('curChoices').querySelector('[data-currency="${code}"]').click();return dispCur();})()`);
+  const toggle=async()=>select(await evalApp("dispCur()==='USD'?'ILS':'USD'"));
   const shot=async name=>{if(process.env.POS_TEST_SHOT_DIR){const {data}=await send('Page.captureScreenshot',{format:'png'});await writeFile(join(process.env.POS_TEST_SHOT_DIR,`${name}-${lang}-${width}.png`),Buffer.from(data,'base64'));}};
   const usd=await read();await shot('positions-usd');await toggle();const ils=await read();await shot('positions-ils');
   assert.equal(usd.base,'USD');assert.equal(ils.base,'ILS');assert.equal(usd.lang,lang);
@@ -92,6 +94,27 @@ try{
   assert.deepEqual(usd.order,['TEVA.TA','NVDA','SAP-DE','TSLA']);assert.deepEqual(ils.order,usd.order);
   assert.equal(usd.card,'$110.00');assert.equal(ils.card,usd.card);
   assert.deepEqual(usd.header,['+$69','+7.21%']);assert.deepEqual(ils.header,['+₪629','+20.62%']);
+  const ledger=await evalApp('JSON.stringify(state.txs)');
+  const options=await evalApp(`(()=>{$('btnCur').click();const b=$('btnCur').getBoundingClientRect(),m=$('curChoices').getBoundingClientRect(),bug=$('bugReportOpen').getBoundingClientRect(),pill=document.querySelector('.hctl').getBoundingClientRect();return {codes:[...$('curChoices').querySelectorAll('button')].map(e=>e.dataset.currency),selected:$('curChoices').querySelector('[aria-pressed=true]').dataset.currency,anchored:m.top>=b.bottom&&Math.abs(m.left-b.left)<1&&m.width<65,outside:bug.left>pill.right};})()`);
+  assert.deepEqual(options,{codes:['USD','ILS','EUR','INR','PLN'],selected:'ILS',anchored:true,outside:true});
+  await evalApp("document.querySelector('.brand').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));1");
+  assert.equal(await evalApp("$('curChoices').hidden&&dispCur()==='ILS'"),true);
+  const formats={EUR:['€',1/1.2/3.6],INR:['₹',85/3.6],PLN:['zł',4/3.6]};
+  const amount=(str,sym,r)=>{const n=+str.replace(/[^0-9.]/g,'')*r;return (str.startsWith('-')?'-':str.startsWith('+')?'+':'')+sym+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});};
+  for(const [code,[sym,rate]] of Object.entries(formats)){
+    assert.equal(await select(code),code);
+    assert.equal(await evalApp("$('curChoices').hidden&&$('btnCur').textContent===DISPLAY_SYMBOLS[dispCur()]&&localStorage.getItem(CUR_KEY)===dispCur()"),true);
+    const data=await read();assert.equal(data.header[1],ils.header[1]);assert.deepEqual(data.order,ils.order);
+    for(const [ticker,[price,day,,v,,a,,g,,mean]] of Object.entries(expected)){
+      const row=data.rows[ticker];assert.deepEqual(row,{price,day,dayPrice:price,value:amount(v,sym,rate),dayAmt:amount(a,sym,rate),gain:amount(g,sym,rate),average:amount(mean,sym,rate)},ticker+' '+code);
+      assert.equal(data.details[ticker].price,price);assert.equal(data.details[ticker].day,row.dayAmt+' ('+day+')');
+    }
+    console.log('PASS '+code+' display amounts and unchanged native prices/Day %.');
+  }
+  await evalApp("delete displayFx.cache.PLN;displayFx.rebuild();renderAll();1");
+  const missingDisplay=await read();assert.equal(missingDisplay.rows.NVDA.value,'');assert.equal(missingDisplay.rows.NVDA.price,'$110.00');assert.equal(missingDisplay.rows.NVDA.day,'+10.00%');
+  assert.equal(await evalApp('JSON.stringify(state.txs)'),ledger);
+  assert.equal(await select('ILS'),'ILS');
   // Open the real sheet then switch in place, exercising updatePosSheet as well as its renderer.
   await evalApp("openPosition('NVDA'); 1");
   const liveDetails=()=>evalApp("['price','day','mv','avg'].map(k=>document.querySelector('#posKv [data-k='+k+']').textContent.trim())");
@@ -117,6 +140,74 @@ try{
   await evalApp("document.querySelector('button[data-view=full]').click(); 1");
   const full=()=>evalApp(`(()=>{const el=document.querySelector('.full-inline[data-sym=NVDA]');return ['hp','hd','cdp'].map(k=>el.querySelector('[data-f='+k+']').textContent.trim());})()`);
   assert.deepEqual(await full(),['$113.00','+10.00%','+10.00%']);await toggle();assert.deepEqual(await full(),['$113.00','+10.00%','+10.00%']);
+  // Golden accounting history for the real Performance renderer, including a prior-year close,
+  // deposits at known ILS/USD values, and today's live close. No market history is fetched.
+  await evalApp(`(()=>{
+    fixtureTime=Date.parse('2026-12-22T15:00:00Z'); delete state.quotes.NVDA.pre;
+    fxx={EUR:1.2};
+    const d='2026-12-18', end=today();
+    datedFx.cache.EUR={from:d,to:end,rows:[{date:d,rate:1/1.1},{date:'2026-12-21',rate:1/1.1},{date:end,rate:1/1.2}]};datedFx.rebuild();
+    displayFx.cache.PLN={from:d,to:end,rows:[{date:end,rate:4}]};displayFx.rebuild();
+    const history=[
+      {date:'2025-12-31',c:720,u:200,fx:3.6,netDep:540,netDepU:150},
+      {date:'2026-01-01',c:740,u:205,fx:3.6,netDep:540,netDepU:150},
+      {date:'2026-12-18',c:1380,u:395,fx:3.2,netDep:900,netDepU:250},
+      {date:'2026-12-21',c:1500,u:420,fx:3.2,netDep:900,netDepU:250},
+      {date:end,c:1550,u:430,fx:3.6,netDep:900,netDepU:250}
+    ];
+    window.perfFixture=history;
+    buildPerformance=async()=>{
+      const all=perfFixture;
+      returnPerf={all,pts:all,ytd:ytdBase(all),noHist:[],noFx:false,usesFx:true,sources:[]};
+      returnPerfSignature=returnInputSignature();return returnPerf;
+    };
+    state.settings.bmV66=true;state.settings.benchmarks=[];state.settings.bmOff=[];
+    ui.tab='perf';ui.perfRange='YTD';returnMethod='TWR';
+    document.querySelectorAll('.tab').forEach(el=>el.classList.toggle('on',el.id==='tab-perf'));
+  })()`);
+  const readPerf=()=>evalApp(`(()=>{
+    const t=id=>$(id).textContent.trim(), content=()=>[...document.querySelectorAll('#perfYtd .ib-src div:last-child span.num')].map(e=>e.textContent.trim());
+    return {bubble:content(),gain:t('ytdAmt'),pct:t('ytdPct'),range:t('perfPortAmt'),change:t('perfChg'),
+      deposits:document.querySelector('#perfCmp > div:nth-child(2) .d .num').textContent.trim(),
+      allocation:document.querySelector('#alloc svg text').textContent.trim(),
+      pl:document.querySelector('#plKv > div:first-child b').textContent.trim(),
+      series:perfLive.series.data(),axis:perfLive.series.priceFormatter().format(12.345),
+      ledger:JSON.stringify(state.txs)};
+  })()`);
+  const perfSelect=async code=>{await select(code);await evalApp('renderPerf()');return readPerf();};
+  const plain=(n,symbol,signed=false,digits=0)=>(n<0?'-':n>0&&signed?'+':'')+symbol+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:digits,maximumFractionDigits:digits});
+  const baseIls=await perfSelect('ILS'); const baseUsd=await perfSelect('USD');
+  assert.deepEqual(baseIls.bubble,['₪720','+₪360']);assert.deepEqual(baseUsd.bubble,['$200','+$100']);
+  assert.deepEqual([baseIls.deposits,baseUsd.deposits],['+₪360','+$100']);
+  let stats=await evalApp(`(()=>{const S=computeAll(),E=currencyEconomic('ILS'),r=ytdCalc(perfYtd,E.equity,false);return {gain:r.gain,change:E.equity-720,profit:E.profit,allocation:S.positions.filter(p=>p.qty>0&&p.mvILS>0).reduce((a,p)=>a+p.mvILS,0)+Math.max(0,S.L.cash.ILS||0)+Math.max(0,S.L.cash.USD||0)*3.6};})()`);
+  for(const [code,[sym,rate]] of Object.entries(formats)){
+    const got=await perfSelect(code);
+    assert.deepEqual(got.bubble,[plain(720*rate,sym),plain(360*rate,sym,true)],code+' YTD info');
+    assert.deepEqual([got.gain,got.range,got.change,got.deposits,got.pl,got.allocation],
+      [plain(stats.gain*rate,sym,true),plain(stats.gain*rate,sym,true),plain(stats.change*rate,sym,true),plain(360*rate,sym,true),plain(stats.profit*rate,sym,true),plain(stats.allocation*rate,sym)]);
+    assert.deepEqual([got.pct,got.axis,got.series,got.ledger],[baseIls.pct,'12.3%',baseIls.series,ledger]);
+    console.log('PASS '+code+' YTD bubble, YTD/range gains, deposits, value change, P/L and allocation: '+got.bubble.join(' / '));
+    if(code==='EUR'){
+      const bubble=await evalApp(`(()=>{$('perfYtd').querySelector('button.ib').click();return [...document.querySelectorAll('.ib-bg .ib-b div:last-child span.num')].map(e=>e.textContent.trim());})()`);
+      assert.deepEqual(bubble,got.bubble);
+      await sleep(160);await shot('performance-ytd-eur');await evalApp('closeIb();1');
+    }
+  }
+  await evalApp("state.quotes.NVDA.price+=10;updatePerfLive(computeAll());1");
+  const live=await readPerf();assert.notEqual(live.gain,plain(stats.gain*formats.PLN[1],'zł',true));
+  assert.deepEqual(live.bubble,['zł800','+zł400']);assert.equal(live.series.at(-1).value.toFixed(2),(+live.pct.replace('%','')).toFixed(2));
+  await evalApp("delete displayFx.cache.PLN;displayFx.rebuild();renderPerf()");
+  const unavailable=await readPerf();assert.deepEqual(unavailable.bubble,['—','—']);
+  assert.deepEqual([unavailable.gain,unavailable.range,unavailable.change,unavailable.deposits,unavailable.pl,unavailable.allocation],Array(6).fill('—'));
+  assert.deepEqual([unavailable.pct,unavailable.series],[live.pct,live.series]);
+  await evalApp("state.settings.hideAmounts=true;renderPerf()");
+  const masked=await perfSelect('EUR');assert.deepEqual(masked.bubble,['€••••','€••••']);assert.equal(masked.axis,'12.3%');
+  assert.equal(masked.ledger,ledger);
+  await evalApp("state.settings.hideAmounts=false;perfFixture[0].netDep=null;renderPerf()");
+  const missingHistory=await readPerf();assert.equal(missingHistory.deposits,'—');assert.deepEqual(missingHistory.bubble,['€167','—']);
+  await evalApp('perfFixture=perfFixture.slice(1);renderPerf()');
+  const firstYear=await readPerf();assert.deepEqual(firstYear.bubble,['01.01.2026','+€208']);
+  console.log('PASS Performance: real bubble, unchanged USD/ILS YTD amounts, percentage-only chart, live update, missing FX, and privacy masking.');
   assert.deepEqual(errors,[]);
   console.log(`PASS same synthetic holdings, real app renderers, ${lang} ${width}px.`);
   console.table(Object.keys(expected).map(sym=>({symbol:sym,priceUSD:usd.rows[sym].price,priceILS:ils.rows[sym].price,dayUSD:usd.rows[sym].day,dayILS:ils.rows[sym].day,valueUSD:usd.rows[sym].value,valueILS:ils.rows[sym].value,amountUSD:usd.rows[sym].dayAmt,amountILS:ils.rows[sym].dayAmt,avgUSD:usd.rows[sym].average,avgILS:ils.rows[sym].average,gainUSD:usd.rows[sym].gain,gainILS:ils.rows[sym].gain})));

@@ -17,9 +17,11 @@ const txs=[{type:'deposit',amount:100},{type:'buy',symbol:'SYNTH',qty:2,price:10
 const quotes={SYNTH:{price:15,currency:'USD'}};
 const els=new Map();
 let cur='ILS', fxPending=false, fx=rate;
+const presentationRates={EUR:0.9,INR:85,PLN:4};
 const state={txs,quotes:{},fx:{}};
 const ctx=createContext({
  state, today:()=>date, dispCur:()=>cur, fxNow:()=>fx, fxx:{},
+ renderHeaderButtons(){},displayFx:{rate:(_from,to)=>({value:presentationRates[to]??null})},
  datedFx:{rate:(from,to)=>({value:from==='EUR'?({USD:1.2,ILS:4.8}[to]??null):null})},
  currencyEconomic:base=>evaluate(state.txs,quotes,ctx.accountingRate,base,date),
  economicDaily:(_sym,qty,base)=>({amount:qty*(base==='USD'?1:rate),previous:qty*14*(base==='USD'?1:rate)}),
@@ -30,7 +32,7 @@ const ctx=createContext({
  chosenRet:()=>null, renderEye(){}, flash(){}, hidden:()=>false, lastEquity:null, lastEquityCurrency:null,
 });
 runInContext([
- block('accountingRate','cashExecutionEvidence'),block('applyCurrencyResult','commission'),
+ block('displayBase','hidden'),block('accountingRate','cashExecutionEvidence'),block('applyCurrencyResult','commission'),
  block('hdrVals','missTxt'),block('sessionHeaderValue','cashOpen').split('const CASH_KEY')[0],
  block('sessionLast','displayEconomicPosition'),
 ].join('\n'),ctx);
@@ -83,6 +85,19 @@ for(const [currency,expected] of [['ILS','388.50'],['USD','111.00']]){
  assert.ok(partial.partial.innerHTML.includes(`Partial value <b><bdi>${currency} ${expected}</bdi>`));
  assert.match(partial.partial.innerHTML,/<bdi>1\/2<\/bdi> positions.*Excluded: <bdi>MISSING<\/bdi>/);
 }
+state.txs=txs;
+const selected=[['EUR','EUR 104','EUR 99'],['INR','INR 9860','INR 9350'],['PLN','PLN 464','PLN 440']];
+for(const [currency,extended,regularTotal] of selected){
+ cur=currency;const normal=render([row]);
+ assert.equal(normal.total,regularTotal);
+ assert.equal(render([{...row,pre:'pre',prePrice:18}]).total,extended);
+ assert.equal(normal.daily[1],regular.daily[1]);
+ assert.equal(ctx.displayAmount(null,cur),null);
+ assert.equal(ctx.displayAmount(0,cur),0);
+}
+cur='PLN';delete presentationRates.PLN;
+const missing=render([row]);assert.equal(missing.total,'—');assert.equal(missing.daily[1],regular.daily[1]);
+assert.equal(els.get('hTotal').title,'Display exchange rate unavailable');
 cur='ILS'; fxPending=true;
 assert.equal(render(positions()).partial.hidden,true);
-console.log('PASS header session value: regular, pre/after/night, all daily metrics unchanged, USD with/without ILS FX, mixed rates, partial exclusions and pending FX');
+console.log('PASS header session value: regular, pre/after/night, all daily metrics unchanged, USD with/without ILS FX, mixed rates, partial exclusions, all presentation currencies, pending and missing FX');
