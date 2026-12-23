@@ -4490,7 +4490,7 @@ function computeAll(){
     const netIfSold = unreal - closeFee - taxNow + toCur(refundP);
     const costILS = LT.every(l=>l.taxKnown!==false&&l.ils!=null)?LT.reduce((a,l)=>a+l.q*l.ils,0):null;
     const row = Object.assign({}, P, {hypKnown,asset:a, price, prev:pr.prev, manual:!!pr.manual, est, mv, unreal, unrealPct: basis? unreal/basis*100 : null, taxGross:eP, shieldUse, taxILS, taxNow, refundP, costILS, taxableNow, hyp,
-      day, dayPct: (day!=null && pr.prev)? (pr.price/pr.prev-1)*100*(P.qty<0?-1:1) : null,
+      day, dayPct: (!pr.manual && Number.isFinite(native?.price) && native.prev>0)? (native.price/native.prev-1)*100*(P.qty<0?-1:1) : null,
       closeFee, netIfSold, mvILS:toILS(mv,P.cur), unrealILS:toILS(unreal,P.cur), dayILS: dayILSx, quote:pr.q});
     // v356: provisional daily pair of this row (saved/last price pair + last FX, no history bars needed). applyCurrencyResult uses it only while economicDaily
     // has no dated bar / dated FX yet; never stored, never a lock. Null for manual prices and for rows whose pair is unavailable (dayStale).
@@ -5493,18 +5493,24 @@ function sessionDelta(p, cur){ if(!p || !p.pre || !Number.isFinite(p.prePrice) |
   const r = accountingRate(p.cur,cur,today(),null,'equity').value; return r==null ? 0 : p.qty*(sessionLast(p)-p.price)*r; }
 function sessionDeltaILS(p){ return sessionDelta(p,'ILS'); }
 function displayEconomicPosition(p){
+ const {price,prePrice,...fields}=p;
  const base=dispCur(),E=currencyEconomic(base),econ=E.positions[p.sym],con=E.contributions[p.sym],cv=v=>{const r=accountingRate(p.cur,base,today(),null,'equity').value;return v==null||r==null?null:v*r},d=economicDaily(p.sym,p.qty,base);
  const unreal=con?.unrealized??(Math.abs(p.qty)<1e-9?0:null),closeFee=cv(p.closeFee),tax=taxDisplay(p.taxILS,base,true),refund=taxDisplay(p.refundP,base,true);
- const sd=p.pre&&Number.isFinite(p.prePrice)&&Number.isFinite(p.price)&&p.qty?cv(p.qty*(p.prePrice-p.price)):null,mv0=con?.marketValue??(Math.abs(p.qty)<1e-9?0:null),sess=sd!=null&&mv0!=null&&unreal!=null;
+ const sd=p.pre&&Number.isFinite(prePrice)&&Number.isFinite(price)&&p.qty?cv(p.qty*(prePrice-price)):null,mv0=con?.marketValue??(Math.abs(p.qty)<1e-9?0:null),sess=sd!=null&&mv0!=null&&unreal!=null;
  const mvS=sess?mv0+sd:mv0,unrealS=sess?unreal+sd:unreal,costAbs=sess?Math.abs(mv0-unreal):0,unrealPctS=sess&&costAbs>0?unrealS/costAbs*100:(con?.returnPct??null);
- return {...p,cur:base,price:cv(p.price),prePrice:cv(p.prePrice),mv:mvS,unreal:unrealS,unrealPct:unrealPctS,avg:con?.cost==null||!p.qty?null:con.cost/p.qty,day:d?.amount??null,dayPct:d&&d.previous>0?d.amount/d.previous*100:null,realized:econ?.realized??null,fees:econ?.fees??null,closeFee,netIfSold:unreal==null||closeFee==null||tax==null||refund==null?null:unreal-closeFee-tax+refund};
+ return {...fields,cur:base,mv:mvS,unreal:unrealS,unrealPct:unrealPctS,avg:con?.cost==null||!p.qty?null:con.cost/p.qty,day:d?.amount??null,realized:econ?.realized??null,fees:econ?.fees??null,closeFee,netIfSold:unreal==null||closeFee==null||tax==null||refund==null?null:unreal-closeFee-tax+refund};
+}
+// Display prices in the quote currency, not the position's ledger or display currency.
+function positionMarketPrice(p){
+ if(p.manual){ const q=nativeQuote(p.sym); return q?{price:q.price,cur:q.currency||p.cur}:null; }
+ const q=holdingMarketQuote(p.sym),ref=HISTORICAL_QUOTE_REFERENCE[p.sym];
+ if(ref&&(!q||q.stale))return {...ref,historical:true};
+ if(!q)return null;
+ return p.pre&&Number.isFinite(p.ext?.price)?{price:p.ext.price,cur:q.currency,session:p.pre}:{price:q.price,cur:q.currency};
 }
 function cardFields(p){
- const base=dispCur(),original=p;p=displayEconomicPosition(p);
- const v=holdingMarketQuote(p.sym),ref=HISTORICAL_QUOTE_REFERENCE[p.sym];
- const prev=!original.manual&&(!v||v.stale)&&ref?ref:null;
- const ext=!original.manual&&v&&!prev&&p.pre&&Number.isFinite(p.prePrice);
- const shown=prev?fmtHoldingPrice(prev.price,prev.cur):!original.manual&&!v?'—':fmtHoldingPrice(ext?p.prePrice:p.price,p.cur);
+ const base=dispCur(),original=p,marketPrice=positionMarketPrice(p);p=displayEconomicPosition(p);
+ const shown=fmtHoldingPrice(marketPrice?.price,marketPrice?.cur);
  const nativeEx=posExtChange(original),ex=nativeEx?{...nativeEx,amt:convertCur(nativeEx.amt,original.cur,base)}:null,cur=p.cur,a=ageInfo(p.sym,p),hlq=p.manual?null:haltOf(state.quotes[p.sym]);
   // collapsed row: share price + daily % (plus change-from-cost % while sorting by it); value, amounts and change-from-cost live in the details
   return {
@@ -5521,11 +5527,11 @@ function cardFields(p){
     price:[shown, 'num'+(p.pre?' is-'+p.pre:'')],
     age:[a.t, 'age '+a.c],
     // v109 mock: full-view detail lines. Amounts follow the $/₪ toggle (US holdings converted to ₪ when ₪ is selected); % never changes; the eye masks amounts only
-    cdp:[p.dayPct!=null ? fmtPct(p.dayPct) : '—', 'chg-p num '+cls(p.day)],
+    cdp:[p.dayPct!=null ? fmtPct(p.dayPct) : '—', 'chg-p num '+cls(p.dayPct)],
     cda:[chgAmt(p.day, p, 2), 'chg-a num '+cls(p.day)],
     cup:[chgPct(p.unrealPct), 'chg-p num '+cls(p.unreal)],
     cua:[chgAmt(p.unreal, p, 0), 'chg-a num '+cls(p.unreal)],
-    dayp:[p.dayPct!=null?fmtPct(p.dayPct):'—', 'num '+cls(p.day)],
+    dayp:[p.dayPct!=null?fmtPct(p.dayPct):'—', 'num '+cls(p.dayPct)],
     he:[hlq ? hlq : p.ext ? fmtPct(p.ext.pct) : '', 'xl'+(hlq ? ' hltx '+haltCls(hlq) : p.ext ? ' num '+cls(p.ext.chg)+' is-'+p.ext.kind : '')],   // v65: extended line under the price
     daya:[p.day!=null?fmtSigned(p.day,cur):'', 'num '+cls(p.day)],
     extl:[ex ? I18n.p("ux-0268","שינוי ")+ex.kind : '', ''],
@@ -5663,9 +5669,8 @@ function ptQuoteCell(kind,raw,cur,high){
 }
 function posTableRow(p, keys){
   const q=state.quotes[p.sym]||{}, X=q.x||{}, a=p.asset;
-  const D=displayEconomicPosition(p), market=holdingMarketQuote(p.sym), ref=HISTORICAL_QUOTE_REFERENCE[p.sym];
-  const useRef=!p.manual&&(!market||market.stale)&&ref;
-  const priceCur=useRef?ref.cur:D.cur, price=useRef?ref.price:!p.manual&&!market?null:sessionLast(D);
+  const D=displayEconomicPosition(p), marketPrice=positionMarketPrice(p);
+  const price=marketPrice?.price, priceCur=marketPrice?.cur;
   const qCur=q.cur||a.currency||p.cur;
   const it=secInst({sym:p.sym,type:a.type||'stock',currency:a.currency});
   const detailQuote=keys.includes('mcap')||keys.includes('earn')?iq(it)||q:null;
@@ -9832,11 +9837,12 @@ function txRowHtml(t){ const d = txDesc(t);
 function symTxHtml(sym){ const l = sortedTxs().filter(t=>t.symbol===sym || t.toSymbol===sym).reverse(); TXTAX = taxModel(state.txs); const o = l.length ? l.map(txRowHtml).join('') : I18n.p("ui-0963","<div class=\"muted\" style=\"font-size:.85rem\">אין עסקאות</div>"); TXTAX = null; return o; }
 // detail-sheet numbers: each value cell has data-k so live ticks can patch it in place
 function posKvRows(p){
-  const original=p,base=dispCur();p=displayEconomicPosition(p);const taxv=v=>taxDisplay(v,base,true);
+  const original=p,base=dispCur(),marketPrice=positionMarketPrice(p);p=displayEconomicPosition(p);const taxv=v=>taxDisplay(v,base,true);
   const cur = p.cur, short = p.qty<0, open = Math.abs(p.qty)>1e-9, R = [];
+  const dayPct=fmtPct(p.dayPct), day=p.day==null?dayPct:fmtSigned(p.day,cur)+(p.dayPct==null?'':' ('+dayPct+')');
   { const hl = open && !p.manual ? haltOf(state.quotes[p.sym]) : null; if(hl) R.push(['hlt',I18n.p("ui-0964","סטטוס מסחר"), hl, 'hltv '+haltCls(hl)]); }   // v167
-  if(open) R.push(['mv',I18n.p("ui-0965","שווי"), fmtMoney(p.mv,cur), p.pre?'is-'+p.pre:'', 'hl'], ['unreal',I18n.p("ui-0966","שינוי מעלות (ברוטו)"), `${fmtPct(p.unrealPct)} · ${fmtSigned(p.unreal,cur)}`, cls(p.unreal)+(p.pre?' is-'+p.pre:''), 'hl'], ['weight',I18n.p("ui-0967","% מהתיק"), fmtW(p.weight), ''], ['price',`${I18n.p("ui-0969","מחיר נוכחי")}${p.manual?I18n.p("ui-0968"," (ידני)"):''}${p.pre?' · '+p.pre:''}`, fmtPrice(p.pre ? p.prePrice : p.price,cur), ''],
-    ['day', I18n.p("ui-0970","שינוי יומי"), p.day!=null?fmtSigned(p.day,cur)+' ('+fmtPct(p.dayPct)+')':'—', cls(p.day)],
+  if(open) R.push(['mv',I18n.p("ui-0965","שווי"), fmtMoney(p.mv,cur), p.pre?'is-'+p.pre:'', 'hl'], ['unreal',I18n.p("ui-0966","שינוי מעלות (ברוטו)"), `${fmtPct(p.unrealPct)} · ${fmtSigned(p.unreal,cur)}`, cls(p.unreal)+(p.pre?' is-'+p.pre:''), 'hl'], ['weight',I18n.p("ui-0967","% מהתיק"), fmtW(p.weight), ''], ['price',`${I18n.p("ui-0969","מחיר נוכחי")}${p.manual?I18n.p("ui-0968"," (ידני)"):''}${marketPrice?.session?' · '+marketPrice.session:''}`, marketPrice?.historical?'—':fmtHoldingPrice(marketPrice?.price,marketPrice?.cur), ''],
+    ['day', I18n.p("ui-0970","שינוי יומי"), day, cls(p.day??p.dayPct)],
     ['qty', short?I18n.p("ui-0971","כמות בשורט"):I18n.p("ui-0972","כמות"), fmtQtyP(Math.abs(p.qty)), ''], ['avg', short?I18n.p("ui-0973","מחיר שורט ממוצע"):I18n.p("ui-0974","עלות ממוצעת"), fmtMoney(p.avg,cur), ''],
     ['open',I18n.p("ui-0975","נפתחה"), fmtDate(p.openDate), 'nonum'],
     ['costils',(I18n.language==='en'?'Tax cost basis':'עלות לצורכי מס'), taxPend(p.costILS) ? TXP() : p.qty>0 && p.costILS>0 ? fmtMoney(taxDisplay(p.costILS),base) : '—', ''],
@@ -13289,7 +13295,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 492;
+const APP_VER = 493;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{
