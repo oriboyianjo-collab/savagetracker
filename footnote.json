@@ -3247,7 +3247,17 @@
       "readMinutes": 7,
       "author": "Muse",
       "lang": "en",
-      "featured": false
+      "featured": false,
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/cdns-2026-12-23-en-6208573a3cc18c38117206cce31bc0c68b66c68264240431241a728e7094b6c8-summary.mp3",
+          "durationSeconds": 34.6
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/cdns-2026-12-23-en-6208573a3cc18c38117206cce31bc0c68b66c68264240431241a728e7094b6c8-full.mp3",
+          "durationSeconds": 494.2
+        }
+      }
     },
     {
       "date": "2026-12-23",
@@ -3274,7 +3284,17 @@
       "body": "The ship was caught in the tower arms in Texas on Tuesday at 2:45 p.m. New York time, about 22.5 hours after the booster that launched it was caught in the same arms, six and a half minutes after liftoff on Monday. It was the first time a complete orbital rocket, both halves, came back intact from a single mission. The stock closed Tuesday down **0.94%** at $150.35, against a 0.42% fall in the S&P 500 at the same close, and rose about 1.3% in Wednesday premarket trading toward 4:52 a.m. New York time, while Nasdaq-100 futures fell. That gap is this morning's story: the engineering feat is closed, and its economic account is still entirely open.\n\nWhat Flight 16 proved is precise and limited. The ship completed about 14 orbits, deployed **24** third-generation Starlink satellites, came back through the atmosphere and was caught; a preliminary inspection found **2** heat-shield tiles missing out of roughly 19,000. Musk said both halves are in good shape and will be reflown, but gave no date and no refurbishment cost. In November the ship was caught and the booster was lost in the Gulf of Mexico after running short of fuel for the trip home; the previous booster catch was in March 2025. Each half, in other words, had come back before, and the novelty is the sequence within one mission, not the return itself.\n\n## Recovery is not reuse\n\nStarship's economics do not sit in the catch but in the tenth flight of the same hardware. SpaceX does not publish what a flight costs, and outside estimates show how far there is to go: a June Aerospace Corporation report, in hypothetical scenarios where a booster and ship cost $50 million to $100 million to build and each flight adds marginal costs of 20% to 35% of that sum, puts a fully loaded first flight of 150 tonnes at **$733 to $900** per kilogram, falling to **$67 to $233** per kilogram after nine or ten reuses. Flight 16 sat at the expensive end of that arithmetic: new hardware, and a payload of **48 to 60 tonnes** at two to two and a half tonnes per satellite, against capacity for 60 third-generation satellites in the listing prospectus. On those estimates, cost per tonne on this flight ran above Falcon 9, the partly reusable rocket that has launched most Starlink satellites until now, and only reuse with full loads reverses the picture.\n\nLaunch cadence is part of the account too, not only price per tonne. Starship flew five times in all of 2026, and the target Musk has set is weekly flights in the first half of 2027, roughly ten times the past year's rate. After Flight 16 there are **76** third-generation satellites in orbit, against a critical mass of **about 1,000** the company aimed at for the second quarter of 2027. At 24 satellites per flight, about 39 more flights are needed to get there; at 60 per flight, about 16. The difference between those two numbers is exactly what recovery is meant to buy: not only hardware that is not thrown away, but a larger payload on each launch, because the fuel reserve for the trip home is no longer eaten by uncertainty. On Flight 16 itself, 24 satellites were loaded instead of 26 on the previous flights, after the booster's fuel reserve was increased following the November loss.\n\n## Who pays for the wait\n\nMeanwhile, the segment funding the system is not Space. In the third quarter of 2026 the Space segment took in $1.767 billion, up 6% from a year earlier, and posted an operating loss of $7 million against capital spending of $1.606 billion. The Connectivity segment, Starlink, took in **$5.248 billion**, up 69% year over year, with operating income of **$2.367 billion**, on 13.6 million consumer subscribers at the end of September and average monthly revenue per subscriber of $69, against $83 a year earlier. NASA has funded about **$3.2 billion** of Starship development since selecting it in 2021 to land astronauts on the moon, and the company has put in at least $15 billion of its own money. Total capital spending in the quarter was $19.593 billion, most of it in the artificial-intelligence segment, so the rocket is not the bottleneck on spending but on capacity: every third-generation satellite waiting on the ground is connectivity revenue delayed.\n\nThe other side of the evidence is no weaker. A precondition for reuse economics, complete recovery, has been met, and the heat shield lost only two tiles on preliminary inspection. But no Starship ship has flown twice, no third-generation booster has flown twice, and refurbishment time and cost are undisclosed. The Texas tower is still the only return point, and crews had to move the booster overnight to make room for the returning ship. The launch itself slipped from Sunday over a leak in the ground propellant system, and propellant transfer between two ships in orbit, a condition for a 2028 moon landing, has not been tried. Recovery solved the engineering problem of coming back; it said nothing about the price of the next round.\n\nThe next evidence is dated and narrow. Flights from Florida are expected to begin in February 2027, with a second tower removing the single return point, and the company said in October that the goal is to refly a caught ship in early 2027. In the fourth-quarter report, in early 2027, capital spending will be tested against guidance of **$35 billion to $40 billion** for the quarter and connectivity revenue against $5.248 billion. The numbers that will decide are not another catch, but the days between catch and reflight, refurbishment cost if it is disclosed, and whether payload per flight climbs from 24 satellites toward 60. Until then, the whole rocket is home, and its account is still in the air.",
       "readMinutes": 6,
       "lang": "en",
-      "featured": true
+      "featured": true,
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/spcx-2026-12-23-1200-en-aeab723fd5a1b8ae7c42cd14693459c1768beeaa90f8000dfe15b74492432ef2-summary.mp3",
+          "durationSeconds": 38.75
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/spcx-2026-12-23-1200-en-aeab723fd5a1b8ae7c42cd14693459c1768beeaa90f8000dfe15b74492432ef2-full.mp3",
+          "durationSeconds": 382.05
+        }
+      }
     }
   ]
 }
