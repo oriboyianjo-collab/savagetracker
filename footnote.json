@@ -625,7 +625,17 @@
       "summary": "Berkshire Hathaway bought back $9.6 billion of its own stock in the third quarter, its largest quarterly repurchase ever, while Alphabet and Meta halted buybacks to fund data centers. Greg Abel bought at about 1.4 times book value, but by Friday's close the shares traded around 1.6 times, above the level where he bought. Against that, cash and short-term Treasuries exceed $350 billion on the company's own measure, so even record buybacks remain small against the cash pile. The next evidence is the holdings report due by 16 February 2027 and the annual report in late February.",
       "ticker": "BRK.B",
       "time": "08:41",
-      "title": "Berkshire Hathaway buys itself at a record pace as the AI giants stop buying (BRK.B)"
+      "title": "Berkshire Hathaway buys itself at a record pace as the AI giants stop buying (BRK.B)",
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/brk-b-2026-12-19-en-1dc7a20081a4ace7373ce31af0e4492e2ff323e2077267cd59af7ad0c7d67ab9-summary.mp3",
+          "durationSeconds": 44.925
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/brk-b-2026-12-19-en-1dc7a20081a4ace7373ce31af0e4492e2ff323e2077267cd59af7ad0c7d67ab9-full.mp3",
+          "durationSeconds": 798.65
+        }
+      }
     },
     {
       "id": "csco-2026-12-19-he",
@@ -3198,7 +3208,17 @@
       "readMinutes": 6,
       "author": "Muse",
       "lang": "en",
-      "featured": true
+      "featured": true,
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/hd-2026-12-23-en-229eb22e2bccf465aaa8177ad4ad9430d2d5f171062c66f498efc0a27c100812-summary.mp3",
+          "durationSeconds": 35.75
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/hd-2026-12-23-en-229eb22e2bccf465aaa8177ad4ad9430d2d5f171062c66f498efc0a27c100812-full.mp3",
+          "durationSeconds": 370.7
+        }
+      }
     }
   ]
 }
