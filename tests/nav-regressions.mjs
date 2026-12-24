@@ -44,3 +44,20 @@ assert.deepEqual(restoreWatchMode(null),['list',false,null]);
 assert.match(html,/const mode = etfMap\.t, bub/,'Indices uses its saved display');
 assert.match(html,/data-mapt="list"/,'the gear still offers List');
 console.log('PASS two Watchlist modes, HE/EN labels, legacy Leaders migration and retained Indices List view');
+
+const moreOrderSource=html.slice(html.indexOf('const MORE_PAGES = ['),html.indexOf('function moreIsOpen()'));
+const defaultMore=['frontier','footnote','market','ov','fin','rep','cal'];
+const customMore=['cal','rep','fin','ov','market','footnote','frontier'];
+function readMoreOrder(saved){
+  const localStorage={getItem:key=>{
+    assert.equal(key,'portfolioTracker.moreOrder.v1');
+    return saved;
+  }};
+  return Array.from(vm.runInNewContext(`${moreOrderSource}\nmoreOrderRead();`,{localStorage}));
+}
+assert.deepEqual(readMoreOrder(null),defaultMore);
+assert.deepEqual(readMoreOrder(JSON.stringify({version:1,order:customMore})),customMore);
+assert.deepEqual(readMoreOrder(JSON.stringify({version:1,order:['cal','fin']})),['cal','fin','frontier','footnote','market','ov','rep']);
+assert.deepEqual(readMoreOrder(JSON.stringify({version:1,order:['ov','ov']})),defaultMore);
+assert.match(html,/moreOrderDraft=\[\.\.\.MORE_ORDER_DEFAULT\];navOrderDraw\(\)/,'More reset uses the same default');
+console.log('PASS More menu default, reset, and saved custom order');

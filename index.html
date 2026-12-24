@@ -11955,13 +11955,13 @@ function navOrderOpen(){const cfg=navOrderRead();navOrderDraft=[...cfg.order];na
 navOrderApply(navOrderRead());
 
 const MORE_PAGES = [
-  {key:'fin', icon:'🏦', label:'פיננסים', open:()=>setTab('fin')},
-  {key:'market', icon:'🌐', label:'שווקים', open:()=>setTab('market')},
-  {key:'rep', icon:'📊', label:'דוחות', open:()=>setTab('rep')},
-  {key:'ov', icon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2" stroke="rgba(139,151,168,.6)" stroke-width="2.6" pathLength="100" stroke-dasharray="66.7 100" transform="rotate(-120 12 12)"/><circle cx="12" cy="12" r="5.2" stroke="#34d399" stroke-width="2.6" pathLength="100" stroke-dasharray="66.7 100" transform="rotate(60 12 12)"/></svg>', label:'אוברלאפ', open:()=>setTab('ov')},
-  {key:'cal', icon:'🗓️', label:'יומן כלכלי', open:()=>setTab('cal')},
+  {key:'frontier', icon:'🧭', label:'Frontier', open:e=>{setTab('frontier');if(e.detail===0)$('frontierTitle').focus({preventScroll:true});}},
   {key:'footnote', icon:'✒️', label:'The Footnote', open:e=>{setTab('footnote');if(e.detail===0)$('fnTitle').focus({preventScroll:true});}},
-  {key:'frontier', icon:'🧭', label:'Frontier', open:e=>{setTab('frontier');if(e.detail===0)$('frontierTitle').focus({preventScroll:true});}}
+  {key:'market', icon:'🌐', label:'שווקים', open:()=>setTab('market')},
+  {key:'ov', icon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2" stroke="rgba(139,151,168,.6)" stroke-width="2.6" pathLength="100" stroke-dasharray="66.7 100" transform="rotate(-120 12 12)"/><circle cx="12" cy="12" r="5.2" stroke="#34d399" stroke-width="2.6" pathLength="100" stroke-dasharray="66.7 100" transform="rotate(60 12 12)"/></svg>', label:'אוברלאפ', open:()=>setTab('ov')},
+  {key:'fin', icon:'🏦', label:'פיננסים', open:()=>setTab('fin')},
+  {key:'rep', icon:'📊', label:'דוחות', open:()=>setTab('rep')},
+  {key:'cal', icon:'🗓️', label:'יומן כלכלי', open:()=>setTab('cal')}
 ];
 const MORE_ORDER_KEY='portfolioTracker.moreOrder.v1';
 const MORE_PAGE_BY_KEY=new Map(MORE_PAGES.map(p=>[p.key,p]));
