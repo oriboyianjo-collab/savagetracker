@@ -2883,7 +2883,17 @@
       "readMinutes": 6,
       "author": "Muse",
       "lang": "en",
-      "featured": false
+      "featured": false,
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/nflx-2026-12-23-2300-en-04fdced1b161c99b19ca302ce82563eb38e20a4ac504ec5ac259d031ed349566-summary.mp3",
+          "durationSeconds": 31.764
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/nflx-2026-12-23-2300-en-04fdced1b161c99b19ca302ce82563eb38e20a4ac504ec5ac259d031ed349566-full.mp3",
+          "durationSeconds": 339.413
+        }
+      }
     },
     {
       "id": "avgo-2026-12-24-he",
@@ -2911,7 +2921,17 @@
       "author": "Muse",
       "lang": "en",
       "body": "Broadcom closed Wednesday up **2.75%** at $399.65, against a **0.82%** rise in the S&P 500, on a day when AI chip stocks led the market back up after Tuesday's declines. The same day brought two opposing signals on China: Washington and Beijing extended the Busan trade agreement by six months, to July 10, 2027, according to Treasury Secretary Scott Bessent, while Reuters reported that China is considering broader export restrictions on critical minerals if the AI chip export bill, passed by Congress this week without opposition and awaiting the president's signature, becomes law. That morning Erste Group raised its rating on the stock from Hold to Buy, with no price target, citing growth faster than competitors and high, stable margins. Together the three events raise the same account: how much of Broadcom's risk really sits in China, and how much of it has moved elsewhere.\n\n## China's share shrinks, the sum grows\n\nIn the annual report for the fiscal year ended November 1, 2026, **14%** of Broadcom's revenue, **$14.5 billion** of $106.5 billion, was shipped to China including Hong Kong. A year earlier the share was **17%**, so the relative dependence on China is shrinking, but the sum itself grew, because revenue nearly doubled. That figure misleads in the opposite direction as well: revenue is recorded by shipment destination, not by end customer. Taiwan received 24% of shipments and Singapore 21%, and most of what is shipped to the three countries ends up, according to the filing, in devices sold in the United States and Europe. An export ban on advanced chips to China therefore hits a small and shrinking share of sales directly, but it can hit indirectly the assembly chain through which nearly three quarters of shipments pass.\n\nThat distinction is the heart of the matter. The bill awaiting signature blocks, according to reports, sales of top-tier AI chips to customers in China for at least 18 months, and pressures allies such as Japan and the Netherlands to tighten controls on chipmaking equipment. Broadcom does not mainly sell finished processors to Chinese customers; it designs custom chips for a handful of American giants and sells networking gear for their data centers. The direct hit to revenue is therefore smaller than for companies selling finished processors into the Chinese market. But the reported Chinese response is aimed not at chips but at rare earths, a raw material that goes into magnets, motors and electronics generally, and there the exposure runs through suppliers rather than through the revenue line by country.\n\n## The concentration that moved home\n\nWhat replaced China as the source of concentration is the customer. Broadcom's five largest end customers brought in about **50%** of fiscal 2026 revenue, against about 40% a year earlier. For the current quarter, ending January 31, 2027, the company guides to revenue of about **$38.7 billion**, double the year-earlier quarter, of which about **$26.0 billion** from AI semiconductors. That is a share of about **67%** of revenue, against 63% in the quarter ended in November, when AI chips brought in $22.3 billion of $35.4 billion and grew 245% in a year. In other words, all of the quarter's expected growth and more comes from one product line, sold mainly to those same large customers.\n\nHere the other side of the account enters, and it is not China. To let customers finance the server racks its chips sit in, Broadcom guarantees the residual value of equipment in lease arrangements. Actual maximum exposure stood at **$1.5 billion** on November 1, but management expects it to reach about **$50 billion** by the end of fiscal 2027 as the racks are deployed. If a large customer fails in a period when used-equipment values fall, Broadcom pays the gap. That is credit risk concentrated in the same names that supply half of revenue, and it grows at exactly the pace at which China's share shrinks. Whoever pays for the next slowdown, if it comes, will not be a blocked Chinese customer, but Broadcom itself, on equipment already delivered.\n\n## Two clocks, not one\n\nThe timetable sharpens the distinction. Extending the Busan agreement to July 2027 pushes back the tariff front, but the suspension of the rare-earth restrictions China announced in 2025 expires on January 10, and the Reuters report ties their renewal to whether the chip bill becomes law. The president said on Tuesday he is still reviewing the bill, and the constitutional ten-day clock, Sundays excluded, brings the decision to early January, before the new Congress convenes on January 3. A signature turns the export limits into law and opens the rare-earth front; silence until the clock runs out could kill the bill without a formal veto and return the fight to the next Congress, where the majority that passed it without opposition still exists.\n\nWhat is unknown matters no less than what is known. It has not been published what share of shipments to China is top-tier AI chips of the kind the bill blocks, nor what share of rare-earth exposure sits with Broadcom's own suppliers versus its customers' suppliers. The identity of the customers behind the guarantees, and of the customer owing most of the receivables, has also not been published, so it cannot be known whether the risks stack on the same names or disperse. The next evidence arrives in two stages: in early January, the bill's fate and Beijing's decision on the rare-earth suspension on January 10; and in early March 2027, the fiscal first-quarter report, which will show whether AI chips reached the promised $26.0 billion, and whether guarantee exposure began climbing from November's $1.5 billion at a pace pointing to $50 billion. Until then, the fall in China's share is a fact, and whether it reduced the risk or only moved it to customers at home remains open.",
-      "featured": false
+      "featured": false,
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/avgo-2026-12-24-en-8fea4f9046f6eda84ac5f7448b7e47accba7f4f7c6d593524b8c1535f86dd634-summary.mp3",
+          "durationSeconds": 27.032
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/avgo-2026-12-24-en-8fea4f9046f6eda84ac5f7448b7e47accba7f4f7c6d593524b8c1535f86dd634-full.mp3",
+          "durationSeconds": 307.412
+        }
+      }
     },
     {
       "id": "vst-2026-12-24-he",
