@@ -2079,7 +2079,17 @@
       "time": "18:00",
       "readMinutes": 8,
       "author": "Muse",
-      "lang": "en"
+      "lang": "en",
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/gild-2026-12-22-en-5ed3168e48af2989937340be260d590538734da24d4b21ee24ca968ade00a472-summary.mp3",
+          "durationSeconds": 38.921
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/gild-2026-12-22-en-5ed3168e48af2989937340be260d590538734da24d4b21ee24ca968ade00a472-full.mp3",
+          "durationSeconds": 449.458
+        }
+      }
     },
     {
       "id": "cost-2026-12-22-1900-he",
@@ -3618,7 +3628,17 @@
       "readMinutes": 6,
       "author": "Muse",
       "lang": "en",
-      "featured": true
+      "featured": true,
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/gnrc-2026-12-25-en-001a61b07ba527180bd3eaf04f9436894ad58a996e4f15aef793faea3b6795f4-summary.mp3",
+          "durationSeconds": 28.39
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/gnrc-2026-12-25-en-001a61b07ba527180bd3eaf04f9436894ad58a996e4f15aef793faea3b6795f4-full.mp3",
+          "durationSeconds": 344.849
+        }
+      }
     }
   ]
 }
