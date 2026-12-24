@@ -3,7 +3,7 @@ name: Footnote English audio
 on:
   push:
     branches: [main]
-    paths: ['footnote.json']
+    paths: ['footnote.json', 'frontier.json']
   # Retry coalesced/missed pushes, catch up in bounded batches, and prune after grace.
   schedule:
     - cron: '37 */3 * * *'
@@ -32,6 +32,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /footnote.json
+            /frontier.json
             /scripts/footnote-audio/
       - uses: actions/setup-python@v5
         with:
