@@ -108,7 +108,7 @@ def run_feed(root, feed_name):
             synth = pipeline.Synthesizer()
         return synth.render(text, output)
 
-    candidate = pipeline.prepare(feed, releases, render, max_articles=2)
+    candidate = pipeline.prepare(feed, releases, render, max_articles=8 if feed_name == 'frontier.json' else 2)
     result = publish_candidate(root, base, raw, pipeline.encode_json(candidate))
     print(f'{FEED} audio: {result}')
     # A bot push does not trigger Pages. Also recover an earlier failed dispatch
