@@ -1,4 +1,4 @@
-"""Automate the audio-only update in a clean checkout on the Footnote runner."""
+"""Automate the audio-only update in a clean checkout on the journal runner."""
 from datetime import datetime, timezone
 import os
 from pathlib import Path
@@ -6,7 +6,9 @@ import subprocess
 
 import pipeline
 
-FEED = 'footnote.json'
+FEED = os.environ.get('AUDIO_FEED', 'footnote.json')
+if FEED not in ('footnote.json', 'frontier.json'):
+    raise ValueError('AUDIO_FEED must be footnote.json or frontier.json')
 
 
 def git(root, *args, check=True):
@@ -23,7 +25,7 @@ def publish_candidate(root, base, raw, candidate):
     before = pipeline.read_feed(raw)
     after = pipeline.read_feed(candidate)
     if not pipeline.same_content(before, after):
-        raise RuntimeError('candidate changed written Footnote content')
+        raise RuntimeError('candidate changed written journal content')
     if before == after:
         return 'unchanged'
     target_ids = {row['id'] for row in pipeline.latest(before)}
@@ -54,18 +56,18 @@ def publish_candidate(root, base, raw, candidate):
         if current != raw:
             return 'stale'
         if git(root, 'diff', '--name-only', base, tip, '--', 'scripts/footnote-audio/').stdout:
-            raise RuntimeError('Footnote audio code changed during rendering; retry on the new checkout')
+            raise RuntimeError('journal audio code changed during rendering; retry on the new checkout')
         git(root, 'switch', '--detach', tip)
         (root / FEED).write_bytes(candidate)
         git(root, 'add', '--', FEED)
-        if git(root, 'diff', '--cached', '--name-only', '-z').stdout != b'footnote.json\0':
-            raise RuntimeError('refusing to stage any file other than Footnote')
-        git(root, 'commit', '-m', 'Footnote: publish English audio metadata')
+        if git(root, 'diff', '--cached', '--name-only', '-z').stdout != (FEED + '\0').encode():
+            raise RuntimeError('refusing to stage any file other than the journal feed')
+        git(root, 'commit', '-m', f"{FEED.removesuffix('.json').capitalize()}: publish English audio metadata")
         if git(root, 'push', 'origin', 'HEAD:refs/heads/main', check=False).returncode == 0:
             return 'published'
         if latest_main(root) == tip:
-            raise RuntimeError('Footnote audio push failed without a competing update')
-    raise RuntimeError('concurrent main updates prevented Footnote audio publication')
+            raise RuntimeError('journal audio push failed without a competing update')
+    raise RuntimeError('concurrent main updates prevented journal audio publication')
 
 
 def public_audio_pending(raw, published):
@@ -77,18 +79,18 @@ def public_audio_pending(raw, published):
 
 def run(root):
     if git(root, 'status', '--porcelain', '--untracked-files=no').stdout:
-        raise RuntimeError('require a clean Footnote checkout')
+        raise RuntimeError('require a clean journal checkout')
     checked_out = git(root, 'rev-parse', 'HEAD').stdout.decode().strip()
     base = latest_main(root)
     if git(root, 'diff', '--name-only', checked_out, base, '--', 'scripts/footnote-audio/').stdout:
-        raise RuntimeError('Footnote audio code changed during startup; retry on the new checkout')
+        raise RuntimeError('journal audio code changed during startup; retry on the new checkout')
     git(root, 'switch', '--detach', base)
     raw = (root / FEED).read_bytes()
     feed = pipeline.read_feed(raw)
     releases = pipeline.GitHubReleases()
     if pipeline.live_bytes() == raw:
         deleted, relabeled = pipeline.prune(raw, feed, releases, apply=True, now=datetime.now(timezone.utc))
-        print(f'Footnote Audio retention: {deleted} deleted, {relabeled} labels updated')
+        print(f'{FEED} audio retention: {deleted} deleted, {relabeled} labels updated')
 
     synth = None
 
@@ -100,7 +102,7 @@ def run(root):
 
     candidate = pipeline.prepare(feed, releases, render, max_articles=2)
     result = publish_candidate(root, base, raw, pipeline.encode_json(candidate))
-    print(f'Footnote Audio: {result}')
+    print(f'{FEED} audio: {result}')
     # A bot push does not trigger Pages. Also recover an earlier failed dispatch
     # when main still has managed audio metadata that Pages has not published.
     if result == 'published' or (result == 'unchanged' and public_audio_pending(raw, pipeline.live_bytes())):

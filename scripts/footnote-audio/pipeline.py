@@ -1,4 +1,4 @@
-"""Review-only Footnote audio CLI. No Git commands, deployment, or in-place edits."""
+"""Review-only journal audio CLI (Footnote/Frontier). No Git commands or deployment."""
 import argparse
 from datetime import date, datetime, timedelta, timezone
 from hashlib import sha256
@@ -17,15 +17,18 @@ import wave
 from spoken import scripts
 
 REPO = 'oriboyianjo-collab/savagetracker'
-TAG = 'footnote-audio'
+NAMESPACE = os.environ.get('AUDIO_NAMESPACE', 'footnote')
+if NAMESPACE not in ('footnote', 'frontier'):
+    raise ValueError('AUDIO_NAMESPACE must be footnote or frontier')
+TAG = f'{NAMESPACE}-audio'
 API = f'https://api.github.com/repos/{REPO}'
 UPLOAD_API = f'https://uploads.github.com/repos/{REPO}'
 MEDIA = f'https://github.com/{REPO}/releases/download/{TAG}/'
-LIVE_FEED = 'https://oriboyianjo-collab.github.io/savagetracker/footnote.json'
+LIVE_FEED = f'https://oriboyianjo-collab.github.io/savagetracker/{NAMESPACE}.json'
 TRACKS = ('summary', 'full')
 ROW_ID = r'[A-Za-z0-9_-]{1,96}'
 KEY = re.compile(ROW_ID + r'-[a-f0-9]{64}-(?:summary|full)\.mp3')
-LABEL = re.compile(r'footnote-audio-v1;duration=([0-9]{1,4}(?:\.[0-9]{1,3})?)(?:;retired=([0-9]{1,12}))?')
+LABEL = re.compile(TAG + r'-v1;duration=([0-9]{1,4}(?:\.[0-9]{1,3})?)(?:;retired=([0-9]{1,12}))?')
 MODEL = 'gradium/phonon-31m-en'  # Phonon 31M English, Apache-2.0
 VOICE = 'Easton'
 SENTENCE_PAUSE = 0.24  # seconds inserted; measured join pause is 0.30-0.32 with edge pads
@@ -311,7 +314,7 @@ def api_id(record):
 
 
 def asset_label(duration, retired=None):
-    return f'footnote-audio-v1;duration={duration:.3f}' + (f';retired={retired}' if retired is not None else '')
+    return f'{TAG}-v1;duration={duration:.3f}' + (f';retired={retired}' if retired is not None else '')
 
 
 def managed_asset(asset):
@@ -334,10 +337,18 @@ class GitHubReleases:
         if not self.token:
             raise RuntimeError('GITHUB_TOKEN is required for GitHub Releases')
         self.opener = build_opener(NoRedirect)
-        release = self.request('GET', f'{API}/releases/tags/{TAG}')
+        try:
+            release = self.request('GET', f'{API}/releases/tags/{TAG}')
+        except RuntimeError as error:
+            if NAMESPACE != 'frontier' or 'HTTP 404' not in str(error):
+                raise
+            release = self.request('POST', f'{API}/releases',
+                                   body=encode_json({'tag_name': TAG, 'name': 'Frontier English audio',
+                                                     'draft': False, 'prerelease': False}),
+                                   content_type='application/json')
         self.release_id = api_id(release)
         if release.get('tag_name') != TAG or release.get('draft') is not False or release.get('immutable') is not False:
-            raise RuntimeError('require the existing public, mutable footnote-audio release')
+            raise RuntimeError(f'require the existing public, mutable {TAG} release')
         self.assets = {}
         for page in range(1, MAX_ASSETS // 100 + 2):
             rows = self.request('GET', f'{API}/releases/{self.release_id}/assets?per_page=100&page={page}')

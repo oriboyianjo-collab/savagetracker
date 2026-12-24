@@ -1697,7 +1697,7 @@ html.dark :is(#tab-footnote,#tab-frontier) .fn-bookmark-count{background:#243044
 .fn-saved-label{display:block;text-align:center;margin:0;padding:13px 0 8px}
 .fn-kicker{margin:0;color:var(--fn-gold);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 .fn-subtitle{margin:0;color:var(--fn-muted);font-size:13px}
-#frontierSubtitle{min-block-size:1lh} /* Keep the shared subtitle line without text. */
+#frontierSubtitle{min-block-size:1lh}
 .fn-disclosure{color:var(--fn-muted);font-size:12px;line-height:1.5}
 .fn-feed-disclosure{max-inline-size:470px;margin:7px auto 6px}
 .fn-reader-disclosure{border-block-start:1px solid var(--fn-rule);margin-block-start:18px;padding-block-start:10px;text-align:start}
@@ -11280,6 +11280,16 @@ const FN_DISCLOSURE = {
     full: "This content is general market information and analysis only. It is not investment advice, investment marketing, or a recommendation to buy, sell or hold any security, and it is not a substitute for advice that takes into account each person's individual circumstances and needs. The site owner is not a licensed investment adviser. The site owner has no personal interest in the securities covered. The information is based on public sources and may contain errors; there is no obligation to update it. Any action taken based on this content is the reader's sole responsibility."
   }
 };
+const FRONTIER_DISCLOSURE = {
+  he: {
+    short: "המידע ב־Frontier הוא מידע וניתוח כללי בלבד ואינו ייעוץ רפואי, מקצועי או אישי. התוכן עשוי להכיל טעויות ואינו תחליף לבדיקה עצמאית.",
+    full: "המידע ב־Frontier הוא מידע וניתוח כללי בלבד ואינו ייעוץ רפואי, מקצועי או אישי. התוכן עשוי להכיל טעויות ואינו תחליף לבדיקה עצמאית."
+  },
+  en: {
+    short: "Frontier content is general information and analysis only, not medical, professional or personal advice. It may contain errors and is not a substitute for independent verification.",
+    full: "Frontier content is general information and analysis only, not medical, professional or personal advice. It may contain errors and is not a substitute for independent verification."
+  }
+};
 function fnTermsHtml(){
   const appLang=I18n.language==='en'?'en':'he',other=appLang==='en'?'he':'en';
   return `<details class="set-sec fn-terms" id="fnTerms">
@@ -11384,8 +11394,9 @@ function createJournal({tab,title,langKey,readLanguage,subtitleText,onLanguageCh
   function fnNormalizeAudio(raw){
     const track=t=>{
       if(!t || typeof t.src!=='string'||t.src!==t.src.trim())return null;
-      const local=/^footnote-audio\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.mp3$/.test(t.src);
-      const hosted=/^https:\/\/github\.com\/oriboyianjo-collab\/savagetracker\/releases\/download\/footnote-audio\/[A-Za-z0-9_-]+\.mp3$/.test(t.src);
+      const ns=tab==='frontier'?'frontier':'footnote';
+      const local=new RegExp('^'+ns+'-audio/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\\.mp3$').test(t.src);
+      const hosted=new RegExp('^https://github\\.com/oriboyianjo-collab/savagetracker/releases/download/'+ns+'-audio/[A-Za-z0-9_-]+\\.mp3$').test(t.src);
       if(!local&&!hosted)return null;
       if(!Number.isFinite(t.durationSeconds)||t.durationSeconds<1)return null;
       return {src:t.src,durationSeconds:t.durationSeconds};
@@ -11671,7 +11682,7 @@ function createJournal({tab,title,langKey,readLanguage,subtitleText,onLanguageCh
     journalEl('fnSavedToggle').lang=lang;
     const disclosure=journalEl('fnFeedDisclosure');
     subtitle.lang=search.lang=disclosure.lang=lang;subtitle.dir=search.dir=disclosure.dir=dir;
-    disclosure.textContent=FN_DISCLOSURE[lang].short;
+    disclosure.textContent=(tab==='frontier'?FRONTIER_DISCLOSURE:FN_DISCLOSURE)[lang].short;
     journalEl('fnSearchLabel').textContent=fnText('Search','חיפוש');
     input.placeholder=fnText('Search reviews, tickers, keywords...','חיפוש סקירות, טיקרים, מילות מפתח...');
     input.setAttribute('aria-label',input.placeholder);
@@ -11740,7 +11751,7 @@ function createJournal({tab,title,langKey,readLanguage,subtitleText,onLanguageCh
       fnAudioPlayer??=fnCreateAudio(item);
       article.querySelector('.fn-title').after(fnAudioPlayer.root);
     }
-    const disclosure=journalEl('fnReaderDisclosure'),copy=FN_DISCLOSURE[item.lang];
+    const disclosure=journalEl('fnReaderDisclosure'),copy=(tab==='frontier'?FRONTIER_DISCLOSURE:FN_DISCLOSURE)[item.lang];
     disclosure.lang=item.lang;disclosure.dir=item.dir;
     disclosure.querySelector('summary').textContent=copy.short;
     disclosure.querySelector('p').textContent=copy.full;
@@ -11832,6 +11843,7 @@ function frontierLang(){
 }
 const frontierJournal=createJournal({
   tab:'frontier',title:'Frontier',langKey:FRONTIER_LANG_KEY,readLanguage:frontierLang,
+  subtitleText:["What's new, what's hot, what's next",'מה חדש, מה חם, מה הלאה'],
   onLanguageChange:()=>{if(alP?.on)alPushSoon();},
   takeAlertTarget:()=>{const target=frontierAlertTarget;frontierAlertTarget=null;return target;}
 },'portfolioTracker.frontierSaved.v1');
@@ -13450,7 +13462,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 497;
+const APP_VER = 498;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{
