@@ -1694,6 +1694,11 @@ html.dark :is(#tab-footnote,#tab-frontier) .fn-bookmark-count{background:#243044
 .fn-lead>.fn-kicker{padding-inline:32px}
 .fn-row-tools{position:relative;display:flex;align-items:center;min-block-size:20px;padding-inline-end:28px}
 .fn-reader-tools{display:flex;align-items:center;gap:12px}
+.fn-meta .fn-share{position:relative;z-index:1;margin-inline-start:auto}
+.news-share{box-sizing:border-box;display:inline-grid;place-items:center;inline-size:32px;block-size:32px;padding:0;border:1px solid transparent;border-radius:9px;background:none;color:var(--muted);cursor:pointer;touch-action:manipulation;flex:none}
+.news-share svg{inline-size:16px;block-size:16px;fill:none}
+.news-share:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
+.news-share-row{display:flex;justify-content:flex-end;margin-bottom:4px}
 .fn-saved-label{display:block;text-align:center;margin:0;padding:13px 0 8px}
 .fn-kicker{margin:0;color:var(--fn-gold);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 .fn-subtitle{margin:0;color:var(--fn-muted);font-size:13px}
@@ -2358,6 +2363,7 @@ body:has(#sheet.open[data-approved-size]) header.top .val-partial,body:has(.ib-b
         <div class="fn-reader-tools">
           <div class="nlang" id="fnLangSegReader" role="group" dir="ltr" aria-label="Article language"><button type="button" data-fnl="he" aria-pressed="false">עב</button><button type="button" data-fnl="en" aria-pressed="false">EN</button></div>
           <button type="button" class="fn-bookmark fn-bookmark-box" id="fnReaderBookmark" aria-pressed="false" aria-label="Bookmark article"></button>
+          <button type="button" class="fn-bookmark fn-bookmark-box fn-share" id="fnReaderShare" aria-label="Share article"></button>
         </div>
       </div>
       <article id="fnArticle"></article>
@@ -11268,6 +11274,13 @@ function bankApply(){
 // ====================== The Footnote (v470, language toggle v471, search v473) ======================
 const FNLANG_KEY='portfolioTracker.footnoteLang';
 const FN_SAVED_KEY='portfolioTracker.footnoteSaved.v1';
+const SHARE_ICON='<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>';
+async function shareArticle({title,text,url,lang}){
+  const data={title,text,url};
+  if(navigator.share){try{await navigator.share(data);return;}catch(e){if(e?.name==='AbortError')return;}}
+  try{await navigator.clipboard.writeText(url);toast(lang==='en'?'Link copied':'הקישור הועתק');}
+  catch(_){toast(lang==='en'?'Could not share':'לא ניתן לשתף');}
+}
 const FN_BOOKMARK_ICON='<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4.5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v16l-6-4.5-6 4.5Z"/></svg>';
 // Editorial must reassess the personal-interest statement before publishing future articles.
 const FN_DISCLOSURE = {
@@ -11355,6 +11368,9 @@ function createJournal({tab,title,langKey,readLanguage,subtitleText,onLanguageCh
   })();
   const fnIsSaved=item=>fnSaved.has(fnArticleKey(item));
   const fnBookmarkLabel=item=>fnText('Bookmark: ','שמירת כתבה: ')+item.title;
+  const fnShareLabel=item=>fnText('Share: ','שיתוף כתבה: ')+item.title;
+  const fnShare=item=>shareArticle({title:item.title,text:item.summary||'',lang:item.lang,
+    url:`${location.origin}${location.pathname}?al=${tab}&k=${tab==='frontier'?'fr':'fn'}|${fnArticleKey(item)}&lang=${item.lang}`});
   function fnRenderSavedToggle(count=fnList()?.filter(fnIsSaved).length||0){
     const toggle=journalEl('fnSavedToggle');
     toggle.setAttribute('aria-label',`${fnText('Saved articles','כתבות שמורות')} (${count})`);
@@ -11658,7 +11674,7 @@ function createJournal({tab,title,langKey,readLanguage,subtitleText,onLanguageCh
     return `<article class="fn-entry${lead?' fn-lead':''}" lang="${item.lang}" dir="${item.dir}">
       ${lead?kicker+bookmark:`<div class="fn-row-top">${kicker}<div class="fn-row-tools">${fnTicker(item,false,query)}${bookmark}</div></div>`}
       <h2 class="fn-title"><button type="button" class="fn-open" data-fn-id="${esc(item.id)}">${fnHl(item.title,query)}</button></h2>
-      ${summary}<p class="fn-meta">${lead?fnTicker(item,false,query):''}${fnMeta(item,!!query,query)}</p>
+      ${summary}<p class="fn-meta">${lead?fnTicker(item,false,query):''}${fnMeta(item,!!query,query)}<button type="button" class="fn-bookmark fn-share" data-fn-share="${esc(item.id)}" aria-label="${esc(fnShareLabel(item))}">${SHARE_ICON}</button></p>
     </article>`;
   }
   function fnMatches(item,query){
@@ -11737,7 +11753,7 @@ function createJournal({tab,title,langKey,readLanguage,subtitleText,onLanguageCh
   }
   function fnRenderReader(item){
     const query=fnSearchQuery();
-    journalEl('fnBackLabel').textContent=fnText('Back','חזרה');fnLangCtl();fnRenderReaderBookmark(item);
+    journalEl('fnBackLabel').textContent=fnText('Back','חזרה');fnLangCtl();fnRenderReaderBookmark(item);journalEl('fnReaderShare').setAttribute('aria-label',fnShareLabel(item));
     if(fnAudioPlayer?.item!==item)fnStopAudio();
     const article=journalEl('fnArticle');
     article.lang=item.lang;article.dir=item.dir;
@@ -11794,9 +11810,18 @@ function createJournal({tab,title,langKey,readLanguage,subtitleText,onLanguageCh
   }
   journalEl('fnSavedToggle').innerHTML=FN_BOOKMARK_ICON+'<span class="fn-bookmark-count" aria-hidden="true">0</span>';
   journalEl('fnReaderBookmark').innerHTML=FN_BOOKMARK_ICON;
+  journalEl('fnReaderShare').innerHTML=SHARE_ICON;
   journalEl('fnSavedToggle').addEventListener('click',()=>{fnSavedOnly=!fnSavedOnly;fnRenderResults();});
   journalEl('fnReaderBookmark').addEventListener('click',e=>{if(fnReader)fnToggleBookmark(fnReader,e.currentTarget);});
+  journalEl('fnReaderShare').addEventListener('click',()=>{if(fnReader)fnShare(fnReader);});
   journalEl('fnEntries').addEventListener('click',e=>{
+    const share=e.target.closest('[data-fn-share]');
+    if(share){
+      e.preventDefault();e.stopPropagation();
+      const item=fnList()?.find(it=>it.id===share.dataset.fnShare);
+      if(item)fnShare(item);
+      return;
+    }
     const bookmark=e.target.closest('[data-fn-save]');
     if(bookmark){
       const item=fnList()?.find(it=>it.id===bookmark.dataset.fnSave);
@@ -12225,7 +12250,7 @@ function newsSources(o){ const a=o.sources||o['מקורות'];return Array.isArr
 function newsSourceHtml(o){ if(!o.sources?.length)return /^https?:\/\//i.test(o.link)?`<a class="news-l" href="${esc(o.link)}${I18n.p("ui-1245","\" target=\"_blank\" rel=\"noopener\">לפרטים ←</a>")}`:'';
  return I18n.p("ui-1246","<details class=\"news-sources\" style=\"margin-top:12px\"><summary style=\"cursor:pointer;font-weight:700;color:var(--blue)\">מקורות (")+o.sources.length+')</summary>'+o.sources.map(x=>`<div style="margin-top:10px"><a class="news-l" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)} ←</a>${x.role?`<div class="note">${esc(x.role)}</div>`:''}</div>`).join('')+'</details>'; }
 let newsRenderVersion=0,newsPage=null,newsMoreObserver=null,newsExpandMode=false;
-function newsAppendBatch(limit=50){const p=newsPage;if(!p||p.version!==newsRenderVersion)return;const start=p.at,end=Math.min(p.at+limit,p.items.length),rows=[];for(let i=p.at;i<end;i++){const o=p.items[i],q=p.q;newsBodyItems.set(String(i),{o,q});rows.push(`<article class="news-it" dir="${/[\u0590-\u05ff]/.test(o.title||o.text)?'rtl':'ltr'}" data-ak="${esc(o.ak)}"><details class="news-expand" data-news-body="${i}"><summary style="cursor:pointer;list-style-position:outside"><div class="news-d" style="display:inline-block;margin-bottom:6px">${newsHl(newsFd(o),q)}</div><h3 style="margin:0">${newsHl(o.title||o.company||I18n.p('ui-1253','עדכון'),q)}</h3><div class="news-preview" style="font-weight:400;font-size:13px;line-height:1.65;color:var(--muted);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${newsBodyHl(newsPreview(o),q)}</div></summary></details></article>`);}p.sentinel.insertAdjacentHTML('beforebegin',rows.join(''));p.at=end;
+function newsAppendBatch(limit=50){const p=newsPage;if(!p||p.version!==newsRenderVersion)return;const start=p.at,end=Math.min(p.at+limit,p.items.length),rows=[];for(let i=p.at;i<end;i++){const o=p.items[i],q=p.q;newsBodyItems.set(String(i),{o,q});rows.push(`<article class="news-it" dir="${/[\u0590-\u05ff]/.test(o.title||o.text)?'rtl':'ltr'}" data-ak="${esc(o.ak)}"><details class="news-expand" data-news-body="${i}"><summary style="cursor:pointer;list-style-position:outside"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div class="news-d" style="margin-bottom:6px">${newsHl(newsFd(o),q)}</div><button type="button" class="news-share" data-news-share="${esc(o.ak)}" aria-label="${esc((newsLang()==='en'?'Share: ':'שיתוף כתבה: ')+(o.title||o.company||''))}">${SHARE_ICON}</button></div><h3 style="margin:0">${newsHl(o.title||o.company||I18n.p('ui-1253','עדכון'),q)}</h3><div class="news-preview" style="font-weight:400;font-size:13px;line-height:1.65;color:var(--muted);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${newsBodyHl(newsPreview(o),q)}</div></summary></details></article>`);}p.sentinel.insertAdjacentHTML('beforebegin',rows.join(''));p.at=end;
   for(const d of [...$('newsList').querySelectorAll('details.news-expand')].slice(start,end)){const o=newsBodyItems.get(d.dataset.newsBody)?.o;if(newsExpandMode||p.open.has(o?.ak)){newsHydrate(d);d.open=true;if(newsExpandMode)d.querySelectorAll('details').forEach(x=>{x.open=true;});}}
   if(p.at>=p.items.length){p.sentinel.remove();newsMoreObserver?.disconnect();if(!newsArchiveComplete)newsLoadMore();}
 }
@@ -12250,8 +12275,15 @@ function newsRender(){const el=$('newsList'),cnt=$('newsCnt');if(!el)return;cons
 // Hidden article bodies are created only when expanded, not for the whole archive.
 let newsBodyItems = new Map();
 function newsHydrate(det){ if(!det || det.dataset.loaded==='1') return; const entry = newsBodyItems.get(det.dataset.newsBody); if(!entry) return;
-  const {o,q} = entry; det.insertAdjacentHTML('beforeend',`${o.company ? `<span class="news-co">${newsHl(o.company,q)}</span>` : ''}${o.text ? `<div class="news-t">${newsBodyHl(o.text,q)}</div>` : ''}${newsImgHtml(o)}${newsSourceHtml(o)}`); det.dataset.loaded='1'; }
+  const {o,q} = entry; det.insertAdjacentHTML('beforeend',`<div class="news-share-row"><button type="button" class="news-share" data-news-share="${esc(o.ak)}" aria-label="${esc((newsLang()==='en'?'Share: ':'שיתוף כתבה: ')+(o.title||o.company||''))}">${SHARE_ICON}</button></div>${o.company ? `<span class="news-co">${newsHl(o.company,q)}</span>` : ''}${o.text ? `<div class="news-t">${newsBodyHl(o.text,q)}</div>` : ''}${newsImgHtml(o)}${newsSourceHtml(o)}`); det.dataset.loaded='1'; }
 $('newsList').addEventListener('toggle', e=>{ if(e.target.matches('details.news-expand') && e.target.open) newsHydrate(e.target); }, true);
+$('newsList').addEventListener('click', e=>{
+  const b=e.target.closest('[data-news-share]'); if(!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const o=newsItems.find(x=>x.ak===b.dataset.newsShare); if(!o) return;
+  shareArticle({title:o.title||o.company||'',text:newsPreview(o),lang:newsLang(),
+    url:`${location.origin}${location.pathname}?al=news&k=${encodeURIComponent(o.ak)}&lang=${newsLang()}`});
+});
 function newsSetAll(open){newsExpandMode=open;if(!open)newsPage?.open.clear();if(open){$('newsList').querySelectorAll('details.news-expand').forEach(newsHydrate);requestAnimationFrame(()=>newsDrainBatches(newsRenderVersion));}$('newsList').querySelectorAll('details').forEach(d=>{d.open=open;});}
 $('newsExpandAll').onclick=()=>newsSetAll(true);
 $('newsCollapseAll').onclick=()=>newsSetAll(false);
@@ -13462,7 +13494,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 499;
+const APP_VER = 500;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{
@@ -14307,6 +14339,8 @@ function alGoto(kind, sym, key){
   else alFocus = null;
   setTab(kind==='rep'?'rep':'news'); }
 function alFromUrl(u){ try{ const p = new URL(u, location.href).searchParams, kind = p.get('al'); if(kind==null) return false; const key = p.get('k');
+  const lang=p.get('lang');
+  if(lang==='he'||lang==='en'){ try{ localStorage.setItem(kind==='frontier'?'portfolioTracker.frontierLang':kind==='news'?'portfolioTracker.newsLang':'portfolioTracker.footnoteLang',lang); }catch(_){} }
   alSync().then(()=>{ const a = alList.find(x=>x.key===key); if(a){ a.read = true; alSave(); alBadge(); } });
   alGoto(kind, p.get('s')||'', key||''); return true; }catch(e){ return false; } }
 window.SavageOpenAlert = u=>alFromUrl(u);   // v190: called by the Android app when a native notification is tapped while the app is open
