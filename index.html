@@ -1694,7 +1694,7 @@ html.dark :is(#tab-footnote,#tab-frontier) .fn-bookmark-count{background:#243044
 .fn-lead>.fn-kicker{padding-inline:32px}
 .fn-row-tools{position:relative;display:flex;align-items:center;min-block-size:20px;padding-inline-end:28px}
 .fn-reader-tools{display:flex;align-items:center;gap:12px}
-.fn-meta .fn-share{position:relative;z-index:1;margin-inline-start:auto}
+.fn-meta .fn-share{position:relative;inset:auto;transform:none;z-index:1;margin-inline-start:auto}
 .news-share{box-sizing:border-box;display:inline-grid;place-items:center;inline-size:32px;block-size:32px;padding:0;border:1px solid transparent;border-radius:9px;background:none;color:var(--muted);cursor:pointer;touch-action:manipulation;flex:none}
 .news-share svg{inline-size:16px;block-size:16px;fill:none}
 .news-share:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
@@ -13494,7 +13494,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 500;
+const APP_VER = 501;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{
