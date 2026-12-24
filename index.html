@@ -2125,13 +2125,13 @@ html[lang=en] .hcard>.hcontrols{grid-column:1;grid-row:1}
 .hcontrols{display:flex;align-items:center;gap:5px;min-width:0;direction:ltr}
 .hcontrols .hctl{flex:1;min-width:0;margin-top:0}
 .hcur{position:relative;flex:none;padding-inline:2px}
-.hcur .cur-btn{display:flex;width:56px;margin:0}
+.hcur .cur-btn{display:flex;width:28px;margin:0}
 .hb.hbug{flex:none;width:30px;height:30px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.08)}
 .hb.hbug:active{background:rgba(255,255,255,.16)}
-@media(max-width:390px){
-  .hcard .brand{gap:5px}
-  .hcard .brand img{width:clamp(23px,calc(20vw - 45px),32px);height:clamp(23px,calc(20vw - 45px),32px)}
-  .hcard .brand span{font-size:clamp(.72rem,calc(10vw - 22.5px),1.08rem)}
+@media (max-width:359px){
+  html[lang] .hcard>.top-row{grid-column:1/-1;grid-row:1;justify-self:right}
+  html[lang] .hcard>.hcontrols{grid-column:1/-1;grid-row:2;justify-self:left;margin-top:4px}
+  .hcontrols .hb:not(.cur-btn):not(.hbug){flex:0 0 19.5px}
 }
 .hcard:has(#curChoices:not([hidden])){overflow:visible}
 .hcard:has(#curChoices:not([hidden]))::before{border-radius:18px 18px 0 0}
@@ -13411,7 +13411,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 494;
+const APP_VER = 495;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{
