@@ -77,7 +77,10 @@ def public_audio_pending(raw, published):
     return managed_rows(raw) != managed_rows(published)
 
 
-def run(root):
+def run_feed(root, feed_name):
+    global FEED
+    FEED = feed_name
+    pipeline.set_namespace(feed_name.removesuffix('.json'))
     if git(root, 'status', '--porcelain', '--untracked-files=no').stdout:
         raise RuntimeError('require a clean journal checkout')
     checked_out = git(root, 'rev-parse', 'HEAD').stdout.decode().strip()
@@ -85,7 +88,12 @@ def run(root):
     if git(root, 'diff', '--name-only', checked_out, base, '--', 'scripts/footnote-audio/').stdout:
         raise RuntimeError('journal audio code changed during startup; retry on the new checkout')
     git(root, 'switch', '--detach', base)
-    raw = (root / FEED).read_bytes()
+    if not (root / FEED).exists():
+        # The workflow sparse-checks out footnote.json only; widen it so the
+        # Frontier feed can be read and committed in the same run.
+        git(root, 'sparse-checkout', 'add', FEED, check=False)
+        git(root, 'checkout', 'HEAD', '--', FEED, check=False)
+    raw = (root / FEED).read_bytes() if (root / FEED).exists() else git(root, 'show', f'{base}:{FEED}').stdout
     feed = pipeline.read_feed(raw)
     releases = pipeline.GitHubReleases()
     if pipeline.live_bytes() == raw:
@@ -108,6 +116,21 @@ def run(root):
     if result == 'published' or (result == 'unchanged' and public_audio_pending(raw, pipeline.live_bytes())):
         with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as outputs:
             outputs.write('pages=true\n')
+
+
+def run(root):
+    # The existing workflow triggers on footnote.json pushes and every 3 hours;
+    # run both journals here so Frontier needs no workflow change. Frontier
+    # first so new Frontier articles are not starved by the Footnote backfill.
+    # A failure in one journal must not block the other.
+    errors = []
+    for feed_name in ('frontier.json', 'footnote.json'):
+        try:
+            run_feed(root, feed_name)
+        except Exception as error:
+            errors.append(f'{feed_name}: {error}')
+    if errors:
+        raise RuntimeError('; '.join(errors))
 
 
 if __name__ == '__main__':

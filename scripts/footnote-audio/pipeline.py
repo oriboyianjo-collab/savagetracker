@@ -43,6 +43,17 @@ MAX_FEED_BYTES = 5_000_000
 RETENTION = 200
 
 
+def set_namespace(namespace):
+    global NAMESPACE, TAG, MEDIA, LIVE_FEED, LABEL
+    if namespace not in ('footnote', 'frontier'):
+        raise ValueError('namespace must be footnote or frontier')
+    NAMESPACE = namespace
+    TAG = f'{namespace}-audio'
+    MEDIA = f'https://github.com/{REPO}/releases/download/{TAG}/'
+    LIVE_FEED = f'https://oriboyianjo-collab.github.io/savagetracker/{namespace}.json'
+    LABEL = re.compile(TAG + r'-v1;duration=([0-9]{1,4}(?:\.[0-9]{1,3})?)(?:;retired=([0-9]{1,12}))?')
+
+
 def encode_json(value):
     return (json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + '\n').encode('utf-8')
 
