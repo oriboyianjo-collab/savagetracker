@@ -407,7 +407,17 @@
       "summary": "Sodium-ion storage has crossed from promise to batch production, yet its first grid project still reserves only 10% of capacity for the new chemistry beside the lithium system it is meant to challenge. The account is split between a pilot buyer paying a steep upfront premium today and manufacturers betting that abundant raw material, cold-weather performance and long cycle life will repay it over the plant's life. The deciding evidence is dated 28 February 2027, the grid-connection deadline for that first hybrid plant, after which winter operation can be compared container by container.",
       "ticker": "",
       "time": "20:00",
-      "title": "Salt reaches the grid: sodium-ion storage enters batch production, at twice the price of lithium"
+      "title": "Salt reaches the grid: sodium-ion storage enters batch production, at twice the price of lithium",
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio/sodium-ion-grid-storage-2026-12-24-en-91b832807e19f0bd30b6bfd37ec0ba97f0890b10e60f965db04be2ce7e8ec68a-summary.mp3",
+          "durationSeconds": 35.658
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio/sodium-ion-grid-storage-2026-12-24-en-91b832807e19f0bd30b6bfd37ec0ba97f0890b10e60f965db04be2ce7e8ec68a-full.mp3",
+          "durationSeconds": 442.552
+        }
+      }
     }
   ]
 }
