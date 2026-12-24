@@ -490,6 +490,82 @@ _Q_SUBJECT = re.compile(r"\b(?:we|company|provider|business|platform|architectur
 _Q_ACTIVITY = re.compile(r"\b(?:provid\w*|develop\w*|design\w*|manufactur\w*|operat\w*|sell\w*|offer\w*|delivers?|specializ\w*|simplif\w*|helps?|assists?|protects?)\b", re.I)
 _Q_STOP = re.compile(r"(?:founded|investor relations|forward-looking|media contact|for more information|visit (?:our|www))",re.I)
 _Q_DISALLOW = re.compile(r"\b(?:leading|trusted|award-winning|world-class|premier|best-in-class|largest|only [a-z]+ provider|global (?:[a-z]+ ){0,3}leader|superior|unrivaled|industry-leading|first and only)\b",re.I)
+_Q_NOTE = re.compile(
+    r"^(?:(?:note\s+)?\d{1,2}(?:\s*[.:-]\s*|\s+))?"
+    r"(?:business|organization|description of (?:the )?business|nature of operations)"
+    r"(?: and (?:the )?(?:basis of presentation|nature of (?:business|operations)))?[.:]?$", re.I,
+)
+_Q_NOTE_END = re.compile(
+    r"^(?:note\s+\d+\b|\d{1,2}\s*[.:]\s*\D|(?:part|item)\s+[ivx\d]+\b|"
+    r"(?:basis of presentation|significant accounting policies)\b)", re.I,
+)
+_Q_NOTE_LABEL = re.compile(
+    r"^(?P<label>nature of (?:operations|(?:the )?business)|business (?:overview|description)|"
+    r"(?:description|overview) of (?:the )?business|company overview|our business)"
+    r"(?:\s*[:.\u2014\u2013]\s*|\s+-\s+|\s*$)", re.I,
+)
+_Q_NOTE_SUBJECT = re.compile(r"\b(?:our (?:products|services|solutions)|(?:the )?group)\b", re.I)
+_Q_NOTE_NONBUSINESS = re.compile(
+    r"\b(?:basis of presentation|accounting policies|financial statements?|generally accepted accounting|"
+    r"prepared on (?:a|an)\b|fiscal year|former parent|spin[- ]off|market share|"
+    r"risk factors|\d+-K|\d+-Q|\d+-F)\b", re.I,
+)
+
+
+def _quarterly_business_sentences(body, subject, *, note=False):
+    sentences = []
+    for sentence in re.split(r'(?<=[.!?])\s+(?=[A-Z])', body):
+        if _Q_STOP.search(sentence):
+            break
+        nonbusiness = note and (_Q_NOTE_NONBUSINESS.search(sentence) or is_boilerplate_text(sentence)
+                                or not re.search(r'[.!?][”’"\')]*$', sentence))
+        if (not nonbusiness and 60 <= len(sentence) <= 420
+                and (_Q_SUBJECT.search(sentence) or subject.search(sentence)) and _Q_ACTIVITY.search(sentence)
+                and not _Q_DISALLOW.search(sentence)
+                and not re.search(r"[$%]|\d{3,}|\b(?:revenues?|net income|earnings per share|quarter ended)\b", sentence, re.I)):
+            sentences.append(sentence.strip())
+        elif note and sentences:
+            break  # Keep a continuous excerpt; do not stitch across a rejected sentence.
+    return sentences
+
+
+def _quarterly_note_description(raw):
+    """Use the opening of an explicitly labelled 10-Q operating description, never unanchored prose."""
+    from structural import document_blocks
+
+    try:
+        blocks = document_blocks(raw)
+    except (AssertionError, ValueError):
+        # A malformed document should leave this issuer blank, not stop the batch.
+        return []
+    candidates = {}
+    for i, (title, links, _, table, _) in enumerate(blocks):
+        if links or table or not _Q_NOTE.fullmatch(title):
+            continue
+        # Stay in the opening of the real business note, on its side of the next note or item.
+        end = min(i + 13, len(blocks))
+        for j in range(i + 1, end):
+            text, links, _, table, _ = blocks[j]
+            if _Q_NOTE_END.match(text):
+                break
+            label = _Q_NOTE_LABEL.match(text)
+            if links or table or not label:
+                continue
+            body = text[label.end():].strip()
+            if not body and j + 1 < end:
+                text, links, _, table, _ = blocks[j + 1]
+                if not (links or table or _Q_NOTE_END.match(text) or _Q_NOTE_LABEL.match(text)):
+                    body = text
+            sentences = _quarterly_business_sentences(body, _Q_NOTE_SUBJECT, note=True)
+            if sentences:
+                candidates.setdefault(tuple(sentences[:2]), sentences)
+            break  # Never substitute a later section for an unusable opening.
+    return next(iter(candidates.values())) if len(candidates) == 1 else []
+
+
+def _quarterly_result(sentences):
+    description = " ".join(sentences[:2])
+    return {"item_text": "", "paragraphs": sentences, "short_en": description, "full_en": description}
 
 
 def quarterly_description(raw, form):
@@ -505,16 +581,10 @@ def quarterly_description(raw, form):
             continue
         name = re.sub(r'^About\s+', '', line, flags=re.I).strip('.: ')
         subject = re.compile(r'\b'+re.escape(' '.join(name.split()[:2]))+r'\b',re.I) if line.lower().startswith('about ') else _Q_SUBJECT
-        sentences=[]
-        for sentence in re.split(r'(?<=[.!?])\s+(?=[A-Z])', body):
-            if _Q_STOP.search(sentence):
-                break
-            if (60 <= len(sentence) <= 420 and (_Q_SUBJECT.search(sentence) or subject.search(sentence)) and _Q_ACTIVITY.search(sentence)
-                and not _Q_DISALLOW.search(sentence) and not re.search(r"[$%]|\d{3,}|\b(?:revenues?|net income|earnings per share|quarter ended)\b",sentence,re.I)):
-                sentences.append(sentence.strip())
+        sentences = _quarterly_business_sentences(body, subject)
         if sentences:
-            return {"item_text":"", "paragraphs":sentences, "short_en":" ".join(sentences[:2]), "full_en":" ".join(sentences[:2])}
-    return {"item_text":"", "paragraphs":[], "short_en":"", "full_en":""}
+            return _quarterly_result(sentences)
+    return _quarterly_result(_quarterly_note_description(source) if form.startswith('10-Q') else [])
 
 
 def annual_paragraphs(raw, form):

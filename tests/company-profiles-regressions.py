@@ -507,14 +507,14 @@ class DiscoveryTests(unittest.TestCase):
         catalog={'d':[['FOO','Foo',0],['FOO.A','Foo A',0],['DUP','Dup',0],['OTCX','OTC',0],['FOO-W','Warrant',0],['FOO','fund',1]]}
         self.assertEqual(catalog_groups(catalog,ticker_map(data)),({'7':['FOO','FOO.A']},3))
 
-    def run_lookup(self, annual, quarterly, rejected=False, corrupt=False):
+    def run_lookup(self, annual, quarterly, rejected=False, corrupt=False, quarter_form='6-K'):
         from datetime import date
         from discovery import resolve_profile
         from extract import report_profile_text
         a='https://www.sec.gov/Archives/edgar/data/7/000000000726000001/'
         q='https://www.sec.gov/Archives/edgar/data/7/000000000726000002/'
         sub='https://data.sec.gov/submissions/CIK0000000007.json'
-        payload={sub:json.dumps({'cik':8 if corrupt else 7,'filings':{'recent':{'form':['6-K','10-K'],'filingDate':['2026-11-02','2026-03-20'],'reportDate':['2026-09-30','2025-12-31'],'primaryDocument':['q.htm','a.htm'],'accessionNumber':['0000000007-26-000002','0000000007-26-000001']}}}).encode()}
+        payload={sub:json.dumps({'cik':8 if corrupt else 7,'filings':{'recent':{'form':[quarter_form,'10-K'],'filingDate':['2026-11-02','2026-03-20'],'reportDate':['2026-09-30','2025-12-31'],'primaryDocument':['q.htm','a.htm'],'accessionNumber':['0000000007-26-000002','0000000007-26-000001']}}}).encode()}
         payload.update({a+'a.htm':annual,q+'q.htm':quarterly, q+'0000000007-26-000002-index.html':b'<tr><td><a href="/unneeded/e.htm">e.htm</a></td><td>EX-99.1</td></tr>',q+'e.htm':b'<p>Investor conference announcement only.</p>' if rejected else quarterly})
         class Client:
             def get(self,url): return payload[url]
@@ -535,6 +535,72 @@ class DiscoveryTests(unittest.TestCase):
         result=extract_profile_text(q,'10-Q')
         self.assertIn('medical testing devices',result['short_en'])
         self.assertEqual(extract_profile_text(q.replace(b'Nature of Business',b'Other information'),'10-Q')['short_en'],'')
+
+    def test_10q_operating_note_uses_verified_filing_in_annual_first_resolver(self):
+        q = (FIXT / 'vgnt-10q-operating-note.html').read_bytes()
+        annual = (FIXT / 'aapl-item1-snippet.html').read_bytes()
+        self.assertEqual(self.run_lookup(annual, q, quarter_form='10-Q')['source_kind'], 'annual')
+        out = self.run_lookup(b'<p>No annual overview.</p>', q, quarter_form='10-Q')
+        self.assertEqual((out['source_kind'], out['form']), ('quarterly', '10-Q'))
+        self.assertEqual(out['url'], 'https://www.sec.gov/Archives/edgar/data/7/000000000726000002/q.htm')
+        self.assertEqual(out['short_en'], out['full_en'])
+        self.assertTrue(out['short_en'].startswith('We are a global supplier of optimized vehicle architecture solutions'))
+        self.assertIn('Our products provide the signal, power and data distribution', out['short_en'])
+        self.assertNotIn('global leader', out['short_en'])
+        self.assertNotIn('Spin-Off', out['short_en'])
+        self.assertNotIn('historical financial statements', out['short_en'])
+
+    def test_10q_operating_note_generalizes_to_other_formats_and_industries(self):
+        from extract import report_profile_text
+        products = 'The Company provides diagnostic testing services for hospitals and independent clinics.'
+        services = 'We operate regional fiber networks and provide internet access to homes and businesses.'
+        cases = [
+            ('<h2>Note 1 - Organization and Nature of Operations</h2>'
+             '<p><strong>Business Overview:</strong> ' + products + '</p>', products),
+            ('<h2>1.Description of Business and Basis of Presentation</h2>'
+             '<p><b>Company Overview</b></p><p>' + services + '</p>', services),
+        ]
+        for raw, expected in cases:
+            with self.subTest(expected=expected):
+                self.assertEqual(report_profile_text(raw, '10-Q')['short_en'], expected)
+                self.assertEqual(report_profile_text(raw, '10-Q/A')['short_en'], expected)
+                self.assertEqual(report_profile_text(raw, '6-K')['short_en'], '')
+
+    def test_10q_keeps_successful_primary_extraction(self):
+        from extract import report_profile_text
+        existing = 'The Company operates grocery stores and provides home delivery in three states.'
+        q = '<h2>Nature of Business</h2><p>' + existing + '</p>' + (
+            FIXT / 'vgnt-10q-operating-note.html').read_text(encoding='utf-8')
+        self.assertEqual(report_profile_text(q, '10-Q')['short_en'], existing)
+
+    def test_10q_operating_note_does_not_stitch_across_a_rejected_sentence(self):
+        from extract import report_profile_text
+        first = 'We operate regional fiber networks and provide internet access to homes and businesses.'
+        later = 'We provide network equipment and related support to regional broadband operators.'
+        raw = ('<h2>1. Business and Basis of Presentation</h2><p>Nature of Operations: '
+               + first + ' We are the global leader in this business. ' + later + '</p>')
+        self.assertEqual(report_profile_text(raw, '10-Q')['short_en'], first)
+
+    def test_10q_operating_note_rejects_unanchored_hidden_toc_and_nonbusiness(self):
+        from extract import report_profile_text
+        note = '<h2>1. Business and Basis of Presentation</h2>'
+        first = '<p>Nature of operations&mdash;We manufacture medical imaging equipment for hospitals and independent clinics.</p>'
+        other = '<p>Nature of operations&mdash;We offer residential internet access to homes and small businesses in rural areas.</p>'
+        for raw in (
+            first,
+            '<table><tr><td>' + note + '</td></tr></table>' + first,
+            '<a href="#note">' + note + '</a>' + first,
+            note + '<div style="display:none">' + first + '</div>',
+            note + '<h2>2. Accounting Policies</h2>' + first,
+            note + '<p>Basis of presentation: The accompanying statements are unaudited.</p>' + first,
+            note + '<p>Nature of operations:</p><h2>2. Accounting Policies</h2>' + first,
+            note + '<p>Nature of operations: The Company is a global leader that provides diagnostic testing services.</p>',
+            note + '<p>Nature of operations: The Company provides consolidated financial statements prepared on a combined basis.</p>',
+            note + first + note + other,
+            note + first + '<div style="position:absolute;line-height:10pt;top:1..2pt">Broken markup</div>',
+        ):
+            with self.subTest(raw=raw):
+                self.assertEqual(report_profile_text(raw, '10-Q')['short_en'], '')
 
 
 class AutomaticProfileTests(unittest.TestCase):
