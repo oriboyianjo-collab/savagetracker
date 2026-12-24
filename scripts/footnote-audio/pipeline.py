@@ -9,7 +9,6 @@ from pathlib import Path
 import re
 import subprocess
 import tempfile
-import textwrap
 from urllib.error import HTTPError
 from urllib.parse import urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -27,12 +26,11 @@ TRACKS = ('summary', 'full')
 ROW_ID = r'[A-Za-z0-9_-]{1,96}'
 KEY = re.compile(ROW_ID + r'-[a-f0-9]{64}-(?:summary|full)\.mp3')
 LABEL = re.compile(r'footnote-audio-v1;duration=([0-9]{1,4}(?:\.[0-9]{1,3})?)(?:;retired=([0-9]{1,12}))?')
-MODEL = 'hexgrad/Kokoro-82M'
-MODEL_REV = 'f3ff3571791e39611d31c381e3a41a3af07b4987'
-ONNX_MODEL = 'onnx-community/Kokoro-82M-v1.0-ONNX'
-ONNX_REV = '1939ad2a8e416c0acfeecc08a694d14ef25f2231'
-VOICE = 'am_liam'
-SPEED = 1.0
+MODEL = 'gradium/phonon-31m-en'  # Phonon 31M English, Apache-2.0
+VOICE = 'Easton'
+SENTENCE_PAUSE = 0.24  # seconds inserted; measured join pause is 0.30-0.32 with edge pads
+CLAUSE_PAUSE = 0.15  # seconds, only when one sentence must be split
+EDGE_PAD = 0.03  # seconds of silence kept at each unit edge after trimming
 RATE = 24000
 MAX_DURATION = 1800
 MAX_TRACK_BYTES = 15_000_000
@@ -86,7 +84,7 @@ def latest(feed):
 def recipe(row):
     text = scripts(row)
     # Bump the revision if inference/encoding settings change without changing the config or spoken text.
-    fingerprint = sha256(encode_json([1, MODEL_REV, ONNX_REV, VOICE, SPEED, RATE, '64k-mono', 160, text])).hexdigest()
+    fingerprint = sha256(encode_json([2, MODEL, VOICE, RATE, '64k-mono', 'sentence', SENTENCE_PAUSE, text])).hexdigest()
     return {track: (f'{row["id"]}-{fingerprint}-{track}.mp3', text[track]) for track in TRACKS}
 
 
@@ -119,61 +117,125 @@ def apply_audio(feed, resolve):
 
 
 class Synthesizer:
+    """Phonon 31M English, voice Easton. One sentence per synthesis unit:
+    multi-sentence units make Phonon insert ~0.7s sentence-boundary pauses
+    inside the unit, so sentences are synthesized separately, edge-trimmed,
+    and joined with one controlled pause."""
+
     def __init__(self):
         import numpy as np
-        import onnxruntime as ort
-        from huggingface_hub import hf_hub_download
-        from misaki import en, espeak
+        import ptts
 
-        config_path = hf_hub_download(MODEL, 'config.json', revision=MODEL_REV)
-        self.vocab = json.loads(Path(config_path).read_text(encoding='utf-8'))['vocab']
-
-        def asset(name):
-            return hf_hub_download(ONNX_MODEL, name, revision=ONNX_REV)
-
-        options = ort.SessionOptions()
-        # The runner uses ONNX CPU inference, not the PyTorch/CUDA stack.
-        # Limit per-thread working sets on standard runners.
-        options.intra_op_num_threads = min(2, os.cpu_count() or 1)
-        options.inter_op_num_threads = 1
-        options.enable_cpu_mem_arena = False
-        options.enable_mem_pattern = False
-        self.session = ort.InferenceSession(asset('onnx/model.onnx'), options, providers=['CPUExecutionProvider'])
-        self.voices = np.fromfile(asset(f'voices/{VOICE}.bin'), dtype='<f4').reshape(-1, 1, 256)
-        self.g2p = en.G2P(british=False, fallback=espeak.EspeakFallback(british=False), unk='')
         self.np = np
+        self.tts = ptts.TTS(model='hf://' + MODEL, lang='en', voice=VOICE)
+        if self.tts.sample_rate != RATE:
+            raise RuntimeError('unexpected Phonon sample rate')
 
-    def samples(self, segment):
-        phonemes, _ = self.g2p(segment)
-        tokens = [self.vocab[p] for p in phonemes if p in self.vocab]
-        if not tokens or len(tokens) >= min(511, len(self.voices)):
-            raise RuntimeError('invalid phoneme count in a spoken segment')
-        audio, *_ = self.session.run(None, {
-            'input_ids': self.np.asarray([[0, *tokens, 0]], dtype=self.np.int64),
-            'style': self.voices[len(tokens)],
-            'speed': self.np.asarray([SPEED], dtype=self.np.float32),
-        })
-        return audio.reshape(-1)
+    @staticmethod
+    def segments(text):
+        """(unit, pause_after_seconds) pairs. A sentence longer than the
+        model comfortably takes is split at clause boundaries only, never
+        immediately before a number word, and rejoined with a short pause."""
+        units = []
+        for line in text.splitlines():
+            for sentence in re.split(r'(?<=[.!?])\s+', line):
+                sentence = sentence.strip()
+                if not sentence:
+                    continue
+                if len(sentence) <= 450:
+                    units.append((sentence, SENTENCE_PAUSE))
+                    continue
+                pieces = re.split(r'(?<=[,;:])\s+', sentence)
+                buf = ''
+                for piece in pieces:
+                    if buf and len(buf) + 1 + len(piece) > 450:
+                        units.append((buf, CLAUSE_PAUSE))
+                        buf = piece
+                    else:
+                        buf = (buf + ' ' + piece).strip()
+                if buf:
+                    units.append((buf, SENTENCE_PAUSE))
+        if units:
+            units[-1] = (units[-1][0], 0.0)
+        return units
+
+    def longest_pause(self, audio):
+        win = RATE // 100
+        n = len(audio) // win
+        if n == 0:
+            return 0.0
+        rms = self.np.sqrt((audio[:n * win].reshape(n, win) ** 2).mean(axis=1))
+        longest = run = 0
+        for silent in rms < 0.004:
+            run = run + 1 if silent else 0
+            longest = max(longest, run)
+        return longest * 0.01
+
+    def synth_unit(self, unit):
+        # A comma pause inside one sentence occasionally exceeds 0.35s;
+        # another seed for the same sentence usually brings it under.
+        best = None
+        for seed in (None, 7):
+            kwargs = {} if seed is None else {'seed': seed}
+            audio = self.np.asarray(self.tts.synth(unit, **kwargs), dtype=self.np.float32).reshape(-1)
+            if not self.np.isfinite(audio).all():
+                raise RuntimeError('Phonon returned invalid audio samples')
+            audio = self.trimmed(audio)
+            pause = self.longest_pause(audio)
+            if best is None or pause < best[0]:
+                best = (pause, audio)
+            if pause <= 0.35:
+                break
+        return self.cap_pauses(best[1])
+
+    def cap_pauses(self, audio, cap=0.32):
+        # Safety net only: the sentence-per-unit fix removes the stuck
+        # pauses; a rare comma pause still over 0.35s after seed retries
+        # is shortened to cap, keeping speech on both sides untouched.
+        win = RATE // 100
+        n = len(audio) // win
+        rms = self.np.sqrt((audio[:n * win].reshape(n, win) ** 2).mean(axis=1))
+        keep = self.np.ones(len(audio), dtype=bool)
+        start = None
+        for i, silent in enumerate(rms < 0.004):
+            if silent and start is None:
+                start = i
+            if not silent and start is not None:
+                excess = (i - start) * 0.01 - cap
+                if excess > 0:
+                    cut = int(excess * RATE)
+                    mid = (start + i) // 2 * win
+                    keep[mid:mid + cut] = False
+                start = None
+        return audio[keep]
+
+    def trimmed(self, audio):
+        idx = self.np.where(self.np.abs(audio) > 0.004)[0]
+        if len(idx) == 0:
+            raise RuntimeError('Phonon returned silence for a spoken segment')
+        pad = int(RATE * EDGE_PAD)
+        return audio[max(0, idx[0] - pad):min(len(audio), idx[-1] + pad)]
 
     def render(self, text, destination):
+        parts = []
+        frames = 0
+        for unit, pause in self.segments(text):
+            audio = self.synth_unit(unit)
+            if pause:
+                audio = self.np.concatenate(
+                    [audio, self.np.zeros(int(RATE * pause), dtype=self.np.float32)])
+            parts.append(audio)
+            frames += len(audio)
+            if frames > MAX_DURATION * RATE:
+                raise RuntimeError('track exceeds the configured duration limit')
+        if frames < RATE:
+            raise RuntimeError('track is too short')
+        joined = self.np.concatenate(parts)
         with tempfile.TemporaryDirectory() as scratch:
             wav_path = Path(scratch) / 'track.wav'
-            frames = 0
-            chunks = [chunk for line in text.splitlines() for sentence in re.split(r'(?<=[.!?])\s+', line)
-                      for chunk in textwrap.wrap(sentence, 160, break_long_words=False, break_on_hyphens=False)]
             with wave.open(str(wav_path), 'wb') as out:
                 out.setparams((1, 2, RATE, 0, 'NONE', 'not compressed'))
-                for segment in chunks:
-                    audio = self.samples(segment)
-                    if not self.np.isfinite(audio).all():
-                        raise RuntimeError('Kokoro returned invalid audio samples')
-                    frames += len(audio)
-                    if frames > MAX_DURATION * RATE:
-                        raise RuntimeError('track exceeds the configured duration limit')
-                    pcm = (self.np.clip(audio, -1, 1) * 32767).astype('<i2')
-                    out.writeframesraw(pcm.tobytes())
-            if frames < RATE:
-                raise RuntimeError('track is too short')
+                out.writeframes((self.np.clip(joined, -1, 1) * 32767).astype('<i2').tobytes())
             subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', str(wav_path),
                             '-map_metadata', '-1', '-ac', '1', '-ar', str(RATE), '-c:a', 'libmp3lame',
                             '-b:a', '64k', str(destination)], check=True, timeout=90)

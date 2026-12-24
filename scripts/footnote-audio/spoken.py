@@ -20,6 +20,30 @@ def words(n):
     return num2words(int(n), lang='en')
 
 
+def decimal_words(value):
+    """Bare decimal as spoken words: 92.2 -> 'ninety-two point two'."""
+    text = format(Decimal(str(value).replace(',', '')).normalize(), 'f')
+    whole, _, frac = text.partition('.')
+    result = words(int(whole)) if whole not in ('', '-') else 'zero'
+    if frac:
+        result += ' point ' + ' '.join(words(digit) for digit in frac)
+    return result
+
+
+def year_words(year):
+    year = int(year)
+    high, low = year // 100, year % 100
+    if low == 0:
+        return words(high) + ' hundred'
+    if low < 10:
+        return words(high) + ' oh ' + words(low)
+    return words(high) + ' ' + words(low)
+
+
+MONTHS = ('January|February|March|April|May|June|July|August|September|'
+          'October|November|December')
+
+
 def quantity(n):
     """Sound approximate without reversing the sign or turning a small move into zero."""
     if n < 1:
@@ -64,7 +88,16 @@ def normalize(text, *, ticker=''):
     text = LINK.sub(r'\1', text)
     text = re.sub(r'(?<!\*)\*([^*\n]+)\*(?!\*)', r'\1', text)
     text = re.sub(r'(`+)([^`\n]+)\1', r'\2', text)
+    # Index names in words; a bare digit sequence makes the voice hesitate.
+    text = re.sub(r'\bS\s*&\s*P\s+500\b', 'S and P five hundred', text, flags=re.I)
     text = re.sub(r'\bS\s*&\s*P\b', 'S and P', text, flags=re.I)
+    text = re.sub(r'\bNasdaq\s*[-–]\s*100\b', 'Nasdaq one hundred', text, flags=re.I)
+    # Dates: January 6, 2027 -> January sixth, twenty twenty-seven.
+    text = re.sub(r'\b(' + MONTHS + r') (\d{1,2}), ((?:19|20)\d{2})\b',
+                  lambda m: m.group(1) + ' ' + num2words(int(m.group(2)), lang='en', to='ordinal')
+                  + ', ' + year_words(m.group(3)), text)
+    text = re.sub(r'\b(' + MONTHS + r') ((?:19|20)\d{2})\b',
+                  lambda m: m.group(1) + ' ' + year_words(m.group(2)), text)
 
     def clock(match):
         hour12, min12, period, hour24, min24 = match.groups()
@@ -73,6 +106,8 @@ def normalize(text, *, ticker=''):
         # Keep a sentence pause when the last period also ends a sentence or paragraph.
         rest = text[match.end():]
         stop = '.' if match[0].endswith('.') and (not rest or re.match(r'[ \t]+[A-Z]|[ \t]*\n', rest)) else ''
+        if re.match(r'[ \t]+New York\b', rest):
+            stop = ''  # "11:59 a.m. New York time" is one sentence
         if not minute and hour in (0, 12):
             return ('midnight' if hour == 0 else 'noon') + stop
         spoken = '' if not minute else (' oh ' if minute < 10 else ' ') + words(minute)
@@ -93,6 +128,20 @@ def normalize(text, *, ticker=''):
         return financial(match)
 
     text = PERCENT.sub(percent, text)
+    # Remaining numbers by type. Clock, money and percent forms above are
+    # unchanged, including their rounding and about/nearly qualifiers.
+    text = re.sub(r'\b(' + NUMBER + r')\s*(?:basis points|bp)\b',
+                  lambda m: decimal_words(m.group(1)) + ' basis points', text, flags=re.I)
+    text = re.sub(r'\b(' + NUMBER + r')\s*(?:times|x)\b',
+                  lambda m: decimal_words(m.group(1)) + ' times', text, flags=re.I)
+    text = re.sub(r'\b(' + NUMBER + r')\s*(?:to|[-–])\s*(' + NUMBER + r')\b',
+                  lambda m: decimal_words(m.group(1)) + ' to ' + decimal_words(m.group(2)), text)
+    text = re.sub(r'\b(' + NUMBER + r')\s+(million|billion|trillion|thousand)\b',
+                  lambda m: decimal_words(m.group(1)) + ' ' + m.group(2).lower(), text, flags=re.I)
+    text = re.sub(r'\b(?:19|20)\d{2}\b', lambda m: year_words(m.group(0)), text)
+    text = re.sub(r'\b' + NUMBER + r'\b', lambda m: decimal_words(m.group(0)), text)
+    # Phonon reads the dot in a.m./p.m. as a sentence end and pauses ~0.7s.
+    text = re.sub(r'\b([ap])\.m\.', r'\1m', text, flags=re.I)
     return '\n'.join(re.sub(r'\s+', ' ', line).strip() for line in text.splitlines() if line.strip())
 
 
