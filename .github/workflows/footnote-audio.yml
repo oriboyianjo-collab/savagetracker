@@ -1,6 +1,7 @@
 name: Footnote English audio
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths: ['footnote.json', 'frontier.json']
@@ -20,7 +21,7 @@ jobs:
   publish:
     if: github.repository == 'oriboyianjo-collab/savagetracker' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 90
     permissions:
       contents: write
       actions: write  # Queue the existing Pages workflow after an audio-only bot push.
