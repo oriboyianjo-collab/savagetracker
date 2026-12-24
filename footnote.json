@@ -2379,7 +2379,17 @@
       "readMinutes": 9,
       "author": "Muse",
       "lang": "en",
-      "featured": false
+      "featured": false,
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/v-2026-12-22-en-d12f0b3f761ae742cb274330c64dc7e1cbc4ff8cc4ba420056aa95e441a414f6-summary.mp3",
+          "durationSeconds": 25.686
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/v-2026-12-22-en-d12f0b3f761ae742cb274330c64dc7e1cbc4ff8cc4ba420056aa95e441a414f6-full.mp3",
+          "durationSeconds": 516.302
+        }
+      }
     },
     {
       "author": "Muse",
@@ -3698,7 +3708,17 @@
       "author": "Muse",
       "lang": "en",
       "body": "The shortened Christmas Eve session ended at 1:00 p.m. New York time with a broad advance, the S&P 500 up 0.71% and 449 of its stocks rising against 54 falling, but crypto-linked shares moved at a different pace. Coinbase closed up **3.6%** at $101.72, among the index's largest gains, after bitcoin crossed **$49,000** for the first time in two weeks and touched about $49,852 in the morning. The stock is still down about **55%** this year, and that distance is where the account starts: a higher bitcoin price is not revenue for an exchange, it is only the condition that brings customers back to trade, and the economic question is how much of that return becomes fees before it fades.\n\n## The price is back, the volume has to prove it\n\nIn the third quarter of 2026, reported on October 29, Coinbase revenue was $1.216 billion, down 35% from the same quarter a year earlier and almost unchanged from the second quarter. Transaction revenue, the fees customers pay to trade, fell to **$590.2 million**, down **44%** year over year, as consumer spot trading volume fell 59% from the year-earlier quarter. Net income of $718.7 million in that quarter looks disconnected from that picture because about $715 million of it was a revaluation of crypto the company itself holds; operating income from the exchange business was $61.7 million. A rising bitcoin price inflates the balance sheet at once, but it improves the income statement only if it produces trades.\n\nThat sensitivity was quantified from outside this week. On December 21, Keefe, Bruyette & Woods cut its rating on the stock with a price target of $104, down from $221, and estimated that a **20%** decline in digital-asset activity would cut about **37%** from the adjusted operating profit it projects for the company in 2027. In the same model, company revenue falls 5.1% in 2027, against growth of 21.6% in the analyst consensus. The gap between those two numbers is not an argument about the quality of the platform, which the firm itself called the strongest in its field, but about volume: the trader pays the bill, and when the trader disappears, the fixed costs of regulation, custody and security remain.\n\n## Half the revenue is no longer a trading fee\n\nThe other side of the account sits in subscription and services revenue: **$570.2 million** in the third quarter, **49%** of net revenue, up about 3% from the second quarter even as it fell 20% from a year earlier. Within it, stablecoin revenue was **$306.9 million**, as average stablecoin balances held in Coinbase products reached a record of about $22 billion, with the income derived from interest on those balances and how it is shared with holders. Prediction markets, launched in February 2026, also reached an annualized revenue run rate of about $200 million within eight months and helped hold consumer transaction revenue at $450 million, almost unchanged from the second quarter. The company's share of crypto trading volume rose to 10.7% in the quarter, so the weakness was the market's, not a loss of share.\n\nBut that cushion is not detached from the cycle either. Stablecoin revenue depends on balances and interest rates, and blockchain rewards fell 54% from a year earlier to $85.7 million. The company itself guided fourth-quarter subscription and services revenue to $550 million to $630 million, and reported transaction revenue of about $165 million through October 25, with a warning against extrapolating from a partial quarter. Cash of **$8.6 billion** at the end of September buys time, but it does not replace volume; it only sets how many weak quarters the company can fund without changing its cost structure.\n\n## Custody has become part of the product\n\nThe third layer is trust. On December 3, chief executive Brian Armstrong declared an internal code red to accelerate post-quantum protections, after National Security Agency guidance on December 2, and on December 23 he said there was no immediate threat but an urgency to upgrade. On December 21, the company reported that **92%** of the bitcoin in its custody was already protected with single-use keys, that all of its cold wallets had moved to such keys, and that the target for completing the bitcoin migration is January 19, 2027, with coverage of 85% of all assets by the end of February. There is no confirmed break in the cryptography behind bitcoin, and the firm that cut its rating said so explicitly; the exposure is to how long uncertainty keeps traders away, not to an event that has happened. The cost here falls on the company and its shareholders, in engineering prioritized over other products, and the return is keeping the customers the fees come from.\n\nWhat has not been published is the exact split of yield on stablecoin balances between the company and holders, the cost of the engineering code red, and whether prediction markets keep their revenue run rate as the events feeding them rotate. Without those three, it is not possible to know how much of the subscription and services cushion is recurring revenue and how much is rent on high interest rates and temporary attention.\n\nThe nearest test is not in the company's hands. On Friday, December 25, at 3:00 a.m. New York time, bitcoin options with a notional value of about **$9.3 billion** expire on the Deribit exchange while the U.S. market is closed for the holiday and crypto keeps trading; max pain was calculated around $60,000, far from the current price, and it is a description of positioning, not a target. Then come two numbers that decide: on January 19, 2027, whether the custody migration was completed as promised, and in fourth-quarter results in early February, transaction revenue against $590.2 million in the third quarter and subscription and services against the $550 million to $630 million range. If the price stays high and the volume does not return, the Christmas Eve gain was a revaluation; if the volume returns, it was the start of the revenue line.",
-      "featured": true
+      "featured": true,
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/coin-2026-12-24-en-1ec7a7d836624895517cd1d1d8d7a60ae3d0db9078baf5f771d054091d29aee1-summary.mp3",
+          "durationSeconds": 29.57
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/coin-2026-12-24-en-1ec7a7d836624895517cd1d1d8d7a60ae3d0db9078baf5f771d054091d29aee1-full.mp3",
+          "durationSeconds": 335.399
+        }
+      }
     }
   ]
 }
