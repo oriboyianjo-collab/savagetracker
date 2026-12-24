@@ -25,8 +25,8 @@ test('only a new complete valid pair is queued; no replays, edits, partials or s
 test('same exact title in both languages, ordered opt-outs, separate Footnote keys and titles',()=>{
   for(const row of [en,he]){
     const [alert]=frontierAlerts(frontierPairs([en,he]),{on:true,footnote:false},row.lang);
-    assert.equal(alert.key,'fr|article');assert.equal(alert.title,'frontier');assert.equal(alert.body,row.title);
-    assert.equal(notificationTitle(alert),'frontier');
+    assert.equal(alert.key,'fr|article');assert.equal(alert.title,'Frontier');assert.equal(alert.body,row.title);
+    assert.equal(notificationTitle(alert),'Frontier');
   }
   assert.deepEqual(frontierAlerts(frontierPairs([en,he]),{on:false},'en'),[]);
   assert.deepEqual(frontierAlerts(frontierPairs([en,he]),{on:true,frontier:false},'en'),[]);
@@ -45,7 +45,7 @@ test('service worker shows exact header once and forwards article deep link when
   const push=(key)=>new Promise((resolve,reject)=>handlers.get('push')({data:{json:()=>({kind:'frontier',key,title:'wrong',body:en.title,lang:'en'})},waitUntil:p=>p.then(resolve,reject)}));
   config({on:true,frontier:false});await push('fr|article');assert.equal(shown.length,0);
   config({on:true,frontier:true});await Promise.all([push('fr|article'),push('fr|article'),push('fn|bad')]);
-  assert.equal(shown.length,1);assert.equal(shown[0].title,'frontier');assert.equal(shown[0].body,en.title);
+  assert.equal(shown.length,1);assert.equal(shown[0].title,'Frontier');assert.equal(shown[0].body,en.title);
   await new Promise((resolve,reject)=>handlers.get('notificationclick')({notification:{close(){},data:shown[0].data},waitUntil:p=>p.then(resolve,reject)}));
   const link=new URL(opened[0]);assert.equal(link.searchParams.get('al'),'frontier');assert.equal(link.searchParams.get('k'),'fr|article');
 });
@@ -87,7 +87,7 @@ test('Worker waits for exact public bilingual rows, deduplicates, honors toggles
   publicRows=[en,{...he,title:'changed'}];await forceDue();await queue.run();assert.equal(sent.length,0);
   publicRows=[en,he];await forceDue();await queue.run();assert.equal(sent.length,2);
   for(const [type,out] of sent){
-    assert.equal(out.title,'frontier');assert.equal(out.lang,type==='web'?'he':'en');
+    assert.equal(out.title,'Frontier');assert.equal(out.lang,type==='web'?'he':'en');
     const link=new URL(out.url);assert.equal(link.searchParams.get('k'),'fr|article');assert.equal(link.searchParams.get('al'),'frontier');
   }
   assert.equal((await queue.enqueue(payload)).queued,0);await queue.run();assert.equal(sent.length,2);assert.equal(requests.length,3);

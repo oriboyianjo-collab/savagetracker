@@ -49,7 +49,7 @@
     return /^[A-Z][A-Z0-9.\-]{0,14}$/.test(sym)?sym:'';
   };
   function newsNotificationTitle(item){
-    if(item?.kind==='frontier')return 'frontier';
+    if(item?.kind==='frontier')return 'Frontier';
     if(item?.kind==='footnote')return 'The Footnote';
     if(!item||newsCategory(item)==='macro')return 'News';
     const symbols=Array.isArray(item.symbols)?item.symbols:[];
@@ -57,7 +57,7 @@
     return ticker?ticker+' News':'News';
   }
   function notificationTitle(item,fallback=''){
-    if(item.kind==='frontier')return 'frontier';
+    if(item.kind==='frontier')return 'Frontier';
     if(item.kind==='footnote')return 'The Footnote';
     if(item.kind!=='news'||String(item.key||'').startsWith('more|'))return fallback;
     const title=item.notificationTitle||item.title;
@@ -99,7 +99,7 @@
     if(!prefs||prefs.on===false||prefs.frontier===false)return [];
     return pairs.map(pair=>{
       const row=lang==='he'?pair.he:pair.en;
-      return {key:'fr|'+pair.id,kind:'frontier',sym:row.ticker,title:'frontier',body:row.title,lang:row.lang};
+      return {key:'fr|'+pair.id,kind:'frontier',sym:row.ticker,title:'Frontier',body:row.title,lang:row.lang};
     });
   }
   const has = v => v!=null && String(v).trim()!=='' && !/^(לא|n\/?a|-|—)$/i.test(String(v).trim());

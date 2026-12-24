@@ -13462,7 +13462,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 498;
+const APP_VER = 499;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{
@@ -14084,7 +14084,7 @@ function pnNativePrefs(){return Object.assign({},pnPayload(),{newsHold:false,new
 let pnNewsExpanded=false,pnInboxExpanded=false;
 function pnInboxHtml(){const L=alList.filter(a=>alFilter==='all'||a.kind===alFilter);return `<div class="set-sec"><div style="display:flex;justify-content:space-between;align-items:center"><div class="al-f" id="alF">${[['all',I18n.p("ui-1450","הכל")],['news',I18n.p("ui-1451","חדשות")],['rep',I18n.p("ui-1452","דוחות")],['px',I18n.p("ui-1453","מחיר")]].map(([k,l])=>`<button data-f="${k}" class="${alFilter===k?'on':''}">${l}</button>`).join('')}</div></div>
       ${alUnread()?`${I18n.p("ui-1454","<button class=\"btn btn-light btn-block\" id=\"alReadAll\" style=\"margin-bottom:8px\">✓ סמן הכל כנקרא</button>")}`:''}
-      ${L.length ? L.map((a,i)=>`<div class="al-it ${a.read?'':'new'}" data-i="${esc(a.key)}"><span class="ic">${alIc(a.kind)}</span><div><b>${esc(a.title)}</b><p>${esc(a.body||'')}</p><span class="t">${alAgo(a.t)}</span></div></div>`).join('') : I18n.p("ui-1455","<div class=\"al-note\" style=\"text-align:center;padding:24px 0\">אין התראות עדיין</div>")}
+      ${L.length ? L.map((a,i)=>`<div class="al-it ${a.read?'':'new'}" data-i="${esc(a.key)}"><span class="ic">${alIc(a.kind)}</span><div><b>${esc(a.kind==='frontier'?'Frontier':a.title)}</b><p>${esc(a.body||'')}</p><span class="t">${alAgo(a.t)}</span></div></div>`).join('') : I18n.p("ui-1455","<div class=\"al-note\" style=\"text-align:center;padding:24px 0\">אין התראות עדיין</div>")}
       ${alList.length?`${I18n.p("ui-1456","<button class=\"btn btn-light btn-block\" id=\"alClear\" style=\"margin-top:10px\">🗑️ ניקוי הרשימה</button>")}`:''}</div>`;}
 function pnLayout(){const top=$('alToList');if(top)top.remove();const news=[...document.querySelectorAll('#alertsCard .set-sec')].find(x=>x.querySelector('#pnMode'));if(!news)return;
  const details=document.createElement('details');details.id='pnNewsGroup';details.open=pnNewsExpanded;details.innerHTML=`<summary style="cursor:pointer;min-height:48px;font-weight:700;font-size:18px;display:flex;justify-content:space-between;align-items:center;list-style:none"><span>${pnText('📰 כל החדשות','📰 All news')}</span><span id="pnNewsFoldLabel" style="font-weight:400;font-size:13px;color:var(--muted)">${pnNewsExpanded?pnText('כיווץ ⌃','Collapse ⌃'):pnText('פתיחה ⌄','Expand ⌄')}</span></summary>`;
@@ -14238,7 +14238,7 @@ function alRender(){ const c = $('alertsCard'); if(!c || !alView) return;
     const L = alList.filter(a=>alFilter==='all' || a.kind===alFilter);
     c.innerHTML = bar(I18n.p("ui-1449","📬 רשימת ההתראות")) + `<div class="set-sec"><div style="display:flex;justify-content:space-between;align-items:center"><div class="al-f" id="alF">${[['all',I18n.p("ui-1450","הכל")],['news',I18n.p("ui-1451","חדשות")],['rep',I18n.p("ui-1452","דוחות")],['px',I18n.p("ui-1453","מחיר")]].map(([k,l])=>`<button data-f="${k}" class="${alFilter===k?'on':''}">${l}</button>`).join('')}</div></div>
       ${alUnread()?`${I18n.p("ui-1454","<button class=\"btn btn-light btn-block\" id=\"alReadAll\" style=\"margin-bottom:8px\">✓ סמן הכל כנקרא</button>")}`:''}
-      ${L.length ? L.map((a,i)=>`<div class="al-it ${a.read?'':'new'}" data-i="${esc(a.key)}"><span class="ic">${alIc(a.kind)}</span><div><b>${esc(a.title)}</b><p>${esc(a.body||'')}</p><span class="t">${alAgo(a.t)}</span></div></div>`).join('') : I18n.p("ui-1455","<div class=\"al-note\" style=\"text-align:center;padding:24px 0\">אין התראות עדיין</div>")}
+      ${L.length ? L.map((a,i)=>`<div class="al-it ${a.read?'':'new'}" data-i="${esc(a.key)}"><span class="ic">${alIc(a.kind)}</span><div><b>${esc(a.kind==='frontier'?'Frontier':a.title)}</b><p>${esc(a.body||'')}</p><span class="t">${alAgo(a.t)}</span></div></div>`).join('') : I18n.p("ui-1455","<div class=\"al-note\" style=\"text-align:center;padding:24px 0\">אין התראות עדיין</div>")}
       ${alList.length?`${I18n.p("ui-1456","<button class=\"btn btn-light btn-block\" id=\"alClear\" style=\"margin-top:10px\">🗑️ ניקוי הרשימה</button>")}`:''}</div>`;
   } else {
     const S = alSyms(), syms = S.hold.concat(S.watch), n = alUnread(), perm = alSN ? alSNPerm() : 'Notification' in window ? Notification.permission : 'unsupported';
@@ -14359,7 +14359,7 @@ I18n.bind(()=>{INST_RANGES[0][1]=I18n.p("ui-0373","יום");INST_RANGES[1][1]=I1
   b.addEventListener('click', e=>{ e.stopPropagation(); v=!v; try{ localStorage.setItem(K, v?'1':'0'); }catch(_){} ap(v); });
   top.addEventListener('click', e=>{ if(v && !e.target.closest('button')){ v=false; try{ localStorage.setItem(K,'0'); }catch(_){} ap(false); } }); })();
 </script>
-<script src="alerts-core.js?v=274"></script>
+<script src="alerts-core.js?v=499"></script>
 <style>
 .al-row{display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:10px}
 .al-row h4{margin:0}.al-sub{font-size:.78rem;color:var(--muted);margin-top:3px}.al-chev{color:var(--primary);font-size:1.5rem;line-height:1}
