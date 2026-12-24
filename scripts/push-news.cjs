@@ -201,7 +201,7 @@ function scoreNewsForPush(items, opts = {}) {
   }
   return { news: out, omitted, errors, held, capped, folded, released, seen, openingCount };
 }
-module.exports = { freshNewsIds, footnoteCandidates, publicationPayload, newsCandidates, alertReports, scoreNewsForPush, loadPushState, savePushState, freshState, STATE_FILE };
+module.exports = { freshNewsIds, footnoteCandidates, frontierCandidates, publicationPayload, newsCandidates, alertReports, scoreNewsForPush, loadPushState, savePushState, freshState, STATE_FILE };
 
 // A complete pair is one publication. Missing/unavailable snapshots never replay the archive.
 function footnoteCandidates(before,after){
@@ -211,25 +211,34 @@ function footnoteCandidates(before,after){
   return pair(after.items).filter(row=>!had.has(row.id));
 }
 
+// Only pairs that become complete in the exact triggering commit range. No snapshot, no replay.
+function frontierCandidates(before,after){
+  if(!Array.isArray(before?.items)||!Array.isArray(after?.items))return [];
+  const pair=globalThis.AlertsCore.frontierPairs;
+  const had=new Set(pair(before.items).map(row=>row.id));
+  return pair(after.items).filter(row=>!had.has(row.id));
+}
+
 // Keep notification metadata beside the exact public rows; schema 2 hashes each row as-is.
-function publicationPayload(commit,commitTime,news,reports,footnotes=[]){
+function publicationPayload(commit,commitTime,news,reports,footnotes=[],frontiers=[]){
   const newsMeta=[];
   const publicNews=news.map(({score,score_type,push_title:_,...item})=>{
     newsMeta.push({id:newsId(item),score,score_type,push_title:globalThis.AlertsCore.newsNotificationTitle(item)});
     return item;
   });
-  return {schema:2,commit,commitTime,news:publicNews,reports,newsMeta,footnotes};
+  return {schema:2,commit,commitTime,news:publicNews,reports,newsMeta,footnotes,...(frontiers.length?{frontiers}:{})};
 }
 
 if (require.main === module) (async () => {
   if (!key)throw new Error('PUSH_NEWS_KEY missing; nothing queued');
   const after = arg('after') || 'HEAD', before = arg('before');
-  let news = [], reports = [], footnotes = [], updates, mutedHoldIds, scoreNews = false;
+  let news = [], reports = [], footnotes = [], frontiers = [], updates, mutedHoldIds, scoreNews = false;
   if(arg('test'))throw new Error('Test sends disabled; use local queue tests');
-  const changed=before&&git('diff','--name-only',before,after,'--','news.json','reports.json','footnote.json');
-  const footnoteOnly=typeof changed==='string'&&changed.trim()==='footnote.json';
+  const changed=before&&git('diff','--name-only',before,after,'--','news.json','reports.json','footnote.json','frontier.json');
+  const journalOnly=typeof changed==='string'&&changed.trim()!==''&&changed.trim().split('\n').every(f=>f==='footnote.json'||f==='frontier.json');
   footnotes=footnoteCandidates(show(before,'footnote.json'),show(after,'footnote.json'));
-  if(!footnoteOnly){
+  frontiers=frontierCandidates(show(before,'frontier.json'),show(after,'frontier.json'));
+  if(!journalOnly){
     const n = show(after, 'news.json'); if(!Array.isArray(n))throw new Error('Exact triggering news version unavailable; refusing moving-main fallback');
     scoreNews = n.length > 0;   // preserve overnight release even when no new IDs qualify for the candidate list
     // Full original records preserve IDs, clocks, versions and verified translations for public readiness checks.
@@ -242,7 +251,7 @@ if (require.main === module) (async () => {
     if (Array.isArray(r1) && Array.isArray(r0)) reports = alertReports(r0, r1);   // only rows whose change can raise a new alert
 
   }
-  if (!scoreNews && !reports.length && !footnotes.length) { console.log('push-news: nothing to send (0 new items; feed unchanged)'); return; }
+  if (!scoreNews && !reports.length && !footnotes.length && !frontiers.length) { console.log('push-news: nothing to send (0 new items; feed unchanged)'); return; }
   const commit=git('rev-parse',after)?.trim();if(!commit)throw new Error('Exact commit unavailable');
   const commitTime=Number(git('show','-s','--format=%ct',after)?.trim())*1000;
   let st = null;
@@ -276,8 +285,8 @@ if (require.main === module) (async () => {
       news = [];
     }
   }
-  if (!news.length && !reports.length && !footnotes.length) { if (st) savePushState(st); console.log('push-news: nothing to send (0 new items; feed unchanged)'); return; }
-  const body = JSON.stringify(publicationPayload(commit, commitTime, news, reports, footnotes));
+  if (!news.length && !reports.length && !footnotes.length && !frontiers.length) { if (st) savePushState(st); console.log('push-news: nothing to send (0 new items; feed unchanged)'); return; }
+  const body = JSON.stringify(publicationPayload(commit, commitTime, news, reports, footnotes, frontiers));
   if(Buffer.byteLength(body)>1000000)throw new Error('Publication intent exceeds safe request size');
   // Retry transient failures (network, 429, 5xx such as a Cloudflare daily-limit 500) with backoff: ~3.5 min in total.
   // Fail fast only on a definite configuration answer from the Worker (401 key, 404 route, JSON 503 "not configured").
@@ -286,7 +295,13 @@ if (require.main === module) (async () => {
     try {
       const r = await fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Push-Key': key }, body, signal: AbortSignal.timeout(25000) });
       const t = await r.text();
-      if (r.ok) { if (st) savePushState(st); console.log('push-news: ok ' + t.slice(0, 300)); return; }
+      if (r.ok) {
+        if(frontiers.length){
+          let ack;try{ack=JSON.parse(t);}catch(e){}
+          if(ack?.frontierAccepted!==frontiers.length)throw Object.assign(new Error('Worker did not confirm all Frontier intents; confirm the deployed Worker version, then retry the exact commit range'),{fatal:true});
+        }
+        if (st) savePushState(st); console.log('push-news: ok ' + t.slice(0, 300)); return;
+      }
       let cfg = r.status === 401 || r.status === 404;
       if (r.status === 503) { try { cfg = !!JSON.parse(t).error; } catch (e) {} }
       if (cfg) throw Object.assign(new Error('Worker rejected queue ingest: '+r.status+' '+t.slice(0,120)), { fatal: true });

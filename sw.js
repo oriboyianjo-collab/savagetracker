@@ -1,11 +1,11 @@
 // Simple service worker: caches the app shell for offline use. Price APIs are never cached.
 // Company logos (Parqet / FMP image URLs – only a ticker in the URL) go to their own runtime cache, cache-first, capped at
 // LOGO_MAX entries (oldest dropped). It survives app updates (not tied to the shell version).
-const CACHE = 'portfolio-shell-v496';
+const CACHE = 'portfolio-shell-v497';
 const LOGO_CACHE = 'portfolio-logos-v1', LOGO_MAX = 120;
 const NEWS_ARCH_CACHE = 'savage-news-archive-v1', NEWS_ARCH_MAX = 96; // verified versioned pages; bounded across generations
 const AL_CACHE = 'savage-alerts-v1', AL_CFG = './__alerts/cfg', AL_FOOTNOTE = './__alerts/footnote';   // v187: alerts state shared with the page (prefs, ticker lists, seen keys, pending items) – on this device only
-const SHELL = ['./portfolio-currency.js?v=partial-value-1','./portfolio-fx.js','./portfolio-tax-fx.js','./mini-ema.js','./mini-ema.css','./mini-sma.js','./mini-sma.css','./chart-tools.css?v=267','./', './index.html', './logos/spdr.png', './logos/ishares.png', './manifest.json', './icon-192.png?v=33', './icon-512.png?v=33', './icon-maskable-512.png?v=33', './apple-touch-icon.png?v=33', './logo.svg?v=33', './favicon-32.png?v=33', './tax-data.json?v=33', './alerts-core.js?v=273', './badge-mono-96.png','./i18n-runtime.js','./i18n-en.js','./content-language.js',
+const SHELL = ['./portfolio-currency.js?v=partial-value-1','./portfolio-fx.js','./portfolio-tax-fx.js','./mini-ema.js','./mini-ema.css','./mini-sma.js','./mini-sma.css','./chart-tools.css?v=267','./', './index.html', './logos/spdr.png', './logos/ishares.png', './manifest.json', './icon-192.png?v=33', './icon-512.png?v=33', './icon-maskable-512.png?v=33', './apple-touch-icon.png?v=33', './logo.svg?v=33', './favicon-32.png?v=33', './tax-data.json?v=33', './alerts-core.js?v=274', './badge-mono-96.png','./i18n-runtime.js','./i18n-en.js','./content-language.js',
   './sc-charts.js', './chart-prefs.js', './chart-prefs.css',
   'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js'];   // Excel reader for the bank-file import (code only; files are parsed on the device)
 self.addEventListener('install', e => {
@@ -83,7 +83,7 @@ self.addEventListener('fetch', e => {
 });
 
 // ---- v187: alerts (news / earnings reports / price moves) ----
-try{ importScripts('./alerts-core.js?v=273','./content-language.js'); }catch(e){}
+try{ importScripts('./alerts-core.js?v=274','./content-language.js'); }catch(e){}
 const alGet = () => caches.open(AL_CACHE).then(c=>c.match(AL_CFG)).then(r=>r ? r.json() : null).catch(()=>null);
 const alPut = cfg => caches.open(AL_CACHE).then(c=>c.put(AL_CFG, new Response(JSON.stringify(cfg), {headers:{'Content-Type':'application/json'}}))).catch(()=>null);
 const alNotifyText = (s, lang) => (self.AlertsCore && self.AlertsCore.notifyText) ? self.AlertsCore.notifyText(s, lang) : (s||'');
@@ -157,6 +157,13 @@ async function alPeriodic(){   // background check (Chrome/Android installed PWA
 self.addEventListener('periodicsync', e => { if(e.tag === 'savage-alerts') e.waitUntil(alPeriodic()); });
 self.addEventListener('push', e => {   // Web Push from the Cloudflare Worker: {key, kind, sym, title, body}
   let d = {}; try{ d = e.data ? e.data.json() : {}; }catch(_){ d = {title: e.data ? e.data.text() : ''}; }
+  if(d.kind==='frontier'){
+    // Server-only: do not poll or replay the Frontier archive. Serialize receipts for repeated pushes.
+    e.waitUntil(alFootnoteQueue(async()=>{
+      const cfg=await alGet();if(!cfg?.prefs?.on||cfg.prefs.frontier===false||!/^fr\|[a-z0-9][a-z0-9-]{0,95}$/.test(d.key||''))return;
+      await alAdd([{...d,title:'frontier'}],true);
+    }));return;
+  }
   if(d.kind==='footnote'){
     e.waitUntil(alFootnoteQueue(async()=>{
       const cfg=await alGet();if(!cfg?.prefs?.on||cfg.prefs.footnote===false)return;

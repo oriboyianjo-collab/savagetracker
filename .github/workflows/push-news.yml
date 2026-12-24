@@ -5,7 +5,7 @@ name: push-news
 on:
   push:
     branches: [main]
-    paths: ['news.json', 'reports.json', 'footnote.json']
+    paths: ['news.json', 'reports.json', 'footnote.json', 'frontier.json']
   workflow_dispatch:
     inputs:
       test_title:

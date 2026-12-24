@@ -49,6 +49,7 @@
     return /^[A-Z][A-Z0-9.\-]{0,14}$/.test(sym)?sym:'';
   };
   function newsNotificationTitle(item){
+    if(item?.kind==='frontier')return 'frontier';
     if(item?.kind==='footnote')return 'The Footnote';
     if(!item||newsCategory(item)==='macro')return 'News';
     const symbols=Array.isArray(item.symbols)?item.symbols:[];
@@ -56,6 +57,7 @@
     return ticker?ticker+' News':'News';
   }
   function notificationTitle(item,fallback=''){
+    if(item.kind==='frontier')return 'frontier';
     if(item.kind==='footnote')return 'The Footnote';
     if(item.kind!=='news'||String(item.key||'').startsWith('more|'))return fallback;
     const title=item.notificationTitle||item.title;
@@ -85,6 +87,19 @@
       const row=lang==='he'?pair.he:pair.en;
       return {key:'fn|'+pair.id,kind:'footnote',sym:row.ticker,title:'The Footnote',
         body:(row.ticker?row.ticker+' — ':'')+row.title,lang:row.lang};
+    });
+  }
+  // Frontier uses explicit language variants and a distinct notification key namespace.
+  function frontierPairs(items){
+    const rows=(Array.isArray(items)?items:[]).filter(row=>
+      (row?.lang==='he'||row?.lang==='en')&&typeof row.id==='string'&&row.id.endsWith('-'+row.lang));
+    return footnotePairs(rows);
+  }
+  function frontierAlerts(pairs,prefs,lang){
+    if(!prefs||prefs.on===false||prefs.frontier===false)return [];
+    return pairs.map(pair=>{
+      const row=lang==='he'?pair.he:pair.en;
+      return {key:'fr|'+pair.id,kind:'frontier',sym:row.ticker,title:'frontier',body:row.title,lang:row.lang};
     });
   }
   const has = v => v!=null && String(v).trim()!=='' && !/^(לא|n\/?a|-|—)$/i.test(String(v).trim());
@@ -134,5 +149,5 @@
     if(s.charAt(0)===RLM || s.charAt(0)===RLE) return s;
     return RLM+RLE+s+PDF;
   }
-  g.AlertsCore = {SECTORS,newsSelection,taggedSymbols,newsSectors,matchNews,newsCategory,newsNotificationTitle,notificationTitle,footnotePairs,footnoteAlerts,detect, newsSyms, ilDate, H, newestNews, notifyText};
+  g.AlertsCore = {SECTORS,newsSelection,taggedSymbols,newsSectors,matchNews,newsCategory,newsNotificationTitle,notificationTitle,footnotePairs,footnoteAlerts,frontierPairs,frontierAlerts,detect, newsSyms, ilDate, H, newestNews, notifyText};
 })(typeof self!=='undefined' ? self : globalThis);
