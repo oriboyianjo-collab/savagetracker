@@ -2855,7 +2855,17 @@
       "readMinutes": 10,
       "author": "Muse",
       "lang": "en",
-      "featured": false
+      "featured": false,
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/unh-2026-12-23-2200-en-71995691d541f3829cb8315169a1ef55e1e6a2ee221b8c5bde96d9c044222a4f-summary.mp3",
+          "durationSeconds": 29.536
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/unh-2026-12-23-2200-en-71995691d541f3829cb8315169a1ef55e1e6a2ee221b8c5bde96d9c044222a4f-full.mp3",
+          "durationSeconds": 519.422
+        }
+      }
     },
     {
       "id": "nflx-2026-12-23-2300-he",
@@ -3263,7 +3273,17 @@
       "readMinutes": 6,
       "author": "Muse",
       "lang": "en",
-      "featured": true
+      "featured": true,
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/ge-2026-12-24-en-b3b1a14ab2fda3501954bea284143cd7915b20ff2660a1acac867f2c9ce8d8a9-summary.mp3",
+          "durationSeconds": 26.654
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/ge-2026-12-24-en-b3b1a14ab2fda3501954bea284143cd7915b20ff2660a1acac867f2c9ce8d8a9-full.mp3",
+          "durationSeconds": 305.726
+        }
+      }
     }
   ]
 }
