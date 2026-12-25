@@ -1763,7 +1763,17 @@
       "ticker": "MSFT",
       "time": "19:00",
       "title": "Microsoft offers to sell defense at the cost of compute, while it collects the tax itself (MSFT)",
-      "featured": false
+      "featured": false,
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/msft-2026-12-21-1900-en-179837432f3b337072dab1827460c152749023db393ba95e49b3aa34baaf4b78-summary.mp3",
+          "durationSeconds": 38.8
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/msft-2026-12-21-1900-en-179837432f3b337072dab1827460c152749023db393ba95e49b3aa34baaf4b78-full.mp3",
+          "durationSeconds": 479.174
+        }
+      }
     },
     {
       "id": "amat-2026-12-21-2000-he",
@@ -1791,7 +1801,17 @@
       "readMinutes": 8,
       "author": "Muse",
       "lang": "en",
-      "featured": false
+      "featured": false,
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/amat-2026-12-21-2000-en-6e60485902c5acc5cc0aecbd0f7ea8c572deb2c77b90d0988a025c43d9d8d8e8-summary.mp3",
+          "durationSeconds": 41.258
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/amat-2026-12-21-2000-en-6e60485902c5acc5cc0aecbd0f7ea8c572deb2c77b90d0988a025c43d9d8d8e8-full.mp3",
+          "durationSeconds": 414.498
+        }
+      }
     },
     {
       "date": "2026-12-21",
