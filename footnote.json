@@ -1567,7 +1567,17 @@
       "ticker": "AAPL",
       "time": "12:00",
       "title": "Apple closes the Siri claims window today, and the AI bill is only opening (AAPL)",
-      "featured": false
+      "featured": false,
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/aapl-2026-12-21-1200-en-5c5d359018c89290654b35d1f86b649abe5a57d9e6443e9de62165867c695e15-summary.mp3",
+          "durationSeconds": 45.866
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/aapl-2026-12-21-1200-en-5c5d359018c89290654b35d1f86b649abe5a57d9e6443e9de62165867c695e15-full.mp3",
+          "durationSeconds": 561.427
+        }
+      }
     },
     {
       "date": "2026-12-21",
@@ -4330,7 +4340,17 @@
       "lang": "en",
       "ticker": "AMZN",
       "category": "COMPANY REVIEW",
-      "featured": true
+      "featured": true,
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/amzn-2026-12-25-1900-en-d8af4e55b5922d626d14f20826c7e663094dfa6372684d9db1775a766874b012-summary.mp3",
+          "durationSeconds": 27.939
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/amzn-2026-12-25-1900-en-d8af4e55b5922d626d14f20826c7e663094dfa6372684d9db1775a766874b012-full.mp3",
+          "durationSeconds": 502.5
+        }
+      }
     }
   ]
 }
