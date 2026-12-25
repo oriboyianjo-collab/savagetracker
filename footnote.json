@@ -1651,7 +1651,17 @@
       "ticker": "AMZN",
       "time": "15:00",
       "title": "Amazon: a signed contract for existing power, a funded option on power not yet built (AMZN)",
-      "featured": false
+      "featured": false,
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/amzn-2026-12-21-1500-en-20baee373f3eb761dde84b1f267f1e9118873fcfbb3212e342409ac4511f8726-summary.mp3",
+          "durationSeconds": 42.113
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/amzn-2026-12-21-1500-en-20baee373f3eb761dde84b1f267f1e9118873fcfbb3212e342409ac4511f8726-full.mp3",
+          "durationSeconds": 514.3
+        }
+      }
     },
     {
       "id": "avgo-2026-12-21-1600-he",
@@ -4262,7 +4272,17 @@
       "summary": "Anthropic's record close was set in a shortened, thin session, on a small slice of its shares, while the value is assigned to the whole company. Against a new model sold at the same price and a multiplying base of large customers stand heavy compute commitments and a float that widens quickly. On January 5, 2027, it will become clear for the first time whether ordinary demand, with no scheduled index buyer, absorbs the new supply.",
       "ticker": "ANT",
       "time": "17:00",
-      "title": "Anthropic closed at a record on a narrow float, and in January the float widens (ANT)"
+      "title": "Anthropic closed at a record on a narrow float, and in January the float widens (ANT)",
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/ant-2026-12-25-en-980ac129398474f94f53927d7600abf01f1dff7f32bbbc4bae4226d05bf0ab2d-summary.mp3",
+          "durationSeconds": 26.662
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/ant-2026-12-25-en-980ac129398474f94f53927d7600abf01f1dff7f32bbbc4bae4226d05bf0ab2d-full.mp3",
+          "durationSeconds": 577.152
+        }
+      }
     }
   ]
 }
