@@ -6,11 +6,14 @@ import re
 from datetime import date
 from urllib.error import HTTPError
 
+from canada import AIF_EXTRACTOR_VERSION, aif_profile_text, annual_information_exhibit
 from extract import EXTRACTOR_VERSION, QUARTERLY_EXTRACTOR_VERSION, html_to_text, is_boilerplate_text
 from inventory import ANNUAL_FORMS
 from sec_http import TransientDefer
 
 TICKERS = 'https://www.sec.gov/files/company_tickers_exchange.json'
+US_PROFILE_EXCHANGES = frozenset({'nasdaq', 'nyse', 'cboe', 'nyse american', 'nyse arca', 'nyse national', 'iex', 'txse'})
+NON_COMPANY_SECURITY = re.compile(r'\b(?:(?-i:ETNs?)|exchange[- ]traded notes?|capital trust\s+(?:[ivxlcdm]+|\d+))\b', re.I)
 QUARTER_FORMS = {'10-Q', '10-Q/A', '6-K', '6-K/A'}
 DATE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 ACCESSION = re.compile(r'^\d{10}-\d{2}-\d{6}$')
@@ -36,7 +39,7 @@ def ticker_map(data):
     for row in data.get('data') or []:
         if not isinstance(row, list) or len(row) != len(fields) or not str(row[ci]).isdigit():
             continue
-        if str(row[ei]).lower() not in {'nasdaq', 'nyse', 'cboe', 'nyse american', 'nyse arca', 'nyse national', 'iex'}:
+        if str(row[ei]).strip().lower() not in US_PROFILE_EXCHANGES:
             continue
         pairs.setdefault(str(row[ti]).upper(), set()).add(str(int(row[ci])))
     if not pairs:
@@ -48,7 +51,7 @@ def catalog_groups(catalog, mapping):
     groups = {}; unmatched = 0
     seen = set()
     for row in catalog.get('d') or []:
-        if not isinstance(row, list) or len(row)<3 or row[2] != 0:
+        if not isinstance(row, list) or len(row)<3 or row[2] != 0 or NON_COMPANY_SECURITY.search(str(row[1])):
             continue
         sym = str(row[0]).upper()
         if sym in seen or not re.fullmatch(r'[A-Z0-9][A-Z0-9.\-]{0,14}',sym):
@@ -133,6 +136,13 @@ def resolve_profile(client, cik, existing, today, extract):
     for group, batch in (('annual',annual[:4]),('quarterly',quarterly[:24])):
         version = EXTRACTOR_VERSION if group == 'annual' else QUARTERLY_EXTRACTOR_VERSION
         for r in batch:
+            if (r['form'].startswith('40-F') and existing and existing.get('source_section') == 'annual_information_form'
+                    and existing.get('source_kind') == 'annual' and existing.get('extractor') == version
+                    and existing.get('aif_extractor') == AIF_EXTRACTOR_VERSION and existing.get('accession') == r['accession']
+                    and existing.get('filing_date') == r['filing_date'] and existing.get('form') == r['form']
+                    and str(existing.get('url', '')).startswith(r['url'].rsplit('/', 1)[0] + '/')
+                    and existing.get('short_en') and existing.get('full_en')):
+                return {**existing, 'cik':cik}
             if existing and existing.get('source_kind')==group and existing.get('extractor')==version and (group == 'annual' or not is_boilerplate_text(existing.get('short_en',''))) and (existing.get('url')==r['url'] or (r['form'].startswith('6-K') and existing.get('accession')==r['accession'] and str(existing.get('url','')).startswith(r['url'].rsplit('/',1)[0]+'/'))) and existing.get('form')==r['form'] and existing.get('filing_date')==r['filing_date'] and existing.get('short_en') and existing.get('full_en'):
                 return {**existing,'cik':cik,'source_kind':group,'accession':r['accession']}
             body=sec_body(client,r['url']); urls=[(r['url'],body)]
@@ -152,4 +162,15 @@ def resolve_profile(client, cik, existing, today, extract):
                 text=extract(body,r['form'])
                 if text['short_en']:
                     return {**r,**text,'url':url,'source_kind':group,'body':body}
+            if r['form'].startswith('40-F'):
+                # The cover may reference the actual annual business disclosure in an attached AIF.
+                try:
+                    exhibit = annual_information_exhibit(client, r, body)
+                except HTTPError as e:
+                    raise TransientDefer(e.code, r['index']) from e
+                exhibit_body = sec_body(client, exhibit) if exhibit else None
+                if exhibit_body and (para := aif_profile_text(exhibit_body)):
+                    return {**r,'url':exhibit,'body':exhibit_body,'source_kind':'annual',
+                            'source_section':'annual_information_form','aif_extractor':AIF_EXTRACTOR_VERSION,
+                            'short_en':para,'full_en':para}
     return None

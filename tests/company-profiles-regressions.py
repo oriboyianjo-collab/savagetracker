@@ -122,6 +122,27 @@ class ExtractTests(unittest.TestCase):
         raw = 'Item 1. Business\n\n1\n\nItem 1A. Risk Factors\n\n4\n\nItem 4.\n\nMine Safety Disclosures\n\nWe operate a dangerous mine.'
         self.assertEqual(report_profile_text(raw, '10-K')['short_en'], '')
 
+    def test_business_list_preserves_operating_words_instead_of_listing_or_definition(self):
+        from extract import report_profile_text
+        lead = 'The primary activities in which we are engaged are as follows:'
+        bullets = ['• freight transportation;', '◦ regional rail operations; and', '• warehouse and logistics services.']
+        raw = ('<h2>Item 1. Business</h2><h3>Overview</h3>'
+               '<p>Example Transport LP is a Delaware limited partnership with common units publicly traded on the NYSE under the ticker symbol EXMP.</p>'
+               '<p>Unless the context requires otherwise, references to “we” refer to Example Transport.</p><p>'+lead+'</p>'
+               + ''.join('<p>'+b+'</p>' for b in bullets)
+               + '<h2>Item 1A. Risk Factors</h2><p>Do not select this.</p>')
+        self.assertEqual(report_profile_text(raw, '10-K')['short_en'], ' '.join([lead,*bullets]))
+
+    def test_ownership_only_and_context_prefaces_do_not_supersede_operating_prose(self):
+        from extract import report_profile_text
+        actual = 'We distribute motor fuel and provide storage services to commercial customers.'
+        for preface in ('We are a Delaware master limited partnership. We are managed by our General Partner.',
+                        'Unless the context otherwise requires, references to “we” refer to the company.'):
+            raw = '<h2>Item 1. Business</h2><h3>Overview</h3><p>'+preface+'</p><p>'+actual+'</p>'
+            self.assertEqual(report_profile_text(raw, '10-K')['short_en'], actual)
+        both = 'The Company manufactures medical devices. Its shares are publicly traded on the NYSE under the ticker symbol EXMP.'
+        self.assertEqual(report_profile_text('<h2>Item 1. Business</h2><p>'+both+'</p>','10-K')['short_en'], both)
+
     def test_aapl_item1_opening(self):
         raw = (FIXT / "aapl-item1-snippet.html").read_text(encoding="utf-8")
         out = extract_profile_text(raw, "10-K")
@@ -463,6 +484,67 @@ class FakeOpener:
         return self.handler(req)
 
 
+class CanadianAnnualTests(unittest.TestCase):
+    def test_annual_business_opening_ignores_toc_risks_and_incorporation(self):
+        from canada import aif_profile_text
+        expected = 'Example operates regional communications networks and provides broadband services.'
+        cover = '<h1>Annual Information Form</h1>'
+        raw = (cover+'<table><tr><td>3 Description of our business</td><td>8</td></tr></table>'
+               '<h2>Corporate Structure</h2><p>Example was incorporated in Ontario.</p>'
+               '<h2>3. Description of our business</h2>'
+               '<p><b>This section contains forward-looking statements about the network.</b></p>'
+               '<h3>3.1 General Summary</h3><p>'+expected+'</p>'
+               '<p>Later business sentence should not be appended.</p>')
+        self.assertEqual(aif_profile_text(raw),expected)
+        self.assertEqual(aif_profile_text(raw.replace(cover,'')),'')
+        self.assertEqual(aif_profile_text(cover+'<h2>Description of the business</h2><p>8</p>'
+                         '<h3>Risk Factors</h3><p>'+expected+'</p>'),'')
+        self.assertEqual(aif_profile_text(cover+'<h2>Description of the business</h2><p>'+expected+'</p>'
+                         '<h2>Description of the business</h2><p>Example provides clinical equipment and hospital supplies.</p>'),'')
+
+    def test_40f_follows_named_aif_only_within_same_accession(self):
+        from canada import annual_information_exhibit
+        root='https://www.sec.gov/Archives/edgar/data/7/000000000726000001/'
+        cover=b'<table><tr><td>Annual Information Form for the year</td><td>Exhibit 99.7</td></tr></table>'
+        row={'url':root+'cover.htm','index':root+'0000000007-26-000001-index.html'}
+        def doc(num,filename,description='Exhibit'):
+            return f'<tr><td>2</td><td>{description}</td><td><a href="{filename}">doc</a></td><td>EX-{num}</td><td>5000</td></tr>'
+        class Client:
+            def __init__(self, rows): self.rows = rows
+            def get(self,url): self.actual_url=url; return self.rows.encode()
+        self.assertEqual(annual_information_exhibit(Client(doc('99.1','other.htm')+doc('99.7','aif.htm')),row,cover),root+'aif.htm')
+        self.assertEqual(annual_information_exhibit(Client(doc('99.7','aif.htm','Annual Information Form')),row,b''),root+'aif.htm')
+        self.assertIsNone(annual_information_exhibit(Client(doc('99.7','https://example.org/aif.htm')),row,cover))
+        self.assertIsNone(annual_information_exhibit(Client(doc('99.7','../aif.htm')),row,cover))
+        self.assertIsNone(annual_information_exhibit(Client(doc('99.7','aif.htm')),row,b''))
+        self.assertIsNone(annual_information_exhibit(Client(doc('99.7','aif.htm')+doc('99.7','alt.htm')),row,cover))
+
+    def test_40f_annual_exhibit_precedes_quarterly_and_caches_same_accession(self):
+        from datetime import date
+        from discovery import resolve_profile
+        from extract import report_profile_text, EXTRACTOR_VERSION
+        root='https://www.sec.gov/Archives/edgar/data/7/000000000726000001/'
+        records = {'form':['10-Q','40-F'],'filingDate':['2026-10-31','2026-03-15'],
+                   'reportDate':['2026-09-30','2025-12-31'],'accessionNumber':['0000000007-26-000002','0000000007-26-000001'],
+                   'primaryDocument':['quarter.htm','cover.htm']}
+        data = {'https://data.sec.gov/submissions/CIK0000000007.json':json.dumps({'cik':7,'filings':{'recent':records}}).encode(),
+                root+'cover.htm':b'<table><tr><td>99.1</td><td>Annual Information Form</td></tr></table>',
+                root+'0000000007-26-000001-index.html':b'<table><tr><td>2</td><td>Exhibit</td><td><a href="aif.htm">doc</a></td><td>EX-99.1</td><td>500</td></tr></table>',
+                root+'aif.htm':b'<h1>Annual Information Form</h1><h2>Description of the Business</h2><p>Example designs diagnostic devices and operates several medical research facilities.</p>'}
+        seen=[]
+        class Client:
+            def get(self,url): seen.append(url);return data[url]
+        result=resolve_profile(Client(),'7',None,date(2026,12,26),report_profile_text)
+        self.assertEqual((result['form'],result['source_kind'],result['url']),('40-F','annual',root+'aif.htm'))
+        self.assertEqual((result['filing_date'],result['period_end']),('2026-03-15','2025-12-31'))
+        self.assertIn('designs diagnostic devices',result['short_en'])
+        self.assertNotIn('quarter.htm',' '.join(seen))
+        count=len(seen)
+        previous={k:v for k,v in result.items() if k!='body'}
+        self.assertEqual(resolve_profile(Client(),'7',{**previous,'extractor':EXTRACTOR_VERSION},date(2026,12,26),report_profile_text)['short_en'],result['short_en'])
+        self.assertEqual(len(seen),count+1)
+
+
 class HttpTests(unittest.TestCase):
     def test_refuses_non_sec_host(self):
         c = SecClient(min_interval=0)
@@ -506,6 +588,24 @@ class DiscoveryTests(unittest.TestCase):
         data={'fields':['cik','name','ticker','exchange'],'data':[[7,'Foo','FOO','Nasdaq'],[7,'Foo','FOO-A','Nasdaq'],[9,'Conflict','DUP','NYSE'],[10,'Conflict','DUP','NYSE'],[11,'Over counter','OTCX','OTC']]}
         catalog={'d':[['FOO','Foo',0],['FOO.A','Foo A',0],['DUP','Dup',0],['OTCX','OTC',0],['FOO-W','Warrant',0],['FOO','fund',1]]}
         self.assertEqual(catalog_groups(catalog,ticker_map(data)),({'7':['FOO','FOO.A']},3))
+
+    def test_txse_accepts_exact_registrants_without_widening_to_otc(self):
+        from discovery import catalog_groups, ticker_map
+        data = {'fields':['cik','name','ticker','exchange'], 'data':[
+            [7,'Transport','TRAN','TXSE'], [8,'Off market','OTCX','OTC'],
+            [9,'Conflict A','DUP','TXSE'], [10,'Conflict B','DUP','NYSE'],
+        ]}
+        catalog = {'d':[['TRAN','Transport',0],['OTCX','Off market',0],['DUP','Conflict',0]]}
+        self.assertEqual(catalog_groups(catalog, ticker_map(data)), ({'7':['TRAN']},2))
+
+    def test_authorized_national_exchange_excludes_explicit_trust_or_etn_descriptions(self):
+        from discovery import catalog_groups, ticker_map
+        data = {'fields':['cik','name','ticker','exchange'],'data':[
+            [7,'Retail','RETL','TXSE'], [7,'Retail','RETC','TXSE'], [8,'Bank','BNK','NYSE'], [8,'Bank','LVRG','NYSE'],
+        ]}
+        catalog={'d':[['RETL','Retail',0],['RETC','Retail Capital Trust I',0],['BNK','Bank',0],
+                      ['LVRG','Leveraged Index ETNs due 2040',0]]}
+        self.assertEqual(catalog_groups(catalog, ticker_map(data)), ({'7':['RETL'],'8':['BNK']},0))
 
     def run_lookup(self, annual, quarterly, rejected=False, corrupt=False, quarter_form='6-K'):
         from datetime import date
@@ -566,6 +666,43 @@ class DiscoveryTests(unittest.TestCase):
                 self.assertEqual(report_profile_text(raw, '10-Q/A')['short_en'], expected)
                 self.assertEqual(report_profile_text(raw, '6-K')['short_en'], '')
 
+    def test_numbered_10q_operating_note_can_use_direct_prose_after_identity(self):
+        from extract import report_profile_text
+        first = 'The Company designs and operates distributed power generation systems for industrial customers.'
+        second = 'Its offerings include the installation and maintenance of modular power systems.'
+        identity = 'Example Power Inc. (the “Company”) was incorporated as a Delaware corporation. Its name was changed after the reorganization.'
+        headings = [
+            '<div><b>1.</b></div><div><b>NATURE OF OPERATIONS</b></div>',
+            '<h2>Note 1 – Nature of Business and Basis of Presentation</h2><h3>Overview</h3>',
+        ]
+        for heading in headings:
+            for opening in ('<p>'+identity+'</p><p>'+first+' '+second+'</p>',
+                            '<p>'+identity+' '+first+' '+second+'</p>'):
+                with self.subTest(heading=heading, opening=opening):
+                    raw = heading + opening + '<h2>Note 2. Accounting Policies</h2><p>Ignored.</p>'
+                    actual = report_profile_text(raw, '10-Q')
+                    self.assertEqual(actual['short_en'], first+' '+second)
+                    self.assertEqual(actual['full_en'], actual['short_en'])
+                    self.assertEqual(report_profile_text(raw, '6-K')['short_en'], '')
+
+    def test_numbered_10q_note_rejects_contents_and_other_sections(self):
+        from extract import report_profile_text
+        heading = '<h2>1. Nature of Operations</h2>'
+        body = '<p>The Company develops imaging technology for clinics and diagnostic laboratories.</p>'
+        other = '<p>The Company operates a grocery delivery service throughout metropolitan areas.</p>'
+        cases = (
+            '<h2>Nature of Operations</h2>'+body,
+            '<table><tr><td>'+heading+'</td></tr></table>'+body,
+            '<a href="#later">'+heading+'</a>'+body,
+            heading+'<h3>Initial Public Offering</h3>'+body,
+            heading+'<h2>2. Accounting Policies</h2>'+body,
+            heading+'<p>The Company provides consolidated financial statements prepared on a combined basis.</p>',
+            heading+body+heading+other,
+        )
+        for raw in cases:
+            with self.subTest(raw=raw):
+                self.assertEqual(report_profile_text(raw,'10-Q')['short_en'],'')
+
     def test_10q_keeps_successful_primary_extraction(self):
         from extract import report_profile_text
         existing = 'The Company operates grocery stores and provides home delivery in three states.'
@@ -604,6 +741,41 @@ class DiscoveryTests(unittest.TestCase):
 
 
 class AutomaticProfileTests(unittest.TestCase):
+    def test_profile_migrations_recheck_recent_failures_but_not_current_annual(self):
+        import cli
+        from canada import AIF_EXTRACTOR_VERSION
+        from unittest.mock import patch
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from datetime import datetime, timezone
+        from extract import QUARTERLY_EXTRACTOR_VERSION
+
+        class Clock(datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return cls(2026, 12, 26, 13, tzinfo=timezone.utc)
+
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            out = root/'company-profiles'
+            names = ['NOFILING', 'QUARTER', 'ANNUAL', 'CURRENT', 'AIFDUE']
+            cli.write_json(root/'securities-us.json', {'f':['sym','name','etf'], 'd':[[s,s,0] for s in names]})
+            checks = {str(i): {'date':'2026-12-26', 'language':'en', 'symbols':[sym],
+                       'annual_extractor':EXTRACTOR_VERSION, 'quarterly_extractor':QUARTERLY_EXTRACTOR_VERSION-1,
+                       'aif_extractor':AIF_EXTRACTOR_VERSION, 'state':'ready', 'source_kind':'annual'} for i,sym in enumerate(names, 1)}
+            checks['1'].update(state='no_usable_filing',source_kind=None)
+            checks['2'].update(source_kind='quarterly')
+            checks['4'].update(state='no_usable_filing',source_kind=None,quarterly_extractor=QUARTERLY_EXTRACTOR_VERSION)
+            checks['5'].update(state='no_usable_filing',source_kind=None,quarterly_extractor=QUARTERLY_EXTRACTOR_VERSION,
+                               aif_extractor=AIF_EXTRACTOR_VERSION-1)
+            cli.write_json(out/'_discovery.json', {'map_date':'2026-12-26', 'map':{'fields':['cik','name','ticker','exchange'],
+                'data':[[i,s,s,'Nasdaq'] for i,s in enumerate(names,1)]}, 'checks':checks})
+            with patch.object(cli,'datetime',Clock), patch.object(cli,'resolve_profile',return_value=None) as resolve:
+                with redirect_stdout(StringIO()):
+                    self.assertEqual(cli.main(['--root',d]),0)
+                    self.assertEqual(cli.main(['--root',d]),0)
+                self.assertEqual([call.args[1] for call in resolve.call_args_list], ['1','2','5'])
+
     def test_new_link_requeues_recent_issuer_and_budget_resumes(self):
         import cli
         from unittest.mock import patch

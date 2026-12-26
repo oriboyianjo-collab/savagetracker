@@ -6,7 +6,7 @@ from html import unescape
 
 # Bump when the extractor changes so stored stubs and weak fills are retried once.
 EXTRACTOR_VERSION = 10
-QUARTERLY_EXTRACTOR_VERSION = 7
+QUARTERLY_EXTRACTOR_VERSION = 8
 
 FOOTER_RE = re.compile(
     r"^(Table of Contents|TABLE OF CONTENTS|"
@@ -512,15 +512,16 @@ _Q_NOTE_NONBUSINESS = re.compile(
 )
 
 
-def _quarterly_business_sentences(body, subject, *, note=False):
+def _quarterly_business_sentences(body, subject, *, note=False, first_subject=None):
     sentences = []
-    for sentence in re.split(r'(?<=[.!?])\s+(?=[A-Z])', body):
+    for index, sentence in enumerate(re.split(r'(?<=[.!?])\s+(?=[A-Z])', body)):
         if _Q_STOP.search(sentence):
             break
         nonbusiness = note and (_Q_NOTE_NONBUSINESS.search(sentence) or is_boilerplate_text(sentence)
                                 or not re.search(r'[.!?][”’"\')]*$', sentence))
         if (not nonbusiness and 60 <= len(sentence) <= 420
-                and (_Q_SUBJECT.search(sentence) or subject.search(sentence)) and _Q_ACTIVITY.search(sentence)
+                and (_Q_SUBJECT.search(sentence) or subject.search(sentence)
+                     or (index == 0 and first_subject and first_subject.match(sentence))) and _Q_ACTIVITY.search(sentence)
                 and not _Q_DISALLOW.search(sentence)
                 and not re.search(r"[$%]|\d{3,}|\b(?:revenues?|net income|earnings per share|quarter ended)\b", sentence, re.I)):
             sentences.append(sentence.strip())
@@ -529,8 +530,66 @@ def _quarterly_business_sentences(body, subject, *, note=False):
     return sentences
 
 
+_Q_SECTION_NUMBER = re.compile(r"^(?:note\s+)?\d{1,2}\s*[.:\u2013\u2014-]?\s*$", re.I)
+_Q_OPERATING_NOTE = re.compile(
+    r"(?:(?:note\s+)?\d{1,2}\s*[.:\u2013\u2014-]?\s*)?"
+    r"(?:nature of (?:operations|(?:the )?business)|(?:organization and )?description of (?:the )?business|"
+    r"organization and nature of (?:operations|business)|business (?:overview|description))"
+    r"(?:\s+and\s+basis of presentation)?[.:]?", re.I,
+)
+_Q_OPERATING_SUBHEAD = re.compile(
+    r"^(?:overview|company overview|nature of (?:operations|(?:the )?business)|"
+    r"(?:organization and )?description of (?:the )?business|business (?:overview|description))"
+    r"(?:\s*[:.\u2014\u2013]\s*|\s+-\s+|\s*$)", re.I,
+)
+_Q_NOTE_CONTINUATION = re.compile(r"^(?:its|our) (?:offerings|products|services|solutions)\b|^these (?:systems|products|services|solutions)\b", re.I)
+_Q_NOTE_IDENTITY = re.compile(r"\b(?:(?:was|were) (?:incorporated|formed|organized)|legal name|changed (?:its|our) name|certificate of incorporation)\b", re.I)
+_Q_NOTE_START = re.compile(
+    r"^(?:the company|we|the group|(?-i:[A-Z])[\w&’'., -]{1,60}?)"
+    r"(?:\s+\((?:the|together)\b[^()]{1,120}\))?\s+(?:(?:primarily|currently)\s+)?"
+    r"(?:designs?|deploys?|provides?|develops?|manufactures?|operates?|sells?|offers?|"
+    r"specializes? in|delivers?|serves?|maintains?|distributes?|"
+    r"is (?:in the business of|engaged in)|are engaged in|"
+    r"is an? [\w ”“'’()\"/-]{0,65}(?:manufacturer|provider|developer|operator|supplier|company that))\b", re.I,
+)
+_Q_NOTE_INTRO_END = re.compile(r"^(?:initial public offering|reorgani[sz]ation|recent developments|reporting entity|spin[ -]off)\b", re.I)
+_Q_NOTE_ADMIN = re.compile(r"\b(?:holding company|initial public offering|principal asset|certificate of incorporation|was (?:incorporated|formed|organized))\b", re.I)
+_Q_NOTE_CUSTOMERS_ONLY = re.compile(r"\b(?:sells?|markets?|distributes?)\s+(?:(?:only|primarily|directly|mainly)\s+)*to\b", re.I)
+
+
+def _quarterly_operating_note_opening(blocks, start):
+    """Find the first operating paragraph under a numbered 10-Q note, not a later subsection."""
+    had_subhead = False
+    for text, links, strong, table, _ in blocks[start:start + 5]:
+        if links or table or _Q_NOTE_END.match(text) or _Q_NOTE_INTRO_END.match(text):
+            break
+        label = _Q_OPERATING_SUBHEAD.match(text)
+        if label and not had_subhead:
+            had_subhead = True
+            text = text[label.end():].strip()
+            if not text:
+                continue
+        elif strong > .85:
+            break
+        for sentence in _sentences(text):
+            if (not _Q_NOTE_START.match(sentence) or _Q_NOTE_ADMIN.search(sentence)
+                    or _Q_NOTE_CUSTOMERS_ONLY.search(sentence)):
+                continue
+            offset = text.find(sentence)
+            if offset < 0:
+                break
+            found = _quarterly_business_sentences(text[offset:], _Q_NOTE_CONTINUATION, note=True, first_subject=_Q_NOTE_START)
+            # Opening matching and sentence validation must agree; do not jump to a later sentence.
+            if found and found[0] == sentence:
+                return found
+        # Corporate identity commonly precedes the business; don't skip an arbitrary paragraph.
+        if not _Q_NOTE_IDENTITY.search(text):
+            break
+    return []
+
+
 def _quarterly_note_description(raw):
-    """Use the opening of an explicitly labelled 10-Q operating description, never unanchored prose."""
+    """Use the business opening of a 10-Q note, never unanchored prose."""
     from structural import document_blocks
 
     try:
@@ -539,8 +598,18 @@ def _quarterly_note_description(raw):
         # A malformed document should leave this issuer blank, not stop the batch.
         return []
     candidates = {}
-    for i, (title, links, _, table, _) in enumerate(blocks):
-        if links or table or not _Q_NOTE.fullmatch(title):
+    for i, (title, links, strong, table, _) in enumerate(blocks):
+        if links or table:
+            continue
+        if strong > .5 and _Q_OPERATING_NOTE.fullmatch(title) and (
+            re.match(r"^(?:note\s+)?\d{1,2}", title, re.I)
+            or (i > 0 and _Q_SECTION_NUMBER.fullmatch(blocks[i - 1][0])
+                and not (blocks[i - 1][1] or blocks[i - 1][3]) and blocks[i - 1][2] > .5)
+        ):
+            sentences = _quarterly_operating_note_opening(blocks, i + 1)
+            if sentences:
+                candidates.setdefault(tuple(sentences[:2]), sentences)
+        if not _Q_NOTE.fullmatch(title):
             continue
         # Stay in the opening of the real business note, on its side of the next note or item.
         end = min(i + 13, len(blocks))

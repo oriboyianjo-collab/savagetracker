@@ -87,10 +87,30 @@ def end_heading(b,foreign):
     if foreign:return (m[1],m[2].lower()) in {('4','a'),('5','')} and (strong>.4 or re.search(r'operating|unresolved',m[3],re.I))
     return (m[1],m[2].lower()) in {('1','a'),('1','b'),('2','')} and (strong>.4 or re.search(r'risk factors|properties|staff comments',m[3],re.I))
 
+_LIST_INTRO = re.compile(r'^the (?:primary|principal|main) (?:business )?(?:activities|operations)\b.{1,165}\bas follows:$', re.I)
+_TICKER_ONLY = re.compile(r'^(?:(?![.!?]\s).){20,220}\b(?:units|shares|stock)\s+(?:(?:are|is)\s+)?(?:publicly\s+)?(?:traded|listed)\s+on\b.{1,125}\bticker symbol\b', re.I)
+_PARTNERSHIP_INTRO = re.compile(r'^we are a [a-z ]{2,30}(?:master )?limited partnership\.\s+we are managed by our general partner\b', re.I)
+_OPERATING_WORDS = re.compile(r'\b(?:provides?|manufactures?|produces?|distributes?|develops?|operates?|sells?|engaged in|customers)\b',re.I)
+
+
+def business_list(blocks, start, stop):
+    """Keep an explicitly introduced business paragraph with its visible list, verbatim."""
+    if not _LIST_INTRO.fullmatch(blocks[start][0]):
+        return ''
+    entries=[]
+    for text, links, _, table, _ in blocks[start+1:min(stop,start+12)]:
+        if links > .25 or table > .8 or not re.match(r'^[•◦▪●]\s*\S',text):
+            break
+        entries.append(text)
+    return ' '.join([blocks[start][0],*entries]) if 2 <= len(entries) <= 10 and re.search(r'[.!?;]$',entries[-1]) else ''
+
+
 def is_body(b):
     t,links,strong,table,sup=b
     if links>.4 or sup>.4 or len(t)<15 or not re.match(r'^[A-Z“\"(]',t) or t[:1].isdigit() or NOISE.fullmatch(t) or META.search(t) or re.fullmatch(r'.{1,100}\s+\d{1,4}',t):return False
     if re.match(r'(?i)^(?:in this (?:annual |quarterly )?report(?: on form [\w-]+)?|when used in this report)\s*[,;:]\s*(?:\(i\)\s*)?(?:references? to|the terms? |unless otherwise (?:stated|indicated))',t):return False
+    if re.match(r'(?i)^unless (?:the )?context (?:otherwise requires|requires otherwise)',t):return False
+    if (_TICKER_ONLY.search(t) or _PARTNERSHIP_INTRO.search(t)) and not _OPERATING_WORDS.search(t):return False
     if re.match(r'(?i)^references (?:in this (?:annual |quarterly )?report|herein)\b',t):return False
     if re.fullmatch(r'(?is)(?:the terms?|in this (?:report|filing)|references?)\b[^.!?]{5,260}\b(?:refer to|mean|include)\b[^.!?]{4,180}[.!?]', t):return False
     if re.search(r'(?i)^(?:see|refer to|as discussed in|the following table|for the year|item \d|description of business pages?\s)',t):return False
@@ -120,17 +140,19 @@ def locate(raw,form):
             begin=primary[0] if primary else k
             if first_prose is not None and first_prose < begin and re.match(r'(?i)^(?:we (?:were )?incorporated|[a-z][a-z0-9 &.,-]{2,90} was incorporated)\b',blocks[first_prose][0]):
                 begin=first_prose
-        end=min(stop,begin+14); pick=None
+        end=min(stop,begin+14); pick=None; copy=''
         for n in range(begin,end):
             t,*_=blocks[n]
             if foreign and re.match(r'(?i)^(?:(?:4\s*[.]?\s*)?[cd]\s*[.:]\s*)?(?:organizational structure|property, plants? and equipment)\b',t):break
             if not foreign and NEXT_SECTION.fullmatch(t) and not (not choices and re.fullmatch(r"(?i)products[.:]?",t)):break
-            if is_body(blocks[n]):pick=n;break
+            if not foreign and (series := business_list(blocks,n,end)):
+                pick=n;copy=series;break
+            if is_body(blocks[n]):pick=n;copy=t;break
         if pick is not None and blocks[j][3]>.8 and blocks[pick][3]>.8 and not re.match(r'^[A-Za-z]',blocks[pick][0]):continue
         if pick is None:continue
         # A short span ending immediately in another report item is almost always an unlinked TOC.
         score=(int(bool(choices)),int(blocks[j][3]<.8),-j,int(bool(stop<len(blocks) and end_heading(blocks[stop],foreign))))
-        results.append((score,j,begin,pick,stop))
+        results.append((score,j,begin,pick,stop,copy))
     if not results and not foreign:
         # A same-document target and an explicit Business heading are both required.
         # Ignore page numbers, an About link by itself, a general Overview link,
@@ -147,5 +169,5 @@ def locate(raw,form):
         if len(candidates)==1:
             i=candidates.pop();return '\n\n'.join(v[0] for v in blocks[i-2:i+2]),[blocks[i][0]]
     if not results:return '',[]
-    _,j,b,i,z=max(results); text=blocks[i][0]
+    _,j,b,i,z,text=max(results)
     return '\n\n'.join(x[0] for x in blocks[j:min(z,i+8)]),[text]

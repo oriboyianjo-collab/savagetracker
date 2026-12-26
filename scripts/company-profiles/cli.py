@@ -19,6 +19,7 @@ ROOT = HERE.parents[1]
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
+from canada import AIF_EXTRACTOR_VERSION  # noqa: E402
 from extract import EXTRACTOR_VERSION, QUARTERLY_EXTRACTOR_VERSION, report_profile_text  # noqa: E402
 from sec_http import HardStop, SecClient, TransientDefer  # noqa: E402
 from inventory import load_rank_order, profile_path
@@ -155,8 +156,11 @@ def main(argv=None):
             token = hints.get(cik, [])
             newly_linked = bool(set(token) - set(rec.get("filings") or ()))
             migrated = rec.get("annual_extractor") == EXTRACTOR_VERSION and rec.get("language") == "en"
+            if rec.get("state") == "no_usable_filing" or rec.get("source_kind") == "quarterly":
+                migrated = migrated and rec.get("quarterly_extractor") == QUARTERLY_EXTRACTOR_VERSION
             recently_checked = (rec.get("date") or "") > (now.date()-timedelta(days=7)).isoformat()
-            if not want and recently_checked and migrated and not newly_linked and sorted(syms)==rec.get("symbols") and rec.get("state") in {"ready","no_usable_filing"}:
+            aif_due = rec.get("state") == "no_usable_filing" and rec.get("aif_extractor") != AIF_EXTRACTOR_VERSION
+            if not want and recently_checked and migrated and not newly_linked and not aif_due and sorted(syms)==rec.get("symbols") and rec.get("state") in {"ready","no_usable_filing"}:
                 continue
             (fresh if newly_linked else backlog).append((cik,syms))
         order = lambda x:(checks.get(x[0],{}).get("date",""),min(rank.get(s,10**9) for s in x[1]),x[0])
@@ -202,8 +206,11 @@ def main(argv=None):
                             write_json(profile_path(out_dir,sym),obj)
                             report["filled_this_run"] += 1
             checks[cik]={"date":now.date().isoformat(),"symbols":keys,"ready":ready,
-                         "annual_extractor":EXTRACTOR_VERSION,"language":"en","filings":hints.get(cik, []),
+                         "annual_extractor":EXTRACTOR_VERSION,"quarterly_extractor":QUARTERLY_EXTRACTOR_VERSION,
+                         "language":"en","filings":hints.get(cik, []),
+                         "source_kind":result["source_kind"] if ready else None,
                          "state":"ready" if ready else "no_usable_filing"}
+            checks[cik]["aif_extractor"] = AIF_EXTRACTOR_VERSION
             remaining = i+1
             done += 1
             report["pending"] -= 1
