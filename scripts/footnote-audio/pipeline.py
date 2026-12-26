@@ -426,7 +426,7 @@ class GitHubReleases:
         del self.assets[key]
 
 
-def prepare(feed, store, render, max_articles, verify=verify_range):
+def prepare(feed, store, render, max_articles, verify=verify_range, skip=0):
     inventory = store.inventory()
     total = sum(row['size'] for row in inventory)
     if total > MAX_RELEASE_BYTES:
@@ -434,9 +434,12 @@ def prepare(feed, store, render, max_articles, verify=verify_range):
     generated = 0
 
     def resolve(row, pair):
-        nonlocal total, generated
+        nonlocal total, generated, skip
         existing = {key: store.head(key) for key, _ in pair.values()}
         missing = [key for key, item in existing.items() if item is None]
+        if missing and skip > 0:
+            skip -= 1
+            return None
         if missing and generated >= max_articles:
             return None
         if missing and (total + len(missing) * MAX_TRACK_BYTES > MAX_RELEASE_BYTES or
