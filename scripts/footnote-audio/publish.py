@@ -99,7 +99,8 @@ def run_feed(root, feed_name):
     raw = (root / FEED).read_bytes() if (root / FEED).exists() else git(root, 'show', f'{base}:{FEED}').stdout
     feed = pipeline.read_feed(raw)
     releases = pipeline.GitHubReleases()
-    if pipeline.live_bytes() == raw:
+    generate_only = os.environ.get('AUDIO_GENERATE_ONLY') == '1'
+    if not generate_only and pipeline.live_bytes() == raw:
         deleted, relabeled = pipeline.prune(raw, feed, releases, apply=True, now=datetime.now(timezone.utc))
         print(f'{FEED} audio retention: {deleted} deleted, {relabeled} labels updated')
 
@@ -111,10 +112,12 @@ def run_feed(root, feed_name):
             synth = pipeline.Synthesizer()
         return synth.render(text, output)
 
-    candidate = pipeline.prepare(feed, releases, render, max_articles=8 if feed_name == 'frontier.json' else 16)
-    if any(not row.get('audio') for row in pipeline.latest(candidate)):
+    max_articles = int(os.environ.get('AUDIO_MAX') or (8 if feed_name == 'frontier.json' else 16))
+    candidate = pipeline.prepare(feed, releases, render, max_articles=max_articles,
+                                 skip=int(os.environ.get('AUDIO_SKIP') or 0))
+    if not generate_only and any(not row.get('audio') for row in pipeline.latest(candidate)):
         PENDING.append(feed_name)
-    result = publish_candidate(root, base, raw, pipeline.encode_json(candidate))
+    result = 'generated' if generate_only else publish_candidate(root, base, raw, pipeline.encode_json(candidate))
     print(f'{FEED} audio: {result}')
     # A bot push does not trigger Pages. Also recover an earlier failed dispatch
     # when main still has managed audio metadata that Pages has not published.
@@ -129,7 +132,7 @@ def run(root):
     # first so new Frontier articles are not starved by the Footnote backfill.
     # A failure in one journal must not block the other.
     errors = []
-    for feed_name in ('frontier.json', 'footnote.json'):
+    for feed_name in ((os.environ['AUDIO_FEED_ONLY'],) if os.environ.get('AUDIO_FEED_ONLY') else ('frontier.json', 'footnote.json')):
         try:
             run_feed(root, feed_name)
         except Exception as error:
