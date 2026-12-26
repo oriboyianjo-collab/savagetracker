@@ -1,0 +1,109 @@
+name: Audio backfill (parallel shards)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/footnote-audio-backfill.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    if: github.repository == 'oriboyianjo-collab/savagetracker' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { feed: footnote.json, skip: 0, max: 34 }
+          - { feed: footnote.json, skip: 34, max: 34 }
+          - { feed: footnote.json, skip: 68, max: 34 }
+          - { feed: footnote.json, skip: 102, max: 40 }
+          - { feed: frontier.json, skip: 0, max: 40 }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /footnote.json
+            /frontier.json
+            /scripts/footnote-audio/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scripts/footnote-audio/requirements.txt
+      - name: Install rendering dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install -r scripts/footnote-audio/requirements.txt
+      - name: Generate shard assets from current text only
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          AUDIO_FEED_ONLY: ${{ matrix.feed }}
+          AUDIO_SKIP: ${{ matrix.skip }}
+          AUDIO_MAX: ${{ matrix.max }}
+          AUDIO_GENERATE_ONLY: '1'
+          MALLOC_ARENA_MAX: '2'
+          MALLOC_TRIM_THRESHOLD_: '65536'
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python scripts/footnote-audio/publish.py
+
+  attach:
+    needs: generate
+    if: always() && github.repository == 'oriboyianjo-collab/savagetracker' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /footnote.json
+            /frontier.json
+            /scripts/footnote-audio/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scripts/footnote-audio/requirements.txt
+      - name: Install rendering dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install -r scripts/footnote-audio/requirements.txt
+      - name: Set bot commit identity
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - name: Attach generated audio metadata
+        id: audio
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MALLOC_ARENA_MAX: '2'
+          MALLOC_TRIM_THRESHOLD_: '65536'
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python scripts/footnote-audio/publish.py
+      - name: Queue the standard Pages publication
+        if: steps.audio.outputs.pages == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages-queued.yml --ref main
+      - name: Chain main audio workflow while anything is still missing
+        if: always() && steps.audio.outputs.pending == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run footnote-audio.yml --ref main
