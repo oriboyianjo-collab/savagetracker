@@ -77,6 +77,9 @@ def public_audio_pending(raw, published):
     return managed_rows(raw) != managed_rows(published)
 
 
+PENDING = []
+
+
 def run_feed(root, feed_name):
     global FEED
     FEED = feed_name
@@ -108,7 +111,9 @@ def run_feed(root, feed_name):
             synth = pipeline.Synthesizer()
         return synth.render(text, output)
 
-    candidate = pipeline.prepare(feed, releases, render, max_articles=8 if feed_name == 'frontier.json' else 2)
+    candidate = pipeline.prepare(feed, releases, render, max_articles=8 if feed_name == 'frontier.json' else 16)
+    if any(not row.get('audio') for row in pipeline.latest(candidate)):
+        PENDING.append(feed_name)
     result = publish_candidate(root, base, raw, pipeline.encode_json(candidate))
     print(f'{FEED} audio: {result}')
     # A bot push does not trigger Pages. Also recover an earlier failed dispatch
@@ -129,6 +134,9 @@ def run(root):
             run_feed(root, feed_name)
         except Exception as error:
             errors.append(f'{feed_name}: {error}')
+    if PENDING and os.environ.get('GITHUB_OUTPUT'):
+        with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as outputs:
+            outputs.write('pending=true\n')
     if errors:
         raise RuntimeError('; '.join(errors))
 
