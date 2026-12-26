@@ -62,3 +62,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run pages-queued.yml --ref main
+      - name: Chain the next backfill batch while audio is still missing
+        if: always() && steps.audio.outputs.pending == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run footnote-audio.yml --ref main
