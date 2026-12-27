@@ -81445,5 +81445,40 @@
     "source_hash": "c3816dd426818fecdd947cadfb8512455c33b51cbbaa3bc4ba24aa8d8e582575"
    }
   }
+ },
+ {
+  "מזהה": "n-16418",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "אמריפרייז (AMP): Penmark Research מתחילה כיסוי בהמלצת Buy עם יעד של 592 דולר",
+  "כותרת_en": "Ameriprise (AMP): Penmark Research starts coverage at Buy with a $592 target",
+  "summary": "אמריפרייז (AMP): Penmark Research מתחילה כיסוי בהמלצת Buy עם יעד של 592 דולר",
+  "summary_en": "Ameriprise (AMP): Penmark Research starts coverage at Buy with a $592 target",
+  "טקסט": "ב-23 בדצמבר 2026 החלה Penmark Research כיסוי על Ameriprise Financial (AMP) בהמלצת Buy עם מחיר יעד ל-12 חודשים של 592.00 דולר. לפי הדוח, מחיר המניה ב-22 בדצמבר היה 476.05 דולר, כך שהיעד משקף תשואה צפויה של 25.8% כולל דיבידנד. התזה של הדוח: השוק מתמחר את החברה כמותג מתצמצם במכפיל 9.3 רווח על תחזיות 2027, 28% מתחת לעמיתיה בענף ניהול הון, בעוד שלדינות הייעוץ והמרווחים נשמרים. הייעוץ לניהול הון מהווה 61% מהמכירות, עם יותר מ-10,000 יועצים המנהלים 1.23 טריליון דולר ל-3.5 מיליון משקבים.",
+  "טקסט_en": "On December 23, 2026, Penmark Research initiated coverage of Ameriprise Financial (AMP) with a Buy rating and a 12-month price target of $592.00. According to the report, the shares traded at $476.05 on December 22, so the target implies a 25.8% expected total return including the dividend. The thesis in the report is that the market prices Ameriprise as a fading franchise at 9.3 times 2027 forecasts, 28% below wealth-management peers, while advice fees and margins hold. It puts wealth advice at 61% of sales, with more than 10,000 advisors managing $1.23 trillion for 3.5 million households.",
+  "קישור": "https://penmarkresearch.com/reports/amp-initiation-2026-12-23",
+  "מקורות": [
+   {
+    "url": "https://penmarkresearch.com/reports/amp-initiation-2026-12-23",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-23",
+  "source_date_basis": "Primary: Penmark Research’s own report page for the initiation, dated Dec 23, 2026, read directly (about 7,900 characters). The Buy rating, the $592.00 12-month target, the $476.05 December 22 price reference, the 25.8% expected total return, the 9.3 times 2027 multiple, the 28% discount to wealth peers and the 61% wealth-advice share of sales are all from that page. No marker: the report itself was read rather than a carrier relay. The page shows a date and no publication hour, so the header is date-only. The \"low conviction\" characterisation in the trade write-up is not repeated because it does not appear on the report page I read. Distinct from BMO’s Dec 18 cut to $500 and from the BofA target move. Historical; suppress push.",
+  "תאריך": "2026-12-23",
+  "הועלה": "2026-12-23",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "AMP"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "48ab7948580688f9ee0bf2ff53ea512dc9d38ee7a10b8247c0299eaece565c5c"
+   }
+  }
  }
 ]
