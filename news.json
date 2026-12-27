@@ -82217,5 +82217,81 @@
     "source_hash": "87fb057bfbeaceb1fd7e3d06cb06815b18d569e83ac3bbf807aa67dc91a2aa00"
    }
   }
+ },
+ {
+  "מזהה": "n-16440",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "גודדי (GDDY): תביעה נגזרת של בעל מניות בטענה להסתרת מבצע מכירות ולפגיעה בהזמנות",
+  "כותרת_en": "GoDaddy (GDDY): stockholder derivative suit alleges a hidden promotion and overstated bookings",
+  "summary": "גודדי (GDDY): תביעה נגזרת של בעל מניות בטענה להסתרת מבצע מכירות ולפגיעה בהזמנות",
+  "summary_en": "GoDaddy (GDDY): stockholder derivative suit alleges a hidden promotion and overstated bookings",
+  "טקסט": "ב-1 בדצמבר 2026 הגיש בעל המניות ג׳ון בייקר תביעה נגזרת בשם GoDaddy נגד דירקטורים ובכירים בחברה, בבית המשפט הפדרלי במחוז הדרומי של ניו יורק, תיק ‎1:26-cv-10550‎. לפי כתב התביעה, בשנים 2025 ו-2026 הציגה ההנהלה אסטרטגיה של לקוחות עם כוונת רכישה גבוהה, כאלה שמוציאים 500 דולר או יותר בשנה, אך הסתירה מבצע שבו נמכרו רישומי דומיין בסיומת .com לשנה ב-4.99 דולר בלבד, לעומת כ-10 עד 20 דולר בשנה. לדברי התובע, המבצע פגע בהזמנות ובגודל ההזמנה הממוצע שעליהם הצביעה ההנהלה כהוכחה שהאסטרטגיה עובדת. התביעה מייחסת הפרה של סעיפים 10(b), 20(a) ו-21D לחוק ניירות הערך ובכלל זה כלל 10b-5, וכן הפרת חובת נאמנות, התעשרות שלא כדין, בזבוז נכסי החברה וניהול כושל. התקופה הנטענת היא מ-3 בספטמבר 2025 עד 24 בפברואר 2026. כתב התביעה הוא בן 50 עמודים, דורש משפט מושבעים ומזכיר תביעה ייצוגית קודמת בשם ג׳ונסון נגד GoDaddy. אלה טענות התובע, לא קביעות של בית המשפט. תביעה נגזרת שניה וקשורה, Eklof נגד Bhutani, הוגשה ב-9 בדצמבר 2026 באותו בית משפט, תיק ‎1:26-cv-10862‎, נגד אותה קבוצת נתבעים ובשם גודדי, באמצעות משרד עורכי הדין Rosen Law Firm.",
+  "טקסט_en": "On December 1, 2026, stockholder John Baker filed a derivative suit on GoDaddy’s behalf against directors and officers of the company in the Southern District of New York, case 1:26-cv-10550. The complaint says management told investors through 2025 and 2026 that it was focused on high-intent customers, those spending $500 or more a year, while not disclosing a promotion that sold one-year .com registrations for about $4.99, against the roughly $10 to $20 a year customers had paid. The plaintiff says the promotion undercut the bookings and average order sizes management cited as proof the strategy was working. The claims are under Sections 10(b), 20(a) and 21D of the Securities Exchange Act and Rule 10b-5, plus breach of fiduciary duty, unjust enrichment, waste of corporate assets and gross mismanagement. The alleged period runs from September 3, 2025 to February 24, 2026. The complaint runs 50 pages, demands a jury, and refers to an earlier securities class action, Johnson v. GoDaddy. These are the plaintiff’s allegations, not court findings. A second, related derivative complaint, Eklof v. Bhutani, No. 1:26-cv-10862, was filed in the same court on December 9, 2026, against the same group of defendants and on the same company’s behalf, by the Rosen Law Firm.",
+  "קישור": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.678487/gov.uscourts.nysd.678487.1.0.pdf",
+  "מקורות": [
+   {
+    "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.678487/gov.uscourts.nysd.678487.1.0.pdf",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-01",
+  "source_date_basis": "Primary: both verified stockholder derivative complaints, read from the court records on CourtListener RECAP: Baker v. Bhutani, No. 1:26-cv-10550 (S.D.N.Y.), Document 1 filed December 1, 2026, 50 pages; and Eklof v. Bhutani, No. 1:26-cv-10862 (S.D.N.Y.), filed December 9, 2026, same defendant group and nominal defendant, counsel Rosen Law Firm. The relevant period, the $4.99 promotion against the $10 to $20 range, the high-intent definition, the counts and the reference to Johnson v. GoDaddy are all from the Baker filing. No marker. The filings show dates and no clocks, so the header is date-only, on the earlier suit. The archive had no card on either suit. Historical; suppress push.",
+  "תאריך": "2026-12-01",
+  "הועלה": "2026-12-01",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "GDDY"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "26bfa19ac67ebbfde052659fd4b9eb5993d16b384054fe476f9d36f19c0b86ba"
+   }
+  },
+  "_proofread_fixes": [
+   "garbled counsel phrase \"משרד העורכין הוראט של התובע הראשון\" -> \"משרד עורכי הדין Rosen Law Firm\" (matches English)"
+  ]
+ },
+ {
+  "מזהה": "n-16441",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "נורפוק סאות׳רן (NSC): אחרי חמישה מקרים של ירידת קרונות, סקירה וחיזוק של נהלי ההפעלה בעיקול הורסשו",
+  "כותרת_en": "Norfolk Southern (NSC): after five derailments, a review and reinforcement of operating rules at the Horseshoe Curve",
+  "summary": "נורפוק סאות׳רן (NSC): אחרי חמישה מקרים של ירידת קרונות, סקירה וחיזוק של נהלי ההפעלה בעיקול הורסשו",
+  "summary_en": "Norfolk Southern (NSC): after five derailments, a review and reinforcement of operating rules at the Horseshoe Curve",
+  "טקסט": "**Not verified against a primary source**\n\nב-18 בדצמבר 2026 קיים חבר הקונגרס ג׳ון ג׳ויס מפגש על בטיחות מסילות הברזל באלטונה שבפנסילבניה, בהשתתפות מנהל רשות הרכבות הפדרלית, דיוויד פינק. המפגש נערך אחרי חמישה מקרים של ירידת קרונות מהפסים ליד עיקול הורסשו במהלך 2026, האחרון שבהם ב-1 בדצמבר. לפי WPSU, פינק אמר שהמסילה עצמה במצב טוב, אך הטופוגרפיה של המקום מאתגרת. נורפוק סאות׳רן מסרה שהקטינה את ההגבהה הצידית של העיקול, שהיא בוחנת ומחזקת את נהלי ההפעלה, שהיא משפרת את התשתית בעיקול, ושהיא העבירה שלושה ימים של אימון מעשי לצוותי חירום מקומיים ברכבת הבטיחות שלה. לפי החברה, באף אחד מהמקרים לא נפלטו חומרים מסוכנים. נציג בבית המחוקקים של המדינה אמר שהרשויות חוששות ממחסור בתקשורת מצד החברה, ושמאגר המים הסמוך מספק כ-40% מהמים של אלטונה.",
+  "טקסט_en": "**Not verified against a primary source**\n\nOn December 18, 2026, U.S. Rep. John Joyce held a rail-safety roundtable in Altoona, Pennsylvania, with the Federal Railroad Administration administrator, David Fink, attending. The meeting followed five derailments near the Horseshoe Curve during 2026, the most recent on December 1. According to WPSU, Fink said the track itself is in good shape but the topography of the area is a challenge. Norfolk Southern said it has reduced the superelevation, or tilt, around the curve, is reviewing and reinforcing its operating protocols, is making infrastructure improvements at the curve, and ran three days of hands-on training for local first responders aboard its Safety Train. The company says no hazardous materials were released in any of the incidents. A state representative said local officials are concerned about a lack of communication from the railroad, and that the nearby reservoir supplies about 40% of Altoona’s water.",
+  "קישור": "https://radio.wpsu.org/2026-12-21/state-federal-officials-discuss-this-years-five-train-derailments-near-altoona-and-horseshoe-curve",
+  "מקורות": [
+   {
+    "url": "https://radio.wpsu.org/2026-12-21/state-federal-officials-discuss-this-years-five-train-derailments-near-altoona-and-horseshoe-curve",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-21",
+  "source_date_basis": "Carrier: WPSU report of December 21, 2026, read in full, which covers the December 18 roundtable and carries Norfolk Southern’s emailed statement. The five derailments, the December 1 date, the FRA administrator’s comment and the company’s list of measures are from that report; the company’s statement was not read at source, so the body carries the marker. The lane described the railroad as rewriting mountain-grade procedures; the source supports a review and reinforcement of operating protocols plus a reduced superelevation, with no date given for any rule change. The archive had no card on the derailments or the procedures. Historical; suppress push.",
+  "תאריך": "2026-12-21",
+  "הועלה": "2026-12-21",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "NSC"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "97ca6b7ac0ab7d21ae271334f3f37f758405b2ed70400593a41d30a36fc0dca7"
+   }
+  },
+  "_proofread_fixes": [
+   "superelevation: \"שירדה הזווית הצידית של העיקול\" -> \"שהקטינה את ההגבהה הצידית של העיקול\" (matches \"reduced the superelevation, or tilt\")"
+  ]
  }
 ]
