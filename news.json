@@ -83207,5 +83207,71 @@
     "source_hash": "4823f5ee25eb2c4681a39ace5a6272170629d0cdac313629dd758dabd3ec6e59"
    }
   }
+ },
+ {
+  "מזהה": "n-16468",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "סעודיה: שתי נשים נהרגו ו-24 נפצעו מרסיסי טיל חות'י שיורט מעל ריאד",
+  "כותרת_en": "Saudi Arabia: two women killed and 24 injured by debris from an intercepted Houthi missile over Riyadh",
+  "summary": "סעודיה: שתי נשים נהרגו ו-24 נפצעו מרסיסי טיל חות'י שיורט מעל ריאד",
+  "summary_en": "Saudi Arabia: two women killed and 24 injured by debris from an intercepted Houthi missile over Riyadh",
+  "טקסט": "ב-26 בדצמבר 2026 הודיעה ההגנה האזרחית של סעודיה ששתי נשים נהרגו ו-24 בני אדם נפצעו מרסיסים של טיל שיוט ששיגרו החות'ים לעבר ריאד ויורט. לפי ההודעה, אחת ההרוגות הייתה מצרית והשנייה סורית, והפצועים כללו שמונה אזרחים סעודים ו-16 אנשים אחרים.",
+  "טקסט_en": "On December 26, 2026, Saudi Arabia’s civil defense said two women were killed and 24 people were injured by shrapnel from a Houthi cruise missile fired at Riyadh that was intercepted and destroyed. It said one of the women was Egyptian and the other Syrian, and that the injured included eight Saudi citizens and 16 others.",
+  "קישור": "https://www.spa.gov.sa/en/N2765327",
+  "מקורות": [
+   {
+    "url": "https://www.spa.gov.sa/en/N2765327",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-26",
+  "source_date_basis": "Primary: Saudi Press Agency statement dated 2026-12-26 quoting the General Directorate of Civil Defense, read at source. BBC, AP, Arab News, Al Jazeera, DW and Xinhua carried the same figures and the same nationalities the same day. No marker. No archive card on the Riyadh casualties. Historical; suppress push.",
+  "תאריך": "2026-12-26",
+  "הועלה": "2026-12-26",
+  "history_insert": true,
+  "suppress_push": true,
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "72376ca651aa67b05edd724f9ea1733f18cba26e61912ae6f815476dfb29d439"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16469",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "סעודיה: הקואליציה אומרת שנאי בתחנת חשמל בג'דה הותקף על ידי החות'ים",
+  "כותרת_en": "Saudi-led coalition says a transformer at a Jeddah power transmission station was attacked by the Houthis",
+  "summary": "סעודיה: הקואליציה אומרת שנאי בתחנת חשמל בג'דה הותקף על ידי החות'ים",
+  "summary_en": "Saudi-led coalition says a transformer at a Jeddah power transmission station was attacked by the Houthis",
+  "טקסט": "ב-27 בדצמבר 2026 הודיע דובר הקואליציה בראשות סעודיה, האלוף טורקי אל-מאלכי, כי שנאי חשמל בתחנת הולכת חשמל בג'דה הותקף על ידי החות'ים. לדבריו, ההתקפות השיטתיות של החות'ים נגד אזרחים ומטרות אזרחיות ייענו בתגובה נחושה. לפי סוכנות הידיעות הסעודית, ההודעה פורסמה בשעה 16:55 לפי השעה המקומית, ולא נמסרו בה נתונים על נזק או על נפגעים.",
+  "טקסט_en": "On December 27, 2026, the spokesman for the Saudi-led coalition, Major General Turki al-Maliki, said a power transformer at an electricity transmission station in Jeddah was attacked by the Houthis. He said the systematic Houthi attacks on civilians and civilian objects would be met with a firm response. The Saudi Press Agency published the statement at 16:55 local time, and it gave no figures for damage or casualties.",
+  "קישור": "https://www.spa.gov.sa/en/N2765962",
+  "מקורות": [
+   {
+    "url": "https://www.spa.gov.sa/en/N2765962",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-27",
+  "source_published_time": "16:55:00",
+  "source_published_timezone": "Asia/Riyadh",
+  "source_date_basis": "Primary: Saudi Press Agency statement dated 2026-12-27 at 16:55 local time (13:55 GMT), quoting coalition spokesman Major General Turki al-Maliki, read at source. Arab News, Gulf News, Anadolu, Dawn, the Saudi Gazette and Al Jazeera carried the same statement the same afternoon. The wider coalition claims about intercepted drones and action against vessels supplying Ras Isa were not part of this statement and are not in the card. No marker. Fresh.",
+  "תאריך": "2026-12-27 15:55",
+  "הועלה": "2026-12-27 15:55",
+  "history_insert": false,
+  "suppress_push": false,
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "3df0ab28e00f9291512e2dd1ff9af2c60a0b51ba68e722b5768477c9f8fd5e07"
+   }
+  }
  }
 ]
