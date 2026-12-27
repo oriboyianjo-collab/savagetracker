@@ -40396,8 +40396,8 @@
   "כותרת_en": "Corpay (CPAY) appointed Steve Greene as CFO effective January 15, 2027",
   "summary": "Corpay (CPAY) מינתה את Steve Greene לסמנכ״ל הכספים החל מ-15 בינואר 2027",
   "summary_en": "Corpay (CPAY) appointed Steve Greene as CFO effective January 15, 2027",
-  "טקסט": "ב-21 בדצמבר 2026 בשעה 07:00 EST הודיעה Corpay על מינוי Steve Greene לסמנכ״ל הכספים החל מ-15 בינואר 2027. Greene ימשיך לפקח גם על הפיתוח העסקי ועל מיזוגים ורכישות. לפי דיווח ל-SEC, הדירקטוריון אישר את המינוי ב-18 בדצמבר. סמנכ״ל הכספים היוצא, Peter Walker, יישאר עד 15 בינואר כדי לסייע במעבר.",
-  "טקסט_en": "On December 21, 2026 at 07:00 EST, Corpay announced that Steve Greene will become CFO on January 15, 2027. Greene will continue to oversee corporate development and mergers and acquisitions. An SEC filing says the board appointed him on December 18. Outgoing CFO Peter Walker will remain through January 15 to support the transition.",
+  "טקסט": "ב-21 בדצמבר 2026 בשעה 07:00 EST הודיעה Corpay על מינוי Steve Greene לסמנכ״ל הכספים החל מ-15 בינואר 2027. Greene ימשיך לפקח גם על הפיתוח העסקי ועל מיזוגים ורכישות. לפי דיווח ל-SEC, הדירקטוריון אישר את המינוי ב-18 בדצמבר. סמנכ״ל הכספים היוצא, Peter Walker, יישאר עד 15 בינואר כדי לסייע במעבר. באותה הודעה אישרה Corpay מחדש את תחזית הרווח המתואם למניה לרבעון הרביעי של 2026, בטווח של 7.55 עד 7.75 דולר.",
+  "טקסט_en": "On December 21, 2026 at 07:00 EST, Corpay announced that Steve Greene will become CFO on January 15, 2027. Greene will continue to oversee corporate development and mergers and acquisitions. An SEC filing says the board appointed him on December 18. Outgoing CFO Peter Walker will remain through January 15 to support the transition. In the same release, Corpay reiterated its fourth-quarter 2026 adjusted EPS guidance of $7.55 to $7.75.",
   "קישור": "https://business.thepilotnews.com/thepilotnews/article/bizwire-2026-12-21-corpay-announces-cfo-transition",
   "מקורות": [
    {
@@ -40411,7 +40411,7 @@
   "תאריך": "2026-12-21 14:00",
   "הועלה": "2026-12-21 14:00",
   "history_insert": false,
-  "suppress_push": false,
+  "suppress_push": true,
   "symbols": [
    "CPAY"
   ],
@@ -40420,7 +40420,7 @@
   "_translation": {
    "en": {
     "schema_version": 1,
-    "source_hash": "a602c02e72cb0ee84d109e7e52b0775b4f9da80b611e160ba0381f492ed8d507"
+    "source_hash": "c11bd9240d343959301565de638f038bca833ad8f94c425d8bf7b3568fe7e367"
    }
   }
  },
