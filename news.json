@@ -84115,5 +84115,40 @@
     "source_hash": "b6e5bf0636cfe678fb2642236dec4d9883cfbf8623a5f598ad0e2686faa79d1e"
    }
   }
+ },
+ {
+  "מזהה": "n-16494",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Bloom Energy (BE): שותפה LS Electric חתמה על הזמנה של 138.5 מיליון דולר לדאטה סנטר בפנסילבניה; ההזמנות המצטברות עברו 500 מיליון דולר",
+  "כותרת_en": "Bloom Energy (BE): partner LS Electric signs a $138.5 million order for a Pennsylvania data center, taking their cumulative business past $500 million",
+  "summary": "Bloom Energy (BE): שותפה LS Electric חתמה על הזמנה של 138.5 מיליון דולר לדאטה סנטר בפנסילבניה; ההזמנות המצטברות עברו 500 מיליון דולר",
+  "summary_en": "Bloom Energy (BE): partner LS Electric signs a $138.5 million order for a Pennsylvania data center, taking their cumulative business past $500 million",
+  "טקסט": "**Not verified against a primary source**\n\nב-13 באוקטובר 2026 הודיעה LS Electric מדרום קוריאה כי חתמה על חוזה של 185.3 מיליארד וון, כ-138.5 מיליון דולר, עם Bloom Energy לאספקת לוחות מיתוג ושנאים לחלוקת חשמל. הציוד מיועד לפרויקט ייצור חשמל מתאי דלק באתר של חברת טכנולוגיה גדולה בפנסילבניה, והאספקה מתוכננת מאפריל עד יולי 2027. לפי LS Electric, ההזמנות המצטברות מ-Bloom Energy עברו 500 מיליון דולר מאז אפריל 2025. Bloom Energy לא פרסמה הודעה משלה על ההזמנה.",
+  "טקסט_en": "**Not verified against a primary source**\n\nOn October 13, 2026, South Korea's LS Electric said it had signed a 185.3 billion won contract, about $138.5 million, with Bloom Energy to supply switchgear and distribution transformers. The equipment is for a fuel-cell on-site power project at a major technology company's data center in Pennsylvania, with deliveries planned from April to July 2027. LS Electric said its cumulative orders from Bloom Energy have passed $500 million since April 2025. Bloom Energy published no statement of its own about the order.",
+  "קישור": "https://en.yna.co.kr/view/AEN20261013002500320",
+  "מקורות": [
+   {
+    "url": "https://en.yna.co.kr/view/AEN20261013002500320",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-10-13",
+  "source_date_basis": "Yonhap report dated Oct. 13, 2026 09:26 KST on LS Electric's own announcement, corroborated the same day by The Korea Herald and Korea IT Times with the same won and dollar figures; LS Electric's regulatory filing was not read and Bloom Energy issued no statement, so carrier marker. The $500 million cumulative figure first became public with this order, which is why the Dec. 24 MK piece repeating it is not a new event. No earlier BE card covers LS Electric; the nearest are n-0205 on the NTT DATA agreement and n-6811 on the Quanta order. Historical; suppress push.",
+  "תאריך": "2026-10-13",
+  "הועלה": "2026-10-13",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "BE"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "b7b76ab841320cc8745634758c5aad6bf3e849d04a11cbf19b4957239b37148b"
+   }
+  }
  }
 ]
