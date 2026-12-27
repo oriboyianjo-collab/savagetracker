@@ -82366,14 +82366,24 @@
   "כותרת_en": "Biogen (BIIB): Piper Sandler raises price target to $383 from $305, keeps Overweight",
   "summary": "Biogen (BIIB): Piper Sandler העלה את מחיר היעד ל-383 דולר מ-305 דולר, בהמלצת Overweight",
   "summary_en": "Biogen (BIIB): Piper Sandler raises price target to $383 from $305, keeps Overweight",
-  "טקסט": "**Not verified against a primary source**\n\nביום שלישי, 22 בדצמבר 2026, העלה Piper Sandler את מחיר היעד למניית Biogen (סימול BIIB) מ-305 דולר ל-383 דולר, והשאיר את ההמלצה Overweight, כך דווח ב-Benzinga. לפי הדיווח, מחיר היעד החדש גבוה בכ-27% ממחיר המניה באותו יום, 300.50 דולר. הדיווח לא כלל את נימוקי השינוי.",
-  "טקסט_en": "**Not verified against a primary source**\n\nOn Tuesday, December 22, 2026, Piper Sandler raised its price target on Biogen (BIIB) to $383 from $305 and kept its Overweight rating, Benzinga reported. The new target is about 27% above the stock’s price that day, $300.50. The report did not give the analyst’s reasoning.",
+  "טקסט": "**Not verified against a primary source**\n\nביום שלישי, 22 בדצמבר 2026, העלה Piper Sandler את מחיר היעד למניית Biogen (סימול BIIB) מ-305 דולר ל-383 דולר, והשאיר את ההמלצה Overweight. האנליסט דיוויד אמסלם הוסיף לתחזית את התרופה litifilimab לטיפול בזאבת עורית. לפי הדיווחים, מחיר היעד החדש גבוה בכ-28% ממחיר המניה ביום הפרסום.",
+  "טקסט_en": "**Not verified against a primary source**\n\nOn Tuesday, December 22, 2026, Piper Sandler raised its price target on Biogen (BIIB) to $383 from $305 and kept its Overweight rating. Analyst David Amsellem added a contribution for litifilimab, the company's cutaneous lupus drug, to the firm's model. The new target is about 28% above the share price on the day of the report.",
   "קישור": "https://www.themarketsdaily.com/2026/12/22/biogen-nasdaqbiib-stock-price-target-raised-at-piper-sandler.html",
   "מקורות": [
    {
     "url": "https://www.themarketsdaily.com/2026/12/22/biogen-nasdaqbiib-stock-price-target-raised-at-piper-sandler.html",
     "label": "לפרטים",
     "label_en": "Details"
+   },
+   {
+    "url": "https://www.tipranks.com/news/the-fly/biogen-price-target-raised-to-383-from-305-at-piper-sandler-thefly-news",
+    "label": "TheFly",
+    "label_en": "TheFly"
+   },
+   {
+    "url": "https://www.gurufocus.com/news/9267761/biib-maintained-by-piper-sandler-pt-raised-to-383",
+    "label": "GuruFocus",
+    "label_en": "GuruFocus"
    }
   ],
   "source_published_date": "2026-12-22",
@@ -82843,6 +82853,111 @@
    "en": {
     "schema_version": 1,
     "source_hash": "731de507e6323f50b9e26037a3a35fa76d482beebaa121405139d8f12dbaa239"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16458",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "AMD (AMD): Mizuho העלה את מחיר היעד ל-620 דולר מ-610 דולר, בהמלצת Outperform",
+  "כותרת_en": "AMD (AMD): Mizuho raises price target to $620 from $610, keeps Outperform",
+  "summary": "AMD (AMD): Mizuho העלה את מחיר היעד ל-620 דולר מ-610 דולר, בהמלצת Outperform",
+  "summary_en": "AMD (AMD): Mizuho raises price target to $620 from $610, keeps Outperform",
+  "טקסט": "**Not verified against a primary source**\n\nביום שלישי, 22 בדצמבר 2026, העלה Mizuho את מחיר היעד למניית Advanced Micro Devices (סימול AMD) מ-610 דולר ל-620 דולר, והשאיר את ההמלצה Outperform, כך דווח ב-Benzinga. לפי הדיווח, מחיר היעד החדש גבוה ב-32.48% ממחיר המניה. הדיווח לא כלל את נימוק השינוי.",
+  "טקסט_en": "**Not verified against a primary source**\n\nOn Tuesday, December 22, 2026, Mizuho raised its price target on Advanced Micro Devices (AMD) to $620 from $610 and kept its Outperform rating, Benzinga reported. The new target is 32.48% above the stock price. The report did not give the analyst’s reasoning.",
+  "קישור": "https://transcriptdaily.com/2026/12/22/advanced-micro-devices-nasdaqamd-stock-price-target-raised-at-mizuho.html",
+  "מקורות": [
+   {
+    "url": "https://transcriptdaily.com/2026/12/22/advanced-micro-devices-nasdaqamd-stock-price-target-raised-at-mizuho.html",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-22",
+  "source_date_basis": "Transcript Daily report published 2026-12-22 for a Mizuho note issued that Tuesday, Benzinga-sourced: target $610 to $620, outperform maintained, 32.48% above the price. No public primary note, so carrier marker. The archive has no Mizuho card on AMD; the December target actions there are BofA and Citi. Historical; suppress push.",
+  "תאריך": "2026-12-22",
+  "הועלה": "2026-12-22",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "AMD"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "c908ced1dee21a7ebf88fff2621524108edadde1809a6ab182488e6392dde627"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16459",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "DuPont (DD): Wells Fargo העלה את מחיר היעד ל-180 דולר מ-170 דולר, בהמלצת Overweight",
+  "כותרת_en": "DuPont (DD): Wells Fargo raises price target to $180 from $170, keeps Overweight",
+  "summary": "DuPont (DD): Wells Fargo העלה את מחיר היעד ל-180 דולר מ-170 דולר, בהמלצת Overweight",
+  "summary_en": "DuPont (DD): Wells Fargo raises price target to $180 from $170, keeps Overweight",
+  "טקסט": "**Not verified against a primary source**\n\nביום שני, 21 בדצמבר 2026, העלה Wells Fargo את מחיר היעד למניית DuPont de Nemours (סימול DD) מ-170 דולר ל-180 דולר, והשאיר את ההמלצה Overweight, כך דווח ב-Benzinga. לפי הדיווח, מחיר היעד החדש גבוה ב-19.71% ממחיר המניה. הדיווח לא כלל את נימוק השינוי.",
+  "טקסט_en": "**Not verified against a primary source**\n\nOn Monday, December 21, 2026, Wells Fargo raised its price target on DuPont de Nemours (DD) to $180 from $170 and kept its Overweight rating, Benzinga reported. The new target is 19.71% above the stock price. The report did not give the analyst’s reasoning.",
+  "קישור": "https://transcriptdaily.com/2026/12/23/dupont-de-nemours-nysedd-stock-gets-price-target-bump-from-wells-fargo-company.html",
+  "מקורות": [
+   {
+    "url": "https://transcriptdaily.com/2026/12/23/dupont-de-nemours-nysedd-stock-gets-price-target-bump-from-wells-fargo-company.html",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-21",
+  "source_date_basis": "Transcript Daily report published 2026-12-23 for a Wells Fargo note issued Monday 2026-12-21, Benzinga-sourced: target $170 to $180, overweight maintained, 19.71% above the price. No public primary note, so carrier marker. The archive has no Wells Fargo card on DuPont at this date; the Citi, Goldman Sachs, Mizuho and JPMorgan actions are separate cards. Historical; suppress push.",
+  "תאריך": "2026-12-21",
+  "הועלה": "2026-12-21",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "DD"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "e8fcd44e5de04bcef458e8fce9e176e3f1132231edb33cbb6a55b9b00bf60726"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16460",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Walmart (WMT) תרחיב את מכירת מוצרי AXIL Brands לכ-424 חנויות נוספות",
+  "כותרת_en": "Walmart (WMT) to carry AXIL Brands hearing products in about 424 more stores",
+  "summary": "Walmart (WMT) תרחיב את מכירת מוצרי AXIL Brands לכ-424 חנויות נוספות",
+  "summary_en": "Walmart (WMT) to carry AXIL Brands hearing products in about 424 more stores",
+  "טקסט": "ב-22 בדצמבר 2026 הודיעה AXIL Brands כי Walmart תרחיב את מכירת מוצרי ההגנה על השמיעה שלה לכ-424 חנויות נוספות. לפי ההודעה, מדובר במוצרים MX LT Passive,‏ MX LT Pro ואוזניות GS All-in-One. ההודעה לא כללה את שווי ההסכם או את מספר החנויות הכולל.",
+  "טקסט_en": "On December 22, 2026, AXIL Brands said Walmart will expand its offering of the company’s hearing protection products to about 424 additional stores. The products are the MX LT Passive, the MX LT Pro and the GS All-in-One ear buds. The release did not give the value of the agreement or the total store count.",
+  "קישור": "https://goaxil.com/blogs/press-releases/axil-brands-expands-walmart-distribution-of-mx-lt-passive-mx-lt-pro-and-gs-all-in-one-ear-buds-to-approximately-424-additional-stores",
+  "מקורות": [
+   {
+    "url": "https://goaxil.com/blogs/press-releases/axil-brands-expands-walmart-distribution-of-mx-lt-passive-mx-lt-pro-and-gs-all-in-one-ear-buds-to-approximately-424-additional-stores",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-22",
+  "source_date_basis": "Primary: AXIL Brands release of 2026-12-22 (GlobeNewswire), read at the company’s site, announcing the expansion to about 424 additional Walmart stores for the three products. Walmart issued no statement; AXIL is the announcing issuer and Walmart the retailer. The December 27 Yahoo Finance item is coverage of the same release, which is why the lane had it dated December 27. The archive had no card on it. No marker. Historical; suppress push.",
+  "תאריך": "2026-12-22",
+  "הועלה": "2026-12-22",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "WMT"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "c9a994f323c070bbe2b053942106569a1fbb563ba1ef19dc48565c5c00c684e3"
    }
   }
  }
