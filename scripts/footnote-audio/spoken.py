@@ -155,4 +155,6 @@ def scripts(row):
     values = {key: normalize(text) for key, text in (('summary', row['summary']), ('full', body))}
     if title == '.' or not all(values.values()):
         raise ValueError('title, summary and full body must contain spoken text')
-    return {key: title + '\n' + text for key, text in values.items()}
+    # Summary track: title + summary. Full track: body only, no headline
+    # (Ori, 2026-12-27: start straight from the article text).
+    return {'summary': title + '\n' + values['summary'], 'full': values['full']}
