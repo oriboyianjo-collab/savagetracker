@@ -83313,5 +83313,40 @@
     "source_hash": "73af32e475d8a6c12b1e73b1e645cf451c0731fdc90b0fa53b7bf26b3febb83b"
    }
   }
+ },
+ {
+  "מזהה": "n-16471",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Insulet (PODD) מינתה את טארה באנץ' ופטריק ספנס לדירקטוריון כדירקטורים בלתי תלויים",
+  "כותרת_en": "Insulet (PODD) appoints Tara Bunch and Patrick Spence to its board as independent directors",
+  "summary": "Insulet (PODD) מינתה את טארה באנץ' ופטריק ספנס לדירקטוריון כדירקטורים בלתי תלויים",
+  "summary_en": "Insulet (PODD) appoints Tara Bunch and Patrick Spence to its board as independent directors",
+  "טקסט": "ב-8 בדצמבר 2026 הודיעה Insulet (סימול PODD) על מינויים של טארה באנץ' ופטריק ספנס לדירקטוריון החברה כדירקטורים בלתי תלויים. באנץ' כיהנה מ-2020 עד 2026 כסמנכ״לית בכירה ומנהלת התפעול העולמית ב-Airbnb, ולפני כן עבדה שמונה שנים ב-Apple, שם ניהלה את AppleCare. ספנס כיהן כמנכ״ל Sonos מ-2017 עד 2025 והוביל את החברה להנפקה, וכיום הוא ממייסדי Silos Group ומכהן בדירקטוריון של Snap. ההודעה לא פירטה לאילו ועדות דירקטוריון יצורפו השניים.",
+  "טקסט_en": "On December 8, 2026, Insulet (PODD) announced the appointment of Tara Bunch and Patrick Spence to its board as independent directors. Bunch was senior vice president and global head of operations at Airbnb from 2020 to 2026, and before that spent eight years at Apple, where she ran AppleCare. Spence was chief executive of Sonos from 2017 to 2025 and led the company through its IPO; he is now a co-founder of Silos Group and serves on the board of Snap. The announcement did not say which board committees the two will join.",
+  "קישור": "https://investors.insulet.com/news/news-details/2026/Insulet-Appoints-Tara-Bunch-and-Patrick-Spence-to-its-Board-of-Directors/default.aspx",
+  "מקורות": [
+   {
+    "url": "https://investors.insulet.com/news/news-details/2026/Insulet-Appoints-Tara-Bunch-and-Patrick-Spence-to-its-Board-of-Directors/default.aspx",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-08",
+  "source_date_basis": "Primary: Insulet release dated 2026-12-08 (Business Wire, read at the company’s investor site) and the Form 8-K filed the same day. The biographies come from the release. No marker. The archive had no card on these appointments; the December 15 card is the chief medical officer appointment (n-15494) and the CFO transition is n-5516. Historical; suppress push.",
+  "תאריך": "2026-12-08",
+  "הועלה": "2026-12-08",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "PODD"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "ec9011e0f8bcf026e08b304a3b68fcf87e8250e80b839e8b36b7ae725349babe"
+   }
+  }
  }
 ]
