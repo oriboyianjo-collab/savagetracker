@@ -5232,7 +5232,17 @@
       "lang": "en",
       "ticker": "MU",
       "category": "COMPANY REVIEW",
-      "featured": true
+      "featured": true,
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/mu-2026-12-27-en-6d03b25e0288dc36078ef4d176a5a35d4c63fff232425f3ca86aae5000bf57e7-summary.mp3",
+          "durationSeconds": 27.867
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/mu-2026-12-27-en-6d03b25e0288dc36078ef4d176a5a35d4c63fff232425f3ca86aae5000bf57e7-full.mp3",
+          "durationSeconds": 282.628
+        }
+      }
     }
   ]
 }
