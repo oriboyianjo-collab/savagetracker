@@ -83978,5 +83978,40 @@
     "source_hash": "7d089ab9dd2e6fd5c1be14f595814da1e17a29b7e0b487145f2014725a0883c4"
    }
   }
+ },
+ {
+  "מזהה": "n-16490",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Henry Schein (HSIC): Weiss Ratings העלתה את הדירוג מ-Hold (C+) ל-Buy (B-)",
+  "כותרת_en": "Henry Schein (HSIC): Weiss Ratings raised its grade from hold (C+) to buy (B-)",
+  "summary": "Henry Schein (HSIC): Weiss Ratings העלתה את הדירוג מ-Hold (C+) ל-Buy (B-)",
+  "summary_en": "Henry Schein (HSIC): Weiss Ratings raised its grade from hold (C+) to buy (B-)",
+  "טקסט": "**Not verified against a primary source**\n\nב-25 בדצמבר 2026 העלתה Weiss Ratings את הדירוג של Henry Schein מ-Hold (C+) ל-Buy (B-), לפי דיווחים של American Market News ו-MarketBeat שפורסמו ב-27 בדצמבר. מדובר במעבר מקטגוריית ההחזקה לקטגוריית הקנייה. הדיווחים אינם כוללים מחיר יעד חדש. באתר של Weiss הדירוג הנוכחי מוצג כ-B, והיסטוריית הדירוגים המלאה שלה אינה פתוחה לציבור.",
+  "טקסט_en": "**Not verified against a primary source**\n\nOn December 25, 2026, Weiss Ratings raised its grade for Henry Schein from hold (C+) to buy (B-), according to syndicated reports from American Market News and MarketBeat published December 27. The move crosses from Weiss's hold band to its buy band. The reports give no new price target. Weiss's own site currently shows the grade as B, and its full rating history is not public.",
+  "קישור": "https://www.americanbankingnews.com/2026/12/27/henry-schein-nasdaqhsic-stock-rating-raised-to-buy-b-at-weiss-ratings.html",
+  "מקורות": [
+   {
+    "url": "https://www.americanbankingnews.com/2026/12/27/henry-schein-nasdaqhsic-stock-rating-raised-to-buy-b-at-weiss-ratings.html",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-25",
+  "source_date_basis": "Two syndicated reports dated Dec. 27, 2026 (American Market News and MarketBeat, the latter also republished by Markets Daily) both say the Weiss note was issued on Friday, which is Dec. 25, 2026; Weiss's dated rating history is behind a paywall and its summary page shows the grade as B rather than B-, so carrier marker. Henry Schein's other recent analyst actions are separate cards: Piper Sandler to $110 and Baird to $106 on Dec. 17 (n-13727, n-14406). Historical; suppress push.",
+  "תאריך": "2026-12-25",
+  "הועלה": "2026-12-25",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "HSIC"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "f129b17e5ba33d623dd1e703056b29e94d04bea19930c193cd13ec28db14b00f"
+   }
+  }
  }
 ]
