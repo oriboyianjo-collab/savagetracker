@@ -81337,5 +81337,41 @@
     "source_hash": "c19be7f200d4d7fd22b6b86f7deea515a724a80ce59b742a07897aee70286464"
    }
   }
+ },
+ {
+  "מזהה": "n-16415",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "פוקס (FOXA, FOX): Newsmax תבעה לבטל את רכישת Roku ב-22 מיליארד דולר על פי סעיף 7 לחוק קלייטון",
+  "כותרת_en": "Fox (FOXA, FOX): Newsmax sues to unwind the $22 billion Roku acquisition under Clayton Act Section 7",
+  "summary": "פוקס (FOXA, FOX): Newsmax תבעה לבטל את רכישת Roku ב-22 מיליארד דולר על פי סעיף 7 לחוק קלייטון",
+  "summary_en": "Fox (FOXA, FOX): Newsmax sues to unwind the $22 billion Roku acquisition under Clayton Act Section 7",
+  "טקסט": "ב-18 בנובמבר 2026 הגישה Newsmax Broadcasting תביעה בבית המשפט המחוזי של צפון קליפורניה (מחוז סן חוזה, תיק 5:26-cv-14066) נגד Fox Corporation ונגד Roku. התביעה מבקשת להכריז שרכישת Roku על ידי Fox ב-22 מיליארד דולר, שהושלמה ב-6 בנובמבר, כהפרה של סעיף 7 לחוק קלייטון ולהוציא צו קבוע שימנע מהשלמת העסקה. לפי התביעה, העסקה יפחית מהוות את התחרות בשירותי FAST ולמתחרים של Fox המשתמשים בפלטפורמת Roku, ועלולה לצור מונופול בשוק הצרכן של FAST ומונופסון בשוק ההעמבה של ערוצי FAST. התביעה טוענת שהעסקה צריכה להיפתח אלא אם Fox תפריד את Tubi או את The Roku Channel. אלו טענות של התובעת ולא ממצאים של בית המשפט; נדון אחד בלבד, על פי סעיף 7, והתביעה מבקשת סעיף 16 לצו מנע.",
+  "טקסט_en": "On November 18, 2026, Newsmax Broadcasting, LLC filed suit against Fox Corporation and Roku, LLC in the U.S. District Court for the Northern District of California, San Jose Division, case 5:26-cv-14066. The complaint asks the court to declare Fox’s $22 billion acquisition of Roku, completed on November 6, 2026, unlawful under Section 7 of the Clayton Act and to permanently enjoin the defendants from consummating the transaction. Newsmax alleges that the acquisition will substantially lessen competition in FAST services and for Fox competitors that use the Roku connected-TV platform, and will tend to create a monopoly in the FAST consumer market and a monopsony in the FAST channel-carriage market. The complaint argues the deal should be unwound unless Fox divests either Tubi or The Roku Channel. These are the plaintiff’s allegations, not findings: the case carries a single claim, under Section 7, and seeks injunctive relief under Section 16. No ruling has been issued.",
+  "קישור": "https://storage.courtlistener.com/recap/gov.uscourts.cand.484140/gov.uscourts.cand.484140.1.0.pdf",
+  "מקורות": [
+   {
+    "url": "https://storage.courtlistener.com/recap/gov.uscourts.cand.484140/gov.uscourts.cand.484140.1.0.pdf",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-11-18",
+  "source_date_basis": "Primary: the complaint itself, Document 1 in Newsmax Broadcasting, LLC v. Fox Corporation and Roku, LLC, No. 5:26-cv-14066 (N.D. Cal., San Jose Division), filed 11/18/26, 41 pages, read from the court PDF on CourtListener RECAP. The claim, the market definitions, the divestiture argument and the prayer for relief are quoted from the filing; they are described as allegations. The acquisition closed Nov 6, 2026, which is why the prayer speaks of enjoining consummation. The filing shows a date but no clock, so the header is date-only. Distinct from n-5523, which covers the Nov 20 motion to transfer the case to Florida. No ruling, no TRO decision. Historical; suppress push.",
+  "תאריך": "2026-11-18",
+  "הועלה": "2026-11-18",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "FOXA",
+   "FOX"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "82ad9986243f9195cba61a583619f5a46ba5b7f8baad4dd28a1369b8f904da0a"
+   }
+  }
  }
 ]
