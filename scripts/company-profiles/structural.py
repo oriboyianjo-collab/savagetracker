@@ -1,6 +1,9 @@
 """Read visible filing blocks, keeping the actual document order and HTML roles."""
+from html import unescape
 from html.parser import HTMLParser
 import re
+
+INDEXED_ITEM1_EXTRACTOR_VERSION = 1
 
 ROLE = re.compile(r'^(?:i\s*t\s*e\s*m\s*s?)\s*(\d+)([a-z]?)(?:\s+(?:and|&)\s+2(?=\s*[.:]))?\s*[.:\-–—]*\s*(.*)$', re.I)
 BUSINESS = re.compile(r'^(?:(?:description of (?:the )?)?b\s*u\s*s\s*i\s*n\s*e\s*s\s*s|business and general information|business and properties)[.:]?$',re.I)
@@ -117,6 +120,57 @@ def is_body(b):
     if strong>.85 and not re.search(r'[.!?][”"\')]*$',t):return False
     return bool(re.search(r'[.!?][”"\')]*(?:\s|$)',t) or (len(t)>105 and strong<.8))
 
+def indexed_business_opening(raw, blocks, links, anchors):
+    """Follow a corroborated cross-reference in a 10-K index, not an unlinked page mention."""
+    if isinstance(raw, bytes):
+        raw=raw.decode('utf-8','replace')
+    if not re.search(r'\bbusiness summary\b',raw,re.I):
+        return None
+    table_text=[b[0].casefold() if b[3]>.8 else None for b in blocks]
+    visible_rows={tuple(table_text[i:i+width]) for width in (2,3) for i in range(len(table_text)-width+1)
+                  if table_text[i] in {'business summary', 'item 1', 'item 1.'}}
+    item_rows=set(); summary_rows=set()
+    for row in re.finditer(r'<tr\b[^>]*>.*?</tr>',raw,re.I|re.S):
+        html_cells=re.findall(r'<td\b[^>]*>(.*?)</td>',row[0],re.I|re.S)
+        if not (2 <= len(html_cells) <= 3):
+            continue
+        cells=[clean(unescape(re.sub(r'<[^>]*>',' ',m))) for m in html_cells]
+        if tuple(t.casefold() for t in cells) not in visible_rows:
+            continue
+        page=re.fullmatch(r'(?:page\s+)?(\d{1,4})',cells[-1],re.I)
+        if not page:
+            continue
+        refs=set(re.findall(r'''<a\b[^>]*?\shref\s*=\s*["']#([a-z0-9_.:-]{1,180})["']''',html_cells[-1],re.I))
+        if len(refs)!=1:
+            continue
+        ref=next(iter(refs))
+        if len(cells)==3 and re.fullmatch(r'item\s*1\.?',cells[0],re.I) and BUSINESS.fullmatch(cells[1]):
+            item_rows.add((page[1],ref))
+        elif len(cells)==2 and re.fullmatch(r'business summary',cells[0],re.I):
+            summary_rows.add((page[1],ref))
+    targets=item_rows & summary_rows
+    if len(item_rows)!=1 or len(targets)!=1:
+        return None
+    page,ref=next(iter(targets)); at=anchors.get(ref)
+    if at is None or sum(label==page and target==ref for label,target in links)<2:
+        return None
+    for j in range(at,min(at+6,len(blocks)-1)):
+        head,links,strong,table,_=blocks[j]
+        if end_heading(blocks[j],False):
+            break
+        if not (head.casefold()=='business summary' and links<.25 and strong>.5 and table<.5):
+            continue
+        for i in range(j+1,min(j+9,len(blocks)-1)):
+            title,linked,weight,in_table,_=blocks[i]
+            if end_heading(blocks[i],False) or NEXT_SECTION.fullmatch(title):
+                break
+            if (re.fullmatch(r'description of (?:the )?business',title,re.I) and linked<.25 and weight>.5 and in_table<.5
+                    and is_body(blocks[i+1]) and blocks[i+1][3]<.5):
+                return j,i+1
+        break
+    return None
+
+
 def locate(raw,form):
     blocks,links,anchors=document_blocks(raw,with_refs=True);foreign=form.startswith(('20-F','40-F')); results=[]
     for j in range(len(blocks)):
@@ -168,6 +222,13 @@ def locate(raw,form):
                 if j+2<len(blocks) and is_body(blocks[j+2]) and blocks[j+2][3]<.8:candidates.add(j+2)
         if len(candidates)==1:
             i=candidates.pop();return '\n\n'.join(v[0] for v in blocks[i-2:i+2]),[blocks[i][0]]
+        if not candidates and form.startswith('10-K') and (pair:=indexed_business_opening(raw,blocks,links,anchors)):
+            j,i=pair;return '\n\n'.join(v[0] for v in blocks[j:i+1]),[blocks[i][0]]
+    if not results and form in {'20-F', '20-F/A'}:
+        from foreign import cross_referenced_opening
+        if pair := cross_referenced_opening(blocks, is_body):
+            head, para = pair
+            return '\n\n'.join(b[0] for b in blocks[head:para+1]), [blocks[para][0]]
     if not results:return '',[]
     _,j,b,i,z,text=max(results)
     return '\n\n'.join(x[0] for x in blocks[j:min(z,i+8)]),[text]

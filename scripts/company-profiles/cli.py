@@ -21,7 +21,9 @@ if str(HERE) not in sys.path:
 
 from canada import AIF_EXTRACTOR_VERSION  # noqa: E402
 from extract import EXTRACTOR_VERSION, QUARTERLY_EXTRACTOR_VERSION, report_profile_text  # noqa: E402
+from foreign import CROSS_REFERENCE_EXTRACTOR_VERSION  # noqa: E402
 from sec_http import HardStop, SecClient, TransientDefer  # noqa: E402
+from structural import INDEXED_ITEM1_EXTRACTOR_VERSION  # noqa: E402
 from inventory import load_rank_order, profile_path
 from discovery import TICKERS, catalog_groups, get_json, resolve_profile, ticker_map  # noqa: E402
 
@@ -148,11 +150,17 @@ def main(argv=None):
         checks = {cik: obs for cik,obs in checks.items() if cik in groups}
         rank = {sym:i for i,sym in enumerate(load_rank_order(root / "mcap-rank.json"))}
         hints = filing_hints(root, groups, now.date())
-        fresh, backlog = [], []
+        aif_repairs, fresh, backlog = [], [], []
         for cik, syms in groups.items():
             if want and not want.intersection(syms):
                 continue
             rec = checks.get(cik,{})
+            if rec.get("state") == "ready" and rec.get("source_kind") == "annual" and rec.get("aif_extractor") == 1:
+                existing_aifs = [load_json(profile_path(out_dir, sym)) or {} for sym in syms]
+                if any(p.get("source_section") == "annual_information_form" and p.get("aif_extractor") == 1
+                       and str(p.get("cik")) == cik for p in existing_aifs):
+                    aif_repairs.append((cik,syms))
+                    continue
             token = hints.get(cik, [])
             newly_linked = bool(set(token) - set(rec.get("filings") or ()))
             migrated = rec.get("annual_extractor") == EXTRACTOR_VERSION and rec.get("language") == "en"
@@ -160,20 +168,22 @@ def main(argv=None):
                 migrated = migrated and rec.get("quarterly_extractor") == QUARTERLY_EXTRACTOR_VERSION
             recently_checked = (rec.get("date") or "") > (now.date()-timedelta(days=7)).isoformat()
             aif_due = rec.get("state") == "no_usable_filing" and rec.get("aif_extractor") != AIF_EXTRACTOR_VERSION
-            if not want and recently_checked and migrated and not newly_linked and not aif_due and sorted(syms)==rec.get("symbols") and rec.get("state") in {"ready","no_usable_filing"}:
+            indexed_item1_due = rec.get("state") == "no_usable_filing" and rec.get("indexed_item1_extractor") != INDEXED_ITEM1_EXTRACTOR_VERSION
+            foreign_due = rec.get("state") == "no_usable_filing" and rec.get("foreign_reference_extractor") != CROSS_REFERENCE_EXTRACTOR_VERSION
+            if not want and recently_checked and migrated and not newly_linked and not aif_due and not indexed_item1_due and not foreign_due and sorted(syms)==rec.get("symbols") and rec.get("state") in {"ready","no_usable_filing"}:
                 continue
             (fresh if newly_linked else backlog).append((cik,syms))
         order = lambda x:(checks.get(x[0],{}).get("date",""),min(rank.get(s,10**9) for s in x[1]),x[0])
         fresh.sort(key=order)
         backlog.sort(key=order)
         # Interleave newly linked filings with the backlog so neither can starve.
-        due = [item for pair in zip_longest(fresh, backlog) for item in pair if item is not None]
+        due = sorted(aif_repairs,key=order) + [item for pair in zip_longest(fresh, backlog) for item in pair if item is not None]
         # If a one-issuer budget paused a run, begin with its first remaining issuer.
         resume = state.get("resume_cik") if not want else None
         if resume:
             i = next((i for i, item in enumerate(due) if item[0] == resume), None)
             if i is not None:
-                due.insert(0, due.pop(i))
+                due.insert(0 if i < len(aif_repairs) else len(aif_repairs), due.pop(i))
         remaining = 0
         report["pending"] = len(due)
         # Existing schedule supplies this budget and the EDGAR shared lock.
@@ -211,6 +221,8 @@ def main(argv=None):
                          "source_kind":result["source_kind"] if ready else None,
                          "state":"ready" if ready else "no_usable_filing"}
             checks[cik]["aif_extractor"] = AIF_EXTRACTOR_VERSION
+            checks[cik]["indexed_item1_extractor"] = INDEXED_ITEM1_EXTRACTOR_VERSION
+            checks[cik]["foreign_reference_extractor"] = CROSS_REFERENCE_EXTRACTOR_VERSION
             remaining = i+1
             done += 1
             report["pending"] -= 1

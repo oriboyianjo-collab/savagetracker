@@ -133,6 +133,13 @@ def resolve_profile(client, cik, existing, today, extract):
     rows=filing_rows(data,cik)
     annual=[r for r in rows if r['form'] in ANNUAL_FORMS and date.fromisoformat(r['filing_date'])<=today]
     quarterly=[r for r in rows if r['form'] in QUARTER_FORMS and is_recent_fpi_candidate(r,today)]
+    # With an identified newer 40-F, an old AIF is not a current business source.
+    # Retain same-period originals/amendments; an unreadable current annual falls back to quarterly.
+    latest_period = max((r['period_end'] for r in annual), default='')
+    if annual and (annual[0]['form'].startswith('40-F') or any(
+            r['form'].startswith('40-F') and r['period_end'] == latest_period for r in annual)):
+        annual = ([r for r in annual if r['period_end'] == latest_period]
+                  if latest_period else annual[:1])
     for group, batch in (('annual',annual[:4]),('quarterly',quarterly[:24])):
         version = EXTRACTOR_VERSION if group == 'annual' else QUARTERLY_EXTRACTOR_VERSION
         for r in batch:

@@ -8,7 +8,7 @@ from urllib.parse import urljoin
 
 from structural import document_blocks, is_body, META, NOISE
 
-AIF_EXTRACTOR_VERSION = 1
+AIF_EXTRACTOR_VERSION = 2
 _AIF_TITLE = re.compile(r'^(?:\{[^}]{1,25}\}\s*)?(?:20\d\d\s+)?annual information form\b', re.I)
 _EXHIBIT = re.compile(r'^(?:EX(?:HIBIT)?[-\s]*)?(99\.\d{1,3})\.?$', re.I)
 _DOC = re.compile(r'^[\w.-]+\.html?$', re.I | re.ASCII)
@@ -71,9 +71,45 @@ def annual_information_exhibit(client, row, cover):
     return next(iter(choices)) if len(choices) == 1 else None
 
 
+def _development_overview(raw, blocks, links, anchors):
+    """Require both TOC targets and the adjacent visible headings in the AIF body."""
+    titles = ('development of the business', 'overview')
+    choices = {title: set() for title in titles}
+    table_entries = {(blocks[i][0], blocks[i+1][0].casefold()) for i in range(len(blocks)-1)
+                     if blocks[i][1] > .8 and blocks[i][3] > .8 and blocks[i+1][3] > .8}
+    for cells, hrefs in _rows(raw):
+        if len(cells) != 2 or len(hrefs) != 1:
+            continue
+        number, title = cells[0], cells[1].casefold()
+        href = hrefs[0]
+        if (title in choices and (number, title) in table_entries and re.fullmatch(r'\d{1,3}', number)
+                and href.startswith('#') and (number, href[1:]) in links and href[1:] in anchors):
+            choices[title].add((href, anchors[href[1:]]))
+    if any(len(refs) != 1 for refs in choices.values()):
+        return ''
+    (dev_ref, dev), (overview_ref, overview) = (next(iter(choices[title])) for title in titles)
+    if dev_ref == overview_ref:
+        return ''
+    for i in range(dev, min(dev+3, len(blocks)-2)):
+        head, href_weight, emphasis, _, _ = blocks[i]
+        sub, sub_link, sub_emph, table, _ = blocks[i+1]
+        if not (head.casefold() == titles[0] and not href_weight and emphasis>.75 and sub.casefold() == titles[1]
+                and not sub_link and sub_emph>.75 and table<.25 and overview==i+1):
+            continue
+        body = blocks[i+2]
+        text = body[0]
+        if i+3 < len(blocks) and blocks[i+3][3] > .8:
+            # Suppress only the trailing bridge into a table the app does not show.
+            text = re.sub(r'(?<=\.)\s+We have interests in the following operations:$', '', text, flags=re.I)
+        if (55 <= len(text) <= 1600 and not body[1] and body[3]<.25 and is_body(body)
+                and not _SKIP.search(text) and _ACTUAL_BUSINESS.search(text)):
+            return text
+    return ''
+
+
 def aif_profile_text(raw):
     """Take the first descriptive prose paragraph under an actual AIF company-business section."""
-    blocks = document_blocks(raw)
+    blocks, links, anchors = document_blocks(raw, with_refs=True)
     if not any(_AIF_TITLE.search(x[0]) for x in blocks[:225]):
         return ''
     candidates = {0: set(), 1: set()}
@@ -98,4 +134,4 @@ def aif_profile_text(raw):
     for found in candidates.values():
         if found:
             return next(iter(found)) if len(found) == 1 else ''
-    return ''
+    return _development_overview(raw, blocks, links, anchors)

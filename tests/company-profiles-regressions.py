@@ -90,6 +90,63 @@ class ExtractTests(unittest.TestCase):
         duplicate=body.replace('id="actual"','id="other"').replace('serve hospitals','sell products')
         self.assertEqual(report_profile_text(toc+toc.replace('#actual','#other')+body+duplicate,'10-K')['short_en'],'')
 
+    def test_indexed_10k_business_summary_requires_two_matching_visible_section_references(self):
+        from extract import report_profile_text
+        first = '<tr><td>Business Summary</td><td><a href="#target">3</a></td></tr>'
+        second = '<tr><td>Item 1</td><td>Business</td><td>Page <a href="#target">3</a></td></tr>'
+        body = ("<div id='target'></div><p>References herein refer to the issuer and its subsidiaries.</p>"
+                '<h2>Business Summary</h2><h3>General</h3><p>There were no material changes this year.</p>'
+                '<h3>Description of the Business</h3><p>We operate and franchise restaurants nationwide.</p>'
+                '<h2>Item 1A. Risk Factors</h2><p>We depend on consumer spending.</p>')
+        def filing(a=first,b=second,c=body):
+            risk = '<tr><td>Item 1A.</td><td>Risk Factors</td><td>Page 7</td></tr>'
+            return '<table>'+a+b+risk+'</table>'+c
+        found=report_profile_text(filing(), '10-K')
+        self.assertEqual(found['short_en'], 'We operate and franchise restaurants nationwide.')
+        self.assertEqual(found['full_en'], found['short_en'])
+        self.assertEqual(report_profile_text(filing(), '20-F')['short_en'], '')
+        for raw in (filing(a=''), filing(b=''), filing(a=first.replace('#target','other.htm#target')),
+                    filing(a=first.replace('>3<','>4<')), filing(b=second+second.replace('#target','#other')),
+                    filing(c=body.replace('Description of the Business','Company Mission')),
+                    filing(c=body.replace('<h3>Description','<h2>Item 1A. Risk Factors</h2><h3>Description')),
+                    filing(c=body.replace("id='target'","id='missing'"))):
+            with self.subTest(raw=raw):
+                self.assertEqual(report_profile_text(raw, '10-K')['short_en'], '')
+        conventional='<h2>Item 1. Business</h2><p>We sell medical supplies nationwide.</p><h2>Item 1A. Risk Factors</h2>'
+        self.assertEqual(report_profile_text(conventional+filing(), '10-K')['short_en'],
+                         'We sell medical supplies nationwide.')
+
+    def test_20f_cross_reference_requires_matching_document_page_and_heading(self):
+        from extract import report_profile_text
+        table = ('<table><tr><td>Item 4. Information on the Company</td></tr>'
+                 '<tr><td>B.</td><td>Business overview</td><td>13-30, 45-88</td></tr>'
+                 '<tr><td>C.</td><td>Organizational structure</td></tr></table>')
+        toc = '<table><tr><td>This is Acme</td><td>17</td></tr></table>'
+        para = 'Acme is an energy producer that develops and operates natural gas wells and markets its output to customers.'
+        content = '<p>Strategic Report | Strategy</p><h3>This is Acme</h3><p>'+para+'</p><p>17</p><p>Acme</p><p>Form 20-F 2025</p>'
+        self.assertEqual(report_profile_text(toc+table+content,'20-F')['short_en'],para)
+        for raw in (table+content, toc+content, toc+table.replace('13-30','20-30')+content,
+                    toc+table+content.replace('<p>17</p>','<p>18</p>'),
+                    toc+table+content.replace('Strategic Report | Strategy','Risk Review'),
+                    toc+table+content.replace(para,'Subsidiary is an operator that builds and sells power plants.'),
+                    toc+table+content+content):
+            self.assertEqual(report_profile_text(raw,'20-F')['short_en'],'')
+
+    def test_20f_strategic_report_reference_requires_declared_range_and_issuer(self):
+        from extract import report_profile_text
+        table = ('<table><tr><td>4. Information on the Company</td></tr>'
+                 '<tr><td>B. Business review</td><td>Strategic Report</td><td>4-31</td></tr>'
+                 '<tr><td>C. Organisational Structure</td></tr></table>')
+        labels = ['Acme Holdings Annual Report on Form 20-F','7','Strategic report','ESG review',
+                  'Financial review','Risk review','Governance Report of the Directors','Financial statements',
+                  'Additional information','Who we are']
+        para = 'Founded in 1901, Acme is a banking and financial services group that serves retailers and households.'
+        raw = table + ''.join('<p>'+x+'</p>' for x in labels+[para,'Our strategy'])
+        self.assertEqual(report_profile_text(raw,'20-F')['short_en'],para)
+        for bad in (raw.replace('4-31','8-31'), raw.replace('Acme is','Other is'),
+                    raw.replace('Our strategy','Risk factors'), raw.replace('Business review','Company history')):
+            self.assertEqual(report_profile_text(bad,'20-F')['short_en'],'')
+
     def test_combined_business_and_properties_is_valid(self):
         from extract import report_profile_text
         raw='<h2>Items 1 and 2. Business and Properties</h2><h3>Corporate Structure</h3><p>We serve hospitals.</p><h2>Item 1A. Risk Factors</h2>'
@@ -502,6 +559,57 @@ class CanadianAnnualTests(unittest.TestCase):
         self.assertEqual(aif_profile_text(cover+'<h2>Description of the business</h2><p>'+expected+'</p>'
                          '<h2>Description of the business</h2><p>Example provides clinical equipment and hospital supplies.</p>'),'')
 
+    def test_40f_development_overview_requires_both_same_document_targets(self):
+        from canada import aif_profile_text
+        first='<tr><td><a href="#development">13</a></td><td>Development of the Business</td></tr>'
+        second='<tr><td><a href="#overview">15</a></td><td>Overview</td></tr>'
+        text='Example operates several copper mines and produces zinc for industrial markets in three countries.'
+        body=('<div id="development"></div><p>Annual Information Form</p>'
+              '<table><tr><td><b>DEVELOPMENT OF THE BUSINESS</b></td></tr></table>'
+              '<div id="overview"></div><h3>OVERVIEW</h3><p>'+text+'</p>')
+        raw='<h1>Annual Information Form</h1><table>'+first+second+'</table>'+body
+        self.assertEqual(aif_profile_text(raw),text)
+        table_bridge = raw.replace(text, text+" We have interests in the following operations:")
+        self.assertEqual(aif_profile_text(table_bridge+"<table><tr><td>Type of Operation</td></tr></table>"),text)
+        self.assertNotEqual(aif_profile_text(table_bridge),text)
+        for bad in (raw.replace('#development','earlier.htm#development'),raw.replace('#overview','#development'),
+                    raw.replace(second,''),raw.replace(first,''),raw.replace('<h3>OVERVIEW</h3>','<h3>RISK FACTORS</h3>'),
+                    raw.replace(text,'See the following pages for additional information on these operations.'),
+                    raw.replace('<div id="overview"></div>','')+'<div id="overview"></div>'+body):
+            with self.subTest(bad=bad):
+                self.assertEqual(aif_profile_text(bad),'')
+
+    def test_40f_cannot_fall_back_to_obsolete_period_but_keeps_same_period_original(self):
+        from datetime import date
+        from discovery import resolve_profile
+        from extract import report_profile_text
+        root='https://www.sec.gov/Archives/edgar/data/7/'
+        ordinary='000000000726000001/'
+        f=['40-F/A','40-F','40-F','10-Q','40-F/A']
+        r={'form':f,'filingDate':['2026-04-30','2026-03-15','2025-03-15','2026-10-31','2026-06-15'],
+           'reportDate':['2025-12-31','2025-12-31','2024-12-31','2026-09-30','2024-12-31'],
+           'accessionNumber':['0000000007-26-000003','0000000007-26-000001','0000000007-25-000001','0000000007-26-000004','0000000007-26-000005'],
+           'primaryDocument':['amend.htm','cover.htm','obsolete.htm','quarter.htm','old-amend.htm']}
+        sub='https://data.sec.gov/submissions/CIK0000000007.json'
+        data={sub:json.dumps({'cik':7,'filings':{'recent':r}}).encode(),
+              root+'000000000726000003/amend.htm':b'<p>Technical amendment with no business description.</p>',
+              root+'000000000726000003/0000000007-26-000003-index.html':b'<table></table>',
+              root+ordinary+'cover.htm':b'<table><tr><td>99.1</td><td>Annual Information Form</td></tr></table>',
+              root+ordinary+'0000000007-26-000001-index.html':b'<table><tr><td>2</td><td>Exhibit</td><td><a href="aif.htm">doc</a></td><td>EX-99.1</td><td>500</td></tr></table>',
+              root+ordinary+'aif.htm':b'<h1>Annual Information Form</h1><h2>Description of the Business</h2><p>Example operates several copper mines and produces zinc for industrial markets in three countries.</p>',
+              root+'000000000726000004/quarter.htm':b'<h2>About Example</h2><p>Example operates several copper mines and produces zinc for industrial markets in North America.</p>'}
+        seen=[]
+        class Client:
+            def get(self,url): seen.append(url);return data[url]
+        old={'form':'40-F','source_kind':'annual','source_section':'annual_information_form','accession':r['accessionNumber'][2],
+             'period_end':r['reportDate'][2],'short_en':'Obsolete text','full_en':'Obsolete text'}
+        item=resolve_profile(Client(),'7',old,date(2026,12,26),report_profile_text)
+        self.assertEqual(item['url'],root+ordinary+'aif.htm')
+        data[root+ordinary+'aif.htm']=b'<h1>Annual Information Form</h1><p>Unusable.</p>'
+        item=resolve_profile(Client(),'7',old,date(2026,12,26),report_profile_text)
+        self.assertEqual(item['source_kind'],'quarterly')
+        self.assertFalse(any('000000000725000001' in u or 'old-amend.htm' in u for u in seen))
+
     def test_40f_follows_named_aif_only_within_same_accession(self):
         from canada import annual_information_exhibit
         root='https://www.sec.gov/Archives/edgar/data/7/000000000726000001/'
@@ -744,6 +852,8 @@ class AutomaticProfileTests(unittest.TestCase):
     def test_profile_migrations_recheck_recent_failures_but_not_current_annual(self):
         import cli
         from canada import AIF_EXTRACTOR_VERSION
+        from structural import INDEXED_ITEM1_EXTRACTOR_VERSION
+        from foreign import CROSS_REFERENCE_EXTRACTOR_VERSION
         from unittest.mock import patch
         from contextlib import redirect_stdout
         from io import StringIO
@@ -758,23 +868,28 @@ class AutomaticProfileTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
             out = root/'company-profiles'
-            names = ['NOFILING', 'QUARTER', 'ANNUAL', 'CURRENT', 'AIFDUE']
+            names = ['NOFILING', 'QUARTER', 'ANNUAL', 'CURRENT', 'AIFDUE', 'INDEXDUE', 'FOREIGNDUE']
             cli.write_json(root/'securities-us.json', {'f':['sym','name','etf'], 'd':[[s,s,0] for s in names]})
             checks = {str(i): {'date':'2026-12-26', 'language':'en', 'symbols':[sym],
                        'annual_extractor':EXTRACTOR_VERSION, 'quarterly_extractor':QUARTERLY_EXTRACTOR_VERSION-1,
-                       'aif_extractor':AIF_EXTRACTOR_VERSION, 'state':'ready', 'source_kind':'annual'} for i,sym in enumerate(names, 1)}
+                       'aif_extractor':AIF_EXTRACTOR_VERSION, 'indexed_item1_extractor':INDEXED_ITEM1_EXTRACTOR_VERSION,
+                       'foreign_reference_extractor':CROSS_REFERENCE_EXTRACTOR_VERSION, 'state':'ready', 'source_kind':'annual'} for i,sym in enumerate(names, 1)}
             checks['1'].update(state='no_usable_filing',source_kind=None)
             checks['2'].update(source_kind='quarterly')
             checks['4'].update(state='no_usable_filing',source_kind=None,quarterly_extractor=QUARTERLY_EXTRACTOR_VERSION)
             checks['5'].update(state='no_usable_filing',source_kind=None,quarterly_extractor=QUARTERLY_EXTRACTOR_VERSION,
                                aif_extractor=AIF_EXTRACTOR_VERSION-1)
+            checks['6'].update(state='no_usable_filing',source_kind=None,quarterly_extractor=QUARTERLY_EXTRACTOR_VERSION,
+                               indexed_item1_extractor=INDEXED_ITEM1_EXTRACTOR_VERSION-1)
+            checks['7'].update(state='no_usable_filing',source_kind=None,quarterly_extractor=QUARTERLY_EXTRACTOR_VERSION,
+                               foreign_reference_extractor=CROSS_REFERENCE_EXTRACTOR_VERSION-1)
             cli.write_json(out/'_discovery.json', {'map_date':'2026-12-26', 'map':{'fields':['cik','name','ticker','exchange'],
                 'data':[[i,s,s,'Nasdaq'] for i,s in enumerate(names,1)]}, 'checks':checks})
             with patch.object(cli,'datetime',Clock), patch.object(cli,'resolve_profile',return_value=None) as resolve:
                 with redirect_stdout(StringIO()):
                     self.assertEqual(cli.main(['--root',d]),0)
                     self.assertEqual(cli.main(['--root',d]),0)
-                self.assertEqual([call.args[1] for call in resolve.call_args_list], ['1','2','5'])
+                self.assertEqual([call.args[1] for call in resolve.call_args_list], ['1','2','5','6','7'])
 
     def test_new_link_requeues_recent_issuer_and_budget_resumes(self):
         import cli
@@ -835,6 +950,32 @@ class AutomaticProfileTests(unittest.TestCase):
                 run()
                 self.assertEqual(calls, ['7','8','8'])
 
+
+    def test_outdated_filled_aif_is_rechecked_before_recent_ready_issuers(self):
+        import cli
+        from unittest.mock import patch
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from datetime import datetime, timezone
+        from extract import QUARTERLY_EXTRACTOR_VERSION
+        class Clock(datetime):
+            @classmethod
+            def now(cls,tz=None):return cls(2026,12,26,13,tzinfo=timezone.utc)
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); out=root/'company-profiles'; names=['OLD','CONTROL','FRESH']
+            cli.write_json(root/'securities-us.json', {'f':['sym','name','etf'], 'd':[[s,s,0] for s in names]})
+            checks={str(i):{'date':'2026-12-26','language':'en','symbols':[s],'state':'ready','source_kind':'annual',
+                    'annual_extractor':EXTRACTOR_VERSION,'quarterly_extractor':QUARTERLY_EXTRACTOR_VERSION,
+                    'aif_extractor':1} for i,s in enumerate(names,1)}
+            checks['3'].update(date='2026-12-01')
+            cli.write_json(out/'_discovery.json',{'resume_cik':'3','map_date':'2026-12-26','map':
+                      {'fields':['cik','name','ticker','exchange'],'data':[[i,s,s,'NYSE'] for i,s in enumerate(names,1)]},'checks':checks})
+            cli.write_json(out/'OLD.json',{'cik':'1','source_section':'annual_information_form','aif_extractor':1,'short_en':'old'})
+            cli.write_json(out/'CONTROL.json',{'cik':'2','source_section':'item_1','short_en':'current'})
+            with patch.object(cli,'datetime',Clock), patch.object(cli,'resolve_profile',return_value=None) as resolve:
+                with redirect_stdout(StringIO()):
+                    self.assertEqual(cli.main(['--root',tmp]),0)
+                self.assertEqual([call.args[1] for call in resolve.call_args_list], ['1','3'])
 
 if __name__ == "__main__":
     r = unittest.main(verbosity=2, exit=False)
