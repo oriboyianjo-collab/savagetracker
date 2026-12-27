@@ -84080,5 +84080,40 @@
     "source_hash": "7c2c17c7fdf833db8b086367e0091b948a3bdb284fd55abb9f2f8600fd27b0f0"
    }
   }
+ },
+ {
+  "מזהה": "n-16493",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Carrier Global (CARR): העלאות מחיר של 6% עד 10% על ציוד חימום ומיזוג בארה״ב נכנסו לתוקף ב-15 בדצמבר",
+  "כותרת_en": "Carrier Global (CARR): 6% to 10% US heating and cooling price increases took effect December 15",
+  "summary": "Carrier Global (CARR): העלאות מחיר של 6% עד 10% על ציוד חימום ומיזוג בארה״ב נכנסו לתוקף ב-15 בדצמבר",
+  "summary_en": "Carrier Global (CARR): 6% to 10% US heating and cooling price increases took effect December 15",
+  "טקסט": "**Not verified against a primary source**\n\nב-15 בדצמבר 2026 נכנסו לתוקף העלאות המחיר של Carrier על ציוד חימום ומיזוג בארה״ב: 6% בציוד מסחרי קל, 8% בציוד למגורים ו-10% בציוד מסחרי, לפי The Inference. החברה הודיעה על ההעלאות בשיחת הרבעון השלישי ב-29 באוקטובר, והפעם הן נכנסו לתוקף מוקדם מהרגיל, שכן העלאות כאלה מגיעות בדרך כלל ברבעון הראשון. הנימוק: מכסים ועלייה במחירי מתכות, הובלה ודלק. מחיר המחירון אינו המחיר שנגבה בפועל: ברבעון השלישי עמד השינוי שנגבה על כ-2%.",
+  "טקסט_en": "**Not verified against a primary source**\n\nOn December 15, 2026, Carrier's US heating and cooling price increases took effect: 6% on light commercial equipment, 8% on residential and 10% on commercial, according to The Inference. Carrier announced the increases on its October 29 earnings call, and this time they landed earlier than usual, since such increases normally come in the first quarter. The company cited tariffs and higher metal, freight and fuel costs. List prices are not what Carrier collects: realized pricing was about 2% in the third quarter.",
+  "קישור": "https://theinference.org/article/carrier-global-s-8-price-hikes-take-effect-december-15-realized-price-was-about-2-in-q3",
+  "מקורות": [
+   {
+    "url": "https://theinference.org/article/carrier-global-s-8-price-hikes-take-effect-december-15-realized-price-was-about-2-in-q3",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-15",
+  "source_date_basis": "The Inference article dated Dec. 14, 2026 giving the percentages, the Dec. 15 effective date and the about 2% realized pricing in Q3, plus ACHR News on Nov. 2 reporting the increases announced on the Oct. 29 call; Carrier's price letters are not public, so carrier marker. The Dec. 23 Kalkine Media piece the lane saw is a rehash of the same action with no percentages. No earlier CARR card covers pricing; the recent CARR cards are analyst actions (n-11206, n-13160, n-13176, n-13209). Historical; suppress push.",
+  "תאריך": "2026-12-15",
+  "הועלה": "2026-12-15",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "CARR"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "b6e5bf0636cfe678fb2642236dec4d9883cfbf8623a5f598ad0e2686faa79d1e"
+   }
+  }
  }
 ]
