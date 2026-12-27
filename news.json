@@ -83597,5 +83597,182 @@
     "source_hash": "0bac0319b80e5185fbaf3af2dfc1dc5d6518b09f9d9826ef7e8d3df266a67203"
    }
   }
+ },
+ {
+  "מזהה": "n-16479",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Casey's (CASY): Stifel העלתה את מחיר היעד ל-820 דולר מ-810 דולר",
+  "כותרת_en": "Casey's (CASY): Stifel raised its price target to $820 from $810",
+  "summary": "Casey's (CASY): Stifel העלתה את מחיר היעד ל-820 דולר מ-810 דולר",
+  "summary_en": "Casey's (CASY): Stifel raised its price target to $820 from $810",
+  "טקסט": "**Not verified against a primary source**\n\nב-22 בדצמבר 2026 העלתה Stifel את מחיר היעד של Casey's General Stores ל-820 דולר מ-810 דולר, והשאירה המלצת Buy, לפי TheFly. לפי הדיווח, Stifel העלתה את תחזיות המכירות בחנויות זהות של מזון מוכן לשנים הפיסקליות 2027 ו-2028, והעלתה את תחזית הרווח למניה לשנת 2027 ב-5 סנטים ל-23.85 דולר, בהתבסס על נתוני מכירות פיצה ברשתות הסריקה.",
+  "טקסט_en": "**Not verified against a primary source**\n\nOn December 22, 2026, Stifel raised its price target on Casey's General Stores to $820 from $810 and kept a Buy rating, according to TheFly. The firm raised its fiscal 2027 and 2028 prepared-food comparable sales estimates and lifted its calendar 2027 earnings-per-share forecast by 5 cents to $23.85, citing its read on pizza sales in scanner data.",
+  "קישור": "https://www.tipranks.com/news/the-fly/caseys-general-stores-price-target-raised-to-820-from-810-at-stifel-thefly-news",
+  "מקורות": [
+   {
+    "url": "https://www.tipranks.com/news/the-fly/caseys-general-stores-price-target-raised-to-820-from-810-at-stifel-thefly-news",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-22",
+  "source_date_basis": "TheFly item dated Dec. 22, 2026 carried by TipRanks, with the target, the rating and the estimate changes; the Stifel note itself was not read, so carrier marker. Distinct from Stifel's Dec. 10 move to $810 from $790 (n-11844) and its Nov. 19 initiation at Buy with $800 (n-3530). Historical; suppress push.",
+  "תאריך": "2026-12-22",
+  "הועלה": "2026-12-22",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "CASY"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "6525eb0bb84d57ead82b2ccfc9e57af0b6e5223ecbfcf722c04e341a51959a2d"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16480",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Amphenol (APH): Wall Street Zen העלתה את הדירוג מ-Hold ל-Buy",
+  "כותרת_en": "Amphenol (APH): Wall Street Zen raised its rating to Buy from Hold",
+  "summary": "Amphenol (APH): Wall Street Zen העלתה את הדירוג מ-Hold ל-Buy",
+  "summary_en": "Amphenol (APH): Wall Street Zen raised its rating to Buy from Hold",
+  "טקסט": "**Not verified against a primary source**\n\nב-21 בדצמבר 2026 העלתה Wall Street Zen את הדירוג של Amphenol מ-Hold ל-Buy, לפי Markets Daily. הדיווח אינו כולל מחיר יעד. זו הפעולה השנייה של Wall Street Zen במניה בתוך דצמבר: ב-13 בדצמבר הורידה החברה את הדירוג ל-Hold מ-Buy.",
+  "טקסט_en": "**Not verified against a primary source**\n\nOn December 21, 2026, Wall Street Zen raised Amphenol's rating to buy from hold, Markets Daily reported. The report gives no price target. It is the firm's second change on the stock in December: on December 13 it cut the rating to hold from buy.",
+  "קישור": "https://www.themarketsdaily.com/2026/12/23/amphenol-nyseaph-raised-to-buy-at-wall-street-zen.html",
+  "מקורות": [
+   {
+    "url": "https://www.themarketsdaily.com/2026/12/23/amphenol-nyseaph-raised-to-buy-at-wall-street-zen.html",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-21",
+  "source_date_basis": "Markets Daily item dated Dec. 23, 2026 citing a Monday Wall Street Zen note, hold to buy, no target; the note itself was not read, so carrier marker. Second Wall Street Zen move in December after the Dec. 13 cut to hold from buy (n-11963). Historical; suppress push.",
+  "תאריך": "2026-12-21",
+  "הועלה": "2026-12-21",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "APH"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "d7b2cda14f699376910aa62be188adde50b1ffc04bb80b5784ed0cc59a7c1517"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16481",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Air Products (APD): Bernstein הורידה את מחיר היעד ל-348 דולר מ-375 דולר",
+  "כותרת_en": "Air Products (APD): Bernstein cut its price target to $348 from $375",
+  "summary": "Air Products (APD): Bernstein הורידה את מחיר היעד ל-348 דולר מ-375 דולר",
+  "summary_en": "Air Products (APD): Bernstein cut its price target to $348 from $375",
+  "טקסט": "**Not verified against a primary source**\n\nב-22 בדצמבר 2026 הורידה Bernstein את מחיר היעד של Air Products ל-348 דולר מ-375 דולר, לפי Investing.com; הדירוג נותר Outperform. את ההורדה הוביל האנליסט ג'יימס הופר. ב-18 בדצמבר הורידה Citi את מחיר היעד ל-315 דולר מ-335 דולר.",
+  "טקסט_en": "**Not verified against a primary source**\n\nOn December 22, 2026, Bernstein cut its price target on Air Products to $348 from $375 and kept an Outperform rating, according to Investing.com. Analyst James Hooper led the cut. On December 18, Citi cut its own target to $315 from $335.",
+  "קישור": "https://fr.investing.com/news/pro/bernstein-socgen-group-maintient-air-products-a-surperformance-avec-une-cible-de-34800-3743748",
+  "מקורות": [
+   {
+    "url": "https://fr.investing.com/news/pro/bernstein-socgen-group-maintient-air-products-a-surperformance-avec-une-cible-de-34800-3743748",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-22",
+  "source_date_basis": "Investing.com (French edition) item dated Dec. 22, 2026 stating Bernstein maintained Outperform with a $348 target; Tiger Brokers' same-day item gives the prior target as $375; AD HOC News carried it on Dec. 23 with the analyst name. No Bernstein note read, so carrier marker. Distinct from Citi's Dec. 18 cut to $315 (n-13882). Historical; suppress push.",
+  "תאריך": "2026-12-22",
+  "הועלה": "2026-12-22",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "APD"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "f987ee5a278308e63694d8fbcc1d65520ba5bef6076343aab05297e4e3735d1c"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16482",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Coinbase (COIN): Baird הורידה את מחיר היעד ל-85 דולר מ-205 דולר",
+  "כותרת_en": "Coinbase (COIN): Baird cut its price target to $85 from $205",
+  "summary": "Coinbase (COIN): Baird הורידה את מחיר היעד ל-85 דולר מ-205 דולר",
+  "summary_en": "Coinbase (COIN): Baird cut its price target to $85 from $205",
+  "טקסט": "**Not verified against a primary source**\n\nב-7 בדצמבר 2026 הורידה Baird את מחיר היעד של Coinbase ל-85 דולר מ-205 דולר, והשאירה דירוג Neutral, לפי Investing.com. החברה נימקה את ההורדה בירידה החדה של הביטקוין בשבוע שקדם, וציינה כי Coinbase עדיין יכולה לעמוד בתחזית ההכנסות לרבעון הרביעי בגלל נפחי מכירות גבוהים. ל-2027 חתכה Baird את ההערכות שלה.",
+  "טקסט_en": "**Not verified against a primary source**\n\nOn December 7, 2026, Baird cut its price target on Coinbase to $85 from $205 while keeping a Neutral rating, according to Investing.com. The firm cited the sharp fall in bitcoin over the previous week and said Coinbase can still meet its fourth-quarter revenue guidance on high selling volumes. Baird cut its 2027 estimates.",
+  "קישור": "https://www.investing.com/news/analyst-ratings/coinbase-stock-price-target-cut-to-85-from-205-by-baird-on-bitcoin-fall-93CH-5070773",
+  "מקורות": [
+   {
+    "url": "https://www.investing.com/news/analyst-ratings/coinbase-stock-price-target-cut-to-85-from-205-by-baird-on-bitcoin-fall-93CH-5070773",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-07",
+  "source_published_time": "07:32:00",
+  "source_published_timezone": "America/New_York",
+  "source_date_basis": "Investing.com item dated Dec. 7, 2026 07:32 with the target, the rating and the reasoning; the Baird note itself was not read, so carrier marker. No other Baird card on Coinbase in the archive; the December Coinbase analyst cards were Needham (n-9145) and Oppenheimer (n-12151). Historical; suppress push.",
+  "תאריך": "2026-12-07 14:32",
+  "הועלה": "2026-12-07 14:32",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "COIN"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "b7a00d74562653f3ee680b0145b529ecb068712d6babe72c3e60984b8ab95655"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16483",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Coinbase (COIN): Cantor Fitzgerald הורידה את מחיר היעד ל-133 דולר מ-200 דולר",
+  "כותרת_en": "Coinbase (COIN): Cantor Fitzgerald cut its price target to $133 from $200",
+  "summary": "Coinbase (COIN): Cantor Fitzgerald הורידה את מחיר היעד ל-133 דולר מ-200 דולר",
+  "summary_en": "Coinbase (COIN): Cantor Fitzgerald cut its price target to $133 from $200",
+  "טקסט": "**Not verified against a primary source**\n\nב-21 בדצמבר 2026 הוריד האנליסט רמזי אל-אסאל מ-Cantor Fitzgerald את מחיר היעד של Coinbase ל-133 דולר מ-200 דולר, והשאיר דירוג Overweight, לפי GuruFocus. לפי הפרסום, מחיר המניה באותו יום היה 93.67 דולר.",
+  "טקסט_en": "**Not verified against a primary source**\n\nOn December 21, 2026, Cantor Fitzgerald analyst Ramsey El-Assal cut his price target on Coinbase to $133 from $200 and kept an Overweight rating, according to GuruFocus. The item put the share price that day at $93.67.",
+  "קישור": "https://www.gurufocus.com/news/9265756/coin-maintained-by-cantor-fitzgerald-pt-lowered-to-133",
+  "מקורות": [
+   {
+    "url": "https://www.gurufocus.com/news/9265756/coin-maintained-by-cantor-fitzgerald-pt-lowered-to-133",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-21",
+  "source_date_basis": "GuruFocus item dated Dec. 21, 2026 07:02 naming the analyst, the Overweight rating and the move from $200 to $133; the note itself was not read, so carrier marker. No other Cantor card on Coinbase in the archive. Historical; suppress push.",
+  "תאריך": "2026-12-21",
+  "הועלה": "2026-12-21",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "COIN"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "5feca4f096ae126fdd3c284a08e8704a4a04a3b6fb42f071643b5b9077310a06"
+   }
+  }
  }
 ]
