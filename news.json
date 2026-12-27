@@ -82810,5 +82810,40 @@
     "source_hash": "f7c12b0e56f7eda1d6cd575d12a34b83d4abf631a551493f2868176f65f392f8"
    }
   }
+ },
+ {
+  "מזהה": "n-16457",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Hilton (HLT): TD Cowen העלה את מחיר היעד ל-410 דולר מ-390 דולר, בהמלצת Buy",
+  "כותרת_en": "Hilton (HLT): TD Cowen raises price target to $410 from $390, keeps Buy",
+  "summary": "Hilton (HLT): TD Cowen העלה את מחיר היעד ל-410 דולר מ-390 דולר, בהמלצת Buy",
+  "summary_en": "Hilton (HLT): TD Cowen raises price target to $410 from $390, keeps Buy",
+  "טקסט": "**Not verified against a primary source**\n\nביום חמישי, 24 בדצמבר 2026, העלה TD Cowen את מחיר היעד למניית Hilton Worldwide (סימול HLT) מ-390 דולר ל-410 דולר, והשאיר את ההמלצה Buy, כך עולה מדוח סיכום המחקר של רויטרס לאותו יום. הדיווח לא כלל את נימוק השינוי.",
+  "טקסט_en": "**Not verified against a primary source**\n\nOn Thursday, December 24, 2026, TD Cowen raised its price target on Hilton Worldwide (HLT) to $410 from $390 and kept its Buy rating, according to Reuters’ research roundup that day. The report did not give the analyst’s reasoning.",
+  "קישור": "https://longbridge.com/en/events/3498624",
+  "מקורות": [
+   {
+    "url": "https://longbridge.com/en/events/3498624",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-24",
+  "source_date_basis": "Reuters US research roundup for 2026-12-24 lists TD Cowen’s raise on Hilton to $410 from $390, carried by Longbridge with five sources including Reuters; stockanalysis.com’s ratings table shows the same action under analyst Kevin Kopelman with the Buy rating maintained, dated December 24. No public primary note, so carrier marker. The archive has no TD Cowen card on Hilton. Historical; suppress push.",
+  "תאריך": "2026-12-24",
+  "הועלה": "2026-12-24",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "HLT"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "731de507e6323f50b9e26037a3a35fa76d482beebaa121405139d8f12dbaa239"
+   }
+  }
  }
 ]
