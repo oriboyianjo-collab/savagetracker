@@ -82671,5 +82671,40 @@
     "source_hash": "07dd212147ce03bc38352a0e1f923d4a3a33074e3d12015b55729e96968d501b"
    }
   }
+ },
+ {
+  "מזהה": "n-16453",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Microchip (MCHP): חוזה של 87.6 מיליון דולר לאספקת שעונים אטומיים למצפה הימי של ארה״ב",
+  "כותרת_en": "Microchip (MCHP): $87.6 million Navy contract to supply atomic clocks to the U.S. Naval Observatory",
+  "summary": "Microchip (MCHP): חוזה של 87.6 מיליון דולר לאספקת שעונים אטומיים למצפה הימי של ארה״ב",
+  "summary_en": "Microchip (MCHP): $87.6 million Navy contract to supply atomic clocks to the U.S. Naval Observatory",
+  "טקסט": "ב-23 בדצמבר 2026 הודיע משרד ההגנה האמריקאי ש-Microchip Technology (סימול MCHP), מצ׳נדלר שבאריזונה, זכתה בחוזה של 87.6 מיליון דולר לאספקת מאזרי מימן, שעונים אטומיים בצסיום ומחוללי פלט נלווים, וכן חלקים ותחזוקה, למצפה הימי של ארה״ב (USNO), שמחזיק ומפיץ את הזמן המדויק. החוזה הוא מסוג מחיר קבוע עם כמויות לפי הזמנות (IDIQ), עם תקופת הזמנות בסיס של חמש שנים ועוד אופציה של חצי שנה; אם האופציה תמומש, השווי הכולל המוערך יגיע ל-95.2 מיליון דולר, וההזמנות יימשכו עד יולי 2031. בלי האופציה יסתיימו כל העבודות בינואר 2031. בעת הזכייה התחייב המשרד ל-1,000 דולר בלבד, הסכום המזערי שנדרש בחוזה, והתשלום על שאר העבודה יבוא עם הזמנות אספקה עתידיות. החוזה נמסר כהתקשרות עם ספק יחיד, והתקבלה הצעה אחת.",
+  "טקסט_en": "On December 23, 2026, the U.S. Defense Department announced that Microchip Technology (MCHP) of Chandler, Arizona, was awarded $87,607,130 to supply hydrogen masers, cesium atomic clocks and auxiliary output generators, plus parts and maintenance, to the U.S. Naval Observatory, which maintains and distributes precise time. The contract is firm-fixed-price, indefinite-delivery, indefinite-quantity, with a five-year base ordering period and one six-month option; if the option is exercised the total estimated value reaches $95,245,774 and ordering would continue through July 2031. Without the option all work is to be completed by January 2031. Only $1,000 was obligated at the time of award, the contract’s minimum guarantee, and delivery orders will fund the rest. The contract was a sole-source procurement and one offer was received.",
+  "קישור": "https://www.war.gov/News/Contracts/Contract/Article/4685694/contracts-for-dec-23-2026/",
+  "מקורות": [
+   {
+    "url": "https://www.war.gov/News/Contracts/Contract/Article/4685694/contracts-for-dec-23-2026/",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-23",
+  "source_date_basis": "Primary: Defense Department contract announcement for 2026-12-23, read at source. Award N0018927DL007, $87,607,130 firm-fixed-price IDIQ, five-year base ordering period plus a six-month option taking the total estimated value to $95,245,774, work completed by January 2031 and ordering through July 2031 if the option is exercised, $1,000 obligated at award, sole source with one offer received, performance split across Washington, D.C., Flagstaff, Colorado Springs, Albuquerque and Kauai. No marker. The December 24 Phoenix Business Journal item is a secondary summary of the same award. The archive had no card on this contract. Historical; suppress push.",
+  "תאריך": "2026-12-23",
+  "הועלה": "2026-12-23",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "MCHP"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "833de2a56a0dc1419e18574c7f2d203b0d3f94ccc56fb340db0a206eb5fd9ff2"
+   }
+  }
  }
 ]
