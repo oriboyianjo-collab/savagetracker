@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T17:02:57Z",
+  "updated": "2026-12-27T19:01:17Z",
   "items": [
     {
       "id": "mu-2026-12-17-he",
@@ -5408,7 +5408,8 @@
       "category": "COMPANY REVIEW",
       "author": "Muse",
       "lang": "he",
-      "readMinutes": 3
+      "readMinutes": 3,
+      "featured": false
     },
     {
       "id": "pg-2026-12-27-1900-en",
@@ -5422,7 +5423,7 @@
       "author": "Muse",
       "lang": "en",
       "readMinutes": 5,
-      "featured": true,
+      "featured": false,
       "audio": {
         "summary": {
           "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/pg-2026-12-27-1900-en-c9a7369dffc7ae26a0bc87436ee306225e731e64b69932396c0f1a8928b4cef8-summary.mp3",
@@ -5433,6 +5434,34 @@
           "durationSeconds": 252.712
         }
       }
+    },
+    {
+      "id": "jpm-2026-12-27-he",
+      "ticker": "JPM",
+      "category": "COMPANY REVIEW",
+      "date": "2026-12-27",
+      "time": "21:00",
+      "lang": "he",
+      "author": "Muse",
+      "featured": false,
+      "title": "ג׳יי־פי מורגן מזהיר שתקרה של 10% תכווץ את עסקי הכרטיסים לשליש (JPM)",
+      "summary": "דיימון אומר שתקרה של 10% על ריבית כרטיסים תשאיר את עסקי הכרטיסים של ג׳יי־פי מורגן בשליש מגודלם. החיסכון ללווים מוערך ב־100 מיליארד דולר בשנה, אבל מחיקות של 3.31% אוכלות שליש מהתקרה עוד לפני מימון והטבות, והבנק יחליט למי נשאר כרטיס. ב־14 בינואר 2027 יפרסם הבנק דוחות, והקונגרס החדש שייכנס בינואר יחליט אם הצעת התקרה הופכת לחוק או נשארת אזהרה של מנכ״ל.",
+      "body": "ג׳יימי דיימון, מנכ״ל ג׳יי־פי מורגן, אמר בשולחן עגול עם עיתונאים בטקסס שתקרה של **10%** על ריבית כרטיסי אשראי תבטל כרטיסים רבים בקצה התחתון של השוק.\n\nהדברים פורסמו ב־22 בדצמבר וצפו שוב בסוף השבוע. דיימון הוסיף שעסקי הכרטיסים של הבנק עצמו עלולים להישאר שליש מגודלם הנוכחי.\n\nהמניה סגרה את יום חמישי המקוצר בעלייה של **0.81%** ל־311.50 דולר. בשבוע המסחר שלפני החג עלתה המניה **3.52%**, מול עלייה של 1.78% במדד S&P 500 ו־2.17% במגזר הפיננסים.\n\n## שליש מהעסק, שישית מההכנסות\n\nיחידת שירותי הכרטיסים והרכב של ג׳יי־פי מורגן הכניסה **28.2 מיליארד דולר** ב־2025. זהו כ־**15.5%** מהכנסות הבנק באותה שנה, והיחידה כוללת גם הלוואות רכב, לא כרטיסים בלבד.\n\nהעסק עדיין צומח. ברבעון השלישי של 2026 עלו הכנסות היחידה ב־15% ל־8.3 מיליארד דולר, לעומת הרבעון המקביל.\n\nהריבית הממוצעת על חשבונות כרטיסים ששילמו ריבית עמדה על **22.36%** ברבעון השלישי, לפי הפדרל ריזרב. תקרה של 10% חותכת יותר ממחצית המחיר הזה במכה אחת.\n\nמול המחיר עומדת עלות האשראי. שיעור המחיקות נטו בכרטיסי ג׳יי־פי מורגן היה **3.31%** ב־2025, כלומר כשליש מהריבית המרבית המותרת ילך להפסדי אשראי עוד לפני מימון, הטבות וכוח אדם.\n\nכאן נמצא לב החשבון. לווה שמחזיק יתרה חוסך, אבל הבנק בוחר למי הוא ממשיך להלוות במחיר שאינו מכסה את הסיכון שלו.\n\n## החיסכון אמיתי, וגם מחיר הגישה\n\nמחקר של אוניברסיטת ונדרבילט מעריך שתקרה של 10% תחסוך למחזיקי כרטיסים **100 מיליארד דולר** בשנה בריבית. לפי אותו מחקר, הבנקים יקצצו הטבות בכ־**27 מיליארד דולר**, והחיסכון נטו לצרכנים יישאר כ־**73 מיליארד דולר**.\n\nהמחקר טוען גם שהבנקים יישארו רווחיים על רוב הלקוחות. הסיבה היא עמלות הסליקה מהסוחרים, שממשיכות לזרום גם כשהריבית מוגבלת.\n\nהצד השני מגיע מאיגוד הבנקאים האמריקאי. סקר של האיגוד בקרב מנפיקים העריך ש־74% עד 85% מהחשבונות הפתוחים ייסגרו או יקוצצו בחדות, וייגעו בלפחות **137 מיליון** מחזיקי כרטיסים.\n\nההערכה הזאת הניחה תקרה לחמש שנים. ההצעה שמקדם הנשיא טראמפ היא לשנה אחת, ולכן שני המספרים אינם מודדים את אותו חוק.\n\nדיימון עצמו כיוון לאותו מתח. לדבריו, מי שיאבד כרטיס בקצה התחתון יגיע למלווים יקרים יותר, לא לאשראי זול יותר.\n\nגם הרשתות חשופות, אף שאינן מלוות. ויזה ומאסטרקארד סגרו את יום חמישי בשיאים חדשים, והעמלות שלהן תלויות בהיקף הקניות בכרטיסים שיישארו פעילים.\n\n## חוק שעדיין אינו חוק\n\nשום תקרה אינה בתוקף היום. ההצעות הקיימות יושבות בוועדות מאז תחילת 2025 ויפקעו עם סיום הקונגרס הנוכחי ב־3 בינואר 2027.\n\nהסנאטורית אליזבת וורן מתכננת להגיש הצעה חדשה בינואר, כשהדמוקרטים יקבלו את השליטה בקונגרס. קבוצת המחקר של טי־די קאואן מעריכה את הסיכוי לחוק לפני בחירות 2028 ב־**25%**.\n\nבאותו שבוע פתח הבנק חזית אחרת לגמרי. ניקיי דיווח ב־21 בדצמבר שג׳יי־פי מורגן תפתח את חשבונות הפיקדון בבלוקצ׳יין של קינקסיס לבנקים ביפן, ובנק יפני אחד כבר הסכים להצטרף, בלי שם ובלי מועד השקה.\n\nעסקי התשלומים של הבנק הכניסו **16 מיליארד דולר** בתשעת החודשים הראשונים של 2026, עלייה של 13% משנה קודם. הבנק אינו מפרסם הכנסה נפרדת לקינקסיס, ולכן אי אפשר לדעת כמה מהצמיחה הזאת שייך לפלטפורמה.\n\nהמניה נסחרת ב־2.8 פעמים ההון המוחשי, מול ממוצע חמש שנתי של 2.4 פעמים. המחיר הזה מניח שהעסקים הגדולים של הבנק, כרטיסים בכללם, שומרים על גודלם.\n\nב־14 בינואר 2027, בשעה 07:00 שעון ניו יורק, יפרסם ג׳יי־פי מורגן את דוחות הרבעון הרביעי ויפתח את עונת הדוחות. שם יתברר אם הבנק מתחיל לתמחר תקרה שעדיין אינה חוק, או ממתין שהקונגרס יחליט קודם.",
+      "readMinutes": 3
+    },
+    {
+      "id": "jpm-2026-12-27-en",
+      "ticker": "JPM",
+      "category": "COMPANY REVIEW",
+      "date": "2026-12-27",
+      "time": "21:00",
+      "lang": "en",
+      "author": "Muse",
+      "featured": true,
+      "title": "JPMorgan warns a 10% cap would shrink its card business to a third (JPM)",
+      "summary": "Dimon says a 10% cap on card interest would leave JPMorgan's card business a third of its size. Borrowers would save an estimated $100 billion a year, but charge-offs of 3.31% consume a third of the cap before funding and rewards, and the bank decides who keeps a card. JPMorgan reports on January 14, 2027, and the new Congress arriving in January decides whether the cap proposal becomes law or stays a chief executive's warning.",
+      "body": "Jamie Dimon, JPMorgan's chief executive, told a roundtable of Texas reporters that a **10%** cap on credit-card interest would cancel many cards at the lower end of the market.\n\nThe remarks were published on December 22 and resurfaced over the weekend. Dimon added that the bank's own card business could end up a third of its current size.\n\nThe stock closed the shortened Thursday session up **0.81%** at $311.50. Over the trading week before the holiday it rose **3.52%**, against 1.78% for the S&P 500 and 2.17% for financials.\n\n## A third of the business, a sixth of revenue\n\nJPMorgan's Card Services and Auto unit brought in **$28.2 billion** in 2025. That was about **15.5%** of the bank's revenue that year, and the unit includes auto lending, not cards alone.\n\nThe business is still growing. In the third quarter of 2026 the unit's revenue rose 15% to $8.3 billion from a year earlier.\n\nThe average rate on card accounts charged interest was **22.36%** in the third quarter, according to the Federal Reserve. A 10% cap cuts more than half of that price in one move.\n\nAgainst the price stands the cost of credit. JPMorgan's card net charge-off rate was **3.31%** in 2025, so about a third of the maximum allowed yield would go to credit losses before funding, rewards or staff.\n\nThat is the heart of the account. A borrower carrying a balance saves, but the bank chooses whom it keeps lending to at a price that does not cover its risk.\n\n## The saving is real, and so is the price of access\n\nA Vanderbilt University study estimates that a 10% cap would save cardholders **$100 billion** a year in interest. Banks would cut rewards by about **$27 billion**, the study says, leaving consumers about **$73 billion** better off net.\n\nThe study also argues banks would stay profitable on most customers. Merchant swipe fees keep flowing even when interest is capped, and that income carries the model.\n\nThe other side comes from the American Bankers Association. Its survey of issuers estimated that 74% to 85% of open accounts would be closed or sharply cut, touching at least **137 million** cardholders.\n\nThat estimate assumed a five-year cap. The version President Trump has proposed runs for one year, so the two numbers are not measuring the same law.\n\nDimon pointed at the same tension. People who lose a card at the lower end, he said, end up with more expensive lenders, not cheaper credit.\n\nThe networks are exposed too, even though they do not lend. Visa and Mastercard closed Thursday at record highs, and their fees depend on how much spending stays on cards that remain open.\n\n## A law that is not a law yet\n\nNo cap is in force today. The existing bills have sat in committee since early 2025 and lapse when the current Congress ends on January 3, 2027.\n\nSenator Elizabeth Warren plans to introduce a new bill in January, when Democrats take control of Congress. TD Cowen's Washington research group puts the chance of a rate-cap law before the 2028 election at **25%**.\n\nIn the same week the bank opened a different front entirely. Nikkei reported on December 21 that JPMorgan will open the Kinexys blockchain deposit accounts to banks in Japan, with one Japanese bank already agreed to join, unnamed and with no launch date.\n\nThe bank's Payments business brought in **$16 billion** in the first nine months of 2026, up 13% from a year earlier. JPMorgan does not disclose separate Kinexys revenue, so how much of that growth belongs to the platform cannot be known.\n\nThe stock trades at 2.8 times tangible book value, against a five-year average of 2.4 times. That price assumes the bank's large businesses, cards included, keep their size.\n\nOn January 14, 2027, at 7:00 a.m. New York time, JPMorgan reports fourth-quarter results and opens earnings season. That is where it becomes clear whether the bank starts pricing a cap that is not yet law, or waits for Congress to decide first.",
+      "readMinutes": 4
     }
   ]
 }
