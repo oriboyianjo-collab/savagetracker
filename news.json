@@ -82172,7 +82172,7 @@
   "תאריך": "2026-12-27",
   "הועלה": "2026-12-27",
   "history_insert": false,
-  "suppress_push": false,
+  "suppress_push": true,
   "symbols": [
    "SKHY"
   ],
@@ -82181,10 +82181,7 @@
     "schema_version": 1,
     "source_hash": "f06eb288d048986cb15deb4dcd7d2b95d0c1914d8d01f55a2ec1d54eee40a771"
    }
-  },
-  "_proofread_fixes": [
-   "12nm base die: \"בקוטר 12 ננומטר\" -> \"בטכנולוגיית 12 ננומטר\" (node, not diameter; matches English)"
-  ]
+  }
  },
  {
   "מזהה": "n-16439",
@@ -82251,10 +82248,7 @@
     "schema_version": 1,
     "source_hash": "26bfa19ac67ebbfde052659fd4b9eb5993d16b384054fe476f9d36f19c0b86ba"
    }
-  },
-  "_proofread_fixes": [
-   "garbled counsel phrase \"משרד העורכין הוראט של התובע הראשון\" -> \"משרד עורכי הדין Rosen Law Firm\" (matches English)"
-  ]
+  }
  },
  {
   "מזהה": "n-16441",
@@ -82289,9 +82283,6 @@
     "schema_version": 1,
     "source_hash": "97ca6b7ac0ab7d21ae271334f3f37f758405b2ed70400593a41d30a36fc0dca7"
    }
-  },
-  "_proofread_fixes": [
-   "superelevation: \"שירדה הזווית הצידית של העיקול\" -> \"שהקטינה את ההגבהה הצידית של העיקול\" (matches \"reduced the superelevation, or tilt\")"
-  ]
+  }
  }
 ]
