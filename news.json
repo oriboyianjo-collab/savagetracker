@@ -82147,5 +82147,75 @@
     "source_hash": "17618d5e46606b23ef5b248301b1a3c02bba01003caa8f341df7e58d216c5fe5"
    }
   }
+ },
+ {
+  "מזהה": "n-16438",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "SK hynix ‏(SKHY): השלימה את הפיתוח של HBM4E והחלה בייצור המוני",
+  "כותרת_en": "SK hynix (SKHY): completes HBM4E development and starts mass production",
+  "summary": "SK hynix ‏(SKHY): השלימה את הפיתוח של HBM4E והחלה בייצור המוני",
+  "summary_en": "SK hynix (SKHY): completes HBM4E development and starts mass production",
+  "טקסט": "ב-27 בדצמבר 2026 הודיעה SK hynix מסיאול שהשלימה את הפיתוח של HBM4E, זיכרון DRAM מהיר במיוחד לבינה מלאכותית, והחלה בייצור המוני מוקדם. הייצור מתחיל בגרסת 8-High בנפח 32 ג׳יגה-בייט, בקצב העברה של יותר מ-16 ג׳יגה-ביט לשנייה וביעילות אנרגטית טובה ביותר מ-20%. הזיכרון מבוסס על DRAM בקיבולת 32Gb בטכנולוגיית 1c, על שבב בסיס בטכנולוגיית 12 ננומטר ועל אריזה מסוג Advanced MR-MUF. לפי החברה, היא החלה בדגימות של גרסת 12-High בנפח 48 ג׳יגה-בייט ביוני, ובמקביל הכינה את גרסת 8-High, ולכן הצליחה להקדים את הייצור ההמוני. ג׳סטין קים, נשיא חטיבת התשתיות ל-AI ומנהל השיווק שלה, מסר שהייצור המוקדם מאפשר לספק יחידות ייצור ללקוחות גלובליים לצורך הסמכה, ושהחברה תעבוד עם הלקוחות כדי לספק כמויות גדולות במועד ההשקה שלהם.",
+  "טקסט_en": "On December 27, 2026, SK hynix said in Seoul that it had completed development of HBM4E, its next-generation high-performance DRAM for AI, and had started early mass production. Production begins with the 8-High 32GB version, at transfer speeds above 16Gbps and with more than 20% better power efficiency. It combines 32Gb 1c DRAM, a 12nm base die and Advanced MR-MUF packaging. The company began sampling a 12-High 48GB version in June and prepared the 8-High product in parallel, which let it pull mass production ahead of schedule. Justin Kim, president and head of AI Infra and chief marketing officer, said the early start lets the company supply production-grade units to multiple global customers for qualification, and that it will work with customers to deliver at scale for their launch schedules.",
+  "קישור": "https://news.skhynix.com/en/mass-production-hbm4e/",
+  "מקורות": [
+   {
+    "url": "https://news.skhynix.com/en/mass-production-hbm4e/",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-27",
+  "source_date_basis": "Primary: SK hynix newsroom release of December 27, 2026 (Seoul), read in full. The 8-High 32GB start, the above-16Gbps speed, the 20%-plus power efficiency gain, the 32Gb 1c DRAM, the 12nm base die, Advanced MR-MUF, the June 12-High 48GB sampling and the pulled-in schedule are all in the release. No marker. The release shows a date and no publication hour, so the header is date-only, in Seoul time. The archive already carries SK hynix items under the SKHY symbol (n-14385, n-2400, n-10114), which is why this one is a company card rather than a macro card. Fresh.",
+  "תאריך": "2026-12-27",
+  "הועלה": "2026-12-27",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "SKHY"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "f06eb288d048986cb15deb4dcd7d2b95d0c1914d8d01f55a2ec1d54eee40a771"
+   }
+  },
+  "_proofread_fixes": [
+   "12nm base die: \"בקוטר 12 ננומטר\" -> \"בטכנולוגיית 12 ננומטר\" (node, not diameter; matches English)"
+  ]
+ },
+ {
+  "מזהה": "n-16439",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "ארה״ב: משרד האנרגיה מציע בדיקה ממשלתית של עסקאות בציוד חשמלי מתוצרת זרה",
+  "כותרת_en": "U.S.: Energy Department proposes federal review of transactions in foreign-made grid equipment",
+  "summary": "ארה״ב: משרד האנרגיה מציע בדיקה ממשלתית של עסקאות בציוד חשמלי מתוצרת זרה",
+  "summary_en": "U.S.: Energy Department proposes federal review of transactions in foreign-made grid equipment",
+  "טקסט": "ב-23 בדצמבר 2026 פרסם משרד האנרגיה של ארה״ב הצעה לתקנה שתקים מסגרת מבוססת סיכון לזיהוי ולבדיקה של עסקאות בציוד חשמלי של מערכת החשמל הגדולה שמיוצר בידי גורמים זרים ומהווה סיכון לביטחון הלאומי, ותאפשר למשרד לפעול נגד עסקאות כאלה. ההצעה מיישמת את הצו הנשיאותי שהכריז על מצב חירום לאומי להגנת מערכת החשמל של ארה״ב. לפי המשרד, ההצעה אינה אוסרת רכישה או שימוש בציוד מסוים, אינה יוצרת חובות ציות מיידיות ואינה מחייבת הסרה או החלפה של ציוד קיים. במקום זאת היא קובעת הליך לבדיקת עסקאות שנוצרו אחרי 26 באוגוסט 2026, אם הן עומדות בקריטריונים של הצו. ההערות יתקבלו במשך 60 יום ממועד הפרסום ברשומות הפדרליות. מזכיר האנרגיה כריס רייט מסר שההצעה תחזק את התשתית החשמלית ותפחית את התלות בספקים זרים.",
+  "טקסט_en": "On December 23, 2026, the U.S. Department of Energy issued a notice of proposed rulemaking that would set up a targeted, risk-based framework for identifying and reviewing transactions involving bulk-power-system electric equipment produced by foreign entities that pose national security risks, and would let the department take action against those transactions. The proposal implements the presidential executive order declaring a national emergency to secure the U.S. bulk-power system. The department says the rule does not prohibit the purchase or use of any specific equipment, imposes no immediate compliance requirements and does not require the removal or replacement of existing equipment. Instead it establishes a process for reviewing transactions initiated after August 26, 2026 that meet the executive order’s criteria. Comments will be accepted for 60 days after publication in the Federal Register. Energy Secretary Chris Wright said the rule would strengthen the grid and reduce dependence on foreign suppliers.",
+  "קישור": "https://www.energy.gov/articles/energy-department-implements-president-trumps-executive-order-protect-americas-electric",
+  "מקורות": [
+   {
+    "url": "https://www.energy.gov/articles/energy-department-implements-president-trumps-executive-order-protect-americas-electric",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-23",
+  "source_date_basis": "Primary: Department of Energy article of December 23, 2026, read in full on energy.gov, which also links the full notice of proposed rulemaking. The risk-based review framework, the August 26, 2026 transaction cutoff, the 60-day comment period, the limits on what the rule does not do, and the Wright quote are all from the department. No marker. Date note: the page carries a December 23, 2026 byline in the body and a December 21, 2026 stamp at the foot, and the news coverage ran December 23; the card uses December 23. Macro card, no symbols. Historical; suppress push.",
+  "תאריך": "2026-12-23",
+  "הועלה": "2026-12-23",
+  "history_insert": true,
+  "suppress_push": true,
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "87fb057bfbeaceb1fd7e3d06cb06815b18d569e83ac3bbf807aa67dc91a2aa00"
+   }
+  }
  }
 ]
