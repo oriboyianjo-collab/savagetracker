@@ -15,3 +15,5 @@ sec-report-tool/**/*.pyc
 # Python bytecode from automation scripts
 scripts/**/__pycache__/
 scripts/**/*.pyc
+automation/**/__pycache__/
+automation/**/*.pyc
