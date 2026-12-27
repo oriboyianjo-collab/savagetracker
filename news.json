@@ -83562,5 +83562,40 @@
     "source_hash": "52be5ddee2284ed9e533054f00a1e0c785d08c726f7a1d379ba5078d3a3465f0"
    }
   }
+ },
+ {
+  "מזהה": "n-16478",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Alphabet (GOOGL): תביעה ייצוגית בטענה שהמסמכים בהנפקות של יוני 2026 כללו מידע מטעה",
+  "כותרת_en": "Alphabet (GOOGL): class action alleges the documents in its June 2026 offerings were false or misleading",
+  "summary": "Alphabet (GOOGL): תביעה ייצוגית בטענה שהמסמכים בהנפקות של יוני 2026 כללו מידע מטעה",
+  "summary_en": "Alphabet (GOOGL): class action alleges the documents in its June 2026 offerings were false or misleading",
+  "טקסט": "**Not verified against a primary source**\n\nב-4 בדצמבר 2026 הודיע משרד עורכי הדין Rosen Law Firm כי הוגשה תביעה ייצוגית בשם רוכשים של ניירות ערך של Alphabet שנרכשו לפי תשקיף ההנפקות של יוני 2026, שכללו מניות Class A, מניות Class C ושתי סדרות של ניירות ערך פיקדוניים (Depositary Shares). לפי ההודעה, התביעה טוענת שמסמכי ההנפקה כללו מצגים מטעים או השמיטו מידע מהותי בנוגע לתוצאות הכספיות ולמגמות של החברה. ההודעה אינה מציינת את בית המשפט, את מספר התיק או את תאריך הגשת התביעה, ולא אושרה תביעה ייצוגית. זו תביעה נפרדת מהתביעה בנושא העיכוב ב-Gemini 3.5 Pro, שהיא Stewart נגד Alphabet, תיק 26-cv-11290 בבית המשפט המחוזי הפדרלי של צפון קליפורניה.",
+  "טקסט_en": "**Not verified against a primary source**\n\nOn December 4, 2026, the Rosen Law Firm said a class action had been filed on behalf of purchasers of Alphabet securities traceable to the registration statement and prospectuses for the company's June 2026 underwritten offerings, which included Class A common stock, Class C capital stock and two series of depositary shares. The notice says the offering documents contained false or misleading statements and omissions about Alphabet's financial results and trends. It does not name the court, give a case number or state when the complaint was filed, and no class has been certified. This is a separate case from the suit over delays to Gemini 3.5 Pro, which is Stewart v. Alphabet, No. 26-cv-11290 in the Northern District of California.",
+  "קישור": "https://www.globenewswire.com/news-release/2026/12/04/3415670/0/en/rosen-a-ranked-and-leading-law-firm-encourages-alphabet-inc-investors-to-secure-counsel-in-securities-class-action-googl-goog-googm-googn.html",
+  "מקורות": [
+   {
+    "url": "https://www.globenewswire.com/news-release/2026/12/04/3415670/0/en/rosen-a-ranked-and-leading-law-firm-encourages-alphabet-inc-investors-to-secure-counsel-in-securities-class-action-googl-goog-googm-googn.html",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-04",
+  "source_date_basis": "Rosen Law Firm release dated Dec. 4, 2026 on GlobeNewswire, the earliest dated notice for this suit that I could open; the firm's own case page (rosenlegal.com/cases/alphabet-inc/) lists status ongoing, class period Jun 1, 2026, and likewise gives no court or docket. A Dec. 26 PR Newswire reminder repeats the same content. No complaint read, so carrier marker; no filing date asserted. Distinct from the Gemini 3.5 Pro case, Stewart v. Alphabet, N.D. Cal. No. 26-cv-11290, which the archive carded from attorney notices (n-1828). Historical; suppress push.",
+  "תאריך": "2026-12-04",
+  "הועלה": "2026-12-04",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "GOOGL"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "0bac0319b80e5185fbaf3af2dfc1dc5d6518b09f9d9826ef7e8d3df266a67203"
+   }
+  }
  }
 ]
