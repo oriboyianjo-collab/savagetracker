@@ -84013,5 +84013,37 @@
     "source_hash": "f129b17e5ba33d623dd1e703056b29e94d04bea19930c193cd13ec28db14b00f"
    }
   }
+ },
+ {
+  "מזהה": "n-16491",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "חיזבאללה אישר: הרמטכ״ל בילאל אבו עיסא נהרג בתקיפה ישראלית מדרום לביירות",
+  "כותרת_en": "Hezbollah confirms its chief of staff, Bilal Abu Issa, was killed in an Israeli strike south of Beirut",
+  "summary": "חיזבאללה אישר: הרמטכ״ל בילאל אבו עיסא נהרג בתקיפה ישראלית מדרום לביירות",
+  "summary_en": "Hezbollah confirms its chief of staff, Bilal Abu Issa, was killed in an Israeli strike south of Beirut",
+  "טקסט": "**Not verified against a primary source**\n\nב-27 בדצמבר 2026 אישר חיזבאללה כי הרמטכ״ל של הארגון, בילאל אבו עיסא, נהרג בתקיפה ישראלית באזור הר הלבנון, מדרום לביירות. התקיפה עצמה הייתה ב-26 בדצמבר, וצה״ל מסר כי תקף אותו במסתור כדי להסיר איום מיידי. שמו המקורי של אבו עיסא היה מוחמד עלי שרף, והוא מונה לרמטכ״ל ב-2025 אחרי חיסולו של קודמו, חיית׳ם עלי טבתבאי. לפי רויטרס, זהו הבכיר הראשון בחיזבאללה שנהרג מאז שנכנס גדי איזנקוט לתפקיד ראש הממשלה, והתקיפה הייתה הקרובה ביותר לביירות מאז הפסקת האש בתיווך ארה״ב ביוני. צה״ל הודיע כי יתקוף גם תשתיות חיזבאללה בבקעת הלבנון, וקרא לתושבי נבי שית לפנות את המקום.",
+  "טקסט_en": "**Not verified against a primary source**\n\nOn December 27, 2026, Hezbollah confirmed that its chief of staff, Bilal Abu Issa, was killed in an Israeli strike in the Mount Lebanon area south of Beirut. The strike was on December 26, and the Israeli military said it hit him at a hideout to remove an immediate threat. Abu Issa's birth name was Mohammad Ali Sharaf, and he became chief of staff in 2025 after his predecessor, Haytham Ali Tabatabai, was killed. Reuters reported that this was the first strike on a senior Hezbollah figure under Prime Minister Gadi Eisenkot, and the closest to Beirut since the US-brokered ceasefire in June. The Israeli military said it would also strike Hezbollah infrastructure in the Bekaa Valley and told residents of Nabi Chit to evacuate.",
+  "קישור": "https://www.aljazeera.com/news/2026/12/27/israel-kills-hezbollah-commander-lebanon-protests-suspended-what-we-know",
+  "מקורות": [
+   {
+    "url": "https://www.aljazeera.com/news/2026/12/27/israel-kills-hezbollah-commander-lebanon-protests-suspended-what-we-know",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-27",
+  "source_date_basis": "Al Jazeera explainer dated Dec. 27, 2026 and a Reuters report dated Dec. 26-27, both quoting Hezbollah's statement, which itself was not read, so carrier marker; the IDF press release of Dec. 26 was read directly and gives the strike date and the target. The strike was on Dec. 26 in the Dawhat al-Hoss area of Mount Lebanon, south of Beirut. No card covers this strike: the archive's only related item is n-16486 on Syria's proposal to send troops into Lebanon. Fresh.",
+  "תאריך": "2026-12-27",
+  "הועלה": "2026-12-27",
+  "history_insert": false,
+  "suppress_push": false,
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "dde7f02af806e1e15661ee847cb6a110320d101310214a754d38d09f9423dba6"
+   }
+  }
  }
 ]
