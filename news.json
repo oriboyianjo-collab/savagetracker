@@ -81562,7 +81562,7 @@
   "כותרת_en": "Assurant (AIZ): Wall Street Zen raises the rating to Buy from Hold, with no target",
   "summary": "אסורנט (AIZ): Wall Street Zen העלה את ההמלצה ל-Buy מ-Hold, ללא מחיר יעד",
   "summary_en": "Assurant (AIZ): Wall Street Zen raises the rating to Buy from Hold, with no target",
-  "טקסט": "**Not verified against a primary source**\n\nב-26 בדצמבר 2026 העלה Wall Street Zen את ההמלצה על Assurant מדירוג Hold ל-Buy, לפי דיווח MarketBeat על הפתק. לפי הדיווח, הפתק נייט ביום שבת ולא נקב מחיר יעד. לפי דיווחי MarketBeat קודמים, אותו בית השקעות העלה את ההמלצה ל-Buy בתחילת נובמבר והוריד אותה בסוף נובמבר חזרה ל-Hold, כך שהפתק הנוכחי מחזיר את הדירוג ל-Buy. מדובר בשינוי דירוג בלבד: אין מחיר יעד, אין שינוי בתחזית הרווחים ואין הודעה מטעם החברה.",
+  "טקסט": "**Not verified against a primary source**\n\nב-26 בדצמבר 2026 העלה Wall Street Zen את ההמלצה על Assurant מדירוג Hold ל-Buy, לפי דיווח MarketBeat על הפתק. לפי הדיווח, הפתק נכתב ביום שבת ולא נקב מחיר יעד. לפי דיווחי MarketBeat קודמים, אותו בית השקעות העלה את ההמלצה ל-Buy בתחילת נובמבר והוריד אותה בסוף נובמבר חזרה ל-Hold, כך שהפתק הנוכחי מחזיר את הדירוג ל-Buy. מדובר בשינוי דירוג בלבד: אין מחיר יעד, אין שינוי בתחזית הרווחים ואין הודעה מטעם החברה.",
   "טקסט_en": "**Not verified against a primary source**\n\nOn December 26, 2026, Wall Street Zen raised its rating on Assurant (AIZ) to Buy from Hold in a research note issued that Saturday, according to MarketBeat’s report of the note. No price target accompanied the upgrade. According to earlier MarketBeat reports, the same firm moved the shares to Buy in early November and cut them back to Hold in late November, so the new note returns the rating to Buy. The change is a rating opinion only: no target, no estimate change and no company statement accompany it. The alert’s quarterly earnings figures and its insider-sale data are excluded from this item.",
   "קישור": "https://www.marketbeat.com/instant-alerts/analyst-assurant-nyse-aiz-stock-lifted-to-buy-by-wall-street-zen-2026-12-26/",
   "מקורות": [
@@ -81577,7 +81577,7 @@
   "תאריך": "2026-12-26",
   "הועלה": "2026-12-26",
   "history_insert": false,
-  "suppress_push": false,
+  "suppress_push": true,
   "symbols": [
    "AIZ"
   ],
