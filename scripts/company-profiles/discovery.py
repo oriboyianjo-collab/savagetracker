@@ -6,7 +6,7 @@ import re
 from datetime import date
 from urllib.error import HTTPError
 
-from canada import AIF_EXTRACTOR_VERSION, aif_profile_text, annual_information_exhibit
+from canada import AIF_EXTRACTOR_VERSION, aif_profile_text, annual_information_exhibit, verified_aif_linked_business_overview
 from extract import EXTRACTOR_VERSION, QUARTERLY_EXTRACTOR_VERSION, html_to_text, is_boilerplate_text
 from inventory import ANNUAL_FORMS
 from sec_http import TransientDefer
@@ -176,7 +176,11 @@ def resolve_profile(client, cik, existing, today, extract):
                 except HTTPError as e:
                     raise TransientDefer(e.code, r['index']) from e
                 exhibit_body = sec_body(client, exhibit) if exhibit else None
-                if exhibit_body and (para := aif_profile_text(exhibit_body)):
+                if exhibit_body and (para := aif_profile_text(exhibit_body, verified_exhibit=True)):
+                    return {**r,'url':exhibit,'body':exhibit_body,'source_kind':'annual',
+                            'source_section':'annual_information_form','aif_extractor':AIF_EXTRACTOR_VERSION,
+                            'short_en':para,'full_en':para}
+                if exhibit_body and (para := verified_aif_linked_business_overview(exhibit_body)):
                     return {**r,'url':exhibit,'body':exhibit_body,'source_kind':'annual',
                             'source_section':'annual_information_form','aif_extractor':AIF_EXTRACTOR_VERSION,
                             'short_en':para,'full_en':para}

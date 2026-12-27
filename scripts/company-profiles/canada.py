@@ -9,7 +9,7 @@ from urllib.parse import urljoin
 from structural import document_blocks, is_body, META, NOISE
 
 AIF_EXTRACTOR_VERSION = 2
-_AIF_TITLE = re.compile(r'^(?:\{[^}]{1,25}\}\s*)?(?:20\d\d\s+)?annual information form\b', re.I)
+_AIF_TITLE = re.compile(r'^(?:\{[^}]{1,25}\}\s*)?(?:20\d\d\s+)?(?:revised\s+)?annual information form\b', re.I)
 _EXHIBIT = re.compile(r'^(?:EX(?:HIBIT)?[-\s]*)?(99\.\d{1,3})\.?$', re.I)
 _DOC = re.compile(r'^[\w.-]+\.html?$', re.I | re.ASCII)
 _HEADING = re.compile(
@@ -71,6 +71,42 @@ def annual_information_exhibit(client, row, cover):
     return next(iter(choices)) if len(choices) == 1 else None
 
 
+def verified_aif_linked_business_overview(raw):
+    """Read the explicit business overview of an already-verified same-accession AIF."""
+    blocks, links, anchors = document_blocks(raw, with_refs=True)
+    if not any(x[0].casefold() == 'table of contents' and not x[1] for x in blocks[:25]):
+        return ''
+    titles = ('general development of the business', 'description of the business')
+    choices = {title: set() for title in titles}
+    visible_toc = {(a[0].casefold(), b[0]) for a, b in zip(blocks[:240], blocks[1:241])
+                   if a[1] > .8 and a[3] > .8 and b[1] > .8 and b[3] > .8}
+    for cells, hrefs in _rows(raw):
+        if len(cells) != 2 or len(hrefs) != 2 or hrefs[0] != hrefs[1]:
+            continue
+        title, page, ref = cells[0].casefold(), cells[1], hrefs[0]
+        if (title in choices and (title, page) in visible_toc and re.fullmatch(r'\d{1,3}', page)
+                and ref.startswith('#') and ref[1:] in anchors and (cells[0], ref[1:]) in links
+                and (page, ref[1:]) in links):
+            choices[title].add((int(page), ref[1:]))
+    if any(len(x) != 1 for x in choices.values()):
+        return ''
+    (earlier_page, earlier), (page, description) = (next(iter(x)) for x in choices.values())
+    start = anchors[description]
+    if earlier_page >= page or anchors[earlier] >= start or start + 2 >= len(blocks):
+        return ''
+    def matches(i, expected):
+        text, linked, _, in_table, _ = blocks[i]
+        return text.casefold() == expected and not linked and in_table < .25
+    if not (matches(anchors[earlier], titles[0]) and matches(start, titles[1]) and matches(start+1, 'overview')):
+        return ''
+    body = blocks[start+2]
+    text = body[0]
+    if (55 <= len(text) <= 1600 and not body[1] and body[3] < .25 and is_body(body)
+            and not META.search(text) and not _SKIP.search(text) and _ACTUAL_BUSINESS.search(text)):
+        return text
+    return ''
+
+
 def _development_overview(raw, blocks, links, anchors):
     """Require both TOC targets and the adjacent visible headings in the AIF body."""
     titles = ('development of the business', 'overview')
@@ -107,11 +143,94 @@ def _development_overview(raw, blocks, links, anchors):
     return ''
 
 
-def aif_profile_text(raw):
+def _business_purpose_strategy(raw, blocks, links, anchors):
+    """Follow the paired TOC links for a cover-verified AIF with an image title page."""
+    headings = ('development of our business', 'business, purpose & strategy', 'our business')
+    refs = {title: set() for title in headings[:2]}
+    table_entries = {(x[0].casefold(), y[0]) for x, y in zip(blocks, blocks[1:])
+                     if x[1] > .8 and x[3] > .8 and y[3] > .8}
+    for cells, hrefs in _rows(raw):
+        if len(cells) != 2 or len(hrefs) != 2 or hrefs[0] != hrefs[1]:
+            continue
+        title, page, ref = cells[0].casefold(), cells[1], hrefs[0]
+        if (title in refs and (title, page) in table_entries and re.fullmatch(r'\d{1,3}', page)
+                and ref.startswith('#') and ref[1:] in anchors
+                and (cells[0], ref[1:]) in links and (page, ref[1:]) in links):
+            refs[title].add((page, ref[1:]))
+    a, b = refs.values()
+    if len(a) != 1 or a != b:
+        return ''
+    _, target = next(iter(a))
+    start = anchors[target]
+    if start + 3 >= len(blocks):
+        return ''
+    for block, title in zip(blocks[start:start+3], headings):
+        text, linked, strong, table, _ = block
+        if text.casefold() != title or linked or strong < .75 or table >= .25:
+            return ''
+    body = blocks[start+3]
+    text = body[0]
+    if (55 <= len(text) <= 1600 and not body[1] and body[3] < .25 and is_body(body)
+            and not _SKIP.search(text) and _ACTUAL_BUSINESS.search(text)):
+        return text
+    return ''
+
+
+def _numbered_business(raw, blocks, links, anchors):
+    """Validate exact linked business and General openings found in filed AIF contents."""
+    norm = lambda text: text.casefold().replace('’', "'")
+    visible_rows = {norm(x[0]) for x in blocks if x[1] > .8 and x[3] > .8}
+    for titles, body_titles, emphasized in (
+            ((('item 3: description of the issuer\'s business',), ('general',)),
+             ("item 3: description of the issuer's business", 'general'), False),
+            ((('item 4', 'description of the business'), ('4.1', 'general')),
+             ('item 4description of the business', '4.1general'), True)):
+        entries = {title: set() for title in titles}
+        for cells, hrefs in _rows(raw):
+            labels = tuple(norm(cell) for cell in cells[:-1])
+            if (labels not in entries or not set(labels) <= visible_rows or not hrefs
+                    or len(hrefs) != len(labels) or len(set(hrefs)) != 1
+                    or not re.fullmatch(r'\d{1,3}', cells[-1])):
+                continue
+            ref = hrefs[0]
+            if (ref.startswith('#') and ref[1:] in anchors
+                    and all((cell, ref[1:]) in links for cell in cells[:-1])):
+                entries[labels].add((cells[-1], ref[1:]))
+        if any(len(x) != 1 for x in entries.values()):
+            continue
+        (page, head), (subpage, sub) = (next(iter(x)) for x in entries.values())
+        start = anchors[head]
+        if page != subpage or head == sub or anchors[sub] != start + 1 or start + 2 >= len(blocks):
+            continue
+        def heading(block, expected):
+            text, linked, strong, table, _ = block
+            actual = norm(text)
+            if emphasized:
+                actual = re.sub(r'^(item 4|4\.1)\s+', r'\1', actual)
+            return actual == expected and not linked and table < .25 and (not emphasized or strong > .75)
+        if not all(heading(block, want) for block, want in zip(blocks[start:start+2], body_titles)):
+            continue
+        paragraph = blocks[start+2]
+        text = paragraph[0]
+        if (55 <= len(text) <= 1600 and not paragraph[1] and paragraph[3] < .25 and is_body(paragraph)
+                and not _SKIP.search(text) and _ACTUAL_BUSINESS.search(text)):
+            return text
+    return ''
+
+
+def aif_profile_text(raw, *, verified_exhibit=False):
     """Take the first descriptive prose paragraph under an actual AIF company-business section."""
     blocks, links, anchors = document_blocks(raw, with_refs=True)
-    if not any(_AIF_TITLE.search(x[0]) for x in blocks[:225]):
-        return ''
+    title = any(_AIF_TITLE.search(x[0]) for x in blocks[:225])
+    split_title = any(tuple(b[0].casefold() for b in blocks[i:i+3]) == ('annual','information','form')
+                      for i in range(min(len(blocks), 20)))
+    if verified_exhibit and (title or split_title):
+        if result := _numbered_business(raw, blocks, links, anchors):
+            return result
+    if not title:
+        # Some filed AIFs start with a raster cover. Never use the titleless route
+        # without same-accession exhibit verification by the 40-F resolver.
+        return _business_purpose_strategy(raw, blocks, links, anchors) if verified_exhibit else ''
     candidates = {0: set(), 1: set()}
     for i, (head, linked, strong, table, _) in enumerate(blocks):
         if linked > .3 or not _HEADING.fullmatch(head):

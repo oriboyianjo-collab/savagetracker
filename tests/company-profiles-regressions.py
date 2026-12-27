@@ -579,6 +579,54 @@ class CanadianAnnualTests(unittest.TestCase):
             with self.subTest(bad=bad):
                 self.assertEqual(aif_profile_text(bad),'')
 
+    def test_titleless_40f_business_layout_requires_verified_exhibit_and_two_matching_links(self):
+        from canada import aif_profile_text
+        def toc(title, ref='page', page='7'):
+            return f'<tr><td><a href="#{ref}">{title}</a></td><td><a href="#{ref}">{page}</a></td></tr>'
+        first = toc('Development of our Business')
+        second = toc('Business, Purpose &amp; Strategy')
+        text = 'We are a copper-focused mining company operating three mines and developing new projects.'
+        body = ('<div id="page"></div><h2>Development of our Business</h2>'
+                '<h3>Business, Purpose &amp; Strategy</h3><h4>Our Business</h4><p>'+text+'</p>')
+        raw = '<table>'+first+second+'</table>'+body
+        self.assertEqual(aif_profile_text(raw, verified_exhibit=True), text)
+        self.assertEqual(aif_profile_text(raw), '')
+        variants = [raw.replace(first, ''), raw.replace(second, ''),
+                    raw.replace(second,toc('Business, Purpose &amp; Strategy',page='8')),
+                    raw.replace(second,toc('Business, Purpose &amp; Strategy',ref='elsewhere')),
+                    raw.replace(second,second.replace('#page','prior.htm#page',1)),
+                    raw.replace('<h4>Our Business</h4>', '<h4>Our Purpose</h4>'),
+                    raw.replace(text,'See the following section for additional information on our operations.')]
+        for bad in variants:
+            with self.subTest(bad=bad):
+                self.assertEqual(aif_profile_text(bad, verified_exhibit=True), '')
+
+    def test_verified_numbered_aif_needs_both_linked_business_targets(self):
+        from canada import aif_profile_text
+        def row(cells, ref):
+            return '<tr>'+''.join(f'<td><a href="#{ref}">{x}</a></td>' for x in cells)+'<td>9</td></tr>'
+        text = 'The issuer is in the business of acquiring, exploring and advancing copper properties.'
+        cases = (
+            ('<p>ANNUAL</p><p>INFORMATION</p><p>FORM</p>',
+             ['ITEM 3: DESCRIPTION OF THE ISSUER’S BUSINESS'], ['General'],
+             'ITEM 3: DESCRIPTION OF THE ISSUER’S BUSINESS', 'General'),
+            ('<h1>Revised Annual Information Form</h1>',
+             ['ITEM 4', 'DESCRIPTION OF THE BUSINESS'], ['4.1', 'General'],
+             'ITEM 4DESCRIPTION OF THE BUSINESS', '4.1General'),
+        )
+        for title, head, sub, body_head, body_sub in cases:
+            first, second = row(head,'head'), row(sub,'sub')
+            body = f'<h2 id="head">{body_head}</h2><h3 id="sub">{body_sub}</h3><p>{text}</p>'
+            raw = title+'<table>'+first+second+'</table>'+body
+            with self.subTest(head=head):
+                self.assertEqual(aif_profile_text(raw, verified_exhibit=True), text)
+                self.assertEqual(aif_profile_text(raw), '')
+                for bad in (raw.replace(first,''),raw.replace(second,''),raw.replace('#head','archive.htm#head'),
+                            raw.replace(second,second.replace('>9<','>10<')),
+                            raw.replace(body_sub+'</h3>','Risk Factors</h3>'),
+                            raw.replace('id="sub"','id="not-linked"')):
+                    self.assertEqual(aif_profile_text(bad, verified_exhibit=True), '')
+
     def test_40f_cannot_fall_back_to_obsolete_period_but_keeps_same_period_original(self):
         from datetime import date
         from discovery import resolve_profile
@@ -976,6 +1024,29 @@ class AutomaticProfileTests(unittest.TestCase):
                 with redirect_stdout(StringIO()):
                     self.assertEqual(cli.main(['--root',tmp]),0)
                 self.assertEqual([call.args[1] for call in resolve.call_args_list], ['1','3'])
+
+class Linked40FOverviewTests(unittest.TestCase):
+    def test_business_overview_requires_both_verified_toc_links_and_actual_body(self):
+        from canada import verified_aif_linked_business_overview
+        def row(title, ref, num):
+            return f'<tr><td><a href="#{ref}">{title}</a></td><td><a href="#{ref}">{num}</a></td></tr>'
+        a = 'GENERAL DEVELOPMENT OF THE BUSINESS'
+        b = 'DESCRIPTION OF THE BUSINESS'
+        first, second = row(a,'development',11), row(b,'business',14)
+        prior = 'Example produces and sells iron concentrate at its original operation in Chile.'
+        current = 'Example produces and sells lithium concentrate to battery makers from its operating mine in Brazil.'
+        body = (f'<p id="development">{a}</p><p>Overview</p><p>{prior}</p>'
+                f'<p id="business">{b}</p><p>Overview</p><p>{current}</p>')
+        raw = '<p>TABLE OF CONTENTS</p><table>'+first+second+'</table>'+body
+        self.assertEqual(verified_aif_linked_business_overview(raw), current)
+        for bad in (raw.replace(first, ''),raw.replace(second, ''),
+                    raw.replace(second, second.replace('#business','older.html#business',1)),
+                    raw.replace(second, row(b,'business',10)),
+                    raw.replace(second, second+row(b,'development',14)),
+                    raw.replace(f'{b}</p><p>Overview',f'{b}</p><p>Risk Factors'),
+                    raw.replace(current,'The following disclosures refer to previous annual reports and financial statements.')):
+            self.assertEqual(verified_aif_linked_business_overview(bad), '')
+
 
 if __name__ == "__main__":
     r = unittest.main(verbosity=2, exit=False)
