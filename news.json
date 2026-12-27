@@ -82112,5 +82112,40 @@
     "source_hash": "b75e4c4764382051c3010beb1053bbf6b96217e564dc027446338381ff1d100c"
    }
   }
+ },
+ {
+  "מזהה": "n-16437",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "לוקהיד מרטין (LMT): מערכת MDCX של סקאנק וורקס הפעילה את הפיקוד בטיסת ההעברה של MQ-25A",
+  "כותרת_en": "Lockheed Martin (LMT): Skunk Works MDCX ran command and control for the MQ-25A ferry flight",
+  "summary": "לוקהיד מרטין (LMT): מערכת MDCX של סקאנק וורקס הפעילה את הפיקוד בטיסת ההעברה של MQ-25A",
+  "summary_en": "Lockheed Martin (LMT): Skunk Works MDCX ran command and control for the MQ-25A ferry flight",
+  "טקסט": "ב-22 בדצמבר 2026 הודיעה לוקהיד מרטין שמערכת MDCX של סקאנק וורקס, מרכיב מרכזי בתחנת השליטה הקרקעית MD-5 של הצי האמריקאי, הפעילה את הפיקוד והשליטה בטיסת ההעברה הראשונה של מל״ט ה-MQ-25A Stingray. הטיסה יצאה משדה התעופה MidAmerica במסקאוטה שבאילינוי ונחתה ב-20 בדצמבר בתחנת הצי בפטקסנט ריבר שבמרילנד. לפי החברה, תחנת השליטה הקרקעית בפטקסנט ריבר הפעילה את הפיקוד והשליטה לאורך יותר מ-700 מייל, בקשר מעבר לקו הראייה. MDCX היא פלטפורמת האוטונומיה של סקאנק וורקס, וכוללת תוכנה וחומרה לתכנון משימה ולביצועה, ולהפעלת ה-MQ-25A וכלי טיס אוטונומיים אחרים בגדלים שונים. לפי לוקהיד מרטין, השלמת הטיסה מקדמת את התוכנית מעבר לאבן הדרך של הטיסה הראשונה באפריל. קצין הצי דניאל פוצ׳יטו, מנהל תוכנית התעופה הבלתי מאוישת של הצי, מסר שהטיסה מוכיחה את בגרות המערכת, ורון פלן, סגן נשיא סקאנק וורקס ומנהלה הכללי, אמר שהמפעילים צריכים לסמוך על התוכנה לפני שיסמכו על כלי טיס אוטונומי.",
+  "טקסט_en": "On December 22, 2026, Lockheed Martin said MDCX, a Skunk Works autonomy platform that is a critical component of the U.S. Navy’s MD-5 ground control station, provided command and control for the first ferry flight of the MQ-25A Stingray. The flight left MidAmerica Airport in Mascoutah, Illinois, and landed on December 20 at Naval Air Station Patuxent River, Maryland. The company says the MD-5 station at Patuxent River supported command and control across more than 700 miles using beyond-line-of-sight connectivity. MDCX combines software and hardware for advanced command and control, mission planning and execution, and can control the MQ-25A and other autonomous aircraft of various size classes. Lockheed Martin says the completed flight moves the program past the April first-flight milestone. Capt. Daniel Fucito, the Navy’s Unmanned Carrier Aviation program manager, is quoted saying the flight shows the maturity of the air system paired with the MD-5 station, and Ron Fehlen, Skunk Works vice president and general manager, that operators need to trust the software before they trust an autonomous aircraft with the mission.",
+  "קישור": "https://news.lockheedmartin.com/2026-12-22-Navys-MD-5-Control-Station-with-Skunk-Works-MDCX-Provides-Advanced-C2-for-MQ-25A-Ferry-Flight",
+  "מקורות": [
+   {
+    "url": "https://news.lockheedmartin.com/2026-12-22-Navys-MD-5-Control-Station-with-Skunk-Works-MDCX-Provides-Advanced-C2-for-MQ-25A-Ferry-Flight",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-22",
+  "source_date_basis": "Primary: Lockheed Martin release of December 22, 2026, read in full on news.lockheedmartin.com. The December 20 landing, the route from MidAmerica Airport to Patuxent River, the more than 700 miles of beyond-line-of-sight command and control, the April first-flight milestone and both quotes are all in the release. No marker. The release carries a date and no publication hour, so the header is date-only, and it is dated to the announcement rather than the December 20 landing. The archive had no MQ-25 or MDCX card before this. Historical; suppress push.",
+  "תאריך": "2026-12-22",
+  "הועלה": "2026-12-22",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "LMT"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "17618d5e46606b23ef5b248301b1a3c02bba01003caa8f341df7e58d216c5fe5"
+   }
+  }
  }
 ]
