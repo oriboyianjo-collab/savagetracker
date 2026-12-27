@@ -83774,5 +83774,40 @@
     "source_hash": "5feca4f096ae126fdd3c284a08e8704a4a04a3b6fb42f071643b5b9077310a06"
    }
   }
+ },
+ {
+  "מזהה": "n-16484",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Coinbase (COIN): Goldman Sachs הורידה את מחיר היעד ל-156 דולר והשאירה דירוג Buy",
+  "כותרת_en": "Coinbase (COIN): Goldman Sachs cut its price target to $156 and kept Buy",
+  "summary": "Coinbase (COIN): Goldman Sachs הורידה את מחיר היעד ל-156 דולר והשאירה דירוג Buy",
+  "summary_en": "Coinbase (COIN): Goldman Sachs cut its price target to $156 and kept Buy",
+  "טקסט": "**Not verified against a primary source**\n\nב-4 בדצמבר 2026 הורידה Goldman Sachs את מחיר היעד של Coinbase ל-156 דולר, והשאירה דירוג Buy, לפי StreetInsider ו-Investing.com. שני הפרסומים אינם מציינים את מחיר היעד הקודם. לפי TIKR, זו ההורדה השלישית של Goldman למניה מאז אוקטובר.",
+  "טקסט_en": "**Not verified against a primary source**\n\nOn December 4, 2026, Goldman Sachs cut its price target on Coinbase to $156 and kept a Buy rating, according to StreetInsider and Investing.com. Neither report states the previous target. TIKR described it as Goldman's third cut to the target since October.",
+  "קישור": "https://www.streetinsider.com/Analyst+PT+Change/Coinbase+%28COIN%29+PT+Lowered+to+%24156+at+Goldman+Sachs/27437160.html",
+  "מקורות": [
+   {
+    "url": "https://www.streetinsider.com/Analyst+PT+Change/Coinbase+%28COIN%29+PT+Lowered+to+%24156+at+Goldman+Sachs/27437160.html",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-04",
+  "source_date_basis": "StreetInsider and Investing.com (Australian edition) both dated Dec. 4, 2026, with the new target and the Buy rating; neither states the prior target, so the card carries no \"from\" figure. TIKR's Dec. 5 commentary supplies the third-cut-since-October characterization. No Goldman note read, so carrier marker. Distinct from the other December Coinbase analyst cards: Needham Dec. 4 (n-9145), Baird Dec. 7 (12749), Oppenheimer Dec. 8 (n-12151), Cantor Dec. 21 (12750). Historical; suppress push.",
+  "תאריך": "2026-12-04",
+  "הועלה": "2026-12-04",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "COIN"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "d53677df673f19c061795a5c980e82b32db3b74da9b0c7d4ff1841df11d8526d"
+   }
+  }
  }
 ]
