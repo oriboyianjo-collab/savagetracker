@@ -81622,5 +81622,41 @@
     "source_hash": "b7e651d1d3ced53d35e6a3742c601320a66ca61636defeea2b81be040ab1d984"
    }
   }
+ },
+ {
+  "מזהה": "n-16423",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "הום דפו (HD) תבעה את לואז (סלוגן) בג׳ורג׳יה ומבקשת לבטל את הסלוגן שרשמה",
+  "כותרת_en": "Home Depot (HD) sues Lowe’s (LOW) in Georgia and asks the court to cancel its slogan registration",
+  "summary": "הום דפו (HD) תבעה את לואז (סלוגן) בג׳ורג׳יה ומבקשת לבטל את הסלוגן שרשמה",
+  "summary_en": "Home Depot (HD) sues Lowe’s (LOW) in Georgia and asks the court to cancel its slogan registration",
+  "טקסט": "**Not verified against a primary source**\n\nב-21 בדצמבר 2026 הגישה Home Depot ו-Home Depot Product Authority תביעה להצהרה בבית המשפט המחוזי הפדרלי בצפון ג׳ורג׳יה נגד Lowe׳s ו-LF, LLC בסלוגן שרשם Lowe׳s. לפי רשומות בית המשפט, התביעה הוגשה ביום זה כמסמך 1, כתב תביעה של 53 עמודים עם דרישה למשפט מושבעים, בעילה של הצהרה (28:2201) בפני השופט Thomas W. Thrash Jr. לפי הדיווחים, Home Depot מבקשת לקבוע שהמסרים החברתיים שלה (לעזור ללקוחות לפתור בעיות ולמלא חלומות) אינם מפירים את הסלוגן שרשם Lowe׳s, ולחלופין לבטל את הרישום. התביעה מגיעה יומיים אחדים אחרי שילוחים של פניה אזהרה ואחרי תביעה של Lowe׳s שהוגשה ב-18 בדצמבר במחוז המערבי של קרוליינה צפונית (מספר התיק שדווח ‎5:26-cv-00308‎) ומבקשת להפסיק את השימוש ולגבות רווחים. אין החלטה ואין קביעה של בית המשפט במשפט העצמו.",
+  "טקסט_en": "**Not verified against a primary source**\n\nOn December 21, 2026, Home Depot and Home Depot Product Authority filed a declaratory-judgment complaint in the U.S. District Court for the Northern District of Georgia against Lowe’s and LF, LLC over the slogan Lowe’s registered. The court record shows the complaint as Document 1 that day, 53 pages with a jury demand, on a declaratory-judgment cause (28:2201), assigned to District Judge Thomas W. Thrash Jr. As reported, Home Depot asks the court to declare that its corporate themes, helping customers solve their problems and fulfill their dreams, do not infringe Lowe’s registered slogan; in the alternative it pleads priority and infringement by Lowe’s and asks the court to cancel the registration. The complaint follows a cease-and-desist exchange and Lowe’s own suit, filed December 18, 2026 in the Western District of North Carolina (reported as No. ‎5:26-cv-00308‎), which seeks to stop Home Depot’s use and to recover profits. No ruling has been issued, and the filings are the parties’ positions, not findings.",
+  "קישור": "https://www.ajc.com/news/2026/12/home-depot-lowes-trademark-complaints/",
+  "מקורות": [
+   {
+    "url": "https://www.ajc.com/news/2026/12/home-depot-lowes-trademark-complaints/",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-21",
+  "source_date_basis": "Carrier: the filing is confirmed on the CourtListener RECAP record for The Home Depot, Inc. v. Lowe’s Companies, Inc. (N.D. Ga.), which shows the December 21, 2026 filing, the declaratory-judgment cause, the 53-page complaint with jury demand and Judge Thrash. The complaint PDF itself could not be opened from here, so the claims, the alternative counts and the cancellation request come from press coverage (AJC, December 24, 2026, read in full; WSB-TV, December 25) and the body carries the marker. The North Carolina case number is attributed as reported, not verified on a docket. No injunction, no ruling, no settlement. The archive has no earlier card on this dispute; distinct from the November 16 tariff class action against Home Depot (n-11439). Historical; suppress push.",
+  "תאריך": "2026-12-21",
+  "הועלה": "2026-12-21",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "HD",
+   "LOW"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "1838deb47a44934a4e82a693b647f2da527f2f513dbb87535ce3ece0c807113e"
+   }
+  }
  }
 ]
