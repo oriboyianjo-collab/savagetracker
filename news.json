@@ -83065,5 +83065,40 @@
     "source_hash": "822a15293f54c6f6bb2c36936ccdc2ff02bd53321a08c3d657d6296097db385b"
    }
   }
+ },
+ {
+  "מזהה": "n-16464",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Marsh (MRSH): Raymond James העלה את מחיר היעד ל-240 דולר מ-225 דולר, בהמלצת Strong Buy",
+  "כותרת_en": "Marsh (MRSH): Raymond James raises price target to $240 from $225, keeps Strong Buy",
+  "summary": "Marsh (MRSH): Raymond James העלה את מחיר היעד ל-240 דולר מ-225 דולר, בהמלצת Strong Buy",
+  "summary_en": "Marsh (MRSH): Raymond James raises price target to $240 from $225, keeps Strong Buy",
+  "טקסט": "**Not verified against a primary source**\n\nביום שלישי, 22 בדצמבר 2026, העלה האנליסט סי. גרגורי פיטרס מריימונד ג'יימס את מחיר היעד למניית Marsh (סימול MRSH) מ-225 דולר ל-240 דולר, והשאיר את ההמלצה Strong Buy. הדיווחים לא כללו את נימוק השינוי.",
+  "טקסט_en": "**Not verified against a primary source**\n\nOn Tuesday, December 22, 2026, Raymond James analyst C. Gregory Peters raised his price target on Marsh (MRSH) to $240 from $225 and kept his Strong Buy rating. The reports did not give the analyst’s reasoning.",
+  "קישור": "https://www.gurufocus.com/news/9267630/mrsh-maintained-by-raymond-james-pt-raised-to-240",
+  "מקורות": [
+   {
+    "url": "https://www.gurufocus.com/news/9267630/mrsh-maintained-by-raymond-james-pt-raised-to-240",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-22",
+  "source_date_basis": "Benzinga-sourced coverage on 2026-12-22 from GuruFocus, Webull and TradingView names Raymond James analyst C. Gregory Peters, Strong Buy maintained, target raised to $240 from $225; AD HOC NEWS carried the same action on December 23. No public primary note, so carrier marker. The archive has no Raymond James card on Marsh; the UBS and Morgan Stanley actions there are separate. Historical; suppress push.",
+  "תאריך": "2026-12-22",
+  "הועלה": "2026-12-22",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "MRSH"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "937fb7af30facabdd5201d570155f03272d3b13b98d024776aafe758fc4d932d"
+   }
+  }
  }
 ]
