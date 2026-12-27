@@ -83423,5 +83423,75 @@
     "source_hash": "3b45567a7a717130e0d179ca913a92bdd8a4c4332c174e95176386d70ace3670"
    }
   }
+ },
+ {
+  "מזהה": "n-16474",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Linde (LIN): Weiss Ratings העלתה את הדירוג מ-Buy (B-) ל-Buy (B)",
+  "כותרת_en": "Linde (LIN): Weiss Ratings raised its grade from buy (B-) to buy (B)",
+  "summary": "Linde (LIN): Weiss Ratings העלתה את הדירוג מ-Buy (B-) ל-Buy (B)",
+  "summary_en": "Linde (LIN): Weiss Ratings raised its grade from buy (B-) to buy (B)",
+  "טקסט": "**Not verified against a primary source**\n\nב-22 בדצמבר 2026 העלתה Weiss Ratings את הדירוג של Linde מ-Buy (B-) ל-Buy (B), לפי דיווח של American Market News. שני הדירוגים שייכים לקטגוריית Buy, ולכן מדובר בעלייה בתוך אותה קטגוריה. הדיווח אינו כולל מחיר יעד חדש. היסטוריית הדירוגים של Weiss אינה מפורסמת במלואה, והדירוג הקודם מופיע בדיווח.",
+  "טקסט_en": "**Not verified against a primary source**\n\nWeiss Ratings raised Linde's grade from buy (B-) to buy (B) in a report issued on Tuesday, December 22, 2026, according to American Market News. Both grades fall in Weiss's buy category, so the change is an upgrade within Buy. The report gives no new price target. Weiss's full rating history is not public, and the prior grade appears in the report.",
+  "קישור": "https://www.americanbankingnews.com/2026/12/22/linde-nasdaqlin-raised-to-buy-b-at-weiss-ratings.html",
+  "מקורות": [
+   {
+    "url": "https://www.americanbankingnews.com/2026/12/22/linde-nasdaqlin-raised-to-buy-b-at-weiss-ratings.html",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-22",
+  "source_date_basis": "American Market News report dated Dec. 22, 2026, citing a Tuesday Weiss Ratings note and both grades, buy (B-) to buy (B); Weiss's own dated rating history is gated, so carrier marker. Same-day secondary, five days old. Distinct from Linde's other analyst actions in the period: Bernstein target to $585 on Dec. 22 (n-16389) and Goldman Sachs target to $610 on Dec. 15 (n-13521). Historical; suppress push.",
+  "תאריך": "2026-12-22",
+  "הועלה": "2026-12-22",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "LIN"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "dd3ea11f25e56e4cb29379fdd8e0eaa39bd90e51b39cebf62efbd0d138b8eabe"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16475",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Stanley Black & Decker (SWK): Wall Street Zen הורידה את הדירוג מ-Buy ל-Hold",
+  "כותרת_en": "Stanley Black & Decker (SWK): Wall Street Zen cut its rating to Hold from Buy",
+  "summary": "Stanley Black & Decker (SWK): Wall Street Zen הורידה את הדירוג מ-Buy ל-Hold",
+  "summary_en": "Stanley Black & Decker (SWK): Wall Street Zen cut its rating to Hold from Buy",
+  "טקסט": "**Not verified against a primary source**\n\nב-26 בדצמבר 2026, יום שבת, הורידה Wall Street Zen את הדירוג של Stanley Black & Decker מ-Buy ל-Hold, לפי דיווחים של American Market News ו-Defense World. שני הדיווחים אינם כוללים מחיר יעד.",
+  "טקסט_en": "**Not verified against a primary source**\n\nWall Street Zen cut Stanley Black & Decker's rating to hold from buy in a note issued on Saturday, December 26, 2026, according to American Market News and Defense World. Neither report gives a price target.",
+  "קישור": "https://www.americanbankingnews.com/2026/12/26/stanley-black-decker-nyseswk-stock-gets-downgrade-from-wall-street-zen.html",
+  "מקורות": [
+   {
+    "url": "https://www.americanbankingnews.com/2026/12/26/stanley-black-decker-nyseswk-stock-gets-downgrade-from-wall-street-zen.html",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-26",
+  "source_date_basis": "American Market News and Defense World, both dated Dec. 26, 2026, each citing a Saturday Wall Street Zen note and the same buy-to-hold change with no target; the two carriers agree. Wall Street Zen's own note was not read, so carrier marker. Distinct from the Dec. 15 Goldman Sachs downgrade to sell with a $92 target (n-15769) and the Dec. 16 trading-blackout notice (n-12989). Historical, one day old; suppress push.",
+  "תאריך": "2026-12-26",
+  "הועלה": "2026-12-26",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "SWK"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "6c7be62f1a1f2cfa21e03f568a9c9c246c94e8f990625d156d601ed3a44de6f2"
+   }
+  }
  }
 ]
