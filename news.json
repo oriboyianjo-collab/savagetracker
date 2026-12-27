@@ -66945,14 +66945,19 @@
   "כותרת_en": "Robinhood (HOOD) discloses conditional 20.75 million stock-unit award for CEO",
   "summary": "Robinhood (HOOD) חשפה מענק מותנה של 20.75 מיליון יחידות מניה למנכ״ל",
   "summary_en": "Robinhood (HOOD) discloses conditional 20.75 million stock-unit award for CEO",
-  "טקסט": "ב-23 בדצמבר 2026 בשעה 16:05 לפי שעון החוף המזרחי בארה״ב (EST), הגישה Robinhood דיווח שלפיו ועדה מיוחדת של הדירקטוריון אישרה ב-17 בדצמבר מענק של 20.75 מיליון יחידות מניה מבוססות ביצועים למנכ״ל ולדימיר טנב. המענק מחולק לחמש מנות, עם תקופת ביצועים עד 31 בדצמבר 2038. ככלל, כל מנה דורשת עמידה ביעד מחיר מניה ובשניים לפחות מתוך שלושה יעדים פיננסיים, וגם תנאי הבשלה נוספים חלים. אישור המענק אינו תשלום או הבשלה של היחידות.",
-  "טקסט_en": "On December 23, 2026 at 4:05 p.m. EST, Robinhood filed a disclosure saying a special board committee had approved a grant of 20.75 million performance stock units to CEO Vladimir Tenev on December 17. The award has five tranches and a performance period ending December 31, 2038. Generally, each tranche requires a stock-price goal and at least two of three financial goals, with further vesting conditions. Approval does not mean the units vested or were paid.",
+  "טקסט": "ב-23 בדצמבר 2026 בשעה 16:05 לפי שעון החוף המזרחי בארה״ב (EST), הגישה Robinhood דיווח שלפיו ועדה מיוחדת של הדירקטוריון אישרה ב-17 בדצמבר מענק של 20.75 מיליון יחידות מניה מבוססות ביצועים למנכ״ל ולדימיר טנב. המענק מחולק לחמש מנות, עם תקופת ביצועים עד 31 בדצמבר 2038. ככלל, כל מנה דורשת עמידה ביעד מחיר מניה ובשניים לפחות מתוך שלושה יעדים פיננסיים, וגם תנאי הבשלה נוספים חלים. אישור המענק אינו תשלום או הבשלה של היחידות. לפי Proactive Investors, שווי החבילה עשוי להגיע ל-17.3 מיליארד דולר, וכדי לממש אותה במלואה נדרש שמחיר המניה יגיע ל-834 דולר, יותר מפי 11 ממחיר הסגירה של 72.43 דולר ב-17 בדצמבר, היום שבו אושר המענק.",
+  "טקסט_en": "On December 23, 2026 at 4:05 p.m. EST, Robinhood filed a disclosure saying a special board committee had approved a grant of 20.75 million performance stock units to CEO Vladimir Tenev on December 17. The award has five tranches and a performance period ending December 31, 2038. Generally, each tranche requires a stock-price goal and at least two of three financial goals, with further vesting conditions. Approval does not mean the units vested or were paid. Proactive Investors reported that the package is potentially worth $17.3 billion and that the full award requires the share price to reach $834, more than 11 times the $72.43 close on December 17, when the award was approved.",
   "קישור": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000181/hood-20261217.htm",
   "מקורות": [
    {
     "url": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000181/hood-20261217.htm",
     "label": "לפרטים",
     "label_en": "Details"
+   },
+   {
+    "url": "https://www.proactiveinvestors.com/companies/news/1104087/robinhood-chief-executive-lands-potential-17-billion-pay-package-1104087.html",
+    "label": "Proactive Investors",
+    "label_en": "Proactive Investors"
    }
   ],
   "source_published_date": "2026-12-23",
@@ -66962,7 +66967,7 @@
   "תאריך": "2026-12-24 09:04",
   "הועלה": "2026-12-24 09:04",
   "history_insert": false,
-  "suppress_push": false,
+  "suppress_push": true,
   "symbols": [
    "HOOD"
   ],
@@ -83271,6 +83276,41 @@
    "en": {
     "schema_version": 1,
     "source_hash": "3df0ab28e00f9291512e2dd1ff9af2c60a0b51ba68e722b5768477c9f8fd5e07"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16470",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Hartford (HIG): Weiss Ratings הורידה את הדירוג ל-Buy (B) מ-Buy (A-)",
+  "כותרת_en": "Hartford (HIG): Weiss Ratings cuts its rating to Buy (B) from Buy (A-)",
+  "summary": "Hartford (HIG): Weiss Ratings הורידה את הדירוג ל-Buy (B) מ-Buy (A-)",
+  "summary_en": "Hartford (HIG): Weiss Ratings cuts its rating to Buy (B) from Buy (A-)",
+  "טקסט": "**Not verified against a primary source**\n\nב-22 בדצמבר 2026 הורידה Weiss Ratings את דירוגה למניית The Hartford (סימול HIG) מ-Buy (A-) ל-Buy (B). לפי הדיווח, ההמלצה נותרה בקטגוריית Buy, והשינוי הוא הורדת ציון בתוך הקטגוריה. הדיווח לא כלל נימוק או מחיר יעד.",
+  "טקסט_en": "**Not verified against a primary source**\n\nOn December 22, 2026, Weiss Ratings cut its rating on The Hartford (HIG) to Buy (B) from Buy (A-). The reports show the recommendation staying in the Buy category, with the grade moving down inside it. They gave no reasoning and no price target.",
+  "קישור": "https://www.themarketsdaily.com/2026/12/23/research-analysts-recent-ratings-updates-for-the-hartford-insurance-group-hig.html",
+  "מקורות": [
+   {
+    "url": "https://www.themarketsdaily.com/2026/12/23/research-analysts-recent-ratings-updates-for-the-hartford-insurance-group-hig.html",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-22",
+  "source_date_basis": "Markets Daily ratings roundup published 2026-12-23 lists the Weiss action under 2026-12-22, a downgrade from buy (a-) to buy (b) with no target. The other actions in that roundup are already carded: the Raymond James upgrade to strong-buy with a $150 target (n-16047), Citi’s cut to $125 (n-13746), Barclays’ downgrade to equal weight at $147 (n-10876), and Mizuho’s November 12 raise to $145 inside n-4129. No primary Weiss note, so carrier marker. Historical; suppress push.",
+  "תאריך": "2026-12-22",
+  "הועלה": "2026-12-22",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "HIG"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "73af32e475d8a6c12b1e73b1e645cf451c0731fdc90b0fa53b7bf26b3febb83b"
    }
   }
  }
