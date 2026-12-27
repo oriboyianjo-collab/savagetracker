@@ -82740,5 +82740,75 @@
     "source_hash": "62ba72be6e465b6aa2c2f59128dec8edf45ae0702769e1fdf4b83c8b86c88a20"
    }
   }
+ },
+ {
+  "מזהה": "n-16455",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "DoorDash (DASH): משרד המשפטים ביקש מידע נוסף על עסקת Instacart ב-17 מיליארד דולר",
+  "כותרת_en": "DoorDash (DASH): Justice Department seeks more information on the $17 billion Instacart deal",
+  "summary": "DoorDash (DASH): משרד המשפטים ביקש מידע נוסף על עסקת Instacart ב-17 מיליארד דולר",
+  "summary_en": "DoorDash (DASH): Justice Department seeks more information on the $17 billion Instacart deal",
+  "טקסט": "**Not verified against a primary source**\n\nב-22 בדצמבר 2026 דווח כי DoorDash (סימול DASH) קיבלה ממשרד המשפטים האמריקאי בקשה שנייה למידע בנוגע לעסקה לרכישת Instacart תמורת 17 מיליארד דולר. בקשה כזו מובילה לבדיקה מעמיקה של העסקה, ועשויה להאריך את ההליך הרגולטורי בכמה חודשים. לפי דובר החברה, עלי מוסא, DoorDash עדיין מצפה שהעסקה תיסגר עד סוף 2027 או במחצית הראשונה של 2028.",
+  "טקסט_en": "**Not verified against a primary source**\n\nOn December 22, 2026, reports said DoorDash (DASH) received a second request for information from the U.S. Justice Department about its $17 billion deal to buy Instacart. Such a request leads to an in-depth review and could lengthen the regulatory process by several months. A DoorDash spokesperson, Ali Musa, said the company still expects the deal to close by the end of 2027 or in the first half of 2028.",
+  "קישור": "https://news.bloomberglaw.com/litigation/doordash-gets-doj-request-for-more-information-on-instacart-deal",
+  "מקורות": [
+   {
+    "url": "https://news.bloomberglaw.com/litigation/doordash-gets-doj-request-for-more-information-on-instacart-deal",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-22",
+  "source_date_basis": "Bloomberg (Leah Nylen) reported the second request on 2026-12-22 at 15:21 UTC, citing DoorDash spokesperson Ali Musa, and Reuters carried the same confirmation the same day. No Justice Department filing or DoorDash release was read, so carrier marker. The deal itself is already carded, including n-8823 on the senators’ letter and n-12427 on the shareholder vote approving the share issuance. Historical; suppress push.",
+  "תאריך": "2026-12-22",
+  "הועלה": "2026-12-22",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "DASH"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "c8b49e997f9a3ed67dc946ada9a0cecdf2681077fd8c7114a040babb8f22f857"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16456",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Emerson (EMR): סמנכ״ל הכספים מכר 3,884 מניות ב-164 דולר, כ-637 אלף דולר",
+  "כותרת_en": "Emerson (EMR): CFO sold 3,884 shares at $164, about $637,000",
+  "summary": "Emerson (EMR): סמנכ״ל הכספים מכר 3,884 מניות ב-164 דולר, כ-637 אלף דולר",
+  "summary_en": "Emerson (EMR): CFO sold 3,884 shares at $164, about $637,000",
+  "טקסט": "ב-21 בדצמבר 2026 מכר סמנכ״ל הכספים של Emerson (סימול EMR), מייקל באגמן, 3,884 מניות במחיר של 164 דולר, תמורת 636,976 דולר, לפי טופס 4 שהוגש לרשות ניירות הערך האמריקאית. באותו יום הוא מימש אופציות ל-5,347 מניות במחיר של 64.44 דולר, ו-1,463 מניות נוכו לצורך מס. לאחר המכירה החזיק 145,469 מניות. לפי הטופס, המכירה בוצעה במסגרת תוכנית מסחר לפי תקנה 10b5-1.",
+  "טקסט_en": "On December 21, 2026, Emerson (EMR) chief financial officer Michael Baughman sold 3,884 shares at $164 for $636,976, according to a Form 4 filed with the U.S. Securities and Exchange Commission. The same day he exercised options on 5,347 shares at $64.44 and 1,463 shares were withheld for taxes. After the sale he held 145,469 shares. The filing marks the sale as made under a Rule 10b5-1 trading plan.",
+  "קישור": "https://www.sec.gov/Archives/edgar/data/32604/000136309226000008/wk-form4_1798060137.xml",
+  "מקורות": [
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/32604/000136309226000008/wk-form4_1798060137.xml",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-21",
+  "source_date_basis": "Primary: Form 4 accession 0001363092-26-000008, filed 2026-12-23 for transactions on 2026-12-21, read at EDGAR. It shows an option exercise of 5,347 shares at $64.44, 1,463 shares withheld at $164 for taxes, and a sale of 3,884 shares at $164 leaving 145,469, with the Rule 10b5-1 box checked. No marker. MarketBeat reported the same sale on December 23. Historical; suppress push.",
+  "תאריך": "2026-12-21",
+  "הועלה": "2026-12-21",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "EMR"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "f7c12b0e56f7eda1d6cd575d12a34b83d4abf631a551493f2868176f65f392f8"
+   }
+  }
  }
 ]
