@@ -82284,5 +82284,147 @@
     "source_hash": "97ca6b7ac0ab7d21ae271334f3f37f758405b2ed70400593a41d30a36fc0dca7"
    }
   }
+ },
+ {
+  "מזהה": "n-16442",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "FedEx (FDX) תסגור את מרכז המשלוחים שלה בפנדלטון, אורגון, בתחילת מאי 2027",
+  "כותרת_en": "FedEx (FDX) to close its Pendleton, Oregon ship center in early May 2027",
+  "summary": "FedEx (FDX) תסגור את מרכז המשלוחים שלה בפנדלטון, אורגון, בתחילת מאי 2027",
+  "summary_en": "FedEx (FDX) to close its Pendleton, Oregon ship center in early May 2027",
+  "טקסט": "**Not verified against a primary source**\n\nחברת FedEx (סימול FDX) תסגור את מרכז המשלוחים שלה בפנדלטון, אורגון, בכתובת 1106 Airport Road, בתחילת מאי 2027, במסגרת תוכנית Network 2.0 לשינוי הרשת, כך דיווח העיתון East Oregonian ב-22 בדצמבר 2026. בהודעה שמסרה החברה לעיתון נאמר שעובדי המקום קיבלו הודעה מראש בחודשים שלפני הסגירה, ושחלק מהם יקבלו הצעות לתפקידים אחרים בחברה. לפי ההודעה, החברה מסייעת לעובדים המושפעים במציאת עבודה, בסיוע במעבר ובפיצויי פיטורים, בהתאם לנסיבות. לפי סקירת התוכנית שמפרסמת FedEx, החברה סגרה יותר מ-260 תחנות במסגרת Network 2.0, ובכוונתה להגיע לחיסכון של יותר מ-2 מיליארד דולר עד סוף 2027. הכתבה לא כללה את מספר העובדים במרכז ואת עלות הסגירה.",
+  "טקסט_en": "**Not verified against a primary source**\n\nFedEx (FDX) will close its ship center at 1106 Airport Road in Pendleton, Oregon, in early May 2027 as part of its Network 2.0 network transformation, the East Oregonian reported on December 22, 2026. In a statement to the newspaper, the company said employees at the site were notified months in advance and that some will be offered other roles in the company. The company said it is helping affected employees with job placement, relocation aid and severance, as applicable. According to FedEx’s overview of the program, the company has closed more than 260 stations under Network 2.0 and aims to reach more than $2 billion in savings by the end of 2027. The report did not give the number of employees at the site or the cost of the closure.",
+  "קישור": "https://eastoregonian.com/2026/12/22/fedex-to-close-pendleton-ship-center/",
+  "מקורות": [
+   {
+    "url": "https://eastoregonian.com/2026/12/22/fedex-to-close-pendleton-ship-center/",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-22",
+  "source_published_time": "17:30:00",
+  "source_published_timezone": "America/Los_Angeles",
+  "source_date_basis": "East Oregonian report stamped 2026-12-22 17:30 Pacific. The FedEx language is quoted by the paper; no FedEx release, filing or notice was read at source, so carrier marker. Network 2.0 background, the 260-plus stations and the $2 billion savings target are the paper’s summary of FedEx’s own program overview. The archive had no card on any Network 2.0 station closure. Historical; suppress push.",
+  "תאריך": "2026-12-23 03:30",
+  "הועלה": "2026-12-23 03:30",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "FDX"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "3995a5f67c2019928b0884b76ae5df3e2268d57fce3720b8315b17be76745577"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16443",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Rockwell Automation (ROK) עדכנה את פרסום האבטחה SD1803: שמונה מוצרי FactoryTalk חשופים לחולשת NemesIIS",
+  "כותרת_en": "Rockwell Automation (ROK) updates advisory SD1803: eight FactoryTalk products exposed to the NemesIIS flaw",
+  "summary": "Rockwell Automation (ROK) עדכנה את פרסום האבטחה SD1803: שמונה מוצרי FactoryTalk חשופים לחולשת NemesIIS",
+  "summary_en": "Rockwell Automation (ROK) updates advisory SD1803: eight FactoryTalk products exposed to the NemesIIS flaw",
+  "טקסט": "חברת Rockwell Automation (סימול ROK) עדכנה ב-15 בדצמבר 2026 את פרסום האבטחה SD1803 שלה בנוגע לחולשה CVE-2026-142748, המכונה NemesIIS. לפי הפרסום, החולשה נמצאת ב-ASP.NET של Microsoft .NET Framework, ותוקף שאינו מחובר מראש יכול להריץ קוד מרחוק בשרת באמצעות בקשה אחת שנשלחת אליו. הפרסום מפרט שמונה מוצרי FactoryTalk שנמצאו חשופים: FactoryTalk Services Platform בגרסאות 6.60 ו-17.00, ורק אם הותקן HistorianME Security Web Service או FactoryTalk System Status Portal; FactoryTalk View SE בכל הגרסאות; FactoryTalk AssetCentre בכל הגרסאות; FactoryTalk Historian SE מגרסה 9.0 ואילך, ורק אם הותקן Historian System Status; FactoryTalk Metrics בכל הגרסאות, ורק אם הותקן Report Expert; FactoryTalk VantagePoint בכל הגרסאות; FactoryTalk Historian Vision בכל הגרסאות; ו-FactoryTalk Updater בכל הגרסאות, שבו רק שרת העדכון מושפע ולא הלקוח. התיקון שהחברה מציינת הוא התקנת עדכון האבטחה של Microsoft ל-.NET Framework מ-8 בדצמבר 2026 והפעלה מחדש של המערכת. לפי הפרסום, ציון החומרה של החולשה הוא 9.8 מתוך 10, היא נכללת ברשימת החולשות המנוצלות בפועל של הסוכנות האמריקאית לאבטחת סייבר (CISA), ולא פורסם מעקף זמני.",
+  "טקסט_en": "Rockwell Automation (ROK) updated its security advisory SD1803 on December 15, 2026 for CVE-2026-142748, known as NemesIIS. The advisory says the flaw is in ASP.NET on Microsoft .NET Framework, and that an unauthenticated attacker can run code remotely on a server with a single crafted request. The advisory lists eight FactoryTalk products as affected: FactoryTalk Services Platform versions 6.60 and 17.00, only if HistorianME Security Web Service or FactoryTalk System Status Portal is installed; FactoryTalk View SE, all released versions; FactoryTalk AssetCentre, all released versions; FactoryTalk Historian SE 9.0 and later, only if Historian System Status is installed; FactoryTalk Metrics, all released versions, only if Report Expert is installed; FactoryTalk VantagePoint, all released versions; FactoryTalk Historian Vision, all released versions; and FactoryTalk Updater, all released versions, where only the updater server is affected, not the client. The company points to Microsoft’s December 8, 2026 .NET Framework security update and a restart as the fix. The advisory rates the flaw 9.8 out of 10 for severity, says it is in CISA’s catalog of vulnerabilities exploited in the wild, and lists no temporary workaround.",
+  "קישור": "https://www.rockwellautomation.com/en-us/trust-center/security-advisories/advisory.SD1803.html",
+  "מקורות": [
+   {
+    "url": "https://www.rockwellautomation.com/en-us/trust-center/security-advisories/advisory.SD1803.html",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-15",
+  "source_date_basis": "Rockwell advisory SD1803 read directly at the vendor: published 2026-12-11, last updated 2026-12-15, revision 1.2, severity critical, CVSS 9.8, KEV yes, corrected yes. The December 15 revision is the update that added further FactoryTalk products; the December 17 third-party newsletter that flagged it was not used as a source. No marker, advisory read at source. Microsoft disclosed the flaw on December 8 and CISA added it to the KEV catalog on December 9, both per the advisory’s overview. Distinct from n-10734, which covers Microsoft’s disclosure itself, not Rockwell’s product status. Historical; suppress push.",
+  "תאריך": "2026-12-15",
+  "הועלה": "2026-12-15",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "ROK"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "3a103d58a03a9671e133349b1e0933d880f737de0d9bde3b357064e77cec2b97"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16444",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Biogen (BIIB): Piper Sandler העלה את מחיר היעד ל-383 דולר מ-305 דולר, בהמלצת Overweight",
+  "כותרת_en": "Biogen (BIIB): Piper Sandler raises price target to $383 from $305, keeps Overweight",
+  "summary": "Biogen (BIIB): Piper Sandler העלה את מחיר היעד ל-383 דולר מ-305 דולר, בהמלצת Overweight",
+  "summary_en": "Biogen (BIIB): Piper Sandler raises price target to $383 from $305, keeps Overweight",
+  "טקסט": "**Not verified against a primary source**\n\nביום שלישי, 22 בדצמבר 2026, העלה Piper Sandler את מחיר היעד למניית Biogen (סימול BIIB) מ-305 דולר ל-383 דולר, והשאיר את ההמלצה Overweight, כך דווח ב-Benzinga. לפי הדיווח, מחיר היעד החדש גבוה בכ-27% ממחיר המניה באותו יום, 300.50 דולר. הדיווח לא כלל את נימוקי השינוי.",
+  "טקסט_en": "**Not verified against a primary source**\n\nOn Tuesday, December 22, 2026, Piper Sandler raised its price target on Biogen (BIIB) to $383 from $305 and kept its Overweight rating, Benzinga reported. The new target is about 27% above the stock’s price that day, $300.50. The report did not give the analyst’s reasoning.",
+  "קישור": "https://www.themarketsdaily.com/2026/12/22/biogen-nasdaqbiib-stock-price-target-raised-at-piper-sandler.html",
+  "מקורות": [
+   {
+    "url": "https://www.themarketsdaily.com/2026/12/22/biogen-nasdaqbiib-stock-price-target-raised-at-piper-sandler.html",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-22",
+  "source_date_basis": "Markets Daily report published 2026-12-22 for a Piper Sandler note issued that Tuesday, citing Benzinga. The rating is in the capture (Overweight), contrary to the lane note that said it was missing. No public primary Piper note or issuer statement exists, so carrier marker. The archive has no Piper Sandler action on Biogen at this date; the December target raises at BofA, UBS, Wells Fargo, JPMorgan and Stifel are separate cards. Historical; suppress push.",
+  "תאריך": "2026-12-22",
+  "הועלה": "2026-12-22",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "BIIB"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "83cc196b0b1fcd6bfe1437a71cc5de247c77f3d29292395e65bfd4fffd0707f9"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16445",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Micron (MU) רכשה 25 מיליון מניות ב-19.12 מיליארד דולר בשבעה ימי מסחר; נותרה הרשאה של 52.04 מיליארד דולר",
+  "כותרת_en": "Micron (MU) bought back 25 million shares for $19.12 billion in seven trading days; $52.04 billion of authorization left",
+  "summary": "Micron (MU) רכשה 25 מיליון מניות ב-19.12 מיליארד דולר בשבעה ימי מסחר; נותרה הרשאה של 52.04 מיליארד דולר",
+  "summary_en": "Micron (MU) bought back 25 million shares for $19.12 billion in seven trading days; $52.04 billion of authorization left",
+  "טקסט": "ב-17 בדצמבר 2026 דיווחה Micron (סימול MU) בדוח הרבעוני שלה (טופס 10-Q) שבין 9 ל-17 בדצמבר רכשה 25 מיליון מניות שלה תמורת 19.12 מיליארד דולר. לפי הדוח, נכון ל-17 בדצמבר נותרה לה הרשאה לרכישה עצמית של 52.04 מיליארד דולר. בדצמבר אישר הדירקטוריון תוספת של 36 מיליארד דולר להרשאה, ובאוקטובר תוספת של 33 מיליארד דולר, מעל הרשאה של 10 מיליארד דולר שאושרה ב-2018. ברבעון הראשון של שנת הכספים 2027, שהסתיים ב-3 בדצמבר, לא רכשה החברה מניות. מראשית התוכנית ועד 3 בדצמבר רכשה מניות ב-7.84 מיליארד דולר. הרכישות כפופות למגבלות שבהסכם המימון של החברה במסגרת חוק השבבים.",
+  "טקסט_en": "On December 17, 2026, Micron (MU) reported in its quarterly report on Form 10-Q that it repurchased 25 million of its shares for $19.12 billion between December 9 and December 17. The filing said $52.04 billion of its repurchase authorization remained as of December 17. The board added $36 billion to the authorization in December and $33 billion in October, on top of a $10 billion authorization approved in 2018. The company repurchased no shares in the first quarter of fiscal 2027, which ended December 3. From the start of the program through December 3 it had repurchased $7.84 billion of stock. The repurchases are subject to limits in the company’s CHIPS Act funding agreement.",
+  "קישור": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000044/mu-20261203.htm",
+  "מקורות": [
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000044/mu-20261203.htm",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-17",
+  "source_date_basis": "Primary: Micron Form 10-Q for the quarter ended 2026-12-03, filed 2026-12-17 (accession 0000723125-26-000044). Its equity note and liquidity section state the 25 million shares for $19.12 billion from 2026-12-09 through 2026-12-17, $52.04 billion remaining as of 2026-12-17, the October +$33.00 billion and December +$36.00 billion increases on the 2018 $10 billion authorization, no repurchases in Q1 FY2027, and $7.84 billion repurchased cumulatively through 2026-12-03. Read at source, no marker. Distinct from n-13702, which covered the December 17 authorization increase and the roughly $52 billion remaining from the CFO remarks and said no purchase had been made; this is the completed buying. The lane’s claimed conflict with n-11249 is not a conflict: $35.16 billion was the pre-increase balance ($10 billion plus $33 billion, less $7.84 billion already used). Historical; suppress push.",
+  "תאריך": "2026-12-17",
+  "הועלה": "2026-12-17",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "MU"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "45d156ffb9811b6e821873bddcc49565390b7c06dfbef4006ed79f6fe8ad148b"
+   }
+  }
  }
 ]
