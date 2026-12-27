@@ -81408,5 +81408,42 @@
     "source_hash": "87a696b6eddf2f393b8c7fdf4a2c2a0bf8866b912cb995feb296192e628b3e4e"
    }
   }
+ },
+ {
+  "מזהה": "n-16417",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "היולט-פקרד אנטרפרייז (HPE): ברקלייס מורידה את היעד ל-51 דולר מ-77 דולר, קיצוץ של 33.8%",
+  "כותרת_en": "Hewlett Packard Enterprise (HPE): Barclays cuts the target to $51 from $77, a 33.8% cut",
+  "summary": "היולט-פקרד אנטרפרייז (HPE): ברקלייס מורידה את היעד ל-51 דולר מ-77 דולר, קיצוץ של 33.8%",
+  "summary_en": "Hewlett Packard Enterprise (HPE): Barclays cuts the target to $51 from $77, a 33.8% cut",
+  "טקסט": "**Not verified against a primary source**\n\nב-25 בנובמבר 2026 בשעה 08:53 לפי שעון החוף המזרחי של ארה״ב דיווח Benzinga שברקלייס שימרה על המלצת Equal-Weight ל-Hewlett Packard Enterprise והורידה את מחיר היעד ל-51 דולר מ-77 דולר, קיצוץ של 33.8%. הפעולה היא המשך לשינוי דירוג של אותה חברה: בכרטיס קיים עוד דיווח מ-14 באוקטובר על הורדת הדירוד מ-Overweight ל-Equal Weight, בלי מחיר יעד. מחיר היעד החדש נמצא סמוך למחיר המניה: לפי AktienCheck מ-23 בדצמבר היעד של ברקלייס רחוק כ-2% בלבד ממחיר המניה.",
+  "טקסט_en": "**Not verified against a primary source**\n\nOn November 25, 2026 at 8:53 a.m. EST, Benzinga reported that Barclays maintained an Equal-Weight rating on Hewlett Packard Enterprise and lowered its price target to $51 from $77, a 33.8% cut. The move continues the same firm’s sequence: the archive carries an October 14 report that Barclays cut its rating from Overweight to Equal Weight without a price target. The new target sits close to the share price; per AktienCheck on December 23, the Barclays target was about 2% away from the market price, so the cut moved the target toward the stock rather than far beyond it.",
+  "קישור": "https://www.webull.com/news/15984736445375488",
+  "מקורות": [
+   {
+    "url": "https://www.webull.com/news/15984736445375488",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-11-25",
+  "source_published_time": "08:53:29",
+  "source_published_timezone": "America/New_York",
+  "source_date_basis": "Carrier: Benzinga brief published through Webull, newsTime 2026-11-25 08:53:29 ET taken from the page metadata. Levels confirmed by three further carriers on the same date: TradingView (\"maintains Equal-Weight, lowers price target to $51 from $77\"), TipRanks/TheFly and StreetInsider. The prior Barclays step, the October 14 downgrade to Equal Weight with no target, is in archive card n-5312. Sanity check against the share price: AktienCheck on Dec 23 put the Barclays target about 2% from the market price, and Morgan Stanley cut HPE to $56 from $64 on Dec 7, so the levels are coherent. Marker applies: carriers relay the Barclays note and the note itself was not read. Historical backfill dated to the action, no push.",
+  "תאריך": "2026-11-25 15:53",
+  "הועלה": "2026-11-25 15:53",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "HPE"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "c3816dd426818fecdd947cadfb8512455c33b51cbbaa3bc4ba24aa8d8e582575"
+   }
+  }
  }
 ]
