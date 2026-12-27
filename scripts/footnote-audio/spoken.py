@@ -81,7 +81,11 @@ def financial(match, currency=False):
 
 def normalize(text, *, ticker=''):
     if ticker:
-        text = re.sub(r'\s*\(' + re.escape(ticker) + r'\)\s*$', '', text, flags=re.I)
+        # Never speak the parenthetical ticker/kind label (Private/State/
+        # University/Lab), wherever it sits in the title: Footnote puts it
+        # at the end, Frontier immediately after the company name
+        # (Ori, 2026-12-27).
+        text = re.sub(r'\s*\(' + re.escape(ticker) + r'\)', '', text, count=1, flags=re.I)
     text = re.sub(r'(?m)^\s{0,3}#{1,6}\s+', '', text).replace('**', '')
     text = re.sub(r'(?m)^[ \t]*>[ \t]?', '', text)
     text = re.sub(r'(?m)^[ \t]*[-*+][ \t]+', '', text)
