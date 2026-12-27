@@ -83348,5 +83348,75 @@
     "source_hash": "ec9011e0f8bcf026e08b304a3b68fcf87e8250e80b839e8b36b7ae725349babe"
    }
   }
+ },
+ {
+  "מזהה": "n-16472",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Dow (DOW): לא נגבו קנסות, ומגבלות הפליטה לאוויר הועלו כמעט פי 40, שנתיים אחרי הפליטה בלואיזיאנה",
+  "כותרת_en": "Dow (DOW): no penalties collected and air limits raised nearly 40-fold two years after the Louisiana release",
+  "summary": "Dow (DOW): לא נגבו קנסות, ומגבלות הפליטה לאוויר הועלו כמעט פי 40, שנתיים אחרי הפליטה בלואיזיאנה",
+  "summary_en": "Dow (DOW): no penalties collected and air limits raised nearly 40-fold two years after the Louisiana release",
+  "טקסט": "**Not verified against a primary source**\n\nב-22 בדצמבר 2026 דיווח WBRZ כי יותר משנתיים אחרי ש-Dow דיווחה על פליטה מתמשכת של 1,4-dioxane במתחם Hahnville שלה בלואיזיאנה, רשומות של המדינה והממשל הפדרלי מראות שהרגולטורים לא גבו קנסות, ושהמדינה אישרה העלאה של כמעט פי 40 במגבלות הפליטה לאוויר של החומר במתחם. לפי הדיווח, Dow מציגה ירידה של 97% בפליטת החומר בשפכים לאחר ששינתה את הטיפול בו, אך דוחות הפליטה השנתיים שלה ל-EPA מראים שהחומר הועבר ברובו לאתרים אחרים ולא בוטל, ובהם מאות אלפי ליברות שנשלחו למשרפות בטקסס ובארקנסו. בנובמבר 2024 הודיעה Dow לרשויות שהיחידה שלה עוברת על מגבלות הפליטה היומיות לאוויר, וב-17 ביולי 2025 הוציאה הסוכנות להגנת הסביבה הודעת הפרה. לפי הדיווח, דגימות פנימיות מאוקטובר 2024 הראו ריכוזים של עד מיליון מיקרוגרם לליטר בשפכי התהליך. ב-21 בדצמבר אמר נשיא מחוז סנט צ'ארלס, מתיו ג'ואל, בישיבת המועצה ש-Dow איבדה את אמונו, וב-15 בדצמבר פרסם משרד הבריאות של לואיזיאנה תוצאות בדיקות מים משתי המערכות הקרובות לאתר, עם 0.23 ו-0.24 מיקרוגרם לליטר, מתחת לרף של 0.35 מיקרוגרם לליטר. לפי WBRZ, ב-28 בדצמבר עומד מועד בבית משפט פדרלי שבו יוחלט אם ה-EPA יגן על מסקנותיו בעניין הסיכון הסרטני של החומר.",
+  "טקסט_en": "**Not verified against a primary source**\n\nOn December 22, 2026, WBRZ reported that more than two years after Dow disclosed an ongoing release of 1,4-dioxane at its Hahnville complex in Louisiana, state and federal records show regulators have not collected any penalties, and that the state approved a nearly 40-fold increase in the facility’s air permit limits for the chemical. The report said Dow cites a 97% reduction in wastewater emissions after changing how it handles the chemical, but that its annual Toxics Release Inventory filings with the EPA show the material was largely moved off-site rather than eliminated, including hundreds of thousands of pounds trucked to incinerators in Texas and Arkansas. Dow notified authorities in November 2024 that its unit was exceeding daily air permit limits, and the EPA issued a notice of violation on July 17, 2025. According to the report, internal sampling in October 2024 showed concentrations of up to 1 million micrograms per liter in process wastewater. On December 21, St. Charles Parish President Matthew Jewell said at the council meeting that Dow had broken his trust, and on December 15 the Louisiana Department of Health published water results from the two systems closest to the site showing 0.23 and 0.24 micrograms per liter, below the 0.35 benchmark. WBRZ said a federal court deadline falls on December 28 that could determine whether the EPA defends its cancer-risk findings for the chemical.",
+  "קישור": "https://www.wbrz.com/news/no-penalties-paid-air-limits-raised-nearly-40-fold-2-years-after-dow-s-toxic-release-in-st-charles/",
+  "מקורות": [
+   {
+    "url": "https://www.wbrz.com/news/no-penalties-paid-air-limits-raised-nearly-40-fold-2-years-after-dow-s-toxic-release-in-st-charles/",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-22",
+  "source_date_basis": "WBRZ investigative report published 2026-12-22, plus L’Observateur’s 2026-12-22 account of the December 21 parish council meeting for Jewell’s remarks. The permit, penalty, notice-of-violation, sampling and Toxics Release Inventory details are WBRZ’s reading of state and federal records; no Dow statement or regulator document was read directly, so carrier marker. The parish’s December 9 order for testing at Dow’s expense is n-13846; the December 13 acrylics-unit leak is n-11798, a different incident. Historical; suppress push.",
+  "תאריך": "2026-12-22",
+  "הועלה": "2026-12-22",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "DOW"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "598f6421e47186bf61943ab9439cdb9cd200191181ccf2105686e11d003fb27e"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16473",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Comcast (CMCSA): בריאן רוברטס מוכר את אחזקתו האישית ב-Versant ללן בלווטניק",
+  "כותרת_en": "Comcast (CMCSA): Brian Roberts sells his personal Versant stake to Len Blavatnik",
+  "summary": "Comcast (CMCSA): בריאן רוברטס מוכר את אחזקתו האישית ב-Versant ללן בלווטניק",
+  "summary_en": "Comcast (CMCSA): Brian Roberts sells his personal Versant stake to Len Blavatnik",
+  "טקסט": "**Not verified against a primary source**\n\nב-22 בדצמבר 2026 דיווח Axios כי יו״ר Comcast ומנהלה המשותף, בריאן רוברטס, מוכר את אחזקתו האישית ב-Versant, החברה שהופרדה מ-Comcast בינואר, לחברת ההשקעות Access Industries של לן בלווטניק. לפי ההסכם, חברה קשורה של Access רוכשת את מניות Class B של Versant, שמקנות כוח הצבעה גדול מחלקן הכלכלי; לפי הדיווח יהיו לה 33.33% מזכויות ההצבעה, והיא לא תנהל את עסקי החברה. Versant כוללת את הרשתות MS NOW, CNBC, Golf Channel, USA Network ו-Oxygen. רוברטס מסר בהודעה שהוא מאמין ב-Versant ובדירקטוריון ובהנהלה שלה, ושעם הפיצול הצפוי של NBCUniversal זה הזמן להתמקד בשתי החברות.",
+  "טקסט_en": "**Not verified against a primary source**\n\nOn December 22, 2026, Axios reported that Comcast chair and co-CEO Brian Roberts is selling his personal stake in Versant, the company spun out of Comcast in January, to Len Blavatnik’s investment firm Access Industries. Under the agreement, an Access affiliate is buying Versant’s class B shares, which carry voting power out of proportion to their economic share; the report said it will hold 33.33% of the voting rights and will not manage the business. Versant includes MS NOW, CNBC, Golf Channel, USA Network and Oxygen. Roberts said in a statement that he has confidence in Versant, its board and its management, and that with the planned NBCUniversal spin-off it is the right moment to focus on those two companies.",
+  "קישור": "https://www.axios.com/2026/12/22/brian-roberts-sells-versant-stake-to-billionaire-media-investor-len-blavatnik",
+  "מקורות": [
+   {
+    "url": "https://www.axios.com/2026/12/22/brian-roberts-sells-versant-stake-to-billionaire-media-investor-len-blavatnik",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-22",
+  "source_date_basis": "Axios report by Sara Fischer published 2026-12-22, quoting Roberts’s statement: an Access Industries affiliate acquires Versant’s class B shares, 33.33% of voting rights, no operational role, and the Versant asset list. No company release or filing read, so carrier marker. The archive has no card on Versant or Blavatnik. Historical; suppress push.",
+  "תאריך": "2026-12-22",
+  "הועלה": "2026-12-22",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "CMCSA"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "3b45567a7a717130e0d179ca913a92bdd8a4c4332c174e95176386d70ace3670"
+   }
+  }
  }
 ]
