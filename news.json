@@ -84395,5 +84395,40 @@
     "source_hash": "572508e20d270ad8174ea5990ea7e29a1fd7418b01c04d1f07b7fa34d9c280e7"
    }
   }
+ },
+ {
+  "מזהה": "n-16502",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Micron (MU): כל יכולת ה-HBM שלה לשנת 2027 נמכרה, והמחירים והכמויות נקבעו",
+  "כותרת_en": "Micron (MU): all of its HBM capacity for calendar 2027 is sold out, with prices and volumes fixed",
+  "summary": "Micron (MU): כל יכולת ה-HBM שלה לשנת 2027 נמכרה, והמחירים והכמויות נקבעו",
+  "summary_en": "Micron (MU): all of its HBM capacity for calendar 2027 is sold out, with prices and volumes fixed",
+  "טקסט": "בשיחת הרבעון הראשון של שנת הכספים 2027, ב-17 בדצמבר 2026, אמר המנכ״ל סנג׳יי מהרוטרה כי כל יכולת ה-HBM של Micron לשנת 2027 נמכרה, וכי היקפי האספקה והמחירים כבר נקבעו. לדבריו התמחור מתאפס ב-1 בינואר 2027 והמחירים ל-2027 גבוהים משמעותית מאלה של 2026, וכל תוספת אספקה מעבר לכמויות החוזיות תומחרה גבוה עוד יותר. החברה מעריכה ששוק ה-HBM הכולל ישלש את עצמו בשנת 2027 ויתקרב ל-200 מיליארד דולר. מדובר בנתוני החברה על כמויות ומחירים, לא בתחזית הכנסות.",
+  "טקסט_en": "On Micron's first-quarter fiscal 2027 earnings call on December 17, 2026, CEO Sanjay Mehrotra said the company is sold out of HBM for calendar 2027, with supply volumes and prices already fixed. He said pricing resets on January 1, 2027 and is significantly higher than in 2026, and that any additional HBM supply beyond the contracted volumes comes at even higher prices. Micron expects the industry's HBM market to triple in calendar 2027 and approach $200 billion. These are the company's volume and pricing statements, not a revenue forecast.",
+  "קישור": "https://www.fool.com/earnings/call-transcripts/2026/12/18/micron-mu-q1-2027-earnings-call-transcript/",
+  "מקורות": [
+   {
+    "url": "https://www.fool.com/earnings/call-transcripts/2026/12/18/micron-mu-q1-2027-earnings-call-transcript/",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-18",
+  "source_date_basis": "Motley Fool transcript of the Dec. 17, 2026 call, read directly: the prepared remarks say the company is sold out of HBM for calendar 2027 with pricing and volumes finalized, and in the Q&A Mehrotra says pricing resets on Jan. 1, 2027 and is significantly higher than 2026, so no carrier marker; the card is dated with the Dec. 18 reporting day because the call was on Dec. 17 US time. Corroborated by Chosun Biz, The Register and Seoul Economic Daily on Dec. 18. Distinct from n-13858, which covers total volume commitments (about 80% of fiscal 2027, about half of fiscal 2028) and says explicitly that those are not HBM-only figures; this card is the HBM-specific statement. Historical; suppress push.",
+  "תאריך": "2026-12-18",
+  "הועלה": "2026-12-18",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "MU"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "09e0705443b5670130edbd84dcb12f3460ef36d557799ebd60616308840ee0bb"
+   }
+  }
  }
 ]
