@@ -83493,5 +83493,42 @@
     "source_hash": "6c7be62f1a1f2cfa21e03f568a9c9c246c94e8f990625d156d601ed3a44de6f2"
    }
   }
+ },
+ {
+  "מזהה": "n-16476",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Chubb (CB): Raymond James הורידה את הדירוג מ-Strong Buy ל-Outperform ואת מחיר היעד ל-400 דולר מ-425 דולר",
+  "כותרת_en": "Chubb (CB): Raymond James cut its rating to Outperform from Strong Buy and its target to $400 from $425",
+  "summary": "Chubb (CB): Raymond James הורידה את הדירוג מ-Strong Buy ל-Outperform ואת מחיר היעד ל-400 דולר מ-425 דולר",
+  "summary_en": "Chubb (CB): Raymond James cut its rating to Outperform from Strong Buy and its target to $400 from $425",
+  "טקסט": "**Not verified against a primary source**\n\nב-22 בדצמבר 2026 הורידה Raymond James את הדירוג של Chubb מ-Strong Buy ל-Outperform, והורידה את מחיר היעד ל-400 דולר מ-425 דולר, לפי Investing.com. הסיבה שנתנה החברה היא חשיפה ללחץ על מחירי הביטוח העסקי, בעיקר בשל תמהיל של לקוחות גדולים וקווי ביטוח עודף. באותו עדכון העלתה Raymond James את הדירוג של The Hartford ל-Strong Buy ואת זה של Kemper ל-Outperform, והורידה את הדירוג של Mercury General ל-Outperform ושל Brown & Brown ל-Market Perform.",
+  "טקסט_en": "**Not verified against a primary source**\n\nOn December 22, 2026, Raymond James cut Chubb's rating to Outperform from Strong Buy and its price target to $400 from $425, according to Investing.com. The firm cited Chubb's exposure to commercial pricing pressure, saying its mix of larger accounts and excess-and-surplus lines leaves it more exposed. In the same note Raymond James raised Hartford to Strong Buy and Kemper to Outperform, and cut Mercury General to Outperform and Brown & Brown to Market Perform.",
+  "קישור": "https://www.investing.com/news/analyst-ratings/raymond-james-cuts-chubb-stock-rating-lowers-price-target-to-400-93CH-5099977",
+  "מקורות": [
+   {
+    "url": "https://www.investing.com/news/analyst-ratings/raymond-james-cuts-chubb-stock-rating-lowers-price-target-to-400-93CH-5099977",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-22",
+  "source_published_time": "06:34:00",
+  "source_published_timezone": "America/New_York",
+  "source_date_basis": "Investing.com report dated Dec. 22, 2026 06:34, citing a Tuesday Raymond James note: Strong Buy to Outperform and target $425 to $400; TradingView's own headline carries the same change. The note itself was not read, and the carrier states the article was AI-assisted with an editor review, so carrier marker. The same note's Hartford, Kemper, Mercury General and Brown & Brown actions are listed, not carded here. Historical, five days old; suppress push.",
+  "תאריך": "2026-12-22 13:34",
+  "הועלה": "2026-12-22 13:34",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "CB"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "708231c3d19947975eefc63e461925eb8c4640e05953f0222c5213d8ed3fca29"
+   }
+  }
  }
 ]
