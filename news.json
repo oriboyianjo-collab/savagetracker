@@ -81373,5 +81373,40 @@
     "source_hash": "82ad9986243f9195cba61a583619f5a46ba5b7f8baad4dd28a1369b8f904da0a"
    }
   }
+ },
+ {
+  "מזהה": "n-16416",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "אסורנט (AIZ): Zacks Research העלה את הדירוג מ-Hold ל-Strong Buy, ללא מחיר יעד",
+  "כותרת_en": "Assurant (AIZ): Zacks Research raises the rating to Strong Buy from Hold, with no target",
+  "summary": "אסורנט (AIZ): Zacks Research העלה את הדירוג מ-Hold ל-Strong Buy, ללא מחיר יעד",
+  "summary_en": "Assurant (AIZ): Zacks Research raises the rating to Strong Buy from Hold, with no target",
+  "טקסט": "**Not verified against a primary source**\n\nבדוח שפורסם ב-18 בדצמבר 2026 דיווח MarketBeat שחברת המחקר Zacks Research העלה את אסורנט (AIZ) מדירוג hold לדירוג strong-buy, בהערת מחקר שניתנה למשקיעים ביום רביעי, 16 בדצמבר. הדיווח לא מצין מחיר יעד של Zacks בעבור השדרוג הזה. בכרטיס קיים עוד דיווח מ-25 בנובמבר על הורדת דירוג של Zacks מ-Strong Buy ל-Hold, כך שההעלאה מחזירה את הדירוג לרמתו הקודמת. זו פעולת דירוג של בית מחקר המתבסס על מודלים כמותיים, ללא שינוי במחיר היעד, ולא דירוג של אנליט חוקר בודד.",
+  "טקסט_en": "**Not verified against a primary source**\n\nIn a report published on December 18, 2026, MarketBeat reported that Zacks Research raised Assurant (AIZ) from a hold rating to a strong-buy rating in a research note issued to investors on Wednesday, December 16. The report gives no price target for the Zacks action. The archive already carries the earlier leg: a November 25 report that Zacks Research cut the rating from Strong Buy to Hold, so this upgrade returns the rating to where it had been. This is a rating change from a research firm that scores on quantitative models, with no target change and no individual analyst named.",
+  "קישור": "https://www.marketbeat.com/instant-alerts/analyst-assurant-nyse-aiz-raised-to-strong-buy-at-zacks-research-2026-12-18/",
+  "מקורות": [
+   {
+    "url": "https://www.marketbeat.com/instant-alerts/analyst-assurant-nyse-aiz-raised-to-strong-buy-at-zacks-research-2026-12-18/",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-18",
+  "source_date_basis": "Carrier: MarketBeat instant alert written December 18, 2026, which reports the Zacks Research upgrade from hold to strong-buy in a note issued to investors on Wednesday; no price target is given for the Zacks action. The note date is stated in the report only as \"Wednesday\", which is December 16, 2026, and the header uses the verifiable carrier publication date rather than that inference. Marker applies: the carrier relays the research note and the note itself was not read. Prior leg in archive card n-5851 (Nov 25, Zacks cut Strong Buy to Hold). Historical; suppress push.",
+  "תאריך": "2026-12-18",
+  "הועלה": "2026-12-18",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "AIZ"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "87a696b6eddf2f393b8c7fdf4a2c2a0bf8866b912cb995feb296192e628b3e4e"
+   }
+  }
  }
 ]
