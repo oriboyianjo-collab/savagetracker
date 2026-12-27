@@ -83819,8 +83819,8 @@
   "כותרת_en": "US: Vance and Bessent proposed direct talks with Iran without mediators",
   "summary": "ארה״ב: ואנס ובסנט הציעו לאיראן שיחות ישירות ללא מתווכים",
   "summary_en": "US: Vance and Bessent proposed direct talks with Iran without mediators",
-  "טקסט": "ב-27 בדצמבר 2026 דיווח Axios כי סגן הנשיא ג'יי.די. ואנס ושר האוצר סקוט בסנט שלחו לאיראן הודעה בכתב ובה הציעו שיחות ישירות בתוך ימים כדי להימנע מהסלמה. לפי Axios, שהשיג עותק של ההודעה, נכתב בה שארה״ב לא תנהל עוד משא ומתן דרך מתווכים. ההודעה קובעת שאיראן לא תקבל הקלה מיידית מראש בסנקציות או בחסימה הימית אם תסכים לשיחות. לפי הדיווח, ההודעה נוסחה אחרי שתי פגישות בבית הלבן ב-3 בדצמבר, הראשונה עם בכירים מאיחוד האמירויות ומקטאר על תיאום ערוצי תקשורת עם איראן. Axios לא ציין מתי ההודעה נמסרה. לפי הדיווח, טראמפ מתכוון להחליט על הצעדים הבאים בתחילת 2027, ואמר בשבוע שעבר שאינו ממהר לפעולה צבאית.",
-  "טקסט_en": "On December 27, 2026, Axios reported that Vice President JD Vance and Treasury Secretary Scott Bessent sent Iran a written message proposing direct talks within days to avoid escalation. Axios said it obtained a copy of the message, which states that the United States will no longer negotiate through mediators. The message says Iran would get no immediate relief on sanctions or on the naval blockade if it agrees to talks. According to the report, it was drafted after two White House meetings on December 3, the first with senior Emirati and Qatari officials on coordinating channels to Iran. Axios did not say when the message was delivered. It reported that Trump intends to decide on next steps in the new year and said last week that he is not in a rush to take military action.",
+  "טקסט": "ב-27 בדצמבר 2026 דיווח Axios כי סגן הנשיא ג'יי.די. ואנס ושר האוצר סקוט בסנט שלחו לאיראן הודעה בכתב ובה הציעו שיחות ישירות בתוך ימים כדי להימנע מהסלמה. לפי Axios, שהשיג עותק של ההודעה, נכתב בה שארה״ב לא תנהל עוד משא ומתן דרך מתווכים. ההודעה קובעת שאיראן לא תקבל הקלה מיידית מראש בסנקציות או בחסימה אם תסכים לשיחות. לפי הדיווח, ההודעה נוסחה אחרי שתי פגישות בבית הלבן ב-3 בדצמבר, הראשונה עם בכירים מאיחוד האמירויות ומקטאר על תיאום ערוצי תקשורת עם איראן. לפי Axios, ההודעה נשלחה מוקדם יותר בדצמבר. לפי הדיווח, טראמפ מתכוון להחליט על הצעדים הבאים בתחילת 2027, ואמר בשבוע שעבר שאינו ממהר לפעולה צבאית.",
+  "טקסט_en": "On December 27, 2026, Axios reported that Vice President JD Vance and Treasury Secretary Scott Bessent sent Iran a written message proposing direct talks within days to avoid escalation. Axios said it obtained a copy of the message, which states that the United States will no longer negotiate through mediators. The message says Iran would get no immediate relief on sanctions or on the blockade if it agrees to talks. According to the report, it was drafted after two White House meetings on December 3, the first with senior Emirati and Qatari officials on coordinating channels to Iran. According to Axios, the message was sent earlier in December. It reported that Trump intends to decide on next steps in the new year and said last week that he is not in a rush to take military action.",
   "קישור": "https://www.axios.com/2026/12/27/vance-bessent-iran-direct-talks",
   "מקורות": [
    {
@@ -83834,11 +83834,11 @@
   "תאריך": "2026-12-27",
   "הועלה": "2026-12-27",
   "history_insert": false,
-  "suppress_push": false,
+  "suppress_push": true,
   "_translation": {
    "en": {
     "schema_version": 1,
-    "source_hash": "a677298e8e4027d925f95c3c9e5fc8f469a6f98505a4116659d8b1aaef0d0a49"
+    "source_hash": "ba89578c7d32ca8da39c92654ffd6d7c38fba0f0ee3da70a3c6c06ef802f07b7"
    }
   }
  },
