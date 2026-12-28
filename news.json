@@ -75185,5 +75185,79 @@
     "source_hash": "f796bfe4a671999e26b3639310d6b46ac17ea676b629825ec778835650cc97f1"
    }
   }
+ },
+ {
+  "מזהה": "n-16596",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Needham העלתה את מחיר היעד של Walt Disney (DIS) מ-135 ל-160 דולר",
+  "כותרת_en": "Needham raises Walt Disney (DIS) price target to $160 from $135",
+  "summary": "Needham העלתה את מחיר היעד של Walt Disney (DIS) מ-135 ל-160 דולר",
+  "summary_en": "Needham raises Walt Disney (DIS) price target to $160 from $135",
+  "טקסט": "**Not verified against a primary source**\n\nב-23 בדצמבר 2026 בשעה 10:43:16 UTC דיווחה Benzinga, בפרסום המלא ב-Webull, כי האנליסטית לורה מרטין מ-Needham העלתה את מחיר היעד למניית Walt Disney מ-135 ל-160 דולר והותירה את המלצת הקנייה ללא שינוי. זהו עדכון של בית ההשקעות, לא תחזית של Disney.",
+  "טקסט_en": "**Not verified against a primary source**\n\nOn December 23, 2026 at 10:43:16 UTC, Benzinga reported via Webull that Needham analyst Laura Martin raised her Walt Disney price target to $160 from $135 and kept her Buy rating. This is a broker update, not Disney guidance.",
+  "קישור": "https://www.webull.com/news/16142533988074496",
+  "מקורות": [
+   {
+    "url": "https://www.webull.com/news/16142533988074496",
+    "label": "Benzinga via Webull, 23 בדצמבר",
+    "label_en": "Benzinga via Webull, December 23"
+   }
+  ],
+  "source_published_date": "2026-12-23",
+  "source_published_time": "10:43",
+  "source_published_timezone": "UTC",
+  "source_date_basis": "Complete Benzinga wire reproduced by Webull, native newsTime 1798022596000 (Dec23 10:43:16 UTC). Benzinga current DIS/action table and its wire as carried in MetaTrader (10:43 UTC) corroborate; Nov18 $125→$135 is a distinct prior. No underlying broker note.",
+  "תאריך": "2026-12-23 12:43",
+  "הועלה": "2026-12-23 12:43",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "DIS"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "b4ac0d2a28ff005c97a86eeaf56e8797a5708d89373ba0388116bb98bc305d41"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16597",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "BMO Capital העלתה את מחיר היעד של Honeywell Aerospace (HONA) ל-188 דולר",
+  "כותרת_en": "BMO Capital raises Honeywell Aerospace (HONA) price target to $188",
+  "summary": "BMO Capital העלתה את מחיר היעד של Honeywell Aerospace (HONA) ל-188 דולר",
+  "summary_en": "BMO Capital raises Honeywell Aerospace (HONA) price target to $188",
+  "טקסט": "**Not verified against a primary source**\n\nב-23 בדצמבר 2026 בשעה 12:40 UTC דיווח The Fly כי BMO Capital העלתה את מחיר היעד למניית Honeywell Aerospace מ-181 ל-188 דולר והותירה את דירוג Market Perform ללא שינוי. העלאת היעד נכללה בסקירה לקראת פרסום תוצאות הרבעון הרביעי בענף התעשייה.",
+  "טקסט_en": "**Not verified against a primary source**\n\nOn December 23, 2026 at 12:40 UTC, The Fly reported that BMO Capital raised its price target for Honeywell Aerospace from $181 to $188 and kept its Market Perform rating. The target change was part of a fourth-quarter earnings preview for industrial companies.",
+  "קישור": "https://www.tipranks.com/news/the-fly/honeywell-aerospace-price-target-raised-to-188-from-181-at-bmo-capital-thefly-news",
+  "מקורות": [
+   {
+    "url": "https://www.tipranks.com/news/the-fly/honeywell-aerospace-price-target-raised-to-188-from-181-at-bmo-capital-thefly-news",
+    "label": "TheFly via TipRanks, 23 בדצמבר",
+    "label_en": "TheFly via TipRanks, December 23"
+   }
+  ],
+  "source_published_date": "2026-12-23",
+  "source_published_time": "12:40",
+  "source_published_timezone": "UTC",
+  "source_date_basis": "Complete The Fly dispatch on TipRanks; native NewsArticle datePublished and visible time element both Dec23 12:40:14 UTC. No public underlying BMO note; no exact note time or named analyst asserted. S&P 500 constituent HONA distinct from HON. Separate from October downgrade n-4220, December 3 reiteration at $181 and other broker targets.",
+  "תאריך": "2026-12-23 14:40",
+  "הועלה": "2026-12-23 14:40",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "HONA"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "16040e56c912943de882ef05ee4889eb98e0427cd95e78ececebbbd9a15a596c"
+   }
+  }
  }
 ]
