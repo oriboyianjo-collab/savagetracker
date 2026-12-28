@@ -74858,5 +74858,40 @@
     "source_hash": "a370fdb3ecbdcdaa61402e5470a691ae550cb3e4c9efbde0083a896083406815"
    }
   }
+ },
+ {
+  "מזהה": "n-16587",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Strategy ‏(MSTR): לא רכשה ביטקוין בשבוע האחרון וקנת בחזרה מניות STRC ב-242.6 מיליון דולר",
+  "כותרת_en": "Strategy (MSTR): no bitcoin bought last week, $242.6 million of STRC preferred repurchased",
+  "summary": "Strategy ‏(MSTR): לא רכשה ביטקוין בשבוע האחרון וקנת בחזרה מניות STRC ב-242.6 מיליון דולר",
+  "summary_en": "Strategy (MSTR): no bitcoin bought last week, $242.6 million of STRC preferred repurchased",
+  "טקסט": "בדוח 8-K שפורסם ב-28 בדצמבר דיווחה Strategy שלא ביצעה רכישות או מכירות של ביטקוין בין 21 ל-27 בדצמבר. האחזקות עמדו על 855,000 מטבעות, במחיר רכישה ממוצע של 75,340 דולר ובסכום כולל של 64.42 מיליארד דולר.\n\nבאותה תקופה מכרה החברה 4,870,765 מניות MSTR בתמורה נטו של 300 מיליון דולר. מתוך הסכום, 242.6 מיליון דולר שימשו לרכישה חוזרת של 2,477,886 מניות STRC ו-57.4 מיליון דולר הוחזקו במזומן. לא נמכרו מניות מארבע סדרות מניות הבכורה במסגרת ההנפקה לפי שווי שוק.",
+  "טקסט_en": "In an 8-K filed December 28, Strategy reported no bitcoin purchases or sales between December 21 and December 27. Holdings stood at 855,000 coins, at an average purchase price of $75,340 and an aggregate cost of $64.42 billion.\n\nOver the same period the company sold 4,870,765 MSTR shares for net proceeds of $300 million. Of that, $242.6 million funded the repurchase of 2,477,886 STRC shares and $57.4 million was allocated to cash. No shares of the four preferred series were sold under the at-the-market programme.",
+  "קישור": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526509243/mstr-20261228.htm",
+  "מקורות": [
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526509243/mstr-20261228.htm",
+    "label": "Strategy, דוח 8-K, 28 בדצמבר",
+    "label_en": "Strategy Form 8-K, December 28"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "Company 8-K filed Dec 28, 2026, read directly, so no marker. Fresh item: publish time, push on.",
+  "תאריך": "2026-12-28",
+  "הועלה": "2026-12-28",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "MSTR"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "bd479303cca34a52c3121a67d8476350ec05e6969a84f0bcca61ff84657d6bcd"
+   }
+  }
  }
 ]
