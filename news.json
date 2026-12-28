@@ -84497,5 +84497,78 @@
     "source_hash": "2b53a2646a1a5fbdc6cf3ef3da07af63aa80a6ab6b8b8da91b6ca29064f7913a"
    }
   }
+ },
+ {
+  "מזהה": "n-16505",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "יפן, נובמבר (נתון ראשוני): הייצור התעשייתי עלה ב-0.2% מחודש לחודש, מתחת לתחזית סקר רויטרס (+1.2%)",
+  "כותרת_en": "Japan, November (preliminary): industrial production +0.2% m/m, below the Reuters poll forecast of +1.2%",
+  "summary": "יפן, נובמבר (נתון ראשוני): הייצור התעשייתי עלה ב-0.2% מחודש לחודש, מתחת לתחזית סקר רויטרס (+1.2%)",
+  "summary_en": "Japan, November (preliminary): industrial production +0.2% m/m, below the Reuters poll forecast of +1.2%",
+  "טקסט": "ב-28 בדצמבר 2026 בשעה 08:50 לפי שעון יפן פרסם משרד הכלכלה, המסחר והתעשייה של יפן (METI) דוח ראשוני לנובמבר 2026. מדד הייצור התעשייתי (מנוכה עונתיות, 2020=100) עמד על 102.6, עלייה של 0.2% לעומת אוקטובר, העלייה הראשונה מזה חודשיים. לפי רויטרס, באוקטובר נרשמה ירידה של 1.4%, לאחר שהדוח הסופי לאוקטובר עדכן כלפי מעלה את הירידה הראשונית של 1.6%. בסקר של רויטרס צפו כלכלנים לעלייה של 1.2% בנובמבר. במונחי המדד המקורי היה הייצור גבוה ב-4.8% לעומת נובמבר 2025. המשלוחים ירדו ב-1.3% (מדד 100.1), המלאים עלו ב-2.4% (101.0) ויחס המלאים עלה ב-5.3% (110.8). לפי METI, העלייה בייצור נבעה בעיקר ממכונות לייצור, מציוד תחבורה (ללא כלי רכב) ומברזל, פלדה ומתכות לא ברזליות, ואילו הירידה נבעה בעיקר ממכונות חשמליות וציוד אלקטרוניקה ומידע ותקשורת, מייצור אחר ומרכיבים אלקטרוניים והתקנים. METI מתאר את הייצור התעשייתי כמתנדנד ללא מגמה ברורה. בסקר תחזיות הייצור של המשרד צופים היצרנים עלייה של 2.4% בדצמבר, לאחר שבסקר הקודם צפו ירידה של 1.1%, וזינוק של 13.6% בינואר. נתון ראשוני, עשוי להתעדכן בדוח הסופי.",
+  "טקסט_en": "At 8:50 a.m. Japan time on December 28, 2026, Japan’s Ministry of Economy, Trade and Industry (METI) published its preliminary report for November 2026. The seasonally adjusted industrial production index (2020=100) stood at 102.6, up 0.2% from October, the first rise in two months. According to Reuters, October output fell 1.4%, after the final October report revised the initial 1.6% decline. Economists polled by Reuters had forecast a 1.2% rise in November. On the original index, output was 4.8% higher than in November 2025. Shipments fell 1.3% (index 100.1), inventories rose 2.4% (101.0) and the inventory ratio rose 5.3% (110.8). METI said the increase in production came mainly from production machinery, transport equipment excluding motor vehicles, and iron, steel and non-ferrous metals, while the decline came mainly from electrical machinery and information and communication electronics equipment, other manufacturing, and electronic parts and devices. METI describes industrial production as fluctuating indecisively. In the ministry’s production forecast survey, manufacturers expect output to rise 2.4% in December, after forecasting a 1.1% fall in the previous survey, and to jump 13.6% in January. A preliminary figure, subject to revision in the final report.",
+  "קישור": "https://www.meti.go.jp/english/statistics/tyo/iip/index.html",
+  "מקורות": [
+   {
+    "url": "https://www.meti.go.jp/english/statistics/tyo/iip/index.html",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_published_time": "08:50:00",
+  "source_published_timezone": "Asia/Tokyo",
+  "source_date_basis": "METI preliminary November 2026 IIP release read directly on meti.go.jp, released 8:50 Dec 28 JST, with the same page carrying the December forecast survey and the industry contributions. October preliminary was -1.6% (our card n-7360); the -1.4% revised figure is as reported by Reuters, since METI's final October report of Dec 14 was not read. Reuters poll +1.2% per Reuters (CNA), not a METI figure. No card covers the November print.",
+  "תאריך": "2026-12-28 01:50",
+  "הועלה": "2026-12-28 01:50",
+  "history_insert": false,
+  "suppress_push": false,
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "22826cdd6c8f253cb8dde5f839d595fb93b5ba0015bdcd5080275d2f13e74f97"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16506",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "יפן, נובמבר: מכירות קמעונאיות עלו ב-2.2% לעומת שנה קודם, מתחת לתחזית סקר רויטרס (+2.4%)",
+  "כותרת_en": "Japan, November: retail sales +2.2% y/y, below the Reuters poll forecast of +2.4%",
+  "summary": "יפן, נובמבר: מכירות קמעונאיות עלו ב-2.2% לעומת שנה קודם, מתחת לתחזית סקר רויטרס (+2.4%)",
+  "summary_en": "Japan, November: retail sales +2.2% y/y, below the Reuters poll forecast of +2.4%",
+  "טקסט": "**Not verified against a primary source**\n\nרויטרס (טוקיו, 28 בדצמבר 2026, 08:55 לפי שעון יפן; כפי שפורסם ב-Newsweek Japan) על הסקר הראשוני של METI למסחר, שפורסם באותו בוקר בשעה 08:50. לפי רויטרס, מכירות קמעונאיות (כלל החנויות) בנובמבר עלו ב-2.2% לעומת נובמבר 2025, בעוד החציון בתחזיות הכלכלנים בסקר רויטרס עמד על עלייה של 2.4%. לפי ענפים, מכירות כלי רכב עלו ב-7.9%, דלק ב-6.3% ומכירות ללא חנויות ב-4.3%, ואילו מכירות מכונות וציוד, ובהן מכשירי חשמל, ירדו ב-9.9%. באוקטובר עלו המכירות הקמעונאיות ב-3.6% לעומת שנה קודם לכן. נתון ראשוני, עשוי להתעדכן; הכתבה מסומנת \"תעודכן\".",
+  "טקסט_en": "**Not verified against a primary source**\n\nReuters (Tokyo, December 28, 2026, 8:55 a.m. Japan time; as published by Newsweek Japan) on METI’s preliminary Current Survey of Commerce, released that morning at 8:50. According to Reuters, retail sales (all stores) in November rose 2.2% from November 2025, while the median of economists’ forecasts in a Reuters poll was a 2.4% increase. By sector, motor vehicle sales rose 7.9%, fuel 6.3% and non-store retail 4.3%, while machinery and equipment retail, including electrical appliances, fell 9.9%. In October, retail sales rose 3.6% from a year earlier. A preliminary figure, subject to revision; the article is marked \"to be updated.\"",
+  "קישור": "https://www.newsweekjapan.jp/articles/-/344562",
+  "מקורות": [
+   {
+    "url": "https://www.newsweekjapan.jp/articles/-/344562",
+    "label": "רויטרס (Newsweek Japan), 28 בדצמבר, 08:55",
+    "label_en": "Reuters (Newsweek Japan), December 28, 08:55"
+   },
+   {
+    "url": "https://www.meti.go.jp/english/statistics/tyo/syoudou/index.html",
+    "label": "METI, דף הסקר, 28 בדצמבר",
+    "label_en": "METI survey page, December 28"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_published_time": "08:50:00",
+  "source_published_timezone": "Asia/Tokyo",
+  "source_date_basis": "Reuters report of METI's preliminary Current Survey of Commerce for November 2026, published Dec 28 at 8:55 JST; METI's own report (PDF) was not read, and the article is marked \"to be updated\", hence the carrier marker. Sector breakdown and the Reuters poll median both come from the same Reuters report. October +3.6% matches our card n-7361. No card covers the November print.",
+  "תאריך": "2026-12-28 01:50",
+  "הועלה": "2026-12-28 01:50",
+  "history_insert": false,
+  "suppress_push": false,
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "05ccf97cdbcd9f8e423e0a3a3ac004390f7f0653e85507829975894f5263d906"
+   }
+  }
  }
 ]
