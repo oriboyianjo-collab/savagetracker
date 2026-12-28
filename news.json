@@ -73431,5 +73431,40 @@
     "source_hash": "e63b8e3541c236893d656b7ebd83a86a2f39b196bac0633fec74164dff5b016d"
    }
   }
+ },
+ {
+  "מזהה": "n-16551",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "PDD Holdings ‏(PDD): נושא משרה ג׳או ג׳יאז׳ן הגיש טופס 144 למכירה מוצעת של 60 אלף ADS בשווי כ-5.4 מיליון דולר",
+  "כותרת_en": "PDD Holdings (PDD): officer Zhao Jiazhen files Form 144 for a proposed sale of 60,000 ADS worth about $5.4 million",
+  "summary": "PDD Holdings ‏(PDD): נושא משרה ג׳או ג׳יאז׳ן הגיש טופס 144 למכירה מוצעת של 60 אלף ADS בשווי כ-5.4 מיליון דולר",
+  "summary_en": "PDD Holdings (PDD): officer Zhao Jiazhen files Form 144 for a proposed sale of 60,000 ADS worth about $5.4 million",
+  "טקסט": "נושא המשרה ג׳או ג׳יאז׳ן (Zhao Jiazhen) הגיש ב-28 בדצמבר 2026 טופס 144 לרשות לניירות ערך האמריקאית, שבו דיווח על כוונה למכור 60,000 יחידות ADS של PDD Holdings. כל יחידה מייצגת ארבע מניות Class A רגילות.\n\nלפי הטופס, שווי השוק המצטבר של המכירה המוצעת הוא 5,407,800 דולר, הברוקר הוא Citigroup Global Markets, ותאריך המכירה המוצע הוא 28 בדצמבר 2026 בבורסת נאסד״ק. בטופס מצוין שהמניות נרכשו במסגרת תוכנית התגמול במניות של החברה.\n\nטופס 144 הוא הודעה על כוונת מכר, ולא אישור שהמכירה בוצעה.",
+  "טקסט_en": "Officer Zhao Jiazhen filed a Form 144 with the US Securities and Exchange Commission on December 28, 2026, reporting an intent to sell 60,000 ADS of PDD Holdings. Each ADS represents four Class A ordinary shares.\n\nAccording to the filing, the proposed sale has an aggregate market value of $5,407,800, the broker is Citigroup Global Markets, and the proposed sale date is December 28, 2026 on Nasdaq. The filing states the shares were acquired under the company's share incentive plan.\n\nA Form 144 is a notice of intent to sell, not confirmation that a sale took place.",
+  "קישור": "https://www.sec.gov/Archives/edgar/data/1737806/000197337926000405/primary_doc.xml",
+  "מקורות": [
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/1737806/000197337926000405/primary_doc.xml",
+    "label": "טופס 144 של Zhao Jiazhen, 28 בדצמבר",
+    "label_en": "Zhao Jiazhen Form 144, December 28"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "Form 144 accession 0001973379-26-000405, filed Dec 28, 2026, read directly from EDGAR (primary_doc.xml); proposed sale date and signature both Dec 28, 2026. Aggregate market value taken as filed. Total shares outstanding not stated because the form gives one figure across the ADS and ordinary-share fields and the two cannot be told apart safely. Kalkine not used.",
+  "תאריך": "2026-12-28 14:23",
+  "הועלה": "2026-12-28 14:23",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "PDD"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "16428b0d6e6ca2787a78680936ab6202049fe3b77c2ccf3f4a89208614f6fc2f"
+   }
+  }
  }
 ]
