@@ -75523,5 +75523,51 @@
     "source_hash": "e10769c141b96cfffa4045bad7f5b962a1faa40ec94ba4870581a5b5179ea2c1"
    }
   }
+ },
+ {
+  "מזהה": "n-16604",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "CSG: שיבוש בשירותי החיוב אחרי תקיפת סייבר; לקוחות קומקאסט וספקטרום דיווחו על בעיות בתשלום ובחשבון",
+  "כותרת_en": "CSG: billing services disrupted by an AI-assisted cyberattack; Comcast and Spectrum customers report payment and account problems",
+  "summary": "CSG: שיבוש בשירותי החיוב אחרי תקיפת סייבר; לקוחות קומקאסט וספקטרום דיווחו על בעיות בתשלום ובחשבון",
+  "summary_en": "CSG: billing services disrupted by an AI-assisted cyberattack; Comcast and Spectrum customers report payment and account problems",
+  "טקסט": "**Not verified against a primary source**\n\nחברת CSG Systems, המספקת שירותי חיוב ותשלומים למפעילות כבלים ותקשורת, הודיעה ב-18 בדצמבר שהייתה יעד ל\"תקיפת סייבר מתוחכמת בסיוע בינה מלאכותית\", ושהיא הורידה מערכות מהאוויר כצעד מנע. פלטפורמת התשלומים שלה, CSG Forte, דיווחה על בעיות כבר בערב 16 בדצמבר, ולמחרת תיארה את האירוע כתקרית אבטחה. ב-19 בדצמבר מסרה CSG שהיא פועלת עם ה-FBI ורשויות פדרליות נוספות.\n\nלדברי החברה, השירותים החלו לחזור בהדרגה ב-20 בדצמבר, וקצב החזרה משתנה לפי לקוח ופלטפורמה. בעדכון שמסרה ב-27 בדצמבר בשעה 18:45 שעון החוף המזרחי כתבה שהיא מצפה להחזיר לקוחות נוספים בשבוע הקרוב, וציינה שהתקרית לא פגעה בכל לקוחותיה. נכון לאותו עדכון לא פורסם לוח זמנים מלא לחזרה מלאה, והחברה לא הודיעה אם פרטי לקוחות נפגעו.\n\nהשיבוש ניכר אצל מפעילות גדולות. בעמוד השירות של Xfinity, מרשת קומקאסט, נמסר ש\"ספק צד שלישי חווה שיבוש\" בלי לנקוב בשם CSG. לפי דיווחים, לקוחות של קומקאסט, ספקטרום ו-DISH נתקלו בקשיים בתשלום חשבונות, בהפעלת שירות ובשינוי חבילות. גם גופים ציבוריים כמו DC Water ומשרד הגזבר של מחוז טולסה באוקלהומה דיווחו על שיבושים בתשלומים ובחיוב.",
+  "טקסט_en": "**Not verified against a primary source**\n\nCSG Systems, which provides billing and payment services to cable and telecom operators, said on December 18 that it had been the target of a \"sophisticated, AI-assisted cyberattack\" and had taken its systems offline as a precaution. Its payments platform, CSG Forte, reported problems late on December 16 and described the event as a security incident the next day. On December 19 CSG said it was working with the FBI and other federal authorities.\n\nThe company said services began returning in stages on December 20 and that the pace varies by customer and platform. In an update on December 27 at 6:45 p.m. Eastern it said it expected to bring more customers back online in the coming week and noted that the incident did not affect all CSG customers. As of that update no full restoration timetable had been published, and the company had not said whether customer data was compromised.\n\nThe disruption showed at large operators. Xfinity, Comcast's service, posted a notice that a \"third-party vendor is experiencing a disruption\" without naming CSG. According to reports, customers of Comcast, Spectrum and DISH ran into trouble paying bills, starting service and changing packages. Public bodies including DC Water and the Tulsa County treasurer's office in Oklahoma also reported billing and payment problems.",
+  "קישור": "https://www.csgi.com/csg-service-update",
+  "מקורות": [
+   {
+    "url": "https://www.csgi.com/csg-service-update",
+    "label": "CSG, עדכוני השירות, 27 בדצמבר",
+    "label_en": "CSG service updates, December 27"
+   },
+   {
+    "url": "https://cordcuttersnews.com/a-massive-hack-impacts-services-at-comcast-spectrum-dish-directv-more-after-a-3rd-party-payment-vendor-is-targeted/",
+    "label": "Cord Cutters News, 18 בדצמבר",
+    "label_en": "Cord Cutters News, December 18"
+   },
+   {
+    "url": "https://myvalleynews.com/blog/2026/12/18/security-incident-at-major-payment-vendor-disrupts-isp-billing-equipment-activations-and-online-portals/",
+    "label": "Valley News, 18 בדצמבר",
+    "label_en": "Valley News, December 18"
+   }
+  ],
+  "source_published_date": "2026-12-17",
+  "source_date_basis": "CSG Forte disruption first reported late Dec 16 and described as a security incident on Dec 17, 2026; CSG own latest update of Dec 27 read on its service page, earlier statements relayed by Valley News and Cord Cutters News, marker included. Late item: source date, no push.",
+  "תאריך": "2026-12-17",
+  "הועלה": "2026-12-17",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "CMCSA",
+   "CHTR"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "0d67c19c7bfa28ebf7d61455da1fd5949c4b40a46b7d5eb7ed396e5558673474"
+   }
+  }
  }
 ]
