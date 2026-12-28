@@ -2128,6 +2128,8 @@ body.overlay-logo-safe .ct-work.ct-rotated{width:var(--ov-height)!important;heig
 .pos-table .pt-dayPct .pc-d [data-f="hp"]{width:max-content;min-width:var(--pt-pill);max-width:none;direction:ltr;text-align:center;white-space:nowrap;line-height:1.2;margin:0;padding-inline:1px;overflow:visible;font-size:.748rem;font-weight:700;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
 @media(max-width:370px){.pos-table .pt-dayPct [data-f="he"]:is(.is-pre,.is-after,.is-night){letter-spacing:-.2px}}
 @media(max-width:340px){.pos-table .pt-dayPct .pc-d{--pt-pill:88px}.pos-table .pt-dayPct .pc-d [data-f="hp"]{font-size:.605rem}}
+.pos-table .pt-dayPct .pc-d .ybp{display:block;width:max-content;min-width:var(--pt-pill);max-width:100%;margin:0;padding-inline:1px;text-align:center;line-height:1.1;font-size:.6rem;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}   /* v503: yield bp change centred under the % pill */
+.pos-table .pt-dayPct .pc-d .ybp:empty{display:none}
 </style><style id="approved-near-invisible-logo-gap">
 body.watch-near-full section.tab{padding-top:.5px!important}
 body.watch-near-full header.top,body.overlay-logo-safe header.top{padding-bottom:0!important}
@@ -5601,9 +5603,11 @@ function cardFields(p){
  const base=dispCur(),original=p,marketPrice=positionMarketPrice(p);p=displayEconomicPosition(p);
  const shown=fmtHoldingPrice(marketPrice?.price,marketPrice?.cur);
  const nativeEx=posExtChange(original),ex=nativeEx?{...nativeEx,amt:displayPositionChange(nativeEx.amt,base===displayBase(base)?original.cur:marketPrice?.cur||original.cur,base)}:null,cur=p.cur,a=ageInfo(p.sym,p),hlq=p.manual?null:haltOf(state.quotes[p.sym]);
+ const ybp = isUsTreasuryYield(original.sym) && original.price!=null && original.prev>0 ? chgInst({y:1}, original.price, original.prev) : null;   // v503: yield rows keep the signed bp change line
   // collapsed row: share price + daily % (plus change-from-cost % while sorting by it); value, amounts and change-from-cost live in the details
   return {
     hd:[p.dayPct!=null ? fmtPct(p.dayPct) : '—', 'num '+cls(p.dayPct)],
+    hb:[ybp ? ybp.sub : '', 'ybp '+cls(original.dayPct)],
     hu:[p.unrealPct!=null ? fmtPct(p.unrealPct) : '—', 'num '+cls(p.unrealPct)],
     mv:[fmtMoney(p.mv,cur), 'v num'+(p.pre?' is-'+p.pre:'')],
     mvr:[fmtMoney(p.mv,cur,0), 'v num'],   // v63: row line under the name – position value, masked by the eye
@@ -5943,7 +5947,7 @@ function patchPosTableRows(S,table,redraw=false){
         if(td)current.delete(k);
         else {td=document.createElement('td');td.dataset.ptCol=k;
           if(k==='spark')td.innerHTML=`<div class="pcol pc-s" data-spark="${esc(p.sym)}">${sparkCell(p)}</div>`;
-          else if(k==='dayPct')td.innerHTML=`<div class="pcol pc-d${showU?' two':''}">${f('hd')}${showU?f('hu'):''}${f('he','span')}${f('hp','span')}</div>`;
+          else if(k==='dayPct')td.innerHTML=`<div class="pcol pc-d${showU?' two':''}">${f('hd')}${showU?f('hu'):''}${f('hb','small')}${f('he','span')}${f('hp','span')}</div>`;
           else if(POS_TABLE_COLS[k][2]!=='text')td.innerHTML='<bdi dir="ltr"></bdi>';
         }
         if(td!==tr.cells[j+1])tr.insertBefore(td,tr.cells[j+1]||null);
@@ -5960,7 +5964,7 @@ function patchPosTableRows(S,table,redraw=false){
         if(showU&&!u)d.firstElementChild.insertAdjacentHTML('afterend',f('hu'));
         else if(!showU&&u)u.remove();
         d.classList.toggle('two',showU);
-        for(const el of d.children){const k=el.dataset.f, text=dayField(k), style=F[k][1];if(el.textContent!==text)el.textContent=text;if(el.className!==style)el.className=style;}
+        for(const el of d.children){const k=el.dataset.f, text=dayField(k), style=F[k][1];if(k==='hb'){if(el.innerHTML!==text)el.innerHTML=text;}else if(el.textContent!==text)el.textContent=text;if(el.className!==style)el.className=style;}   // v503: the bp line holds a <bdi> number, so it is patched as HTML
       }else if(k==='spark'){
         if(redraw){const el=td.firstElementChild,h=sparkCell(p);if(el.dataset.h!==h){morph(el,h);el.dataset.h=h;}}
       }else {
@@ -8742,7 +8746,8 @@ function wlTableRow(it,keys){
     return [k,{v,text:ptText(text)??''}];
   }));
   const ext=it.type==='crypto'||disp!=null||isVixSym(it.q)?null:q?.hlt?{halt:q.hlt}:extO;
-  return {it,cells,price,priceText:cells.price?.text??(price==null?'':ptText(fmtInst(it,price))??''),day:ptNum(disp??pct),ext};
+  const ych=it.y && q && q.prev ? chgInst(it, q.price, q.prev) : null;   // v503: yields keep their signed bp change in the table's Day cell
+  return {it,cells,price,priceText:cells.price?.text??(price==null?'':ptText(fmtInst(it,price))??''),day:ptNum(disp??pct),ext,bp:ych?ych.sub:''};
 }
 let wlTableIssuerLoading=false,wlTableFundLoading=false,wlTableAvgLoading=0;
 function wlTableLoad(its){
@@ -8783,11 +8788,11 @@ function wlTablePaint(L){
     return cmp*(sort.dir==='asc'?1:-1)||collator.compare(a.it.sym,b.it.sym);
   });
   const old=new Map([...body.rows].map(r=>[r.dataset.wlTableRow,r]));
-  rows.forEach(({it,cells,price,priceText,day,ext},i)=>{
+  rows.forEach(({it,cells,price,priceText,day,ext,bp},i)=>{
     let row=old.get(it.sym);old.delete(it.sym);
     if(!row){row=document.createElement('tr');row.dataset.wlTableRow=it.sym;}
     const html=`<th scope="row" class="pt-symbol"><button type="button" class="pt-open" data-wl-details="${esc(it.sym)}">${it.fx?`<span class="fxfl" aria-hidden="true">${it.fl}</span>`:logoHtml(it.sym)}<span><strong><bdi dir="ltr">${esc(it.sym)}</bdi></strong>${it.n?`<small title="${esc(it.n)}">${esc(it.n)}</small>`:''}</span></button></th>`+cols.map(k=>{
-      const content=k==='spark'?`<div class="pcol pc-s" data-wl-spark="${esc(it.sym)}">${watchSparkHtml(it)}</div>`:k==='dayPct'?`<div class="pcol pc-d"><b class="num ${day==null?'':cls(day)}" data-f="hd">${day==null?'':fmtPct(day)}</b>${ext?extLineHtml(ext).replace('<span class=', '<span data-f="he" class='):''}<span class="num" data-f="hp" data-wl-price="${price??''}">${esc(priceText)}</span></div>`:`<bdi dir="ltr">${esc(cells[k].text)}</bdi>`;
+      const content=k==='spark'?`<div class="pcol pc-s" data-wl-spark="${esc(it.sym)}">${watchSparkHtml(it)}</div>`:k==='dayPct'?`<div class="pcol pc-d"><b class="num ${day==null?'':cls(day)}" data-f="hd">${day==null?'':fmtPct(day)}</b>${bp?`<small class="ybp ${cls(day)}" data-f="hb">${bp}</small>`:''}${ext?extLineHtml(ext).replace('<span class=', '<span data-f="he" class='):''}<span class="num" data-f="hp" data-wl-price="${price??''}">${esc(priceText)}</span></div>`:`<bdi dir="ltr">${esc(cells[k].text)}</bdi>`;
       return `<td class="${ptClass(k)}"${k==='price'&&!cols.includes('dayPct')?` data-wl-price="${price??''}"`:''}>${content}</td>`;
     }).join('');
     if(row.wlHtml!==html){morph(row,html);row.wlHtml=html;}
@@ -13546,7 +13551,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 502;
+const APP_VER = 503;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{

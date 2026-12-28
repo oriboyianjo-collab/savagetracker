@@ -8,7 +8,7 @@ const q=new Map(),saved=new Map(),av30={},av3m={};
 const ctx=vm.createContext({I18n:{language:'en'},localStorage:{getItem:()=>null,setItem:(k,v)=>saved.set(k,v)},iq:it=>q.get(it.sym),av30,av3m,
   fundFor:()=>null,isVixSym:()=>false,isFundDet:it=>it.type==='etf',DET_DASH:'--',
   wlDayView:(it,d)=>({pct:d?.prev?(d.price/d.prev-1)*100:null,extO:d?.ext}),
-  fmtInst:(it,n)=>it.cur+n,fmtPrice:(n,cur)=>cur+n,dispCur:()=> 'USD',convertCur:(n,from,to)=>from===to?n:n/4,
+  fmtInst:(it,n)=>it.cur+n,fmtPrice:(n,cur)=>cur+n,dispCur:()=> 'USD',displayBase:c=>c,convertCur:(n,from,to)=>from===to?n:n/4,
   detFmtBig:n=>n>=1e6?n/1e6+'M':String(n),detFmtN:(n,d)=>n.toFixed(d),
   detCapValue:(it,q,cur)=>({value:q?.mcap,text:q?.mcap?String(q.mcap):'--',cur}),
   detFmtDate:v=>typeof v==='string'?v:'--',detNextEarnings:(it,q)=>q?.x?.ne,esc:x=>String(x),
