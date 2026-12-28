@@ -73691,5 +73691,48 @@
     "source_hash": "6b259642d8b9f67fed174b40b3e4926d17d83235c352c2036fd4f0ab7df093f5"
    }
   }
+ },
+ {
+  "מזהה": "n-16558",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "קובה: הכוחות המזוינים בכוננות קרבית מלאה; הממשלה מזהירה שתגיב בעוצמה לכל תוקפנות",
+  "כותרת_en": "Cuba says its armed forces are at full combat readiness and warns it will respond forcefully to any aggression",
+  "summary": "קובה: הכוחות המזוינים בכוננות קרבית מלאה; הממשלה מזהירה שתגיב בעוצמה לכל תוקפנות",
+  "summary_en": "Cuba says its armed forces are at full combat readiness and warns it will respond forcefully to any aggression",
+  "טקסט": "ממשלת קובה פרסמה ב-28 בדצמבר 2026 הצהרה רשמית שלפיה מטוסים צבאיים אמריקאים תקפו סמוך לשעה 3:10 לפנות בוקר מתקן של מערכת העסקים של הכוחות המזוינים המהפכניים בקזבלנקה, ברובע רגלה בהוואנה, וגרמו נזק לתשתית. לפי ההצהרה, מדובר בתקיפה מוגבלת באזור צפוף ובנמל בינלאומי, ועד כה נרשם פצוע אחד. צוותי כיבוי השתלטו על השריפה המוגבלת.\n\nלפי ההצהרה, הכוחות המזוינים המהפכניים נמצאים בכוננות קרבית מלאה ומוכנים להדוף כל תוקפנות. עוד נאמר כי מועצת ההגנה הלאומית מגבשת את הצעדים הנדרשים, מועצות ההגנה המחוזיות, העירוניות והאזוריות מופעלות, והאוכלוסייה נקראת להישאר מגויסת וערנית ולפעול לפי הנחיות מועצת ההגנה. הפעילות השוטפת נמשכת לעת עתה.\n\nהממשלה מסרה שקובה לא רכשה ולא פיתחה אמצעי לחימה התקפיים נגד ארצות הברית ולא תעשה זאת, אך לא תוותר על זכותה להגנה עצמית. לפי ההצהרה, קובה תגיב בעוצמה לכל תוקפנות מתוקף זכות ההגנה העצמית שבמשפט הבינלאומי, והממשלה פעלה באיפוק כדי לא לספק עילה להסלמה. ההצהרה קוראת לאו״ם למלא את תפקידה בשמירה על השלום, ומזהירה את הציבור האמריקאי שממשלו גורר אותו למלחמה נוספת. נשיא קובה מיגל דיאס-קאנל גינה את התקיפה כ״תקיפה מוגבלת אך בלתי מוצדקת לחלוטין״.",
+  "טקסט_en": "Cuba's government issued a formal statement on December 28, 2026 saying US military aircraft struck an installation of the military business system in Casablanca, in the Regla municipality of Havana, at about 3:10 a.m., damaging its infrastructure. It described a limited strike in a densely populated area and an international port, with one person injured so far, and said fire crews put out the limited blaze.\n\nAccording to the statement, the Revolutionary Armed Forces are at full combat readiness and ready to repel any aggression. The National Defense Council is ordering the necessary measures, provincial, municipal and zone defense councils are activated, and the population is told to stay mobilized and vigilant and to follow the council's instructions. Work activity continues for now.\n\nThe government said Cuba has not acquired or developed offensive weapons against the United States and will not, but will not give up its right to self-defense. It said Cuba will respond forcefully to any aggression under the right of self-defense in international law, and that it had acted with restraint so as not to provide a pretext for escalation. The statement calls on the United Nations to do its duty to preserve peace and warns the American public that its government is dragging it into another war. President Miguel Diaz-Canel condemned the strike as \"a limited but completely unjustified attack.\"",
+  "קישור": "http://www.cubadebate.cu/noticias/2026/12/28/cuba-advierte-que-respondera-militarmente-cualquier-agresion-y-llama-a-movilizarse-en-defensa-de-la-paz/",
+  "מקורות": [
+   {
+    "url": "http://www.cubadebate.cu/noticias/2026/12/28/cuba-advierte-que-respondera-militarmente-cualquier-agresion-y-llama-a-movilizarse-en-defensa-de-la-paz/",
+    "label": "הצהרת ממשלת קובה, Cubadebate, 28 בדצמבר",
+    "label_en": "Cuban government statement via Cubadebate, December 28"
+   },
+   {
+    "url": "https://www.axios.com/2026/12/28/cuba-us-airstrikes-havana-president-response",
+    "label": "Axios, 28 בדצמבר",
+    "label_en": "Axios, December 28"
+   },
+   {
+    "url": "https://apnews.com/article/cuba-us-attack-31f06da8fbbb543007301cf1b18bf8d1",
+    "label": "AP, 28 בדצמבר",
+    "label_en": "AP, December 28"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "Cuban government declaration of Dec 28, 2026 read directly on Cubadebate, the official outlet, so no marker; Axios and AP used only to confirm the president's quote. This is the formal government statement, not the earlier condemnation already carded as n-16544: the combat-readiness order, the activated defense councils, the warning of a forceful response and the call for mobilization are new. Figures are as the government states them, including the single injured.",
+  "תאריך": "2026-12-28 14:46",
+  "הועלה": "2026-12-28 14:46",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "e6c5b809fdba0d6424a19c582f70dd6964ad40589b24e057fa99bfb830a8b6d9"
+   }
+  }
  }
 ]
