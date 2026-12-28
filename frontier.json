@@ -2155,7 +2155,17 @@
       "summary": "Thales Alenia Space has launched the first six Nimbus radar satellites for Italy's IRIDE system, giving a largely optical constellation an eye that works through cloud and darkness. The European Union and Italy are paying 1.07 billion euros for the wider system, while the price and customers for its planned commercial services remain unpublished. Calibrated radar images inside a working service, with commercial terms attached, by 30 June 2027 will show whether sovereign access was worth more than buying sharper pictures from the market.",
       "ticker": "HO.PA",
       "time": "17:30",
-      "title": "Thales Alenia Space (HO.PA) puts six radar satellites over Italy that see through cloud, but the sharpest image covers the narrowest strip"
+      "title": "Thales Alenia Space (HO.PA) puts six radar satellites over Italy that see through cloud, but the sharpest image covers the narrowest strip",
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio/thales-iride-nimbus-sar-2026-12-28-en-04644538ae19e3a4b14aa11fb6537a5f465231bfc0cb6e140a15843824e4c1a4-summary.mp3",
+          "durationSeconds": 33.441
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio/thales-iride-nimbus-sar-2026-12-28-en-04644538ae19e3a4b14aa11fb6537a5f465231bfc0cb6e140a15843824e4c1a4-full.mp3",
+          "durationSeconds": 234.554
+        }
+      }
     }
   ]
 }
