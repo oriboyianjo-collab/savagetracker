@@ -74082,5 +74082,45 @@
     "source_hash": "42eac78bcb499bcaffa242a17a66a4bedb49fdd2df84106d30047c6d8d109e1d"
    }
   }
+ },
+ {
+  "מזהה": "n-16568",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Elevance Health ‏(ELV): קליפורניה קנסה את Anthem Blue Cross ב-27 מיליון דולר ב-2026 על דחיית כיסוי וטיפול לקוי בתלונות",
+  "כותרת_en": "Elevance Health (ELV): California fined Anthem Blue Cross $27 million in 2026 over denied coverage and mishandled complaints",
+  "summary": "Elevance Health ‏(ELV): קליפורניה קנסה את Anthem Blue Cross ב-27 מיליון דולר ב-2026 על דחיית כיסוי וטיפול לקוי בתלונות",
+  "summary_en": "Elevance Health (ELV): California fined Anthem Blue Cross $27 million in 2026 over denied coverage and mishandled complaints",
+  "טקסט": "**Not verified against a primary source**\n\nהרגולטור לבריאות ממומנת בקליפורניה, משרד ה-DMHC, הטיל במהלך 2026 קנסות בסך 27 מיליון דולר על Anthem Blue Cross, חברה בקבוצת Elevance Health, לפי מכתבי הסדר בין החברה לרשות. לפי הדיווח, החברה דחתה שלא כדין כיסוי לטיפולי כימותרפיה, לטיפולי פוריות ולבריאות הנפש, וטיפלה שלא כנדרש בתלונות של מבוטחים במשך יותר מעשור.\n\nלפי הרגולטור, בין ההפרות הייתה דפוס של דחיות גורפות מצד מערכת אוטומטית כאשר מבוטחים ביקשו אישור לתרופות מסוימות, בלי הנחיות איך לערער על ההחלטה. לפי הרשות, הבעיות השפיעו על קרוב ל-6,000 איש שביקשו כיסוי לתרופות.\n\nעוד נמצא שהחברה לא סיווגה תלונות כתלונות ולא שקלה אותן כראוי. באחד המקרים מבוטח חולה סרטן נאלץ לדחות טיפול כימותרפי לאחר שהחברה סירבה לכסות את הטיפול ולא הגיבה לשורה של תלונות. החוק במדינה מחייב חברות ביטוח לטפל בתלונה בתוך חודש.",
+  "טקסט_en": "**Not verified against a primary source**\n\nCalifornia's Department of Managed Health Care fined Anthem Blue Cross, part of Elevance Health, $27 million across a series of penalties in 2026, according to settlement letters between the insurer and the agency. The state found the company wrongfully denied coverage for chemotherapy, fertility treatment and mental health care and mishandled member complaints for more than a decade.\n\nRegulators found a pattern of blanket denials from an automated system when patients sought approval for certain medications, with no instructions on how to appeal. The problems may have affected care for nearly 6,000 people seeking coverage for prescriptions.\n\nThe settlements also found the company repeatedly failed to categorize grievances as such or to consider them properly. In one case a member with cancer was forced to delay chemotherapy after the insurer declined to cover the treatment and did not acknowledge a series of grievances. State law requires insurers to resolve complaints within a month.",
+  "קישור": "https://insurancenewsnet.com/oarticle/california-fined-anthem-blue-cross-27-million-in-2026",
+  "מקורות": [
+   {
+    "url": "https://insurancenewsnet.com/oarticle/california-fined-anthem-blue-cross-27-million-in-2026",
+    "label": "Bay Area News Group, 25 בדצמבר",
+    "label_en": "Bay Area News Group, December 25"
+   },
+   {
+    "url": "https://www.dmhc.ca.gov/Resources/Newsroom/PressReleases/January30,2026.aspx",
+    "label": "DMHC קליפורניה, הודעות לעיתונות",
+    "label_en": "California DMHC press releases"
+   }
+  ],
+  "source_published_date": "2026-12-25",
+  "source_date_basis": "Bay Area News Group report of Dec 25, 2026 relaying the DMHC settlement letters; the letters themselves were not read, so the card carries the marker. This is a 2026 aggregate of penalties, not a single action on Dec 25. Distinct from n-16201. Late item: source time, no push.",
+  "תאריך": "2026-12-25 12:00",
+  "הועלה": "2026-12-25 12:00",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "ELV"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "efaf4993c0af3b258d11710ffcba06456ac27f8945db6dc7c5889ba8a66e8ccc"
+   }
+  }
  }
 ]
