@@ -76107,8 +76107,8 @@
   "כותרת_en": "Reuters: sworn declarations by former OpenAI and Anthropic researchers describe lowered safety standards before releases",
   "summary": "רויטרס: הצהרות בשבועה של חוקרי AI מ-OpenAI ואנתרופיק מתארות הורדת סטנדרטים בטיחותיים לפני שחרורים",
   "summary_en": "Reuters: sworn declarations by former OpenAI and Anthropic researchers describe lowered safety standards before releases",
-  "טקסט": "**Not verified against a primary source**\n\nלפי רויטרס, מסמכים שהוגשו החודש לבית משפט בארה\"ב כוללים הצהרות בשבועה של שבעה חוקרי AI, שעובדים או עזבו השנה את OpenAI, אנתרופיק ומטא, ולפיהם החברות אינן מקפידות על בטיחות כנדרש, ובהן טענות על הורדת סטנדרטים לפני שחרור מודלים.\n\nההצהרות הוגשו לצד תביעה מדצמבר של רוד איילנד, קנטקי, ניו המפשייר וניו מקסיקו נגד אותן חברות ונוספות, בטענה להפרת דיני מטרד ציבורי ולעיסוק ב\"פעילות בעלת סיכון יתר\". המדינות מבקשות צו שיאסור פיתוח או שחרור של מודלים מתקדמים עד שתהליך עצמאי יקבע שהם בטוחים. החברות חולקות על הטענות.",
-  "טקסט_en": "**Not verified against a primary source**\n\nAccording to Reuters, court documents filed this month include sworn declarations by seven AI researchers who work at or left OpenAI, Anthropic and Meta this year, saying the companies do not take safety seriously enough, including allegations that standards were lowered before model releases.\n\nThe declarations were filed alongside a December lawsuit by Rhode Island, Kentucky, New Hampshire and New Mexico against those and other AI companies, alleging violations of public nuisance law and \"ultrahazardous\" activity. The states seek an injunction against developing or releasing more advanced models until an independent process has established their safety. The companies dispute the claims.",
+  "טקסט": "**Not verified against a primary source**\n\nלפי רויטרס, מסמכים שהוגשו החודש לבית משפט בארה\"ב כוללים הצהרות בשבועה של שבעה חוקרי AI, שעובדים או עזבו השנה את OpenAI, אנתרופיק ומטא, ולפיהם החברות אינן מקפידות על בטיחות כנדרש, ובהן טענות על הורדת סטנדרטים לפני שחרור מודלים.\n\nההצהרות הוגשו לצד תביעה מדצמבר של רוד איילנד, קנטקי, ניו המפשייר וניו מקסיקו נגד אותן חברות ונוספות, בטענה להפרת דיני מטרד ציבורי ולעיסוק ב\"פעילות בעלת סיכון יתר\". המדינות מבקשות צו שיאסור פיתוח או שחרור של מודלים מתקדמים עד שתהליך עצמאי יקבע שהם בטוחים. OpenAI ואנתרופיק חולקות על הטענות; מטא סירבה להגיב.",
+  "טקסט_en": "**Not verified against a primary source**\n\nAccording to Reuters, court documents filed this month include sworn declarations by seven AI researchers who work at or left OpenAI, Anthropic and Meta this year, saying the companies do not take safety seriously enough, including allegations that standards were lowered before model releases.\n\nThe declarations were filed alongside a December lawsuit by Rhode Island, Kentucky, New Hampshire and New Mexico against those and other AI companies, alleging violations of public nuisance law and \"ultrahazardous\" activity. The states seek an injunction against developing or releasing more advanced models until an independent process has established their safety. OpenAI and Anthropic dispute the claims; Meta declined to comment.",
   "קישור": "https://www.investing.com/news/stock-market-news/formeropenai-anthropic-researchers-detail-effort-to-lower-safety-standards-court-documents-show-5104903",
   "מקורות": [
    {
@@ -76132,7 +76132,7 @@
   "_translation": {
    "en": {
     "schema_version": 1,
-    "source_hash": "d6912490aa62615ed86abd96b78ce8be77ef064257e3b5f0e053b97cb1656e12"
+    "source_hash": "828ddcd5fce1f3478710d779a002245ce7d6735d1b23bfbb0e683f9331bc1174"
    }
   }
  },
