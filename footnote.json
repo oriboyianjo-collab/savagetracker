@@ -5992,7 +5992,17 @@
       "ticker": "ASML",
       "category": "COMPANY REVIEW",
       "readMinutes": 5,
-      "featured": true
+      "featured": true,
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/asml-2026-12-28-2100-en-318643c50e31dc21804c356cdb56b1740ac30c60009e73f0cc71b23407b72e1b-summary.mp3",
+          "durationSeconds": 25.665
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/asml-2026-12-28-2100-en-318643c50e31dc21804c356cdb56b1740ac30c60009e73f0cc71b23407b72e1b-full.mp3",
+          "durationSeconds": 288.748
+        }
+      }
     }
   ]
 }
