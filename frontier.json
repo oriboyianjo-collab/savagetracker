@@ -2003,7 +2003,17 @@
       "summary": "The National University of Singapore has shown a nanoparticle that carries chemotherapy and a gene editor into a tumour and switches off the enzyme that helps it hide from the immune system. In mouse melanoma it slowed tumour growth by 77.6%, against 45.8% for chemotherapy alone, but no company stands behind it and no human tissue has been tested. A large human trial of a reversible drug against the same enzyme reports in the first half of 2027, showing whether permanence is the missing ingredient or the target was never strong enough.",
       "ticker": "University",
       "time": "15:30",
-      "title": "National University of Singapore (University) permanently deletes a tumour's camouflage gene in mice, a month after a phase 3 failure cast doubt on the target itself"
+      "title": "National University of Singapore (University) permanently deletes a tumour's camouflage gene in mice, a month after a phase 3 failure cast doubt on the target itself",
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio/nus-cd73-crispr-nanoparticle-2026-12-28-en-e1affdecad5266aa7d584fb1305f78e5a22e8fb6c14f2257b931908195a99b0a-summary.mp3",
+          "durationSeconds": 35.058
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio/nus-cd73-crispr-nanoparticle-2026-12-28-en-e1affdecad5266aa7d584fb1305f78e5a22e8fb6c14f2257b931908195a99b0a-full.mp3",
+          "durationSeconds": 295.183
+        }
+      }
     }
   ]
 }
