@@ -84647,5 +84647,45 @@
     "source_hash": "600824a599f370f229fe2a5dfdf014cc33cc5fb8d4dd55a1e249a30ed593e5ed"
    }
   }
+ },
+ {
+  "מזהה": "n-16509",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Interactive Brokers (IBKR): וול סטריט זן הורידה את הדירוג ל-Sell (D) מ-Hold",
+  "כותרת_en": "Interactive Brokers (IBKR): Wall Street Zen cut its rating to Sell (D) from Hold",
+  "summary": "Interactive Brokers (IBKR): וול סטריט זן הורידה את הדירוג ל-Sell (D) מ-Hold",
+  "summary_en": "Interactive Brokers (IBKR): Wall Street Zen cut its rating to Sell (D) from Hold",
+  "טקסט": "**Not verified against a primary source**\n\nלפי ארבעה דיווחים משניים (MarketBeat, American Banking News, Stock Observer ו-Defense World), הורידה וול סטריט זן (Wall Street Zen) את דירוג המניה של Interactive Brokers (IBKR) מ-Hold ל-Sell, בהערכה שפורסמה ביום שבת, 19 בדצמבר 2026. זו הערכת מודל כמותי ולא הערת אנליסט, ולא נמסר בה מחיר יעד. היום הראשון שבו המסחר מושפע מההורדה הוא יום שני, 21 בדצמבר. בעמוד המניה של וול סטריט זן מוצג כעת דירוג Zen Rating של Sell (D), אך בעמוד התחזיות של אותו אתר עדיין נכתב שהמודל מדרג את המניה Hold, ולכן ההורדה מובאת כאן כפי שדווח ולא אומתה מול הודעה מתוארכת של וול סטריט זן עצמה. לפי MarketBeat, הקונצנזוס בקרב האנליסטים נותר Moderate Buy עם מחיר יעד ממוצע של 105.35 דולר. המניה נפתחה ב-81.48 דולר ביום שישי, 18 בדצמבר.",
+  "טקסט_en": "**Not verified against a primary source**\n\nAccording to four secondary reports (MarketBeat, American Banking News, Stock Observer and Defense World), Wall Street Zen cut its rating on Interactive Brokers (IBKR) from Hold to Sell in an assessment published on Saturday, December 19, 2026. It is the output of a quantitative model rather than an analyst note, and no price target was given. The first trading session affected by the downgrade is Monday, December 21. Wall Street Zen's own stock page currently displays a Zen Rating of Sell (D), but the stock-forecast page on the same site still says the model rates the stock Hold, so the downgrade is reported here as published and was not confirmed against a dated Wall Street Zen notice of its own. According to MarketBeat, the analyst consensus remains Moderate Buy with an average price target of $105.35. The stock opened at $81.48 on Friday, December 18.",
+  "קישור": "https://www.marketbeat.com/instant-alerts/analyst-interactive-brokers-group-nasdaq-ibkr-cut-to-sell-at-wall-street-zen-2026-12-19/",
+  "מקורות": [
+   {
+    "url": "https://www.marketbeat.com/instant-alerts/analyst-interactive-brokers-group-nasdaq-ibkr-cut-to-sell-at-wall-street-zen-2026-12-19/",
+    "label": "MarketBeat, 19 בדצמבר",
+    "label_en": "MarketBeat, December 19"
+   },
+   {
+    "url": "https://www.wallstreetzen.com/stocks/us/nasdaq/ibkr",
+    "label": "עמוד המניה של וול סטריט זן",
+    "label_en": "Wall Street Zen stock page"
+   }
+  ],
+  "source_published_date": "2026-12-19",
+  "source_date_basis": "Downgrade dated Saturday, Dec 19, 2026, per MarketBeat and American Banking News on Dec 19, Stock Observer on Dec 20 and Defense World on Dec 26; Zen publishes no dated notice of its own, hence the carrier marker. Zen's IBKR quote page read directly on Dec 28 shows Zen Rating Sell (D) with component grades and an update date of Dec 24; its stock-forecast page still states the model rates IBKR Hold, which is why the card carries that caveat. No release time is published, so the card carries the date only. Late item, historical, no push.",
+  "תאריך": "2026-12-19",
+  "הועלה": "2026-12-19",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "IBKR"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "e9cac17bc8cd2ebdac172b2bf04a863bd294122e765acd7cccd434edd43ff817"
+   }
+  }
  }
 ]
