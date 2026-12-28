@@ -74009,5 +74009,45 @@
     "source_hash": "6c488b7fcf8e329635de79b4c2133f43b9ea1126fb7c9fe25ca88781c7dcb482"
    }
   }
+ },
+ {
+  "מזהה": "n-16566",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "NiSource ‏(NI): אינדיאנה השלימה החלפת קרקע עם החברה בשטח Kingsbury, לקראת תחנת כוח בגז בהספק 1,800 מגה-וואט",
+  "כותרת_en": "NiSource (NI): Indiana completes Kingsbury land exchange for a proposed 1,800 MW gas plant",
+  "summary": "NiSource ‏(NI): אינדיאנה השלימה החלפת קרקע עם החברה בשטח Kingsbury, לקראת תחנת כוח בגז בהספק 1,800 מגה-וואט",
+  "summary_en": "NiSource (NI): Indiana completes Kingsbury land exchange for a proposed 1,800 MW gas plant",
+  "טקסט": "**Not verified against a primary source**\n\nמחלקת משאבי הטבע של אינדיאנה הודיעה ב-23 בדצמבר 2026 שהשלימה החלפת קרקעות עם NiSource Generation, החברה האם של NIPSCO. במסגרת ההסכם עברו כ-860 אקר משמורת החי והטבע Kingsbury לרשות NiSource, ובתמורה קיבלה המדינה יותר מ-3,200 אקר, מתוכם 1,883.8 אקר נטו ב-Kingsbury ועוד 470.2 אקר ב-Kankakee.\n\nלפי נציב מחוז LaPorte, ג׳ו הייני, NiSource רוצה את השטח להקמת תחנת כוח בגז בהספק של 1,800 מגה-וואט, בשם Kingsbury Generating Station. לדבריו, הקרקע מזוהמת שנים, ככל הנראה עוד ממפעל התחמושת שפעל במקום בתקופת מלחמת העולם השנייה ומלחמת קוריאה, ו-NiSource תצטרך להשקיע עשרות מיליוני דולרים בשיקום חלקים ממנה לפני שתוכל לבנות.\n\nהפרויקט עדיין צריך אישור פליטה לאוויר מ-IDEM, רשות איכות הסביבה של אינדיאנה, ואישור של המחוז. NiSource מסרה באתר הפרויקט שהחלפת הקרקעות והגשת הבקשה לאישור הפליטה אינן מאשרות בנייה, ושהמתקנים המוצעים כפופים לאישורים הנדרשים.",
+  "טקסט_en": "**Not verified against a primary source**\n\nIndiana's Department of Natural Resources announced on December 23, 2026 that it completed a land exchange with NiSource Generation, the parent of NIPSCO. About 860 acres of the Kingsbury Fish and Wildlife Area went to NiSource, and the state received more than 3,200 acres, of which 1,883.8 acres are a net gain at Kingsbury and 470.2 acres are in Kankakee.\n\nLaPorte County commissioner Joe Haney said NiSource wants the land for a 1,800-megawatt gas-fired Kingsbury Generating Station. He said the land has been contaminated for years, likely since a munitions plant operated there during World War II and the Korean War, and that NiSource will have to spend tens of millions of dollars remediating parts of it before it can build.\n\nThe project still needs an air permit from IDEM, Indiana's environmental agency, and county approval. NiSource says on the project website that the land exchange and the permit filing do not authorize construction, and that the proposed facilities remain subject to the required approvals.",
+  "קישור": "https://wsbt.com/news/local/dnr-land-swap-expands-two-indiana-wildlife-areas-acres-conservation-recreation-opportunities-gas-generation-station-pollution-property-nisource-nipsco-heavy-industrial-land-healthy-county-commissioner-joe-haney-laporte-kingsbury-industrial-park",
+  "מקורות": [
+   {
+    "url": "https://wsbt.com/news/local/dnr-land-swap-expands-two-indiana-wildlife-areas-acres-conservation-recreation-opportunities-gas-generation-station-pollution-property-nisource-nipsco-heavy-industrial-land-healthy-county-commissioner-joe-haney-laporte-kingsbury-industrial-park",
+    "label": "WSBT, 23 בדצמבר",
+    "label_en": "WSBT, December 23"
+   },
+   {
+    "url": "https://laporte.news/story/2026-12-27-area-8-series-part-4-the-land-swap",
+    "label": "LaPorte County News, 27 בדצמבר",
+    "label_en": "LaPorte County News, December 27"
+   }
+  ],
+  "source_published_date": "2026-12-23",
+  "source_date_basis": "The DNR announcement of Dec 23, 2026 was read through WSBT and LaPorte County News rather than on the state site, so the card carries the marker. Earlier stage: n-12791 (Dec 16, Indiana let NiSource onto the Kingsbury site to survey). Card is historical, no push.",
+  "תאריך": "2026-12-23 17:36",
+  "הועלה": "2026-12-23 17:36",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "NI"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "aebf08031d2782d41d5d083d39419488e67b7328c0e37f2fb3b4d850e8520a33"
+   }
+  }
  }
 ]
