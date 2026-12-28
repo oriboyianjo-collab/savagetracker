@@ -72738,5 +72738,45 @@
     "source_hash": "36ed885e38f02c4f781eb209de12b85c78af8b4eb5385e8e02145ec95b260e8d"
    }
   }
+ },
+ {
+  "מזהה": "n-16533",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Strategy ‏(MSTR): סיילור אמר שהחברה לא תמכור יותר אג״ח",
+  "כותרת_en": "Strategy (MSTR): Saylor says the company will never sell another bond",
+  "summary": "Strategy ‏(MSTR): סיילור אמר שהחברה לא תמכור יותר אג״ח",
+  "summary_en": "Strategy (MSTR): Saylor says the company will never sell another bond",
+  "טקסט": "מייקל סיילור, היו״ר המנהל של Strategy, אמר בוועידת ITC של בנג׳מין קאואן במיאמי, שהתקיימה בין 20 ל-22 בנובמבר 2026, כי החברה לא תמכור יותר אג״ח. ״לעולם לא נמכור עוד אג״ח, כי אג״ח מגיע לפדיון בשלב מסוים״, אמר. הוא שלל גם הלוואות מגובות נכסים והלוואות מרג׳ין. ההרצאה פורסמה ביוטיוב ב-20 בדצמבר 2026.\n\nלדבריו, מועד הפדיון הקבוע של האג״ח יוצר חשש אצל משקיעי האשראי, והחברה העדיפה במקום זאת להחזיק יתרת דולרים גדולה. סיילור אמר שלחברה מזומן של קצת פחות מ-5 מיליארד דולר, ושהוא יספיק לתשלום הדיבידנדים עד אמצע 2030 גם אם החברה לא תוכל למכור ביטקוין או מניות ולא תגייס אשראי.",
+  "טקסט_en": "Michael Saylor, Strategy’s executive chairman, said at Benjamin Cowen’s ITC conference in Miami, held November 20-22, 2026, that the company will never sell another bond. “We’ll never sell another bond because bonds have to come due at some point,” he said. He also ruled out asset-backed loans and margin loans. The talk was published on YouTube on December 20, 2026.\n\nHe said fixed bond maturities create unease among credit investors, and that the company chose instead to hold a large dollar balance. Saylor put Strategy’s cash at slightly less than $5 billion, enough to keep paying the dividend into the middle of 2030 even if the company could not sell bitcoin or shares and could not raise credit.",
+  "קישור": "https://coinmarketcap.com/academy/article/bitcoin-needs-products-not-lectures-michael-saylor",
+  "מקורות": [
+   {
+    "url": "https://www.youtube.com/watch?v=N9aNyK85_mA",
+    "label": "ההרצאה של סיילור בוועידת ITC, 20 בדצמבר",
+    "label_en": "Saylor’s ITC conference talk, December 20"
+   },
+   {
+    "url": "https://coinmarketcap.com/academy/article/bitcoin-needs-products-not-lectures-michael-saylor",
+    "label": "CoinMarketCap, 23 בדצמבר",
+    "label_en": "CoinMarketCap, December 23"
+   }
+  ],
+  "source_published_date": "2026-12-20",
+  "source_date_basis": "Talk delivered at Benjamin Cowen's ITC conference in Miami on Nov 20-22, 2026; the video was published on YouTube on Dec 20, 2026, when the remark became public, and the earliest reports are Dec 21 (Benzinga, bbx). AltcoinBuzz's Dec 27 piece is a later wrapper of the same talk. Quote read from the talk's own published transcript. Historical backfill: history_insert true, suppress_push true, no push.",
+  "תאריך": "2026-12-20",
+  "הועלה": "2026-12-20",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "MSTR"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "695fe9a3e15f720a79596d56dc50a8f96871e3c18d8ae1ac6b2b014eb4a1953d"
+   }
+  }
  }
 ]
