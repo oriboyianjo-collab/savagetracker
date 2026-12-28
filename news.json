@@ -72607,5 +72607,45 @@
     "source_hash": "8b4ebb3ffe144e226e787909c311448e13b6e6919b28fd12dc56bf8ef78045ff"
    }
   }
+ },
+ {
+  "מזהה": "n-16530",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Lam Research ‏(LRCX): מרכז מסחרי מיוחד לשבבים של החברה הבת Silfex אושר בבנגלורו, בשטח של 29.69 הקטאר",
+  "כותרת_en": "Lam Research (LRCX): a 29.69-hectare semiconductor special economic zone for subsidiary Silfex is notified in Bengaluru Rural",
+  "summary": "Lam Research ‏(LRCX): מרכז מסחרי מיוחד לשבבים של החברה הבת Silfex אושר בבנגלורו, בשטח של 29.69 הקטאר",
+  "summary_en": "Lam Research (LRCX): a 29.69-hectare semiconductor special economic zone for subsidiary Silfex is notified in Bengaluru Rural",
+  "טקסט": "**Not verified against a primary source**\n\nב-24 בדצמבר 2026 פרסם משרד המסחר והתעשייה של הודו הודעה על אזור סחר מיוחד בשטח של 29.69 הקטאר לייצור מוליכים למחצה ורכיבים אלקטרוניים במחוז בנגלורו Rural במדינת קרנטקה. לפי Moneycontrol, האזור הוצע על ידי Silfex India Mfg, חברה בת של Lam Research, באזור התעשייה אדינאריאנההוסהאלי, בתוך מקבץ הייצור האלקטרוני בכפר קונגהאטה שבנפת דודאבלאפורה. לפי הדיווח, המשרד נתן לחברה אישור ב-7 בדצמבר 2026 לפתח, להפעיל ולתחזק את האזור לפי חוק האזורים הכלכליים המיוחדים מ-2005, וההשקעה בפרויקט מוערכת ב-5,848 קרור רופי. ההודעה קובעת גם הקמת ועדת אישור בראשות מנהל הפיתוח של האזור, עם נציגים ממשרד המסחר, מנהל הסחר החוץ, המכס, מס ההכנסה ומשרד האוצר, ושני נציגים מטעם ממשלת קרנטקה. לפי Analytics India Magazine, מדובר בהמשך לפרויקט שבבים של כמיליארד דולר שהוכרז בהודו.",
+  "טקסט_en": "**Not verified against a primary source**\n\nOn December 24, 2026, India's Ministry of Commerce and Industry published a notification for a 29.69-hectare special economic zone for the manufacture of semiconductors and electronic components in Bengaluru Rural district, Karnataka. Per moneycontrol, the zone was proposed by Silfex India Mfg, a subsidiary of Lam Research, at the Adinarayanahosahalli industrial area within the electronic manufacturing cluster at Konaghatta village in Doddaballapura taluk. Per the report, the ministry granted the company a letter of approval on December 7, 2026 to develop, operate and maintain the zone under the Special Economic Zones Act of 2005, and the project investment is put at 5,848 crore rupees. The notification also provides for an approval committee chaired by the zone's development commissioner, with representatives of the commerce ministry, the Directorate General of Foreign Trade, customs, income tax and the finance ministry, and two nominees of the Karnataka government. Per Analytics India Magazine, the step advances a roughly $1 billion semiconductor project Lam announced in India.",
+  "קישור": "https://www.moneycontrol.com/news/india/centre-notifies-29-69-hectare-semiconductor-sez-by-lam-research-subsidiary-silfex-in-bengaluru-rural-14112503.html",
+  "מקורות": [
+   {
+    "url": "https://www.moneycontrol.com/news/india/centre-notifies-29-69-hectare-semiconductor-sez-by-lam-research-subsidiary-silfex-in-bengaluru-rural-14112503.html",
+    "label": "Moneycontrol, 28 בדצמבר",
+    "label_en": "Moneycontrol, December 28"
+   },
+   {
+    "url": "https://analyticsindiamag.com/ai-news/lam-research-moves-ahead-with-1-bn-semiconductor-project-in-karnataka",
+    "label": "Analytics India Magazine, 28 בדצמבר",
+    "label_en": "Analytics India Magazine, December 28"
+   }
+  ],
+  "source_published_date": "2026-12-24",
+  "source_date_basis": "Ministry of Commerce and Industry SEZ notification of Dec 24, 2026, with the letter of approval of Dec 7, as reported by Moneycontrol on Dec 28 and Analytics India Magazine the same day. The notification itself was not read, so the carrier marker is used. Backfill: the archive has no card on Lam Research in India.",
+  "תאריך": "2026-12-24",
+  "הועלה": "2026-12-24",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "LRCX"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "691efbef90aaa9c7b3d86c81cf2985d23aaf8c6776d3601081353e8adfd40440"
+   }
+  }
  }
 ]
