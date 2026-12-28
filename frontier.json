@@ -2649,7 +2649,17 @@
       "summary": "Donut Robotics, the Tokyo humanoid maker, will pair its cinnamon 2 robot with an EMOTIV brain-signal headset at CES in Las Vegas. The robot already leases for inspection work, yet neither company has published accuracy, response time or training time for brain control, and the headset adds a cost nobody has priced into the lease. Live demonstrations on 6 and 7 January 2027 will show whether the operator truly commands the machine or merely triggers routines it performs alone.",
       "ticker": "Private",
       "time": "00:00",
-      "title": "Donut Robotics (Private) will steer its cinnamon 2 humanoid by brainwaves at CES, but four commands are not yet a control system"
+      "title": "Donut Robotics (Private) will steer its cinnamon 2 humanoid by brainwaves at CES, but four commands are not yet a control system",
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio/donut-emotiv-brain-cinnamon2-2026-12-29-en-4fc0aff4bbb8ec12e09437c78a01221018a42490e3eec6ae6518a225765e821e-summary.mp3",
+          "durationSeconds": 32.179
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio/donut-emotiv-brain-cinnamon2-2026-12-29-en-4fc0aff4bbb8ec12e09437c78a01221018a42490e3eec6ae6518a225765e821e-full.mp3",
+          "durationSeconds": 261.471
+        }
+      }
     }
   ]
 }
