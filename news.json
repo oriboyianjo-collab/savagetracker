@@ -74974,5 +74974,48 @@
     "source_hash": "e9dbda5c8817412c3752a4a77559c5ade4c263329d79fc67b93ebcd6ede8422f"
    }
   }
+ },
+ {
+  "מזהה": "n-16590",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "פנטגון: CXMT מוסרת מרשימת החברות הצבאיות הסיניות לפי סעיף 1260H; ההודעה הוגשה לפרסום",
+  "כותרת_en": "Pentagon delists CXMT from the Section 1260H Chinese military companies list",
+  "summary": "פנטגון: CXMT מוסרת מרשימת החברות הצבאיות הסיניות לפי סעיף 1260H; ההודעה הוגשה לפרסום",
+  "summary_en": "Pentagon delists CXMT from the Section 1260H Chinese military companies list",
+  "טקסט": "משרד ההגנה האמריקאי הוציא את ChangXin Memory Technologies ‏(CXMT) מרשימת החברות הצבאיות הסיניות לפי סעיף 1260H. ההודעה נושאת תאריך 23 בדצמבר, הוגשה לפרסום ב-28 בדצמבר ומיועדת לפרסום ב-29 בדצמבר, כלומר טרם פורסמה רשמית.\n\nההחלטה נומקה בציות לפסק הדין של בית המשפט הפדרלי לערעורים במחוז קולומביה מ-18 באוגוסט 2026 בתביעת Hesai Technology נגד משרד ההגנה. בהודעה נאמר שההסרה נעשית בלי למנוע החזרה של החברה לרשימה בעילות נוספות או משלימות.\n\nמניות הזיכרון ירדו בטרום המסחר: Micron ‏4.2%, Sandisk ‏4.1%, ‏SK hynix (ADR) ‏4.3%, Seagate ‏3% ו-Western Digital ‏2.9%, לפי Investing.com.",
+  "טקסט_en": "The US Defense Department has delisted ChangXin Memory Technologies (CXMT) from the Section 1260H list of Chinese military companies. The notice is dated December 23, was filed for publication on December 28 and is scheduled to publish on December 29, so it is not yet formally published.\n\nThe decision cites compliance with the August 18, 2026 ruling of the US Court of Appeals for the District of Columbia Circuit in Hesai Technology v. Department of Defense. The notice says the removal is without prejudice to relisting the company on additional or supplementary grounds.\n\nMemory shares fell in premarket trading: Micron 4.2%, SanDisk 4.1%, SK hynix ADRs 4.3%, Seagate 3% and Western Digital 2.9%, according to Investing.com.",
+  "קישור": "https://public-inspection.federalregister.gov/2026-26493.pdf",
+  "מקורות": [
+   {
+    "url": "https://public-inspection.federalregister.gov/2026-26493.pdf",
+    "label": "Federal Register, מסמך 2026-26493, הגשה לפרסום 28 בדצמבר",
+    "label_en": "Federal Register public inspection document 2026-26493, filed December 28"
+   },
+   {
+    "url": "https://www.federalregister.gov/public-inspection/2026-26493/removal-of-designated-chinese-military-company",
+    "label": "עמוד המסמך ב-Federal Register",
+    "label_en": "Federal Register document page"
+   },
+   {
+    "url": "https://ph.investing.com/news/stock-market-news/memory-stocks-slide-as-pentagon-removes-chinas-cxmt-from-section-1260h-list-2769127",
+    "label": "Investing.com, 28 בדצמבר",
+    "label_en": "Investing.com, December 28"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "Defense Department notice read directly on the Federal Register public inspection site (docket DOD-2026-OS-2740, filed Dec 28 8:45 am, publication date Dec 29), so no marker. Premarket moves are attributed to Investing.com. Fresh item: publish time, push on.",
+  "תאריך": "2026-12-28",
+  "הועלה": "2026-12-28",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "f5872fec3aceb1d17797049eb5ce4ad4a57cd47984d9851e5f54dc93777f4109"
+   }
+  }
  }
 ]
