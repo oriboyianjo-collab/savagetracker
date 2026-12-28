@@ -73812,5 +73812,43 @@
     "source_hash": "12552de41565e055d29ad72458aeb1b3ad5195c2702498705796396772e2c860"
    }
   }
+ },
+ {
+  "מזהה": "n-16561",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "איראן: שלוש מכליות עלו באש לאחר שפגעו במוקשים ממזרח למיצר הורמוז",
+  "כותרת_en": "Iran: three tankers catch fire after striking mines east of the Strait of Hormuz",
+  "summary": "איראן: שלוש מכליות עלו באש לאחר שפגעו במוקשים ממזרח למיצר הורמוז",
+  "summary_en": "Iran: three tankers catch fire after striking mines east of the Strait of Hormuz",
+  "טקסט": "הצי האיראני הודיע ב-28 בדצמבר 2026 ששלוש מכליות נפט עלו באש לאחר שפגעו במוקשים ימיים ממזרח למיצר הורמוז, בין תשע בלילה של יום ראשון לבין השעות המוקדמות של יום שני. לפי הודעת דובר הצי, המכליות לא היו יכולות להמשיך בהפלגה.\n\nלפי ההודעה, המכליות נכנסו לאזור אסור לתנועה בניגוד לאזהרות קודמות, לאחר שכיבו את מערכות הניווט והזיהוי שלהן. ההודעה לא נקבה בשמות המכליות ולא מסרה פרטים על נפגעים או על היקף הנזק.\n\nהצי האיראני אמר שכוחותיו שומרים על שליטה מודיעינית במיצר הורמוז, קרא לבעלי מכליות לפעול לפי נהלי המעבר שקבעו הכוחות המזוינים של איראן, והזהיר אותם מלהסתמך על הודעות של גורמים אמריקאים.\n\nברקע, לפי אנאדולו, ביום ראשון טענו הצבא ומשמרות המהפכה בנפרד שארבע מכליות פגעו במוקשים ליד המיצר, שתיים ממזרח לו ושתיים ממערב. המיצר נמצא במוקד המתיחות בין וושינגטון לטהראן בגלל המצור הימי האמריקאי וההגבלות שהטילה איראן על השיט. ביוני חתמו השתיים על הסכם מסגרת, אבל יישומו נתקע במחלוקת על חופש השיט במיצר, והלחימה מתחדשת לסירוגין מאז יולי.",
+  "טקסט_en": "Iran's navy said on December 28, 2026 that three oil tankers caught fire after striking naval mines east of the Strait of Hormuz, between 9 pm on Sunday and the early hours of Monday. According to the navy's public relations office, the vessels were left unable to proceed.\n\nThe statement said the tankers entered a restricted area despite previous warnings and after switching off their navigation and identification systems. It did not name the vessels or give details on casualties or the extent of the damage.\n\nThe navy said its forces maintain intelligence control over the Strait of Hormuz, urged tanker owners to follow the passage rules set by Iran's armed forces, and warned them against relying on statements by US officials.\n\nIn the background, according to Anadolu, the army and the Revolutionary Guard separately claimed on Sunday that four tankers had struck mines near the strait, two east of it and two west. The strait is at the center of tension between Washington and Tehran over a US naval blockade and Iranian restrictions on shipping. The two sides signed a framework agreement in June, but implementation stalled over freedom of navigation, and fighting has flared intermittently since July.",
+  "קישור": "https://www2.irna.ir/en/news/86361166/",
+  "מקורות": [
+   {
+    "url": "https://www2.irna.ir/en/news/86361166/",
+    "label": "IRNA (סוכנות הידיעות הרשמית של איראן), 28 בדצמבר",
+    "label_en": "IRNA, Iran state news agency, December 28"
+   },
+   {
+    "url": "https://www.aa.com.tr/en/middle-east/iran-says-3-more-tankers-struck-sea-mines-caught-fire-east-of-strait-of-hormuz/4172841",
+    "label": "אנאדולו, 28 בדצמבר",
+    "label_en": "Anadolu, December 28"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "The navy statement was published by IRNA, the official Iranian state news agency, on Dec 28 at 10:20 and read there; no marker. Anadolu is the source for the Sunday claim of four tankers and for the strait context. Earlier stages are carded as n-16454 (Dec 27, two tankers east of Hormuz) and n-16536 (Dec 27, vessel hit north-east of Hasab).",
+  "תאריך": "2026-12-28 15:13",
+  "הועלה": "2026-12-28 15:13",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "26312535f1a53ec30f1e289391af26c924641cd9cd1281c566535bd80ceaa71a"
+   }
+  }
  }
 ]
