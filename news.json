@@ -74187,8 +74187,8 @@
   "כותרת_en": "Snap-on (SNA): Argus raises the price target to $330 and keeps a HOLD rating",
   "summary": "Snap-on ‏(SNA): Argus העלה את מחיר היעד ל-330 דולר והשאיר דירוג HOLD",
   "summary_en": "Snap-on (SNA): Argus raises the price target to $330 and keeps a HOLD rating",
-  "טקסט": "**Not verified against a primary source**\n\nבבית ההשקעות Argus העלו ב-23 בדצמבר 2026 את מחיר היעד של Snap-on ל-330 דולר, והשאירו את דירוג ההשקעה על HOLD. בדוח נכתב שמחיר היעד החדש נמוך ממחיר המניה, שנסחר אז סביב 350 דולר.\n\nבדוח מופיעים גם דירוגי משנה: התעשייה בינוני, ההנהלה בינונית, הבטיחות בינונית, החוסן הפיננסי גבוה, הצמיחה בינונית והשווי בינוני.",
-  "טקסט_en": "**Not verified against a primary source**\n\nArgus raised its price target on Snap-on to $330 on December 23, 2026 and kept its investment rating at HOLD. The report notes the new target sits below the share price, which was trading around $350 at the time.\n\nThe report also carries subratings: Industry Medium, Management Medium, Safety Medium, Financial Strength High, Growth Medium and Value Medium.",
+  "טקסט": "**Not verified against a primary source**\n\nבבית ההשקעות Argus העלו ב-23 בדצמבר 2026 את מחיר היעד של Snap-on ל-330 דולר מ-318 דולר, והשאירו את דירוג ההשקעה על HOLD. מחיר היעד הקודם נקבע בדוח Argus מ-16 בדצמבר. בדוח נכתב שמחיר היעד החדש נמוך ממחיר המניה, שנסחר אז סביב 350 דולר.\n\nבדוח מופיעים גם דירוגי משנה: התעשייה בינוני, ההנהלה בינונית, הבטיחות בינונית, החוסן הפיננסי גבוה, הצמיחה בינונית והשווי בינוני.",
+  "טקסט_en": "**Not verified against a primary source**\n\nArgus raised its price target on Snap-on to $330 from $318 on December 23, 2026 and kept its investment rating at HOLD. The previous target was set in an Argus report dated December 16. The report notes the new target sits below the share price, which was trading around $350 at the time.\n\nThe report also carries subratings: Industry Medium, Management Medium, Safety Medium, Financial Strength High, Growth Medium and Value Medium.",
   "קישור": "https://finance.yahoo.com/research/reports/ARGUS_4258_QuantitativeReport_1797984000000",
   "מקורות": [
    {
@@ -74200,6 +74200,11 @@
     "url": "https://finance.yahoo.com/sectors/industrials/tools-accessories/",
     "label": "Yahoo Finance, דף הסקטור",
     "label_en": "Yahoo Finance industry page"
+   },
+   {
+    "url": "https://finance.yahoo.com/research/reports/ARGUS_4258_QuantitativeReport_1797379200000",
+    "label": "Argus, 16 בדצמבר",
+    "label_en": "Argus, December 16"
    }
   ],
   "source_published_date": "2026-12-23",
@@ -74214,7 +74219,7 @@
   "_translation": {
    "en": {
     "schema_version": 1,
-    "source_hash": "c10cadb9f244ee157413cec8e72f99c7a18c18b60566a1e5a727d39360f81c5a"
+    "source_hash": "123959d9effd8bab20e4b4d0725f8ba613791835146d6c932f2131ed78bc9241"
    }
   }
  }
