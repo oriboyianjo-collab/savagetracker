@@ -75888,5 +75888,48 @@
     "source_hash": "535b3f7111f5d307e1433c9efaeba88b574e902d25b9ef2a77c94af4029a3728"
    }
   }
+ },
+ {
+  "מזהה": "n-16612",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "טראמפ: איראן ב\"תקופה האחרונה\" שלה, ולארה\"ב \"שליטה מוחלטת\" במיצר הורמוז",
+  "כותרת_en": "Trump says Iran is in its \"final period\" and the US has \"total control\" of the Strait of Hormuz",
+  "summary": "טראמפ: איראן ב\"תקופה האחרונה\" שלה, ולארה\"ב \"שליטה מוחלטת\" במיצר הורמוז",
+  "summary_en": "Trump says Iran is in its \"final period\" and the US has \"total control\" of the Strait of Hormuz",
+  "טקסט": "**Not verified against a primary source**\n\nבמסיבת העיתונאים במאר-א-לאגו ב-28 בדצמבר, שעסקה בתקיפה בקובה, אמר הנשיא דונלד טראמפ שאיראן היא \"צל של עצמה\" ושנמצאת ב\"תקופה האחרונה\" שלה. לדבריו, \"אנחנו מסתדרים היטב באיראן\", איראן רוצה לדבר אך מפרה הבטחות שוב ושוב, והסכסוך יכול להסתיים \"מהר מאוד\".\n\nטראמפ אמר שלארה\"ב יש \"שליטה מוחלטת\" במיצר הורמוז, ושהיא מוציאה משם יותר נפט מאשר לפני המלחמה. הוא גם הזהיר שמנהיגי איראן \"יוצאו\" אם לא יפעלו.",
+  "טקסט_en": "**Not verified against a primary source**\n\nAt the Mar-a-Lago press conference on December 28, held on the Cuba strike, President Donald Trump said Iran is \"a shell of itself\" and is in its \"final period\". He said \"we're doing very well in Iran\", that Iran wants to talk but repeatedly breaks promises, and that the conflict could end \"very quickly\".\n\nTrump said the US has \"total control\" of the Strait of Hormuz and is moving more oil out of it than before the war. He also warned that Iran's leaders would be \"taken out\" if they do not act.",
+  "קישור": "https://www.iranintl.com/en/liveblog/202612267802",
+  "מקורות": [
+   {
+    "url": "https://www.iranintl.com/en/liveblog/202612267802",
+    "label": "Iran International, 28 בדצמבר",
+    "label_en": "Iran International, December 28"
+   },
+   {
+    "url": "https://www.dawn.com/news/2054375",
+    "label": "Dawn (AFP), 28 בדצמבר",
+    "label_en": "Dawn (AFP), December 28"
+   },
+   {
+    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/trump-describes-iran-shell-country",
+    "label": "Middle East Eye, 28 בדצמבר",
+    "label_en": "Middle East Eye, December 28"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "Trump remarks at the Mar-a-Lago press conference on Dec 28, 2026, quoted identically by Iran International, Dawn/AFP and Middle East Eye, with further carriers (Roya, Al Jazeera live, Free Press Journal); no primary transcript read, marker included. Fresh item: publish time, push on.",
+  "תאריך": "2026-12-28 20:13",
+  "הועלה": "2026-12-28 20:13",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "8cfb5993fdcaa720c6c208d07dfb7cecd526f012c10451e636e0ff9172a680bb"
+   }
+  }
  }
 ]
