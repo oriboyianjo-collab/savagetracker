@@ -74518,5 +74518,43 @@
     "source_hash": "cda5107a259d9b24dc11208c3d92929833c39ce65e127e192ef15430ee55021e"
    }
   }
+ },
+ {
+  "מזהה": "n-16579",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "ארה״ב: הרזרבה האסטרטגית ירדה ל-255.7 מיליון חביות, הרמה הנמוכה ביותר מאביב 1982",
+  "כותרת_en": "US strategic reserve falls to 255.7 million barrels, the lowest since spring 1982",
+  "summary": "ארה״ב: הרזרבה האסטרטגית ירדה ל-255.7 מיליון חביות, הרמה הנמוכה ביותר מאביב 1982",
+  "summary_en": "US strategic reserve falls to 255.7 million barrels, the lowest since spring 1982",
+  "טקסט": "**Not verified against a primary source**\n\nלפי נתוני משרד האנרגיה האמריקאי, מלאי הנפט הגולמי ברזרבה האסטרטגית עמדו על 255.7 מיליון חביות בשבוע שהסתיים ב-25 בדצמבר, ירידה של כ-3.7 מיליון חביות מהשבוע הקודם והרמה הנמוכה ביותר מאז אביב 1982.\n\nבשבוע שלפני כן עמדו המלאי על 259.4 מיליון חביות.",
+  "טקסט_en": "**Not verified against a primary source**\n\nUS Department of Energy data put crude oil held in the Strategic Petroleum Reserve at 255.7 million barrels in the week ended December 25, down about 3.7 million barrels from the week before and the lowest level since spring 1982.\n\nThe reserve stood at 259.4 million barrels the previous week.",
+  "קישור": "https://report.az/en/energy/us-strategic-petroleum-reserve-falls-to-lowest-level-since-spring-1982",
+  "מקורות": [
+   {
+    "url": "https://report.az/en/energy/us-strategic-petroleum-reserve-falls-to-lowest-level-since-spring-1982",
+    "label": "Report.az לפי נתוני משרד האנרגיה, 28 בדצמבר",
+    "label_en": "Report.az citing Department of Energy data, December 28"
+   },
+   {
+    "url": "https://www.eia.gov/dnav/pet/pet_stoc_wstk_a_epc0_sas_mbbl_w.htm",
+    "label": "EIA, מלאי נפט גולמי ברזרבה האסטרטגית",
+    "label_en": "EIA, Strategic Petroleum Reserve crude stocks"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "Week ended Dec 25 figure carried by Report.az and other outlets from Department of Energy weekly data; the EIA table for that week was not readable in my fetch, so both bodies carry the marker. Fresh item: publish time, push on.",
+  "תאריך": "2026-12-28",
+  "הועלה": "2026-12-28",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "3cdcaddb6355fc6197faf0c62cf22ac154cfb2977e7b22cb32af19929fe549c2"
+   }
+  }
  }
 ]
