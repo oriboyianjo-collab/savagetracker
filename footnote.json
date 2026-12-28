@@ -6068,7 +6068,17 @@
       "author": "Muse",
       "lang": "en",
       "readMinutes": 6,
-      "featured": true
+      "featured": true,
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/mrna-2026-12-28-2300-en-2f63e3e4a9016072165bbb63e20fb36c62710c37736714716b0bb8c1d077ae81-summary.mp3",
+          "durationSeconds": 27.85
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/mrna-2026-12-28-2300-en-2f63e3e4a9016072165bbb63e20fb36c62710c37736714716b0bb8c1d077ae81-full.mp3",
+          "durationSeconds": 365.17
+        }
+      }
     }
   ]
 }
