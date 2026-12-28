@@ -74222,5 +74222,145 @@
     "source_hash": "123959d9effd8bab20e4b4d0725f8ba613791835146d6c932f2131ed78bc9241"
    }
   }
+ },
+ {
+  "מזהה": "n-16571",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Verisk ‏(VRSK): Weiss העלתה את הדירוג ל-Hold (C) מ-Hold (C-)",
+  "כותרת_en": "Verisk (VRSK): Weiss raises the rating to Hold (C) from Hold (C-)",
+  "summary": "Verisk ‏(VRSK): Weiss העלתה את הדירוג ל-Hold (C) מ-Hold (C-)",
+  "summary_en": "Verisk (VRSK): Weiss raises the rating to Hold (C) from Hold (C-)",
+  "טקסט": "**Not verified against a primary source**\n\nWeiss Ratings העלתה את הדירוג של Verisk Analytics ל-Hold (C) מ-Hold (C-), דירוג של שניים מתוך חמישה כוכבים.\n\nההמלצה הממוצעת של האנליסטים למניה היא Moderate Buy, עם מחיר יעד ממוצע של 232.33 דולר. המניה נסחרה ב-215.45 דולר.",
+  "טקסט_en": "**Not verified against a primary source**\n\nWeiss Ratings raised its rating on Verisk Analytics to Hold (C) from Hold (C-), a two-of-five-star rating.\n\nThe analyst consensus on the stock is Moderate Buy, with an average price target of $232.33. The shares traded at $215.45.",
+  "קישור": "https://www.marketbeat.com/instant-alerts/analyst-weiss-ratings-upgrades-verisk-analytics-nasdaq-vrsk-to-hold-c-2026-12-25/",
+  "מקורות": [
+   {
+    "url": "https://www.marketbeat.com/instant-alerts/analyst-weiss-ratings-upgrades-verisk-analytics-nasdaq-vrsk-to-hold-c-2026-12-25/",
+    "label": "MarketBeat, 2026-12-25",
+    "label_en": "MarketBeat, 2026-12-25"
+   }
+  ],
+  "source_published_date": "2026-12-25",
+  "source_date_basis": "Rating action dated 2026-12-25, relayed by MarketBeat, so both bodies carry the marker. Late item: source time, no push.",
+  "תאריך": "2026-12-25",
+  "הועלה": "2026-12-25",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "VRSK"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "cac33141dda35795943ce634fb6eb46539a25f32742840730a42274a27393a1e"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16572",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "KLA ‏(KLAC): וול סטריט זן העלתה את הדירוג ל-Buy מ-Hold",
+  "כותרת_en": "KLA (KLAC): Wall Street Zen upgrades the rating to buy from hold",
+  "summary": "KLA ‏(KLAC): וול סטריט זן העלתה את הדירוג ל-Buy מ-Hold",
+  "summary_en": "KLA (KLAC): Wall Street Zen upgrades the rating to buy from hold",
+  "טקסט": "**Not verified against a primary source**\n\nוול סטריט זן העלתה את הדירוג של KLA ל-Buy מ-Hold. ההמלצה הממוצעת של האנליסטים למניה היא Moderate Buy, עם מחיר יעד ממוצע של 208.48 דולר.\n\nהחברה דיווחה רווח רבעוני של 1.22 דולר למניה, מעל תחזית של 1.18 דולר, והכנסות של 4.14 מיליארד דולר, עלייה של 28.9% לעומת הרבעון המקביל.",
+  "טקסט_en": "**Not verified against a primary source**\n\nWall Street Zen raised its rating on KLA to buy from hold. The analyst consensus on the stock is Moderate Buy, with an average price target of $208.48.\n\nThe company reported quarterly earnings of $1.22 per share, above the $1.18 estimate, on revenue of $4.14 billion, up 28.9% from a year earlier.",
+  "קישור": "https://www.marketbeat.com/instant-alerts/analyst-kla-nasdaq-klac-upgraded-at-wall-street-zen-2026-12-28/",
+  "מקורות": [
+   {
+    "url": "https://www.marketbeat.com/instant-alerts/analyst-kla-nasdaq-klac-upgraded-at-wall-street-zen-2026-12-28/",
+    "label": "MarketBeat, 2026-12-28",
+    "label_en": "MarketBeat, 2026-12-28"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "Rating action dated 2026-12-28, relayed by MarketBeat, so both bodies carry the marker. Fresh item: publish time, push on.",
+  "תאריך": "2026-12-28",
+  "הועלה": "2026-12-28",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "KLAC"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "78215e9918e7db42c7bfba00b4cca7cd3952f42f07d58d8b1bbc82dbce104e73"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16573",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "GoDaddy ‏(GDDY): וול סטריט זן העלתה את הדירוג ל-Buy מ-Hold",
+  "כותרת_en": "GoDaddy (GDDY): Wall Street Zen upgrades the rating to buy from hold",
+  "summary": "GoDaddy ‏(GDDY): וול סטריט זן העלתה את הדירוג ל-Buy מ-Hold",
+  "summary_en": "GoDaddy (GDDY): Wall Street Zen upgrades the rating to buy from hold",
+  "טקסט": "**Not verified against a primary source**\n\nוול סטריט זן העלתה את הדירוג של GoDaddy ל-Buy מ-Hold.\n\nההמלצה הממוצעת של האנליסטים למניה היא Moderate Buy, מתשע המלצות Buy ושמונה Hold, עם מחיר יעד ממוצע של 114.94 דולר. המניה נסחרה ב-105.16 דולר.",
+  "טקסט_en": "**Not verified against a primary source**\n\nWall Street Zen raised its rating on GoDaddy to buy from hold.\n\nThe analyst consensus on the stock is Moderate Buy, from nine Buy and eight Hold ratings, with an average price target of $114.94. The shares traded at $105.16.",
+  "קישור": "https://www.marketbeat.com/instant-alerts/analyst-wall-street-zen-upgrades-godaddy-nyse-gddy-to-buy-2026-12-26/",
+  "מקורות": [
+   {
+    "url": "https://www.marketbeat.com/instant-alerts/analyst-wall-street-zen-upgrades-godaddy-nyse-gddy-to-buy-2026-12-26/",
+    "label": "MarketBeat, 2026-12-26",
+    "label_en": "MarketBeat, 2026-12-26"
+   }
+  ],
+  "source_published_date": "2026-12-26",
+  "source_date_basis": "Rating action dated 2026-12-26, relayed by MarketBeat, so both bodies carry the marker. Late item: source time, no push.",
+  "תאריך": "2026-12-26",
+  "הועלה": "2026-12-26",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "GDDY"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "610bfbc33ef22b129f8f1291a595e1cef98219118df16b026f4d0fb5b7efd8d6"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16574",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "W.W. Grainger ‏(GWW): Weiss העלתה את הדירוג ל-Buy (B+) מ-Buy (B)",
+  "כותרת_en": "W.W. Grainger (GWW): Weiss raises the rating to Buy (B+) from Buy (B)",
+  "summary": "W.W. Grainger ‏(GWW): Weiss העלתה את הדירוג ל-Buy (B+) מ-Buy (B)",
+  "summary_en": "W.W. Grainger (GWW): Weiss raises the rating to Buy (B+) from Buy (B)",
+  "טקסט": "**Not verified against a primary source**\n\nWeiss Ratings העלתה את הדירוג של W.W. Grainger ל-Buy (B+) מ-Buy (B).\n\nההמלצה הממוצעת של האנליסטים למניה נשארה Hold, עם מחיר יעד של 1,409.86 דולר. המניה נסחרה ב-1,425.28 דולר.",
+  "טקסט_en": "**Not verified against a primary source**\n\nWeiss Ratings raised its rating on W.W. Grainger to Buy (B+) from Buy (B).\n\nThe analyst consensus on the stock remained Hold, with a price target of $1,409.86. The shares traded at $1,425.28.",
+  "קישור": "https://www.marketbeat.com/instant-alerts/analyst-weiss-ratings-upgrades-ww-grainger-nyse-gww-to-buy-b-2026-12-24/",
+  "מקורות": [
+   {
+    "url": "https://www.marketbeat.com/instant-alerts/analyst-weiss-ratings-upgrades-ww-grainger-nyse-gww-to-buy-b-2026-12-24/",
+    "label": "MarketBeat, 2026-12-24",
+    "label_en": "MarketBeat, 2026-12-24"
+   }
+  ],
+  "source_published_date": "2026-12-24",
+  "source_date_basis": "Rating action dated 2026-12-24, relayed by MarketBeat, so both bodies carry the marker. Late item: source time, no push.",
+  "תאריך": "2026-12-24",
+  "הועלה": "2026-12-24",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "GWW"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "cb049edf468a1a592bfd1c865f2e91e796aca42f13db81f7e3e6a015495cc89a"
+   }
+  }
  }
 ]
