@@ -75006,8 +75006,8 @@
   "כותרת_en": "Pentagon delists CXMT from the Section 1260H Chinese military companies list",
   "summary": "פנטגון: CXMT מוסרת מרשימת החברות הצבאיות הסיניות לפי סעיף 1260H; ההודעה הוגשה לפרסום",
   "summary_en": "Pentagon delists CXMT from the Section 1260H Chinese military companies list",
-  "טקסט": "משרד ההגנה האמריקאי הוציא את ChangXin Memory Technologies ‏(CXMT) מרשימת החברות הצבאיות הסיניות לפי סעיף 1260H. ההודעה נושאת תאריך 23 בדצמבר, הוגשה לפרסום ב-28 בדצמבר ומיועדת לפרסום ב-29 בדצמבר, כלומר טרם פורסמה רשמית.\n\nההחלטה נומקה בציות לפסק הדין של בית המשפט הפדרלי לערעורים במחוז קולומביה מ-18 באוגוסט 2026 בתביעת Hesai Technology נגד משרד ההגנה. בהודעה נאמר שההסרה נעשית בלי למנוע החזרה של החברה לרשימה בעילות נוספות או משלימות.\n\nמניות הזיכרון ירדו בטרום המסחר: Micron ‏4.2%, Sandisk ‏4.1%, ‏SK hynix (ADR) ‏4.3%, Seagate ‏3% ו-Western Digital ‏2.9%, לפי Investing.com.",
-  "טקסט_en": "The US Defense Department has delisted ChangXin Memory Technologies (CXMT) from the Section 1260H list of Chinese military companies. The notice is dated December 23, was filed for publication on December 28 and is scheduled to publish on December 29, so it is not yet formally published.\n\nThe decision cites compliance with the August 18, 2026 ruling of the US Court of Appeals for the District of Columbia Circuit in Hesai Technology v. Department of Defense. The notice says the removal is without prejudice to relisting the company on additional or supplementary grounds.\n\nMemory shares fell in premarket trading: Micron 4.2%, SanDisk 4.1%, SK hynix ADRs 4.3%, Seagate 3% and Western Digital 2.9%, according to Investing.com.",
+  "טקסט": "משרד ההגנה האמריקאי הוציא את ChangXin Memory Technologies ‏(CXMT) מרשימת החברות הצבאיות הסיניות לפי סעיף 1260H. ההודעה נושאת תאריך 23 בדצמבר, הוגשה לפרסום ב-28 בדצמבר ומיועדת לפרסום ב-29 בדצמבר, כלומר טרם פורסמה רשמית.\n\nההחלטה נומקה בציות לפסק הדין של בית המשפט הפדרלי לערעורים במחוז קולומביה מ-18 באוגוסט 2026 בתביעת Hesai Technology נגד משרד ההגנה. בהודעה נאמר שההסרה נעשית בלי למנוע החזרה של החברה לרשימה בעילות נוספות או משלימות.\n\nמניות הזיכרון ירדו בטרום המסחר: Micron ‏4.2%, Sandisk ‏4.1%, ‏SK hynix (ADR) ‏4.3%, Seagate ‏3% ו-Western Digital ‏2.9%, לפי Investing.com.\n\nלפי Investor's Business Daily, ההסרה מרשימת 1260H נעשתה \"בלי דעה קדומה\" (without prejudice), כלומר המחלקה יכולה להחזיר את CXMT לרשימה בעילות נוספות. ה-IBD מציין גם שהמחלקה הסתמכה על פסיקת בית משפט פדרלי מאוגוסט בעניין יצרנית הלידאר הסינית חסאי, ושהחברה היא יצרנית ה-DRAM הגדולה בסין ומתחרה של מיקרון, סמסונג וסקיי היניקס.",
+  "טקסט_en": "The US Defense Department has delisted ChangXin Memory Technologies (CXMT) from the Section 1260H list of Chinese military companies. The notice is dated December 23, was filed for publication on December 28 and is scheduled to publish on December 29, so it is not yet formally published.\n\nThe decision cites compliance with the August 18, 2026 ruling of the US Court of Appeals for the District of Columbia Circuit in Hesai Technology v. Department of Defense. The notice says the removal is without prejudice to relisting the company on additional or supplementary grounds.\n\nMemory shares fell in premarket trading: Micron 4.2%, SanDisk 4.1%, SK hynix ADRs 4.3%, Seagate 3% and Western Digital 2.9%, according to Investing.com.\n\nAccording to Investor's Business Daily, the removal from the Section 1260H list was made \"without prejudice\", meaning the department could add CXMT back on additional grounds. IBD also notes the department relied on an August federal court ruling in the case of Chinese lidar maker Hesai, and that CXMT is China's largest DRAM maker and a competitor to Micron, Samsung and SK Hynix.",
   "קישור": "https://public-inspection.federalregister.gov/2026-26493.pdf",
   "מקורות": [
    {
@@ -75024,6 +75024,11 @@
     "url": "https://ph.investing.com/news/stock-market-news/memory-stocks-slide-as-pentagon-removes-chinas-cxmt-from-section-1260h-list-2769127",
     "label": "Investing.com, 28 בדצמבר",
     "label_en": "Investing.com, December 28"
+   },
+   {
+    "url": "https://www.investors.com/news/technology/micron-stock-drops-pentagon-lifts-china-cxmt-ban/",
+    "label": "Investor's Business Daily, 28 בדצמבר",
+    "label_en": "Investor's Business Daily, December 28"
    }
   ],
   "source_published_date": "2026-12-28",
@@ -75036,7 +75041,7 @@
   "_translation": {
    "en": {
     "schema_version": 1,
-    "source_hash": "06e88d482849f2a9a3b701dd166d771bb12f85fe4e506cf58f2a4b940ab14de6"
+    "source_hash": "97fa6a712452ad694278f5e1bfb2c6ad8de4b7c76c17cd9f6f1a24c6ca502b9e"
    }
   }
  },
@@ -75929,6 +75934,51 @@
    "en": {
     "schema_version": 1,
     "source_hash": "8cfb5993fdcaa720c6c208d07dfb7cecd526f012c10451e636e0ff9172a680bb"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16613",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "מיקרון ‏(MU): CLSA הורידה את מחיר היעד ל-1,300 דולר מ-1,700 דולר, בהמלצת Outperform",
+  "כותרת_en": "Micron (MU): CLSA cuts the price target to $1,300 from $1,700, keeps Outperform",
+  "summary": "מיקרון ‏(MU): CLSA הורידה את מחיר היעד ל-1,300 דולר מ-1,700 דולר, בהמלצת Outperform",
+  "summary_en": "Micron (MU): CLSA cuts the price target to $1,300 from $1,700, keeps Outperform",
+  "טקסט": "**Not verified against a primary source**\n\nCLSA הורידה ב-28 בדצמבר את מחיר היעד למיקרון ל-1,300 דולר מ-1,700 דולר, בהמלצת Outperform שלא שונתה. הבנק קיצץ את תחזית הרווח התפעולי ב-6% לשנת הכספים 2027 וב-16% לשנת 2028, על הנחות תמחור שמרניות יותר בשוק הזיכרונות, אך אמר שהחולשה בביקוש ניתנת לניהול.\n\nההורדה מגיעה אחרי שמיקרון דיווחה ב-17 בדצמבר על הכנסות שיא של 63.61 מיליארד דולר ברבעון הראשון של שנת הכספים 2027, עם רווח גולמי של 87%, והנחתה הכנסות של כ-68 מיליארד דולר לרבעון הבא.",
+  "טקסט_en": "**Not verified against a primary source**\n\nCLSA cut its price target on Micron to $1,300 from $1,700 on December 28, keeping an Outperform rating. The bank trimmed its operating profit forecast by 6% for fiscal 2027 and by 16% for fiscal 2028 on more conservative memory pricing assumptions, but said the demand weakness is manageable.\n\nThe cut follows Micron's December 17 report of record first-quarter fiscal 2027 revenue of $63.61 billion with an 87% gross margin, and guidance of about $68 billion for the next quarter.",
+  "קישור": "https://www.ad-hoc-news.de/boerse/news/unternehmensnachrichten/micron-s-172-billion-backlog-meets-a-wall-street-that-can-t-agree-on-memory-pricing/70705745",
+  "מקורות": [
+   {
+    "url": "https://www.ad-hoc-news.de/boerse/news/unternehmensnachrichten/micron-s-172-billion-backlog-meets-a-wall-street-that-can-t-agree-on-memory-pricing/70705745",
+    "label": "ad-hoc-news, 28 בדצמבר",
+    "label_en": "ad-hoc-news, December 28"
+   },
+   {
+    "url": "https://www.aastocks.com/en/stocks/news/aafn-con/NOW.1561147/top-news/AAFN",
+    "label": "AAStocks, 28 בדצמבר",
+    "label_en": "AAStocks, December 28"
+   },
+   {
+    "url": "https://diesignal.com/articles/bofa-lifts-micron-target-to-1-100-clsa-cuts-to-1-300-on-hbm-split",
+    "label": "Die Signal, 28 בדצמבר",
+    "label_en": "Die Signal, December 28"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "CLSA note of Dec 28, 2026 reported by ad-hoc-news, AAStocks and Die Signal with the same target and rating; carrier relay, marker included. Fresh item: publish time, push on.",
+  "תאריך": "2026-12-28 20:14",
+  "הועלה": "2026-12-28 20:14",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "MU"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "e16387014e5042cc9cb877e867fe1d922d517182fcd0cef82c1a780dc1a2bcd9"
    }
   }
  }
