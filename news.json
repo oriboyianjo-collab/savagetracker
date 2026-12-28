@@ -84839,5 +84839,180 @@
     "source_hash": "b884305bc7b816bf41ef2f305e6cf44d2b32cce8e0e350a99d0dd80349d692bd"
    }
   }
+ },
+ {
+  "מזהה": "n-16514",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "A.O. Smith (AOS): העסקים בסין יוצגו כפעילות מופסקת וכזמינה למכירה לקראת מכירת 81% מהם ל-CPE",
+  "כותרת_en": "A.O. Smith (AOS): China business to be shown as discontinued operations and held for sale ahead of the 81% sale to CPE",
+  "summary": "A.O. Smith (AOS): העסקים בסין יוצגו כפעילות מופסקת וכזמינה למכירה לקראת מכירת 81% מהם ל-CPE",
+  "summary_en": "A.O. Smith (AOS): China business to be shown as discontinued operations and held for sale ahead of the 81% sale to CPE",
+  "טקסט": "ב-21 בדצמבר 2026 דיווחה A.O. Smith (AOS) בדוח 8-K כי העסקים בסין שלה עומדים בקריטריונים לסיווג כזמינים למכירה, ושהמכירה צפויה להשפיע באופן מהותי על פעילותה ותוצאותיה הכספיות. לפי הדוח, באוקטובר 2026 נחתמו הסכמים מחייבים עם קרן CPE שלפיהם תרכוש CPE 81% מחברת האחזקות של העסקים בסין, A.O. Smith (China) Investment, בכפוף לאישורים רגולטוריים ולתנאי סגירה מקובלים. עם השלמת העסקה תשמור A.O. Smith על 19% מאותה חברה, ותמשיך לקבל תמלוגים במסגרת רישיון ארוך טווח לשימוש במותג בסין. החברה מצפה שהעסקה תושלם במחצית הראשונה של 2027. החל מדוחות הרבעון הרביעי והשנה המלאה של 2026 ובדוח השנתי ל-2026, יציג התאגיד את נכסי והתחייבויות העסקים בסין כזמינים למכירה ואת תוצאותיהם כפעילות מופסקת, והתקופות הקודמות יוצגו מחדש בהתאם. החברה הדגישה שההצגה מחדש אינה תיקון של דוחות קודמים, וכי המידע הכספי המתואם נכלל בנספח 99.1 לדוח.",
+  "טקסט_en": "On December 21, 2026, A.O. Smith (AOS) reported in an 8-K filing that its China business meets the criteria to be classified as held for sale, and that the transaction is expected to have a major effect on its operations and financial results. According to the filing, definitive agreements were signed in October 2026 with the CPE investment firm under which CPE will acquire 81% of A.O. Smith (China) Investment, the holding company for the China business, subject to regulatory approvals and customary closing conditions. On closing, A.O. Smith will keep a 19% interest and will continue to receive royalties under a long-term license of the A. O. Smith brand in China. The company expects the transaction to close in the first half of 2027. Beginning with its fourth-quarter and full-year 2026 disclosures and its 2026 annual report, the company will present the China business assets and liabilities as held for sale and its results as discontinued operations, with prior periods recast. The company stressed that the recast is not a restatement of previous filings and that the recast financial information is included in Exhibit 99.1 to the filing.",
+  "קישור": "https://www.sec.gov/Archives/edgar/data/91142/000009114226000111/aos-20261221.htm",
+  "מקורות": [
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/91142/000009114226000111/aos-20261221.htm",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-21",
+  "source_date_basis": "A.O. Smith Form 8-K, event date Dec 21, 2026, filed Dec 22, read in full from SEC EDGAR. The October 27 agreement with CPE is already covered by n-0415; this card covers the held-for-sale and discontinued-operations classification and the recast, which n-0415 does not. Recast figures are in Exhibit 99.1 and are not restated here. Late item, historical, no push.",
+  "תאריך": "2026-12-21",
+  "הועלה": "2026-12-21",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "AOS"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "0ef068f2021535519a39770ea5dcf5217d9c7d187994dc52e1a442cdba7d077f"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16515",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Alphabet (GOOGL): גוגל מגבילה את Gemini מלסייע בשבירת הצפנה נפוצה",
+  "כותרת_en": "Alphabet (GOOGL): Google restricts Gemini from helping break widely used encryption",
+  "summary": "Alphabet (GOOGL): גוגל מגבילה את Gemini מלסייע בשבירת הצפנה נפוצה",
+  "summary_en": "Alphabet (GOOGL): Google restricts Gemini from helping break widely used encryption",
+  "טקסט": "ב-27 בדצמבר 2026 הודיעה Google DeepMind כי החלה לפרוס הגנות ייעודיות במודלים האחרונים של Gemini, ובהם Carbon ו-Neon, שנועדו למנוע שימוש במודל כדי לשבור סכמות הצפנה נפוצות, להחליש הנחות יסוד של הצפנה או לצמצם פערים בין מחלקות סיבוכיות שיש להן השלכה על הצפנה. במקביל הודיעה החברה כי תעדכן את מדיניות השימושים האסורים שלה כך שיובהר שאסור להשתמש במודלים כדי לפגוע באבטחת הצפנה נפוצה. לפי ההודעה, ההגנות צפויות להשפיע רק על מספר קטן של בקשות ספציפיות מאוד, ומגני סייבר יוכלו להמשיך להשתמש ב-Gemini, בין השאר להעברת קוד להצפנה פוסט-קוונטית ולסקירות אבטחה, וגם לימוד אקדמי של הצפנה ימשיך להיתמך. החברה הודתה שההגנות עלולות לסרב לעיתים לבקשות לגיטימיות. ברקע, ב-2 בדצמבר 2026 פרסמו ה-NSA, ה-CISA ומשרד מנהל הסייבר הלאומי בארה״ב הנחיה להאיץ את המעבר להצפנה פוסט-קוונטית, וגוגל הצטרפה לשבע מעבדות בינה מלאכותית ולחברות אינטרנט נוספות בהתחייבות לתמוך במעבר.",
+  "טקסט_en": "On December 27, 2026, Google DeepMind said it had begun rolling out dedicated safeguards in its latest Gemini models, presently Carbon and Neon, intended to prevent using Gemini to break widely used cryptographic schemes, weaken hardness assumptions underlying cryptography, or reduce gaps between computational complexity classes in ways that affect cryptography. The company also said it will update its Generative AI Prohibited Use Policy to make explicit that using its models to reduce the security of widely used cryptography is prohibited. According to the announcement, the guardrails are expected to affect only a limited number of very specific requests; cyber defenders can still use Gemini, including to port code to post-quantum cryptography and to run security reviews, and academic study of cryptography remains supported. The company acknowledged the safeguards may occasionally refuse legitimate requests. In the background, on December 2, 2026, the NSA, CISA and the Office of the National Cyber Director issued an advisory urging an accelerated migration to post-quantum encryption, and Google joined seven other AI labs and internet companies in a pledge to support the transition.",
+  "קישור": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+  "מקורות": [
+   {
+    "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-27",
+  "source_date_basis": "Google DeepMind blog post dated Dec 27, 2026, read in full; the model names Carbon and Neon and the December 2 NSA/CISA/ONCD advisory are from the post itself. The December 2 advisory is cited as background, not as a new event. Distinct from n-14001 and n-10741. Late item, historical, no push.",
+  "תאריך": "2026-12-27",
+  "הועלה": "2026-12-27",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "GOOGL"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "f44e5777eb05f393d9841ae883d5549c44e60521c8930c2ef5126dc5b12db176"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16516",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Astera Labs (ALAB): וול סטריט זן העלתה את דירוג המודל ל-Buy מ-Hold",
+  "כותרת_en": "Astera Labs (ALAB): Wall Street Zen upgraded its model rating to Buy from Hold",
+  "summary": "Astera Labs (ALAB): וול סטריט זן העלתה את דירוג המודל ל-Buy מ-Hold",
+  "summary_en": "Astera Labs (ALAB): Wall Street Zen upgraded its model rating to Buy from Hold",
+  "טקסט": "**Not verified against a primary source**\n\nוול סטריט זן (Wall Street Zen) העלתה את דירוג המודל שלה למניית Astera Labs (ALAB) מ-Hold ל-Buy, בהערכה שפורסמה ביום שבת, 26 בדצמבר 2026, לפי Watch List News. מדובר בדירוג מודל כמותי ולא בהערת אנליסט, ולא נמסר עמו מחיר יעד. בעמוד המניה של וול סטריט זן מוצג כעת דירוג Buy (B), בהתאם להעלאה. ההעלאה מיוחסת לדיווח משני ולא אומתה מול הודעה מתוארכת של וול סטריט זן עצמה.",
+  "טקסט_en": "**Not verified against a primary source**\n\nWall Street Zen upgraded its model rating on Astera Labs (ALAB) from Hold to Buy in an assessment published on December 26, 2026 (a Saturday), according to Watch List News. This is a quantitative model grade rather than an analyst note, and no price target accompanies it. Wall Street Zen's ALAB page currently shows a Zen Rating of Buy (B), consistent with the upgrade. The upgrade is carried by a secondary report and was not confirmed against a dated Wall Street Zen notice of its own.",
+  "קישור": "https://www.watchlistnews.com/wall-street-zen-upgrades-astera-labs-nasdaqalab-to-buy/11352184.html",
+  "מקורות": [
+   {
+    "url": "https://www.watchlistnews.com/wall-street-zen-upgrades-astera-labs-nasdaqalab-to-buy/11352184.html",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-26",
+  "source_date_basis": "Zen model grade change reported by Watch List News on Dec 28, dated Saturday Dec 26; Zen publishes no dated notice of its own, hence the carrier marker. Zen's ALAB page read on Dec 28 shows a Zen Rating of Buy (B), consistent with the upgrade. No ALAB Zen card exists in the archive. Late item, historical, no push.",
+  "תאריך": "2026-12-26",
+  "הועלה": "2026-12-26",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "ALAB"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "28865d9c151707cc199f1e9714e9ca5c2c220cf22181d8e7a78e06f0bfd43fdf"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16517",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "CBRE Group (CBRE): וול סטריט זן העלתה את דירוג המודל ל-Buy מ-Hold",
+  "כותרת_en": "CBRE Group (CBRE): Wall Street Zen upgraded its model rating to Buy from Hold",
+  "summary": "CBRE Group (CBRE): וול סטריט זן העלתה את דירוג המודל ל-Buy מ-Hold",
+  "summary_en": "CBRE Group (CBRE): Wall Street Zen upgraded its model rating to Buy from Hold",
+  "טקסט": "**Not verified against a primary source**\n\nוול סטריט זן (Wall Street Zen) העלתה את דירוג המודל שלה למניית CBRE Group (CBRE) מ-Hold ל-Buy, בהערכה שפורסמה ביום שני, 28 בדצמבר 2026, לפי MarketBeat. מדובר בדירוג מודל כמותי ולא בהערת אנליסט, ולא נמסר עמו מחיר יעד. בעמוד המניה של וול סטריט זן מוצג כעת דירוג Buy (B), בהתאם להעלאה. ההעלאה מיוחסת לדיווח משני ולא אומתה מול הודעה מתוארכת של וול סטריט זן עצמה.",
+  "טקסט_en": "**Not verified against a primary source**\n\nWall Street Zen upgraded its model rating on CBRE Group (CBRE) from Hold to Buy in an assessment published on December 28, 2026 (a Monday), according to MarketBeat. This is a quantitative model grade rather than an analyst note, and no price target accompanies it. Wall Street Zen's CBRE page currently shows a Zen Rating of Buy (B), consistent with the upgrade. The upgrade is carried by a secondary report and was not confirmed against a dated Wall Street Zen notice of its own.",
+  "קישור": "https://www.marketbeat.com/instant-alerts/analyst-cbre-group-nyse-cbre-stock-rating-upgraded-by-wall-street-zen-2026-12-28/",
+  "מקורות": [
+   {
+    "url": "https://www.marketbeat.com/instant-alerts/analyst-cbre-group-nyse-cbre-stock-rating-upgraded-by-wall-street-zen-2026-12-28/",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "Zen model grade change reported by MarketBeat on Dec 28, dated Monday Dec 28; Zen publishes no dated notice of its own, hence the carrier marker. Zen's CBRE page read on Dec 28 shows a Zen Rating of Buy (B), consistent with the upgrade. No CBRE Zen card exists in the archive. Fresh.",
+  "תאריך": "2026-12-28",
+  "הועלה": "2026-12-28",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "CBRE"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "25a417ddaad7ae5836e0099f2a3503cc3e8fcd034be48b030840923e910829cc"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16518",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Jacobs Solutions (J): וול סטריט זן העלתה את דירוג המודל ל-Buy מ-Hold",
+  "כותרת_en": "Jacobs Solutions (J): Wall Street Zen upgraded its model rating to Buy from Hold",
+  "summary": "Jacobs Solutions (J): וול סטריט זן העלתה את דירוג המודל ל-Buy מ-Hold",
+  "summary_en": "Jacobs Solutions (J): Wall Street Zen upgraded its model rating to Buy from Hold",
+  "טקסט": "**Not verified against a primary source**\n\nוול סטריט זן (Wall Street Zen) העלתה את דירוג המודל שלה למניית Jacobs Solutions (J) מ-Hold ל-Buy, בהערכה שפורסמה ביום שני, 21 בדצמבר 2026, לפי Markets Daily. מדובר בדירוג מודל כמותי ולא בהערת אנליסט, ולא נמסר עמו מחיר יעד. בעמוד המניה של וול סטריט זן עדיין מוצג דירוג Hold (C), עם נתוני מחיר שעודכנו ב-22 באוקטובר, כלומר העמוד טרם עדכן את ההעלאה. גם כאן מדובר בדיווח משני ולא בהודעה מתוארכת של וול סטריט זן.",
+  "טקסט_en": "**Not verified against a primary source**\n\nWall Street Zen upgraded its model rating on Jacobs Solutions (J) from Hold to Buy in an assessment published on December 21, 2026 (a Monday), according to Markets Daily. This is a quantitative model grade rather than an analyst note, and no price target accompanies it. Wall Street Zen's Jacobs page still shows a Zen Rating of Hold (C), with price data updated October 22, so the page has not caught up with the reported upgrade. The upgrade is likewise carried by a secondary report rather than a dated Wall Street Zen notice.",
+  "קישור": "https://www.themarketsdaily.com/2026/12/24/jacobs-solutions-nysej-upgraded-at-wall-street-zen.html",
+  "מקורות": [
+   {
+    "url": "https://www.themarketsdaily.com/2026/12/24/jacobs-solutions-nysej-upgraded-at-wall-street-zen.html",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-21",
+  "source_date_basis": "Zen model grade change described as released on Monday Dec 21, reported by Markets Daily on Dec 24; Zen publishes no dated notice of its own, hence the carrier marker. Zen's Jacobs page read on Dec 28 still shows a Zen Rating of Hold (C) with price data updated Oct 22, so the page has not caught up with the reported upgrade. The Truist action in the archive is n-12926. Late item, historical, no push.",
+  "תאריך": "2026-12-21",
+  "הועלה": "2026-12-21",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "J"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "2d39e3db502128b822055feeaf041bfc46af7c20412afc5af17053c3c6252d95"
+   }
+  }
  }
 ]
