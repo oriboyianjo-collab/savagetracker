@@ -418,6 +418,16 @@ main:has(#wlLists.wl-sw-l,#wlLists.wl-sw-r){overflow-x:clip}
 .sheet .grab{width:44px;height:5px;border-radius:99px;background:var(--bg-cbd5e1);margin:4px auto 10px}
 .sheet h3{margin:0 0 12px;font-size:1.15rem;display:flex;justify-content:space-between;align-items:center}
 .sheet h3 .x{border:0;background:var(--bg-f1f5f9);border-radius:12px;width:44px;height:44px;font-size:1.1rem;cursor:pointer}
+/* ===== v502: share sheet (The Footnote / Frontier / News) ===== */
+.sh-list{display:flex;flex-direction:column;margin:-2px 0 0}
+.sh-row{display:flex;align-items:center;gap:14px;width:100%;min-height:52px;padding:7px 2px;border:0;border-top:1px solid var(--border);background:none;color:var(--text);font:inherit;font-size:1rem;text-align:start;cursor:pointer;text-decoration:none;box-sizing:border-box}
+.sh-row:first-child{border-top:0}
+.sh-row:active{background:var(--bg-f1f5f9)}
+.sh-ico{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--sh-c,#64748b);color:#fff}
+.sh-ico svg{width:18px;height:18px;display:block}
+.sh-lbl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+html.dark .sh-x .sh-ico{box-shadow:inset 0 0 0 1px #4a5a72}
+html.dark .sh-row:active{background:#111b2e}
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .fgrid .full{grid-column:1/-1}
 label.f{display:block}
@@ -11275,11 +11285,53 @@ function bankApply(){
 const FNLANG_KEY='portfolioTracker.footnoteLang';
 const FN_SAVED_KEY='portfolioTracker.footnoteSaved.v1';
 const SHARE_ICON='<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>';
-async function shareArticle({title,text,url,lang}){
-  const data={title,text,url};
-  if(navigator.share){try{await navigator.share(data);return;}catch(e){if(e?.name==='AbortError')return;}}
-  try{await navigator.clipboard.writeText(url);toast(lang==='en'?'Link copied':'הקישור הועתק');}
-  catch(_){toast(lang==='en'?'Could not share':'לא ניתן לשתף');}
+// v502: one in-app share sheet for every share button. Inside the Android WebView navigator.share is missing and the old
+// clipboard fallback was unreliable, so the sheet is the whole flow: five targets open outside the app, or the link is copied.
+const SHARE_ICONS={
+  wa:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2.5a9.4 9.4 0 0 0-8.1 14.14L2.5 21.5l4.98-1.4A9.4 9.4 0 1 0 12.04 2.5Zm0 1.72a7.68 7.68 0 0 1 0 15.36 7.7 7.7 0 0 1-3.9-1.06l-.28-.17-2.95.83.84-2.87-.18-.29a7.68 7.68 0 0 1 6.47-11.8Zm-3.2 3.6c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.44 1.03 2.6c.13.18 1.75 2.8 4.3 3.8 2.12.83 2.55.66 3.01.62.46-.04 1.5-.6 1.71-1.2.21-.6.21-1.1.15-1.2-.06-.11-.23-.17-.48-.3-.25-.12-1.49-.73-1.72-.81-.23-.09-.4-.13-.57.12-.17.25-.65.83-.8 1-.15.17-.29.19-.54.06-.25-.12-1.06-.39-2.02-1.25-.75-.66-1.25-1.48-1.4-1.73-.14-.25-.01-.39.11-.51.11-.11.25-.29.38-.44.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.55-1.36-.76-1.85-.19-.46-.39-.47-.57-.47h-.5Z"/></svg>',
+  tg:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M21.9 4.3 2.9 11.6c-1 .37-.98 1.7.03 2l4.5 1.35 1.72 5.2c.26.78 1.3.94 1.8.25l2.4-3.24 4.6 3.36c.6.44 1.45.12 1.62-.6l3.2-14.3c.16-.75-.55-1.35-1.27-1.1ZM9.9 14.1l-.3 3.9-1.2-3.7 8.6-6.2-7.1 6Z"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.53 3h3.2l-6.99 7.99L21.99 21h-6.4l-5.02-6.56L4.8 21H1.6l7.3-8.35L1.4 3h6.56l4.6 6.08L17.53 3Zm-1.12 16.05h1.77L7.7 4.85H5.8l10.6 14.2Z"/></svg>',
+  fb:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13.5 21v-7.2h2.6l.4-3h-3V8.9c0-.87.24-1.46 1.5-1.46h1.6V4.75c-.28-.04-1.24-.12-2.35-.12-2.33 0-3.92 1.42-3.92 4.02v2.15H8v3h2.33V21h3.17Z"/></svg>',
+  mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4.2 7.5 7.8 5.4 7.8-5.4"/></svg>',
+  link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.2 13.8a3.6 3.6 0 0 0 5.1 0l2.6-2.6a3.6 3.6 0 1 0-5.1-5.1l-1.2 1.2"/><path d="M13.8 10.2a3.6 3.6 0 0 0-5.1 0l-2.6 2.6a3.6 3.6 0 1 0 5.1 5.1l1.2-1.2"/></svg>'
+};
+const shareText=(en,he)=>I18n.language==='en'?en:he;
+function shareCopyLink(url){
+  return Promise.resolve().then(()=>navigator.clipboard.writeText(url)).then(()=>true).catch(()=>{
+    try{
+      const ta=document.createElement('textarea');ta.value=url;ta.setAttribute('readonly','');
+      ta.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0';
+      document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,url.length);
+      const ok=document.execCommand('copy');ta.remove();return ok;
+    }catch(_){return false;}
+  });
+}
+const openShareSheet=navSheet('share',payload=>{
+  const title=String(payload?.title||'').trim()||document.title;
+  const url=String(payload?.url||location.href);
+  const et=encodeURIComponent(title),eu=encodeURIComponent(url);
+  const rows=[
+    {k:'wa',label:'WhatsApp',color:'#25d366',href:`https://wa.me/?text=${encodeURIComponent(title+'\n'+url)}`},
+    {k:'tg',label:'Telegram',color:'#2aabee',href:`https://t.me/share/url?url=${eu}&text=${et}`},
+    {k:'x',label:'X',color:'#0f1419',href:`https://x.com/intent/tweet?text=${et}&url=${eu}`},
+    {k:'fb',label:'Facebook',color:'#1877f2',href:`https://www.facebook.com/sharer/sharer.php?u=${eu}`},
+    {k:'mail',label:'Email',color:'#64748b',href:`mailto:?subject=${et}&body=${encodeURIComponent(title+'\n\n'+url)}`},
+    {k:'link',label:shareText('Copy link','העתק קישור'),color:'#334155'}
+  ];
+  const heading=shareText('Share article','שיתוף כתבה');
+  // The five targets are real <a href> rows: Android WebView's onCreateWindow() only sees a tapped link
+  // (getHitTestResult().getExtra()) and gets null from a window.open() call inside a button's handler.
+  const rowHtml=r=>r.k==='link'
+    ?`<button type="button" class="sh-row sh-link" data-sh="link" style="--sh-c:${r.color}"><span class="sh-ico">${SHARE_ICONS.link}</span><span class="sh-lbl">${esc(r.label)}</span></button>`
+    :`<a class="sh-row sh-${r.k}" data-sh="${r.k}" href="${esc(r.href)}"${r.k==='mail'?'':' target="_blank" rel="noopener noreferrer"'} style="--sh-c:${r.color}"><span class="sh-ico">${SHARE_ICONS[r.k]}</span><span class="sh-lbl">${esc(r.label)}</span></a>`;
+  openSheet(`<h3 class="sh-h"><span>${esc(heading)}</span><button type="button" class="x" data-close aria-label="${esc(shareText('Close','סגירה'))}">✕</button></h3><div class="sh-list" role="group" aria-label="${esc(heading)}">${rows.map(rowHtml).join('')}</div>`);
+  $('sheetBody').querySelectorAll('[data-sh]').forEach(el=>{el.onclick=()=>{
+    closeSheet();   // an <a> row keeps its default navigation (no preventDefault)
+    if(el.dataset.sh==='link')shareCopyLink(url).then(ok=>toast(ok?shareText('Link copied','הקישור הועתק'):shareText('Could not copy the link','לא ניתן להעתיק את הקישור')));
+  };});
+},()=>'share');
+function shareArticle({title,url}){
+  return openShareSheet({title:title||'',url:url||location.href});
 }
 const FN_BOOKMARK_ICON='<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4.5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v16l-6-4.5-6 4.5Z"/></svg>';
 // Editorial must reassess the personal-interest statement before publishing future articles.
@@ -13494,7 +13546,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 501;
+const APP_VER = 502;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{
@@ -14320,7 +14372,7 @@ function alGoto(kind, sym, key){
     setTab('frontier');return;
   }
   if(kind==='footnote'){
-    alFocus=null;
+    alFocus=null;alDeep=true;   // v502: same as Frontier – a deep link opens the article at the top, not at the restored scroll
     fnAlertTarget=/^fn\|([a-z0-9][a-z0-9-]{0,95})$/.exec(key||'')?.[1]||null;
     if($('sheet').classList.contains('open'))closeSheet();
     setTab('footnote');return;
