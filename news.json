@@ -73403,8 +73403,8 @@
   "כותרת_en": "US to ease defense export rules for Japan and South Korea; major systems stay restricted",
   "summary": "ארה״ב מקלה את כללי יצוא הציוד הביטחוני ליפן ולדרום קוריאה; מערכות מרכזיות יישארו מוגבלות",
   "summary_en": "US to ease defense export rules for Japan and South Korea; major systems stay restricted",
-  "טקסט": "**Not verified against a primary source**\n\nמשרד החוץ האמריקאי צפוי לפשט את ההליכים ליצוא ציוד צבאי לא רגיש לבעלות ברית כמו יפן ודרום קוריאה, במטרה להקל על שיתוף פעולה בין התעשיות הביטחוניות, כך דיווח ניקיי ב-28 בדצמבר 2026. לפי הדיווח, ההליכים המקלים נועדו לחזק גם שיתוף פעולה בבניית אוניות.\n\nקודם לכן דיווח Korea Economic Daily, ב-24 בדצמבר 2026, שארה״ב מקלה את מגבלות היצוא על ציוד ביטחוני שמכיל רכיבים מתוצרתה, עבור בעלות ברית ובהן דרום קוריאה. לפי הדיווח, שינוי בכללי ITAR יקל על יצוא חוזר של מערכות נשק שמכילות חלקים אמריקאים, אך מערכות מרכזיות וציוד רגיש יישארו תחת מגבלות. לפי אותו דיווח, ההקלה אמורה להקל על יצרניות נשק בקוריאה למכור מוצרים שלהן למדינות שלישיות.\n\nשני הדיווחים מתארים מהלך מתוכנן של הממשל, ולא החלטה שכבר נכנסה לתוקף או רשימת מערכות שאושרו.",
-  "טקסט_en": "**Not verified against a primary source**\n\nThe US State Department will simplify procedures for exporting nonsensitive military equipment to allies such as Japan and South Korea, aiming to make defense industry cooperation easier, Nikkei reported on December 28, 2026. The streamlined procedures are also meant to support cooperation in shipbuilding.\n\nEarlier, the Korea Economic Daily reported on December 24, 2026 that the US is easing export restrictions on defense equipment containing US-made components for key allies including South Korea. According to that report, changes to ITAR rules will make it easier to re-export weapons containing US-made parts, while major systems and sensitive equipment stay restricted, and the relief is expected to help Korean weapons makers sell to third countries.\n\nBoth reports describe a planned move by the administration, not a decision already in force or a list of approved systems.",
+  "טקסט": "**Not verified against a primary source**\n\nמשרד החוץ האמריקאי צפוי לפשט את ההליכים ליצוא ציוד צבאי לא רגיש לבעלות ברית כמו יפן ודרום קוריאה, במטרה להקל על שיתוף פעולה בין התעשיות הביטחוניות, כך דיווח ניקיי ב-28 בדצמבר 2026. לפי הדיווח, ההליכים המקלים נועדו לחזק גם שיתוף פעולה בבניית אוניות.\n\nקודם לכן דיווח Korea Economic Daily, ב-24 בדצמבר 2026, שארה״ב מקלה את מגבלות היצוא על ציוד ביטחוני שמכיל רכיבים מתוצרתה, עבור בעלות ברית ובהן דרום קוריאה. לפי הדיווח, שינוי בכללי ITAR יקל על יצוא חוזר של מערכות נשק שמכילות חלקים אמריקאים, אך מערכות מרכזיות וציוד רגיש יישארו תחת מגבלות. לפי אותו דיווח, ההקלה אמורה להקל על יצרניות נשק בקוריאה למכור מוצרים שלהן למדינות שלישיות.\n\nהמהלך מתוכנן וטרם נכנס לתוקף.",
+  "טקסט_en": "**Not verified against a primary source**\n\nThe US State Department will simplify procedures for exporting nonsensitive military equipment to allies such as Japan and South Korea, aiming to make defense industry cooperation easier, Nikkei reported on December 28, 2026. The streamlined procedures are also meant to support cooperation in shipbuilding.\n\nEarlier, the Korea Economic Daily reported on December 24, 2026 that the US is easing export restrictions on defense equipment containing US-made components for key allies including South Korea. According to that report, changes to ITAR rules will make it easier to re-export weapons containing US-made parts, while major systems and sensitive equipment stay restricted, and the relief is expected to help Korean weapons makers sell to third countries.\n\nThe move is planned and not yet in force.",
   "קישור": "https://asia.nikkei.com/politics/defense/us-to-relax-rules-on-weapons-exports-to-japan-south-korea",
   "מקורות": [
    {
@@ -73428,7 +73428,7 @@
   "_translation": {
    "en": {
     "schema_version": 1,
-    "source_hash": "e63b8e3541c236893d656b7ebd83a86a2f39b196bac0633fec74164dff5b016d"
+    "source_hash": "b4a3591086d1526619a5202d5e46ac4ca43c40c060025cf18548853d194cba91"
    }
   }
  },
@@ -73464,6 +73464,49 @@
    "en": {
     "schema_version": 1,
     "source_hash": "16428b0d6e6ca2787a78680936ab6202049fe3b77c2ccf3f4a89208614f6fc2f"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16552",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "הודו, נובמבר: הייצור התעשייתי עלה ב-2.8% לעומת שנה קודם, לעומת 14.2% באוקטובר",
+  "כותרת_en": "India November industrial output rises 2.8% year on year, after revised 14.2% in October",
+  "summary": "הודו, נובמבר: הייצור התעשייתי עלה ב-2.8% לעומת שנה קודם, לעומת 14.2% באוקטובר",
+  "summary_en": "India November industrial output rises 2.8% year on year, after revised 14.2% in October",
+  "טקסט": "**Not verified against a primary source**\n\nלשכת הסטטיסטיקה הלאומית של הודו דיווחה ב-28 בדצמבר 2026 שהייצור התעשייתי (IIP) עלה בנובמבר ב-2.8% לעומת נובמבר 2025, לאחר עלייה של 14.2% באוקטובר, נתון שתוקן כלפי מעלה מהערכה ראשונית של 13.2%. מדד ה-IIP הכולל עמד על 117.8 בנובמבר, לעומת 114.6 בנובמבר 2025.\n\nלפי הפילוח: כרייה וחציבה ירדו ב-4.7%, הייצור עלה ב-2.8%, אספקת חשמל וגז עלתה ב-9.8%, ואספקת מים, ביוב וניהול פסולת עלו ב-5.1%. בענף הייצור 13 מתוך 23 קבוצות ענפיות רשמו צמיחה חיובית לעומת נובמבר 2025; שלושת התורמים הגדולים היו כלי רכב, נגררים וקרוואנים (8.8%), ציוד חשמלי (15.3%) ומכונות וציוד (9.3%).\n\nלפי סיווג לפי שימוש עלו סחורות ביניים ב-6.2%, סחורות ראשוניות ב-3.8%, סחורות הון ב-3.4% וסחורות לתשתיות ולבנייה ב-1.8%. מוצרי צריכה בני-קיימא ירדו ב-0.9% ומוצרי צריכה שאינם בני-קיימא ירדו ב-0.7%.\n\nבתקופה אפריל-נובמבר עלה ה-IIP ב-7.1%, לעומת 4.1% בתקופה המקבילה אשתקד. הקריאה של נובמבר הייתה נמוכה מהערכת 5.1%.",
+  "טקסט_en": "**Not verified against a primary source**\n\nIndia's National Statistical Office reported on December 28, 2026 that industrial production rose 2.8% in November from a year earlier, after a 14.2% increase in October that was revised up from an initial estimate of 13.2%. The index stood at 117.8 in November against 114.6 a year earlier.\n\nBy sector, mining and quarrying fell 4.7%, manufacturing rose 2.8%, electricity and gas supply rose 9.8%, and water supply, sewerage and waste management rose 5.1%. Within manufacturing, 13 of 23 industry groups posted growth from November 2025; the three largest contributors were motor vehicles, trailers and semi-trailers at 8.8%, electrical equipment at 15.3% and machinery and equipment at 9.3%.\n\nBy use-based classification, intermediate goods rose 6.2%, primary goods 3.8%, capital goods 3.4% and infrastructure and construction goods 1.8%. Consumer durables fell 0.9% and consumer non-durables fell 0.7%.\n\nFor April to November, industrial production rose 7.1% against 4.1% a year earlier. November's reading came in below the 5.1% estimate.",
+  "קישור": "https://www.business-standard.com/economy/news/india-s-industrial-output-grows-2-8-in-november-shows-govt-data-126122800710_1.html",
+  "מקורות": [
+   {
+    "url": "https://www.business-standard.com/economy/news/india-s-industrial-output-grows-2-8-in-november-shows-govt-data-126122800710_1.html",
+    "label": "Business Standard (PTI), 28 בדצמבר",
+    "label_en": "Business Standard (PTI), December 28"
+   },
+   {
+    "url": "https://www.etnownews.com/economy/indias-iip-growth-slows-to-2-8-in-november-misses-5-1-estimate-article-156733814",
+    "label": "ET Now, 28 בדצמבר",
+    "label_en": "ET Now, December 28"
+   },
+   {
+    "url": "https://tradingeconomics.com/india/industrial-production/news/612867",
+    "label": "Trading Economics, 28 בדצמבר",
+    "label_en": "Trading Economics, December 28"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "National Statistical Office release of Dec 28, 2026 read through three independent relays that agree on every figure (PTI via Business Standard, ET Now, Trading Economics); the NSO release itself was not retrieved, hence the marker. October revised up to 14.2% from the 13.2% provisional, stated as revised. Consensus omitted as a single number because the forecasts found ran 4.7% to 5.1% (Union Bank of India projection) rather than one poll figure.",
+  "תאריך": "2026-12-28 14:15",
+  "הועלה": "2026-12-28 14:15",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "fa88d690a9f405c268fb90307c8f566cb8978f62e7dd4c313e9a20d29b0d6a2f"
    }
   }
  }
