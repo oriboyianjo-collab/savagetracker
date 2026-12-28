@@ -73212,5 +73212,38 @@
     "source_hash": "dc932dc3484557e23b775d01c0d244bea743253e5e7061d7ffea7a91d6cff3b3"
    }
   }
+ },
+ {
+  "מזהה": "n-16545",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "EIA: מאגרי הגז באיחוד האירופי החלו את החורף כשהם מלאים בכ-75%, הנמוך מאז 2012",
+  "כותרת_en": "EIA: EU gas storage entered winter about 75% full, the lowest at this time of year since 2012",
+  "summary": "EIA: מאגרי הגז באיחוד האירופי החלו את החורף כשהם מלאים בכ-75%, הנמוך מאז 2012",
+  "summary_en": "EIA: EU gas storage entered winter about 75% full, the lowest at this time of year since 2012",
+  "טקסט": "מאגרי הגז הטבעי באיחוד האירופי החלו את עונת החורף כשהם מלאים בכ-75% נכון ל-31 באוקטובר, לעומת 81% בתקופה המקבילה ב-2025, והם הנמוכים ביותר לתקופה זו של השנה מאז 2012, לפי נתוני Gas Infrastructure Europe שפרסמה רשות המידע האמריקאית לאנרגיה (EIA). הנתונים היומיים מגיעים עד 14 בדצמבר. בתחילת עונת ההזרמה, ב-1 באפריל, היו המלאים 16% מתחת לממוצע חמש השנים והנמוכים מאז 2022.\n\nהיבוא של גז טבעי נוזלי מארה״ב לאיחוד האירופי עלה בנובמבר ל-8.8 מיליארד רגל מעוקב ליום, 61% מעל הממוצע לחמש השנים לחודש נובמבר. לפי EIA, שיבוש המעבר במצר הורמוז צמצם יותר מ-10 מיליארד רגל מעוקב ליום של יצוא קטארי, והיבוא מארה״ב פיצה חלקית. האיחוד האירופי אמור להפסיק את כל יבוא הגז הנוזלי מרוסיה ב-1 בינואר 2027, כאשר היבוא מרוסיה בנובמבר עמד על 2.02 מיליארד רגל מעוקב ליום, עלייה של 6% לעומת נובמבר 2025.",
+  "טקסט_en": "EU natural gas inventories began the winter season about 75% full as of October 31, against 81% a year earlier, and are the lowest at this time of year since 2012, according to Gas Infrastructure Europe data published by the U.S. Energy Information Administration. The daily data run through December 14. At the start of the refill season on April 1, storage was 16% below the five-year average and the lowest since 2022.\n\nU.S. LNG imports into the EU rose to 8.8 billion cubic feet per day in November, 61% above the five-year average for that month. Per the EIA, disruption of vessel traffic through the Strait of Hormuz has cut more than 10 Bcf/d of Qatari exports, and U.S. volumes partly offset it. The EU is due to end all LNG imports from Russia on January 1, 2027; November imports from Russia were 2.02 Bcf/d, up 6% from November 2025.",
+  "קישור": "https://www.eia.gov/todayinenergy/detail.php?id=68645",
+  "מקורות": [
+   {
+    "url": "https://www.eia.gov/todayinenergy/detail.php?id=68645",
+    "label": "EIA Today in Energy, 21 בדצמבר",
+    "label_en": "EIA Today in Energy, December 21"
+   }
+  ],
+  "source_published_date": "2026-12-21",
+  "source_date_basis": "EIA Today in Energy published Dec 21, 2026, read directly from eia.gov (no marker). Data through Dec 14, 2026. Backfill at the source date: history_insert true, suppress_push true, no push.",
+  "תאריך": "2026-12-21",
+  "הועלה": "2026-12-21",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "e29a738a36b98752c5054d48fdc3679e68d2d19811fef0860783c549c0964c91"
+   }
+  }
  }
 ]
