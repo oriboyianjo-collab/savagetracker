@@ -73769,5 +73769,48 @@
     "source_hash": "c0093022c8e907ab29c6110f75adddac0ba169cb87f147843931105c2743b2cb"
    }
   }
+ },
+ {
+  "מזהה": "n-16560",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "נובק: רוסיה תפנה את הגז הנוזלי מאירופה למדינות אחרות מ-2027; האיחוד האירופי אוסר ייבוא מ-1 בינואר",
+  "כותרת_en": "Novak: Russia will redirect LNG away from Europe from 2027 as the EU import ban takes effect January 1",
+  "summary": "נובק: רוסיה תפנה את הגז הנוזלי מאירופה למדינות אחרות מ-2027; האיחוד האירופי אוסר ייבוא מ-1 בינואר",
+  "summary_en": "Novak: Russia will redirect LNG away from Europe from 2027 as the EU import ban takes effect January 1",
+  "טקסט": "**Not verified against a primary source**\n\nסגן ראש הממשלה הרוסי אלכסנדר נובק אמר ב-28 בדצמבר 2026 בראיון לתוכנית Vesti בערוץ רוסיה-24 כי ההחלטה של אירופה לוותר על גז רוסי היא ״התאבדות אנרגטית״. לדבריו, אם הגז הרוסי לא יהיה זמין מ-1 בינואר 2027, כשמלאי הגז במתקני האחסון התת-קרקעיים כבר יורדים, המחירים באירופה יעלו עוד יותר.\n\nנובק אמר שרוסיה לא תיפגע מההחלטה. לדבריו, הגז הנוזלי שסופק לאירופה יופנה למדינות אחרות החל ב-2027, וההסדרים הדרושים כבר הושלמו. הוא העריך שהאיחוד האירופי יאבד 25 עד 30 מיליארד מטרים מעוקבים של גז בשנה, בלי מסלול ברור להחליף אותם, ושהיצרנית הגדולה במדינה, נובטק, כבר סיכמה הסדרי רכישה עם קונים בטורקיה, בסין ובווייטנאם.\n\nנובק הוסיף שאירופה מאבדת תחרותיות לעומת מדינות אחרות, ושרואים זאת בקצב הצמיחה שלה, שהיה קרוב לאפס בשנים האחרונות, בין השאר בעקבות ההתרחקות מגז רוסי זול.\n\nברקע, לפי תקנה 2026/261 של האיחוד האירופי, ייבוא גז נוזלי במסגרת חוזים ארוכי טווח עם רוסיה נאסר מ-1 בינואר 2027, וייבוא גז בצינור במסגרת חוזים ארוכי טווח מ-30 בספטמבר 2027, עם אפשרות דחייה ל-1 בנובמבר 2027 אם הנציבות תזהה סיכון ליעד אחסון הגז. חוזים קצרי טווח נאסרו כבר ב-25 באפריל 2026 בגז נוזלי וב-17 ביוני 2026 בגז בצינור.\n\nלפי רויטרס, חלקה של רוסיה בייבוא הגז של אירופה צפוי לרדת לכ-6% מ-13% השנה, לעומת יותר מ-40% לפני 2022.",
+  "טקסט_en": "**Not verified against a primary source**\n\nDeputy Prime Minister Alexander Novak said in a December 28, 2026 interview on the Vesti program on Rossiya-24 that Europe's decision to give up Russian gas amounts to \"energy suicide.\" He said that if Russian gas is no longer available from January 1, 2027, at a time when underground storage is already drawing down, prices in Europe will climb even higher.\n\nNovak said Russia will not suffer from the decision. The LNG that was supplied to Europe will be redirected to other countries from 2027, he said, and the necessary arrangements are already in place. He estimated that the EU will lose 25 to 30 billion cubic metres of gas a year with no clear way to replace those volumes, and said Novatek, the country's largest producer, has already announced offtake arrangements with buyers in Turkey, China and Vietnam.\n\nNovak added that Europe is losing competitiveness, which shows in growth rates that have hovered near zero in recent years, partly because it moved away from cheap Russian gas.\n\nIn the background, under EU Regulation 2026/261, imports of LNG under long-term contracts with Russia are banned from January 1, 2027, and pipeline gas under long-term contracts from September 30, 2027, with a possible delay to November 1, 2027 if the Commission identifies a risk to the gas storage target. Short-term contracts were banned earlier, on April 25, 2026 for LNG and June 17, 2026 for pipeline gas.\n\nAccording to Reuters, Russia's share of Europe's gas imports is expected to fall to about 6% from 13% this year, against more than 40% before 2022.",
+  "קישור": "https://tass.com/economy/2242063",
+  "מקורות": [
+   {
+    "url": "https://tass.com/economy/2242063",
+    "label": "TASS, 28 בדצמבר",
+    "label_en": "TASS, December 28"
+   },
+   {
+    "url": "https://eur-lex.europa.eu/EN/legal-content/summary/phase-out-of-russian-gas-imports.html",
+    "label": "תקנת האיחוד האירופי 2026/261, EUR-Lex",
+    "label_en": "EU Regulation 2026/261, EUR-Lex"
+   },
+   {
+    "url": "https://www.oedigital.com/news/545359-russia-shifts-lng-focus-to-new-markets-as-europe-closes-door",
+    "label": "רויטרס, 28 בדצמבר",
+    "label_en": "Reuters, December 28"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "Novak spoke on the Vesti program on Rossiya-24 on Dec 28, 2026; the interview itself is not published as text, so the card rests on TASS reporting it and carries the marker. The regulation dates were read on the EUR-Lex summary of Regulation (EU) 2026/261, and the market-share figures are Reuters via OE Digital.",
+  "תאריך": "2026-12-28 15:09",
+  "הועלה": "2026-12-28 15:09",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "12552de41565e055d29ad72458aeb1b3ad5195c2702498705796396772e2c860"
+   }
+  }
  }
 ]
