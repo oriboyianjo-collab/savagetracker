@@ -84687,5 +84687,47 @@
     "source_hash": "e9cac17bc8cd2ebdac172b2bf04a863bd294122e765acd7cccd434edd43ff817"
    }
   }
+ },
+ {
+  "מזהה": "n-16510",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "NVIDIA (NVDA): סינגפור האשימה את Megaspeed בשתי עבירות על העברת שרתים עם שבבי Nvidia בשווי 161.84 מיליון דולר",
+  "כותרת_en": "NVIDIA (NVDA): Singapore charged Megaspeed with two counts over transferring Nvidia-chip servers worth $161.84 million",
+  "summary": "NVIDIA (NVDA): סינגפור האשימה את Megaspeed בשתי עבירות על העברת שרתים עם שבבי Nvidia בשווי 161.84 מיליון דולר",
+  "summary_en": "NVIDIA (NVDA): Singapore charged Megaspeed with two counts over transferring Nvidia-chip servers worth $161.84 million",
+  "טקסט": "ב-28 בדצמבר 2026 בשעה 10:20 לפי שעון סינגפור פרסמה משטרת סינגפור (SPF) כי חברת Megaspeed International Pte Ltd הואשמה בבית המשפט בשתי עבירות לפי חוק קונפיסקציית רווחים מפשע (CDSA), בקריאה עם חוק העונשין, בשל קשירת קשר עם Aperia International Pte Ltd להעברה בלתי חוקית של 576 שרתים המכילים שבבי Nvidia, בשווי של כ-161.84 מיליון דולר, לחברת Superphi Pte Ltd. לפי ההודעה, זו החברה השביעית שמואשמת במסגרת החקירות בסינגפור בנוגע לשבבי Nvidia. Aperia ו-Aperia Cloud Services (II) הואשמו מוקדם יותר ב-2026 בעבירות של מצג שווא מרמה, בשל הצהרות כוזבות בעת רכישת השרתים, ו-Superphi הואשמה ב-13 בנובמבר 2026 לפי אותו חוק ברכישה בלתי חוקית של שרתים מ-Aperia בין מאי ליולי 2024. לפי ההודעה, עד כה הואשמו בתיק חמישה אנשים ושבע חברות, והחקירות נמשכות. Nvidia עצמה אינה נאשמת בתיק. לפי מסמכי בית המשפט כפי שדווחו בעיתונות הכלכלית, האישום הראשון נוגע לתקופה מ-11 בינואר 2024 ועד מאי 2024 ולמכירה של 512 שרתי Dell H800 בשווי 142.8 מיליון דולר, והאישום השני לתקופה מ-11 בינואר עד 16 בפברואר 2024 ולמכירה של 64 שרתי Asus H800 בשווי 19.04 מיליון דולר; בשני המקרים נמכרו השרתים ל-Superphi. לפי הדיווחים, על כל אישום ניתן להטיל קנס של עד מיליון דולר סינגפורי או כפל שווי הרווח, הגבוה מבין השניים. הדיון הבא נקבע ל-22 בפברואר 2027, לאחר שהסנגור ביקש דחייה של שמונה שבועות כדי לעיין באישומים, ולפי הדיווחים הזימונים נמסרו לחברה בדואר אלקטרוני עד 24 בדצמבר.",
+  "טקסט_en": "At 10:20 a.m. Singapore time on December 28, 2026, the Singapore Police Force said that Megaspeed International Pte Ltd had been charged in court with two offences under the Corruption, Drug Trafficking and Other Serious Crimes (Confiscation of Benefits) Act, read with the Penal Code, for conspiring with Aperia International Pte Ltd to illegally transfer 576 servers containing Nvidia chips, valued at about $161.84 million, to Superphi Pte Ltd. According to the statement, Megaspeed is the seventh company to be charged in Singapore's investigations involving Nvidia chips. Aperia and Aperia Cloud Services (II) were charged earlier in 2026 with fraud by false representation over false declarations made when buying the servers, and Superphi was charged on November 13, 2026 under the same Act for illegally acquiring servers from Aperia between May and July 2024. The statement said five individuals and seven companies have been charged so far and that investigations are ongoing. Nvidia itself is not a defendant. According to the court documents as reported by the business press, the first charge covers the period from January 11, 2024 to May 2024 and the sale of 512 Dell H800 servers worth $142.8 million, and the second covers January 11 to February 16, 2024 and the sale of 64 Asus H800 servers worth $19.04 million; both sales were to Superphi. Per the reports, each charge carries a fine of up to S$1 million or twice the value of the benefits, whichever is higher. The next hearing is set for February 22, 2027, after the defence asked for an eight-week adjournment to study the charges, and the reports said the summonses were served on the company by email by December 24.",
+  "קישור": "https://www.police.gov.sg/media-hub/news/2026/12/20261228_megaspeed_international_pte_ltd_charged_for_conspiring_to_illegally_transfer_servers_containing_nvidia_chips_which_were_benefits_of_criminal_conduct",
+  "מקורות": [
+   {
+    "url": "https://www.police.gov.sg/media-hub/news/2026/12/20261228_megaspeed_international_pte_ltd_charged_for_conspiring_to_illegally_transfer_servers_containing_nvidia_chips_which_were_benefits_of_criminal_conduct",
+    "label": "הודעת משטרת סינגפור, 28 בדצמבר",
+    "label_en": "Singapore Police Force release, December 28"
+   },
+   {
+    "url": "https://www.businesstimes.com.sg/singapore/megaspeed-charged-conspiring-illegally-transfer-nvidia-chip-servers",
+    "label": "Business Times, 28 בדצמבר",
+    "label_en": "Business Times, December 28"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_published_time": "10:20:00",
+  "source_published_timezone": "Asia/Singapore",
+  "source_date_basis": "Singapore Police Force news release of Dec 28, 2026, timestamped 10:20 a.m., read in full: two charges, CDSA read with the Penal Code, seventh company charged, 576 servers worth about US$161.84 million, Aperia and Aperia Cloud Services (II) charged earlier in 2026, Superphi charged Nov 13, five individuals and seven companies in total, investigations ongoing. The charge periods, the 512 Dell and 64 Asus split, the fine exposure, the Feb 22 adjournment and service of summonses by email come from Business Times and Straits Times court reporting, not from the police release; the two differ on the end date of the first charge period (May 24 in BT, May 4 in ST), so the card says only until May 2024. New stage, distinct from n-15100 and n-15101 (inspector and minister, Dec 21) and from n-1547 (Nov 13 charges against a fifth individual and two companies). Fresh, push.",
+  "תאריך": "2026-12-28 04:20",
+  "הועלה": "2026-12-28 04:20",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "NVDA"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "8b8daf4539a09b653d2697a161d1a14120d5f8f036be1fbb9474fa9ff8827286"
+   }
+  }
  }
 ]
