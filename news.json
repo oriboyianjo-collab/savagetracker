@@ -75398,5 +75398,50 @@
     "source_hash": "f451f2ead072cbbab926921be09b90562c4804ff366a228f78e6d6d3ee0bab4c"
    }
   }
+ },
+ {
+  "מזהה": "n-16601",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "טורקיה: החלנו בתהליך הוויתור על הבעלות על מערכות S-400; אינדונזיה מכחישה הסכם להעברתן",
+  "כותרת_en": "Turkey says it has begun relinquishing ownership of its S-400 systems; Indonesia denies any transfer deal",
+  "summary": "טורקיה: החלנו בתהליך הוויתור על הבעלות על מערכות S-400; אינדונזיה מכחישה הסכם להעברתן",
+  "summary_en": "Turkey says it has begun relinquishing ownership of its S-400 systems; Indonesia denies any transfer deal",
+  "טקסט": "**Not verified against a primary source**\n\nמשרד ההגנה של טורקיה אמר ב-24 בדצמבר בתדרוך לעיתונאים שהחלה \"תהליך הוויתור על הבעלות\" על מערכות ההגנה האווירית הרוסיות S-400. לפי סוכנות אנאדולו, המשרד דיבר על ויתור על הבעלות בלבד.\n\nלפי רויטרס, גורמים המעורים בנושא, בהם פקיד אמריקאי, אמרו באותו יום שטורקיה נערכת להעביר את המערכות לאינדונזיה, ושהיא הייתה צפויה לצאת לדרך בתוך שעות. ב-25 וב-26 בדצמבר הכחיש משרד ההגנה של אינדונזיה את הדברים ומסר שאין לו הסכם או תוכניות לרכוש את המערכות, וכי לא יצא משלוח כזה לדרך.\n\nמשרד החוץ האמריקאי מסר ב-26 בדצמבר, בתגובה שפרסם קתימריני, שצעדים נוספים ייעשו בהתאם לדרישות החוק האמריקאי לאישור ולהודעה לקונגרס. כדי לאפשר מכירת F-35 לטורקיה נדרשים מזכיר המדינה ומזכיר ההגנה לאשר בכתב לקונגרס שטורקיה אינה מחזיקה עוד ב-S-400, ולאחר מכן חלים 90 ימי המתנה. לפי הפרסומים, נכון ל-27 בדצמבר אישור כזה לא נמסר.",
+  "טקסט_en": "**Not verified against a primary source**\n\nTurkey's Defense Ministry said at a briefing on December 24 that it had begun the process of relinquishing ownership of its Russian-made S-400 air defense systems, in the words reported by Anadolu Agency. The ministry referred specifically to ownership.\n\nReuters reported the same day, citing people familiar with the matter including a US official, that Turkey was preparing to transfer the systems to Indonesia within hours. Indonesia's Defense Ministry denied that on December 25 and 26, saying it had no agreement or plans to acquire the systems and that no shipment had left Turkey.\n\nThe US State Department said in comments published by Kathimerini on December 26 that further steps would follow US legal requirements for certification and notification to Congress. For an F-35 sale to Turkey, the secretaries of state and defense must certify in writing to Congress that Turkey no longer possesses the S-400, after which a 90-day waiting period applies. As of December 27, according to those reports, no such certification had been submitted.",
+  "קישור": "https://www.benzinga.com/news/politics/26/12/64441316/turkey-russian-defense-indonesia",
+  "מקורות": [
+   {
+    "url": "https://www.benzinga.com/news/politics/26/12/64441316/turkey-russian-defense-indonesia",
+    "label": "Benzinga (רויטרס), 25 בדצמבר",
+    "label_en": "Benzinga (Reuters), December 25"
+   },
+   {
+    "url": "https://www.bosphorusnews.com/article/turkey-s400-f35-certification",
+    "label": "Bosphorus News, 27 בדצמבר",
+    "label_en": "Bosphorus News, December 27"
+   },
+   {
+    "url": "https://www.benzinga.com/markets/large-cap/26/12/64453622/lockheed-martin-rises-as-turkey-moves-to-clear-the-biggest-f-35-roadblock",
+    "label": "Benzinga, 28 בדצמבר",
+    "label_en": "Benzinga, December 28"
+   }
+  ],
+  "source_published_date": "2026-12-24",
+  "source_date_basis": "Turkish Defense Ministry briefing on Dec 24, 2026 as reported by Anadolu via Bosphorus News, with Reuters reporting on Dec 24 relayed by Benzinga and the Indonesian denial of Dec 25-26; carrier relay, marker included. Late item: source date, no push.",
+  "תאריך": "2026-12-24",
+  "הועלה": "2026-12-24",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "LMT"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "2937b721d7a8131351ded4cfcc17b1b493c5beba9f4c08d71834d1c6e75f48be"
+   }
+  }
  }
 ]
