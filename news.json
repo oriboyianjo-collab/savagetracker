@@ -73966,5 +73966,48 @@
     "source_hash": "c4ef59e301c002e1ff1c6b709a8afd4f7c330abe713dc745c4449beca9368095"
    }
   }
+ },
+ {
+  "מזהה": "n-16565",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "קובה: EASA ממליצה להימנע מחלל האוויר שלה עד 4 בינואר; FAA אסרה על מובילים אמריקאים לטוס שם היום",
+  "כותרת_en": "Cuba: EASA advises avoiding Cuban airspace until January 4; FAA bars US carriers today",
+  "summary": "קובה: EASA ממליצה להימנע מחלל האוויר שלה עד 4 בינואר; FAA אסרה על מובילים אמריקאים לטוס שם היום",
+  "summary_en": "Cuba: EASA advises avoiding Cuban airspace until January 4; FAA bars US carriers today",
+  "טקסט": "**Not verified against a primary source**\n\nסוכנות בטיחות התעופה של האיחוד האירופי (EASA) הוציאה ב-28 בדצמבר 2026 התרעת אזור סכסוך CZIB-2026-10 לחלל האוויר של קובה, בתוקף עד 4 בינואר 2027 אלא אם תעודכן קודם. לפי העלון, מומלץ לחברות תעופה להימנע מחלל האוויר של קובה בכל גבהי הטיסה, משום שאפשרות השימוש במערכות הגנה אווירית ותגובות בלתי צפויות לתקיפות נוספות מעלות את הסיכון לזיהוי שגוי של מטוסים אזרחיים, סיכון שמוערך גבוה.\n\nבמקביל, הודעת FAA ‏NOTAM A0059/26 אוסרת על מובילים אמריקאים, על מפעילים מסחריים אמריקאים ועל מפעילי מטוסים אזרחיים הרשומים בארה״ב לטוס בכל גובה באזור המידע הטיסתי של הוואנה בין 7:00 ל-19:00 UTC ב-28 בדצמבר, כלומר מ-2 לפנות בוקר עד 2 בצהריים לפי שעון החוף המזרחי. ההודעה מזכירה סיכוני בטיחות טיסה בגלל פעילות צבאית מתמשכת, ומחריגה טיסות שאישר ה-FAA, מקרי חירום, ומטוסים הרשומים בארה״ב שמופעלים בידי מוביל זר.",
+  "טקסט_en": "**Not verified against a primary source**\n\nThe European Union Aviation Safety Agency issued Conflict Zone Information Bulletin CZIB-2026-10 for Cuban airspace on December 28, 2026, valid until January 4, 2027 unless reviewed earlier. The bulletin advises airlines to avoid Cuban airspace at all flight levels, because the possible use of air-defence systems and unpredictable reactions to further attacks raise the risk of misidentification of civil aircraft, which it assesses as high.\n\nSeparately, FAA notice NOTAM A0059/26 prohibits US air carriers, US commercial operators and operators of US-registered civil aircraft from flying at all altitudes in the Havana flight information region between 0700 and 1900 UTC on December 28, which is 2 am to 2 pm Eastern. The notice cites safety-of-flight risks from ongoing military activity and excepts flights authorized by the FAA, emergencies, and US-registered aircraft operated by a foreign air carrier.",
+  "קישור": "https://www.easa.europa.eu/en/domains/air-operations/czibs",
+  "מקורות": [
+   {
+    "url": "https://www.easa.europa.eu/en/domains/air-operations/czibs",
+    "label": "EASA, התרעות אזורי סכסוך, 28 בדצמבר",
+    "label_en": "EASA conflict zone bulletins, December 28"
+   },
+   {
+    "url": "https://www.thecontrail.org/cuba-miami-airspace-rumors-faa-special-operations-reroutes-dec-2026/",
+    "label": "The Contrail, 28 בדצמבר (נוסח NOTAM A0059/26)",
+    "label_en": "The Contrail, December 28 (NOTAM A0059/26 text)"
+   },
+   {
+    "url": "https://english.news.cn/20261228/0656b78483c945dca1d403cf54ecef02/c.html",
+    "label": "שינחואה, 28 בדצמבר",
+    "label_en": "Xinhua, December 28"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "The EASA bulletin entry (CZIB-2026-10, issued Dec 28, valid until Jan 4 2027) was read on the EASA conflict zone page; the bulletin text itself and the FAA NOTAM were not read at the issuing sites, so the card carries the marker. Related cards: n-16544, 12844, 12849, 12850.",
+  "תאריך": "2026-12-28 15:19",
+  "הועלה": "2026-12-28 15:19",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "6c488b7fcf8e329635de79b4c2133f43b9ea1126fb7c9fe25ca88781c7dcb482"
+   }
+  }
  }
 ]
