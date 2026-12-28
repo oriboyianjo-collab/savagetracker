@@ -74782,5 +74782,43 @@
     "source_hash": "9b74b4bba38c00ea0a99a28dbbb95465507092def8918c0bba1000945dbb6101"
    }
   }
+ },
+ {
+  "מזהה": "n-16585",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "BNP פריבה: מחירי NAND עשויים לרדת ב-60% עד 70% מתחילת 2027",
+  "כותרת_en": "BNP Paribas expects NAND prices to fall 60% to 70% from early 2027",
+  "summary": "BNP פריבה: מחירי NAND עשויים לרדת ב-60% עד 70% מתחילת 2027",
+  "summary_en": "BNP Paribas expects NAND prices to fall 60% to 70% from early 2027",
+  "טקסט": "**Not verified against a primary source**\n\nBNP Paribas מזהיר שהביקוש לזיכרון NAND נחלש, ושמחירי הפלאש עשויים לרדת ב-60% עד 70% מצטבר לאורך ארבעה עד שישה רבעים החל מהרבעון הראשון של 2027. הנימוק: ספקיות הענן הגדולות מצמצמות השקעות בתשתיות בינה מלאכותית ומקטינות מלאים, וההיחלשות עשויה לעבור גם ל-DRAM.\n\nהבנק מותיר את הדירוג Neutral על Micron ועל Sandisk. מניית Sandisk ירדה 39% מאז אוקטובר.",
+  "טקסט_en": "**Not verified against a primary source**\n\nBNP Paribas warns that NAND memory demand is weakening and that flash prices could fall 60% to 70% cumulatively over four to six quarters starting in the first quarter of 2027, as the largest cloud providers cut AI infrastructure spending and work down inventories, with the weakness potentially spilling into DRAM.\n\nThe bank keeps a Neutral rating on Micron and on Sandisk. Sandisk shares are down 39% since October.",
+  "קישור": "https://247wallst.com/investing/2026/12/28/sandisk-is-down-39-since-october-and-bnp-says-flash-has-further-to-fall/",
+  "מקורות": [
+   {
+    "url": "https://247wallst.com/investing/2026/12/28/sandisk-is-down-39-since-october-and-bnp-says-flash-has-further-to-fall/",
+    "label": "24/7 Wall St, 28 בדצמבר",
+    "label_en": "24/7 Wall St, December 28"
+   },
+   {
+    "url": "https://www.boerse-express.com/news/articles/sandisk-aktie-bnp-sieht-die-nand-preise-kippen-974630",
+    "label": "boerse-express, 27 בדצמבר",
+    "label_en": "boerse-express, December 27"
+   }
+  ],
+  "source_published_date": "2026-12-26",
+  "source_date_basis": "BNP Paribas note reported Dec 26-28, 2026; the note itself is not public, so both bodies carry the marker. Late item: source time, no push.",
+  "תאריך": "2026-12-26",
+  "הועלה": "2026-12-26",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "0b62244547d0801fb580f6a8057846156c4054d784dbbc17b57cf0c2d7eaf249"
+   }
+  }
  }
 ]
