@@ -75614,5 +75614,48 @@
     "source_hash": "38ba46e0a571d3f8d3e943fad819fc6cba0fcdd6a362ff0f43ddc4e31d2ec90c"
    }
   }
+ },
+ {
+  "מזהה": "n-16606",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "ארה״ב: מכרז אג״ח לשנתיים נסגר בתשואה של 4.864% וביחס ביקוש־להיצע של 2.47",
+  "כותרת_en": "US 2-year note auction clears at a 4.864% high yield with a 2.47 bid-to-cover",
+  "summary": "ארה״ב: מכרז אג״ח לשנתיים נסגר בתשואה של 4.864% וביחס ביקוש־להיצע של 2.47",
+  "summary_en": "US 2-year note auction clears at a 4.864% high yield with a 2.47 bid-to-cover",
+  "טקסט": "**Not verified against a primary source**\n\nמשרד האוצר האמריקאי הנפיק ב-28 בדצמבר אגרות חוב לשנתיים בהיקף של 69 מיליארד דולר. התשואה הגבוהה במכרז הייתה 4.864%, לעומת 4.700% במכרז הקודם ב-23 בנובמבר.\n\nיחס הביקוש להיצע עמד על 2.47, לעומת 2.65 במכרז הקודם. האגרות משלמות ב-31 בדצמבר 2026 ומועד הפדיון ב-31 בדצמבר 2028.",
+  "טקסט_en": "**Not verified against a primary source**\n\nThe US Treasury sold $69 billion of two-year notes on December 28. The high yield at the auction was 4.864%, compared with 4.700% at the previous auction on November 23.\n\nThe bid-to-cover ratio was 2.47, against 2.65 at the previous auction. The notes settle on December 31, 2026 and mature on December 31, 2028.",
+  "קישור": "https://flash.jin10.com/detail/20261229003226472800",
+  "מקורות": [
+   {
+    "url": "https://flash.jin10.com/detail/20261229003226472800",
+    "label": "Jin10, 28 בדצמבר",
+    "label_en": "Jin10, December 28"
+   },
+   {
+    "url": "https://www.cls.cn/detail/2574979",
+    "label": "Cailian Press, 28 בדצמבר",
+    "label_en": "Cailian Press, December 28"
+   },
+   {
+    "url": "https://tbilldesk.com/terms/2-year-note/",
+    "label": "T-bill Desk, לוח מכרזים",
+    "label_en": "T-bill Desk auction calendar"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "Treasury 2-year note auction results released at 11:32 a.m. Eastern on Dec 28, 2026, read in wire flashes from Jin10 and Cailian Press; auction date, size and settlement from the T-bill Desk calendar; Treasury fiscal data had not yet published the Dec 28 result, marker included. Fresh item: publish time, push on.",
+  "תאריך": "2026-12-28 18:52",
+  "הועלה": "2026-12-28 18:52",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "2a14ae37f7ec45a9dc5a8bdaf4b9252908a658d39c73f6205ed1d42b2a6c9b86"
+   }
+  }
  }
 ]
