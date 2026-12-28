@@ -73355,5 +73355,81 @@
     "source_hash": "2d825261018bafdf3c264afadaef7529e20e798e051581cb4366c9166a9aa002"
    }
   }
+ },
+ {
+  "מזהה": "n-16549",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "רויטרס: יצוא הנפט הרוסי מחוץ לסין ולהודו נותר מוגבל ב-2026; השתיים כ-80% מהיצוא הימי",
+  "כותרת_en": "Reuters: Russian crude exports outside China and India stay limited in 2026; the two take about 80% of seaborne flows",
+  "summary": "רויטרס: יצוא הנפט הרוסי מחוץ לסין ולהודו נותר מוגבל ב-2026; השתיים כ-80% מהיצוא הימי",
+  "summary_en": "Reuters: Russian crude exports outside China and India stay limited in 2026; the two take about 80% of seaborne flows",
+  "טקסט": "**Not verified against a primary source**\n\nיצוא הנפט הגולמי של רוסיה לשווקים מחוץ לסין ולהודו נותר מוגבל ב-2026, משום שהביקוש החזק בבייג׳ינג ובניו דלהי, ולצדו חסמים משפטיים ומימוניים, צמצמו את אפשרויות הפיזור. כך דיווחה רויטרס ב-28 בדצמבר 2026, לפי סוחרים ולפי נתוני LSEG.\n\nלפי אותם נתונים, סין והודו בדרך לרמות שיא של יבוא נפט רוסי השנה, שממלא פערים שנוצרו בגלל המלחמה באיראן, ושתי המדינות מהוות כ-80% מיצוא הנפט הרוסי בים.\n\nרוסיה ניסתה להרחיב את היצוא לאינדונזיה, לפקיסטן ולתאילנד, אך המשלוחים בפועל היו נמוכים מהתוכניות. אינדונזיה הודיעה על כוונה לייבא 150 מיליון חביות נפט רוסי השנה, ובפועל נרשם משלוח ישיר אחד בלבד, מטען של ESPO Blend שנמסר ביוני. גם בחישוב משלוחים עקיפים, ההערכה היא שהאספקה לאינדונזיה לא עלתה על 10 מיליון חביות.\n\nמצרים וסינגפור, מרכזי העברות בין מכליות, היוו יחד יותר מ-10% מיצוא הנפט הרוסי השנה, אך חלק ניכר מהנפט שהגיע אליהן הועבר למכליות אחרות והמשיך לרוכשים המסורתיים, סין והודו. יצוא הנפט הרוסי לטורקיה, לקוחה ותיקה, ירד ב-51% בינואר-נובמבר 2026 לעומת התקופה המקבילה.",
+  "טקסט_en": "**Not verified against a primary source**\n\nRussian crude exports to markets outside China and India stayed limited in 2026, as strong demand in Beijing and New Delhi and legal and financing hurdles held back diversification, Reuters reported on December 28, 2026, citing traders and LSEG data.\n\nAccording to that data, China and India are on track for record Russian oil imports this year, filling supply gaps created by the Iran war, and the two account for about 80% of Russian seaborne crude exports.\n\nRussia sought to expand exports to Indonesia, Pakistan and Thailand, but actual deliveries fell short of the plans. Indonesia announced it would import 150 million barrels of Russian crude this year, and only one direct shipment was recorded, a cargo of ESPO Blend delivered in June. Even counting indirect deliveries, estimated supplies to Indonesia did not exceed 10 million barrels.\n\nEgypt and Singapore, ship-to-ship transfer hubs, together accounted for more than 10% of Russian crude exports this year, but much of the oil arriving there was moved to other tankers and continued to the traditional buyers, China and India. Russian crude exports to Turkey, an established customer, fell 51% in January to November 2026 from the same period a year earlier.",
+  "קישור": "https://www.bairdmaritime.com/shipping/tankers/russia-struggles-to-grow-crude-exports-beyond-china-and-india",
+  "מקורות": [
+   {
+    "url": "https://www.bairdmaritime.com/shipping/tankers/russia-struggles-to-grow-crude-exports-beyond-china-and-india",
+    "label": "רויטרס דרך Baird Maritime, 28 בדצמבר",
+    "label_en": "Reuters via Baird Maritime, December 28"
+   },
+   {
+    "url": "https://english.aawsat.com/business/5357642-russian-oil-exports-beyond-china-india-remain-limited-2026-despite-new-market",
+    "label": "רויטרס דרך Asharq Al-Awsat, 28 בדצמבר",
+    "label_en": "Reuters via Asharq Al-Awsat, December 28"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "Reuters story of Dec 28, 2026 (Baird Maritime carries it at 09:45 and Asharq Al-Awsat at 09:09), reproduced in full by both carriers; the Reuters original was not opened directly, hence the marker. Only the 51% fall in exports to Turkey is used from the closing section, without the cause the truncated text began to give.",
+  "תאריך": "2026-12-28 14:21",
+  "הועלה": "2026-12-28 14:21",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "102785517340fdf7f617ae464f3fd8b56f54631560321697b9a0f5342dd6b794"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16550",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "ארה״ב מקלה את כללי יצוא הציוד הביטחוני ליפן ולדרום קוריאה; מערכות מרכזיות יישארו מוגבלות",
+  "כותרת_en": "US to ease defense export rules for Japan and South Korea; major systems stay restricted",
+  "summary": "ארה״ב מקלה את כללי יצוא הציוד הביטחוני ליפן ולדרום קוריאה; מערכות מרכזיות יישארו מוגבלות",
+  "summary_en": "US to ease defense export rules for Japan and South Korea; major systems stay restricted",
+  "טקסט": "**Not verified against a primary source**\n\nמשרד החוץ האמריקאי צפוי לפשט את ההליכים ליצוא ציוד צבאי לא רגיש לבעלות ברית כמו יפן ודרום קוריאה, במטרה להקל על שיתוף פעולה בין התעשיות הביטחוניות, כך דיווח ניקיי ב-28 בדצמבר 2026. לפי הדיווח, ההליכים המקלים נועדו לחזק גם שיתוף פעולה בבניית אוניות.\n\nקודם לכן דיווח Korea Economic Daily, ב-24 בדצמבר 2026, שארה״ב מקלה את מגבלות היצוא על ציוד ביטחוני שמכיל רכיבים מתוצרתה, עבור בעלות ברית ובהן דרום קוריאה. לפי הדיווח, שינוי בכללי ITAR יקל על יצוא חוזר של מערכות נשק שמכילות חלקים אמריקאים, אך מערכות מרכזיות וציוד רגיש יישארו תחת מגבלות. לפי אותו דיווח, ההקלה אמורה להקל על יצרניות נשק בקוריאה למכור מוצרים שלהן למדינות שלישיות.\n\nשני הדיווחים מתארים מהלך מתוכנן של הממשל, ולא החלטה שכבר נכנסה לתוקף או רשימת מערכות שאושרו.",
+  "טקסט_en": "**Not verified against a primary source**\n\nThe US State Department will simplify procedures for exporting nonsensitive military equipment to allies such as Japan and South Korea, aiming to make defense industry cooperation easier, Nikkei reported on December 28, 2026. The streamlined procedures are also meant to support cooperation in shipbuilding.\n\nEarlier, the Korea Economic Daily reported on December 24, 2026 that the US is easing export restrictions on defense equipment containing US-made components for key allies including South Korea. According to that report, changes to ITAR rules will make it easier to re-export weapons containing US-made parts, while major systems and sensitive equipment stay restricted, and the relief is expected to help Korean weapons makers sell to third countries.\n\nBoth reports describe a planned move by the administration, not a decision already in force or a list of approved systems.",
+  "קישור": "https://asia.nikkei.com/politics/defense/us-to-relax-rules-on-weapons-exports-to-japan-south-korea",
+  "מקורות": [
+   {
+    "url": "https://asia.nikkei.com/politics/defense/us-to-relax-rules-on-weapons-exports-to-japan-south-korea",
+    "label": "ניקיי, 28 בדצמבר",
+    "label_en": "Nikkei Asia, December 28"
+   },
+   {
+    "url": "https://www.kedglobal.com/aerospace-defense/newsView/ked202612240018",
+    "label": "Korea Economic Daily, 24 בדצמבר",
+    "label_en": "Korea Economic Daily, December 24"
+   }
+  ],
+  "source_published_date": "2026-12-24",
+  "source_date_basis": "The easing was first reported by the Korea Economic Daily on Dec 24, 2026 (updated Dec 25) and by Nikkei on Dec 28, 2026 at 15:21 JST; both read directly but the Nikkei article body is behind a paywall, so only its opening statement and subhead are used, and both bodies carry the marker. Dated at the first report, so a backfill with no push. No official US document was found, so the card describes a planned move, not a rule in force.",
+  "תאריך": "2026-12-24",
+  "הועלה": "2026-12-24",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "e63b8e3541c236893d656b7ebd83a86a2f39b196bac0633fec74164dff5b016d"
+   }
+  }
  }
 ]
