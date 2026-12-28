@@ -76332,5 +76332,53 @@
     "source_hash": "62f26059eb245f89965f425a313af1c27690a7d9c022f28e0385a4afd0063249"
    }
   }
+ },
+ {
+  "מזהה": "n-16622",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "אוקראינה תקפה בטילים מתוצרתה מפעל בבריאנסק, ולמחרת את מפעל המטוסים בסמולנסק; זלנסקי: לראשונה רק בנשק אוקראיני",
+  "כותרת_en": "Ukraine hit a plant in Bryansk with its own missiles, then the Smolensk aviation plant; Zelensky calls it the first strike with only Ukrainian weapons",
+  "summary": "אוקראינה תקפה בטילים מתוצרתה מפעל בבריאנסק, ולמחרת את מפעל המטוסים בסמולנסק; זלנסקי: לראשונה רק בנשק אוקראיני",
+  "summary_en": "Ukraine hit a plant in Bryansk with its own missiles, then the Smolensk aviation plant; Zelensky calls it the first strike with only Ukrainian weapons",
+  "טקסט": "**Not verified against a primary source**\n\nב-27 בדצמבר תקפו כוחות אוקראינים את מפעל \"אלקטרודטל\" בקראצ'ב שבמחוז בריאנסק, כ-117 ק\"מ מהגבול, בטילים הבליסטיים \"ספסאן\" ו-FP-7 ובטילי השיוט \"פלמינגו\" (FP-5) ו\"נפטון\". נשיא אוקראינה, וולודימיר זלנסקי, אמר כי זו הפעם הראשונה שכוחות אוקראינים פוגעים במטרה בשטח רוסיה באמצעים בליסטיים אוקראיניים בלבד, ושהיעד לשנת 2026 היה להגיע לשימוש מבצעי בבליסטיקה מתוצרת המדינה.\n\nבלילה שבין 27 ל-28 בדצמבר תקפו הכוחות את מפעל המטוסים בסמולנסק, כ-280 ק\"מ מהגבול. לפי המטה הכללי האוקראיני, במקום פרצה שריפה ונזקו נבחן; המפעל מרכיב טילי שיוט אוויר-קרקע מדגמי Kh-59M2 ומייצר גופים, חרטומים וכנפיים לטילי השיוט Kh-101. מושל מחוז סמולנסק, ואסילי אנוחין, אישר שנפגע אתר תעשייתי ומסר שלא היו נפגעים, בלי לנקוב בשם המפעל, והעיתון הרוסי העצמאי ASTRA זיהה את השריפה בתיעוד בתחומי המפעל.\n\nשר החוץ אנדריי סיביהה אמר כי לפי המודיעין רוסיה מכינה תקיפה מסיבית נוספת על אוקראינה \"בקרוב, אולי ביותר מ-70 טילים ומאות רחפנים\". זלנסקי אמר כי הורה לצוותי המשא ומתן לשוחח עם עמיתיהם האמריקאים על התקיפה הצפויה, ושהוא רואה עיכוב באספקת מיירטים אמריקאים שנועדו ליירט תקיפות רוסיות.",
+  "טקסט_en": "**Not verified against a primary source**\n\nOn December 27 Ukrainian forces struck the Elektrodetal plant in Karachev in Russia's Bryansk region, about 117 km from the border, with Sapsan and FP-7 ballistic missiles and Flamingo (FP-5) and Neptune cruise missiles. Ukraine's President Volodymyr Zelensky said this was the first time Ukrainian forces had hit a target on Russian territory using only Ukrainian ballistic capabilities, and that reaching operational use of domestically made ballistics had been a goal for 2026.\n\nOn the night of December 27-28 the Ukrainian forces struck the Smolensk Aviation Plant, about 280 km from the border. According to Ukraine's General Staff, a fire broke out at the site and the extent of the damage is being assessed; the plant assembles Kh-59M2 air-launched cruise missiles and makes fuselages, nose cones and wings for Kh-101 cruise missiles. Smolensk region governor Vasily Anokhin confirmed that an industrial site was damaged and said there were no casualties, without naming the plant, and the independent Russian outlet ASTRA geolocated footage of the fire to the plant's grounds.\n\nForeign Minister Andrii Sybiha said intelligence shows Russia is preparing another massive attack on Ukraine \"soon, possibly using more than 70 missiles and hundreds of drones\". Zelensky said he had instructed his negotiators to speak to their US counterparts about the expected attack, and that he saw a slowdown in the delivery of US interceptors meant to counter Russian strikes.",
+  "קישור": "https://www.pravda.com.ua/eng/news/2026/12/28/8069767/",
+  "מקורות": [
+   {
+    "url": "https://www.pravda.com.ua/eng/news/2026/12/28/8069767/",
+    "label": "אוקראינסקה פרבדה, 28 בדצמבר",
+    "label_en": "Ukrainska Pravda, December 28"
+   },
+   {
+    "url": "https://www.independent.co.uk/news/world/europe/ukraine-russia-war-live-trump-putin-zelensky-ballistic-missile-truce-b3108967.html",
+    "label": "The Independent, 28 בדצמבר",
+    "label_en": "The Independent, December 28"
+   },
+   {
+    "url": "https://www.kyivpost.com/post/94072",
+    "label": "Kyiv Post, 28 בדצמבר",
+    "label_en": "Kyiv Post, December 28"
+   },
+   {
+    "url": "https://itc.ua/ua/novini/sapsan-udar-po-rf-aviazavod-u-smolensku/",
+    "label": "ITC.ua, 28 בדצמבר",
+    "label_en": "ITC.ua, December 28"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "Strikes on the night of Dec 26-27 (Karachev) and Dec 27-28 (Smolensk), reported Dec 28, 2026 by Ukrainska Pravda from the General Staff, The Independent, Kyiv Post and ITC.ua; the General Staff Facebook statement itself was not read, so the marker line is in both bodies. Fresh item: publish time, push on.",
+  "תאריך": "2026-12-28 21:24",
+  "הועלה": "2026-12-28 21:24",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "89a24f46e909f0670fff1ac2f18e86d09fe28129fda30a0ac3270a45bbeaa29c"
+   }
+  }
  }
 ]
