@@ -85143,5 +85143,40 @@
     "source_hash": "1260a816c630d6e004dae152ae1421296c3765dd17d76a5c40477c6b8795a5ec"
    }
   }
+ },
+ {
+  "מזהה": "n-16522",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Baxter: אצווה של Dianeal PD-2 שיובאה מתאילנד נכשלה בבדיקות תיאור וסטריליות בהודו",
+  "כותרת_en": "Baxter: an imported Dianeal PD-2 batch from Thailand failed description and sterility tests in India",
+  "summary": "Baxter: אצווה של Dianeal PD-2 שיובאה מתאילנד נכשלה בבדיקות תיאור וסטריליות בהודו",
+  "summary_en": "Baxter: an imported Dianeal PD-2 batch from Thailand failed description and sterility tests in India",
+  "טקסט": "**Not verified against a primary source**\n\nלפי דיווח של The Economic Times מ-26 בדצמבר 2026, הרגולטור לתרופות של ג׳אמו וקשמיר הודיע לרשות התרופות המרכזית של הודו (CDSCO) שאצווה של נוזל לדיאליזה פריטונאלית של Baxter, שיובאה מתאילנד, נכשלה בבדיקות איכות. מדובר בתמיסה עם 2.5% דקסטרוז, המשווקת בשם Dianeal PD-2, שיוצרה על ידי Baxter Manufacturing (Thailand) ויובאה להודו על ידי Baxter (India). מספר האצווה הוא A25D075, והדגימה נבדקה במעבדה האזורית לצריכת תרופות בצ׳נדיגארה. לפי הדיווח, תוצאות הבדיקה הראו שהדגימה אינה עומדת בדרישות הפרמקופיאה ההודית משנת 2022 בתיאור ובסטריליות. במכתב לרשות נאמר שהמוצר יובא, ולכן העניין מועבר לטיפולה כדי לפרסם התראה או הנחיה לרגולטורים, ליבואנים ולבעלי עניין אחרים, למניעת סיכון אפשרי לבריאות הציבור. לפי הדיווח, אצוות קודמות של Baxter שנבדקו בהימאצ׳ל פראדש נכשלו אף הן בבדיקות לאנדוטוקסין חיידקי.",
+  "טקסט_en": "**Not verified against a primary source**\n\nAccording to a report by The Economic Times on December 26, 2026, the Jammu and Kashmir drug regulator alerted India's Central Drugs Standard Control Organisation (CDSCO) that a batch of Baxter peritoneal dialysis fluid imported from Thailand failed quality tests. The product is a solution with 2.5% dextrose marketed as Dianeal PD-2, manufactured by Baxter Manufacturing (Thailand) and imported into India by Baxter (India). The batch number is A25D075, and the sample was tested at the Regional Drug Testing Laboratory in Chandigarh. The report says the test found the sample did not conform to Indian Pharmacopoeia 2022 requirements for description and sterility. The letter to the regulator said the product was imported, so the matter is referred for an alert or advisory to regulators, importers and other stakeholders to prevent a possible risk to public health. The report adds that earlier Baxter batches tested in Himachal Pradesh also failed bacterial endotoxin testing.",
+  "קישור": "https://economictimes.indiatimes.com/industry/healthcare/biotech/pharmaceuticals/baxters-imported-peritoneal-dialysis-fluid-fails-sterility-and-description-tests-jk-alerts-cdsco/articleshow/137055255.cms",
+  "מקורות": [
+   {
+    "url": "https://economictimes.indiatimes.com/industry/healthcare/biotech/pharmaceuticals/baxters-imported-peritoneal-dialysis-fluid-fails-sterility-and-description-tests-jk-alerts-cdsco/articleshow/137055255.cms",
+    "label": "The Economic Times, 26 בדצמבר",
+    "label_en": "The Economic Times, December 26"
+   }
+  ],
+  "source_published_date": "2026-12-26",
+  "source_date_basis": "Economic Times report of Dec 26, 2026, describing the J&K State Drugs Controller letter; the letter itself was not read. No prior card covers the India quality alerts. Fresh, push.",
+  "תאריך": "2026-12-26",
+  "הועלה": "2026-12-26",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "BAX"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "2031c309b542ff3b520ec68c1facd46cac732cf3d34ab69ab18f13032f92a823"
+   }
+  }
  }
 ]
