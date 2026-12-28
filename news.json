@@ -67442,33 +67442,34 @@
   "כותרת_en": "Gilead Sciences (GILD): FDA grants accelerated approval to Zenddmya for multiple myeloma",
   "summary": "Gilead Sciences (GILD): ה-FDA העניק אישור מואץ ל-Zenddmya לטיפול במיאלומה נפוצה",
   "summary_en": "Gilead Sciences (GILD): FDA grants accelerated approval to Zenddmya for multiple myeloma",
-  "טקסט": "ב-22 בדצמבר 2026 בשעה 07:00 שעון החוף המזרחי הודיעו Gilead Sciences והחברה הבת Kite כי ה-FDA העניק ב-21 בדצמבר אישור מואץ ל-Zenddmya. האישור מיועד למבוגרים עם מיאלומה נפוצה נשנית או עמידה לאחר שלושה קווי טיפול קודמים לפחות, שכללו מעכב פרוטאזום, תרופה אימונומודולטורית ונוגדן נגד CD38. האישור התבסס על תוצאות התגובה במחקר שלב 2 iMMagine-1. המשך האישור עשוי להיות מותנה באימות התועלת הקלינית במחקר מאמת.",
-  "טקסט_en": "On December 22, 2026, at 7:00 a.m. Eastern, Gilead Sciences and its Kite unit announced that the FDA had granted accelerated approval to Zenddmya on December 21. The approval covers adults with relapsed or refractory multiple myeloma after at least three prior treatment lines, including a proteasome inhibitor, an immunomodulatory agent and an anti-CD38 antibody. The FDA relied on response results from the Phase 2 iMMagine-1 study. Continued approval may depend on a confirmatory trial verifying clinical benefit.",
+  "טקסט": "ב-22 בדצמבר 2026 בשעה 07:00 שעון החוף המזרחי הודיעו Gilead Sciences והחברה הבת Kite כי ה-FDA העניק ב-21 בדצמבר אישור מואץ ל-Zenddmya. האישור מיועד למבוגרים עם מיאלומה נפוצה נשנית או עמידה לאחר שלושה קווי טיפול קודמים לפחות, שכללו מעכב פרוטאזום, תרופה אימונומודולטורית ונוגדן נגד CD38. האישור התבסס על תוצאות התגובה במחקר שלב 2 iMMagine-1. המשך האישור עשוי להיות מותנה באימות התועלת הקלינית במחקר מאמת.\n\nלפי דובר Gilead שצוטט ברויטרס, מחיר המחירון של Zenddmya הוא 618 אלף דולר לטיפול, אחד הגבוהים בין טיפולי CAR-T בארה״ב, מעל מחיר המחירון של Carvykti של ג׳ונסון אנד ג׳ונסון ולג׳נד ביוטק, שעומד על כ-572 אלף דולר לפי האנליסט גרגורי רנזה מ-Truist Securities. מניית Gilead עלתה 4 אחוז ביום ההודעה ומניית לג׳נד ירדה ביותר מ-14 אחוז.",
+  "טקסט_en": "On December 22, 2026, at 7:00 a.m. Eastern, Gilead Sciences and its Kite unit announced that the FDA had granted accelerated approval to Zenddmya on December 21. The approval covers adults with relapsed or refractory multiple myeloma after at least three prior treatment lines, including a proteasome inhibitor, an immunomodulatory agent and an anti-CD38 antibody. The FDA relied on response results from the Phase 2 iMMagine-1 study. Continued approval may depend on a confirmatory trial verifying clinical benefit.\n\nPer a Gilead spokesperson quoted by Reuters, Zenddmya has a list price of $618,000 per treatment, one of the highest among CAR-T therapies in the US market and above the roughly $572,000 list price of Johnson & Johnson and Legend Biotech's Carvykti, according to Truist Securities analyst Gregory Renza. Gilead shares rose 4 percent on the day of the announcement and Legend's shares fell more than 14 percent.",
   "קישור": "https://www.streetinsider.com/Business+Wire/FDA+Approves+ZENDDMYA%E2%84%A2+%28anitocabtagene+autoleucel%29%2C+or+anito-cel%2C+a+Single+Infusion+CAR+T-Cell+Therapy+for+Relapsed+or+Refractory+Multiple+Myeloma/27504316.html",
   "מקורות": [
    {
     "url": "https://www.streetinsider.com/Business+Wire/FDA+Approves+ZENDDMYA%E2%84%A2+%28anitocabtagene+autoleucel%29%2C+or+anito-cel%2C+a+Single+Infusion+CAR+T-Cell+Therapy+for+Relapsed+or+Refractory+Multiple+Myeloma/27504316.html",
-    "label": "לפרטים",
-    "label_en": "Details"
+    "label": "הודעת Gilead, 22 בדצמבר",
+    "label_en": "Gilead release, December 22"
+   },
+   {
+    "url": "https://www.investing.com/news/stock-market-news/us-fda-approves-gileads-blood-cancer-cell-therapy-from-nearly-8-billion-deal-5100215",
+    "label": "Reuters דרך Investing.com, 22 בדצמבר",
+    "label_en": "Reuters via Investing.com, December 22"
    }
   ],
   "source_published_date": "2026-12-22",
-  "source_published_time": "07:00:00",
-  "source_published_timezone": "America/New_York",
-  "source_date_basis": "Full Gilead/Kite Business Wire release, with clock explicitly displayed by the carrier; directly read from Gilead and verified against FDA Dec 21 accelerated approval. Distinct from clinical data and no rollout asserted. Both clocks older than 18 hours; historical, suppress push.",
+  "source_date_basis": "FDA accelerated approval announced by Gilead on Dec 22, 2026 (company release), with the list price attributed to a Gilead spokesperson in Reuters the same day. In-place addition of the price: same ID and time, no push.",
   "תאריך": "2026-12-22 14:00",
   "הועלה": "2026-12-22 14:00",
-  "history_insert": true,
+  "history_insert": false,
   "suppress_push": true,
   "symbols": [
    "GILD"
   ],
-  "חברה": "Gilead Sciences",
-  "חברה_en": "Gilead Sciences",
   "_translation": {
    "en": {
     "schema_version": 1,
-    "source_hash": "a3cafccb2881eea5d19fc8e3b56389b1d781725ba03a0d23f450f0e0b74d147c"
+    "source_hash": "6f64c2a8b1a5e4e21f9509db7eeda66add051066ef7b99e884fe165e807f2da4"
    }
   }
  },
