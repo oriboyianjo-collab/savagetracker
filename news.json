@@ -75981,5 +75981,45 @@
     "source_hash": "e16387014e5042cc9cb877e867fe1d922d517182fcd0cef82c1a780dc1a2bcd9"
    }
   }
+ },
+ {
+  "מזהה": "n-16614",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "אדוארדס לייפסיינס ‏(EW): ארגוס העלה את מחיר היעד ל-125 דולר מ-115 דולר, בהמלצת Buy",
+  "כותרת_en": "Edwards Lifesciences (EW): Argus raises the price target to $125 from $115, keeps Buy",
+  "summary": "אדוארדס לייפסיינס ‏(EW): ארגוס העלה את מחיר היעד ל-125 דולר מ-115 דולר, בהמלצת Buy",
+  "summary_en": "Edwards Lifesciences (EW): Argus raises the price target to $125 from $115, keeps Buy",
+  "טקסט": "**Not verified against a primary source**\n\nארגוס העלה ב-28 בדצמבר את מחיר היעד למניית אדוארדס לייפסיינס ל-125 דולר מ-115 דולר, בהמלצת Buy שלא שונתה. לפי Investing.com, הבנק נימק את ההעלאה בתחזית צמיחה.",
+  "טקסט_en": "**Not verified against a primary source**\n\nArgus raised its price target on Edwards Lifesciences to $125 from $115 on December 28, keeping a Buy rating. According to Investing.com, the firm cited its growth outlook.",
+  "קישור": "https://za.investing.com/news/stock-market-news/edwards-lifesciences-stock-price-target-raised-to-125-by-argus-on-growth-outlook-93CH-4644450",
+  "מקורות": [
+   {
+    "url": "https://za.investing.com/news/stock-market-news/edwards-lifesciences-stock-price-target-raised-to-125-by-argus-on-growth-outlook-93CH-4644450",
+    "label": "Investing.com, 28 בדצמבר",
+    "label_en": "Investing.com, December 28"
+   },
+   {
+    "url": "https://www.itiger.com/news/2694907474",
+    "label": "MT Newswires, 28 בדצמבר",
+    "label_en": "MT Newswires, December 28"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "Argus note of Dec 28, 2026 reported by Investing.com and MT Newswires with the same target and rating; carrier relay, marker included. Fresh item: publish time, push on.",
+  "תאריך": "2026-12-28 20:16",
+  "הועלה": "2026-12-28 20:16",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "EW"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "bd80c00523656a1d6957c54337b90f3d7a8fe8485e57fc6fd42a748f2f1a019b"
+   }
+  }
  }
 ]
