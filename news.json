@@ -75790,5 +75790,50 @@
     "source_hash": "382abb3465b8854090167654c88613ee458c6a52bb2fbe27a582584612f4396f"
    }
   }
+ },
+ {
+  "מזהה": "n-16610",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "ASML ‏(ASML): מתכוונת לפעול לשינוי חוק MATCH כדי להמשיך לשרת את מכונותיה בסין",
+  "כותרת_en": "ASML (ASML): plans to push for changes to the MATCH Act so it can keep servicing its machines in China",
+  "summary": "ASML ‏(ASML): מתכוונת לפעול לשינוי חוק MATCH כדי להמשיך לשרת את מכונותיה בסין",
+  "summary_en": "ASML (ASML): plans to push for changes to the MATCH Act so it can keep servicing its machines in China",
+  "טקסט": "**Not verified against a primary source**\n\nלפי דיווח של CNBC מ-23 בדצמבר, ASML מתכוונת לפעול בוושינגטון נגד חבילת החקיקה לאיסור יצוא שבבים שהקונגרס אישר באותו שבוע, שכללה את חוק AI Overwatch, חוק אבטחת השבבים וחוק MATCH. החברה מבקשת להגן על הציוד שכבר מותקן בסין, ולהחליף את האיסור הגורף בבחינה פרטנית לכל מקרה, כדי שתוכל להמשיך לשרת מכונות קיימות ולמכור ציוד פחות מתקדם.\n\nלפי הדיווח, מדובר בכ-345 מכונות של ASML הפועלות בסין. החברה מזהירה שהחקיקה עלולה להחמיר מחסורים קיימים ולפגוע בחברות ובתעשיות בארה\"ב, באירופה ובכלכלות נוספות.",
+  "טקסט_en": "**Not verified against a primary source**\n\nAccording to a CNBC report on December 23, ASML plans to push back in Washington against the bundled chip-export legislation Congress passed that week, which combined the AI Overwatch Act, the Chip Security Act and the MATCH Act. The company wants to protect equipment already installed in China and replace the blanket ban with case-by-case decisions, so it can keep servicing existing machines and sell some less advanced equipment.\n\nThe report puts ASML's installed base in China at about 345 machines. The company warns the legislation could worsen existing shortages and hit companies and industries in the United States, Europe and other economies.",
+  "קישור": "https://www.cnbc.com/2026/12/23/asml-ai-chip-export-bill-china.html",
+  "מקורות": [
+   {
+    "url": "https://www.cnbc.com/2026/12/23/asml-ai-chip-export-bill-china.html",
+    "label": "CNBC, 23 בדצמבר",
+    "label_en": "CNBC, December 23"
+   },
+   {
+    "url": "https://thenextweb.com/news/asml-lobby-match-act-servicing-machines-china",
+    "label": "The Next Web, 23 בדצמבר",
+    "label_en": "The Next Web, December 23"
+   },
+   {
+    "url": "https://seekingalpha.com/news/4686379-asml-pushes-back-against-bundled-us-chip-export-bill-report",
+    "label": "Seeking Alpha, 23 בדצמבר",
+    "label_en": "Seeking Alpha, December 23"
+   }
+  ],
+  "source_published_date": "2026-12-23",
+  "source_date_basis": "CNBC report of Dec 23, 2026 on ASML lobbying plans, corroborated by The Next Web and Seeking Alpha summaries; the CNBC page itself was not read, marker included. Late item: source date, no push.",
+  "תאריך": "2026-12-23",
+  "הועלה": "2026-12-23",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "ASML"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "a8926a7fc3ad23bb467e4612aa777ea11a7a081d2506cc383f0be967c32a71a8"
+   }
+  }
  }
 ]
