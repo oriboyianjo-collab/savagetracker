@@ -85218,5 +85218,37 @@
     "source_hash": "3969cea50e6f918b6670c4832e7b023dee53e86d10949695e29b6b0f5d3fbbdc"
    }
   }
+ },
+ {
+  "מזהה": "n-16524",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "איראן: קיבלנו הודעה מפקידים אמריקאים לפני שלושה שבועות, לא מכתב; לא ננהל משא ומתן עד שדרישותינו ימולאו",
+  "כותרת_en": "Iran: we received a message from US officials three weeks ago, not a letter; no negotiations until our demands are met",
+  "summary": "איראן: קיבלנו הודעה מפקידים אמריקאים לפני שלושה שבועות, לא מכתב; לא ננהל משא ומתן עד שדרישותינו ימולאו",
+  "summary_en": "Iran: we received a message from US officials three weeks ago, not a letter; no negotiations until our demands are met",
+  "טקסט": "**Not verified against a primary source**\n\nב-28 בדצמבר 2026 אמר דובר משרד החוץ של איראן, אסמאעיל בקאאי, כי טהראן קיבלה הודעה מפקידים אמריקאים לפני שלושה שבועות, ולא מכתב. לפי רויטרס, בקאאי הוסיף כי דרישותיה של איראן ברורות, וכי לא יתקיימו משא ומתן עם ארה״ב כל עוד הן לא ימולאו. דבריו נאמרו לאחר דיווח של Axios כי סגן הנשיא ג׳יי.די. ואנס ושר האוצר סקוט בסנט שלחו החודש מסר כתוב לאיראן שבו הציעו שיחות ישירות בתוך ימים כדי למנוע הסלמה.",
+  "טקסט_en": "**Not verified against a primary source**\n\nOn December 28, 2026, Iranian Foreign Ministry spokesperson Esmaeil Baghaei said Tehran had received a message from US officials three weeks ago, and not a letter. According to Reuters, Baghaei added that Iran's demands are clear and that there would be no negotiations with the United States unless they are met. His remarks followed an Axios report that Vice President JD Vance and Treasury Secretary Scott Bessent sent a written message to Iran this month proposing direct talks within days in order to avoid escalation.",
+  "קישור": "https://www.dawn.com/news/2054350",
+  "מקורות": [
+   {
+    "url": "https://www.dawn.com/news/2054350",
+    "label": "Dawn, 28 בדצמבר",
+    "label_en": "Dawn, December 28"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "Dawn report of Dec 28, 2026, carrying Reuters on the Foreign Ministry briefing; the briefing itself was not read, so the marker. Supersedes the conflicting rejected/unanswered framing; the Axios report is cited as context only. Fresh, push.",
+  "תאריך": "2026-12-28",
+  "הועלה": "2026-12-28",
+  "history_insert": false,
+  "suppress_push": false,
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "dc695adbed1320e9825e541ce6af04dd23492ae95486c60981d6df9377e2419e"
+   }
+  }
  }
 ]
