@@ -76481,5 +76481,85 @@
     "source_hash": "a7f975728e5c4ec6d99deaead5c9c3631a7e3e9431d2a4b34fe8227cfccf7d21"
    }
   }
+ },
+ {
+  "מזהה": "n-16625",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "GSK תובעת את פייזר (PFE) על הפרת פטנט בטכנולוגיית mRNA של חיסון הקורונה",
+  "כותרת_en": "GSK sues Pfizer (PFE) over mRNA patent used in the Covid vaccine",
+  "summary": "GSK תובעת את פייזר (PFE) על הפרת פטנט בטכנולוגיית mRNA של חיסון הקורונה",
+  "summary_en": "GSK sues Pfizer (PFE) over mRNA patent used in the Covid vaccine",
+  "טקסט": "**Not verified against a primary source**\n\nלפי Bloomberg Law, חברת GlaxoSmithKline Biologicals הגישה ביום שני תלונה בבית המשפט הפדרלי במחוז דלאוור ובה האשימה את פייזר ואת ביו-אן-טק (BioNTech) שמכרו מיליארדי דולרים של חיסוני קורונה בטכנולוגיה של העברת mRNA של GSK בלי שקיבלו רישיון. לפי התלונה, החיסון קומירנטי (Comirnaty) משתמש בשיטה שחוקרי GSK פיתחו החל מ-2008, ושהפטנטים מכסים שיטה לעטוף מולקולות mRNA שבירות בתוך חלקיקי שומן זעירים, ננו-חלקיקים ליפידיים, כדי להגן עליהן מספיק זמן כדי לעורר תגובה חיסונית. GSK הגישה גם תיק קשור נגד פייזר.\n\nהתלונה מצטרפת לסכסוך הפטנטים המתמשך בין הצדדים: GSK כבר תובעת את פייזר, את BioNTech ואת חברות הבת שלהן בבית המשפט בדלאוור בתיק משנת 2024 על פטנטים של mRNA בחיסון הקורונה, ובו ניתנה ביוני 2026 החלטה שאפשרה לנתבעות לטעון טענת התיישנות (laches). ל-GSK גם תיק נפרד נגד מודרנה. בהודעת Bloomberg Law אין סכום תביעה ואין תגובה של פייזר או של ביו-אן-טק.",
+  "טקסט_en": "**Not verified against a primary source**\n\nGlaxoSmithKline Biologicals filed a complaint in the US District Court for the District of Delaware on Monday accusing Pfizer and BioNTech of selling billions of dollars' worth of Covid-19 vaccines using its mRNA delivery technology without obtaining a licence, Bloomberg Law reported. According to the complaint, the Comirnaty vaccine uses a technique GSK scientists pioneered starting in 2008, with patents covering a method of wrapping fragile mRNA molecules inside tiny fat particles, known as lipid nanoparticles, to protect them long enough to trigger an immune response. GSK also filed a related case against Pfizer.\n\nThe complaint adds to the long-running patent dispute between the parties: GSK already sued Pfizer, BioNTech and their subsidiaries in Delaware in a 2024 case over mRNA patents in the Covid vaccine, in which a June 2026 ruling allowed the defendants' laches arguments to proceed. GSK has a separate case against Moderna. Bloomberg Law's report gives no damages figure and no response from Pfizer or BioNTech.",
+  "קישור": "https://news.bloomberglaw.com/health-law-and-business/gsk-sues-pfizer-biontech-over-use-of-patented-tech-in-covid-vax",
+  "מקורות": [
+   {
+    "url": "https://news.bloomberglaw.com/health-law-and-business/gsk-sues-pfizer-biontech-over-use-of-patented-tech-in-covid-vax",
+    "label": "Bloomberg Law, 28 בדצמבר",
+    "label_en": "Bloomberg Law, December 28"
+   },
+   {
+    "url": "https://www.courtlistener.com/docket/68470619/glaxosmithkline-biologicals-sa-v-pfizer-inc/",
+    "label": "דוקרט בית המשפט הפדרלי בדלאוור, התיק מ-2024",
+    "label_en": "District of Delaware docket, 2024 case"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "Bloomberg Law report of Dec 28, 2026 on a complaint docketed that Monday in the District of Delaware; the complaint itself was not read, so the marker line is in both bodies. The 2024 Delaware case (C.A. 24-512-GBW) against Pfizer, Pharmacia & Upjohn and the BioNTech entities, and the June 2026 laches ruling, are background on the card. Fresh item: publish time, push on.",
+  "תאריך": "2026-12-28 23:12",
+  "הועלה": "2026-12-28 23:12",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "PFE"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "e3c152a78331416f461396856109321742f10366878ca8d846f2fa15b002ee4b"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16626",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "NXP סמיקונדקטורס (NXPI): Weiss Ratings העלתה את הדירוג מ-Hold (C+) ל-Buy (B-)",
+  "כותרת_en": "NXP Semiconductors (NXPI): Weiss Ratings upgraded the grade from Hold (C+) to Buy (B-)",
+  "summary": "NXP סמיקונדקטורס (NXPI): Weiss Ratings העלתה את הדירוג מ-Hold (C+) ל-Buy (B-)",
+  "summary_en": "NXP Semiconductors (NXPI): Weiss Ratings upgraded the grade from Hold (C+) to Buy (B-)",
+  "טקסט": "**Not verified against a primary source**\n\nב-25 בדצמבר 2026 העלתה Weiss Ratings את הדירוג של NXP Semiconductors מ-Hold (C+) ל-Buy (B-), לפי דיווחים של American Market News ו-MarketBeat שפורסמו ב-25 וב-27 בדצמבר. מדובר במעבר מקטגוריית ההחזקה לקטגוריית הקנייה. הדיווחים אינם כוללים מחיר יעד חדש, והיסטוריית הדירוגים המלאה של Weiss אינה פתוחה לציבור.",
+  "טקסט_en": "**Not verified against a primary source**\n\nOn December 25, 2026, Weiss Ratings raised its grade for NXP Semiconductors from hold (C+) to buy (B-), according to syndicated reports from MarketBeat and American Market News published on December 25 and 27. The move crosses from Weiss's hold band to its buy band. The reports give no new price target, and Weiss's full rating history is not public.",
+  "קישור": "https://www.marketbeat.com/instant-alerts/analyst-nxp-semiconductors-nasdaq-nxpi-stock-bumped-up-to-buy-b-by-weiss-ratings-2026-12-25/",
+  "מקורות": [
+   {
+    "url": "https://www.marketbeat.com/instant-alerts/analyst-nxp-semiconductors-nasdaq-nxpi-stock-bumped-up-to-buy-b-by-weiss-ratings-2026-12-25/",
+    "label": "MarketBeat, 25 בדצמבר",
+    "label_en": "MarketBeat, December 25"
+   },
+   {
+    "url": "https://www.americanbankingnews.com/2026/12/27/nxp-semiconductors-nasdaqnxpi-stock-rating-upgraded-by-weiss-ratings.html",
+    "label": "American Market News, 27 בדצמבר",
+    "label_en": "American Market News, December 27"
+   }
+  ],
+  "source_published_date": "2026-12-25",
+  "source_date_basis": "Two syndicated reports (MarketBeat instant alert dated Dec 25, 2026 and American Market News dated Dec 27, 2026) both put the Weiss note on Friday Dec 25; Weiss's own dated rating history is behind a paywall, so carrier marker. Historical item: header at source date, no push.",
+  "תאריך": "2026-12-25",
+  "הועלה": "2026-12-25",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "NXPI"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "cd5c839e29015a20886c0ede35ed732b0963ea9e6f4e3e21273ad92d71408b30"
+   }
+  }
  }
 ]
