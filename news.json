@@ -73656,5 +73656,40 @@
     "source_hash": "6a025c0108636a9e4128a76eed02967c805b88a20d492876d393221f60f0bbad"
    }
   }
+ },
+ {
+  "מזהה": "n-16557",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "KeyBanc: פתיחה מחדש של תיק התעריפים של Pinnacle West ‏(PNW) תצור תקדים רגולטורי בעייתי; דירוג Overweight ויעד 113 דולר",
+  "כותרת_en": "KeyBanc: reopening Pinnacle West's (PNW) rate case would set a troubling regulatory precedent; Overweight, $113 target",
+  "summary": "KeyBanc: פתיחה מחדש של תיק התעריפים של Pinnacle West ‏(PNW) תצור תקדים רגולטורי בעייתי; דירוג Overweight ויעד 113 דולר",
+  "summary_en": "KeyBanc: reopening Pinnacle West's (PNW) rate case would set a troubling regulatory precedent; Overweight, $113 target",
+  "טקסט": "**Not verified against a primary source**\n\nהאנליסטית סופי קארפ מ-KeyBanc ציינה שאחד משלושת הנציבים שהצביעו בעד תיק תעריפי החשמל ומנגנון התעריף השנתי של Pinnacle West ביקש לדון באפשרות לשקול מחדש את ההחלטה, ובכך מעלה שאלות לגבי ודאות רגולטורית. לפי TheFly, הבית רואה בכך התפתחות מדאיגה במיוחד לנוכח החלפת ההרכב הקרובה של הנציבות, ולצד העובדה שהבקשה אינה מלווה בהסבר מפורט.\n\nלפי הבית, לנציבות היו כמעט שנתיים לבחון את התיק, ולכן הטענה שלא היה די זמן לבחון את החומר אינה עומדת. הבית סבור שפתיחה מחדש או היפוך של ההחלטה ייצרו תקדים רגולטורי בעייתי, שעלול לפגוע קשות בעלות ההון העצמי והחוב של החברה, וליצור חשש מתמשך של משקיעים לגבי הסביבה הרגולטורית באריזונה.\n\nדירוג הבית למניה הוא Overweight, ומחיר היעד 113 דולר. בקשת הנציב לפתוח מחדש את התיק נרשמה ב-22 בדצמבר 2026, ולפי התיק APS ביקשה ב-23 בדצמבר שלא לפתוח אותו מחדש.",
+  "טקסט_en": "**Not verified against a primary source**\n\nKeyBanc analyst Sophie Karp noted that one of the three commissioners who voted for Pinnacle West's electric rate case and annual formula rate mechanism has asked to discuss potentially reconsidering the decision, raising questions about regulatory certainty. According to TheFly, the firm sees the development as particularly concerning given the upcoming rotation of the commission and the absence of an articulated rationale for a reopening.\n\nThe firm argues the commission had nearly two years to review the case, which undercuts the argument that there was insufficient time to consider the record. In its view, reopening or reversing the decision would set a troubling regulatory precedent that could badly damage the company's cost of equity and debt and create persistent investor concern about Arizona's regulatory environment.\n\nThe firm has an Overweight rating on the shares and a $113 price target. The commissioner's request to reopen the case was docketed on December 22, 2026, and APS asked on December 23 that it not be reopened.",
+  "קישור": "https://www.tipranks.com/news/the-fly/keybanc-warns-pinnacle-west-rate-case-reversal-could-set-troubling-precedent-thefly-news",
+  "מקורות": [
+   {
+    "url": "https://www.tipranks.com/news/the-fly/keybanc-warns-pinnacle-west-rate-case-reversal-could-set-troubling-precedent-thefly-news",
+    "label": "TheFly דרך TipRanks, 28 בדצמבר",
+    "label_en": "TheFly via TipRanks, December 28"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "TheFly note summary published Dec 28, 2026, relaying the KeyBanc comment; the note itself is not public, hence the marker. This card is the analyst action only: the reopen request is already carded as n-16156 at the docket entry (E-01345A-25-0105, Dec 22, 2026) with APS opposing on Dec 23, and the two lines about the docket here are context, not a second report of that event.",
+  "תאריך": "2026-12-28 14:38",
+  "הועלה": "2026-12-28 14:38",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "PNW"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "6b259642d8b9f67fed174b40b3e4926d17d83235c352c2036fd4f0ab7df093f5"
+   }
+  }
  }
 ]
