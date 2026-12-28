@@ -73113,8 +73113,8 @@
   "כותרת_en": "Trump says Cuba is 'ready to talk' after the strikes; Rubio in direct contact",
   "summary": "טראמפ: קובה ״מוכנה לדבר״ אחרי התקיפה; רוביו בקשר ישיר",
   "summary_en": "Trump says Cuba is 'ready to talk' after the strikes; Rubio in direct contact",
-  "טקסט": "נשיא ארה״ב דונלד טראמפ אמר בראיון טלפוני ל-POLITICO בשעות הבוקר (שני) כי משטר קובה ״מוכן לדבר״ לאחר התקיפה האמריקאית בנמל הוואנה. טראמפ סירב לומר אם מטרתו היא החלפת המשטר באי.\n\nלפי Mediaite, טראמפ אמר כי מזכיר המדינה מרקו רוביו נמצא בקשר ישיר עם הקובנים. בראיונות נוספים אמר שהאי הוא ״מחנה כלא״, ולפי Fox News ציין כי 32 פצצות הוטלו על המטרות בקובה.",
-  "טקסט_en": "President Donald Trump told POLITICO in a telephone interview early Monday that the Cuban regime is \"ready to talk\" after the U.S. strike on the Port of Havana. Trump declined to say whether his goal was regime change on the island.\n\nPer Mediaite, Trump said Secretary of State Marco Rubio is in direct contact with the Cubans. In further interviews he called the island a \"prison camp\", and per Fox News he said 32 bombs were dropped on the Cuban targets.",
+  "טקסט": "נשיא ארה״ב דונלד טראמפ אמר בראיון טלפוני ל-POLITICO בשעות הבוקר (שני) כי משטר קובה ״מוכן לדבר״ לאחר התקיפה האמריקאית בנמל הוואנה. טראמפ סירב לומר אם מטרתו היא החלפת המשטר באי.\n\nלפי Mediaite, טראמפ אמר כי מזכיר המדינה מרקו רוביו נמצא בקשר ישיר עם הקובנים. בראיונות נוספים אמר שהאי הוא ״מחנה כלא״, ולפי Fox News ציין כי 32 פצצות הוטלו על המטרות בקובה.\n\nטראמפ אמר בריאיון לניו יורק טיימס שהתקיפה לא כללה כוחות קרקעיים ושאינו שוקל שליחת כוחות קרקעיים או תקיפות נוספות.\nNot verified against a primary source",
+  "טקסט_en": "President Donald Trump told POLITICO in a telephone interview early Monday that the Cuban regime is \"ready to talk\" after the U.S. strike on the Port of Havana. Trump declined to say whether his goal was regime change on the island.\n\nPer Mediaite, Trump said Secretary of State Marco Rubio is in direct contact with the Cubans. In further interviews he called the island a \"prison camp\", and per Fox News he said 32 bombs were dropped on the Cuban targets.\n\nTrump told the New York Times that the operation did not involve ground forces and that he is not considering sending ground troops or further strikes.\nNot verified against a primary source",
   "קישור": "https://www.politico.com/news/2026/12/28/trump-says-cuba-is-ready-to-talk-following-u-s-military-strikes-01228210",
   "מקורות": [
    {
@@ -73126,10 +73126,15 @@
     "url": "https://www.mediaite.com/media/news/trump-says-cuba-is-ready-to-talk-in-flurry-of-calls-to-reporters-after-strikes/",
     "label": "Mediaite, 28 בדצמבר",
     "label_en": "Mediaite, December 28"
+   },
+   {
+    "url": "https://www.elconstitucional.es/en/international/trump-calls-the-attack-on-cuba-an-easy-decision-and-rules-out-the-use-of-ground-troops_12926_102.html",
+    "label": "elconstitucional.es, דיווח משני של הריאיון ל-NYT, 28 בדצמבר",
+    "label_en": "elconstitucional.es, secondary report of the NYT interview, December 28"
    }
   ],
   "source_published_date": "2026-12-28",
-  "source_date_basis": "POLITICO interview published Dec 28, 2026 at 3:57 a.m. ET (10:57 Israel); Mediaite at 6:21 a.m. ET. Card time is our publish time. Fresh, push on.",
+  "source_date_basis": "POLITICO interview published Dec 28, 2026 at 3:57 a.m. ET (10:57 Israel); Mediaite at 6:21 a.m. ET. Card time is our publish time. Fresh, push on. Enriched in place on Dec 28 with Trump telling the New York Times that no ground forces were involved; the NYT interview itself was not readable, so this rests on a secondary report and the marker stays. Same ID and time, no push.",
   "תאריך": "2026-12-28 13:59",
   "הועלה": "2026-12-28 13:59",
   "history_insert": false,
@@ -73138,7 +73143,7 @@
   "_translation": {
    "en": {
     "schema_version": 1,
-    "source_hash": "1fdb9b9c62bc61cb22390fcdc8182dba5f2d8ee1db3a6e15648fee6479791b71"
+    "source_hash": "cbc1585187794e80ea09d3a52030a1733b305259b6510da2a3b59a3f278be177"
    }
   }
  },
@@ -74589,6 +74594,49 @@
    "en": {
     "schema_version": 1,
     "source_hash": "3cdcaddb6355fc6197faf0c62cf22ac154cfb2977e7b22cb32af19929fe549c2"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16580",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "הורמוז: משמרות המהפכה מדווחים ששתי מכליות נפט התפוצצו מצפון לחסב",
+  "כותרת_en": "Hormuz: IRGC says two oil tankers exploded north of Khasab",
+  "summary": "הורמוז: משמרות המהפכה מדווחים ששתי מכליות נפט התפוצצו מצפון לחסב",
+  "summary_en": "Hormuz: IRGC says two oil tankers exploded north of Khasab",
+  "טקסט": "**Not verified against a primary source**\n\nהצי של משמרות המהפכה הודיע ב-28 בדצמבר, לפי סוכנות אירנ\"א, ששתי מכליות נפט התפוצצו מצפון לעיירה חסב בעומאן, בקטע המערבי של מיצר הורמוז, ועלו באש. בהודעה נאמר שהמכליות שיתפו פעולה עם הצבא האמריקאי בהעברות נפט בין אוניות ובהברחה, ושהוא הפרו את התקנות. לא נמסרו לאום הדגל או זהות המפעילים.\n\nבאותו יום דווח גם שאיראן מדברת על שלוש מכליות שנפגעו ממוקשים ממזרח למיצר, כך שמספר המכליות בין הדיווחים אינו אחיד.",
+  "טקסט_en": "**Not verified against a primary source**\n\nThe Revolutionary Guard Corps navy said on December 28, according to the IRNA agency, that two oil tankers exploded north of the Omani town of Khasab, in the western part of the Strait of Hormuz, and caught fire. The statement said the tankers cooperated with the US military in ship-to-ship oil transfers and smuggling and violated regulations. No flag or operator was given.\n\nIran also reported on the same day that three tankers were hit by mines east of the strait, so the number of vessels differs between the reports.",
+  "קישור": "https://www.aa.com.tr/en/middle-east/iran-reports-explosion-of-2-oil-tankers-north-of-oman-s-khasab/4173440",
+  "מקורות": [
+   {
+    "url": "https://www.aa.com.tr/en/middle-east/iran-reports-explosion-of-2-oil-tankers-north-of-oman-s-khasab/4173440",
+    "label": "Anadolu, 28 בדצמבר",
+    "label_en": "Anadolu, December 28"
+   },
+   {
+    "url": "https://www.iranintl.com/en/202612289293",
+    "label": "Iran International, 28 בדצמבר",
+    "label_en": "Iran International, December 28"
+   },
+   {
+    "url": "https://www.dawn.com/news/2054367",
+    "label": "Dawn, 28 בדצמבר",
+    "label_en": "Dawn, December 28"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "IRGC navy statement carried by Anadolu, Iran International and Dawn on Dec 28, 2026, from IRNA; the Iranian statement itself was not readable, so both bodies carry the marker. Fresh item: publish time, push on.",
+  "תאריך": "2026-12-28",
+  "הועלה": "2026-12-28",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "5e45b876b3d5b998ccd6764ebdfaed744fed994a9e72ee39228e941876c0430b"
    }
   }
  }
