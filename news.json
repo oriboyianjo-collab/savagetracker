@@ -85350,5 +85350,48 @@
     "source_hash": "fab523b9551b577d5c834b954ccd737ceb3d8c4dec747538e4aac94887d465f0"
    }
   }
+ },
+ {
+  "מזהה": "n-16527",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "יפן: תיקון תקנות בטיחות הרכב מאפשר אישור רכב אוטונומי בלי הגה, דוושות ומושב נהג",
+  "כותרת_en": "Japan amends vehicle safety standards to allow certification of autonomous vehicles without a steering wheel, pedals or driver seat",
+  "summary": "יפן: תיקון תקנות בטיחות הרכב מאפשר אישור רכב אוטונומי בלי הגה, דוושות ומושב נהג",
+  "summary_en": "Japan amends vehicle safety standards to allow certification of autonomous vehicles without a steering wheel, pedals or driver seat",
+  "טקסט": "Not verified against a primary source\n\nב-25 בדצמבר 2026 פרסם משרד הקרקע, התשתיות, התחבורה והתיירות ביפן תיקון לתקנות בטיחות הרכב, שלפיו רכב אוטונומי בלי מושב נהג פטור מדרישות ההגה, דוושת ההאצה והבלמים, מאזעקות הנהיגה ומהמראות. התיקון נכנס לתוקף ב-27 בדצמבר. הפטור חל על רכבים אוטונומיים שאין בהם מושב נהג וניתן להזיזם ידנית רק עד 6 קמ״ש, ולמשאיות הוא מסיר גם חלק מדרישות הגנת הנוסעים בפגיעה, כמו מבחני ריסוק וחוזק שמשות. במקביל אימצה יפן את התקן הבינלאומי לרמות 3 ו-4 של נהיגה אוטונומית, שאושר בפורום WP.29 של האו״ם ביוני 2026; התקן יחול על דגמים חדשים מ-30 בינואר 2027 ועל דגמים בהמשך ייצור מ-1 בספטמבר 2028. התיקון אינו מאשר דגם מסוים ואינו נוקב ביצרן, והפעלת שירות ללא נהג עדיין מחייבת אישור של ועדת הבטיחות הציבורית במחוז.",
+  "טקסט_en": "Not verified against a primary source\n\nOn December 25, 2026, Japan's Ministry of Land, Infrastructure, Transport and Tourism published an amendment to the vehicle safety standards under which an autonomous vehicle without a driver seat is exempt from requirements for a steering wheel, accelerator and brake controls, driver warning devices and mirrors. The amendment took effect on December 27. The exemption applies to autonomous vehicles with no driver seat that can be moved manually only at up to 6 km/h, and for trucks it also removes some occupant protection requirements such as crash tests and window glass strength. Japan also incorporated the international standard for level 3 and level 4 autonomous driving agreed at the UN WP.29 forum in June 2026; it applies to new models from January 30, 2027 and to vehicles in continuing production from September 1, 2028. The amendment does not approve any specific model and names no manufacturer, and running a driverless service still requires approval from the prefectural public safety commission.",
+  "קישור": "https://japan.cnet.com/article/35257026/",
+  "מקורות": [
+   {
+    "url": "https://japan.cnet.com/article/35257026/",
+    "label": "CNET Japan, 25 בדצמבר",
+    "label_en": "CNET Japan, December 25"
+   },
+   {
+    "url": "https://ascii.jp/elem/000/004/464/4464744/",
+    "label": "ASCII, 28 בדצמבר",
+    "label_en": "ASCII, December 28"
+   },
+   {
+    "url": "https://www.logi-today.com/1036905",
+    "label": "Logistics Today, 25 בדצמבר",
+    "label_en": "Logistics Today, December 25"
+   }
+  ],
+  "source_published_date": "2026-12-25",
+  "source_date_basis": "MLIT promulgated the ordinance on Dec 25, 2026 and it took effect Dec 27, 2026, per CNET Japan and Logistics Today on Dec 25 and ASCII on Dec 28. The ordinance text itself was not read, only trade press reporting, so the carrier marker is used. Backfill of a rule change the archive did not cover.",
+  "תאריך": "2026-12-25",
+  "הועלה": "2026-12-25",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "d668d4bea2d39a6820a4cf88b75adf30ac9fae262e774f33d06058ae58a68818"
+   }
+  }
  }
 ]
