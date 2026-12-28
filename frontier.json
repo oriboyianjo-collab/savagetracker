@@ -2459,7 +2459,17 @@
       "summary": "Japan's National Institute of Informatics has released its first model built only for academic research, and it handles graduate science in Japanese almost exactly as well as in English. The gain is bought with public money and given away under a permissive licence, while the institute's own suite still leaves it at 64.9 against 73.6 for Alibaba's newer rival. An independent rerun and a published tool-use evaluation by 31 March 2027 will show whether the parity survives outside the institute's own tests.",
       "ticker": "Lab",
       "time": "21:30",
-      "title": "Japan's National Institute of Informatics (Lab) releases an 8B science model that beats Qwen3-8B in Japanese, but trails Qwen3.5-9B by a wide margin"
+      "title": "Japan's National Institute of Informatics (Lab) releases an 8B science model that beats Qwen3-8B in Japanese, but trails Qwen3.5-9B by a wide margin",
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio/nii-sci-llm-jp-science-model-2026-12-28-en-c111f7e9fd45be9952a6673aababacb56c728d5cf5fcaa8f5bff572a86d98c30-summary.mp3",
+          "durationSeconds": 35.738
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio/nii-sci-llm-jp-science-model-2026-12-28-en-c111f7e9fd45be9952a6673aababacb56c728d5cf5fcaa8f5bff572a86d98c30-full.mp3",
+          "durationSeconds": 214.868
+        }
+      }
     }
   ]
 }
