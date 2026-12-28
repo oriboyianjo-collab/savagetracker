@@ -74714,5 +74714,40 @@
     "source_hash": "4e2fa833bec020906c8e09818eea6d554c5944d9d237f05b6642cd8cc288fc12"
    }
   }
+ },
+ {
+  "מזהה": "n-16583",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Coherent ‏(COHR): BofA העלה את הדירוג ל-Buy ואת היעד ל-325 דולר מ-240",
+  "כותרת_en": "Coherent (COHR): BofA upgrades to Buy and raises the target to $325 from $240",
+  "summary": "Coherent ‏(COHR): BofA העלה את הדירוג ל-Buy ואת היעד ל-325 דולר מ-240",
+  "summary_en": "Coherent (COHR): BofA upgrades to Buy and raises the target to $325 from $240",
+  "טקסט": "**Not verified against a primary source**\n\nBofA Securities העלה את הדירוג של Coherent ל-Buy מ-Neutral והעלה את מחיר היעד ל-325 דולר מ-240 דולר. הנימוק: ביקוש לרשתות אופטיות בבינה מלאכותית ונראות טובה יותר של הצבר ההזמנות. המניה עלתה כ-7% עם פרסום ההודעה.",
+  "טקסט_en": "**Not verified against a primary source**\n\nBofA Securities upgraded Coherent to Buy from Neutral and raised its price target to $325 from $240, citing AI networking demand and better booking visibility. The shares rose about 7% on the report.",
+  "קישור": "https://www.investing.com/news/analyst-ratings/bofa-securities-upgrades-coherent-stock-rating-on-ai-networking-demand-93CH-5085014",
+  "מקורות": [
+   {
+    "url": "https://www.investing.com/news/analyst-ratings/bofa-securities-upgrades-coherent-stock-rating-on-ai-networking-demand-93CH-5085014",
+    "label": "Investing.com, 14 בדצמבר",
+    "label_en": "Investing.com, December 14"
+   }
+  ],
+  "source_published_date": "2026-12-14",
+  "source_date_basis": "Rating action dated 2026-12-14, relayed, so both bodies carry the marker. Late item: source time, no push.",
+  "תאריך": "2026-12-14",
+  "הועלה": "2026-12-14",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "COHR"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "2c5b193586da2f456e4430729388786913a1378658939204b3fe81f80d274b84"
+   }
+  }
  }
 ]
