@@ -74485,5 +74485,38 @@
     "source_hash": "4ef37dff7cfefd7966cbe61bec14b91e74bf050e8ffb4d1e79264bd0234b362c"
    }
   }
+ },
+ {
+  "מזהה": "n-16578",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "ארה״ב: גירעון הסחר בסחורות בנובמבר עלה ל-162.7 מיליארד דולר",
+  "כותרת_en": "US goods trade deficit widens to $162.7 billion in November",
+  "summary": "ארה״ב: גירעון הסחר בסחורות בנובמבר עלה ל-162.7 מיליארד דולר",
+  "summary_en": "US goods trade deficit widens to $162.7 billion in November",
+  "טקסט": "לפי הדוח המוקדם של לשכת המפקד האמריקאית (Census), שפורסם ב-28 בדצמבר, גירעון הסחר בסחורות בנובמבר עמד על 162.7 מיליארד דולר, עלייה של 13.0 מיליארד דולר לעומת 149.7 מיליארד דולר באוקטובר. היצוא עמד על 210.9 מיליארד דולר, ירידה של 6.6 מיליארד דולר, וההיבוא על 373.6 מיליארד דולר, עלייה של 6.5 מיליארד דולר.\n\nמלאי הסיטונאים עמדו בסוף נובמבר על 1,028.0 מיליארד דולר, עלייה של 0.2% לעומת אוקטובר ועלייה של 8.5% לעומת נובמבר 2025. השינוי באוקטובר עודכן כלפי מעלה ל-1.1% מ-1.0%. מלאי הקמעונאות עמדו על 891.6 מיליארד דולר, ירידה של 0.1% לעומת אוקטובר ועלייה של 4.6% לעומת השנה הקודמת.",
+  "טקסט_en": "The US Census Bureau's advance report, published December 28, put the November goods trade deficit at $162.7 billion, up $13.0 billion from $149.7 billion in October. Exports were $210.9 billion, down $6.6 billion, and imports were $373.6 billion, up $6.5 billion.\n\nWholesale inventories at the end of November were $1,028.0 billion, up 0.2% from October and up 8.5% from November 2025; the October change was revised up to 1.1% from 1.0%. Retail inventories were $891.6 billion, down 0.1% from October and up 4.6% from a year earlier.",
+  "קישור": "https://www.census.gov/econ/indicators/2026/advance_report2611.pdf",
+  "מקורות": [
+   {
+    "url": "https://www.census.gov/econ/indicators/2026/advance_report2611.pdf",
+    "label": "Census, דוח אינדיקטורים מוקדם, 28 בדצמבר",
+    "label_en": "Census advance economic indicators report, December 28"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "Census release CB26-208, published Dec 28, 2026 at 8:30 EST, read directly from the release, so no marker. Fresh item: publish time, push on.",
+  "תאריך": "2026-12-28",
+  "הועלה": "2026-12-28",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "cda5107a259d9b24dc11208c3d92929833c39ce65e127e192ef15430ee55021e"
+   }
+  }
  }
 ]
