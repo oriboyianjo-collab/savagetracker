@@ -76178,5 +76178,48 @@
     "source_hash": "18dc749adeac9eae4a382a1f833dad3c9e90beddfe85af3bcd29b94d9a619543"
    }
   }
+ },
+ {
+  "מזהה": "n-16619",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "פוטין לסטוב: טיל שיוט רוסי חדר לפינלנד בגלל תקלה טכנית והופל; פינלנד דורשת דיווח מלא",
+  "כותרת_en": "Putin tells Finland a Russian cruise missile entered its airspace because of a technical fault and was shot down; Finland demands a full account",
+  "summary": "פוטין לסטוב: טיל שיוט רוסי חדר לפינלנד בגלל תקלה טכנית והופל; פינלנד דורשת דיווח מלא",
+  "summary_en": "Putin tells Finland a Russian cruise missile entered its airspace because of a technical fault and was shot down; Finland demands a full account",
+  "טקסט": "נשיא פינלנד, אלכסנדר סטוב, ונשיא רוסיה, ולדימיר פוטין, שוחחו ב-28 בדצמבר ביוזמת פוטין על טיל השיוט הרוסי שחצה את גבול פינלנד המזרחי והופל בידי חיל האוויר הפיני בצפון אוסטרובוטניה ב-23 בדצמבר. כך מסר משרד נשיא פינלנד.\n\nלפי ההודעה, פוטין הודה שהטיל שחדר למרחב האווירי הפיני היה רוסי, ושזה קרה בגלל תקלה טכנית. סטוב אמר שפוטין אף התנצל, ושיחת הטלפון נמשכה 45 דקות. סטוב דרש מרוסיה דיווח מלא על השתלשלות האירועים ושיתוף פעולה עם הרשויות בפינלנד, והדגיש שאירוע כזה לא יחזור.\n\nלפי ההודעה, פינלנד תמשיך בחקירה ותחליט על צעדים נוספים במישור הלאומי ועם שותפותיה באיחוד האירופי ובנאט\"ו, והיא עדכנה את בעלות בריתה על השיחה מראש. לפי Yle, הטיל חצה את הגבול בסמוך לפריקלה והיה בדרכו למחסן נשק בהאפאיארווי, ורוסיה הזהירה את פינלנד מפני עצם מתקרב. פינלנד חוקרת שני חשדות להפרת מרחב אווירי.",
+  "טקסט_en": "Finland's President Alexander Stubb and Russia's Vladimir Putin spoke by phone on December 28, in a call initiated by Putin, about the Russian cruise missile that crossed Finland's eastern border and was shot down by the Finnish Air Force in North Ostrobothnia on December 23, the office of the Finnish president said.\n\nAccording to the statement, Putin acknowledged that the missile which entered Finnish airspace was Russian and that it happened because of a technical malfunction. Stubb said Putin apologised, and that the call lasted 45 minutes. Stubb demanded that Russia provide a full account of the events and cooperate with the Finnish authorities, and stressed that such an incident must not happen again.\n\nFinland will continue its investigation and decide on further measures nationally and together with its EU and NATO allies, and it informed its key allies and partners of the call in advance, the statement said. According to Yle, the missile crossed the border near Parikkala and was heading for a weapons depot in Haapajarvi, and Russia warned Finland about an approaching object. Finland is investigating two suspected airspace violations.",
+  "קישור": "https://www.presidentti.fi/en/president-stubb-in-telephone-conversation-with-president-putin/",
+  "מקורות": [
+   {
+    "url": "https://www.presidentti.fi/en/president-stubb-in-telephone-conversation-with-president-putin/",
+    "label": "משרד נשיא פינלנד, 28 בדצמבר",
+    "label_en": "Office of the President of Finland, December 28"
+   },
+   {
+    "url": "https://apnews.com/article/russia-finland-putin-missile-0a3806f570d0c4b0e739ba77d751c082",
+    "label": "AP, 28 בדצמבר",
+    "label_en": "AP, December 28"
+   },
+   {
+    "url": "https://yle.fi/a/74-20263911",
+    "label": "Yle, 28 בדצמבר",
+    "label_en": "Yle, December 28"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "Office of the President of Finland press release 78/2026 of Dec 28, 2026 read directly, with AP and Yle for the details of the call and the missile path; no marker. Fresh item: publish time, push on.",
+  "תאריך": "2026-12-28 20:41",
+  "הועלה": "2026-12-28 20:41",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "22c86dc06e88f37ca2c8ce97b87281bfa3cc3e913392606cbd3926ef5f68933b"
+   }
+  }
  }
 ]
