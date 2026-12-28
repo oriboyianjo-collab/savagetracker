@@ -74049,5 +74049,38 @@
     "source_hash": "aebf08031d2782d41d5d083d39419488e67b7328c0e37f2fb3b4d850e8520a33"
    }
   }
+ },
+ {
+  "מזהה": "n-16567",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "עיראק: SOMO מעבירה לקונים את הסיכון והעלויות השיט מחוץ למיצר הורמוז",
+  "כותרת_en": "Iraq: SOMO shifts Hormuz routing risk and shipping costs to buyers",
+  "summary": "עיראק: SOMO מעבירה לקונים את הסיכון והעלויות השיט מחוץ למיצר הורמוז",
+  "summary_en": "Iraq: SOMO shifts Hormuz routing risk and shipping costs to buyers",
+  "טקסט": "**Not verified against a primary source**\n\nעיראק שינתה את שיטת השיווק של הנפט שלה, ולפי דיווח של Kurdistan24 שמצטט דובר של משרד הנפט העיראקי, חברת השיווק הממלכתית SOMO עוברת למכירה בתנאי מסירה בנמל. המשמעות היא שאחריות למצוא מסלולי שיט בטוחים מחוץ למיצר הורמוז, וגם עלויות ביטוח, הובלה ושילוח נוספות, עוברות לקונים.\n\nעיראק, היצרנית השנייה בגודלה באופ״ק, נפגעה מהסגירת המיצר יותר משאר יצואניות המפרץ מפני שרוב היצוא שלה עובר דרכו. בניגוד לסעודיה, שיש לה מוצא גם בים האדום, עיראק מייצאת כמעט הכול דרך הורמוז, אם כי הגדילה משלוחים דרך נמל ג׳ייהאן בטורקיה. בגלל השיבוש היא כבר נאלצה למכור בהנחה כדי למצוא קונים, ולפי הדיווח ייתכן שתצטרך להעמיק את ההנחה כדי לשכנע קונים שחוששים להתחייב לנפט ממזרח התיכון לנוכח התגברות התקיפות על מכליות.\n\nלפי הדיווח, כמה מהמכליות שנפגעו היו מול חופי עיראק, ובשבוע שעבר נרשמו שתי תקיפות כאלה.",
+  "טקסט_en": "**Not verified against a primary source**\n\nIraq changed how it markets its oil. According to Kurdistan24, citing a spokesperson for Iraq's oil ministry, the state marketer SOMO is moving to a port-delivery basis, which shifts to buyers the job of finding safe shipping routes outside the Strait of Hormuz along with additional insurance, transport and shipping costs.\n\nIraq, OPEC's second-largest producer, has been hit harder by the closure than other Gulf exporters because most of its crude leaves through the strait. Unlike Saudi Arabia, which can also export from the Red Sea, Iraq sends nearly everything via Hormuz, though it has expanded shipments through Turkey's Ceyhan port. The disruption already forced it to sell at a discount to find buyers, and the report says it may have to deepen that discount to attract buyers wary of committing to Middle Eastern oil as tanker attacks intensify.\n\nAccording to the report, several of the vessels attacked were off the Iraqi coast, including two in the past week.",
+  "קישור": "https://oilprice.com/Latest-Energy-News/World-News/Iraq-Shifts-the-Risks-of-Hormuz-Oil-Shipments-to-Buyers.html",
+  "מקורות": [
+   {
+    "url": "https://oilprice.com/Latest-Energy-News/World-News/Iraq-Shifts-the-Risks-of-Hormuz-Oil-Shipments-to-Buyers.html",
+    "label": "OilPrice, 28 בדצמבר",
+    "label_en": "OilPrice, December 28"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "OilPrice reporting Kurdistan24, which cited an Iraqi oil ministry spokesperson; neither the ministry statement nor the Kurdistan24 report was read at source, so the card carries the marker.",
+  "תאריך": "2026-12-28 15:23",
+  "הועלה": "2026-12-28 15:23",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "42eac78bcb499bcaffa242a17a66a4bedb49fdd2df84106d30047c6d8d109e1d"
+   }
+  }
  }
 ]
