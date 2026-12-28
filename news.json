@@ -74402,5 +74402,45 @@
     "source_hash": "8ae8e522aa6072b496cd2a6e4ea872a4f0e551ef33592e47ca2d67bc6fa5d990"
    }
   }
+ },
+ {
+  "מזהה": "n-16576",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Arch Capital ‏(ACGL): Weiss העלתה את הדירוג ל-Buy (B) מ-Buy (B-)",
+  "כותרת_en": "Arch Capital (ACGL): Weiss raises the rating to Buy (B) from Buy (B-)",
+  "summary": "Arch Capital ‏(ACGL): Weiss העלתה את הדירוג ל-Buy (B) מ-Buy (B-)",
+  "summary_en": "Arch Capital (ACGL): Weiss raises the rating to Buy (B) from Buy (B-)",
+  "טקסט": "**Not verified against a primary source**\n\nWeiss Ratings העלתה את הדירוג של Arch Capital Group ל-Buy (B) מ-Buy (B-), חזרה לרמה שהייתה לדירוג לפני ההורדה ב-12 בדצמבר.",
+  "טקסט_en": "**Not verified against a primary source**\n\nWeiss Ratings raised its rating on Arch Capital Group to Buy (B) from Buy (B-), back to the level it held before the December 12 cut.",
+  "קישור": "https://www.marketbeat.com/instant-alerts/analyst-arch-capital-group-nasdaq-acgl-upgraded-at-weiss-ratings-2026-12-28/",
+  "מקורות": [
+   {
+    "url": "https://www.marketbeat.com/instant-alerts/analyst-arch-capital-group-nasdaq-acgl-upgraded-at-weiss-ratings-2026-12-28/",
+    "label": "MarketBeat, 2026-12-28",
+    "label_en": "MarketBeat, 2026-12-28"
+   },
+   {
+    "url": "https://www.thestockobserver.com/2026/12/28/arch-capital-group-nasdaqacgl-stock-moved-up-to-buy-b-by-weiss-ratings.html",
+    "label": "The Stock Observer, 2026-12-28",
+    "label_en": "The Stock Observer, 2026-12-28"
+   }
+  ],
+  "source_published_date": "2026-12-25",
+  "source_date_basis": "The relay says the Weiss report was released on Friday, December 25, 2026; relayed by MarketBeat, so both bodies carry the marker. Late item: source time, no push.",
+  "תאריך": "2026-12-25",
+  "הועלה": "2026-12-25",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "ACGL"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "3278655a5229aa590d825002980dbc81e580c9c68e823c2b5e66cd5654c4f799"
+   }
+  }
  }
 ]
