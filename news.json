@@ -85178,5 +85178,45 @@
     "source_hash": "2031c309b542ff3b520ec68c1facd46cac732cf3d34ab69ab18f13032f92a823"
    }
   }
+ },
+ {
+  "מזהה": "n-16523",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Boeing: EVA Air אישרה רכישת 16 מטוסי 787-9 בתמורה של עד 6.757 מיליארד דולר",
+  "כותרת_en": "Boeing: EVA Air approved the purchase of 16 787-9 aircraft for up to $6.757 billion",
+  "summary": "Boeing: EVA Air אישרה רכישת 16 מטוסי 787-9 בתמורה של עד 6.757 מיליארד דולר",
+  "summary_en": "Boeing: EVA Air approved the purchase of 16 787-9 aircraft for up to $6.757 billion",
+  "טקסט": "**Not verified against a primary source**\n\nב-23 בדצמבר 2026 אישר דירקטוריון EVA Air את רכישתם של 16 מטוסי בואינג 787-9, בתמורה כוללת שלא תעלה על 6.757 מיליארד דולר. לפי הדיווח, מדובר במחירי מחירון. לפי FlightGlobal, לחברה היו 23 מטוסי 787 בשירות נכון ל-1 בדצמבר. בדיווח לא נמסר לוח האספקה של המטוסים. באותו דירקטוריון אושרה גם רכישתם של שלושה מנועי GEnx-1B74/75 נוספים של GE Aerospace כחלפים, בנוסף למנוע אחד שאושר ב-13 באוגוסט 2026, ובסך הכול עד 239 מיליון דולר לארבעה מנועים. כך מגיעה התמורה המקסימלית המדווחת של המטוסים והמנועים יחד ל-6.996 מיליארד דולר. לפי הדיווח, הרכישות אושרו פה אחד על ידי הדירקטוריון וועדת הביקורת, ולא נמסר שהן עם צדדים קשורים.",
+  "טקסט_en": "**Not verified against a primary source**\n\nOn December 23, 2026, the EVA Air board approved the purchase of 16 Boeing 787-9 aircraft for a total transaction value not exceeding $6.757 billion. The reports describe that as list prices. According to FlightGlobal, the carrier had 23 787s in service as of December 1. The disclosure does not give a delivery schedule. The same board approved three additional GE Aerospace GEnx-1B74/75 spare engines on top of one approved on August 13, 2026, for a cumulative value of up to $239 million for four engines. That brings the combined maximum disclosed value of aircraft and engines to $6.996 billion. The purchases were approved unanimously by the board and the audit committee, and neither supplier is a related party.",
+  "קישור": "https://aviator.aero/press/eva-air-approves-purchase-of-16-b787-9-aircraft-and-four-genx-spare-engines",
+  "מקורות": [
+   {
+    "url": "https://aviator.aero/press/eva-air-approves-purchase-of-16-b787-9-aircraft-and-four-genx-spare-engines",
+    "label": "AVIATOR, 23 בדצמבר",
+    "label_en": "AVIATOR, December 23"
+   },
+   {
+    "url": "https://www.flightglobal.com/archive/2026/12/eva-air-orders-16-787-9s-for-up-to-6-76bn/",
+    "label": "FlightGlobal, 23 בדצמבר",
+    "label_en": "FlightGlobal, December 23"
+   }
+  ],
+  "source_published_date": "2026-12-23",
+  "source_date_basis": "EVA Air board approval of Dec 23, 2026, reported the same day by AVIATOR (from the company disclosure) and FlightGlobal. The filing itself was not read, so the marker. Five days late, historical, no push. The $6.757B is Boeing aircraft value; the GE engine portion is $239M of spares and is not carded separately.",
+  "תאריך": "2026-12-23",
+  "הועלה": "2026-12-23",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "BA"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "3969cea50e6f918b6670c4832e7b023dee53e86d10949695e29b6b0f5d3fbbdc"
+   }
+  }
  }
 ]
