@@ -75483,5 +75483,45 @@
     "source_hash": "93fa89e5c155b5929f384872f4bad19d48686eaecf436ea49263ba8ffb06358e"
    }
   }
+ },
+ {
+  "מזהה": "n-16603",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Dominion ‏(D): בית המשפט העליון של וירג'יניה אישר את תעריף GS-5 עם חיובי דרישה מינימליים ללקוחות מרכזי נתונים",
+  "כותרת_en": "Dominion (D): Virginia Supreme Court affirms the GS-5 rate schedule with minimum demand charges for data-center customers",
+  "summary": "Dominion ‏(D): בית המשפט העליון של וירג'יניה אישר את תעריף GS-5 עם חיובי דרישה מינימליים ללקוחות מרכזי נתונים",
+  "summary_en": "Dominion (D): Virginia Supreme Court affirms the GS-5 rate schedule with minimum demand charges for data-center customers",
+  "טקסט": "בית המשפט העליון של וירג'יניה אישר ב-23 בדצמבר את החלטת ועדת השירותים הציבוריים של המדינה לאשר ל-Dominion Energy Virginia את תעריף GS-5 ללקוחות בצריכת חשמל גבוהה. בית המשפט דחה את עתירת ליגת קידום האנרגיה הקמעונאית (REAL) נגד התעריף, שטענה לפגיעה בדיני ההגבלים העסקיים ובחוקי המדינה.\n\nהתעריף חל על לקוחות עם ביקוש חוזי או נמדד של 25 מגה-וואט ומעלה ומקדם עומס שנתי של 75% ומעלה. לפי חוות הדעת, היו 139 לקוחות כאלה, רובם מרכזי נתונים. הלקוחות ישלמו את הגבוה מבין הביקוש בפועל או אחוז מינימלי מהביקוש החוזי: 85% בהולכה ובחלוקה ו-60% בייצור.\n\nהתעריף נכנס לתוקף ב-1 בינואר 2027. לקוחות חדשים שיחתמו על הסכם שירות חשמל מה-1 בינואר ואילך יחויבו בחוזה ל-14 שנה, ולקוחות קיימים מעל הסף יחויבו בתשלומי הדרישה המינימליים בלי חוזה ל-14 שנה. הוועדה הוציאה את עלויות הקיבולת של PJM מחיוב הייצור ללקוחות שקונים אספקה מספקים מתחרים, כדי למנוע תשלום כפול.",
+  "טקסט_en": "The Supreme Court of Virginia on December 23 affirmed the State Corporation Commission's order approving Dominion Energy Virginia's GS-5 rate schedule for high-load customers. The court rejected a challenge by the Retail Energy Advancement League, which argued the schedule violated antitrust law and several Virginia statutes.\n\nThe schedule applies to customers with a contracted or measured demand of 25 megawatts or more and an annual load factor of 75% or more. The opinion says there were 139 such customers, mostly data centers. They pay the higher of actual demand or a minimum percentage of contracted demand: 85% for transmission and distribution and 60% for generation.\n\nThe schedule takes effect on January 1, 2027. New high-load customers signing an electric service agreement on or after that date must enter 14-year contracts, while existing high-load customers above the thresholds pay the minimum demand charges without the 14-year term. The commission excluded PJM capacity expenses from the generation charge for customers buying supply from competitive providers, to avoid double payment.",
+  "קישור": "https://law.justia.com/cases/virginia/supreme-court/2026/260277.html",
+  "מקורות": [
+   {
+    "url": "https://law.justia.com/cases/virginia/supreme-court/2026/260277.html",
+    "label": "פסק הדין, בית המשפט העליון של וירג'יניה, 23 בדצמבר",
+    "label_en": "Supreme Court of Virginia opinion, December 23"
+   },
+   {
+    "url": "https://www.courtlistener.com/opinion/11454011/retail-energy-advancement-league-v-state-corporation-commission/",
+    "label": "CourtListener, 23 בדצמבר",
+    "label_en": "CourtListener, December 23"
+   }
+  ],
+  "source_published_date": "2026-12-23",
+  "source_date_basis": "Opinion of the Supreme Court of Virginia, Retail Energy Advancement League v. State Corporation Commission, Record No. 260277, decided Dec 23, 2026, read directly; no marker. Late item: source date, no push.",
+  "תאריך": "2026-12-23",
+  "הועלה": "2026-12-23",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "D"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "e10769c141b96cfffa4045bad7f5b962a1faa40ec94ba4870581a5b5179ea2c1"
+   }
+  }
  }
 ]
