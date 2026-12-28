@@ -73575,5 +73575,48 @@
     "source_hash": "c01f1a6512d772d159fd2f45c5c03f855f6b15a4e43be7f568d64549f8dda7c0"
    }
   }
+ },
+ {
+  "מזהה": "n-16555",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "ישראל תקפה גל תקיפות במזרח לבנון, יום אחרי חיסול מפקד הזרוע הצבאית של חיזבאללה",
+  "כותרת_en": "Israel strikes eastern Lebanon a day after killing Hezbollah's top commander",
+  "summary": "ישראל תקפה גל תקיפות במזרח לבנון, יום אחרי חיסול מפקד הזרוע הצבאית של חיזבאללה",
+  "summary_en": "Israel strikes eastern Lebanon a day after killing Hezbollah's top commander",
+  "טקסט": "**Not verified against a primary source**\n\nצה״ל אישר שביצע ב-27 בדצמבר 2026 גל תקיפות אוויריות במזרח לבנון, ובהן מתקן תת-קרקעי לייצור טילים של חיזבאללה ליד ג׳נטא בבקאע, שלפי הצבא הותקף לפחות תשע פעמים, לאחרונה ביום רביעי. לפי הודעת הצבא, התקיפה כוונה לרכיבים במתקן לאחר זיהוי פעילות של פעילי חיזבאללה במקום, ונועדה למנוע את שיקום יכולות ייצור האמל״ח של הארגון.\n\nלפי הצבא, הותקף גם מחסן אמל״ח של חיזבאללה בכפר נבי שית, באזור אזרחי סמוך למסגד, שבו הוצב משגר טילים דרוך ואמל״ח נוסף שיועד לחיזבאללה. לפני התקיפה ניתנה התרעת פינוי לאזרחים.\n\nלפי אל ג'זירה, התקיפה בנבי שית הרסה בניין לאחר צו פינוי, הראשון מסוגו בלבנון מזה חודשים, ונפצעו עובדי הגנה אזרחית ונפגעו בתים סמוכים. צבא לבנון מסר שהתקיפות פגעו בבתים אזרחיים של איש צבא ואחיו, קצין בדימוס, בנבי שית בבקעא, וטען שלאתר אין שימוש צבאי. נשיא לבנון ג׳וזף עאון גינה את התקיפות כ\"הסלמה מסוכנת ופגיעה בוטה בריבונות לבנון\".\n\nלפי סוכנות הידיעות הלאומית הלבנונית, בדרום המדינה הופגז אזור זיבקין במחוז צור, וכלי טיס תקפו פעמיים את ארנון במחוז נבטיה. התקיפות בוצעו יום אחרי שחוסל מפקד הזרוע הצבאית של חיזבאללה בתקיפה מדרום לביירות.",
+  "טקסט_en": "**Not verified against a primary source**\n\nThe Israeli military confirmed it carried out a wave of airstrikes in eastern Lebanon on December 27, 2026, including against a subterranean Hezbollah missile manufacturing site near Janta in the Beqaa Valley that it said had been struck at least nine times, most recently on Wednesday. The military said the strike targeted components at the site after it identified Hezbollah operatives working there, and was meant to prevent the group from restoring its weapons production.\n\nThe military said it also bombed a Hezbollah weapons depot in the village of Nabi Chit, in a civilian area near a mosque, which it said held a primed rocket launcher and other weapons intended for Hezbollah. Civilians were warned to evacuate before the strike.\n\nAccording to Al Jazeera, the Nabi Chit strike destroyed a building after a displacement order, the first such warning in Lebanon in months, and wounded civil defence workers and damaged nearby homes. Lebanon's army said the strikes hit civilian homes belonging to a soldier and his retired officer brother in Nabi Sheet in the Baalbek area, and said the site had no military use. Lebanese President Joseph Aoun condemned the strikes as a dangerous escalation and a flagrant violation of Lebanon's sovereignty.\n\nLebanon's National News Agency said Israeli forces shelled Zibqin in the Tyre district and warplanes raided Arnoun in the Nabatieh district twice. The strikes came a day after Hezbollah's top military commander was killed in a strike south of Beirut.",
+  "קישור": "https://www.aljazeera.com/news/2026/12/27/israel-pounds-lebanons-bekaa-after-killing-top-hezbollah-commander",
+  "מקורות": [
+   {
+    "url": "https://www.aljazeera.com/news/2026/12/27/israel-pounds-lebanons-bekaa-after-killing-top-hezbollah-commander",
+    "label": "אל ג׳זירה, 27 בדצמבר",
+    "label_en": "Al Jazeera, December 27"
+   },
+   {
+    "url": "https://www.timesofisrael.com/liveblog_entry/idf-confirms-wave-of-airstrikes-in-eastern-lebanon-targeted-hezbollah-sites/",
+    "label": "Times of Israel, 27 בדצמבר",
+    "label_en": "Times of Israel, December 27"
+   },
+   {
+    "url": "https://www.arabnews.com/middle-east/lebanon-army-says-israeli-strikes-in-east-targeted-civilian-homes-3017957",
+    "label": "צבא לבנון דרך AFP ו-Arab News, 27 בדצמבר",
+    "label_en": "Lebanese army via AFP and Arab News, December 27"
+   }
+  ],
+  "source_published_date": "2026-12-27",
+  "source_date_basis": "Strikes of Dec 27, 2026 reported by Al Jazeera, the Times of Israel (IDF statement) and AFP via Arab News (Lebanese army statement), all read directly; the IDF and Lebanese statements themselves were not read at source, hence the marker. Dated at the source, more than 18 hours before qualification, so no push. Distinct from n-16491, which covers only the killing of the Hezbollah commander, and the card keeps each side attributed rather than adopting one account.",
+  "תאריך": "2026-12-27",
+  "הועלה": "2026-12-27",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "f62e928a19e68871dbd0a28d80891626b6f96fb3ef118de439c2c07f47761e4f"
+   }
+  }
  }
 ]
