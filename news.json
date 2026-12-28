@@ -75750,5 +75750,45 @@
     "source_hash": "92746f70737447e7e332b6ff73bff271864ac08577d7cf2ab4b3507b64803ed2"
    }
   }
+ },
+ {
+  "מזהה": "n-16609",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "ארס ‏(ARES): קרן האשראי הפרטי הגבילה פדיונות ל-5% מהמניות אחרי בקשות לפדיון של כ-11.9%",
+  "כותרת_en": "Ares (ARES): private credit fund caps redemptions at 5% of shares after requests for about 11.9%",
+  "summary": "ארס ‏(ARES): קרן האשראי הפרטי הגבילה פדיונות ל-5% מהמניות אחרי בקשות לפדיון של כ-11.9%",
+  "summary_en": "Ares (ARES): private credit fund caps redemptions at 5% of shares after requests for about 11.9%",
+  "טקסט": "**Not verified against a primary source**\n\nקרן Ares Strategic Income Fund, שבניהול ארס מנג'מנט, הגבילה את הפדיונות ברבעון ל-5% ממספר המניות שלה, לאחר שקיבלה בקשות פדיון של כ-11.9% מהמניות. כך מסרה החברה לפי דיווח לרשות ניירות הערך האמריקאית ב-28 בדצמבר. המשמעות היא שהקרן תרכוש רק כ-42.1% מסכום הבקשות.\n\nזה הרבעון הרביעי ברציפות שבו הקרן מגבילה את הפדיונות. שיעור המניות שהוגשו לפדיון ירד מ-13.1% ברבעון הקודם ל-11.9%.",
+  "טקסט_en": "**Not verified against a primary source**\n\nAres Strategic Income Fund, managed by Ares Management, capped quarterly redemptions at 5% of its shares outstanding after receiving redemption requests for about 11.9% of its shares, according to an SEC filing on December 28. The fund will therefore repurchase only about 42.1% of the amounts requested.\n\nIt is the fourth consecutive quarter in which the fund has limited redemptions. The share of shares tendered fell to 11.9% from 13.1% in the previous quarter.",
+  "קישור": "https://seekingalpha.com/news/4686964-ares-limits-private-credit-fund-redemptions-to-5-of-shares-outstanding",
+  "מקורות": [
+   {
+    "url": "https://seekingalpha.com/news/4686964-ares-limits-private-credit-fund-redemptions-to-5-of-shares-outstanding",
+    "label": "Seeking Alpha, 28 בדצמבר",
+    "label_en": "Seeking Alpha, December 28"
+   },
+   {
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001918712&type=8-K&dateb=&owner=include&count=40",
+    "label": "דיווחי הקרן לרשות ניירות הערך",
+    "label_en": "Fund filings with the SEC"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "Ares Strategic Income Fund redemption results reported by Seeking Alpha on Dec 28, 2026 from an SEC filing the same day; the fund latest 8-K visible on EDGAR at the time of writing was the Dec 22 filing on December sales and NAV, so the marker stays. Fresh item: publish time, push on.",
+  "תאריך": "2026-12-28 19:25",
+  "הועלה": "2026-12-28 19:25",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "ARES"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "382abb3465b8854090167654c88613ee458c6a52bb2fbe27a582584612f4396f"
+   }
+  }
  }
 ]
