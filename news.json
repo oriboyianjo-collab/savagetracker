@@ -74132,5 +74132,50 @@
     "source_hash": "efaf4993c0af3b258d11710ffcba06456ac27f8945db6dc7c5889ba8a66e8ccc"
    }
   }
+ },
+ {
+  "מזהה": "n-16569",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Atmos Energy ‏(ATO): ברקליס הורידה את מחיר היעד ל-171 מי-183 דולר בדירוג Equal Weight",
+  "כותרת_en": "Atmos Energy (ATO): Barclays cuts the price target to $171 from $183 at Equal Weight",
+  "summary": "Atmos Energy ‏(ATO): ברקליס הורידה את מחיר היעד ל-171 מי-183 דולר בדירוג Equal Weight",
+  "summary_en": "Atmos Energy (ATO): Barclays cuts the price target to $171 from $183 at Equal Weight",
+  "טקסט": "**Not verified against a primary source**\n\nברקליס הותירה ב-22 בדצמבר 2026 דירוג Equal Weight ל-Atmos Energy והורידה את מחיר היעד ל-171 דולר מ-183 דולר, ירידה של 6.6%. את ההמלצה כתב האנליסט ניקולס קמפנלה. מחיר היעד החדש משקף פוטנציאל עלייה של כ-4.6% לעומת מחיר הסגירה ב-21 בדצמבר, 163.48 דולר.\n\nברקע, מגמה דומה בקרב האנליסטים בחודש האחרון: מורגן סטנלי הורידה את מחיר היעד ל-181 דולר מ-187 דולר בדירוג Equal Weight ב-15 בדצמבר, וג׳יי.פי מורגן העלה את מחיר היעד ל-183 דולר מ-180 דולר בדירוג ניטרלי ב-7 בדצמבר. לפי MarketBeat, שני אנליסטים ממליצים בקנייה ותשעה בהחזקה, מחיר היעד הממוצע 183.36 דולר ושווי השוק של החברה כ-27.9 מיליארד דולר.",
+  "טקסט_en": "**Not verified against a primary source**\n\nBarclays kept an Equal Weight rating on Atmos Energy and cut its price target to $171 from $183 on December 22, 2026, a 6.6% reduction. The note was written by analyst Nicholas Campanella. The new target implies about 4.6% upside from the December 21 close of $163.48.\n\nIn the background, analysts have moved in a similar direction over the past month: Morgan Stanley cut its target to $181 from $187 at Equal Weight on December 15, and JPMorgan raised its target to $183 from $180 at Neutral on December 7. According to MarketBeat, two analysts rate the stock a Buy and nine a Hold, the average target is $183.36, and the company has a market value of about $27.9 billion.",
+  "קישור": "https://www.gurufocus.com/news/9267495/ato-maintained-by-barclays-at-equalweight-pt-lowered-to-171",
+  "מקורות": [
+   {
+    "url": "https://www.gurufocus.com/news/9267495/ato-maintained-by-barclays-at-equalweight-pt-lowered-to-171",
+    "label": "GuruFocus, 22 בדצמבר",
+    "label_en": "GuruFocus, December 22"
+   },
+   {
+    "url": "https://www.tradingview.com/news/tradingview:41a680d45e130:0-barclays-maintains-atmos-energy-at-equal-weight-lowers-price-target-to-171-from-183/",
+    "label": "TradingView, 22 בדצמבר",
+    "label_en": "TradingView, December 22"
+   },
+   {
+    "url": "https://www.americanbankingnews.com/2026/12/24/barclays-has-lowered-expectations-for-atmos-energy-nyseato-stock-price.html",
+    "label": "American Banking News, 24 בדצמבר",
+    "label_en": "American Banking News, December 24"
+   }
+  ],
+  "source_published_date": "2026-12-22",
+  "source_date_basis": "Barclays note of Dec 22, 2026, read through GuruFocus, TradingView and American Banking News; the note itself is not public, so the card carries the marker. Late item: source time, no push.",
+  "תאריך": "2026-12-22",
+  "הועלה": "2026-12-22",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "ATO"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "94f7e3bf0501ea488cdc1eb9e78c4950db0ee31e134086cd71b421c21adf90de"
+   }
+  }
  }
 ]
