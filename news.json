@@ -76274,5 +76274,53 @@
     "source_hash": "68198f66f0e38a29c4f9a9aa2974777252cbd44d0f48f22cfd9d922dc5565f29"
    }
   }
+ },
+ {
+  "מזהה": "n-16621",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "הורמוז: מכלית נפגעה מקליע לא מזוהה 9 מייל ימי ממזרח לקומזאר שבעומאן; איש צוות נפצע",
+  "כותרת_en": "Hormuz: tanker hit by an unknown projectile nine nautical miles east of Kumzar, Oman; one crew member injured",
+  "summary": "הורמוז: מכלית נפגעה מקליע לא מזוהה 9 מייל ימי ממזרח לקומזאר שבעומאן; איש צוות נפצע",
+  "summary_en": "Hormuz: tanker hit by an unknown projectile nine nautical miles east of Kumzar, Oman; one crew member injured",
+  "טקסט": "**Not verified against a primary source**\n\nמרכז הסחר הימי הבריטי (UKMTO) דיווח ב-28 בדצמבר כי מכלית שהשלימה מעבר יוצא ממצר הורמוז נפגעה מקליע לא מזוהה כ-9 מייל ימי ממזרח לקומזאר שבעומאן. לפי ההודעה, הפגיעה הייתה בצד הימני של גשר האונייה, איש צוות אחד נפצע, והאונייה המשיכה בהפלגה בכוחות עצמה. הדיווח התקבל באיחור מגורם מאומת.\n\nלפי Iran International, הפגיעה אירעה בשעה 10:10 GMT. לא דווח על נזק סביבתי, ומקור הקליע לא זוהה.\n\nזו התקרית המדווחת השנייה בת יומיים באזור. ב-27 בדצמבר דיווח UKMTO על מכלית שנפגעה מקליע לא מזוהה כ-18 מייל ימי מצפון-מזרח לחסב, והצוות היה בשלום, ובאותו יום טענו משמרות המהפכה ששתי מכליות התפוצצו מצפון לחסב.",
+  "טקסט_en": "**Not verified against a primary source**\n\nThe UK Maritime Trade Operations (UKMTO) said on December 28 that a tanker completing an outbound transit of the Strait of Hormuz was struck by an unknown projectile about nine nautical miles east of Kumzar, Oman. According to the advisory, the projectile hit the starboard side of the vessel's bridge, one crew member was injured, and the vessel was able to continue under its own power. The report was received late from a verified source.\n\nAccording to Iran International, the strike happened at 10:10 GMT. No environmental damage was reported, and the source of the projectile was not identified.\n\nIt is the second reported incident in the area in two days. On December 27, UKMTO reported that a tanker was hit by an unknown projectile about 18 nautical miles northeast of Khasab and that the crew was safe, and the same day Iran's Revolutionary Guards claimed two tankers had exploded north of Khasab.",
+  "קישור": "https://www.iranintl.com/en/202612285758",
+  "מקורות": [
+   {
+    "url": "https://www.iranintl.com/en/202612285758",
+    "label": "Iran International, 28 בדצמבר",
+    "label_en": "Iran International, December 28"
+   },
+   {
+    "url": "https://www.devdiscourse.com/article/international/4026365-tanker-struck-by-projectile-east-of-omans-kumzar-ukmto-says",
+    "label": "רויטרס, 28 בדצמבר",
+    "label_en": "Reuters, December 28"
+   },
+   {
+    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/ukmto-tanker-struck-unknown-projectile-hormuz",
+    "label": "Middle East Eye, 28 בדצמבר",
+    "label_en": "Middle East Eye, December 28"
+   },
+   {
+    "url": "https://www.kurdistan24.net/en/story/963496",
+    "label": "Kurdistan24, 28 בדצמבר",
+    "label_en": "Kurdistan24, December 28"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "UKMTO advisory reported Dec 28, 2026 by Iran International, Reuters, Middle East Eye and Kurdistan24; the UKMTO advisory page itself could not be read, so the marker line is in both bodies. Fresh item: publish time, push on.",
+  "תאריך": "2026-12-28 21:11",
+  "הועלה": "2026-12-28 21:11",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "62f26059eb245f89965f425a313af1c27690a7d9c022f28e0385a4afd0063249"
+   }
+  }
  }
 ]
