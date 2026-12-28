@@ -75700,5 +75700,50 @@
     "source_hash": "56c566318cd676e0ee38d2c1033d9d1aa13a00f17ebb1ffcbe8f7841a250b982"
    }
   }
+ },
+ {
+  "מזהה": "n-16608",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "קוקה־קולה ‏(KO): פרידום ברוקר העלה את מחיר היעד ל-97 דולר מ-89 דולר, בהמלצת Hold",
+  "כותרת_en": "Coca-Cola (KO): Freedom Broker raises the price target to $97 from $89, keeps Hold",
+  "summary": "קוקה־קולה ‏(KO): פרידום ברוקר העלה את מחיר היעד ל-97 דולר מ-89 דולר, בהמלצת Hold",
+  "summary_en": "Coca-Cola (KO): Freedom Broker raises the price target to $97 from $89, keeps Hold",
+  "טקסט": "**Not verified against a primary source**\n\nפרידום ברוקר העלה ב-28 בדצמבר את מחיר היעד למניית קוקה־קולה ל-97 דולר מ-89 דולר, בהמלצת Hold שלא שונתה. מחיר היעד משקף עלייה של 9.0% לעומת מחיר היעד הקודם.\n\nהבנק עדכן את מחיר היעד לאחר עדכון של הערכות נבחרות לרבעון הרביעי של 2026. לפי MarketBeat, הקונסנזוס למניה הוא Moderate Buy ומחיר היעד הממוצע 99 דולר.",
+  "טקסט_en": "**Not verified against a primary source**\n\nFreedom Broker raised its price target on Coca-Cola to $97 from $89 on December 28, keeping a Hold rating. The target is 9.0% above the previous one.\n\nThe bank revised the target after updating selected estimates for the fourth quarter of 2026. Per MarketBeat, the consensus on the stock is Moderate Buy with an average price target of $99.",
+  "קישור": "https://www.americanbankingnews.com/2026/12/28/coca-cola-nyseko-price-target-raised-to-97-00.html",
+  "מקורות": [
+   {
+    "url": "https://www.americanbankingnews.com/2026/12/28/coca-cola-nyseko-price-target-raised-to-97-00.html",
+    "label": "American Market News, 28 בדצמבר",
+    "label_en": "American Market News, December 28"
+   },
+   {
+    "url": "https://www.benzinga.com/news/26/12/64454089/freedom-broker-maintains-hold-coca-cola-raises-price-target-97",
+    "label": "Benzinga, 28 בדצמבר",
+    "label_en": "Benzinga, December 28"
+   },
+   {
+    "url": "https://www.tradingview.com/news/tradingview:9f876c42db3fc:0-freedom-broker-maintains-coca-cola-at-hold-raises-price-target-to-97-from-89/",
+    "label": "TradingView, 28 בדצמבר",
+    "label_en": "TradingView, December 28"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "Freedom Broker note of Dec 28, 2026, relayed by American Market News and Benzinga with the same target and rating; reason from Investing.com, marker included. Fresh item: publish time, push on.",
+  "תאריך": "2026-12-28 19:06",
+  "הועלה": "2026-12-28 19:06",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "KO"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "92746f70737447e7e332b6ff73bff271864ac08577d7cf2ab4b3507b64803ed2"
+   }
+  }
  }
 ]
