@@ -72556,5 +72556,40 @@
     "source_hash": "2b95e352d606b90548c3ba294c3090bcb018b571c3a503fb687235a04190bb4f"
    }
   }
+ },
+ {
+  "מזהה": "n-16529",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "SpaceX ‏(SPCX): גולדמן זאקס חזר על המלצת Buy ובמחיר יעד של 245 דולר, אחרי טיסת Starship 16",
+  "כותרת_en": "SpaceX (SPCX): Goldman Sachs reiterates Buy and a $245 price target after Starship Flight 16",
+  "summary": "SpaceX ‏(SPCX): גולדמן זאקס חזר על המלצת Buy ובמחיר יעד של 245 דולר, אחרי טיסת Starship 16",
+  "summary_en": "SpaceX (SPCX): Goldman Sachs reiterates Buy and a $245 price target after Starship Flight 16",
+  "טקסט": "**Not verified against a primary source**\n\nב-28 בדצמבר 2026, ‏4:38 לפי שעון החוף המזרחי, דיווחה Benzinga כי גולדמן זאקס חזר על המלצת Buy ובמחיר יעד של 245 דולר ל-12 חודשים במניית SpaceX, בהערה שפורסמה בסוף השבוע לאחר טיסת הניסוי Starship 16 ב-21 וב-22 בדצמבר. לפי הדיווח, האנליסטים השאירו את תחזיות התפעול ללא שינוי וכתבו שהם רואים יחס סיכון־סיכוי חיובי של 5 ל-1 על המניה לאורך 12 חודשים ומעלה. המניה נסחרה ב-152.54 דולר במסחר הלילה, מחיר שממנו משתקפת עלייה של כ-60 אחוז ליעד. בטיסה נתפס המאיץ Super Heavy 23 במגדל השיגור ב-21 בדצמבר, לראשונה מסוג V3, וחללית Starship 43 נתפסה למחרת לאחר כ-14 הקפות סביב כדור הארץ, ולפי הדיווח שוגרו 24 לווייני Starlink V3 תפעוליים.",
+  "טקסט_en": "**Not verified against a primary source**\n\nOn December 28, 2026 at 4:38 a.m. Eastern, Benzinga reported that Goldman Sachs reiterated a Buy rating and a 12-month price target of $245 on SpaceX shares in a note released over the weekend, after the Starship Flight 16 test on December 21 and 22. Per the report, the analysts kept their operating estimates unchanged and wrote that they see a positive risk/reward skew of 5:1 on the shares over 12 months and beyond. The stock traded at $152.54 overnight, a level that implies about 60 percent upside to the target. In the flight, Super Heavy booster 23 was caught by the launch tower on December 21, the first catch of a V3 booster, and Starship 43 was caught the next day after about 14 orbits of the Earth, and per the report 24 operational Starlink V3 satellites were deployed.",
+  "קישור": "https://www.benzinga.com/news/space/26/12/64444348/top-analyst-says-spcx-stock-could-rally-60-as-elon-musks-spacex-pulls-off-historic-starship-double-catch-bringing-full-rocket-reusability-closer",
+  "מקורות": [
+   {
+    "url": "https://www.benzinga.com/news/space/26/12/64444348/top-analyst-says-spcx-stock-could-rally-60-as-elon-musks-spacex-pulls-off-historic-starship-double-catch-bringing-full-rocket-reusability-closer",
+    "label": "Benzinga, 28 בדצמבר",
+    "label_en": "Benzinga, December 28"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "Benzinga report of Dec 28, 2026 at 4:38 a.m. ET, relaying the Goldman Sachs note released over the weekend after Starship Flight 16 on Dec 21-22. The Goldman note itself was not read, so the carrier marker is used.",
+  "תאריך": "2026-12-28 11:38",
+  "הועלה": "2026-12-28 11:38",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "SPCX"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "8b4ebb3ffe144e226e787909c311448e13b6e6919b28fd12dc56bf8ef78045ff"
+   }
+  }
  }
 ]
