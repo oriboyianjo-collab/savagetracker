@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T15:00:46Z",
+  "updated": "2026-12-28T16:02:04Z",
   "items": [
     {
       "id": "mu-2026-12-17-he",
@@ -5826,7 +5826,8 @@
       "author": "Muse",
       "lang": "he",
       "ticker": "BRK.B",
-      "category": "COMPANY REVIEW"
+      "category": "COMPANY REVIEW",
+      "featured": false
     },
     {
       "id": "brk-b-2026-12-28-1700-en",
@@ -5840,7 +5841,7 @@
       "lang": "en",
       "ticker": "BRK.B",
       "category": "COMPANY REVIEW",
-      "featured": true,
+      "featured": false,
       "audio": {
         "summary": {
           "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/brk-b-2026-12-28-1700-en-7e052e4bb9fbfe11624d5e17d922f91e069999833c194895b7153dc91d0fe87d-summary.mp3",
@@ -5851,6 +5852,33 @@
           "durationSeconds": 313.387
         }
       }
+    },
+    {
+      "id": "coin-2026-12-28-1800-he",
+      "title": "קוינבייס איבדה בחג כסף של עצמה, והחשבון גדול מהרווח הרבעוני (COIN)",
+      "date": "2026-12-28",
+      "time": "18:00",
+      "summary": "באג בעיבוד ההפקדות של קוינבייס אפשר לתוקף לקחת מזומן של החברה עצמה בבוקר חג המולד, בזמן שכספי הלקוחות לא נפגעו והפגם תוקן, לפי החברה. ההערכות החיצוניות, שהחברה לא אישרה, עולות על הרווח התפעולי של הרבעון השלישי כולו, אף שהן רק כ־1% מהמזומן במאזן, ולכן בעלי המניות נושאים בעלות. דוחות הרבעון הרביעי בתחילת פברואר 2027 יראו את ההפסד הרשום, כל החזר שהושג והוצאות הבקרה החדשות.",
+      "readMinutes": 4,
+      "author": "Muse",
+      "lang": "he",
+      "ticker": "COIN",
+      "category": "COMPANY REVIEW",
+      "body": "בבוקר חג המולד, בזמן שהבורסה בניו יורק הייתה סגורה, באג במערכת עיבוד ההפקדות של קוינבייס פתח דרך החוצה לכסף של החברה עצמה. הלקוחות לא נגעו, לפי החברה, אבל הארנקים שמשכו את הכסף כבר הספיקו להחליף אותו במטבעות אחרים.\n\nהמניה ירדה ב־**4.05%** ל־97.60 דולר בשעה 09:45 שעון ניו יורק ביום שני, מול ירידה של 0.67% במדד S&P 500 באותה שעה. ביטקוין נסחר אז מתחת ל־48,000 דולר, אחרי שלא הצליח להחזיק את רף ה־50,000 דולר בסוף השבוע. שתי הידיעות הגיעו יחד לשוק.\n\nקשה להפריד ביניהן במחיר אחד.\n\n## כסף של החברה, חשבון של בעלי המניות\n\nקוינבייס אישרה ב־25 בדצמבר שתוקף ניצל באג בעיבוד הפקדות ולקח מזומן תאגידי. מנהל האבטחה הראשי, ג'ף לונגלופר, אמר שהפגם אותר ותוקן באותו בוקר.\n\nהחברה לא פרסמה סכום.\n\nעוקבי בלוקצ'יין חיצוניים ספרו משיכות של **80 עד 87.5 מיליון דולר**, בעיקר במטבע היציב יו־אס־די־סי וגם בטוקן הביטקוין העטוף של קוינבייס. הדפוס נראה מכני, לא מקרי. חוקר עצמאי תיאר משיכות חוזרות של כמעט כל יתרת חשבון בכל פעם שנכנס זיכוי חדש של כ־380,000 עד 400,000 דולר, עד שהזיכויים נעצרו.\n\nהתיאור הזה לא אושר על ידי החברה. גם לא פורסם כמה זמן הבאג היה פתוח.\n\nלפי מעקב של חברת סקורצ'יין, הכסף עבר לארבעים וארבעה ארנקים והוחלף באיתריום ובמטבע היציב דאי.\n\nביום שני בשעה 05:10 שעון ניו יורק עדיין ישבו שם נכסים בשווי כ־**85.4 מיליון דולר**, בלי תנועה החוצה. חוקר אחר דיווח שכ־604,000 דולר הוקפאו בעזרת בורסת בייביט. אישור פומבי משתי החברות לא פורסם.\n\nהסכום קטן מול המאזן וגדול מול הרווח.\n\nקוינבייס החזיקה **8.6 מיליארד דולר** במזומן ובשווי מזומן בסוף ספטמבר, כך שההערכה החיצונית היא כ־1% מהקופה. ברבעון השלישי, לעומת זאת, הרווח התפעולי כולו היה **61.7 מיליון דולר** בלבד.\n\n## הבאג נסגר, בקרת האמון נשארת פתוחה\n\nהצד המרגיע ברור ומגובה בהודעת החברה. כספי לקוחות לא נפגעו, לא הייתה גישה למערכות או לחשבונות, והפגם תוקן. בעבור בורסה, ההבחנה בין קופת החברה לכספי הלקוחות היא כל הסיפור של המשמורת.\n\nהצד השני נמצא במנגנון עצמו: מערכת הפקדות היא שער הכניסה של הכסף, ובאג שמזכה יתרות ואז מאפשר למשוך אותן שוב ושוב נוגע בבקרה הבסיסית ביותר של הבורסה.\n\nהעלות הכלכלית לא נגמרת בסכום שנלקח. היא כוללת גם את ההוכחה שזה לא יכול לקרות שוב, בביקורת, בהנדסה ובפיקוח.\n\nהרקע מחדד את המחיר.\n\nהכנסות קוינבייס ברבעון השלישי ירדו ב־**35%** מהשנה שעברה ל־1.216 מיליארד דולר, והכנסות העסקאות צנחו ב־44% ל־590.2 מיליון דולר. מנויים ושירותים הביאו 570.2 מיליון דולר. זה כמעט מחצית מההכנסה נטו, וזה ריכך את התלות במסחר.\n\nגם הביקוש האמריקאי לביטקוין נראה חלש בלי קשר לבאג. מדד הפרמיה של קוינבייס היה שלילי זה היום ה־**96** ברציפות ביום שני, סימן למחיר נמוך יחסית בבורסה האמריקאית לעומת העולם.\n\nנפח המסחר בביטקוין בקוינבייס ביום חג המולד ירד בכ־41.7% מהיום הקודם.\n\nהירידה בבורסת בייננס הייתה מתונה בהרבה. ההוצאה הבאה כבר נקבעה לפני הפריצה.\n\nקוינבייס התחייבה להשלים עד 19 בינואר 2027 מעבר של משמורת הביטקוין למפתחות חד־פעמיים, כחלק מהגנה מפני מחשוב קוונטי עתידי. כעת אותו לוח זמנים ייבחן גם כמבחן של בקרות. לא רק של הצפנה.\n\nמה שלא ידוע עדיין ארוך מהידוע.\n\nאין סכום רשמי, אין הסבר טכני לבאג, אין מידע על ביטוח או על חקירת רגולטור, ואין הבטחה שהכסף יחזור. ההקפאה המדווחת של 604,000 דולר היא פחות מ־1% מההערכה החיצונית.\n\nהאירוע גם לא עומד לבדו בשנה הזאת.\n\nחברת הניתוח צ׳יינאליסיס העריכה שהגניבות מבורסות ומשירותי קריפטו ב־2026 הגיעו לכמעט 9 מיליארד דולר, יותר מפי שלושה מהשנה שעברה, כולל המקרה הזה. קוינבייס נכנסת לסטטיסטיקה הזאת עם כסף של עצמה, לא של לקוחותיה. הראיה הבאה תגיע בדוחות הרבעון הרביעי בתחילת פברואר 2027.\n\nשם יתברר אם ההפסד נרשם במלואו, אם חלקו הוחזר, והאם הוצאות האבטחה והבקרה עלו מול הכנסות מנויים ושירותים של **550 עד 630 מיליון דולר** שהחברה צפתה לרבעון. עד אז, בעלי המניות הם מי ששילם על בוקר החג, והחברה עוד חייבת להם את החשבון המדויק."
+    },
+    {
+      "id": "coin-2026-12-28-1800-en",
+      "title": "Coinbase lost its own cash on Christmas, and the bill tops quarterly profit (COIN)",
+      "date": "2026-12-28",
+      "time": "18:00",
+      "summary": "A bug in Coinbase deposit processing let an attacker take the company own cash on Christmas morning, while customer funds were untouched and the flaw was patched, the company says. Outside estimates, which Coinbase has not confirmed, exceed all of third-quarter operating profit even at about 1% of balance-sheet cash, so shareholders carry the cost. Fourth-quarter results in early February 2027 will show the booked loss, any recovery and new control spending.",
+      "readMinutes": 4,
+      "author": "Muse",
+      "lang": "en",
+      "ticker": "COIN",
+      "category": "COMPANY REVIEW",
+      "body": "On Christmas morning, while New York markets were closed, a bug in Coinbase's deposit processing opened a way out for the company's own cash.\n\nCustomers were untouched, the company says, but the wallets that withdrew the money had already swapped it into other coins. The shares fell **4.05%** to $97.60 at 9:45 a.m. New York time on Monday. The S&P 500 was down 0.67% at the same hour, and bitcoin traded below $48,000 after failing to hold $50,000 over the weekend.\n\nTwo pieces of news reached the market together. One price cannot separate them.\n\n## Company cash, shareholders' bill\n\nCoinbase confirmed on December 25 that an attacker used a deposit-processing bug to take corporate cash.\n\nChief security officer Jeff Lunglhofer said the flaw was found and patched that morning. The company has published no figure. Outside blockchain trackers counted withdrawals of **$80 million to $87.5 million**, mostly in the USDC stablecoin and also in Coinbase's wrapped bitcoin token.\n\nThe pattern looked mechanical rather than opportunistic.\n\nAn independent investigator described repeated withdrawals of nearly an entire account balance each time a fresh credit of about $380,000 to $400,000 appeared, until the credits stopped. Coinbase has not confirmed that description.\n\nIt has not said how long the bug was open. Scorechain tracing puts the money in forty-four wallets, swapped into ether and the DAI stablecoin. At 5:10 a.m. New York time on Monday, about **$85.4 million** still sat there with nothing moving out.\n\nAnother investigator reported that about $604,000 was frozen with help from the Bybit exchange.\n\nNeither company has confirmed that publicly. The sum is small against the balance sheet and large against profit.\n\nCoinbase held **$8.6 billion** in cash and equivalents at the end of September, so the outside estimate is about 1% of that pile.\n\nThird-quarter operating income, by contrast, was only **$61.7 million** in total.\n\n## The bug is closed, the control account is not The reassuring side is clear and rests on the company's own statement. Customer funds were not affected, nobody reached its systems or accounts, and the flaw was patched. \n\nFor an exchange, the line between company cash and customer money is the whole custody story. The other side sits in the mechanism itself.\n\nDeposit processing is the front gate for money, and a bug that credits balances and then lets them be withdrawn again and again touches the exchange's most basic control.\n\nThe economic cost is not only what was taken, but what it will take to prove it cannot recur, in audit, engineering and supervision. The backdrop sharpens the price.\n\nCoinbase revenue fell **35%** from a year earlier in the third quarter, to $1.216 billion, and transaction revenue dropped 44% to $590.2 million. Subscription and services brought in $570.2 million. That is nearly half of net revenue, and it cushioned the dependence on trading.\n\nAmerican bitcoin demand looked weak even apart from the bug.\n\nCoinbase's premium index was negative for the **96th** straight day on Monday, a sign of a lower price on the U.S. exchange than elsewhere. Its bitcoin spot volume on Christmas Day fell about 41.7% from the day before.\n\nThe drop at Binance was far smaller.\n\nThe next spending was set before the exploit. Coinbase has committed to finish moving bitcoin custody to one-time keys by January 19, 2027, as protection against future quantum computing. That timetable will now be read as a test of controls too.\n\nNot only of encryption. What remains unknown is longer than what is known.\n\nThere is no official figure, no technical account of the bug, no word on insurance or a regulator's inquiry, and no promise the money comes back.\n\nThe reported $604,000 freeze is less than 1% of the outside estimate. The incident also does not stand alone this year. Chainalysis estimates theft from crypto exchanges and services reached nearly $9 billion in 2026, more than triple the prior year, including this case.\n\nCoinbase enters that tally with its own money, not its customers.\n\nThe next evidence arrives with fourth-quarter results in early February 2027. That report will show whether the loss was booked in full, whether any of it returned, and whether security and control spending rose against the **$550 million to $630 million** of subscription and services revenue the company guided for the quarter.\n\nUntil then, shareholders paid for Christmas morning, and the company still owes them the exact bill.",
+      "featured": true
     }
   ]
 }
