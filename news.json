@@ -75835,5 +75835,48 @@
     "source_hash": "a8926a7fc3ad23bb467e4612aa777ea11a7a081d2506cc383f0be967c32a71a8"
    }
   }
+ },
+ {
+  "מזהה": "n-16611",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "מעריב: ישראל נערכת לסגור קודם את זירת עזה, אחר כך לבנון וסוריה; ארכה של כשלושה חודשים לפירוז חמאס עד 15 באפריל",
+  "כותרת_en": "Maariv: Israel is preparing to close the Gaza front first, then Lebanon and Syria, with three months until April 15 for Hamas to disarm",
+  "summary": "מעריב: ישראל נערכת לסגור קודם את זירת עזה, אחר כך לבנון וסוריה; ארכה של כשלושה חודשים לפירוז חמאס עד 15 באפריל",
+  "summary_en": "Maariv: Israel is preparing to close the Gaza front first, then Lebanon and Syria, with three months until April 15 for Hamas to disarm",
+  "טקסט": "לפי דיווח של אבי אשכנזי במעריב ב-27 בדצמבר, ישראל מעניקה ל\"מועצת השלום\" ארכה של כשלושה חודשים, עד 15 באפריל 2027, לפירוק חמאס מנשקו. אם המהלך לא יצליח, צה\"ל עשוי לצאת לתמרון קרקעי נרחב ברצועה, שיחייב גיוס מילואים רחב ולפחות שלוש אוגדות נוספות.\n\nלפי הדיווח, צה\"ל ושב\"כ מחזיקים ברשימות של מחזיקי הנשק של חמאס, ברזולוציה של כלי נשק בודדים כולל שמות וכתובות, והן יועברו למועצת השלום ולגורמים דיפלומטיים. ההערכה בישראל היא שפירוק מרצון לא יתממש, והעיתוי נבחר גם משום שהקשב הבינלאומי נתון לחופשות החג בעולם הנוצרי.\n\nעל פי הדיווח, לבנון וסוריה ימתינו לסגירת זירת עזה: בשבוע הבא יחל השלב הראשון ביציאת יוניפי\"ל מדרום לבנון, ובישראל מעריכים שתידרש פעילות נרחבת יותר בלבנון לפני המעבר לסוריה. לא פורסמה הודעה רשמית של ממשלת ישראל על התוכנית, וחמאס לא הגיבה.",
+  "טקסט_en": "According to a report by Avi Ashkenazi in Maariv on December 27, Israel is giving the Peace Council an extension of about three months, until April 15, 2027, to disarm Hamas. If that fails, the IDF may launch a wide ground maneuver in Gaza that would require a broad reserve call-up and at least three additional divisions.\n\nThe report says the IDF and Shin Bet hold lists of Hamas weapons holders down to individual weapons, with names and addresses, and that these will be handed to the Peace Council and to diplomatic actors. The assessment in Israel is that voluntary disarmament will not happen, and the timing also reflects that international attention is on the Christian holiday period.\n\nLebanon and Syria will wait until the Gaza front is closed, according to the report: the first stage of UNIFIL's withdrawal from south Lebanon begins next week, and Israel expects broader activity in Lebanon will be needed before moving on to Syria. No official statement from the Israeli government confirmed the plan, and Hamas has not commented.",
+  "קישור": "https://www.maariv.co.il/news/military/article-1402664",
+  "מקורות": [
+   {
+    "url": "https://www.maariv.co.il/news/military/article-1402664",
+    "label": "מעריב, 27 בדצמבר",
+    "label_en": "Maariv, December 27"
+   },
+   {
+    "url": "https://www.aa.com.tr/ar/%D8%AF%D9%88%D9%84%D9%8A/%D9%85%D8%B9%D8%A7%D8%B1%D9%8A%D9%81-%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84-%D8%AA%D8%B3%D8%AA%D8%B9%D8%AF-%D9%84%D8%A5%D8%BA%D9%84%D8%A7%D9%82-%D8%A7%D9%84%D8%AC%D8%A8%D9%87%D8%A7%D8%AA-%D8%A7%D9%84%D8%B9%D8%B3%D9%83%D8%B1%D9%8A%D8%A9-%D8%A8%D8%BA%D8%B2%D8%A9-%D9%88%D9%84%D8%A8%D9%86%D8%A7%D9%86-%D9%88%D8%B3%D9%88%D8%B1%D9%8A%D8%A7/4172310",
+    "label": "אנאדולו, 27 בדצמבר",
+    "label_en": "Anadolu, December 27"
+   },
+   {
+    "url": "https://www.9tv.co.il/item/319718",
+    "label": "9tv, 27 בדצמבר",
+    "label_en": "9tv, December 27"
+   }
+  ],
+  "source_published_date": "2026-12-27",
+  "source_date_basis": "Maariv report by Avi Ashkenazi on Dec 27, 2026, read directly, corroborated in Arabic and Russian by Anadolu and 9tv; the plan itself is unattributed reporting without an official statement, which the card states. Late item: source date, no push.",
+  "תאריך": "2026-12-27",
+  "הועלה": "2026-12-27",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "535b3f7111f5d307e1433c9efaeba88b574e902d25b9ef2a77c94af4029a3728"
+   }
+  }
  }
 ]
