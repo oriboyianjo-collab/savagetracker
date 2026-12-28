@@ -85265,5 +85265,40 @@
     "source_hash": "dc695adbed1320e9825e541ce6af04dd23492ae95486c60981d6df9377e2419e"
    }
   }
+ },
+ {
+  "מזהה": "n-16525",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Verisign: סיומת ‎.web תושק ב-10 בדצמבר, והרישום לציבור ייפתח ב-6 באפריל 2027",
+  "כותרת_en": "Verisign: the .web domain launches December 10, with public registration from April 6, 2027",
+  "summary": "Verisign: סיומת ‎.web תושק ב-10 בדצמבר, והרישום לציבור ייפתח ב-6 באפריל 2027",
+  "summary_en": "Verisign: the .web domain launches December 10, with public registration from April 6, 2027",
+  "טקסט": "ב-11 בנובמבר 2026 הודיעה Verisign על לוח הזמנים להשקת סיומת ‎.web, שתצטרף ל-‎.com ול-‎.net. ההודעה נמסרה לאחר שאישרה ICANN את תוכנית ההשקה של החברה. לפי ההודעה, ההשקה תתבצע בשלושה שלבים. שלב ה-Sunrise ייפתח ב-10 בדצמבר 2026 ויימשך עד 11 בינואר 2027, ובו יוכלו בעלי סימנים מסחריים מאומתים עם קובצי SMD במרכז הסימנים המסחריים של ICANN לרשום שמות זהים ל-‎.web, לפי כללי כל הקודם זוכה. שלב ה-Priority Access Program ייפתח ב-12 בינואר 2027 ויימשך עד 5 באפריל 2027, וברובו יאפשר לרוב בעלי שמות ה-‎.com הקיימים לרשום את שם ה-‎.web המתאים דרכם אצל הרשם הנוכחי שלהם. שלב הרישום הכללי ייפתח לציבור ב-6 באפריל 2027 דרך רשמים מוסמכים של ICANN, לפי כללי כל הקודם זוכה. לפי ההודעה, Verisign מציינת ביקוש גובר לתשתיות שהיא מפעילה, בין היתר על רקע אימוץ ה-AI.",
+  "טקסט_en": "On November 11, 2026, Verisign announced the launch timing for the .web domain, which will join .com and .net. The announcement followed ICANN's approval of the company's .web launch plan. According to the release, the launch runs in three phases. The Sunrise Period opens on December 10, 2026 and runs to January 11, 2027, when verified trademark holders with Signed Mark Data files in the ICANN Trademark Clearinghouse can register exact match .web names on a first-come, first-served basis. The Priority Access Program Period opens on January 12, 2027 and runs to April 5, 2027, when most existing .com registrants can register the matching .web name through their current registrar. General registration opens to the public on April 6, 2027 through ICANN-accredited registrars, first-come, first-served. Verisign cites growing demand for the infrastructure it operates, accelerated in part by increasing AI adoption.",
+  "קישור": "https://verisigninc.gcs-web.com/news-releases/news-release-details/verisign-announces-web-launch-key-dates/",
+  "מקורות": [
+   {
+    "url": "https://verisigninc.gcs-web.com/news-releases/news-release-details/verisign-announces-web-launch-key-dates/",
+    "label": "הודעת Verisign, 11 בנובמבר",
+    "label_en": "Verisign release, November 11"
+   }
+  ],
+  "source_published_date": "2026-11-11",
+  "source_date_basis": "Verisign press release of Nov 11, 2026, read in full on the company investor site; the release shows no clock, so the card carries the date only. Backfill of the launch milestone, which the archive lacked (n-16190 covers only the July 23 delegation). Historical, no push. Sunrise, priority access and general registration dates are the release's own.",
+  "תאריך": "2026-11-11",
+  "הועלה": "2026-11-11",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "VRSN"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "ddc2994531f39b3c0d56935bf69392d6e31c1409d7ef820c0ad7f58291619077"
+   }
+  }
  }
 ]
