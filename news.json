@@ -75259,5 +75259,48 @@
     "source_hash": "16040e56c912943de882ef05ee4889eb98e0427cd95e78ececebbbd9a15a596c"
    }
   }
+ },
+ {
+  "מזהה": "n-16598",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "שיינבום: מקסיקו מוכנה לשמש גשר לדיאלוג בין ארה״ב לקובה; קובה לא ביקשה סיוע",
+  "כותרת_en": "Sheinbaum says Mexico can serve as a bridge for dialogue between the US and Cuba; Cuba has not asked for help",
+  "summary": "שיינבום: מקסיקו מוכנה לשמש גשר לדיאלוג בין ארה״ב לקובה; קובה לא ביקשה סיוע",
+  "summary_en": "Sheinbaum says Mexico can serve as a bridge for dialogue between the US and Cuba; Cuba has not asked for help",
+  "טקסט": "נשיאת מקסיקו, קלאודיה שיינבוים, אמרה ב-28 בדצמבר שמקסיקו תשמש \"גשר לדיאלוג\" אחרי התקיפה האמריקאית בקובה, ושהיא מקיימת מגעים דיפלומטיים עם מדינות באמריקה הלטינית.\n\nלדבריה, קובה לא ביקשה ממקסיקו סיוע, אך מקסיקו תמשיך להציע את שירותיה למען שלום וביטחון. היא חזרה על דחייתה את התקיפה, דרשה לעצור כל פעולה צבאית נוספת, ואמרה שמקסיקו תמשיך להעביר סיוע הומניטרי לתושבי קובה.",
+  "טקסט_en": "Mexico's President Claudia Sheinbaum said on December 28 that Mexico would serve as a \"bridge for dialogue\" after the US strike on Cuba, and that her government is in diplomatic contact with countries in Latin America.\n\nShe said Cuba has not asked Mexico for help, but that Mexico will keep offering its good offices for peace and security. She repeated her rejection of the strike, demanded a halt to any further military action, and said Mexico will continue sending humanitarian aid to the Cuban people.",
+  "קישור": "https://www.eluniversal.com.mx/nacion/ataque-de-eu-a-cuba-mexico-siempre-sera-un-puente-de-dialogo-indica-sheinbaum-se-mantendra-la-ayuda-humanitaria-asegura/",
+  "מקורות": [
+   {
+    "url": "https://www.eluniversal.com.mx/nacion/ataque-de-eu-a-cuba-mexico-siempre-sera-un-puente-de-dialogo-indica-sheinbaum-se-mantendra-la-ayuda-humanitaria-asegura/",
+    "label": "El Universal, 28 בדצמבר",
+    "label_en": "El Universal, December 28"
+   },
+   {
+    "url": "https://efe.com/mundo/2026-12-28/mexico-puente-dialogo-ataque-eeuu-cuba/",
+    "label": "EFE, 28 בדצמבר",
+    "label_en": "EFE, December 28"
+   },
+   {
+    "url": "https://quadratin.com/mundo/cuba-no-ha-solicitado-apoyo-de-mexico-claudia-sheinbaum/",
+    "label": "Quadratin, 28 בדצמבר",
+    "label_en": "Quadratin, December 28"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "Sheinbaum remarks on Dec 28, 2026, reported by El Universal, EFE and Quadratin, read on those pages; no marker. Fresh item: publish time, push on.",
+  "תאריך": "2026-12-28 17:50",
+  "הועלה": "2026-12-28 17:50",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "22ce2e349a930d2cd2a23c0073512bcd92a0543cd2ad725f960b234e88176271"
+   }
+  }
  }
 ]
