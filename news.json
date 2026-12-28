@@ -72894,5 +72894,80 @@
     "source_hash": "37e0e898a59d2cc29f2d8fd619af403e6177fd95c69899114b5ba7af3c76041f"
    }
   }
+ },
+ {
+  "מזהה": "n-16537",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Weiss Ratings הורידה את דירוג Arch Capital ‏(ACGL) מ-B ל-B מינוס",
+  "כותרת_en": "Weiss Ratings cut Arch Capital (ACGL) to buy (B-) from buy (B)",
+  "summary": "Weiss Ratings הורידה את דירוג Arch Capital ‏(ACGL) מ-B ל-B מינוס",
+  "summary_en": "Weiss Ratings cut Arch Capital (ACGL) to buy (B-) from buy (B)",
+  "טקסט": "**Not verified against a primary source**\n\nחברת הדירוג Weiss Ratings הורידה את דירוג Arch Capital מ״buy (b)״ ל״buy (b-)״ בדוח שנשלח למשקיעים ביום שבת, 12 בדצמבר 2026, לפי הפרסום ב-Markets Daily מ-15 בדצמבר. הדוח לא כלל מחיר יעד, וההמלצה נותרה חיובית.",
+  "טקסט_en": "**Not verified against a primary source**\n\nWeiss Ratings cut Arch Capital to \"buy (b-)\" from \"buy (b)\" in a research report sent to investors on Saturday, December 12, 2026, per the Markets Daily report of December 15. The report carried no price target and the recommendation stayed positive.",
+  "קישור": "https://www.themarketsdaily.com/2026/12/15/arch-capital-group-nasdaqacgl-cut-to-buy-b-at-weiss-ratings.html",
+  "מקורות": [
+   {
+    "url": "https://www.themarketsdaily.com/2026/12/15/arch-capital-group-nasdaqacgl-cut-to-buy-b-at-weiss-ratings.html",
+    "label": "Markets Daily, 15 בדצמבר",
+    "label_en": "Markets Daily, December 15"
+   }
+  ],
+  "source_published_date": "2026-12-12",
+  "source_date_basis": "Weiss report sent Saturday Dec 12, 2026; carried by Markets Daily Dec 15. Backfill under the corrected rule that within-band rating changes on index members are carded. history_insert true, suppress_push true, no push.",
+  "תאריך": "2026-12-12",
+  "הועלה": "2026-12-12",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "ACGL"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "6917da8bd6d5fe947914ea993cd9bcaa5e2bedbaf310561d5bf979a6fda59756"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16538",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Weiss Ratings הורידה את דירוג Wabtec ‏(WAB) מ-B פלוס ל-B",
+  "כותרת_en": "Weiss Ratings cut Wabtec (WAB) to buy (B) from buy (B+)",
+  "summary": "Weiss Ratings הורידה את דירוג Wabtec ‏(WAB) מ-B פלוס ל-B",
+  "summary_en": "Weiss Ratings cut Wabtec (WAB) to buy (B) from buy (B+)",
+  "טקסט": "**Not verified against a primary source**\n\nחברת הדירוג Weiss Ratings הורידה את דירוג Wabtec מ״buy (b+)״ ל״buy (b)״ בדוח שנשלח למשקיעים ביום שישי, 27 בנובמבר 2026. הדוח לא כלל מחיר יעד, וההמלצה נותרה חיובית.",
+  "טקסט_en": "**Not verified against a primary source**\n\nWeiss Ratings cut Wabtec to \"buy (b)\" from \"buy (b+)\" in a research report sent to investors on Friday, November 27, 2026. The report carried no price target and the recommendation stayed positive.",
+  "קישור": "https://www.americanbankingnews.com/2026/12/28/wabtec-nysewab-rating-lowered-to-buy-b-at-weiss-ratings.html",
+  "מקורות": [
+   {
+    "url": "https://www.americanbankingnews.com/2026/12/28/wabtec-nysewab-rating-lowered-to-buy-b-at-weiss-ratings.html",
+    "label": "American Market News, 28 בדצמבר",
+    "label_en": "American Market News, December 28"
+   },
+   {
+    "url": "https://www.marketbeat.com/instant-alerts/analyst-wabtec-nyse-wab-stock-rating-lowered-by-weiss-ratings-2026-12-28/",
+    "label": "MarketBeat, 28 בדצמבר",
+    "label_en": "MarketBeat, December 28"
+   }
+  ],
+  "source_published_date": "2026-11-27",
+  "source_date_basis": "Weiss report of Friday Nov 27, 2026: MarketBeat's ratings-screener record dates the downgrade to Nov 27 and the Jefferies piece of Dec 4 states it as Nov 27. The Dec 28 ABMN and MarketBeat pieces are a late re-report of the same change, so the card is dated Nov 27. Backfill under the corrected rule. history_insert true, suppress_push true, no push.",
+  "תאריך": "2026-11-27",
+  "הועלה": "2026-11-27",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "WAB"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "48076672aa68ad268697b72f758018a92d93c9d945518f98b977396668db37a4"
+   }
+  }
  }
 ]
