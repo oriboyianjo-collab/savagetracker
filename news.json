@@ -85246,6 +85246,11 @@
     "url": "https://www.dawn.com/news/2054350",
     "label": "Dawn, 28 בדצמבר",
     "label_en": "Dawn, December 28"
+   },
+   {
+    "url": "https://www.iranintl.com/en/202612285828",
+    "label": "Iran International, 28 בדצמבר",
+    "label_en": "Iran International, December 28"
    }
   ],
   "source_published_date": "2026-12-28",
@@ -85253,7 +85258,7 @@
   "תאריך": "2026-12-28",
   "הועלה": "2026-12-28",
   "history_insert": false,
-  "suppress_push": false,
+  "suppress_push": true,
   "_translation": {
    "en": {
     "schema_version": 1,
