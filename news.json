@@ -53624,18 +53624,23 @@
   "כותרת_en": "Appeals court vacates judgment against Tyson Foods (TSN) and others and remands case for settlement",
   "summary": "בית המשפט לערעורים ביטל את פסק הדין נגד Tyson Foods (TSN) ואחרות והחזיר את התיק ליישום ההסדר",
   "summary_en": "Appeals court vacates judgment against Tyson Foods (TSN) and others and remands case for settlement",
-  "טקסט": "ב-18 בדצמבר 2026 ביטל בית המשפט הפדרלי לערעורים של המחוז העשירי את פסק הדין בתביעת זיהום אגן הנהר אילינוי נגד Tyson Foods וחברות עופות נוספות. בית המשפט החזיר את התיק לערכאה הראשונה כדי שהצדדים יוכלו ליישם את ההסדר ולסיים את התביעה. התובע הכללי של אוקלהומה מסר שההסדר מסתכם בכמעט 44 מיליון דולר במשותף לשש חברות, ללא פירוט חלקה של Tyson. צו הערעור אינו כשלעצמו צו לסגירת התביעה ואינו מאשר שהתשלומים בוצעו.",
-  "טקסט_en": "On December 18, 2026, the U.S. Court of Appeals for the Tenth Circuit vacated the judgment in the Illinois River watershed pollution case against Tyson Foods and other poultry companies. It sent the case back to the district court so the parties could implement their settlement and dismiss the lawsuit. Oklahoma’s attorney general said the settlement totals nearly $44 million across six companies, without specifying Tyson’s share. The appeals order did not itself dismiss the lawsuit or confirm that payments were made.",
+  "טקסט": "ב-18 בדצמבר 2026 ביטל בית המשפט הפדרלי לערעורים של המחוז העשירי את פסק הדין בתביעת זיהום אגן הנהר אילינוי נגד Tyson Foods וחברות עופות נוספות. בית המשפט החזיר את התיק לערכאה הראשונה כדי שהצדדים יוכלו ליישם את ההסדר ולסיים את התביעה. התובע הכללי של אוקלהומה מסר שההסדר מסתכם בכמעט 44 מיליון דולר במשותף לשש חברות, ללא פירוט חלקה של Tyson. צו הערעור אינו כשלעצמו צו לסגירת התביעה ואינו מאשר שהתשלומים בוצעו.\n\nלפי הודעת התובע הכללי של אוקלהומה מ-18 בדצמבר, ההסדר כולל תשלום של 41,671,000 דולר לקרן סיוע סביבתית שתועבר לוועדת השימור של אוקלהומה, קנסות של 420 אלף דולר לקרן המסתובבת של מחלקת איכות הסביבה ומיליון ו-900 אלף דולר לקרן שתממן מפקח ציות בלתי תלוי. החברות התחייבו להפחית בהדרגה את שיעור המלטה המופץ על קרקע באגן, מ-40 אחוז לכל היותר בשנתיים הראשונות ל-30 אחוז בשנים השלישית והרביעית ול-20 אחוז בשנים החמישית עד השביעית, ולמשך שבע שנים במקום 30 שנה שנקבעו בפסק הדין.",
+  "טקסט_en": "On December 18, 2026, the U.S. Court of Appeals for the Tenth Circuit vacated the judgment in the Illinois River watershed pollution case against Tyson Foods and other poultry companies. It sent the case back to the district court so the parties could implement their settlement and dismiss the lawsuit. Oklahoma’s attorney general said the settlement totals nearly $44 million across six companies, without specifying Tyson’s share. The appeals order did not itself dismiss the lawsuit or confirm that payments were made.\n\nPer the Oklahoma attorney general's release of December 18, the settlement includes $41,671,000 paid into an environmental relief fund to be transferred to the Oklahoma Conservation Commission, $420,000 in penalties to the Department of Environmental Quality revolving fund and $1.9 million for a fund paying an agreed independent compliance monitor. The companies agreed to progressively cut the share of poultry litter applied to land in the watershed, from no more than 40 percent in the first two years to 30 percent in years three and four and 20 percent in years five through seven, for seven years instead of the 30 years set in the judgment.",
   "קישור": "https://storage.courtlistener.com/recap/gov.uscourts.ca10.91272/gov.uscourts.ca10.91272.67.0.pdf",
   "מקורות": [
    {
     "url": "https://storage.courtlistener.com/recap/gov.uscourts.ca10.91272/gov.uscourts.ca10.91272.67.0.pdf",
-    "label": "לפרטים",
-    "label_en": "Details"
+    "label": "צו בית המשפט לערעורים, 18 בדצמבר",
+    "label_en": "Tenth Circuit order, December 18"
+   },
+   {
+    "url": "https://oklahoma.gov/oag/news/newsroom/2026/december/drummond-s-settlement-with-poultry-companies-over-illinois-river-pollution-finalized.html",
+    "label": "הודעת התובע הכללי של אוקלהומה, 18 בדצמבר",
+    "label_en": "Oklahoma attorney general release, December 18"
    }
   ],
   "source_published_date": "2026-12-18",
-  "source_date_basis": "Original Tenth Circuit order, 26-5000 Doc. 67 and combined appeals, filed December 18 date-only. Oklahoma attorney general announcement same date: $41.671M environmental fund, $420K combined penalties, $1.9M auditor fund, approximately $44M combined, not $4.2M or a Tyson-only figure. No later dismissal or payment verified. Distinct from n-8438.",
+  "source_date_basis": "Tenth Circuit order of Dec 18, 2026, read from the court PDF, plus the Oklahoma attorney general release of the same day for the settlement breakdown. In-place addition of the terms: same ID and time, no push.",
   "תאריך": "2026-12-18",
   "הועלה": "2026-12-18",
   "history_insert": true,
@@ -53646,7 +53651,7 @@
   "_translation": {
    "en": {
     "schema_version": 1,
-    "source_hash": "aba505c0b44c0e9b55198dfd1a2c516aa98eb105ab1cf6bd3ca1f439377bebd5"
+    "source_hash": "bbfa53ee9e818ea80bc8900413e6b4fddffa53f814a6fcf9b353a98954f1c896"
    }
   }
  },
