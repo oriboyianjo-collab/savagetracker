@@ -75082,5 +75082,108 @@
     "source_hash": "3ea60fd47c41a8477a5001a622d1459b5943371e9883f711b208f5f9385d5647"
    }
   }
+ },
+ {
+  "מזהה": "n-16593",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "דלאס פד: פעילות הייצור זינקה בדצמבר ל-20.2, הערכת המצב הכללית ירדה למינוס 1.9-",
+  "כותרת_en": "Dallas Fed: Texas manufacturing production jumps to 20.2 in December, general activity slips to -1.9",
+  "summary": "דלאס פד: פעילות הייצור זינקה בדצמבר ל-20.2, הערכת המצב הכללית ירדה למינוס 1.9-",
+  "summary_en": "Dallas Fed: Texas manufacturing production jumps to 20.2 in December, general activity slips to -1.9",
+  "טקסט": "מדד הייצור של סקר דאלאס פד לטקסס עלה ב-16 נקודות בדצמבר ל-20.2, והשימושים בקיבולת עלו בשמונה נקודות ל-16.1. מדד המשלוחים עלה ל-16.2 מ-11.7, וההזמנות החדשות חזרו לתחום החיובי ועלו ל-5.1 מ-1.0-.\n\nמדד הפעילות העסקית הכללית ירד בתשע נקודות ל-1.9-, ומדד תחזית החברה נותר כמעט ללא שינוי ב-2.7. מדד אי-הוודאות נשאר על 18.0.",
+  "טקסט_en": "The Dallas Fed's Texas manufacturing production index jumped 16 points in December to 20.2, and capacity utilisation rose eight points to 16.1. The shipments index rose to 16.2 from 11.7 and new orders returned to positive territory at 5.1 from -1.0.\n\nThe general business activity index fell nine points to -1.9, while the company outlook index was little changed at 2.7. The uncertainty index held at 18.0.",
+  "קישור": "https://www.dallasfed.org/research/surveys/tmos/2026/2612",
+  "מקורות": [
+   {
+    "url": "https://www.dallasfed.org/research/surveys/tmos/2026/2612",
+    "label": "Dallas Fed, 28 בדצמבר",
+    "label_en": "Dallas Fed, December 28"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "Dallas Fed Texas Manufacturing Outlook Survey for December, published Dec 28, 2026, read directly; no marker. Fresh item: publish time, push on.",
+  "תאריך": "2026-12-28 17:44",
+  "הועלה": "2026-12-28 17:44",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "a2b2db52044a752211c1476d56fea039ecfdb2ec345cc6ad1ebbd8cf0f6aff18"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16594",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "PepsiCo ‏(PEP): Freedom Broker הוריד את הדירוג ל-Hold מ-Buy, היעד 147 דולר ללא שינוי",
+  "כותרת_en": "PepsiCo (PEP): Freedom Broker cuts the rating to Hold from Buy, $147 target unchanged",
+  "summary": "PepsiCo ‏(PEP): Freedom Broker הוריד את הדירוג ל-Hold מ-Buy, היעד 147 דולר ללא שינוי",
+  "summary_en": "PepsiCo (PEP): Freedom Broker cuts the rating to Hold from Buy, $147 target unchanged",
+  "טקסט": "**Not verified against a primary source**\n\nFreedom Broker הוריד את הדירוג של PepsiCo ל-Hold מ-Buy והשאיר את מחיר היעד על 147 דולר. בנימוק להורדה צוינה ההערכה של המניה, ולצדה הלחץ בחטיבת המשקאות בצפון אמריקה ברבעון השלישי.\n\nבבית ההשקעות כותבים ששוק המשקאות הקלים העולמי ממשיך לצמוח למרות עלייה במודעות בריאותית ואימוץ הולך וגובר של תרופות GLP-1.",
+  "טקסט_en": "**Not verified against a primary source**\n\nFreedom Broker downgraded PepsiCo to Hold from Buy and left the price target at $147. The note cites valuation for the downgrade, alongside continued pressure in the North American beverage division in the third quarter.\n\nThe firm writes that the global non-alcoholic beverage market continues to grow despite rising health consciousness and wider use of GLP-1 drugs.",
+  "קישור": "https://www.tipranks.com/news/the-fly/pepsico-downgraded-to-hold-from-buy-at-freedom-broker-thefly-news",
+  "מקורות": [
+   {
+    "url": "https://www.tipranks.com/news/the-fly/pepsico-downgraded-to-hold-from-buy-at-freedom-broker-thefly-news",
+    "label": "TheFly via TipRanks, 28 בדצמבר",
+    "label_en": "TheFly via TipRanks, December 28"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "Rating action carried by TheFly on Dec 28, 2026, read directly on the page; relayed from the broker note, so both bodies carry the marker. Fresh item: publish time, push on.",
+  "תאריך": "2026-12-28 17:44",
+  "הועלה": "2026-12-28 17:44",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "PEP"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "49a0d681a8bd653c42318a26715556df8ada1f75a99ef4d05a386ff75b2347c6"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16595",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Merck ‏(MRK): TD Cowen מחזיק ב-Hold ולא רואה צמיחת רווח למניה בשנים 2025-2032",
+  "כותרת_en": "Merck (MRK): TD Cowen keeps Hold and sees no EPS growth in 2025-2032",
+  "summary": "Merck ‏(MRK): TD Cowen מחזיק ב-Hold ולא רואה צמיחת רווח למניה בשנים 2025-2032",
+  "summary_en": "Merck (MRK): TD Cowen keeps Hold and sees no EPS growth in 2025-2032",
+  "טקסט": "**Not verified against a primary source**\n\nהאנליסט סטיב סקאלה מ-TD Cowen מותיר את Merck ב-Hold, ולפי TheFly הוא צופה צמיחה מינימלית במכירות וללא צמיחה ברווח למניה בין 2025 ל-2032, בשל אובדן הבלעדיות, בעיקר של Keytruda.\n\nלדבריו, מכפיל הרווח היחסי של המניה אמור להיות בשפל, אך היא \"עדיין נראית מתומחרת במלואה\", והוא ממתין לראות גדולה יותר.",
+  "טקסט_en": "**Not verified against a primary source**\n\nTD Cowen analyst Steve Scala keeps Merck at Hold and, according to TheFly, models minimal sales growth and no EPS growth between 2025 and 2032 because of loss-of-exclusivity pressure, mostly from Keytruda.\n\nHe writes that the stock's relative PE should be troughing but that it \"still appears fully valued\", and he is waiting for greater visibility.",
+  "קישור": "https://www.tipranks.com/news/the-fly/td-cowen-sees-no-eps-growth-during-2025-32-for-merck-thefly-news",
+  "מקורות": [
+   {
+    "url": "https://www.tipranks.com/news/the-fly/td-cowen-sees-no-eps-growth-during-2025-32-for-merck-thefly-news",
+    "label": "TheFly via TipRanks, 28 בדצמבר",
+    "label_en": "TheFly via TipRanks, December 28"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "Note carried by TheFly on Dec 28, 2026, read directly; relayed from the broker, so both bodies carry the marker. The page does not state a price target, so the card carries none. Fresh item: publish time, push on.",
+  "תאריך": "2026-12-28 17:44",
+  "הועלה": "2026-12-28 17:44",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "MRK"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "f796bfe4a671999e26b3639310d6b46ac17ea676b629825ec778835650cc97f1"
+   }
+  }
  }
 ]
