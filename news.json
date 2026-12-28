@@ -53637,10 +53637,15 @@
     "url": "https://oklahoma.gov/oag/news/newsroom/2026/december/drummond-s-settlement-with-poultry-companies-over-illinois-river-pollution-finalized.html",
     "label": "הודעת התובע הכללי של אוקלהומה, 18 בדצמבר",
     "label_en": "Oklahoma attorney general release, December 18"
+   },
+   {
+    "url": "https://oklahoma.gov/oag/news/newsroom/2026/july/drummond-reaches-nearly-44m-settlement-resolving-21-year-poultry-litter-pollution-lawsuit.html",
+    "label": "הודעת התובע הכללי של אוקלהומה, 13 ביולי",
+    "label_en": "Oklahoma attorney general release, July 13"
    }
   ],
   "source_published_date": "2026-12-18",
-  "source_date_basis": "Tenth Circuit order of Dec 18, 2026, read from the court PDF, plus the Oklahoma attorney general release of the same day for the settlement breakdown. In-place addition of the terms: same ID and time, no push.",
+  "source_date_basis": "Tenth Circuit order of Dec 18, 2026, read from the court PDF, plus the Oklahoma attorney general release of the same day for the settlement breakdown. In-place addition of the terms: same ID and time, no push. The seven-year term, against the 30 years in the judgment, rests on the July 13, 2026 attorney general release and the fully executed settlement agreement of July 10, 2026.",
   "תאריך": "2026-12-18",
   "הועלה": "2026-12-18",
   "history_insert": true,
@@ -53651,7 +53656,7 @@
   "_translation": {
    "en": {
     "schema_version": 1,
-    "source_hash": "bbfa53ee9e818ea80bc8900413e6b4fddffa53f814a6fcf9b353a98954f1c896"
+    "source_hash": "a69ae68de14a038532482a9506a09a8b4187871e709236e7ed2161c1be89620d"
    }
   }
  },
