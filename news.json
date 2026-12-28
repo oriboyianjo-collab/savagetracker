@@ -74830,8 +74830,8 @@
   "כותרת_en": "Trump to NBC: Congress was called in advance, nobody was shot, and F-35s flew the strike",
   "summary": "טראמפ ל-NBC: הקונגרס נקרא מראש, איש לא נורה, והתקיפה בוצעה במטוסי F-35",
   "summary_en": "Trump to NBC: Congress was called in advance, nobody was shot, and F-35s flew the strike",
-  "טקסט": "בריאיון טלפוני ל-NBC News ב-28 בדצמבר אמר טראמפ שהמבצע היה מוצלח, ש\"נפטרנו מהרבה נשק רע\" ושהיה לצבא \"חומר שהיה מזעזע\". לדבריו, \"זה תוכנן היטב ואיש לא נורה, איש לא נורה עלינו\", והוא הוסיף שקרא לחברי קונגרס לפני התקיפה.\n\nהדברים סותרים את מה שאמר הסנאטור צ'אק שומר, שהקונגרס לא היה שותף להחלטה. לפי NBC, התקיפה בוצעה במטוסי F-35 נגד תוכנית הרחפנים והטילים של קובה, ובכיר אמריקאי אמר ל-NBC שהמטוסים שיגרו חימוש מנגד (stand-off), לא חדרו למרחב האווירי של קובה ופגעו במספר מחסנים; לדבריו, בכיר אמריקאי אמר שלא מתוכננות תקיפות נוספות, וכשנשאל אם יהיו תקיפות נוספות השיב טראמפ: \"נראה\". דיאס-קאנל אמר שללקובה אין נשק התקפי נגד ארצות הברית ושהיא תעשה כל שביכולתה כדי למנוע הסלמה צבאית.",
-  "טקסט_en": "In a telephone interview with NBC News on December 28, Trump said the operation was successful, that \"we got rid of a lot of bad weapons that they had\" and that the military had found \"stuff that was shocking\". He said it \"was well planned and nobody was shot. Nobody was shot at\", and that he called members of Congress ahead of the strike.\n\nThat contradicts Senator Chuck Schumer's statement that Congress was not consulted. According to NBC, the strike was flown by F-35 fighter jets against Cuba's drone and missile programme, with a US official telling NBC the jets fired stand-off weapons, did not enter Cuban airspace and struck multiple warehouses, and a US official said no further strikes are planned, and asked whether there would be more attacks Trump replied: \"We'll see.\" Diaz-Canel said Cuba has no offensive weapons against the United States and that it will do everything possible to prevent a military escalation.",
+  "טקסט": "בריאיון טלפוני ל-NBC News ב-28 בדצמבר אמר טראמפ שהמבצע היה מוצלח, ש\"נפטרנו מהרבה נשק רע\" ושהיה לצבא \"חומר שהיה מזעזע\". לדבריו, \"זה תוכנן היטב ואיש לא נורה, איש לא נורה עלינו\", והוא הוסיף שקרא לחברי קונגרס לפני התקיפה. לפי NBC, לא נערך תדרוך רשמי ל-Gang of Eight, ולפי עוזר של הקבוצה לפחות חבר אחד קיבל שיחת טלפון מהבית הלבן רק אחרי שטראמפ הודיע בפומבי על התקיפה.\n\nהדברים סותרים את מה שאמר הסנאטור צ'אק שומר, שהקונגרס לא היה שותף להחלטה. לפי NBC, התקיפה בוצעה במטוסי F-35 נגד תוכנית הרחפנים והטילים של קובה, ובכיר אמריקאי אמר ל-NBC שהמטוסים שיגרו חימוש מנגד (stand-off), לא חדרו למרחב האווירי של קובה ופגעו במספר מחסנים; לדבריו, בכיר אמריקאי אמר שלא מתוכננות תקיפות נוספות, וכשנשאל אם יהיו תקיפות נוספות השיב טראמפ: \"נראה\". דיאס-קאנל אמר שללקובה אין נשק התקפי נגד ארצות הברית ושהיא תעשה כל שביכולתה כדי למנוע הסלמה צבאית.",
+  "טקסט_en": "In a telephone interview with NBC News on December 28, Trump said the operation was successful, that \"we got rid of a lot of bad weapons that they had\" and that the military had found \"stuff that was shocking\". He said it \"was well planned and nobody was shot. Nobody was shot at\", and that he called members of Congress ahead of the strike. Per NBC, there was no formal Gang of Eight briefing, and a Gang of Eight aide said at least one member received a call from White House officials only after Trump had publicly announced the strike.\n\nThat contradicts Senator Chuck Schumer's statement that Congress was not consulted. According to NBC, the strike was flown by F-35 fighter jets against Cuba's drone and missile programme, with a US official telling NBC the jets fired stand-off weapons, did not enter Cuban airspace and struck multiple warehouses, and a US official said no further strikes are planned, and asked whether there would be more attacks Trump replied: \"We'll see.\" Diaz-Canel said Cuba has no offensive weapons against the United States and that it will do everything possible to prevent a military escalation.",
   "קישור": "https://www.nbcnews.com/world/cuba/live-blog/live-updates-us-launches-precision-strike-cuba-trump-rcna616709",
   "מקורות": [
    {
@@ -74855,7 +74855,7 @@
   "_translation": {
    "en": {
     "schema_version": 1,
-    "source_hash": "fb709d80b2d26018911e835b61e8329b2475a3dd251cfb1dd089003f64edd053"
+    "source_hash": "79a2ac2b72f4941a4c0594a584909043501d6ecbb980e628f18c57eca98a3bf8"
    }
   }
  },
@@ -74924,6 +74924,54 @@
    "en": {
     "schema_version": 1,
     "source_hash": "07e26d34a8cb44f4207515e98894e141d1467dce3f6c2fb2d34ae2d1c0d43185"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16589",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "קובה שוברת את היחסים הדיפלומטיים עם ארה״ב ומורה לדיפלומטים האמריקאים לעזוב",
+  "כותרת_en": "Cuba severs diplomatic relations with the US and orders American diplomats out",
+  "summary": "קובה שוברת את היחסים הדיפלומטיים עם ארה״ב ומורה לדיפלומטים האמריקאים לעזוב",
+  "summary_en": "Cuba severs diplomatic relations with the US and orders American diplomats out",
+  "טקסט": "שר החוץ של קובה, ברונו רודריגס פריה, הודיע ב-28 בדצמבר על ניתוק היחסים הדיפלומטיים עם ארצות הברית, והורה לדיפלומטים האמריקאים לעזוב את הוואנה. בהודעה אמר: \"אני מכריז בשם ממשלת הרפובליקה של קובה על ניתוק היחסים הדיפלומטיים עם ארצות הברית של אמריקה\".\n\nקובה האשימה את ארצות הברית בהפרת הדין הבינלאומי. הניתוק מגיע שעות אחרי תקיפת ארה״ב במספנת חיל הים בנמל הוואנה, שטראמפ אמר שבוצעה נגד תוכנית הרחפנים והטילים של קובה.",
+  "טקסט_en": "Cuban Foreign Minister Bruno Rodriguez Parrilla announced on December 28 that Cuba is severing diplomatic relations with the United States and ordered American diplomats to leave Havana. \"I hereby declare, on behalf of the government of the Republic of Cuba, the severance of diplomatic relations with the United States of America,\" he said in a statement.\n\nCuba accused the United States of violating international law. The break comes hours after the US strike on the naval shipyard in the port of Havana, which Trump said targeted Cuba's drone and missile programme.",
+  "קישור": "https://www.prensa-latina.cu/2026/12/28/cuba-rompre-relaciones-diplomaticas-con-eeuu/",
+  "מקורות": [
+   {
+    "url": "https://www.prensa-latina.cu/2026/12/28/cuba-rompre-relaciones-diplomaticas-con-eeuu/",
+    "label": "Prensa Latina, 28 בדצמבר",
+    "label_en": "Prensa Latina, December 28"
+   },
+   {
+    "url": "https://apnews.com/article/cuba-us-attack-31f06da8fbbb543007301cf1b18bf8d1",
+    "label": "AP, 28 בדצמבר",
+    "label_en": "AP, December 28"
+   },
+   {
+    "url": "https://www.politico.com/news/2026/12/28/cuba-suspends-diplomatic-relations-with-the-us-01228251",
+    "label": "Politico, 28 בדצמבר",
+    "label_en": "Politico, December 28"
+   },
+   {
+    "url": "https://www.arabnews.com/world/cuba-breaks-off-diplomatic-ties-with-us-foreign-minister-3018058",
+    "label": "AFP דרך Arab News, 28 בדצמבר",
+    "label_en": "AFP via Arab News, December 28"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "Cuban foreign minister statement on Dec 28, 2026, carried by Cuban state outlet Prensa Latina and reported by AP, AFP, Reuters, Politico and EFE; the statement itself was read through those reports, so no marker. The AP article is a single updating file already behind earlier cards today, which is why it is listed as an extra source rather than the link. Fresh item: publish time, push on.",
+  "תאריך": "2026-12-28",
+  "הועלה": "2026-12-28",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "30404aa23033f8e446d8924210c467f302720a03e466c001fbc580cbaa69b80f"
    }
   }
  }
