@@ -72695,5 +72695,48 @@
     "source_hash": "7863610860e28cf0af84f38f6e774e117c419b27f1b54b3ed1cb6cf734525115"
    }
   }
+ },
+ {
+  "מזהה": "n-16532",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "טאיוואן דחתה את דברי טראמפ על ״פלישה בלתי נמנעת״ ואת ההגדרה שהיא חלק מסין",
+  "כותרת_en": "Taiwan rejects Trump's reported talk of an 'inevitable' invasion and his description of the island as part of China",
+  "summary": "טאיוואן דחתה את דברי טראמפ על ״פלישה בלתי נמנעת״ ואת ההגדרה שהיא חלק מסין",
+  "summary_en": "Taiwan rejects Trump's reported talk of an 'inevitable' invasion and his description of the island as part of China",
+  "טקסט": "משרד החוץ של טאיוואן מסר ביום שני שטאיוואן אינה חלק מהרפובליקה העממית של סין, וכי אמירות כאלה על ריבונותה שגויות. ההודעה נמסרה לאחר ש-Axios דיווח ביום ראשון על נוסח מלא של מסר שנשלח בשם הנשיא דונלד טראמפ לרפובליקנים בקונגרס, ובו הזהיר שחוק הגבלות היצוא על שבבים יהפוך פלישה סינית לטאיוואן ל״בלתי נמנעת״ וכתב שטאיוואן היא חלק מסין.\n\nלפי Axios, המסר שואל: ״למה שנרצה לחפש ריב עם סין, ריב שיכול להסתיים, פשוטו כמשמעו, במלחמת עולם שלישית?״. בפוסט שפרסם ביום ראשון ברשת Truth Social כתב טראמפ: ״כמעט כל השבבים מיוצרים בסין (טאיוואן!)״. משרד החוץ בטאיפיי השיב: ״טאיוואן היא טאיוואן. מיוצר בטאיוואן פירושו בדיוק זה״, והוסיף שהאמירות האלה לא מסייעות לטאיוואן ולארה״ב להבטיח הובלה בשרשרת האספקה של הבינה המלאכותית.",
+  "טקסט_en": "Taiwan's foreign ministry said Monday that Taiwan is not part of the People's Republic of China and that statements to the contrary about its sovereignty are wrong. The statement followed an Axios report on Sunday on the full text of a message sent on President Trump's behalf to Republican members of Congress, warning that a bill restricting chip exports would make a Chinese invasion of Taiwan \"inevitable\" and saying the island is part of China.\n\nPer Axios, the message asks: \"Why do we want to pick a fight with China, a fight that could end up, literally, in World War III?\" In a Truth Social post on Sunday, Trump wrote: \"Remember, almost all Chips are made in China (Taiwan!)\". Taipei's foreign ministry replied: \"Taiwan is Taiwan. 'Made in Taiwan' means precisely that,\" adding that the remarks do not help Taiwan and the United States secure leadership in the AI supply chain.",
+  "קישור": "https://www.afp.com/en/taiwan-rejects-reported-trump-remarks-inevitable-chinese-invasion",
+  "מקורות": [
+   {
+    "url": "https://www.afp.com/en/taiwan-rejects-reported-trump-remarks-inevitable-chinese-invasion",
+    "label": "AFP, 28 בדצמבר",
+    "label_en": "AFP, December 28"
+   },
+   {
+    "url": "https://www.axios.com/2026/12/27/trump-china-taiwan-invasion",
+    "label": "Axios, 27 בדצמבר",
+    "label_en": "Axios, December 27"
+   },
+   {
+    "url": "https://focustaiwan.tw/politics/202612280007",
+    "label": "Focus Taiwan, 28 בדצמבר",
+    "label_en": "Focus Taiwan, December 28"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "Card time is our publish time. Taiwan's foreign ministry statement came on Monday Dec 28: Focus Taiwan (CNA) carried it at 13:21 Taipei (07:21 Israel) and AFP at 07:51 Paris (08:51 Israel). The Axios message report is Dec 27; Trump's Truth Social post was Sunday afternoon. The bill itself is already carded as n-16520; no card covered Taiwan's response. Fresh item, push on.",
+  "תאריך": "2026-12-28 13:46",
+  "הועלה": "2026-12-28 13:46",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "36ed885e38f02c4f781eb209de12b85c78af8b4eb5385e8e02145ec95b260e8d"
+   }
+  }
  }
 ]
