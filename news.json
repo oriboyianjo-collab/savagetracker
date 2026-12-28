@@ -76433,5 +76433,53 @@
     "source_hash": "29a0fd08737e2f2cad91f3cd912316af7a34c38733f3682d4e46f7f1795d27fe"
    }
   }
+ },
+ {
+  "מזהה": "n-16624",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "FT: OpenAI שרפה 13.5 מיליארד דולר ברבעון; ספקיות מחשוב ה-AI יורדות, אורקל 3.6% בטרום המסחר",
+  "כותרת_en": "FT: OpenAI burned $13.5 billion in the quarter; AI computing suppliers fall, Oracle down 3.6% premarket",
+  "summary": "FT: OpenAI שרפה 13.5 מיליארד דולר ברבעון; ספקיות מחשוב ה-AI יורדות, אורקל 3.6% בטרום המסחר",
+  "summary_en": "FT: OpenAI burned $13.5 billion in the quarter; AI computing suppliers fall, Oracle down 3.6% premarket",
+  "טקסט": "**Not verified against a primary source**\n\nלפי הפייננשל טיימס, OpenAI שרפה 13.5 מיליארד דולר במזומן ברבעון האחרון, והצמיחה בהכנסות האטה מאז שהחברה הגיעה לקצב שנתי של 50 מיליארד דולר בקיץ. לפי הדיווח, החברה מתכננת להוציא כ-600 מיליארד דולר על תשתיות מחשוב עד 2030, ומשקיעים אמרו לעיתון שהם מטילים ספק ביכולתה של החברה להצדיק שווי של יותר מטריליון דולר לקראת הנפקה מתוכננת ב-2027.\n\nהפספוס ביעדי ההכנסה הפנימיים של הרבעון הרביעי דווח כבר בתחילת דצמבר, ומניות של ספקיות מחשוב ירדו אז; הדיווח הנוכחי מוסיף את נתון שריפת המזומן, את האטת הצמיחה מאז הקיץ ואת הספקות לגבי ההנפקה.\n\nבתגובה ירדו ספקיות המחשוב של OpenAI בטרום המסחר: אורקל 3.6%, קורוויב (CRWV) 5.6% ו-Nebius 5.1%, ובהמשך הבוקר נסחרו קורוויב ו-Nebius בירידה של כ-4%. לאורקל חוזה רב-שנתי עם OpenAI בהיקף של כ-300 מיליארד דולר, והיא מרחיבה במהירות את תשתיות מרכזי הנתונים שלה כדי לעמוד בו.",
+  "טקסט_en": "**Not verified against a primary source**\n\nOpenAI burned $13.5 billion in cash in its latest quarter and its revenue growth has slowed since the company reached a $50 billion annualised run rate in the summer, the Financial Times reported. According to the report, OpenAI plans to spend about $600 billion on computing infrastructure through 2030, and some investors told the paper they doubt the company can justify a valuation of more than $1 trillion ahead of a planned initial public offering in 2027.\n\nThe shortfall against OpenAI's internal fourth-quarter revenue targets was reported in early December and suppliers' shares fell then; the new report adds the cash burn figure, the slowdown in growth since the summer and the doubts over the listing.\n\nOpenAI's computing suppliers fell in premarket trading in response: Oracle 3.6%, CoreWeave 5.6% and Nebius 5.1%, with CoreWeave and Nebius trading about 4% lower later in the morning. Oracle has a multiyear contract with OpenAI worth about $300 billion and is expanding its data-centre infrastructure quickly to meet it.",
+  "קישור": "https://www.investing.com/news/stock-market-news/openai-revenue-growth-slows-as-q4-results-miss-targets-ft-reports-5104252",
+  "מקורות": [
+   {
+    "url": "https://www.investing.com/news/stock-market-news/openai-revenue-growth-slows-as-q4-results-miss-targets-ft-reports-5104252",
+    "label": "Investing.com לפי FT, 28 בדצמבר",
+    "label_en": "Investing.com citing the FT, December 28"
+   },
+   {
+    "url": "https://seekingalpha.com/news/4686772-openai-misses-internal-q4-revenue-targets-as-growth-slows-ahead-of-ipo---report",
+    "label": "Seeking Alpha לפי FT, 28 בדצמבר",
+    "label_en": "Seeking Alpha citing the FT, December 28"
+   },
+   {
+    "url": "https://stocktwits.com/news-articles/markets/equity/crwv-nbis-orcl-open-ai-suppliers-plunge-premarket-as-ai-lab-reportedly-misses-internal-q4-target/cNdMinYRa91",
+    "label": "Stocktwits, 28 בדצמבר",
+    "label_en": "Stocktwits, December 28"
+   },
+   {
+    "url": "https://247wallst.com/investing/2026/12/28/nebius-and-coreweave-fall-4-as-openai-reportedly-misses-its-internal-fourth-quarter-target-and-burns-billions-in-cash/",
+    "label": "24/7 Wall St., 28 בדצמבר",
+    "label_en": "24/7 Wall St., December 28"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "Financial Times report published Dec 28, 2026, read through Investing.com, Seeking Alpha, Stocktwits and 24/7 Wall St. because the FT original is paywalled, so the marker line is in both bodies. The earlier miss against internal Q4 targets was reported in early December; this card carries the new cash-burn figure, the growth slowdown and the IPO doubts. Fresh item: publish time, push on.",
+  "תאריך": "2026-12-28 22:30",
+  "הועלה": "2026-12-28 22:30",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "a7f975728e5c4ec6d99deaead5c9c3631a7e3e9431d2a4b34fe8227cfccf7d21"
+   }
+  }
  }
 ]
