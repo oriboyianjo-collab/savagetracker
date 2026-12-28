@@ -75443,5 +75443,45 @@
     "source_hash": "2937b721d7a8131351ded4cfcc17b1b493c5beba9f4c08d71834d1c6e75f48be"
    }
   }
+ },
+ {
+  "מזהה": "n-16602",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Target ‏(TGT): דירוג המודל של וול סטריט זן חזר ל-Strong Buy מ-Buy",
+  "כותרת_en": "Target (TGT): Wall Street Zen model grade moves back to Strong Buy from Buy",
+  "summary": "Target ‏(TGT): דירוג המודל של וול סטריט זן חזר ל-Strong Buy מ-Buy",
+  "summary_en": "Target (TGT): Wall Street Zen model grade moves back to Strong Buy from Buy",
+  "טקסט": "**Not verified against a primary source**\n\nוול סטריט זן העלתה ב-28 בדצמבר את דירוג המודל שלה למניית Target ל-Strong Buy מ-Buy. זהו דירוג המודל של הספק, ולא שינוי בקונסנזוס האנליסטים או במחיר יעד.\n\nב-20 בדצמבר אותו דירוג מודל ירד מ-Strong Buy ל-Buy. לפי MarketBeat, הקונסנזוס למניה הוא Hold ומחיר היעד הממוצע 166.59 דולר.",
+  "טקסט_en": "**Not verified against a primary source**\n\nWall Street Zen moved its model grade on Target to Strong Buy from Buy on December 28. This is the vendor's model grade, not a change to analyst consensus or to a price target.\n\nOn December 20 the same model grade moved from Strong Buy to Buy. Per MarketBeat, the consensus on the stock is Hold with an average price target of $166.59.",
+  "קישור": "https://www.marketbeat.com/instant-alerts/price-target-nyse-tgt-shares-up-32-on-analyst-upgrade-2026-12-28/",
+  "מקורות": [
+   {
+    "url": "https://www.marketbeat.com/instant-alerts/price-target-nyse-tgt-shares-up-32-on-analyst-upgrade-2026-12-28/",
+    "label": "MarketBeat, 28 בדצמבר",
+    "label_en": "MarketBeat, December 28"
+   },
+   {
+    "url": "https://www.americanbankingnews.com/2026/12/20/target-nysetgt-stock-rating-cut-to-buy-at-wall-street-zen.html",
+    "label": "American Banking News, 20 בדצמבר",
+    "label_en": "American Banking News, December 20"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "Wall Street Zen model grade change reported by MarketBeat on Dec 28, 2026; the Dec 20 move in the opposite direction is from the American Banking News report of the same model grade. Carrier relay of a vendor model grade, marker included. Fresh item: publish time, push on.",
+  "תאריך": "2026-12-28 18:14",
+  "הועלה": "2026-12-28 18:14",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "TGT"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "93fa89e5c155b5929f384872f4bad19d48686eaecf436ea49263ba8ffb06358e"
+   }
+  }
  }
 ]
