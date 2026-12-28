@@ -85310,5 +85310,45 @@
     "source_hash": "ddc2994531f39b3c0d56935bf69392d6e31c1409d7ef820c0ad7f58291619077"
    }
   }
+ },
+ {
+  "מזהה": "n-16526",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "NVIDIA ‏(NVDA): הואנג אמר שהחברה תשמור על הבעלות על שבבי AI ותשכיר אותם ללקוחות שאינם שותפים מהימנים",
+  "כותרת_en": "NVIDIA (NVDA): Huang says the company will keep ownership of its AI chips and rent them to customers that are not trusted partners",
+  "summary": "NVIDIA ‏(NVDA): הואנג אמר שהחברה תשמור על הבעלות על שבבי AI ותשכיר אותם ללקוחות שאינם שותפים מהימנים",
+  "summary_en": "NVIDIA (NVDA): Huang says the company will keep ownership of its AI chips and rent them to customers that are not trusted partners",
+  "טקסט": "**Not verified against a primary source**\n\nבפרק של הפודקאסט No Priors שפורסם ב-22 בדצמבר 2026, אמר מנכ״ל NVIDIA ג׳נסן הואנג שהחברה תמכור שבבים ל\"שותפים מהימנים מאוד\" בארה״ב ומחוצה לה, אך \"בכל מקום שיש שאלות, נשמור על הבעלות על הטכנולוגיה שלנו לאורך כל שרשרת האספקה\". לדבריו, אם החברה לא מעבירה את הבעלות, היא תוכל \"לנטר אותו לאורך כל חייו\" של המוצר. לפי AP, עבור לקוחות שאינם שותפים מהימנים פירוש הדבר שהחברה תשכיר להם את המוצרים ולא תמכור אותם. הואנג אמר שהחברה תשמש דוגמה ותדחוף את כל תעשיית השבבים לתמוך במהלך. הדברים נאמרו בהמשך לרפורמות שהחברה הציגה קודם לכן להתמודדות עם הברחות והסטה של שבבים, ובהן הרחבת תוכניות הביטחון הלאומי ובקרת היצוא וחיוב חלק ממרכזי הנתונים מחוץ לארה״ב בכלי מעקב לאימות המיקום והזהות של השבבים. קודם לכן, בהצהרה בכתב לקונגרס ב-10 בדצמבר ובדברים שהוכנו מראש לדיון באותו יום, תיארה Nvidia שמירה על הבעלות במערכות המסופקות לספקיות ענן אזוריות.",
+  "טקסט_en": "**Not verified against a primary source**\n\nOn the No Priors podcast released December 22, 2026, Nvidia chief executive Jensen Huang said the company will sell chips to \"very trusted\" partners in the United States and abroad, but that \"wherever there are questions, we will retain ownership of our technology through the entire supply chain.\" He said that if the company never passes on ownership, it will be able to \"monitor it for its entire life.\" Per AP, for customers that are not trusted partners this means the company will essentially rent its products rather than sell them. Huang said Nvidia will be the exemplar and will drive the rest of the chip industry to support the approach. The remarks build on reforms the company announced earlier to address chip smuggling and diversion, including expanded national security and export control programmes and a requirement that some data centres outside the United States use a tracking tool to verify the location and identity of their chips. Earlier, in a written statement to Congress on December 10 and in prepared remarks for that day's hearing, Nvidia had described retaining ownership of systems supplied to regional cloud providers.",
+  "קישור": "https://www.theglobeandmail.com/business/article-jensen-huang-interview-nvidia-reforms-to-keep-better-track-of-chips/",
+  "מקורות": [
+   {
+    "url": "https://www.theglobeandmail.com/business/article-jensen-huang-interview-nvidia-reforms-to-keep-better-track-of-chips/",
+    "label": "AP דרך The Globe and Mail, 22 בדצמבר",
+    "label_en": "AP via The Globe and Mail, December 22"
+   },
+   {
+    "url": "https://qz.com/jensen-huang-nvidia-rent-ai-chips-trust-122226",
+    "label": "Quartz, 22 בדצמבר",
+    "label_en": "Quartz, December 22"
+   }
+  ],
+  "source_published_date": "2026-12-22",
+  "source_date_basis": "No Priors episode released Dec 22, 2026 at 11:00 UTC; AP report published Dec 22 and carried by The Globe and Mail the same day, with Quartz also Dec 22. The remarks are quoted from the episode by AP; the audio was not read, so carrier marker. Backfill: the archive carded this episode on Dec 22 for the succession remarks only (n-15890), and nothing covers the ownership and renting statement.",
+  "תאריך": "2026-12-22 13:05",
+  "הועלה": "2026-12-22 13:05",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "NVDA"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "fab523b9551b577d5c834b954ccd737ceb3d8c4dec747538e4aac94887d465f0"
+   }
+  }
  }
 ]
