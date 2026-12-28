@@ -2763,7 +2763,17 @@
       "summary": "Moonshot AI has opened Kimi K3.2 Flash beyond its own apps, and the small model edges its bigger sibling on one independent index at 43.7 while costing far less per task. Developers pay by the token, but the model writes so much at its top setting that the saving shrinks, and hard coding and expert knowledge still belong to larger rivals. The routing of its coding plan to Flash on 12 January 2027, and the promised open weights after that, decide whether cheap becomes the default.",
       "ticker": "Private",
       "time": "01:30",
-      "title": "Moonshot AI (Private) opens Kimi K3.2 Flash to everyone, matching its big model on one index at a third of the task cost"
+      "title": "Moonshot AI (Private) opens Kimi K3.2 Flash to everyone, matching its big model on one index at a third of the task cost",
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio/moonshot-kimi-k32-flash-2026-12-29-en-79b482b5ccc8a771b920215768f11d9b5bf8b19e70db80cada2524184434b1e3-summary.mp3",
+          "durationSeconds": 32.733
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio/moonshot-kimi-k32-flash-2026-12-29-en-79b482b5ccc8a771b920215768f11d9b5bf8b19e70db80cada2524184434b1e3-full.mp3",
+          "durationSeconds": 290.163
+        }
+      }
     }
   ]
 }
