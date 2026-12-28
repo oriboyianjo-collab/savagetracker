@@ -2231,7 +2231,17 @@
       "summary": "xAI, SpaceX's artificial intelligence subsidiary, has replaced the planned Grok 4.8 with a looped model that reruns shared layers instead of storing more of them, charted sixth among frontier models internally. The jump from Grok 4.7 at 34.4 to 56.8 rests on an unfinished internal run, while SpaceX shareholders carry the processor bill and no price shows what the extra passes cost per answer. A public beta, a published price or an independent Artificial Analysis listing by 3 January 2027 would make the claim testable.",
       "ticker": "SPCX",
       "time": "18:30",
-      "title": "xAI (SPCX) swaps Grok 4.8 for a looped 1.8-trillion model scoring 56.8 internally, with no beta, price or independent test yet"
+      "title": "xAI (SPCX) swaps Grok 4.8 for a looped 1.8-trillion model scoring 56.8 internally, with no beta, price or independent test yet",
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio/xai-grok-48-looped-2026-12-28-en-7bc194c2c73e3c55fc4947932503c13b80200c730ded777e912a6f84400a9af9-summary.mp3",
+          "durationSeconds": 38.205
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio/xai-grok-48-looped-2026-12-28-en-7bc194c2c73e3c55fc4947932503c13b80200c730ded777e912a6f84400a9af9-full.mp3",
+          "durationSeconds": 276.329
+        }
+      }
     }
   ]
 }
