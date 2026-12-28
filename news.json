@@ -75569,5 +75569,50 @@
     "source_hash": "0d67c19c7bfa28ebf7d61455da1fd5949c4b40a46b7d5eb7ed396e5558673474"
    }
   }
+ },
+ {
+  "מזהה": "n-16605",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Tesla ‏(TSLA): רשות התחבורה השוודית קיבלה את האישור ההולנדי, וטסלה החלה בהפצת מערכת הסיוע בנהיגה בשוודיה",
+  "כותרת_en": "Tesla (TSLA): Sweden's transport agency accepts the Dutch approval and Tesla begins rolling out its driver-assistance system",
+  "summary": "Tesla ‏(TSLA): רשות התחבורה השוודית קיבלה את האישור ההולנדי, וטסלה החלה בהפצת מערכת הסיוע בנהיגה בשוודיה",
+  "summary_en": "Tesla (TSLA): Sweden's transport agency accepts the Dutch approval and Tesla begins rolling out its driver-assistance system",
+  "טקסט": "**Not verified against a primary source**\n\nרשות התחבורה של שוודיה (Transportstyrelsen) הודיעה ב-28 בדצמבר שקיבלה את האישור הזמני שהנפיקה הולנד למערכת הסיוע בנהיגה של טסלה, הנמכרת באירופה כ-Tesla Assisted Driving ובארה\"ב כ-Full Self-Driving (Supervised). לפי הרשות, מפני שהמערכת אושרה ברמת האיחוד האירופי לאחר מספר שינויים, \"אין סיבה להמתין\" להשלמת הליך אישור הדגם האירופי.\n\nבמקביל פתחה הרשות מסלול לרכבים שכבר נוסעים בכבישים: יצרנים יכולים לבקש פטור מחובת בדיקת הרישום לקבוצה מוגבלת של כלי רכב שמוסיפים להן פונקציית תוכנה חדשה שאושרה. הפטור אינו אוטומטי, והרשות לא מסרה אם טסלה הגישה בקשה כזו.\n\nחשבון טסלה לאירופה, המזרח התיכון ואפריקה כתב ב-X באותו יום \"ההפצה מתחילה כעת\" עם דגל שוודיה. החברה לא מסרה אילו רכבים יקבלו את המערכת ראשונים או כמה זמן תימשך ההפצה, ובאתר השוודי שלה נכתב בסמוך להודעה שהמנוי \"בקרוב\".\n\nמדינות האיחוד הצביעו ב-15 בדצמבר בעד אישור המערכת בכלל הגוש, והנציבות האירופית צפויה לאמץ את ההחלטה הפורמלית בינואר. לפי ספירת האתר EV, שוודיה היא המדינה ה-14 באיחוד שמאשרת את המערכת; גרמניה עשתה זאת ב-22 בדצמבר וטסלה החלה בהפצה שם באותו יום.",
+  "טקסט_en": "**Not verified against a primary source**\n\nSweden's transport agency, Transportstyrelsen, said on December 28 that it had accepted the provisional approval the Netherlands issued for Tesla's driver-assistance system, sold in Europe as Tesla Assisted Driving and in the US as Full Self-Driving (Supervised). The agency said that because the EU has accepted the function after a number of changes, there is \"no reason to wait\" for the European type-approval process to finish.\n\nThe agency also opened a route for cars already on the road: manufacturers can apply for an exemption from the registration inspection for a limited group of vehicles when they add a newly type-approved software function. The exemption is not automatic, and the agency did not say whether Tesla had applied for one.\n\nTesla's Europe, Middle East and Africa account wrote on X the same day that \"rollout starts now\", with a Swedish flag. The company did not say which cars would get the system first or how long the rollout would take, and its Swedish website still said the subscription was \"coming soon\" shortly after the announcement.\n\nEU member states voted on December 15 to back the system across the bloc, and the European Commission has said it will adopt the formal decision in January. By the count of the site EV, Sweden is the 14th EU country to allow it; Germany did so on December 22 and Tesla began its rollout there the same day.",
+  "קישור": "https://alltomelbil.se/klart-sverige-godkanner-teslas-avancerade-forarassistanssystem-tad/",
+  "מקורות": [
+   {
+    "url": "https://alltomelbil.se/klart-sverige-godkanner-teslas-avancerade-forarassistanssystem-tad/",
+    "label": "Allt om Elbil, 28 בדצמבר",
+    "label_en": "Allt om Elbil, December 28"
+   },
+   {
+    "url": "https://teknikveckan.se/sverige-vantar-inte-pa-eu-och-ger-klartecken-for-tad",
+    "label": "Teknikveckan, 28 בדצמבר",
+    "label_en": "Teknikveckan, December 28"
+   },
+   {
+    "url": "https://eletric-vehicles.com/tesla/tesla-fsd-cleared-in-sweden-ahead-of-eu-with-path-for-existing-cars/",
+    "label": "EV, 28 בדצמבר",
+    "label_en": "EV, December 28"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "Transportstyrelsen decision on Dec 28, 2026, reported with the agency statement quoted by Allt om Elbil and Teknikveckan, plus Tesla post on X; agency page not read directly, marker included. Fresh item: publish time, push on.",
+  "תאריך": "2026-12-28 18:35",
+  "הועלה": "2026-12-28 18:35",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "TSLA"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "38ba46e0a571d3f8d3e943fad819fc6cba0fcdd6a362ff0f43ddc4e31d2ec90c"
+   }
+  }
  }
 ]
