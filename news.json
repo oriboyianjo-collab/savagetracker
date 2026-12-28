@@ -85393,5 +85393,40 @@
     "source_hash": "d668d4bea2d39a6820a4cf88b75adf30ac9fae262e774f33d06058ae58a68818"
    }
   }
+ },
+ {
+  "מזהה": "n-16528",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "AutoZone ‏(AZO): חתמה על הסכם אשראי מתחדש של 2.75 מיליארד דולר, לעומת 2.25 מיליארד, עד דצמבר 2031",
+  "כותרת_en": "AutoZone (AZO) signs $2.75 billion revolving credit agreement, up from $2.25 billion, through December 2031",
+  "summary": "AutoZone ‏(AZO): חתמה על הסכם אשראי מתחדש של 2.75 מיליארד דולר, לעומת 2.25 מיליארד, עד דצמבר 2031",
+  "summary_en": "AutoZone (AZO) signs $2.75 billion revolving credit agreement, up from $2.25 billion, through December 2031",
+  "טקסט": "ב-21 בדצמבר 2026 חתמה AutoZone על הסכם אשראי מתוקן ומחודש חמישי עם קבוצת מלווים ובנק אוף אמריקה כסוכן מנהל, במקום ההסכם מ-15 בנובמבר 2021. לפי דוח 8-K שהגישה החברה, המסגרת המחויבת עלתה מ-2.25 מיליארד דולר ל-2.75 מיליארד דולר, עמלות המסגרת והמרווחים שונו, ומועד סיום ההסכם נקבע ל-21 בדצמבר 2031, עם אפשרות לשתי בקשות הארכה של שנה כל אחת. במסגרת יש תת-מסגרת של 75 מיליון דולר להלוואות גישור קצרות, תת-מסגרת למנפיק בודד של כ-35.7 מיליון דולר למכתבי אשראי ותקרה כוללת של 250 מיליון דולר למכתבי אשראי. החברה רשאית לבקש הגדלה של עד מיליארד דולר נוספים, ובלבד שהמסגרת לא תעלה על 3.75 מיליארד דולר. הריבית על הלוואות בסיס תהיה הריבית הבסיסית בתוספת מרווח של 0 עד 10 נקודות בסיס, ועל הלוואות מבוססות Term SOFR – ‏Term SOFR בתוספת מרווח של 69 עד 110 נקודות בסיס.",
+  "טקסט_en": "On December 21, 2026, AutoZone entered a fifth amended and restated credit agreement with a group of lenders and Bank of America as administrative agent, replacing the agreement dated November 15, 2021. According to the Form 8-K the company filed, the committed credit amount rose from $2.25 billion to $2.75 billion, facility fees and applicable margins were modified, and the termination date was set at December 21, 2031, with up to two one-year extension requests. The facility includes a $75 million sublimit for swingline loans, an individual issuer sublimit of about $35.7 million for letters of credit and an aggregate letter-of-credit sublimit of $250 million. AutoZone may request increases of up to $1 billion in total, provided the committed amount does not exceed $3.75 billion. Base rate loans bear the base rate plus a margin of zero to 10 basis points, and Term SOFR loans bear Term SOFR plus a margin of 69 to 110 basis points.",
+  "קישור": "https://www.sec.gov/Archives/edgar/data/866787/000117184326008203/f8k_122126.htm",
+  "מקורות": [
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/866787/000117184326008203/f8k_122126.htm",
+    "label": "דוח 8-K של AutoZone, 21 בדצמבר",
+    "label_en": "AutoZone Form 8-K, December 21"
+   }
+  ],
+  "source_published_date": "2026-12-21",
+  "source_date_basis": "Form 8-K filed Dec 21, 2026, Items 1.01 and 2.03, read directly from EDGAR (accession 0001171843-26-008203); date of earliest event reported is Dec 21, 2026. Backfill of a filing the archive did not cover.",
+  "תאריך": "2026-12-21",
+  "הועלה": "2026-12-21",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "AZO"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "2b95e352d606b90548c3ba294c3090bcb018b571c3a503fb687235a04190bb4f"
+   }
+  }
  }
 ]
