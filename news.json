@@ -72856,5 +72856,43 @@
     "source_hash": "eccc9d868110f795ed31d984d0236251691944c1a732748de3f0b4d26cce6560"
    }
   }
+ },
+ {
+  "מזהה": "n-16536",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "מכלית נפגעה מפריט לא מזוהה כ-18 מייל ימי מצפון-מזרח לחסב; הצוות בשלום",
+  "כותרת_en": "Tanker struck by an unknown projectile 18 nautical miles northeast of Khasab; crew safe",
+  "summary": "מכלית נפגעה מפריט לא מזוהה כ-18 מייל ימי מצפון-מזרח לחסב; הצוות בשלום",
+  "summary_en": "Tanker struck by an unknown projectile 18 nautical miles northeast of Khasab; crew safe",
+  "טקסט": "מכלית שהייתה בדרכה פנימה במצר הורמוז נפגעה ביום ראשון מפריט לא מזוהה כ-18 מייל ימי מצפון-מזרח לחסב שבצפון עומאן, כך מסר ארגון המסחר הימי הבריטי UKMTO, כפי שדווח ב-Reuters. כל אנשי הצוות דווחו בשלום, ולא דווח על נזק סביבתי. שם האונייה וזהות הגורם ששיגר את הפריט לא נמסרו.\n\nמוקדם יותר ביום ראשון מסר המרכז למידע ימי משותף (JMIC) כי 16 אוניות נפגעו במצר הורמוז מאז 1 בדצמבר, וכי רמת האיום במצר נותרה ״חמורה״.",
+  "טקסט_en": "A tanker on an inbound passage through the Strait of Hormuz was struck by an unknown projectile on Sunday about 18 nautical miles northeast of Khasab in northern Oman, the United Kingdom Maritime Trade Operations (UKMTO) said, as reported by Reuters. All crew were reported safe and no environmental impact was reported. The vessel's name and who fired the projectile were not disclosed.\n\nEarlier on Sunday, the Joint Maritime Information Center (JMIC) said 16 vessels had been struck in the Strait of Hormuz since December 1 and kept its threat level for the waterway at \"severe\".",
+  "קישור": "https://www.arabnews.com/middle-east/tanker-struck-unknown-projectile-off-omans-khasab-ukmto-says-3017985",
+  "מקורות": [
+   {
+    "url": "https://www.arabnews.com/middle-east/tanker-struck-unknown-projectile-off-omans-khasab-ukmto-says-3017985",
+    "label": "רויטרס דרך Arab News, 28 בדצמבר",
+    "label_en": "Reuters via Arab News, December 28"
+   },
+   {
+    "url": "https://www.iranintl.com/en/202612277424",
+    "label": "Iran International, 27 בדצמבר",
+    "label_en": "Iran International, December 27"
+   }
+  ],
+  "source_published_date": "2026-12-27",
+  "source_date_basis": "UKMTO advisory posted on Sunday Dec 27 at about 19:02 GMT (21:02 Israel); Iran International carried it at 21:37 GMT and Reuters filed at 00:56 GMT on Dec 28. A separate event from Iran's army claim about two tankers hitting mines east of Hormuz the same morning (n-16454): different vessels, different mechanism, different location. Not carded before. Backfill: history_insert true, suppress_push true, no push.",
+  "תאריך": "2026-12-27 21:02",
+  "הועלה": "2026-12-27 21:02",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "37e0e898a59d2cc29f2d8fd619af403e6177fd95c69899114b5ba7af3c76041f"
+   }
+  }
  }
 ]
