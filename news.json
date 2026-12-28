@@ -74362,5 +74362,45 @@
     "source_hash": "cb049edf468a1a592bfd1c865f2e91e796aca42f13db81f7e3e6a015495cc89a"
    }
   }
+ },
+ {
+  "מזהה": "n-16575",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Wabtec ‏(WAB): Weiss העלתה את הדירוג ל-Buy (B+) מ-Buy (B)",
+  "כותרת_en": "Wabtec (WAB): Weiss raises the rating to Buy (B+) from Buy (B)",
+  "summary": "Wabtec ‏(WAB): Weiss העלתה את הדירוג ל-Buy (B+) מ-Buy (B)",
+  "summary_en": "Wabtec (WAB): Weiss raises the rating to Buy (B+) from Buy (B)",
+  "טקסט": "**Not verified against a primary source**\n\nWeiss Ratings העלתה את הדירוג של Wabtec ל-Buy (B+) מ-Buy (B), חזרה לרמה שהייתה לדירוג לפני ההורדה ב-27 בנובמבר.\n\nההמלצה הממוצעת של האנליסטים למניה היא Moderate Buy, עם מחיר יעד ממוצע של 325.90 דולר.",
+  "טקסט_en": "**Not verified against a primary source**\n\nWeiss Ratings raised its rating on Wabtec to Buy (B+) from Buy (B), back to the level it held before the cut on November 27.\n\nThe analyst consensus on the stock is Moderate Buy, with an average price target of $325.90.",
+  "קישור": "https://www.marketbeat.com/instant-alerts/analyst-weiss-ratings-upgrades-wabtec-nyse-wab-to-buy-b-2026-12-15/",
+  "מקורות": [
+   {
+    "url": "https://www.marketbeat.com/instant-alerts/analyst-weiss-ratings-upgrades-wabtec-nyse-wab-to-buy-b-2026-12-15/",
+    "label": "MarketBeat, 2026-12-15",
+    "label_en": "MarketBeat, 2026-12-15"
+   },
+   {
+    "url": "https://www.thestockobserver.com/2026/12/15/wabtec-nysewab-upgraded-to-buy-b-at-weiss-ratings.html",
+    "label": "The Stock Observer, 2026-12-15",
+    "label_en": "The Stock Observer, 2026-12-15"
+   }
+  ],
+  "source_published_date": "2026-12-12",
+  "source_date_basis": "Rating action dated Dec 12, 2026 in the broker tables, reported Dec 15; relayed by MarketBeat, so both bodies carry the marker. Late item: source time, no push.",
+  "תאריך": "2026-12-12",
+  "הועלה": "2026-12-12",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "WAB"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "8ae8e522aa6072b496cd2a6e4ea872a4f0e551ef33592e47ca2d67bc6fa5d990"
+   }
+  }
  }
 ]
