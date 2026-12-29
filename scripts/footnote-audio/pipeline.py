@@ -40,13 +40,24 @@ MAX_TRACK_BYTES = 15_000_000
 MAX_RELEASE_BYTES = 2_000_000_000
 MAX_ASSETS = 1000
 MAX_FEED_BYTES = 5_000_000
-# Audio storage buckets (Ori, 2026-12-29): no overall retention cap and no
-# retention deletion. New/regenerated audio lands in a half-week (84-hour)
-# GitHub Release bucket chosen by the article's Israel date/time, per section.
-# Existing audio keeps its legacy '<namespace>-audio' release URL untouched.
-# At three Frontier articles/hour a bucket holds at most 252 articles
-# (504 files, roughly 0.73 GB), under the 1000-file / 2 GB release limits.
+# Audio storage buckets + 30-day retention (Ori, 2026-12-29, replacing
+# audio-for-everything-forever; paid storage declined). New/regenerated audio
+# lands in a half-week (84-hour) GitHub Release bucket chosen by the
+# article's Israel date/time, per section. Existing audio keeps its legacy
+# '<namespace>-audio' release URL until it expires. Articles stay forever;
+# audio older than 30 days is auto-deleted and its metadata/player removed
+# cleanly. Estimated steady state at three Frontier articles/hour plus
+# Footnote: roughly 6-9 GB total on GitHub.
+# Correction recorded 2026-12-29: GitHub's 2 GB limit is per file, with no
+# total release-volume limit. Buckets exist for file-count limits (1000
+# assets per release; a bucket holds at most 252 articles / 504 files at
+# three per hour) and for clean 30-day retention deletion, not for a 2 GB
+# release cap. The residual risk is GitHub acceptable-use / Actions
+# unrelated-use policy, which grows with volume in the app's own repo;
+# the 30-day cap bounds that volume.
 BUCKET_SECONDS = 84 * 3600
+RETENTION_DAYS = 30
+DELETE_GRACE_HOURS = 24
 
 
 def set_namespace(namespace):
@@ -66,9 +77,7 @@ def media_for(tag):
 
 def bucket_tag(row):
     """Half-week bucket tag for an article, from its Israel date/time."""
-    moment = datetime.fromisoformat(f"{row['date']}T{row.get('time') or '00:00'}")
-    moment = moment.replace(tzinfo=ZoneInfo('Asia/Jerusalem'))
-    start = int(moment.timestamp()) // BUCKET_SECONDS * BUCKET_SECONDS
+    start = int(article_moment(row).timestamp()) // BUCKET_SECONDS * BUCKET_SECONDS
     stamp = datetime.fromtimestamp(start, timezone.utc).strftime('%Y%m%d%H')
     return f'{NAMESPACE}-audio-{stamp}'
 
@@ -115,9 +124,18 @@ def read_feed(raw):
     return feed
 
 
-def english_rows(feed):
-    """Every English article is an audio target; there is no retention cap."""
-    return sorted((row for row in feed['items'] if row.get('lang') == 'en'),
+def article_moment(row):
+    moment = datetime.fromisoformat(f"{row['date']}T{row.get('time') or '00:00'}")
+    return moment.replace(tzinfo=ZoneInfo('Asia/Jerusalem'))
+
+
+def english_rows(feed, now=None):
+    """English articles inside the 30-day audio retention window."""
+    from datetime import timedelta
+    now = now or datetime.now(timezone.utc)
+    cutoff = now - timedelta(days=RETENTION_DAYS)
+    return sorted((row for row in feed['items']
+                   if row.get('lang') == 'en' and article_moment(row) >= cutoff),
                   key=lambda r: (r['date'], r.get('time') or '', r['id']), reverse=True)
 
 
@@ -152,13 +170,18 @@ def apply_audio(feed, resolve):
     for row in result['items']:
         if row.get('lang') != 'en':
             continue
+        if row['id'] not in targets:
+            # Older than 30 days: remove managed metadata so the player
+            # disappears cleanly; the article itself stays.
+            if list(managed(row.get('audio'))):
+                del row['audio']
+            continue
         pair = updates.get(row['id'])
         if pair:
             row['audio'] = pair
         elif list(managed(row.get('audio'))):
             # Batch limit reached before regeneration: keep current-recipe
-            # metadata, drop only stale managed metadata. Never delete audio
-            # for age; there is no retention window.
+            # metadata, drop only stale managed metadata.
             current = {key for key, _ in recipes[row['id']].values()}
             if set(managed(row.get('audio'))) != current:
                 del row['audio']
@@ -479,6 +502,26 @@ class GitHubReleases:
         release['assets'][key] = updated
 
 
+    def list_release_tags(self):
+        tags = []
+        for page in range(1, 20):
+            rows = self.request('GET', f'{API}/releases?per_page=100&page={page}')
+            tags.extend(row['tag_name'] for row in rows)
+            if len(rows) < 100:
+                break
+        return tags
+
+    def delete_release(self, tag):
+        release = self._release(tag)
+        self.request('DELETE', f"{API}/releases/{release['id']}")
+        try:
+            self.request('DELETE', f'{API}/git/refs/tags/{tag}')
+        except RuntimeError as error:
+            if 'HTTP 404' not in str(error) and 'HTTP 422' not in str(error):
+                raise
+        self.releases.pop(tag, None)
+
+
 def _valid_pair(row, pair):
     audio = row.get('audio')
     if not isinstance(audio, dict) or set(audio) != set(TRACKS):
@@ -545,6 +588,39 @@ def prepare(feed, store, render, max_articles, verify=verify_range, skip=0):
         return result
 
     return apply_audio(feed, resolve)
+
+
+
+
+def prune_expired(live_feed, store, now=None):
+    """Delete bucket releases whose newest possible article is past the
+    30-day retention plus a 24-hour grace, and the legacy release once no
+    live article references it. A bucket still referenced by the live feed
+    is never deleted, so no player can break. Returns deleted tags."""
+    from datetime import timedelta
+    now = now or datetime.now(timezone.utc)
+    referenced = set()
+    pattern = re.compile(r'/releases/download/(' + re.escape(NAMESPACE) + r'-audio(?:-\d{10})?)/')
+    for row in live_feed['items']:
+        audio = row.get('audio') or {}
+        for track in TRACKS:
+            src = (audio.get(track) or {}).get('src') or ''
+            match = pattern.search(src)
+            if match:
+                referenced.add(match[1])
+    deleted = []
+    for tag in store.list_release_tags():
+        match = re.fullmatch(re.escape(NAMESPACE) + r'-audio-(\d{10})', tag)
+        if match:
+            start = datetime.strptime(match[1], '%Y%m%d%H').replace(tzinfo=timezone.utc)
+            bucket_end = start + timedelta(seconds=BUCKET_SECONDS)
+            if bucket_end <= now - timedelta(days=RETENTION_DAYS, hours=DELETE_GRACE_HOURS) and tag not in referenced:
+                store.delete_release(tag)
+                deleted.append(tag)
+        elif tag == TAG and tag not in referenced:
+            store.delete_release(tag)
+            deleted.append(tag)
+    return deleted
 
 
 def live_bytes():
