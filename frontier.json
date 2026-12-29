@@ -3751,7 +3751,17 @@
       "summary": "Ojanvu Quantum Labs launched Planck 2, a light-based quantum computer that runs at room temperature in a standard data-centre rack instead of inside a deep-cooling plant. Cloud users and pilot partners would pay for access, yet the wide register handles only a bounded set of the hardest operations and no paying customer or price is public. Planck 3, targeted for the fourth quarter of 2027, is the dated test of whether physical entanglement catches up with the width.",
       "ticker": "Private",
       "time": "14:30",
-      "title": "Ojanvu Quantum Labs (Private) puts a 336-qubit quantum computer in a normal rack, but the hardest circuits stay small"
+      "title": "Ojanvu Quantum Labs (Private) puts a 336-qubit quantum computer in a normal rack, but the hardest circuits stay small",
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio/ojanvu-planck2-room-temperature-quantum-2026-12-29-en-f806747ab9da63900a2ecfd6a4a814cb03ed403d31ab400728c548b7429e21fe-summary.mp3",
+          "durationSeconds": 30.269
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio/ojanvu-planck2-room-temperature-quantum-2026-12-29-en-f806747ab9da63900a2ecfd6a4a814cb03ed403d31ab400728c548b7429e21fe-full.mp3",
+          "durationSeconds": 278.567
+        }
+      }
     }
   ]
 }
