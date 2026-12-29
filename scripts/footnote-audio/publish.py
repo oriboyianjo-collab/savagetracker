@@ -28,12 +28,12 @@ def publish_candidate(root, base, raw, candidate):
         raise RuntimeError('candidate changed written journal content')
     if before == after:
         return 'unchanged'
-    target_ids = {row['id'] for row in pipeline.latest(before)}
+    target_ids = {row['id'] for row in pipeline.english_rows(before)}
     for old, new in zip(before['items'], after['items']):
         if new.get('audio') == old.get('audio') or 'audio' not in new:
             continue
         if new['id'] not in target_ids or new.get('lang') != 'en':
-            raise RuntimeError('candidate audio is outside the English retention window')
+            raise RuntimeError('candidate audio is outside the English articles')
         audio = new['audio']
         recipe = pipeline.recipe(new)
         if not isinstance(audio, dict) or set(audio) != set(pipeline.TRACKS):
@@ -41,7 +41,7 @@ def publish_candidate(root, base, raw, candidate):
         for name in pipeline.TRACKS:
             track = audio[name]
             if (not isinstance(track, dict) or set(track) != {'src', 'durationSeconds'} or
-                    track['src'] != pipeline.MEDIA + recipe[name][0] or
+                    track['src'] not in pipeline.expected_srcs(new, recipe[name][0]) or
                     type(track['durationSeconds']) not in (int, float) or
                     not 1 <= track['durationSeconds'] <= pipeline.MAX_DURATION + 1):
                 raise RuntimeError('candidate contains invalid managed audio metadata')
@@ -100,9 +100,8 @@ def run_feed(root, feed_name):
     feed = pipeline.read_feed(raw)
     releases = pipeline.GitHubReleases()
     generate_only = os.environ.get('AUDIO_GENERATE_ONLY') == '1'
-    if not generate_only and pipeline.live_bytes() == raw:
-        deleted, relabeled = pipeline.prune(raw, feed, releases, apply=True, now=datetime.now(timezone.utc))
-        print(f'{FEED} audio retention: {deleted} deleted, {relabeled} labels updated')
+    # No retention cap and no retention deletion (Ori, 2026-12-29): audio
+    # lives in half-week buckets per section; existing URLs never move.
 
     synth = None
 
@@ -115,7 +114,7 @@ def run_feed(root, feed_name):
     max_articles = int(os.environ.get('AUDIO_MAX') or (8 if feed_name == 'frontier.json' else 16))
     candidate = pipeline.prepare(feed, releases, render, max_articles=max_articles,
                                  skip=int(os.environ.get('AUDIO_SKIP') or 0))
-    if not generate_only and any(not row.get('audio') for row in pipeline.latest(candidate)):
+    if not generate_only and any(not row.get('audio') for row in pipeline.english_rows(candidate)):
         PENDING.append(feed_name)
     result = 'generated' if generate_only else publish_candidate(root, base, raw, pipeline.encode_json(candidate))
     print(f'{FEED} audio: {result}')
