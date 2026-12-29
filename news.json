@@ -79528,5 +79528,43 @@
     "source_hash": "c02df6ce4191423132350de573316ec3e082c99c98e90fc54191344d68eda42f"
    }
   }
+ },
+ {
+  "מזהה": "n-16700",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "ברזיל, קנדה ומקסיקו: הצהרה משותפת קוראת לארה\"ב להימנע מפעולה צבאית נוספת בקובה ומציעה לסייע בתיווך",
+  "כותרת_en": "Brazil, Canada and Mexico: joint statement urges the US to avoid further military action in Cuba and offers to help with dialogue",
+  "summary": "ברזיל, קנדה ומקסיקו: הצהרה משותפת קוראת לארה\"ב להימנע מפעולה צבאית נוספת בקובה ומציעה לסייע בתיווך",
+  "summary_en": "Brazil, Canada and Mexico: joint statement urges the US to avoid further military action in Cuba and offers to help with dialogue",
+  "טקסט": "שרי החוץ של ברזיל, קנדה ומקסיקו פרסמו ב-28 בדצמבר הצהרה משותפת ובה אמרו שהם \"מודאגים מאוד\" מהתקיפות הצבאיות של ארה\"ב בקובה באותו יום. הם חזרו והדגישו שכל המדינות חייבות לעמוד בהתחייבויותיהן לפי סעיף 2 של מגילת האו\"ם, ובכלל זה האיסור על איום או שימוש בכוח נגד השלמות הטריטוריאלית של מדינה, והדגישו את החשיבות של כיבוד מלא של ריבונותה של קובה, שלמותה הטריטוריאלית והגדרתה העצמית.\n\nהם קראו לריסון ולהרגעה ולהימנע מכל פעולה צבאית נוספת \"כדי לקדם את הדיפלומטיה ולפנות לה מרחב\", אמרו שההגנה על האוכלוסייה האזרחית ועל התשתיות האזרחיות בקובה היא בעדיפות, וכך גם הגישה לסיוע הומניטרי, וקבעו שעל העם הקובני להיות מסוגל להחליט על עתידו באופן חופשי, בשלום, בלי התערבות חיצונית. הם הביעו סולידריות והתחייבות לספק סיוע הומניטרי דחוף.\n\nבהודעה של משרד החוץ של מקסיקו, שכללה את אותו נוסח, נוסף ששלוש המדינות מוכנות לתמוך בתיווך ולהקל עליו אם יימצא לכך צורך, יחד עם שותפים אזוריים ובינלאומיים ובתמיכת האו\"ם.",
+  "טקסט_en": "The foreign ministers of Brazil, Canada and Mexico issued a joint statement on December 28 saying they are deeply concerned by the US military strikes on Cuba that day. They reaffirmed that all states must uphold their obligations under Article 2 of the UN Charter, including refraining from the threat or use of force against the territorial integrity of any state, and underscored full respect for Cuba's sovereignty, territorial integrity and self-determination.\n\nThey called for restraint and de-escalation and for avoiding any further military action \"to advance and give space to diplomacy\", said the protection of the Cuban civilian population and civilian infrastructure is a priority along with access to humanitarian assistance, and said the Cuban people should be able to decide their own future freely, in peace and free from external interference. They expressed solidarity and a commitment to provide urgent humanitarian assistance.\n\nMexico's foreign ministry release, which carries the same text, adds that the three governments stand ready to support and facilitate dialogue if deemed useful, together with regional and international partners and with the support of the United Nations.",
+  "קישור": "https://www.canada.ca/en/global-affairs/news/2026/12/joint-statement-by-the-foreign-ministers-of-canada-brazil-and-mexico-on-the-situation-in-cuba.html",
+  "מקורות": [
+   {
+    "url": "https://www.canada.ca/en/global-affairs/news/2026/12/joint-statement-by-the-foreign-ministers-of-canada-brazil-and-mexico-on-the-situation-in-cuba.html",
+    "label": "הודעת Global Affairs Canada, 28 בדצמבר 2026",
+    "label_en": "Global Affairs Canada statement, December 28 2026"
+   },
+   {
+    "url": "https://www.gob.mx/sre/prensa/joint-statement-by-mexico-brazil-and-canada-on-the-situation-in-cuba",
+    "label": "משרד החוץ של מקסיקו, 28 בדצמבר 2026",
+    "label_en": "Mexico Ministry of Foreign Affairs, December 28 2026"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "Both government releases are dated December 28, 2026 (Ottawa and Mexico City) and give no publication time, so the header carries the date only. The statement was issued on the day of the strikes and was missed at the time; it goes in at that date with no push. Read directly from the two governments' own releases, so no carrier marker.",
+  "תאריך": "2026-12-28",
+  "הועלה": "2026-12-28",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "c112101ec585262871182b5c2fbec60f8af5b2f75cedd80aca3454d2fd6e72e1"
+   }
+  }
  }
 ]
