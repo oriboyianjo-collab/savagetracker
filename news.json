@@ -74960,18 +74960,23 @@
   "כותרת_en": "Cuba: American Airlines cancels all 24 flights for the day after the airspace closure",
   "summary": "קובה: אמריקן איירליינס ביטלה את כל 24 הטיסות להיום אחרי סגירת המרחב האווירי",
   "summary_en": "Cuba: American Airlines cancels all 24 flights for the day after the airspace closure",
-  "טקסט": "אמריקן איירליינס הודיעה ב-28 בדצמבר שביטלה את כל 24 הטיסות שלה אל קובה וממנה להיום, לאחר שה-FAA עצרה טיסות אמריקאיות במרחב האווירי של קובה עד 14:00 שעון החוף המזרחי.\n\nהחברה מסרה שהיא עוקבת אחר הסגירה, שתבצע התאמות בלוח הטיסות לפי הצורך לאורך היום, ושהיא פועלת להסיט טיסות שהיו באוויר בזמן הסגירה. היא הוציאה התראת נסיעה שמאפשרת לשנות תוכניות בלי דמי שינוי, והמליצה לנוסעים לים הקריבי ולאמריקה הלטינית לבדוק את מצב הטיסה לפני היציאה לשדה.",
-  "טקסט_en": "American Airlines said on December 28 that it cancelled all 24 of its flights to and from Cuba for the day, after the FAA halted US flights in Cuban airspace until 2 p.m. Eastern.\n\nThe airline said it is monitoring the closure and will adjust its schedule through the day, and that it is working to reroute flights that were in the air when the closure began. It issued a travel alert letting travellers change plans without a fee and advised those flying to or from the Caribbean and Latin America to check their flight status before heading to the airport.",
+  "טקסט": "אמריקן איירליינס הודיעה ב-28 בדצמבר שביטלה את כל 24 הטיסות שלה אל קובה וממנה להיום, לאחר שה-FAA עצרה טיסות אמריקאיות במרחב האווירי של קובה עד 14:00 שעון החוף המזרחי.\n\nהחברה מסרה שהיא עוקבת אחר הסגירה, שתבצע התאמות בלוח הטיסות לפי הצורך לאורך היום, ושהיא פועלת להסיט טיסות שהיו באוויר בזמן הסגירה. היא הוציאה התראת נסיעה שמאפשרת לשנות תוכניות בלי דמי שינוי, והמליצה לנוסעים לים הקריבי ולאמריקה הלטינית לבדוק את מצב הטיסה לפני היציאה לשדה.\n\nב-29 בדצמבר מסרה אמריקן איירליינס כי השהייתה את טיסותיה לקובה עד 23:59 שעון החוף המזרחי ב-1 בינואר 2027, וכי בכוונתה לחדש את מלוא הפעילות ב-2 בינואר אם ה-FAA יאשר את פתיחת המרחב האווירי של קובה. החברה מפעילה 22 עד 24 טיסות ביום בין מיאמי לקובה, ומסרה שתמשיך להעריך את התנאים לפעילות באזור ותסטה טיסות מסוימות כדי להימנע ממנו.",
+  "טקסט_en": "American Airlines said on December 28 that it cancelled all 24 of its flights to and from Cuba for the day, after the FAA halted US flights in Cuban airspace until 2 p.m. Eastern.\n\nThe airline said it is monitoring the closure and will adjust its schedule through the day, and that it is working to reroute flights that were in the air when the closure began. It issued a travel alert letting travellers change plans without a fee and advised those flying to or from the Caribbean and Latin America to check their flight status before heading to the airport.\n\nOn December 29 American Airlines said it had suspended its Cuba flights until 11:59 p.m. Eastern on January 1, 2027, and expects to resume full operations on January 2 if the FAA authorises the reopening of Cuban airspace. The airline operates 22 to 24 daily flights between Miami and Cuba and said it will keep assessing conditions for operating in the region and will reroute some flights to avoid it.",
   "קישור": "https://www.nbcnews.com/world/cuba/live-blog/live-updates-us-launches-precision-strike-cuba-trump-rcna616709",
   "מקורות": [
    {
     "url": "https://www.nbcnews.com/world/cuba/live-blog/live-updates-us-launches-precision-strike-cuba-trump-rcna616709",
     "label": "NBC News, 28 בדצמבר",
     "label_en": "NBC News, December 28"
+   },
+   {
+    "url": "https://www.infobae.com/estados-unidos/2026/12/29/american-airlines-suspendio-sus-vuelos-a-cuba-hasta-el-1-de-enero-tras-el-ataque-de-estados-unidos-en-la-habana/",
+    "label": "Infobae, 29 בדצמבר",
+    "label_en": "Infobae, December 29"
    }
   ],
   "source_published_date": "2026-12-28",
-  "source_date_basis": "Airline statement carried in NBC News live coverage on Dec 28, 2026, read directly, so no marker. Filed as a macro aviation item without symbols because American Airlines left the S&P 500 in September 2024 and sits in the S&P MidCap 400, so it is outside the coverage universe as a company card. Fresh item: publish time, push on.",
+  "source_date_basis": "Airline statement carried in NBC News live coverage on Dec 28, 2026, read directly, so no marker. Filed as a macro aviation item without symbols because American Airlines left the S&P 500 in September 2024 and sits in the S&P MidCap 400, so it is outside the coverage universe as a company card. Fresh item: publish time, push on. Enriched in place on Dec 29 with the airline's suspension through January 1. Same ID and time, no push.",
   "תאריך": "2026-12-28 16:27",
   "הועלה": "2026-12-28 16:27",
   "history_insert": false,
@@ -74980,7 +74985,7 @@
   "_translation": {
    "en": {
     "schema_version": 1,
-    "source_hash": "dd188d7e15582004346f56d659ddaa81600b70ce7f29380ed4b3d6f6c4028448"
+    "source_hash": "5097704ae10c63d4d6e3d38d3d4509b6c2158761addb617d8337195c99822c8c"
    }
   }
  },
