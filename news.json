@@ -77657,5 +77657,40 @@
     "source_hash": "33934c92ce4a50dc92b3460091f2ab21ca762c2ed111690989599b338d6bab3d"
    }
   }
+ },
+ {
+  "מזהה": "n-16653",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "טסלה (TSLA): הרגולטור האמריקאי מרחיב את החקירה בידיות הדלתות ל-3.7 מיליון רכבים ומעלה אותה לשלב ניתוח הנדסי",
+  "כותרת_en": "Tesla (TSLA): US regulator expands the door-handle investigation to 3.7 million vehicles and moves it to an engineering analysis",
+  "summary": "טסלה (TSLA): הרגולטור האמריקאי מרחיב את החקירה בידיות הדלתות ל-3.7 מיליון רכבים ומעלה אותה לשלב ניתוח הנדסי",
+  "summary_en": "Tesla (TSLA): US regulator expands the door-handle investigation to 3.7 million vehicles and moves it to an engineering analysis",
+  "טקסט": "רגולטור הבטיחות בדרכים האמריקאי (NHTSA) הרחיב את החקירה בידיות דלתות אלקטרוניות שעלולות להיות פגומות ברכבי טסלה, כך שהחקירה תכסה כעת כ-3.7 מיליון רכבים, לאחר תלונות על נוסעים שנלכדו בתוך הרכב.\n\nהחקירה משתרעת כעת על דגמי Model S, Model X, Model 3, Model Y והסייברטראק, ועשויה להוביל לדרישת ריקול אם הרגולטור ימצא פגם בטיחותי.\n\nהרחבת החקירה משלב הערכה ראשונית לניתוח הנדסי מעבירה אותה לשלב מעמיק יותר, שבו נבחנים היקף הבעיה והשלכותיה הבטיחותיות, והיא מתרחבת לדגמים נוספים של טסלה עם ידיות אלקטרוניות.",
+  "טקסט_en": "The US auto safety regulator, NHTSA, has expanded its investigation into potentially defective electronic door handles in Tesla vehicles to cover an estimated 3.7 million vehicles, following complaints of occupants becoming trapped inside.\n\nThe probe now spans the Model S, Model X, Model 3, Model Y and the Cybertruck, and could lead to a recall request if regulators find a safety defect.\n\nUpgrading the investigation from a preliminary evaluation to an engineering analysis moves it into a deeper phase that assesses the scope and safety consequences of the problem, and widens it to other Tesla models with electronic handles.",
+  "קישור": "https://www.streetinsider.com/Reuters/US+expands+Tesla+door+handle+probe+to+3.7+million+vehicles/27519990.html",
+  "מקורות": [
+   {
+    "url": "https://www.streetinsider.com/Reuters/US+expands+Tesla+door+handle+probe+to+3.7+million+vehicles/27519990.html",
+    "label": "רויטרס, 29 בדצמבר",
+    "label_en": "Reuters, December 29"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "Reuters report read directly, published December 29, 2026 at 04:41 ET. Fresh item: header at publication time in Jerusalem, push on.",
+  "תאריך": "2026-12-29 11:41",
+  "הועלה": "2026-12-29 11:41",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "TSLA"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "d2dedd80f6b96130d7ef334102e44e6dff37debf66642ecb0b4c96dab973619f"
+   }
+  }
  }
 ]
