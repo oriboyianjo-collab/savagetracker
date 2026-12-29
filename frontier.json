@@ -3979,7 +3979,17 @@
       "summary": "PetroChina has started a megawatt-scale demonstration at the Sulige gas field that turns salty, dirty water from gas production into hydrogen without purifying it deeply first, a route its smaller unit ran at 99.99% purity. PetroChina pays for the project and would capture the saving from skipping a purification plant, but the demonstration treats only a sliver of the field's wastewater and publishes no cost per kilogram. Full installation by March 2027 and the long validation run that follows decide whether the membrane and electrolyser survive real produced water at scale.",
       "ticker": "601857.SH",
       "time": "17:30",
-      "title": "PetroChina (601857.SH) makes hydrogen from salty gas-field wastewater at Sulige, skipping deep purification"
+      "title": "PetroChina (601857.SH) makes hydrogen from salty gas-field wastewater at Sulige, skipping deep purification",
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio/petrochina-produced-water-hydrogen-2026-12-29-en-c88f77c85570f806c5fc08b7ba9fd7af68c565cb42e4e84756a1ca39ff9e7e70-summary.mp3",
+          "durationSeconds": 34.384
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio/petrochina-produced-water-hydrogen-2026-12-29-en-c88f77c85570f806c5fc08b7ba9fd7af68c565cb42e4e84756a1ca39ff9e7e70-full.mp3",
+          "durationSeconds": 331.011
+        }
+      }
     }
   ]
 }
