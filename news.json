@@ -79118,5 +79118,50 @@
     "source_hash": "2781f636668864557b7e2f0267f7d61a28395525f388103239d7593f3fb12f69"
    }
   }
+ },
+ {
+  "מזהה": "n-16690",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "אנתרופיק (ANT): מבחן מעקב נסתר ב-Claude Desktop עורר סערה, החברה עצרה אותו ומוחקת את הנתונים",
+  "כותרת_en": "Anthropic (ANT): hidden tracking test in Claude Desktop sparks backlash; company stops it and deletes the data",
+  "summary": "אנתרופיק (ANT): מבחן מעקב נסתר ב-Claude Desktop עורר סערה, החברה עצרה אותו ומוחקת את הנתונים",
+  "summary_en": "Anthropic (ANT): hidden tracking test in Claude Desktop sparks backlash; company stops it and deletes the data",
+  "טקסט": "אנתרופיק הודיעה ב-29 בדצמבר כי עצרה מבחן למניעת הונאות שהפעילה באפליקציית Claude Desktop בין 15 ל-27 בדצמבר, אשר הגיע לפחות מ-10% מחשבונות Free, Pro, Max ו-Ultra. לפי החברה, המבחן לא הופעל בחשבונות Team ו-Enterprise, בחשבונות API או ב-Claude Code במסוף.\n\nלפי פרטי החברה, המידע שנאסף כלל מזהי מכשיר כמו מספרי סידורי חומרה ומפתחות ציבוריים משבב האבטחה במחשב, לאחר גיבוב מקומי; פרטי חומרה כמו מעבד, זיכרון, כרטיס גרפי ודגם דיסק; הגדרות מערכת ואבטחה כמו גרסת מערכת ההפעלה, מצב הצפנת הדיסק ומצב אנטי-וירוס; הגדרות רשת, כולל שימוש ב-VPN או בפרוקסי; אזור, שפה ואזור זמן; והאם המחשב מנוהל על ידי מעסיק או מוסד או שאליו ניגשו מרחוק. החברה מסרה כי המבחן לא קרא צ'אטים, מסמכים או דברים שהמשתמשים הקלידו.\n\nאנתרופיק הודתה כי הקוד היה רחב יותר ממה שהמבחן דרש, ויכל לאפשר גישה לנתונים שהחברה לא אספה, וכי היא מוחקת את המידע שנאסף ומסירה את הקוד מהאפליקציה. לפי ההודעה, גם באפליקציות ל-iOS ולאנדרואיד נכלל קוד של מבחן דומה, שגם הוא כובה והנתונים שלו נמחקים. החברה הבהירה כי קיומו של קובץ בשם Umber Finch במחשב אינו מעיד שהבדיקה רצה או שנאספו נתונים.\n\nהמבחן נועד להתמודד עם זינוק בפתיחת חשבונות מזויפים בהיקף רחב ובמכירתם לאנשים שהורחקו מהשירות או לאזורים שאינם נתמכים. אחרי חשיפת הכלי מפתחים ומנהלי אבטחה בולטים מתחו עליו ביקורת, חלק מהמשתמשים ביטלו את המנוי, ומנכ\"ל CrowdStrike, ג'ורג' קורץ, כתב ברשת X שאמון נבנה בטפטופים ואובד בדליים.\n\nאנתרופיק מסרה כי תחפש דרכים להיות שקופה יותר עם המשתמשים במבחנים דומים בעתיד. עובד החברה אדי אוסמני כתב ברשת X כי ביקש להציב רף גבוה יותר בעתיד.",
+  "טקסט_en": "Anthropic said on December 29 that it stopped a fraud-prevention test it ran in the Claude Desktop app between December 15 and 27, which reached fewer than 10% of Free, Pro, Max and Ultra accounts. According to the company, the test never ran on Team or Enterprise plans, API accounts or Claude Code in the terminal.\n\nPer the company's account, the data collected included device identifiers such as machine IDs, hardware serial numbers and public keys from the computer's security chip, hashed locally; hardware details such as processor, memory, graphics card and disk model; system and security settings such as operating system version, disk encryption status and antivirus status; network settings including whether a VPN or proxy was in use; region, language and time zone; and whether the device was managed by an employer or school or accessed remotely. The company said the test did not read chats, documents or anything users typed.\n\nAnthropic acknowledged that the code was broader than the test required and could have allowed access to data the company did not collect, and said it is deleting the information collected and removing the code from the app. It said the iOS and Android apps also carried code for a similar test, which is also off and whose data is being deleted. It also said a file named Umber Finch on a computer does not mean the check ran or that data was collected.\n\nThe test was meant to address a spike in bulk creation of fake accounts and their resale to people who had been banned or who live in regions the company does not support. After the tool was exposed, prominent developers and security leaders criticised it, some users cancelled their subscriptions, and CrowdStrike CEO George Kurtz wrote on X that trust is earned in drips and lost in buckets.\n\nAnthropic said it will look for ways to be more transparent with users when running similar tests in future. Anthropic staffer Addy Osmani wrote on X that he has asked the company to hold a higher bar.",
+  "קישור": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+  "מקורות": [
+   {
+    "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+    "label": "מרכז העזרה של Claude, עדכון 29 בדצמבר 2026",
+    "label_en": "Claude Help Center, updated December 29 2026"
+   },
+   {
+    "url": "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool",
+    "label": "Axios, 29 בדצמבר 2026",
+    "label_en": "Axios, December 29 2026"
+   },
+   {
+    "url": "https://www.cnbc.com/2026/12/29/anthropic-claude-desktop-fraud-test-privacy-backlash.html",
+    "label": "CNBC, 29 בדצמבר 2026, 9:58 שעון החוף המזרחי",
+    "label_en": "CNBC, December 29 2026, 9:58 a.m. Eastern"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "Anthropic's own help-centre article was read directly, so no carrier marker; it was updated on December 29, 2026 without a time, and the backlash detail comes from Axios and CNBC the same day, with CNBC publishing at 9:58 a.m. Eastern. Header is date-only because the primary carries no time. Fresh item: push on. This version adds the data categories Anthropic lists, the similar test on iOS and Android, and the Umber Finch clarification, all from the same article, in place with the same ID and time and no new push.",
+  "תאריך": "2026-12-29",
+  "הועלה": "2026-12-29",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "ANT"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "b586f9eb591d787b2874ed3bfa02bd6fe474f5b467e325c6d489ba382387be1b"
+   }
+  }
  }
 ]
