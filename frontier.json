@@ -3941,7 +3941,17 @@
       "summary": "JD.com, the Chinese retailer and logistics operator, has switched on control centers in Suqian that watch its robots, delivery drones and driverless vehicles from one city. The company says it will buy 3 million robots and 100,000 drones over five years, yet it named no supplier, price or signed order behind those totals. The first hard evidence is due by 31 December 2027, when a full year of deliveries can be counted against the plan.",
       "ticker": "JD",
       "time": "17:00",
-      "title": "JD.com (JD) switches on one control room for robots, drones and driverless vans, with a five-year buying plan no supplier has signed yet"
+      "title": "JD.com (JD) switches on one control room for robots, drones and driverless vans, with a five-year buying plan no supplier has signed yet",
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio/jd-suqian-control-centers-2026-12-29-en-5d7b9a68738a488e6c9c729c97eb6292e91dc7dbd12c74626f4bbeb9fa0d0058-summary.mp3",
+          "durationSeconds": 31.639
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio/jd-suqian-control-centers-2026-12-29-en-5d7b9a68738a488e6c9c729c97eb6292e91dc7dbd12c74626f4bbeb9fa0d0058-full.mp3",
+          "durationSeconds": 255.492
+        }
+      }
     }
   ]
 }
