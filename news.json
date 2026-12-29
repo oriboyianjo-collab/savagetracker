@@ -78505,5 +78505,45 @@
     "source_hash": "e57e815031143eebc25289a0c5341371c828a948c5226b477153095a8f9abf07"
    }
   }
+ },
+ {
+  "מזהה": "n-16674",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "קוינבייס (COIN): BTIG הוריד את מחיר היעד ל-170 דולר מ-240 דולר בהמלצת Buy",
+  "כותרת_en": "Coinbase (COIN): BTIG cuts the price target to $170 from $240 at Buy",
+  "summary": "קוינבייס (COIN): BTIG הוריד את מחיר היעד ל-170 דולר מ-240 דולר בהמלצת Buy",
+  "summary_en": "Coinbase (COIN): BTIG cuts the price target to $170 from $240 at Buy",
+  "טקסט": "**Not verified against a primary source**\n\nBTIG הוריד ב-29 בדצמבר את מחיר היעד למניית קוינבייס ל-170 דולר מ-240 דולר, ירידה של כ-29%, תוך שמירה על המלצת Buy, לפי CNBC ו-Yahoo Finance.\n\nהאנליסט אנדרו הארטה נימק את ההורדה בירידת מחירי הקריפטו, בחששות מפני מחשוב קוונטי, ולאחרונה בתקרית אבטחה שפגעה בכספי החברה. במקביל הוא ציין שהיקף המסחר המיידי ברבעון הרביעי עומד בקצב גבוה ב-17% מהרבעון הקודם, לעומת צפי הקונצנזוס לגידול של 6%, ושהחברה צברה נתח שוק בין השאר על חשבון בינאנס, ולכן העלה את תחזית ההכנסות לרבעון הרביעי בכ-2%.\n\nלעומת זאת, לפי הארטה, הכנסות הסטייבלקוין ברבעון הרביעי צפויות להיות נמוכות מהצפי בוול סטריט: הוא מעריך 315 מיליון דולר לעומת 324 מיליון בצפי השוק, לאחר שהעריך קודם 344 מיליון. הוא חתך את תחזיותיו ל-2027 ול-2028 והפחית את מכפיל השווי ל-15 פעמים EV/EBITDA מ-20 פעמים.\n\nמחיר היעד החדש משקף עלייה של כ-73% ממחיר הסגירה האחרון של המניה, לפי The Fly.",
+  "טקסט_en": "**Not verified against a primary source**\n\nBTIG cut its price target on Coinbase to $170 from $240 on December 29, a reduction of about 29%, while keeping a Buy rating, according to CNBC and Yahoo Finance.\n\nAnalyst Andrew Harte cited weaker cryptocurrency prices, fears about quantum computing and, more recently, a security incident that hit corporate funds. At the same time he said fourth-quarter spot trading volume is tracking 17% above the prior quarter against consensus expectations of 6% growth, that Coinbase has gained market share partly at Binance's expense, and on that basis he raised his fourth-quarter revenue estimate by about 2%.\n\nStablecoin revenue, though, is likely to fall short: he models $315m for the quarter against a Street estimate of $324m, down from his prior $344m. He cut his 2027 and 2028 estimates and lowered the assumed valuation multiple to 15 times EV/EBITDA from 20 times.\n\nAt the last close the new target implied about 73% upside, according to The Fly.",
+  "קישור": "https://www.cnbc.com/2026/12/29/btig-slashes-coinbase-share-price-target-29percent-citing-security-concerns-.html",
+  "מקורות": [
+   {
+    "url": "https://www.cnbc.com/2026/12/29/btig-slashes-coinbase-share-price-target-29percent-citing-security-concerns-.html",
+    "label": "CNBC, 29 בדצמבר 2026",
+    "label_en": "CNBC, December 29 2026"
+   },
+   {
+    "url": "https://finance.yahoo.com/markets/crypto/articles/coin-stock-heads-fourth-straight-123921223.html",
+    "label": "Yahoo Finance (The Fly), 29 בדצמבר 2026",
+    "label_en": "Yahoo Finance (The Fly), December 29 2026"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "CNBC published at 07:58 Eastern on December 29, 2026, which is 14:58 in Jerusalem; Yahoo Finance carried The Fly's account at 07:39 Eastern. The note itself was not read, so the card carries the marker. Fresh item: push on.",
+  "תאריך": "2026-12-29 14:58",
+  "הועלה": "2026-12-29 14:58",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "COIN"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "f2fed20731154d3ecfdb326734a35c8b90aaa209c045f45f33cde2f99e89239f"
+   }
+  }
  }
 ]
