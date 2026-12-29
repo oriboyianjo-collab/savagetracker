@@ -78545,5 +78545,45 @@
     "source_hash": "f2fed20731154d3ecfdb326734a35c8b90aaa209c045f45f33cde2f99e89239f"
    }
   }
+ },
+ {
+  "מזהה": "n-16675",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "פייצ׳קס (PAYX): ארגוס העלה את מחיר היעד ל-125 דולר מ-115 דולר בהמלצת Buy",
+  "כותרת_en": "Paychex (PAYX): Argus raises the price target to $125 from $115 at Buy",
+  "summary": "פייצ׳קס (PAYX): ארגוס העלה את מחיר היעד ל-125 דולר מ-115 דולר בהמלצת Buy",
+  "summary_en": "Paychex (PAYX): Argus raises the price target to $125 from $115 at Buy",
+  "טקסט": "**Not verified against a primary source**\n\nארגוס העלה ב-29 בדצמבר את מחיר היעד למניית פייצ׳קס ל-125 דולר מ-115 דולר, תוך שמירה על המלצת Buy, לפי The Fly.\n\nהנימוק: החברה ממשיכה להציג צמיחה עקבית, וההנהלה מכוונת לצמיחה חד-ספרתית גבוהה בשנה הנוכחית. לפי ארגוס, המניה מציעה ערך כי היא נסחרת במכפיל רווח נמוך מהממוצע ומחלקת דיבידנד בתשואה גבוהה מהממוצע.\n\nמניית פייצ׳קס סגרה ב-28 בדצמבר ב-113.92 דולר. מחיר היעד הקודם של ארגוס היה 115 דולר. מחיר היעד הממוצע בקרב האנליסטים עומד על כ-119 דולר (MarketBeat, 18 אנליסטים).",
+  "טקסט_en": "**Not verified against a primary source**\n\nArgus raised its price target on Paychex to $125 from $115 on December 29 while keeping a Buy rating, according to The Fly.\n\nThe reasoning: the company keeps delivering consistent growth and management is targeting high single-digit growth this year. Argus said the stock offers value, trading on a lower-than-average earnings multiple with a higher-than-average dividend yield.\n\nPaychex closed at $113.92 on December 28. Argus's previous target was $115, and the average analyst target is about $119 (MarketBeat, 18 analysts).",
+  "קישור": "https://www.tipranks.com/news/the-fly/paychex-price-target-raised-to-125-from-115-at-argus-thefly-news",
+  "מקורות": [
+   {
+    "url": "https://www.tipranks.com/news/the-fly/paychex-price-target-raised-to-125-from-115-at-argus-thefly-news",
+    "label": "The Fly (TipRanks), 29 בדצמבר 2026",
+    "label_en": "The Fly (TipRanks), December 29 2026"
+   },
+   {
+    "url": "https://www.marketbeat.com/stocks/NASDAQ/PAYX/price-target/",
+    "label": "MarketBeat, מחיר סגירה 28 בדצמבר",
+    "label_en": "MarketBeat, December 28 close"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "The Fly carries the date December 29, 2026 with no time, so the header is date-only. Argus's prior $115 target dates from late September, which is why this is a new action rather than a repeat. Fresh item: push on.",
+  "תאריך": "2026-12-29",
+  "הועלה": "2026-12-29",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "PAYX"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "103c51722e5ea63ebbd0bbd5e4d6c3ad5b0055e7a31c8aff20b685bbf782131e"
+   }
+  }
  }
 ]
