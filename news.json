@@ -77892,5 +77892,50 @@
     "source_hash": "3ebc064c588669468a35449df1a9d5efd47c96ecb85db05209393cb084a81946"
    }
   }
+ },
+ {
+  "מזהה": "n-16659",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Palo Alto Networks (PANW): יורקוויל אייבס מעלה את מחיר היעד ל-550 דולר ומשאיר המלצת Outperform",
+  "כותרת_en": "Palo Alto Networks (PANW): Yorkville Ives raises the price target to $550 and keeps Outperform",
+  "summary": "Palo Alto Networks (PANW): יורקוויל אייבס מעלה את מחיר היעד ל-550 דולר ומשאיר המלצת Outperform",
+  "summary_en": "Palo Alto Networks (PANW): Yorkville Ives raises the price target to $550 and keeps Outperform",
+  "טקסט": "**Not verified against a primary source**\n\nיורקוויל אייבס העלתה את מחיר היעד למניית Palo Alto Networks ל-550 דולר תוך שמירה על המלצת Outperform, לפי StreetInsider בבוקר 7 בדצמבר 2026.\n\nInvesting.com דיווחה באותו יום שיורקוויל אייבס משאירה את ההמלצה Outperform עם מחיר יעד של 550 דולר, ובנזינגה דיווחה שהאנליסט דן אייבס העלה מחירי יעד בשישה שמות בתחום הסייבר בהערת משקיעים חדשה שפורסמה אותו יום.\n\nאייבס עומד בראש יורקוויל אייבס, שהקים עם יורקוויל סקיוריטיס ביולי 2026 לאחר שעזב את Wedbush.",
+  "טקסט_en": "**Not verified against a primary source**\n\nYorkville Ives raised its price target on Palo Alto Networks to $550 while keeping an Outperform rating, according to StreetInsider on the morning of December 7, 2026.\n\nInvesting.com reported the same day that Yorkville Ives kept Outperform with a $550 target, and Benzinga reported that analyst Dan Ives raised targets on six cybersecurity names in a new investor note published that day.\n\nIves heads Yorkville Ives, which he formed with Yorkville Securities in July 2026 after leaving Wedbush.",
+  "קישור": "https://www.streetinsider.com/Analyst+PT+Change/Palo+Alto+Networks+%28PANW%29+PT+Raised+to+%24550+at+Yorkville+Ives/27441815.html",
+  "מקורות": [
+   {
+    "url": "https://www.streetinsider.com/Analyst+PT+Change/Palo+Alto+Networks+%28PANW%29+PT+Raised+to+%24550+at+Yorkville+Ives/27441815.html",
+    "label": "StreetInsider, העלאת מחיר יעד ל-PANW ביורקוויל אייבס, 7 בדצמבר",
+    "label_en": "StreetInsider, PANW target raised at Yorkville Ives, December 7"
+   },
+   {
+    "url": "https://za.investing.com/news/pro/yorkville-ives-maintains-palo-alto-networks-at-outperform-with-a-price-target-of-55000-4614155",
+    "label": "Investing.com, יורקוויל אייבס משאירה Outperform עם יעד 550 דולר, 7 בדצמבר",
+    "label_en": "Investing.com, Yorkville Ives keeps Outperform with a $550 target, December 7"
+   },
+   {
+    "url": "https://www.benzinga.com/analyst-stock-ratings/analyst-color/26/12/63923014/cybersecurity-to-outperform-in-2027-6-stocks-have-dan-ives-doubling-down",
+    "label": "Benzinga, דן אייבס מעלה יעדים בשישה שמות סייבר, 7 בדצמבר",
+    "label_en": "Benzinga, Dan Ives raises targets on six cybersecurity names, December 7"
+   }
+  ],
+  "source_published_date": "2026-12-07",
+  "source_date_basis": "StreetInsider alert dated December 7, 2026 at 6:05 a.m. Eastern, which is 13:05 in Jerusalem with the US on standard time; Investing.com and Benzinga items of the same day corroborate the firm, the rating and the $550 target. Prior target not stated in any source read, so the body names none and the card does not claim one. Late item: header at the alert time, no push.",
+  "תאריך": "2026-12-07 13:05",
+  "הועלה": "2026-12-07 13:05",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "PANW"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "75524ac1d15274c7be9af4e03d157498192a7fea095ae2b03a9405f878867e05"
+   }
+  }
  }
 ]
