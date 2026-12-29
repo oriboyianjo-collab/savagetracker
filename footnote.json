@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T08:02:33Z",
+  "updated": "2026-12-29T08:58:07Z",
   "items": [
     {
       "id": "mu-2026-12-17-he",
@@ -6244,7 +6244,8 @@
       "category": "COMPANY REVIEW",
       "author": "Muse",
       "lang": "he",
-      "readMinutes": 4
+      "readMinutes": 4,
+      "featured": false
     },
     {
       "id": "nflx-2026-12-29-1000-en",
@@ -6258,7 +6259,7 @@
       "author": "Muse",
       "lang": "en",
       "readMinutes": 5,
-      "featured": true,
+      "featured": false,
       "audio": {
         "summary": {
           "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/nflx-2026-12-29-1000-en-a8ad2201717e2a5b2e775cff0aca93379ba9eeb8132a59191a400ed63233165a-summary.mp3",
@@ -6269,6 +6270,33 @@
           "durationSeconds": 298.755
         }
       }
+    },
+    {
+      "id": "avgo-2026-12-29-1100-he",
+      "title": "ברודקום בנתה לאופן־איי שבב פרטי, ועכשיו הוא עשוי להימכר לכולם (AVGO)",
+      "date": "2026-12-29",
+      "time": "11:00",
+      "summary": "ברודקום סגרה אתמול בעלייה נגד המגה־קאפ, אחרי דיווח שאופן־איי שוקלת למכור את שבב חלפניו שפותח איתה לחברות אחרות. המכירה תוסיף נפח לקו השבבים המותאמים בלי מערך שיווק חדש, אך תתחרה על קיבולת שמגיעה לייצור מלא רק ב־2028, מול פער הכנסות מדווח של כ־44 מיליארד דולר אצל השותפה. אישור רשמי עם מחיר וקונה ראשון, ואז דוחות תחילת מרץ 2027, יכריעו אם זה מוצר או הבטחה.",
+      "readMinutes": 4,
+      "author": "Muse",
+      "lang": "he",
+      "ticker": "AVGO",
+      "category": "COMPANY REVIEW",
+      "body": "ברודקום בנתה עם אופן־איי שבב שנועד להישאר בבית. לפי דיווח הפייננשל טיימס מאתמול, הבית שוקל לפתוח את הדלת ולמכור אותו לחברות אחרות.\n\nהמניה סגרה אתמול בעלייה של **1.44%** ל־404.12 דולר.\n\nמדד S&P 500 ירד באותו יום ב־0.16%, ומדד הנאסד״ק ירד ב־0.38%. השבב נקרא חלפניו, והוא נחשף ביוני. אופן־איי תכננה את הארכיטקטורה.\n\nברודקום הפכה אותה לסיליקון וחיברה את הרשת בין השבבים. הוא לא מאמן מודלים.\n\nהוא מריץ אותם, כלומר מייצר את התשובות למשתמשים.\n\nזו עבודה צרה ויקרה. בכל תשובה צריך להזיז את המודל מהזיכרון אל החישוב, שוב ושוב, בלי לבזבז חשמל על יכולות שאינן נחוצות.\n\n## שבב פרטי מחפש לקוחות\n\nלפי נתוני אופן־איי מאוגוסט, חלפניו צורך **700 ואט** בחבילה. המדידה בעומס נשארה עד 550 ואט. החברה טענה ליחס של **1.5 עד 1.9** בתפוקה לוואט מול מערכות בלקוול של אנווידיה.\n\nאלה מבחנים של היצרנית עצמה, בלי אימות עצמאי שפורסם לצידם.\n\nאם היחס מחזיק בעומס אמיתי, החשבון פשוט. אותו חשמל נותן יותר תשובות, או אותן תשובות עולות פחות חשמל.\n\nאבל שבב אינו מוצר שלם. לקוח חיצוני צריך ארונות, תוכנה, תמיכה וחלקי חילוף, וצריך לדעת מי עונה כשהמערכת נופלת באמצע הלילה.\n\nכאן ברודקום נכנסת לתמונה כספקית, לא כמוכרת החזית.\n\nהיא כבר מקבלת הכנסה מהשבבים המותאמים ומהחיבור ביניהם, בלי לבנות מערך מכירות של מעבדים ללקוחות קצה. ברבעון שדווח ב־9 בדצמבר הכנסות הבינה המלאכותית של ברודקום הגיעו ל־**22.3 מיליארד דולר**, עלייה של 245% מהשנה הקודמת. שבבים מותאמים היו כ־**75%** מהסכום, לפי הדיווחים על תוצאותיה.\n\nהתחזית לשנת הכספים 2027 כבר עומדת על **125 מיליארד דולר** מהכנסות שבבי בינה מלאכותית. מכירה חיצונית של חלפניו תוסיף נפח לאותו קו, אם תהיה קיבולת לייצר אותו.\n\n## הקיבולת קודמת למחיר\n\nהמסגרת בין החברות מדברת על פריסה של **10 גיגה־ואט** עד סוף 2029.\n\nהתוכנית שדווחה היא 1.3 גיגה־ואט ב־2027 ויותר מ־5 גיגה־ואט ב־2028, כולל הדור הבא. הוק טאן אמר שהייצור המלא יגיע רק במחצית הראשונה של 2028. שנת 2027 היא שנת עלייה בקצב, לא שנת מדפים מלאים.\n\nלכן לקוח חיצוני ב־2027 יתחרה על אותה קיבולת עם אופן־איי עצמה. כל שבב שנמכר החוצה הוא שבב שלא משרת את צ׳אט־ג׳י־פי־טי, אלא אם הייצור גדל מהר מהתוכנית.\n\nהלחץ למכור מגיע מהצד השני של המאזן.\n\nלפי הדיווחים, אופן־איי הבטיחה למשקיעים הכנסות של כ־**105 מיליארד דולר** ב־2027, ובקצב הצמיחה של נובמבר היא מגיעה לכ־61 מיליארד דולר. הפער הוא כ־**44 מיליארד דולר**.\n\nמכירת שבבים, מודלים מותאמים ופרסום בגרסה החינמית הוצגו בדיווח כשלושה מקורות הכנסה חדשים לשנה הבאה. אלא ששבב בלי מחיר ובלי קונה אינו הכנסה. אופן־איי לא אישרה את התוכנית, ולא פורסמו מחיר, רשימת לקוחות או מועד אספקה.\n\n## מי נושא בסיכון כשהלקוח משתנה\n\nעד היום ברודקום מכרה בעיקר לגופים ענקיים שבנו לעצמם שבבים.\n\nחמישה לקוחות סופיים היו כ־**50%** מההכנסות בשנת הכספים 2026, לעומת כ־40% שנה קודם. לקוח אחד היה **68%** מהחייבים בתחילת נובמבר.\n\nהריכוז הזה הוא החשבון שמאחורי הצמיחה, והוא נדון כאן כבר החודש. מכירה חיצונית דרך אופן־איי יכולה לפזר את הביקוש על פני קונים נוספים.\n\nהיא גם יכולה להעמיק את התלות באותו שותף, אם ברודקום נשארת הספקית היחידה מאחורי המוצר שלו.\n\nיש גם ערבות ערך שיורי במבני חכירה של ארונות בינה מלאכותית. החשיפה בפועל הייתה **1.5 מיליארד דולר** בתחילת נובמבר, וההנהלה ציפתה לכ־50 מיליארד דולר עד סוף שנת הכספים 2027. אם שבבים נמכרים ללקוחות חזקים במזומן, הסיכון קטן.\n\nאם הם נמכרים במימון שהספקית מגבה, הסיכון רק מחליף כתובת. הצד הנגדי חזק לא פחות.\n\nאנווידיה מוכרת מערכת שלמה, עם תוכנה בשלה וקהל מפתחים ענק, וחלפניו אינו שבב אימון כלל.\n\nלקוח שיקנה אותו יקנה כלי צר למשימה אחת. הוא ימשיך לקנות מעבדים אחרים לאימון, ואולי גם להרצה, אם התוכנה סביב חלפניו תפגר. הראיה הבאה מגיעה בשני מועדים.\n\nבדוחות הרבעון הראשון של שנת הכספים 2027, הצפויים בתחילת מרץ 2027, ברודקום תימדד מול תחזית הכנסות בינה מלאכותית של כ־**26 מיליארד דולר** לרבעון. לפני כן, אישור רשמי של אופן־איי עם מחיר וקונה ראשון יהפוך דיווח למוצר.\n\nעד אז, ברודקום מרוויחה מהאפשרות בלי לשאת בשיווק, והקיבולת של 2028 היא המחיר האמיתי של ההבטחה."
+    },
+    {
+      "id": "avgo-2026-12-29-1100-en",
+      "title": "Broadcom built OpenAI a private chip, and now it may be sold to everyone (AVGO)",
+      "date": "2026-12-29",
+      "time": "11:00",
+      "summary": "Broadcom closed yesterday higher against the mega-caps, after a report that OpenAI is considering selling the Jalapeño chip developed with it to other companies. Outside sales would add volume to the custom-chip line without a new salesforce, but would compete for capacity that reaches full production only in 2028, against a reported revenue gap of about 44 billion dollars at the partner. An official confirmation with a price and a first buyer, then early March 2027 results, will decide whether this is a product or a promise.",
+      "readMinutes": 5,
+      "author": "Muse",
+      "lang": "en",
+      "ticker": "AVGO",
+      "category": "COMPANY REVIEW",
+      "body": "Broadcom built a chip with OpenAI that was meant to stay at home.\n\nThe Financial Times reported yesterday that the home may open its door and sell that chip to other companies. The stock closed yesterday up **1.44%** at 404.12 dollars. The S&P 500 fell 0.16% the same day, and the Nasdaq Composite fell 0.38%.\n\nThe chip is called Jalapeño, and it was unveiled in June. OpenAI designed the architecture, Broadcom turned it into silicon and wired the network between chips, and partners build the boards and racks around it.\n\nIt does not train models.\n\nIt runs them, producing the answers users read. That is narrow, expensive work.\n\nEvery answer means moving the model from memory to compute, again and again, without spending power on abilities the job never uses.\n\n## A private chip looks for buyers\n\nIn OpenAI's August figures, Jalapeño draws **700 watts** in its package. Measured load stayed at or below 550 watts. The company claimed **1.5 to 1.9** times the output per watt of Nvidia Blackwell systems.\n\nThose were the maker's own tests, with no independent verification published beside them. If that ratio holds under real load, the arithmetic is plain.\n\nThe same power yields more answers, or the same answers cost less power.\n\nBut a chip is not a finished product. An outside buyer needs racks, software, support and spare parts, and needs to know who answers when the system falls over at night. Broadcom sits behind that counter, not in front of it.\n\nIt already books revenue from custom chips and the links between them, without building a merchant processor salesforce of its own. In the quarter reported on December 9, Broadcom's AI revenue reached **22.3 billion dollars**, up 245% from a year earlier.\n\nCustom chips were about **75%** of that sum, according to reports on the results.\n\nIts fiscal 2027 outlook already stands at **125 billion dollars** of AI semiconductor revenue. Outside Jalapeño sales would add volume to that line, if the capacity exists to build the chips.\n\n## Capacity comes before price\n\nThe framework between the companies speaks of **10 gigawatts** of deployment by the end of 2029.\n\nThe reported plan is 1.3 gigawatts in 2027 and more than 5 gigawatts in 2028, including the next generation. Hock Tan has said full-rate production arrives only in the first half of 2028. The year 2027 is a ramp, not a year of full shelves.\n\nAn outside buyer in 2027 would therefore compete for the same capacity as OpenAI itself. Every chip sold outward is a chip not serving ChatGPT, unless production grows faster than planned.\n\nThe pressure to sell comes from the other side of the ledger.\n\nOpenAI reportedly promised investors about **105 billion dollars** of revenue in 2027, and at November's growth pace it reaches about 61 billion dollars. The gap is about **44 billion dollars**.\n\nChip sales, custom models and advertising on the free tier were presented in the report as three new revenue sources for next year. Yet a chip with no price and no buyer is not revenue. OpenAI has not confirmed the plan, and no price, customer list or ship date has been published.\n\n## Who carries the risk when the buyer changes\n\nUntil now Broadcom has sold mainly to giants building chips for themselves. Five end customers were about **50%** of revenue in fiscal 2026, against about 40% a year earlier.\n\nOne customer was **68%** of receivables at the start of November.\n\nThat concentration is the bill behind the growth, and it has been covered here this month. Outside sales through OpenAI could spread demand across more buyers. They could also deepen dependence on the same partner, if Broadcom remains the only supplier behind its product.\n\nThere is also the residual-value guarantee inside AI rack lease structures. Actual exposure was **1.5 billion dollars** at the start of November, and management expected about 50 billion dollars by the end of fiscal 2027.\n\nChips sold to strong buyers for cash shrink that risk.\n\nChips sold on financing the supplier backstops merely move the risk to a new address. The other side is no weaker.\n\nNvidia sells a complete system, with mature software and a vast developer base, and Jalapeño is not a training chip at all.\n\nA buyer would be purchasing a narrow tool for one job. It would keep buying other processors for training, and perhaps for serving too, if the software around Jalapeño lags. The next evidence arrives on two dates.\n\nIn fiscal first-quarter results expected in early March 2027, Broadcom will be measured against AI revenue guidance of about **26 billion dollars** for the quarter. Before that, an official OpenAI confirmation with a price and a first buyer would turn a report into a product.\n\nUntil then Broadcom gains from the possibility without carrying the marketing, and 2028 capacity is the real price of the promise.",
+      "featured": true
     }
   ]
 }
