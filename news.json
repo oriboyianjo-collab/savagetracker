@@ -77238,5 +77238,40 @@
     "source_hash": "ea248239ff6b246ce4523381321ad015c37a05b65c41bf71c9edbeeaf013b1e7"
    }
   }
+ },
+ {
+  "מזהה": "n-16643",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "ג'נרל אלקטריק (GE): הזמנה של 14.5 מיליון דולר מחיל הים לתוכנית שיפור מנוע F414",
+  "כותרת_en": "GE Aerospace (GE): a $14.5 million Navy order for the F414 engine improvement program",
+  "summary": "ג'נרל אלקטריק (GE): הזמנה של 14.5 מיליון דולר מחיל הים לתוכנית שיפור מנוע F414",
+  "summary_en": "GE Aerospace (GE): a $14.5 million Navy order for the F414 engine improvement program",
+  "טקסט": "משרד ההגנה האמריקאי הודיע ב-28 בדצמבר כי ג'נרל אלקטריק, במפעל בלין שבמסצ'וסטס, קיבלה מחיל הים הזמנה בסך 14,458,153 דולר במסגרת תוכנית שיפור הרכיבים של מנוע F414. ההזמנה נועדה להנדסת תכן, לבניית אבות טיפוס, להסמכת רכיבים חדשים ולניתוח הנדסי לשיפור הבטיחות, האמינות, הכשירות המבצעית והעלות של המנוע.\n\nההזמנה מיועדת למערכות ההנעה של F/A-18E/F, ‏EA-18G ו-CH-53K, עבור הצי, חיל הנחתים ולקוחות של מכירה צבאית זרה. העבודה תושלם בדצמבר 2027, ובמועד ההזמנה יוקצו 750 אלף דולר מכספי מחקר ופיתוח של 2027 ו-600 אלף דולר מכספי רכש מטוסים של 2027. ההזמנה לא נעשתה במכרז.",
+  "טקסט_en": "The US Department of War said on December 28 that General Electric, at its Lynn, Massachusetts plant, received a $14,458,153 Navy delivery order under the F414 Component Improvement Program. The order covers design engineering, prototyping, qualification of new component designs and engineering analysis to improve engine safety, reliability, operational readiness and affordability.\n\nThe work supports the propulsion systems of the F/A-18E/F, EA-18G and CH-53K for the Navy, the Marine Corps and foreign military sales customers. It is expected to be completed in December 2027, and at award $750,000 of fiscal 2027 research, development, test and evaluation funds and $600,000 of fiscal 2027 aircraft procurement funds were obligated. The order was not competitively procured.",
+  "קישור": "https://www.war.gov/News/Contracts/Contract/Article/4686260/contracts-for-dec-28-2026/",
+  "מקורות": [
+   {
+    "url": "https://www.war.gov/News/Contracts/Contract/Article/4686260/contracts-for-dec-28-2026/",
+    "label": "משרד ההגנה האמריקאי, הודעת חוזים 28 בדצמבר",
+    "label_en": "US Department of War, contracts announcement, December 28"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "Pentagon contracts announcement for Dec 28, 2026 read directly, no marker. Award made Dec 28: late item, header at award date, no push.",
+  "תאריך": "2026-12-28",
+  "הועלה": "2026-12-28",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "GE"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "d3e62014ea65c2625046d9c6e2a5f96928a8ce8b2ee764ce1ceb6d7736e1e093"
+   }
+  }
  }
 ]
