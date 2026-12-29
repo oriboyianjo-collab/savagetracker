@@ -25,6 +25,7 @@ function createChart(el,o){
   const tx=(str,x,y,align)=>{ctx.direction=HEB.test(str)?'rtl':'ltr';ctx.textAlign=align;ctx.fillText(str,x,y);ctx.direction='ltr';};
   const tw=(str)=>{ctx.direction=HEB.test(str)?'rtl':'ltr';const w=ctx.measureText(str).width;ctx.direction='ltr';return w;};
   let W=0,H=0,times=[],series=[],range=null,cross=null,listeners=[],raf=0,drag=null,destroyed=false;
+  const crossListeners=[];const fireCross=p=>{for(const f of crossListeners){try{f(p)}catch(e){}}};
   let PWv=54;const PW=()=>opt.priceVisible?PWv:0,AH=22;
   // CHANGE T: opt in with a 'vol' histogram. Charts without it keep the original drawing path.
   let volumeBand=null;
@@ -343,8 +344,9 @@ function createChart(el,o){
       draw();},
     options(){return {layout:{background:{color:opt.bg},textColor:opt.text,fontSize:opt.fs,fontFamily:opt.font},timeScale:{timeVisible:opt.timeVisible,secondsVisible:opt.secondsVisible,fixLeftEdge:opt.fixL,fixRightEdge:opt.fixR,minBarSpacing:opt.minBS,rightOffset:opt.rightOffset,borderVisible:opt.border},rightPriceScale:{visible:opt.priceVisible,minimumWidth:opt.minW,borderVisible:opt.pBorder,mode:opt.priceMode},handleScroll:opt.scroll,handleScale:opt.scale};},
     priceScale(id){return priceScaleApi(null);},
-    setCrosshairPosition(price,time,sa){const i=times.indexOf(T(time));const s=(sa&&series.find(x=>x.api===sa))||series[0];if(i<0||!range||!s)return;cross={x:xOf(i),y:yOf(s,price),s};sched();},
-    clearCrosshairPosition(){cross=null;sched();},
+    setCrosshairPosition(price,time,sa){const i=times.indexOf(T(time));const s=(sa&&series.find(x=>x.api===sa))||series[0];if(i<0||!range||!s)return;cross={x:xOf(i),y:yOf(s,price),s};sched();fireCross({time,price,series:sa||null});},
+    clearCrosshairPosition(){cross=null;sched();fireCross(null);},
+    subscribeCrosshairMove(f){if(typeof f!=='function')return {unsubscribe(){}};crossListeners.push(f);return {unsubscribe(){const k=crossListeners.indexOf(f);if(k>=0)crossListeners.splice(k,1);}};},
     timeScale(){return {fitContent(){range={from:0,to:Math.max(times.length-1,1)+0};draw();},setVisibleLogicalRange(r){range={from:r.from,to:r.to};clampRange();sched();fire();},getVisibleLogicalRange(){return range&&{from:range.from,to:range.to};},
       subscribeVisibleLogicalRangeChange(f){listeners.push(f);},unsubscribeVisibleLogicalRangeChange(f){listeners=listeners.filter(x=>x!==f);},timeToCoordinate(t){const i=times.indexOf(T(t));return i<0||!range?null:xOf(i);},coordinateToLogical(x){return range?iOfX(x):null;},applyOptions(p){applyTS(p);sched();},width(){return plotW();}};},
     paneSize(){return {width:plotW(),height:plotH()};},resize(w,h){W=w;H=h;draw();},remove(){destroyed=true;ro.disconnect();root.remove();}};
