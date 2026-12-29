@@ -78337,5 +78337,55 @@
     "source_hash": "8080b45f6ea707917825d5e931220372616c4eb9f224bbcb71e48712f6411c6d"
    }
   }
+ },
+ {
+  "מזהה": "n-16670",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "קינדר מורגן (KMI): FERC אישרה פרויקט קומפרסיה של NGPL שיוסיף 400 אלף Dth ליום להובלה דרומה",
+  "כותרת_en": "Kinder Morgan (KMI): FERC approves NGPL compressor project adding 400,000 Dth a day of southbound capacity",
+  "summary": "קינדר מורגן (KMI): FERC אישרה פרויקט קומפרסיה של NGPL שיוסיף 400 אלף Dth ליום להובלה דרומה",
+  "summary_en": "Kinder Morgan (KMI): FERC approves NGPL compressor project adding 400,000 Dth a day of southbound capacity",
+  "טקסט": "**Not verified against a primary source**\n\nרשות האנרגיה הפדרלית של ארה״ב (FERC) אישרה את פרויקט Texas-Arkansas Power Project של Natural Gas Pipeline Company of America (NGPL), צינור גז בין-מדינתי שקינדר מורגן מפעילה ומחזיקה ב-37.5% ממנו, כשהיתר בידי ארקלייט קפיטל, כך דווח ב-28 בדצמבר. האישור מאפשר הובלה של עד 400 אלף ד׳ת׳ ליום (Dth) של גז טבעי דרומה במערכת Gulf Coast Mainline, כדי לספק גז לתחנות כוח בארקנסו ובמזרח טקסס.\n\nהפרויקט נשען על הסכם קדימות מחייב עם קואופרטיב החשמל של ארקנסו (AECC), שלוקח את כל 400 אלף הד׳ת׳ ליום. NGPL מתכננת להוסיף כוח דחיסה ולשנות מערכות קומפרסיה בתחנת קומפרסור קיימת, עם יעד הפעלה ב-1 בנובמבר 2028.\n\nהבקשה הוגשה ל-FERC בשנת 2025, וההליך התנהל תחת מספר תיק CP26-46-000.",
+  "טקסט_en": "**Not verified against a primary source**\n\nThe Federal Energy Regulatory Commission approved the Texas-Arkansas Power Project of Natural Gas Pipeline Company of America, an interstate gas pipeline that Kinder Morgan operates and holds 37.5% of, with ArcLight Capital holding the rest, as reported on December 28, allowing up to 400,000 dekatherms a day of firm southbound transport on its Gulf Coast Mainline system to supply power plants in Arkansas and east Texas.\n\nThe expansion is anchored by a binding precedent agreement with Arkansas Electric Cooperative Corporation, which takes the full 400,000 Dth a day. NGPL plans to add horsepower and modify compression at an existing compressor station, targeting an in-service date of November 1, 2028.\n\nThe application was filed with FERC in 2025 and the proceeding ran under Docket No. CP26-46-000.",
+  "קישור": "https://www.naturalgasintel.com/news/ferc-approves-ngpl-natural-gas-supply-to-arkansas-texas-power-plants/",
+  "מקורות": [
+   {
+    "url": "https://www.naturalgasintel.com/news/ferc-approves-ngpl-natural-gas-supply-to-arkansas-texas-power-plants/",
+    "label": "Natural Gas Intelligence, 28 בדצמבר",
+    "label_en": "Natural Gas Intelligence, December 28"
+   },
+   {
+    "url": "https://crudequant.com/news/ferc-approves-ngpl-400000-dth-gas-pipeline-expansion-for-texas-arkansas/",
+    "label": "CrudeQuant, 28 בדצמבר",
+    "label_en": "CrudeQuant, December 28"
+   },
+   {
+    "url": "https://realassets.ipe.com/news/arclight-becomes-largest-owner-of-ngpl-as-brookfield-exits/10130532.article",
+    "label": "Real Assets, 14 במאי 2025 (מבנה הבעלות)",
+    "label_en": "Real Assets, May 14 2025 (ownership)"
+   },
+   {
+    "url": "https://www.spglobal.com/ratings/en/regulatory/article/-/view/type/HTML/id/3481931",
+    "label": "S&P Global Ratings, 19 בנובמבר 2025",
+    "label_en": "S&P Global Ratings, November 19 2025"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "Natural Gas Intelligence reported the FERC approval on December 28, 2026 at 9:03 a.m. Eastern, which is 16:03 in Jerusalem, with the docket and project details from CrudeQuant the same day. The FERC order itself was not read, so the card carries the marker. Late item: header at source time, no push. Ownership corrected on December 29: NGPL is not a wholly owned subsidiary. Kinder Morgan operates it and holds 37.5%, and ArcLight Capital holds 62.5% after buying Brookfield's stake in 2025, per Real Assets and S&P Global Ratings.",
+  "תאריך": "2026-12-28 16:03",
+  "הועלה": "2026-12-28 16:03",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "KMI"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "d28773e263df7a094095757902062c1dd2f16898c2f81f60b34847de09b37102"
+   }
+  }
  }
 ]
