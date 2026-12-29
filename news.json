@@ -80126,5 +80126,45 @@
     "source_hash": "c21246c8d0936695a02e16cb32ad802dca993a57c855b18ae2dcce117ee972c1"
    }
   }
+ },
+ {
+  "מזהה": "n-16713",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Insulet (PODD): האריכה את הסכם הרכש עם NXP USA עד סוף 2035 ושינתה תנאי תמחור, בלעדיות וכמויות",
+  "כותרת_en": "Insulet (PODD): extends the NXP USA purchase agreement to the end of 2035 and revises pricing, exclusivity and volume terms",
+  "summary": "Insulet (PODD): האריכה את הסכם הרכש עם NXP USA עד סוף 2035 ושינתה תנאי תמחור, בלעדיות וכמויות",
+  "summary_en": "Insulet (PODD): extends the NXP USA purchase agreement to the end of 2035 and revises pricing, exclusivity and volume terms",
+  "טקסט": "אינסיולט מסרה בדוח 8-K שהוגש ב-29 בדצמבר 2026 כי ב-22 בדצמבר חתמה על תיקון מס' 2 להסכם הרכש שלה עם NXP USA מ-12 באוקטובר 2017, שמאריך את התקופה עד 31 בדצמבר 2035.\n\nהתיקון משנה גם תנאים בנושאי תמחור, בלעדיות, התחייבויות וכמויות וגמישות, יכולת אספקה והמשכיות, מלאי ביטחון וסיום ההסכם, בין היתר. הדוח אינו מוסר נתונים ואינו מפרט את התנאים החדשים; החברה מוסרת שהתיאור כפוף לנוסח המלא של התיקון, שצורף כנספח, וחלקים מהנספח חסויים.\n\nהדוח אינו מוסר מה עולה לאינסיולט השינוי בתנאים או כיצד משתנות התחייבויות הכמויות.",
+  "טקסט_en": "Insulet disclosed in a Form 8-K filed on December 29, 2026 that it signed Amendment No. 2 on December 22 to its October 12, 2017 purchase agreement with NXP USA, extending the term through December 31, 2035.\n\nThe amendment also changes terms on pricing, exclusivity, volume commitments and flexibility, supply capacity and continuity, safety stock and termination, among other matters. The filing gives no figures and does not describe the new terms; the company says its description is qualified by the full text of the amendment, filed as an exhibit, and parts of the exhibit are confidential.\n\nThe filing does not say what the revised terms cost Insulet or how the volume commitments change.",
+  "קישור": "https://www.sec.gov/Archives/edgar/data/1145197/000114519726000231/podd-20261222.htm",
+  "מקורות": [
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/1145197/000114519726000231/podd-20261222.htm",
+    "label": "טופס 8-K של אינסיולט, 29 בדצמבר 2026",
+    "label_en": "Insulet Form 8-K, December 29 2026"
+   },
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/1145197/000114519726000231/exhibit101-nxpxamendmentno.htm",
+    "label": "נספח 10.1, תיקון מס' 2 להסכם הרכש",
+    "label_en": "Exhibit 10.1, Amendment No. 2 to the purchase agreement"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "The 8-K was accepted at 16:05:32 Eastern on December 29, 2026, which is 23:05 in Jerusalem, and the header carries that time. The filing was read directly on EDGAR, so no carrier marker. Fresh item: push on.",
+  "תאריך": "2026-12-29 23:05",
+  "הועלה": "2026-12-29 23:05",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "PODD"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "49e185dd51c8ae74957c6eb2db236cb70a064a8e5cc1a0ccad28975d18ac8089"
+   }
+  }
  }
 ]
