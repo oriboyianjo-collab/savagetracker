@@ -78738,5 +78738,45 @@
     "source_hash": "4b43389b2379b0b56b99e5fd00f48fd01aea9a1e0687816b1eb0471a7f61187e"
    }
   }
+ },
+ {
+  "מזהה": "n-16680",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "גוגל (GOOGL): פריצה לסביבת בדיקה בענן אפשרה גניבת קוד של שני מודלי ג'מיני",
+  "כותרת_en": "Google (GOOGL): breach of a cloud testing environment let an attacker copy code for two Gemini models",
+  "summary": "גוגל (GOOGL): פריצה לסביבת בדיקה בענן אפשרה גניבת קוד של שני מודלי ג'מיני",
+  "summary_en": "Google (GOOGL): breach of a cloud testing environment let an attacker copy code for two Gemini models",
+  "טקסט": "גוגל הודיעה ב-29 בדצמבר כי בין 24 ל-25 בדצמבר אירעה פריצה לסביבת בדיקה נפרדת בענן שבה מתארחים מודלי ג'מיני. לפי ההודעה, התוקף ניצל פגיעות הקשורה להרשאת עובד כדי להשיג עותקים של קוד מגרסאות של שני מודלים זמינים, Gemini 4 Hydrogen ו-Gemini 4 Carbon.\n\nצוותי האבטחה של גוגל חסמו את גישת התוקף לסביבת הבדיקה. לפי החברה, אין סימנים לשיבוש המודלים, למעורבות עובד מבפנים או לגישה בלתי מורשית לנתוני לקוחות, משתמשים או אימון, ולא נמצאה עדות לכך שהתוקף הגיע למודלים אחרים, ובהם הדור הבא שטרם שוחרר. המוצרים והפעילות ממשיכים לפעול כרגיל והחברה פועלת עם רשויות אכיפת החוק.\n\nגוגל ציינה כי היא מזהה ניסיונות חוזרים לגשת לקוד של מודלי בינה מלאכותית, לזקק אותו או להעביר אותו החוצה, בקרב חברות בינה מלאכותית שונות, ושהיא מתמודדת עם זה בגילוי אוטומטי, בדיקות נגד זיקוק ואכיפה מהירה של חשבונות, לצד מסגרת האבטחה שלה לתחום.",
+  "טקסט_en": "Google said on December 29 that a cyber intrusion took place on December 24 and 25 into a standalone cloud testing environment hosting Gemini models. According to the post, the attacker exploited a vulnerability involving an employee credential to obtain copies of code from versions of two widely available models, Gemini 4 Hydrogen and Gemini 4 Carbon.\n\nGoogle's security teams blocked the attacker's access to the testing environment. The company said there are no signs of model tampering, insider involvement or unauthorized access to customer, user or training data, and no indication the attacker reached its other models, including unreleased next-generation ones. Products and operations continue to run normally and Google is working with law enforcement.\n\nGoogle said it is seeing repeated attempts to access, distill or exfiltrate the code of AI models across AI companies, and that it counters them with automated detection, anti-distillation sampling and rapid account enforcement alongside its AI security framework.",
+  "קישור": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+  "מקורות": [
+   {
+    "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+    "label": "הודעת גוגל, 29 בדצמבר 2026",
+    "label_en": "Google security post, December 29 2026"
+   },
+   {
+    "url": "https://www.streetinsider.com/Reuters/Google+says+attacker+stole+code+of+two+Gemini+AI+models+in+testing+environment+breach/27521034.html",
+    "label": "רויטרס, 29 בדצמבר 2026, 9:21 שעון החוף המזרחי",
+    "label_en": "Reuters, December 29 2026, 9:21 a.m. Eastern"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "Google's own post is dated December 29, 2026 without a time, so the header is date-only. Reuters carried the disclosure at 9:21 a.m. Eastern that day, which is 16:21 in Jerusalem. Google's post was read directly, so no carrier marker. Fresh item: push on.",
+  "תאריך": "2026-12-29",
+  "הועלה": "2026-12-29",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "GOOGL"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "2f84fc1cf583a859e3d15a271271b509a9918b3d7fe3584cf02493b49b4f0094"
+   }
+  }
  }
 ]
