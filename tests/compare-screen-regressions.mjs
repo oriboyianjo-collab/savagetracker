@@ -396,12 +396,12 @@ const row = (sym, ret, hidden) => ({ sym, ret, hidden: !!hidden, name: sym, colo
   assert.ok(/pickerSearch\(\);/.test(pick), 'and the picker redraws its marks');
 
   const html = read('index.html');
-  assert.match(html, /const APP_VER = 505;/);
-  assert.match(read('sw.js'), /portfolio-shell-v505/);
+  assert.match(html, /const APP_VER = 506;/);
+  assert.match(read('sw.js'), /portfolio-shell-v506/);
   const notes = JSON.parse(read('whatsnew.json'));
-  assert.ok(notes.v505 && notes.v505.he.length && notes.v505.en.length, 'the version carries a bilingual whatsnew entry');
-  assert.ok([].concat(notes.v505.he, notes.v505.en).every(l => l.length <= 45), 'every note line fits the two-line summary');
-  console.log('PASS Delete, name field, draft and picker wiring; v505 in APP_VER, the SW cache and whatsnew');
+  assert.ok(notes.v506 && notes.v506.he.length && notes.v506.en.length, 'the version carries a bilingual whatsnew entry');
+  assert.ok([].concat(notes.v506.he, notes.v506.en).every(l => l.length <= 45), 'every note line fits the two-line summary');
+  console.log('PASS Delete, name field, draft and picker wiring; v506 in APP_VER, the SW cache and whatsnew');
 }
 
 console.log('compare screen regressions: all checks passed');

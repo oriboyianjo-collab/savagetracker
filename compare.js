@@ -271,6 +271,8 @@
   const $ = id => document.getElementById(id);
 
   const T = (id, he) => D.I18n.p(id, he);
+  /* v506: names are stored as the catalog or the user gave them; translate them when they are shown, never when they are saved */
+  const N = n => (D.instName ? D.instName(n) : D.I18n.t(n));
   const tk = t => (typeof t === 'number' ? t : Date.parse(String(t) + (String(t).length === 10 ? 'T00:00:00Z' : '')) / 1000);
 
   function load() { try { return C.normState(JSON.parse(localStorage.getItem(C.KEY))); } catch (e) { return C.normState(null); } }
@@ -397,7 +399,7 @@
       const val = has ? D.fmtPct(r.ret) : (r.wait ? '…' : '<i class="cmp-na">' + D.esc(T('cmp-23', 'אין נתונים')) + '</i>');
       return '<div class="cmp-row' + off + (noLine.has(C.keyOf(r.sym)) ? ' has-note' : '') + '" data-sym="' + D.esc(r.sym) + '" style="--c:' + D.esc(r.color || '#8b97a8') + '">' +
         '<i class="cmp-bar" aria-hidden="true"></i>' + logoMarkup(r) +
-        '<span class="cmp-rn"><b>' + D.esc(dispSym(r.sym)) + '</b><small>' + D.esc(r.name || '') + '</small>' +
+        '<span class="cmp-rn"><b>' + D.esc(dispSym(r.sym)) + '</b><small>' + D.esc(N(r.name || '')) + '</small>' +
         (noLine.has(C.keyOf(r.sym)) ? '<em class="cmp-note">' + D.esc(T('cmp-63', 'אין גרף לטווח')) + '</em>' : '') + '</span>' +
         '<span class="cmp-rv num ' + cls + '">' + val + '</span>' +
         '<button type="button" class="cmp-ico" data-cmp-toggle="' + D.esc(r.sym) + '" aria-pressed="' + (r.hidden ? 'false' : 'true') + '"' +
@@ -897,9 +899,9 @@
 
   function catalogFor(cat) {
     const mk = D.catalogs.market || [];
-    const pick = (g, type) => mk.filter(x => x.g === g).map(x => ({ sym: x.s, name: D.I18n.t(x.n), type }));
-    const com = (D.catalogs.com || []).map(x => ({ sym: x.s, name: D.I18n.t(x.n), type: 'future' }));
-    const fx = (D.catalogs.fx || []).filter(f => f && f.code).map(f => ({ sym: f.code, name: D.I18n.t(f.n || f.code), type: 'fx' }));
+    const pick = (g, type) => mk.filter(x => x.g === g).map(x => ({ sym: x.s, name: x.n, type }));
+    const com = (D.catalogs.com || []).map(x => ({ sym: x.s, name: x.n, type: 'future' }));
+    const fx = (D.catalogs.fx || []).filter(f => f && f.code).map(f => ({ sym: f.code, name: f.n || f.code, type: 'fx' }));
     if (cat === 'index') return pick('מדדים', 'index');
     if (cat === 'bond') return pick('תשואות', 'bond');
     if (cat === 'commodity') return com;
@@ -917,7 +919,7 @@
       const on = st.items.some(i => C.keyOf(i.sym) === C.keyOf(r.sym));
       return '<button type="button" class="cmp-res" data-cmp-add="' + D.esc(r.sym) + '" data-name="' + D.esc(r.name || '') +
         '" data-type="' + D.esc(r.type || 'stock') + '">' + logoMarkup({ sym: r.sym }) +
-        '<span class="nm"><b>' + D.esc(dispSym(r.sym)) + '</b><small>' + D.esc(r.name || '') + '</small></span>' +
+        '<span class="nm"><b>' + D.esc(dispSym(r.sym)) + '</b><small>' + D.esc(N(r.name || '')) + '</small></span>' +
         '<span class="plus' + (on ? ' on' : '') + '">' + (on ? '&#10003;' : '+') + '</span></button>';
     }).join('') : '<div class="cmp-none">' + D.esc(pickerState.q ? T('cmp-30', 'אין תוצאות') : T('cmp-29', 'הקלידו סימול או שם')) + '</div>';
   }
