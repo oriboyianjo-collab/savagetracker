@@ -77188,5 +77188,40 @@
     "source_hash": "fe5e5f897c21c6517691c76bdff3c4aa819c7470071077bf0557072c9a15d7a6"
    }
   }
+ },
+ {
+  "מזהה": "n-16642",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "בנק אוף אמריקה (BAC): וייס רייטינגס הורידה את הדירוג ל-buy (b-) מ-buy (b)",
+  "כותרת_en": "Bank of America (BAC): Weiss Ratings cut its rating to buy (b-) from buy (b)",
+  "summary": "בנק אוף אמריקה (BAC): וייס רייטינגס הורידה את הדירוג ל-buy (b-) מ-buy (b)",
+  "summary_en": "Bank of America (BAC): Weiss Ratings cut its rating to buy (b-) from buy (b)",
+  "טקסט": "**Not verified against a primary source**\n\nוייס רייטינגס הורידה ב-22 בדצמבר את הדירוג של בנק אוף אמריקה ל״buy (b-)״ מ״buy (b)״, לפי MarketBeat. מדובר בירידה של דרגה אחת בתוך רצועת ה-Buy, בלי מחיר יעד. זהו דירוג המודל של ספק הדירוגים, ולא שינוי בקונסנזוס האנליסטים.\n\nלפי MarketBeat, הקונסנזוס למניה הוא Moderate Buy ומחיר היעד הממוצע 60.84 דולר.",
+  "טקסט_en": "**Not verified against a primary source**\n\nWeiss Ratings cut Bank of America to \"buy (b-)\" from \"buy (b)\" on December 22, MarketBeat reported. The change is one notch inside the buy band and carries no price target. It is the ratings vendor's model grade, not a change to analyst consensus.\n\nPer MarketBeat, the consensus on the stock is Moderate Buy with an average price target of $60.84.",
+  "קישור": "https://www.marketbeat.com/instant-alerts/analyst-bank-of-america-nyse-bac-stock-gets-downgrade-from-weiss-ratings-2026-12-22/",
+  "מקורות": [
+   {
+    "url": "https://www.marketbeat.com/instant-alerts/analyst-bank-of-america-nyse-bac-stock-gets-downgrade-from-weiss-ratings-2026-12-22/",
+    "label": "MarketBeat, 22 בדצמבר",
+    "label_en": "MarketBeat, December 22"
+   }
+  ],
+  "source_published_date": "2026-12-22",
+  "source_date_basis": "Weiss Ratings model grade change in a note dated Dec 22, 2026, reported by MarketBeat on the same date; the note itself was not read, so carrier marker. Late item: header at source date, no push.",
+  "תאריך": "2026-12-22",
+  "הועלה": "2026-12-22",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "BAC"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "ea248239ff6b246ce4523381321ad015c37a05b65c41bf71c9edbeeaf013b1e7"
+   }
+  }
  }
 ]
