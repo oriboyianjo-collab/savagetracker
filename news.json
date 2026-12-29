@@ -78427,5 +78427,45 @@
     "source_hash": "b0073b8a550ee22215ad89f6d06ff8ce50d52cc45c0910eeee5552423ef02919"
    }
   }
+ },
+ {
+  "מזהה": "n-16672",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "אנבידיה (NVDA): BofA הורידה את מחיר היעד ל-180 דולר מ-280 דולר בהמלצת Buy",
+  "כותרת_en": "Nvidia (NVDA): BofA cuts the price target to $180 from $280 at Buy",
+  "summary": "אנבידיה (NVDA): BofA הורידה את מחיר היעד ל-180 דולר מ-280 דולר בהמלצת Buy",
+  "summary_en": "Nvidia (NVDA): BofA cuts the price target to $180 from $280 at Buy",
+  "טקסט": "**Not verified against a primary source**\n\nמחלקת המחקר של בנק אוף אמריקה הורידה ב-14 בדצמבר את מחיר היעד למניית אנבידיה ל-180 דולר מ-280 דולר, קיצוץ של כ-36%, תוך שמירה על המלצת Buy, לפי Investing.com וסיקורים נוספים באותו יום.\n\nהבנק נימק את ההורדה בהגברת הביקורת על ההנהלה והדיווח הכספי של אנבידיה, בלחץ תחרותי גובר מצד שבבים מותאמים אישית של לקוחות גדולים, ובסיכון שמימון מוגבל יותר אצל לקוחות ה-neocloud יאט את הצמיחה. לפי הדיווחים, גם התחזיות עודכנו מטה, ומחיר היעד החדש עדיין משקף עלייה של כ-40% ממחיר המניה.\n\nהמניה ירדה באותו יום ב-3.07% ל-123.62 דולר, סמוך לשפל של 52 שבועות.",
+  "טקסט_en": "**Not verified against a primary source**\n\nBofA Securities cut its price target on Nvidia to $180 from $280 on December 14, a cut of about 36%, while keeping a Buy rating, according to Investing.com and other coverage the same day.\n\nBofA tied the cut to heightened scrutiny of Nvidia's management and financial reporting, rising competitive pressure from large customers' custom chips, and the risk that tighter funding at neocloud customers slows growth. Reports said the bank also lowered its forecasts, and that the new target still implied roughly 40% upside from the share price.\n\nThe stock fell 3.07% that day to $123.62, near a 52-week low.",
+  "קישור": "https://www.investing.com/news/analyst-ratings/nvidia-stock-price-target-cut-to-180-from-280-by-bofa-securities-93CH-5084975",
+  "מקורות": [
+   {
+    "url": "https://www.investing.com/news/analyst-ratings/nvidia-stock-price-target-cut-to-180-from-280-by-bofa-securities-93CH-5084975",
+    "label": "Investing.com, 14 בדצמבר 2026",
+    "label_en": "Investing.com, December 14 2026"
+   },
+   {
+    "url": "https://www.fool.com/investing/2026/12/14/nvidia-stock-just-took-a-36-price-target-cut-but-bank-of-america-still-sees-40-upside-is-it-a-buy/",
+    "label": "The Motley Fool, 14 בדצמבר 2026",
+    "label_en": "The Motley Fool, December 14 2026"
+   }
+  ],
+  "source_published_date": "2026-12-14",
+  "source_date_basis": "Investing.com published at 06:38 Eastern on December 14, 2026, which is 13:38 in Jerusalem, with same-day coverage from Seeking Alpha, The Motley Fool, Proactive and Yahoo. The note itself was not read, so the card carries the marker. Historical backfill: no push.",
+  "תאריך": "2026-12-14 13:38",
+  "הועלה": "2026-12-14 13:38",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "NVDA"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "252f4502fe62959b293bd9af84ad8c50645eae40b9ca49be0a6ae2fb6651d8da"
+   }
+  }
  }
 ]
