@@ -3371,7 +3371,17 @@
       "summary": "Saint Petersburg State University has shown that a sorbent used to pull caesium and strontium from contaminated water can be sintered into a dense ceramic, closing the loop that usually leaves the cleaner itself as waste. The work is peer-reviewed laboratory science paid for by a Russian state science fund, with no company behind it yet and no test on actual radioactive liquid. A scaled run on real waste, with leaching and radiation-stability numbers, by 31 December 2027 would decide whether this leaves the bench.",
       "ticker": "University",
       "time": "09:30",
-      "title": "Saint Petersburg State University (University) turns a radioactive sponge into ceramic that barely leaches, but real waste is untested"
+      "title": "Saint Petersburg State University (University) turns a radioactive sponge into ceramic that barely leaches, but real waste is untested",
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio/spbu-ivanyukite-ceramic-2026-12-29-en-e05240c8dab48127db0d0a051489676600999be8e5b372a754e8aae850f976be-summary.mp3",
+          "durationSeconds": 32.403
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio/spbu-ivanyukite-ceramic-2026-12-29-en-e05240c8dab48127db0d0a051489676600999be8e5b372a754e8aae850f976be-full.mp3",
+          "durationSeconds": 263.348
+        }
+      }
     }
   ]
 }
