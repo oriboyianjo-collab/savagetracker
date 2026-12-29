@@ -79818,5 +79818,50 @@
     "source_hash": "4ac1f3a7b2f0a03a6fabb93f7c284231106869bf381274ff76c6126af3574559"
    }
   }
+ },
+ {
+  "מזהה": "n-16707",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "גוגל (GOOGL): ה-FBI חוקר את גניבת הקוד של מודלי ג'מיני, לפי הפייננשל טיימס",
+  "כותרת_en": "Google (GOOGL): the FBI is investigating the Gemini code theft, the Financial Times reports",
+  "summary": "גוגל (GOOGL): ה-FBI חוקר את גניבת הקוד של מודלי ג'מיני, לפי הפייננשל טיימס",
+  "summary_en": "Google (GOOGL): the FBI is investigating the Gemini code theft, the Financial Times reports",
+  "טקסט": "**Not verified against a primary source**\n\nלפי הפייננשל טיימס ב-29 בדצמבר, המצטט אדם שמכיר את הנושא, ה-FBI חוקר את מתקפת הסייבר שבה גנב האקר קוד קנייני משניים מהמודלים המתקדמים ביותר של גוגל. לפי העיתון, גוגל דיווחה על האירוע ל-FBI והיא פועלת עם הסוכנות.\n\nבנקודה אחת התיאור של הפייננשל טיימס מרחיק לכת לעומת הודעתה של גוגל: העיתון מכנה את שני המודלים המתקדמים ביותר של החברה, בעוד בהודעה של גוגל מתוארים Gemini 4 Hydrogen ו-Gemini 4 Carbon כמודלים זמינים לרוב. לפי הפייננשל טיימס, גוגל לא אישרה אם משקולות המודל נגנבו, וגם בהודעה שלה לא נאמר כמה קוד נלקח, אם נכללו בו משקולות או מי עמד מאחורי המתקפה. אלפבית דיווחה על האירוע לרשות ניירות הערך האמריקאית בטופס 8-K לפי סעיף 1.05, בלי הערכת השפעה כספית.",
+  "טקסט_en": "**Not verified against a primary source**\n\nThe Financial Times reported on December 29, citing a person familiar with the matter, that the FBI is investigating the cyber attack in which a hacker stole proprietary code from two of Google's most advanced AI models. According to the newspaper, Google has reported the incident to the FBI and is working with the agency.\n\nIn one respect the FT's account goes further than Google's own disclosure: the newspaper calls the two models Google's most advanced, while Google's post describes Gemini 4 Hydrogen and Gemini 4 Carbon as widely available models. Per the FT, Google did not confirm whether the model weights were stolen, and Google's disclosure does not say how much code was taken, whether it included weights, or who was behind the attack. Alphabet reported the incident to the SEC on Form 8-K under Item 1.05, which gives no financial impact.",
+  "קישור": "https://www.ft.com/content/85a8f4da-e83f-4b60-8903-e438df930d54",
+  "מקורות": [
+   {
+    "url": "https://www.ft.com/content/85a8f4da-e83f-4b60-8903-e438df930d54",
+    "label": "פייננשל טיימס, 29 בדצמבר 2026, מאת רייצ'ל ריס ואלה לי",
+    "label_en": "Financial Times, December 29 2026, by Rachel Rees and Ella Lee"
+   },
+   {
+    "url": "https://www.tipranks.com/news/the-fly/fbi-investigating-hack-into-google-ai-models-ft-reports-thefly-news",
+    "label": "The Fly (TipRanks), 29 בדצמבר 2026, על בסיס הפייננשל טיימס",
+    "label_en": "The Fly via TipRanks, December 29 2026, citing the FT"
+   },
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+    "label": "טופס 8-K של אלפבית, 29 בדצמבר 2026",
+    "label_en": "Alphabet Form 8-K, December 29 2026"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "The FT story was published on December 29, 2026; a syndicated copy carries a 03:11 HKT timestamp on December 30, which is 21:11 Jerusalem on December 29, and the card is stamped at that time. Only the FT's opening paragraph was readable behind the paywall, so the details of the FBI's involvement rest on the FT as relayed by The Fly, and the packet carries the carrier marker.",
+  "תאריך": "2026-12-29 21:11",
+  "הועלה": "2026-12-29 21:11",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "GOOGL"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "412d49b7d966d4b0d290ebb9ac7c12e1dcd2a6abe474699abfadcf03051ef1ce"
+   }
+  }
  }
 ]
