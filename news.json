@@ -78932,5 +78932,45 @@
     "source_hash": "2e01a0df958e711b9fd819d1d0919b46096bd05c254b9b0655b29dda18428a3e"
    }
   }
+ },
+ {
+  "מזהה": "n-16685",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "ספייס אקס (SPCX): בקשה ל-FCC להפעלת LunarLink, רשת של 605 לוויינים לתקשורת על הירח ובין כדור הארץ לירח",
+  "כותרת_en": "SpaceX (SPCX): FCC application for LunarLink, a 605-satellite network for communications on the Moon and between Earth and the Moon",
+  "summary": "ספייס אקס (SPCX): בקשה ל-FCC להפעלת LunarLink, רשת של 605 לוויינים לתקשורת על הירח ובין כדור הארץ לירח",
+  "summary_en": "SpaceX (SPCX): FCC application for LunarLink, a 605-satellite network for communications on the Moon and between Earth and the Moon",
+  "טקסט": "**Not verified against a primary source**\n\nחברת הבת של ספייס אקס, Space Exploration Holdings, הגישה ב-28 בדצמבר בקשה לרשות התקשורת הפדרלית של ארה\"ב (FCC) לקבלת רישיון לשיגור ולהפעלה של LunarLink, רשת של 605 לוויינים שנועדה לספק תקשורת על הירח ועבור חלליות בדרכן בין כדור הארץ לירח.\n\nלפי הבקשה, הרשת תכלול 288 לוויינים במסלול סביב הירח שישרתו משתמשים על פני הירח, ו-317 לוויינים במרחב שבין כדור הארץ לירח שיתמכו בצוותים על סיפון סטארשיפ ובחלליות אחרות. רוב התעבורה תועבר בקישורי לייזר לרשת סטארלינק שבמסלול נמוך סביב כדור הארץ, והמערכת תשתמש גם בתדרי רדיו.\n\nהבקשה היא שלב ראשון בלבד: ה-FCC עדיין צריך לבדוק ולאשר אותה, ולא נמסרו מועד שיגור או עלות. לפי הדיווחים, ספייס אקס מציגה את המערכת כתשתית שתאפשר גישה נוחה יותר למשימות ירח של גופים ממשלתיים, חברות וחוקרים.",
+  "טקסט_en": "**Not verified against a primary source**\n\nSpaceX subsidiary Space Exploration Holdings filed an application dated December 28 with the U.S. Federal Communications Commission for authority to launch and operate LunarLink, a 605-satellite network meant to provide communications on the Moon and for spacecraft travelling between Earth and the lunar surface.\n\nUnder the application, the network would have 288 satellites in lunar orbit serving users on the Moon and 317 satellites in cislunar space supporting crews aboard Starship and other spacecraft. Most traffic would run over laser links to the Starlink constellation in low Earth orbit, and the system would also use radio frequencies.\n\nThe filing is only a first step: the FCC still has to review and approve it, and no launch date or cost has been given. According to the reports, SpaceX presents the system as infrastructure that would make lunar missions more accessible to government agencies, companies and researchers.",
+  "קישור": "https://outerspacetoday.com/article/spacex-files-for-fcc-authority-to-build-605-satellite-lunarlink-communications-network",
+  "מקורות": [
+   {
+    "url": "https://outerspacetoday.com/article/spacex-files-for-fcc-authority-to-build-605-satellite-lunarlink-communications-network",
+    "label": "Outer Space Today, 29 בדצמבר 2026",
+    "label_en": "Outer Space Today, December 29 2026"
+   },
+   {
+    "url": "https://www.wesh.com/article/spacex-fcc-approval-lunarlink-satellite-network/74810323",
+    "label": "WESH, 29 בדצמבר 2026, 8:53 שעון החוף המזרחי",
+    "label_en": "WESH, December 29 2026, 8:53 a.m. Eastern"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "The FCC application itself was not opened; the card rests on December 29 reports of the filing, which is why it carries the carrier marker. The application is dated December 28, 2026 and was reported on December 29, with WESH updating at 8:53 a.m. Eastern (15:53 Jerusalem); the header is date-only because the reports give no single pinnable time. Fresh item: push on.",
+  "תאריך": "2026-12-29",
+  "הועלה": "2026-12-29",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "SPCX"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "d9e96ff7066b7f8f456d18011b8d6431b641fe76e659037cf9ada92aff0fb4f8"
+   }
+  }
  }
 ]
