@@ -78700,5 +78700,43 @@
     "source_hash": "477b147033e84d4595b1692ace00fe937c4ff3714792e97795109bcacfb242b7"
    }
   }
+ },
+ {
+  "מזהה": "n-16679",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "ארה\"ב: קייס-שילר ל-20 ערים עלה 2.4% בשנה באוקטובר; מדד FHFA ירד 0.6% בחודש",
+  "כותרת_en": "US housing: Case-Shiller 20-city up 2.4% y/y in October; FHFA index falls 0.6% m/m",
+  "summary": "ארה\"ב: קייס-שילר ל-20 ערים עלה 2.4% בשנה באוקטובר; מדד FHFA ירד 0.6% בחודש",
+  "summary_en": "US housing: Case-Shiller 20-city up 2.4% y/y in October; FHFA index falls 0.6% m/m",
+  "טקסט": "מדד קייס-שילר של S&P לקוטלי ל-20 הערים עלה באוקטובר ב-2.4% לעומת אוקטובר 2025, לעומת 2.6% בספטמבר, בהתאם לתחזית. המדד הלאומי עלה ב-1.9% לעומת 2.1% בספטמבר, ומדד 10 הערים ב-3.4% לעומת 3.5%. בחישוב מנוכה עונתיות עלה מדד 20 הערים ב-0.2% בחודש.\n\nלפי S&P, מחירי הבתים ירדו במונחים ריאליים זה 17 חודשים ברציפות, כשהאינפלציה עומדת על 3.7%, וריבית המשכנתה ל-30 שנה הגיעה ל-7.2% בסוף אוקטובר, יותר מנקודת אחוז מעל הרמה שלפני שנה. בין המטרופולינים הובילה שיקגו עם עלייה שנתית של 6.5%, אחריה ניו יורק 5.3% ומיאמי 4.7%.\n\nמדד FHFA לבתים צמודי קרקע ירד באוקטובר ב-0.6% לעומת ספטמבר בניכוי עונתי; נתון ספטמבר תוקן מעלייה של 0.0% ל-0.1%. לעומת השנה הקודמת עלה המדד ב-1.5%. בין תשעת מחוזות המפקד נעו השינויים החודשיים מירידה של 2.2% במחוז מערב-דרום-מרכז לעלייה של 0.3% במזרח-דרום-מרכז, והשינויים השנתיים מ-0.7%- ל-3.9%.",
+  "טקסט_en": "The S&P Cotality Case-Shiller 20-city index rose 2.4% in October from a year earlier, down from 2.6% in September and in line with the forecast. The national index rose 1.9%, down from 2.1% in September, and the 10-city index 3.4%, down from 3.5%. On a seasonally adjusted basis the 20-city index rose 0.2% in the month.\n\nAccording to S&P, home prices have now fallen in real terms for 17 consecutive months, with inflation at 3.7%, and the 30-year mortgage rate reached 7.2% by the end of October, more than a full percentage point above a year earlier. Chicago led the metros with a 6.5% annual gain, followed by New York at 5.3% and Miami at 4.7%.\n\nThe FHFA house price index fell 0.6% in October from September on a seasonally adjusted basis; the September figure was revised up to 0.1% from 0.0%. Prices were up 1.5% from a year earlier. Across the nine census divisions monthly changes ranged from a 2.2% decline in the West South Central division to a 0.3% gain in East South Central, and annual changes from -0.7% to 3.9%.",
+  "קישור": "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20261229-1486180/1486180_cshomeprice-release-1229.pdf",
+  "מקורות": [
+   {
+    "url": "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20261229-1486180/1486180_cshomeprice-release-1229.pdf",
+    "label": "הודעה לעיתונות של S&P דאו ג'ונס אינדקסים, 29 בדצמבר 2026",
+    "label_en": "S&P Dow Jones Indices press release, December 29 2026"
+   },
+   {
+    "url": "https://www.fhfa.gov/news/news-release/fhfa-house-price-index-down-0.6-percent-in-october-up-1.5-percent-from-last-year",
+    "label": "הודעת FHFA, 29 בדצמבר 2026",
+    "label_en": "FHFA news release, December 29 2026"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "Both releases were published at 9:00 a.m. Eastern on December 29, 2026, which is 16:00 in Jerusalem, and both were read directly. Fresh item: publish time, push on.",
+  "תאריך": "2026-12-29 16:00",
+  "הועלה": "2026-12-29 16:00",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "4b43389b2379b0b56b99e5fd00f48fd01aea9a1e0687816b1eb0471a7f61187e"
+   }
+  }
  }
 ]
