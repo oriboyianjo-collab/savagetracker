@@ -79045,5 +79045,40 @@
     "source_hash": "a5747dffdf3396d94052498944752dd776f44a69fe424f51f9d923e23aaf9125"
    }
   }
+ },
+ {
+  "מזהה": "n-16688",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "מרק (MRK): ה-FDA קיבל לבדיקה את הבקשה לביוסימילר SB27 של סמסונג ביואפיס לתרופה קיטרודה",
+  "כותרת_en": "Merck (MRK): FDA accepts for review Samsung Bioepis's SB27 biosimilar application for Keytruda",
+  "summary": "מרק (MRK): ה-FDA קיבל לבדיקה את הבקשה לביוסימילר SB27 של סמסונג ביואפיס לתרופה קיטרודה",
+  "summary_en": "Merck (MRK): FDA accepts for review Samsung Bioepis's SB27 biosimilar application for Keytruda",
+  "טקסט": "סמסונג ביואפיס הודיעה ב-29 בדצמבר כי רשות המזון והתרופות של ארה\"ב (FDA) קיבלה לבדיקה את בקשת רישום התרופה (BLA) ל-SB27, מועמד לביוסימילר של התרופה קיטרודה (פמברוליזומאב) של מרק.\n\nלפי ההודעה, הבקשה מבוססת על חבילת נתונים אנליטיים, פרה-קליניים וקליניים, ובהם מחקר פאזה 3 אקראי ב-555 מטופלים. קבלת בקשה לבדיקה אינה אישור שיווק.\n\nביונג אין ג'ונג, סגן נשיא בכיר ומנהל חטיבת הרגולציה בחברה, אמר כי מדובר בצעד משמעותי בהרחבת תיק האונקולוגיה.",
+  "טקסט_en": "Samsung Bioepis said on December 29 that the U.S. Food and Drug Administration has accepted for review the Biologics License Application for SB27, an investigational biosimilar candidate referencing Merck's Keytruda (pembrolizumab).\n\nAccording to the release, the application rests on analytical, nonclinical and clinical data including a randomized Phase 3 study of 555 patients. Acceptance for review is not a marketing approval.\n\nByoung In Jung, executive vice president and head of the regulatory affairs division, called it a significant step in expanding the company's oncology portfolio.",
+  "קישור": "https://www.businesswire.com/news/home/20261229190807/en/U.S.-FDA-Accepts-for-Review-BLA-for-SB27-Samsung-Bioepis-Proposed-Biosimilar-to-Keytruda-Pembrolizumab",
+  "מקורות": [
+   {
+    "url": "https://www.businesswire.com/news/home/20261229190807/en/U.S.-FDA-Accepts-for-Review-BLA-for-SB27-Samsung-Bioepis-Proposed-Biosimilar-to-Keytruda-Pembrolizumab",
+    "label": "הודעת סמסונג ביואפיס, 29 בדצמבר 2026",
+    "label_en": "Samsung Bioepis release, December 29 2026"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "Samsung Bioepis's own release, read directly, so no carrier marker; the FDA acceptance was announced December 29, 2026. Header is date-only because the release carries a date without a time. Fresh item: push on.",
+  "תאריך": "2026-12-29",
+  "הועלה": "2026-12-29",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "MRK"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "a336de115a37a9c8392e0d97465ec16478d518861ca62185758c6d8ddcc43c4d"
+   }
+  }
  }
 ]
