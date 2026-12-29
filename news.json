@@ -78894,5 +78894,43 @@
     "source_hash": "476c90f4d13dd7813a8c910f79ec2ec1607194cf7a6230cb4565b1cb811fb658"
    }
   }
+ },
+ {
+  "מזהה": "n-16684",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "קובה: ניתוח תמונות לוויין מראה לפחות שני מבנים שנהרסו בנמל הוואנה ולפחות שמונה שניזוקו",
+  "כותרת_en": "Cuba: satellite analysis shows at least two buildings destroyed and at least eight damaged at Havana's port",
+  "summary": "קובה: ניתוח תמונות לוויין מראה לפחות שני מבנים שנהרסו בנמל הוואנה ולפחות שמונה שניזוקו",
+  "summary_en": "Cuba: satellite analysis shows at least two buildings destroyed and at least eight damaged at Havana's port",
+  "טקסט": "ניתוח של סוכנות הידיעות AFP לתמונות לוויין של חברת Planet Labs מראה כי לפחות שני מבנים בנמל הוואנה נהרסו חלקית או לחלוטין, לאחר התקיפה האמריקאית בקובה; לפי AFP, ייתכן שמבנים נוספים בסביבה הקרובה ניזוקו. התמונות הושוו לתצלום האחרון הזמין של החברה, שצולם ב-24 באוגוסט.\n\nלפי AFP, שני המבנים היו במרחק 150 מטר זה מזה, כל אחד באורך של כ-40 מטר וברוחב של כ-10 מטר, ואחד מהם במרחק 60 מטר מקו המים. בבניין גדול מצפון למספנה נראו סימנים על הגג, אך מקורם לא היה ברור.\n\nהוושינגטון פוסט דיווח, על בסיס תמונות וסרטונים מהמקום, כי בניין אחד נהרס כליל ולפחות שבעה אחרים ניזוקו, חלקם קשה, וכי הפגיעה התרכזה במתקן הצבאי בנמל. נשיא ארה\"ב דונלד טראמפ הודיע ביום שני כי התקיפה נועדה להשמיד את תוכנית הכטב\"מים והטילים של קובה ושהיא הרסה מתקן צבאי ומספנה בנמל.",
+  "טקסט_en": "AFP's analysis of Planet Labs satellite images shows at least two buildings at Havana's port partially or completely destroyed after the U.S. strikes on Cuba, and that other buildings nearby may have been damaged. The images were compared with the most recent available one from the imaging company, taken on August 24.\n\nAccording to AFP, the two buildings were 150 metres apart, each about 40 metres long and 10 metres wide, and one of them 60 metres from the water's edge. Marks were visible on the roof of a large building north of the shipyard, though their origin was unclear.\n\nThe Washington Post reported, based on photos and videos from the scene, that one building was leveled and at least seven others were damaged, some severely, with the impact concentrated in the military installation at the port. President Donald Trump said on Monday that the strike was meant to take out Cuba's drone and missile program and that it destroyed a military facility and a naval shipyard in the port.",
+  "קישור": "https://www.afp.com/en/least-two-buildings-destroyed-us-hit-havana-port-satellite-analysis",
+  "מקורות": [
+   {
+    "url": "https://www.afp.com/en/least-two-buildings-destroyed-us-hit-havana-port-satellite-analysis",
+    "label": "AFP, 29 בדצמבר 2026",
+    "label_en": "AFP, December 29 2026"
+   },
+   {
+    "url": "https://www.washingtonpost.com/investigations/2026/12/28/photos-videos-show-extent-damage-us-strikes-cuba/",
+    "label": "וושינגטון פוסט, 28-29 בדצמבר 2026",
+    "label_en": "Washington Post, December 28-29 2026"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "AFP published its image analysis on December 29, 2026 and the Washington Post's visual investigation was updated late on December 28; neither carries a time in a zone that can be pinned, so the header is date-only. Both outlets did the imagery analysis themselves rather than relaying a statement, so there is no carrier marker. Fresh item: push on.",
+  "תאריך": "2026-12-29",
+  "הועלה": "2026-12-29",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "2e01a0df958e711b9fd819d1d0919b46096bd05c254b9b0655b29dda18428a3e"
+   }
+  }
  }
 ]
