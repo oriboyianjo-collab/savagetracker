@@ -78297,5 +78297,45 @@
     "source_hash": "af57221cf8b7554e8606c4bca54ebc1def0e573259753e2d6a495074a440bef1"
    }
   }
+ },
+ {
+  "מזהה": "n-16669",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "ג׳יי.פי מורגן (JPM) סייע בהעברת 747 מיליון דולר מזין (Zain) לממשלת סוריה תמורת רישיון סלולר",
+  "כותרת_en": "JPMorgan (JPM) helped move a $747 million payment from Zain to Syria's government for a mobile licence",
+  "summary": "ג׳יי.פי מורגן (JPM) סייע בהעברת 747 מיליון דולר מזין (Zain) לממשלת סוריה תמורת רישיון סלולר",
+  "summary_en": "JPMorgan (JPM) helped move a $747 million payment from Zain to Syria's government for a mobile licence",
+  "טקסט": "**Not verified against a primary source**\n\nג׳יי.פי מורגן צ׳ייס סייע בהעברת תשלום של 747 מיליון דולר מחברת התקשורת הכוויתית זין (Zain) לממשלת סוריה, תמורת רישיון להפעלת רשת סלולרית במדינה, כך דיווחה בלומברג ב-29 בדצמבר מפי מקורות יודעי דבר. דוברי ג׳יי.פי מורגן סירבו להגיב, והבנק לא פירט את תפקידו בעסקה.\n\nהתשלום הגיע אחרי חודשי מו״מ, ובמסגרת ההסכם קיבלה זין רישיון להפעיל רשת סלולרית שנייה בסוריה; זין אישרה ביוני כי זכתה ברישיון בהצעה של 747 מיליון דולר במכרז בינלאומי. שר האוצר הסורי, מוחמד יסר ברנייה, אמר לבלומברג כי העסקה מסמנת את חזרתה של סוריה לשווקים הפיננסיים העולמיים ועשויה לשמש תקדים לתשלומים חוצי גבולות ולהשקעות זרות.\n\nארה״ב סיימה את תוכנית הסנקציות המקיפה על סוריה ביוני 2025, אך משרד האוצר האמריקאי מסר כי נותרו הגבלות על אנשים וגופים מסומנים. לפי הדיווח, משרד התקשורת הסורי פעל עם גורמים בינלאומיים כדי לפתור סוגיות משפטיות וכספיות הקשורות ליציאת מפעילת הרישיון הקודמת, MTN מדרום אפריקה.",
+  "טקסט_en": "**Not verified against a primary source**\n\nJPMorgan Chase helped facilitate a $747 million payment from Kuwait's Zain to Syria's government for a licence to operate a mobile network in the country, Bloomberg reported on December 29, citing people with direct knowledge. JPMorgan representatives declined to comment and the bank's exact role was not disclosed.\n\nThe transfer followed months of negotiations and came under an agreement granting Zain the licence; Zain confirmed in June that it had won it with a $747 million bid in an international tender. Syria's finance minister, Mohammed Yisr Barnieh, told Bloomberg the transaction signalled Syria's reconnection with global financial markets and could set a precedent for cross-border payments and foreign investment.\n\nThe United States ended its comprehensive sanctions programme on Syria in June 2025 while keeping restrictions on designated people and entities. The report said Syria's communications ministry worked with international firms to resolve legal and financial issues around the exit of the previous licence holder, MTN Group of South Africa.",
+  "קישור": "https://www.forbesmiddleeast.com/industry/telecommunications/jpmorgan-reportedly-facilitates-zains-$747-million-payment-to-syria",
+  "מקורות": [
+   {
+    "url": "https://www.forbesmiddleeast.com/industry/telecommunications/jpmorgan-reportedly-facilitates-zains-$747-million-payment-to-syria",
+    "label": "Forbes המזרח התיכון (בלומברג), 29 בדצמבר",
+    "label_en": "Forbes Middle East (Bloomberg), December 29"
+   },
+   {
+    "url": "https://www.itiger.com/news/2695425947",
+    "label": "MT Newswires, 29 בדצמבר",
+    "label_en": "MT Newswires, December 29"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "Forbes Middle East carried the Bloomberg report at 07:03 Gulf time on December 29, 2026, which is 05:03 in Jerusalem, with MT Newswires publishing a market-chatter version later in the morning. The underlying Bloomberg story relies on unnamed sources and JPMorgan declined to comment, so the card carries the marker. Fresh item: push on.",
+  "תאריך": "2026-12-29 05:03",
+  "הועלה": "2026-12-29 05:03",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "JPM"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "8080b45f6ea707917825d5e931220372616c4eb9f224bbcb71e48712f6411c6d"
+   }
+  }
  }
 ]
