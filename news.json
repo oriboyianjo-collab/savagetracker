@@ -78625,5 +78625,45 @@
     "source_hash": "e6cfc91b5c83acf45b462e659819af722994801b12684106cc03e197063bf4e8"
    }
   }
+ },
+ {
+  "מזהה": "n-16677",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "וואבטק (WAB): פנמרק ריסרץ' מתחילה כיסוי בהמלצת Hold עם מחיר יעד של 281.02 דולר",
+  "כותרת_en": "Wabtec (WAB): Penmark Research starts coverage at Hold with a $281.02 price target",
+  "summary": "וואבטק (WAB): פנמרק ריסרץ' מתחילה כיסוי בהמלצת Hold עם מחיר יעד של 281.02 דולר",
+  "summary_en": "Wabtec (WAB): Penmark Research starts coverage at Hold with a $281.02 price target",
+  "טקסט": "פנמרק ריסרץ' פתחה ב-29 בדצמבר כיסוי למניית וואבטק בהמלצת Hold ובמחיר יעד של 281.02 דולר ל-12 חודשים, מול מחיר של 290.83 דולר ב-24 בדצמבר, כלומר תשואה צפויה שלילית של 2.9% כולל דיבידנד.\n\nהנימוק: צבר ההזמנות של החברה, 31.4 מיליארד דולר, תומך בראות הרווחים, אך מחיר המניה כבר מגלם שיפור מרווחים בשיא. פנמרק מצפה שקצב שיפור הרווח התפעולי המתואם יקטן בחצי ב-2027, ושהרווח למניה ב-2027 יהיה כ-5% מתחת לתחזית הקונצנזוס.\n\nלפי בית המחקר, הרווח התפעולי המתואם עלה מ-15.9% ב-2021 ל-20.3% ב-2025, והתחזית ל-2026 היא 22.0%. פעילות המשא שימשה 72% מהמכירות ב-2025 ו-81% מהרווח התפעולי במגזרים, והשירות והשוק המשני של פעילות התחבורה היו 43% מהמכירות. כ-24,600 קטרים של וואבטק נמצאים בשירות.",
+  "טקסט_en": "Penmark Research started coverage of Wabtec on December 29 with a Hold rating and a 12-month price target of $281.02, against a December 24 price of $290.83, an expected negative return of 2.9% including the dividend.\n\nThe reasoning: the company's $31.4 billion order book is already reflected in a share price that assumes peak margins. Penmark expects the pace of adjusted operating margin gains to halve in 2027 and sees 2027 earnings per share about 5% below the consensus forecast.\n\nAccording to the research house, the adjusted operating margin rose from 15.9% in 2021 to 20.3% in 2025, with 22.0% expected for 2026. Freight was 72% of 2025 sales and 81% of segment operating profit, and services plus the Transit aftermarket were 43% of sales. About 24,600 Wabtec locomotives are in service.",
+  "קישור": "https://penmarkresearch.com/reports/wab-initiation-2026-12-29",
+  "מקורות": [
+   {
+    "url": "https://penmarkresearch.com/reports/wab-initiation-2026-12-29",
+    "label": "פנמרק ריסרץ', דוח פתיחת כיסוי, 29 בדצמבר 2026",
+    "label_en": "Penmark Research initiation report, December 29 2026"
+   },
+   {
+    "url": "https://www.ad-hoc-news.de/boerse/news/corporate-news/wabtec-aktie-penmark-startet-mit-hold-und-281-02-dollar/70709069",
+    "label": "AD HOC NEWS, 29 בדצמבר 2026",
+    "label_en": "AD HOC NEWS, December 29 2026"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "Penmark's own report carries the date December 29, 2026 without a time, so the header is date-only. The price reference is the December 24 close of $290.83 as stated in the report. Fresh item: push on.",
+  "תאריך": "2026-12-29",
+  "הועלה": "2026-12-29",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "WAB"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "00902eee68665aaec38e39dd8de89a996e0c469b1faf366deffc9f42fd2b558f"
+   }
+  }
  }
 ]
