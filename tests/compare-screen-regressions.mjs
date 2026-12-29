@@ -313,4 +313,95 @@ const row = (sym, ret, hidden) => ({ sym, ret, hidden: !!hidden, name: sym, colo
   console.log('PASS card display unchanged: quote end, base and end returned as they are, only the % withheld');
 }
 
+// 17. Delete, the draft and the name field: the review fixes on the state layer
+{
+  /* the bottom Delete on an open saved comparison leaves an empty new comparison */
+  const saved = C.normState({ items: [{ sym: 'NVDA' }, { sym: 'GOLD' }], range: '1Y', list: { kind: 'saved', id: 'c1', name: 'Macro' } });
+  const blank = C.blankNew(saved);
+  assert.deepEqual(J(blank.items), []);
+  assert.deepEqual(J(blank.hidden), []);
+  assert.deepEqual(J(blank.list), { kind: 'new', id: '', name: '' }, 'the label goes back to New comparison');
+  assert.equal(blank.dirty, false);
+  assert.equal(blank.range, '1Y', 'the period stays');
+  assert.equal(blank.draft, null);
+
+  /* the draft of another list survives that Delete */
+  const withDraft = C.normState({ items: [{ sym: 'NVDA' }], list: { kind: 'portfolio' }, draft: { items: [{ sym: 'BTC.CM=' }], hidden: [], range: '3M', at: 5 } });
+  const kept = C.blankNew(withDraft);
+  assert.deepEqual(J(kept.items), []);
+  assert.deepEqual(J(kept.draft.items.map(i => i.sym)), ['BTC.CM='], 'emptying the screen keeps an unrelated draft');
+
+  /* opening the draft keeps it dirty, so a second switch parks it again instead of dropping it */
+  const draftOpen = C.switchState(C.normState({ items: [], draft: { items: [{ sym: 'NVDA' }, { sym: 'GOLD' }], hidden: ['GOLD'], range: '1Y', at: 9 } }),
+    { kind: 'draft', items: [{ sym: 'NVDA' }, { sym: 'GOLD' }], hidden: ['GOLD'], range: '1Y', at: 20 });
+  assert.equal(draftOpen.dirty, true, 'an opened draft is still unsaved work');
+  assert.equal(draftOpen.draft, null, 'it is on screen, not parked');
+  const reparked = C.parkDraft(draftOpen, 21);
+  assert.deepEqual(J(reparked.items.map(i => i.sym)), ['NVDA', 'GOLD'], 'switching away from the draft parks it again');
+  assert.deepEqual(J(reparked.hidden), ['GOLD']);
+  assert.equal(reparked.range, '1Y');
+
+  /* switching to a saved list parks the draft that was on screen */
+  const onSaved = C.switchState(draftOpen, { kind: 'saved', id: 'c1', items: [{ sym: 'SPX' }], at: 22 });
+  assert.equal(onSaved.dirty, false);
+  assert.deepEqual(J(onSaved.draft.items.map(i => i.sym)), ['NVDA', 'GOLD'], 'the draft that was on screen is parked');
+
+  /* saving that saved list does not throw the draft away; saving the draft itself does */
+  const afterOther = C.afterSave(onSaved, { id: 'c1', name: 'Macro' });
+  assert.deepEqual(J(afterOther.draft.items.map(i => i.sym)), ['NVDA', 'GOLD'], 'saving another list keeps the unrelated draft');
+  assert.equal(afterOther.list.kind, 'saved');
+  assert.equal(afterOther.list.id, 'c1');
+  assert.equal(afterOther.dirty, false);
+  const afterDraft = C.afterSave(draftOpen, { id: 'c9', name: 'Mine' });
+  assert.equal(afterDraft.draft, null, 'saving the draft consumes it');
+  assert.equal(afterDraft.list.kind, 'saved');
+
+  /* a switch from a clean screen parks nothing */
+  const clean = C.switchState(C.normState({ items: [{ sym: 'SPX' }], list: { kind: 'saved', id: 'c1' } }), { kind: 'wl', id: 'w1', items: [{ sym: 'SPX' }] });
+  assert.equal(clean.dirty, false);
+  assert.equal(clean.draft, null);
+  assert.deepEqual(J(clean.list), { kind: 'wl', id: 'w1', name: '' });
+
+  /* a crypto row hides and shows under the shared key (normState used to build known from the raw symbol) */
+  const crypto = C.normState({ items: [{ sym: 'BTC.CM=' }, { sym: 'NVDA' }], hidden: ['btc.cm='] });
+  assert.deepEqual(J(crypto.hidden), ['BTC'], 'BTC.CM= is kept hidden under the shared key');
+  assert.deepEqual(J(C.visible(crypto).map(i => i.sym)), ['NVDA']);
+  assert.equal(C.isHidden(crypto, 'BTC.CM='), true);
+  assert.deepEqual(J(C.toggle(crypto, 'BTC.CM=').hidden), [], 'and it comes back on one tap');
+  console.log('PASS delete / draft / name-field state: blank new comparison, unrelated draft kept, draft re-parks, crypto hidden by keyOf');
+}
+
+// 18. the screen wires those states, and the release carries the new version everywhere
+{
+  const js = read('compare.js');
+  const body = (re) => { const m = js.match(re); assert.ok(m, String(re)); return m[0]; };
+  const del = body(/function deleteSaved\(id, opt\)[\s\S]*?\n  \}/);
+  assert.ok(/if \(!confirm\(/.test(del), 'deleting a saved comparison still asks first');
+  assert.ok(/C\.blankNew\(st\)/.test(del), 'deleting the open comparison empties the screen');
+  assert.ok(/if \(o\.keepMenu\) \{ closeActions\(\); buildMenu\(\); renderHead\(\); \} else \{ closeMenu\(\); \}/.test(del), 'the menu trash keeps the menu open, the bottom Delete closes it');
+  const clr = body(/const clr = \$\('cmpClear'\)[\s\S]*?\n    \}\);/);
+  assert.ok(/deleteSaved\(st\.list\.id\)/.test(clr), 'the bottom Delete deletes the open saved comparison');
+  assert.ok(/C\.blankNew\(st\)/.test(clr), 'anything else is emptied back to a new comparison');
+  assert.ok(!/openList\(|buildMenu\(|openMenu\(/.test(clr), 'the bottom Delete never opens the selector menu');
+  const commit = body(/function commitNameField\(\)[\s\S]*?\n  \}/);
+  assert.ok(/if \(!st\.items\.length\) \{ closeNameField\(\); D\.toast\(T\('cmp-51'/.test(commit), 'nothing to save closes the name field');
+  assert.ok(/C\.afterSave\(st, \{ id: res\.id, name \}\)/.test(commit), 'saving keeps an unrelated draft');
+  const open = body(/function openList\(kind, id\)[\s\S]*?\n  \}/);
+  assert.ok(/closeNameField\(\);/.test(open), 'switching lists closes the name field');
+  assert.ok(/C\.switchState\(st, \{ kind, id, items: all, hidden, range, at: Date\.now\(\) \}\)/.test(open));
+  assert.ok(/function close\(\) \{ stopRefresh\(\); closeMenu\(\); closePicker\(\); closeNameField\(\); killChart\(\); \}/.test(js), 'leaving the screen closes the name field');
+  assert.ok(/dirty: kind === 'draft'/.test(js), 'an opened draft stays dirty');
+  const pick = body(/const pick = \$\('cmpPick'\)[\s\S]*?\n    \}\);/);
+  assert.ok(/C\.remove\(st, sym\)/.test(pick), 'a checkmark tap takes the instrument off the chart');
+  assert.ok(/pickerSearch\(\);/.test(pick), 'and the picker redraws its marks');
+
+  const html = read('index.html');
+  assert.match(html, /const APP_VER = 505;/);
+  assert.match(read('sw.js'), /portfolio-shell-v505/);
+  const notes = JSON.parse(read('whatsnew.json'));
+  assert.ok(notes.v505 && notes.v505.he.length && notes.v505.en.length, 'the version carries a bilingual whatsnew entry');
+  assert.ok([].concat(notes.v505.he, notes.v505.en).every(l => l.length <= 45), 'every note line fits the two-line summary');
+  console.log('PASS Delete, name field, draft and picker wiring; v505 in APP_VER, the SW cache and whatsnew');
+}
+
 console.log('compare screen regressions: all checks passed');

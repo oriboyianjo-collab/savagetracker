@@ -190,10 +190,43 @@
     };
   }
 
+  /* the state after switching to a list: the screen it replaces is parked as the draft unless it is clean.
+     An opened draft stays dirty, so switching away from it again parks it instead of dropping it. */
+  function switchState(state, opt) {
+    const st = state || {}, o = opt || {};
+    const kind = KINDS.includes(o.kind) ? o.kind : 'new';
+    const withColor = [];
+    dedupe(o.items || []).slice(0, MAX_ITEMS).forEach(r => withColor.push(Object.assign({}, r, { color: r.color || colorFor(withColor, r.sym) })));
+    return normState({
+      items: withColor,
+      hidden: (o.hidden || []).map(keyOf),
+      range: o.range || st.range,
+      list: { kind, id: kind === 'saved' || kind === 'wl' ? String(o.id || '') : '', name: '' },
+      dirty: kind === 'draft',
+      draft: kind === 'draft' ? null : (parkDraft(st, o.at) || st.draft)
+    });
+  }
+
+  /* Delete on anything that is not a saved comparison leaves an empty new comparison: same period, draft untouched */
+  function blankNew(state) {
+    const st = state || {};
+    return normState({ range: st.range, list: { kind: 'new', id: '', name: '' }, dirty: false, draft: st.draft });
+  }
+
+  /* saving turns the screen into the saved list; a draft parked from another list is left alone */
+  function afterSave(state, opt) {
+    const st = state || {}, o = opt || {};
+    return normState(Object.assign({}, st, {
+      list: { kind: 'saved', id: String(o.id || ''), name: String(o.name || '') },
+      dirty: false,
+      draft: st.list && st.list.kind === 'draft' ? null : st.draft
+    }));
+  }
+
   function normState(j) {
     const st = j && typeof j === 'object' ? j : {};
     const items = normItems(Array.isArray(st.items) ? st.items : []);
-    const known = new Set(items.map(i => i.sym));
+    const known = new Set(items.map(i => keyOf(i.sym)));   // keyOf, not the raw symbol: BTC.CM= hides like BTC
     let list = st.list && typeof st.list === 'object' ? st.list : null;
     if (!list) {                                   // v1 stored the open list as a source string
       const src = typeof st.source === 'string' ? st.source : '';
@@ -222,7 +255,7 @@
   g.CompareCore = {
     KEY, LISTS_KEY, PALETTE, RANGES, MAX_ITEMS, KINDS,
     keyOf, dedupe, merge, normItems, sortRows, hiddenSet, visible, isHidden, toggle, remove, clearAll, hideAll, showAll,
-    normalize, colorFor, valueAt, itemsEqual, normLists, listById, nameTaken, saveCurrentList, renameList, updateList, deleteList, menuModel, parkDraft, normState
+    normalize, colorFor, valueAt, itemsEqual, normLists, listById, nameTaken, saveCurrentList, renameList, updateList, deleteList, menuModel, parkDraft, switchState, blankNew, afterSave, normState
   };
 
   // ---------------------------------------------------------------- screen
@@ -290,7 +323,13 @@
     set('cmpAddLbl', 'cmp-06', 'הוספה');
     set('cmpAdd2Lbl', 'cmp-07', 'הוספת נייר');
     set('cmpListTitle', 'cmp-08', 'בגרף');
-    set('cmpClear', 'cmp-11', 'ניקוי הכול');
+    set('cmpClear', 'cmp-65', 'מחיקה');
+    set('cmpSave2', 'cmp-64', 'שמירה');
+    set('cmpNameOk', 'cmp-64', 'שמירה');
+    const nx = $('cmpNameX');
+    if (nx) nx.setAttribute('aria-label', T('cmp-67', 'ביטול'));
+    const ni = $('cmpNameIn');
+    if (ni) { ni.placeholder = T('cmp-66', 'שם ההשוואה'); ni.setAttribute('aria-label', T('cmp-66', 'שם ההשוואה')); }
     set('cmpPickClose', 'cmp-31', 'סיום');
     const q = $('cmpPickQ');
     if (q) { q.placeholder = T('cmp-12', 'חיפוש מניה, תעודה, מדד, אג״ח, סחורה או מט״ח'); q.setAttribute('aria-label', T('cmp-12', 'חיפוש נייר להוספה')); }
@@ -372,6 +411,7 @@
 
   /* ---------------- selector menu ---------------- */
   const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
+  const TRASH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4.5A1.5 1.5 0 0 1 9.5 3h5A1.5 1.5 0 0 1 16 4.5V6"/><path d="M5.5 6l1 13.2A2 2 0 0 0 8.5 21h7a2 2 0 0 0 2-1.8L18.5 6"/><path d="M10 10.5v6M14 10.5v6"/></svg>';
 
   function menuRow(o) {
     const attrs = ' data-cmp-open="' + D.esc(o.kind) + '"' + (o.id ? ' data-id="' + D.esc(o.id) + '"' : '');
@@ -380,8 +420,9 @@
       '<span class="cmp-mtick" aria-hidden="true">' + (o.active ? CHECK : '') + '</span>' +
       '<span class="cmp-mname">' + D.esc(o.label) + '</span>' +
       '<span class="cmp-mcount num">' + o.count + '</span></button>' +
-      (o.kind === 'saved' ? '<button type="button" class="cmp-dots" data-cmp-dots="' + D.esc(o.id) + '" aria-haspopup="menu" aria-expanded="' + (actionFor === o.id) + '"' +
-        ' aria-label="' + D.esc(T('cmp-41', 'פעולות ברשימה')) + '">&#8943;</button>' : '') +
+      /* only a saved comparison can be deleted: portfolio and watchlists belong to the rest of the app */
+      (o.kind === 'saved' ? '<button type="button" class="cmp-del" data-cmp-del="' + D.esc(o.id) + '"' +
+        ' aria-label="' + D.esc(T('cmp-65', 'מחיקה')) + '" title="' + D.esc(T('cmp-65', 'מחיקה')) + '">' + TRASH + '</button>' : '') +
       '</div>';
   }
 
@@ -392,12 +433,8 @@
     try { port = fromPositions(D.positions()); } catch (e) { port = []; }
     const model = C.menuModel({ state: st, lists, watchlists: D.watchlists(), portfolioItems: port });
     const parts = [];
-    parts.push('<div class="cmp-msec">' + D.esc(T('cmp-43', 'תיק')) + '</div>' +
-      menuRow({ kind: 'portfolio', id: '', label: T('cmp-04', 'תיק'), count: model.portfolio.count, active: model.portfolio.active }));
-    parts.push('<div class="cmp-msec">' + D.esc(T('cmp-25', 'רשימות מעקב')) + '</div>');
-    parts.push(model.watchlists.length
-      ? model.watchlists.map(w => menuRow({ kind: 'wl', id: w.id, label: w.name, count: w.count, active: w.active })).join('')
-      : '<div class="cmp-mnone">' + D.esc(T('cmp-44', 'אין רשימות מעקב')) + '</div>');
+    /* v505: the saved comparisons come first, then the portfolio, then the watchlists.
+       Saving is a button on the screen, so the menu no longer carries a save row. */
     parts.push('<div class="cmp-msec">' + D.esc(T('cmp-45', 'ההשוואות שלי')) + '</div>');
     parts.push(model.comparisons.length
       ? model.comparisons.map(c => menuRow({
@@ -406,8 +443,12 @@
         count: c.count, active: c.active
       })).join('')
       : '<div class="cmp-mnone">' + D.esc(T('cmp-46', 'אין השוואות שמורות')) + '</div>');
-    parts.push('<button type="button" class="cmp-msave" id="cmpSaveList"' + (model.canSave ? '' : ' disabled') + '>' +
-      '<span aria-hidden="true">+</span> ' + D.esc(T('cmp-47', 'שמירת הרשימה הנוכחית')) + '</button>');
+    parts.push('<div class="cmp-msec">' + D.esc(T('cmp-43', 'תיק')) + '</div>' +
+      menuRow({ kind: 'portfolio', id: '', label: T('cmp-04', 'תיק'), count: model.portfolio.count, active: model.portfolio.active }));
+    parts.push('<div class="cmp-msec">' + D.esc(T('cmp-25', 'רשימות מעקב')) + '</div>');
+    parts.push(model.watchlists.length
+      ? model.watchlists.map(w => menuRow({ kind: 'wl', id: w.id, label: w.name, count: w.count, active: w.active })).join('')
+      : '<div class="cmp-mnone">' + D.esc(T('cmp-44', 'אין רשימות מעקב')) + '</div>');
     menu.innerHTML = parts.join('');
     menu.hidden = false;
   }
@@ -742,37 +783,47 @@
       if (!d) return;
       items = d.items.slice(); hidden = d.hidden.slice(); range = d.range;
     }
-    const parked = C.parkDraft(st, Date.now()) || st.draft;
     const all = C.dedupe(items);
     if (all.length > C.MAX_ITEMS) D.toast(T('cmp-61', 'נטענו רק 24 הניירות הראשונים') + ' (' + all.length + ')');
-    const rows = all.slice(0, C.MAX_ITEMS);
-    const withColor = [];
-    rows.forEach(r => withColor.push(Object.assign({}, r, { color: r.color || C.colorFor(withColor, r.sym) })));
-    st = C.normState({
-      items: withColor, hidden, range,
-      list: { kind, id: kind === 'saved' || kind === 'wl' ? String(id || '') : '', name: '' },
-      dirty: false,
-      draft: kind === 'draft' ? null : parked
-    });
+    closeNameField();                                  // a half-typed name never follows the user to another list
+    st = C.switchState(st, { kind, id, items: all, hidden, range, at: Date.now() });
     save(); closeMenu(); renderAll();
   }
 
-  function saveCurrent() {
+  /* the name is asked for in a small field on the screen, never in a browser prompt */
+  function nameFieldOpen() { const bar = $('cmpNameBar'); return !!(bar && !bar.hidden); }
+  function openNameField() {
     if (!st.items.length) { D.toast(T('cmp-51', 'אין ניירות לשמירה')); return; }
+    const foot = $('cmpFoot');
+    const bar = $('cmpNameBar');
+    const inp = $('cmpNameIn');
+    if (!foot || !bar || !inp) return;
     const cur = st.list.kind === 'saved' ? C.listById(lists, st.list.id) : null;
-    const suggest = cur ? cur.name : currentLabel();
-    const raw = prompt(T('cmp-52', 'שם ההשוואה:'), suggest);
-    if (raw == null) return;
-    const name = String(raw).trim().slice(0, 40);
-    if (!name) return;
+    inp.value = cur ? cur.name : (st.list.kind === 'new' ? '' : currentLabel());
+    foot.hidden = true; bar.hidden = false;
+    try { inp.focus(); inp.select(); } catch (e) { }
+  }
+  function closeNameField() {
+    const foot = $('cmpFoot'), bar = $('cmpNameBar');
+    if (bar) bar.hidden = true;
+    if (foot) foot.hidden = false;
+  }
+  function commitNameField() {
+    const inp = $('cmpNameIn');
+    if (!inp) return;
+    if (!st.items.length) { closeNameField(); D.toast(T('cmp-51', 'אין ניירות לשמירה')); return; }
+    const name = String(inp.value || '').trim().slice(0, 40);
+    if (!name) { try { inp.focus(); } catch (e) { } return; }
+    const cur = st.list.kind === 'saved' ? C.listById(lists, st.list.id) : null;
     const hit = lists.find(l => l.name.toLowerCase() === name.toLowerCase());
     if (hit && !(cur && hit.id === cur.id) && !confirm(T('cmp-53', 'קיימת השוואה בשם הזה. להחליף אותה?'))) return;
     const res = C.saveCurrentList(lists, { name, items: st.items, at: Date.now() });
     lists = res.lists; saveLists();
-    st = C.normState(Object.assign({}, st, { list: { kind: 'saved', id: res.id, name }, dirty: false, draft: null }));
-    save(); closeMenu(); renderAll();
+    st = C.afterSave(st, { id: res.id, name });
+    save(); closeMenu(); closeNameField(); renderAll();
     D.toast(T('cmp-54', 'ההשוואה נשמרה'));
   }
+  function saveCurrent() { openNameField(); }
 
   function renameSaved(id) {
     const l = C.listById(lists, id);
@@ -798,16 +849,21 @@
     D.toast(T('cmp-56', 'הרשימה עודכנה'));
   }
 
-  function deleteSaved(id) {
+  /* opt.keepMenu: the trash icon in the selector keeps the menu open, the bottom Delete closes it */
+  function deleteSaved(id, opt) {
+    const o = opt || {};
     const l = C.listById(lists, id);
-    if (!l) return;
-    if (!confirm(T('cmp-57', 'למחוק את ההשוואה?') + ' ' + l.name)) return;
+    if (!l) return false;
+    if (!confirm(T('cmp-57', 'למחוק את ההשוואה?') + ' ' + l.name)) return false;
     lists = C.deleteList(lists, id); saveLists();
-    if (st.list.kind === 'saved' && st.list.id === id) {
-      st = C.normState(Object.assign({}, st, { list: { kind: 'new', id: '', name: '' }, dirty: st.items.length > 0 }));
-    }
-    save(); closeActions(); buildMenu(); renderAll();
+    closeNameField();
+    /* the comparison on screen was the one deleted: the screen goes back to an empty new comparison */
+    if (st.list.kind === 'saved' && st.list.id === id) st = C.blankNew(st);
+    save();
+    if (o.keepMenu) { closeActions(); buildMenu(); renderHead(); } else { closeMenu(); }
+    renderAll();
     D.toast(T('cmp-59', 'ההשוואה נמחקה'));
+    return true;
   }
 
   /* ---------------- edits ---------------- */
@@ -902,7 +958,7 @@
     renderHead(); renderList(); buildChart();
     startRefresh();
   }
-  function close() { stopRefresh(); closeMenu(); closePicker(); killChart(); }
+  function close() { stopRefresh(); closeMenu(); closePicker(); closeNameField(); killChart(); }
 
   function exportState() {
     return {
@@ -946,9 +1002,8 @@
     });
     const menu = $('cmpSelMenu');
     if (menu) menu.addEventListener('click', e => {
-      const dots = e.target.closest('[data-cmp-dots]');
-      if (dots) { e.stopPropagation(); openActions(dots.dataset.cmpDots); return; }
-      if (e.target.closest('#cmpSaveList')) { saveCurrent(); return; }
+      const del = e.target.closest('[data-cmp-del]');
+      if (del) { e.stopPropagation(); deleteSaved(del.dataset.cmpDel, { keepMenu: true }); return; }
       const go = e.target.closest('[data-cmp-open]');
       if (go) openList(go.dataset.cmpOpen, go.dataset.id || '');
     });
@@ -997,7 +1052,12 @@
     if (pick) pick.addEventListener('click', e => {
       const b = e.target.closest('[data-cmp-add]');
       if (!b) return;
-      if (addOne(b.dataset.cmpAdd, b.dataset.name, b.dataset.type)) pickerSearch();
+      const sym = b.dataset.cmpAdd;
+      if (st.items.some(i => C.keyOf(i.sym) === C.keyOf(sym))) {      // a checkmark means "on the chart": tap takes it off
+        st = C.normState(Object.assign({}, C.remove(st, sym), { dirty: true }));
+        save(); renderAll();
+      } else if (!addOne(sym, b.dataset.name, b.dataset.type)) return;
+      pickerSearch();
     });
     const list = $('cmpList');
     if (list) list.addEventListener('click', e => {
@@ -1016,9 +1076,26 @@
       st = C.normState(Object.assign({}, vis ? C.hideAll(st) : C.showAll(st), { dirty: true }));
       save(); renderAll();
     });
+    const save2 = $('cmpSave2');
+    if (save2) save2.addEventListener('click', () => { nameFieldOpen() ? closeNameField() : openNameField(); });
+    const nameOk = $('cmpNameOk');
+    if (nameOk) nameOk.addEventListener('click', commitNameField);
+    const nameX = $('cmpNameX');
+    if (nameX) nameX.addEventListener('click', closeNameField);
+    const nameIn = $('cmpNameIn');
+    if (nameIn) {
+      nameIn.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); commitNameField(); }
+        else if (e.key === 'Escape') { e.preventDefault(); closeNameField(); }
+      });
+    }
+    /* Delete: the open saved comparison goes (after a confirmation); an unsaved list is just cleared */
+    /* Delete: the open saved comparison goes after a confirmation; anything else is emptied back to a new comparison */
     const clr = $('cmpClear');
     if (clr) clr.addEventListener('click', () => {
-      st = C.normState(Object.assign({}, C.clearAll(st), { dirty: true }));
+      closeNameField();
+      if (st.list.kind === 'saved' && C.listById(lists, st.list.id)) { deleteSaved(st.list.id); return; }
+      st = C.blankNew(st);
       save(); renderAll(); closePicker();
     });
     const exp = $('cmpExpand');

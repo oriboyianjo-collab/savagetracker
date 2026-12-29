@@ -2254,6 +2254,9 @@ body:has(#sheet.open[data-approved-size]) header.top .val-partial,body:has(.ib-b
 .cmp-mname{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cmp-mcount{flex:none;color:var(--muted);font-size:.74rem;font-variant-numeric:tabular-nums}
 .cmp-dots{flex:none;width:34px;height:34px;border:0;background:none;color:var(--muted);font:700 1rem/1 system-ui;border-radius:8px;cursor:pointer}
+.cmp-del{flex:none;width:34px;height:34px;border:0;background:none;color:var(--muted);display:grid;place-items:center;border-radius:8px;cursor:pointer}
+.cmp-del svg{width:15px;height:15px}
+.cmp-del:active{color:#e2536b}
 .cmp-mnone{padding:6px 10px 8px;color:var(--muted);font-size:.78rem}
 .cmp-msave{position:sticky;bottom:0;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:42px;margin-top:4px;border:0;border-top:1px solid var(--border);background:var(--bg-fff);color:var(--primary-d);font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;border-radius:0 0 9px 9px}
 .cmp-msave:disabled{color:var(--muted);opacity:.6;cursor:default}
@@ -2317,8 +2320,19 @@ body:has(#sheet.open[data-approved-size]) header.top .val-partial,body:has(.ib-b
 .cmp-res .plus{width:30px;height:30px;border-radius:50%;border:1px solid var(--border);background:var(--bg-f8fafc);color:var(--primary-d);display:grid;place-items:center;flex:none;font-size:1rem;line-height:1}
 .cmp-res .plus.on{background:var(--bg-dbeafe);border-color:var(--primary)}
 .cmp-none{padding:14px 4px;color:var(--muted);font-size:.82rem;text-align:center}
-.cmp-foot{display:flex;gap:8px;margin-top:10px}
-.cmp-foot .btn{flex:1;min-height:38px;font-size:.8rem}
+.cmp-foot{display:flex;gap:6px;margin-top:10px}
+.cmp-foot[hidden]{display:none}
+.cmp-foot .btn{flex:1;min-width:0;min-height:38px;font-size:.75rem;padding:6px 6px;white-space:nowrap}
+.cmp-foot #cmpAdd2{flex:1.22}
+.cmp-foot #cmpSave2,.cmp-foot #cmpClear{flex:.9}
+#cmpSave2{background:var(--primary);border:1px solid var(--primary);color:#fff;font-weight:800}
+#cmpClear{color:#e2536b}
+#cmpNameOk{background:var(--primary);border:1px solid var(--primary);color:#fff;font-weight:800}
+.cmp-namebar{display:flex;align-items:center;gap:6px;margin-top:10px}
+.cmp-namebar[hidden]{display:none}
+.cmp-namebar input{flex:1 1 auto;min-width:0;height:38px;box-sizing:border-box;padding:0 11px;border-radius:10px;border:1px solid var(--primary);background:var(--bg-fff);color:inherit;font:inherit;font-size:.84rem}
+.cmp-namebar .btn{flex:none;min-height:38px;border-radius:10px;font-size:.8rem;padding:0 14px}
+.cmp-namebar #cmpNameX{width:38px;padding:0;display:grid;place-items:center;font-size:.9rem}
 </style>
 </head>
 <body><dialog id="wlOrderDialog" aria-labelledby="wlOrderTitle"><h3 id="wlOrderTitle">סדר הרשימות</h3><p>גררו את הידית כדי לשנות את סדר הרשימות</p><div id="wlOrderRows"></div><div class="wl-orderactions"><button type="button" id="wlOrderSave">שמירה</button><button type="button" id="wlOrderCancel">ביטול</button></div></dialog>
@@ -2466,9 +2480,15 @@ body:has(#sheet.open[data-approved-size]) header.top .val-partial,body:has(.ib-b
         <button type="button" class="cmp-exp ghost" id="cmpHideAll">הסתרת הכול</button>
       </div>
       <div id="cmpList"></div>
-      <div class="cmp-foot">
+      <div class="cmp-foot" id="cmpFoot">
         <button type="button" class="btn btn-light btn-sm" id="cmpAdd2"><span aria-hidden="true">+</span> <span id="cmpAdd2Lbl">הוספת נייר</span></button>
-        <button type="button" class="btn btn-light btn-sm" id="cmpClear">ניקוי הכול</button>
+        <button type="button" class="btn btn-sm" id="cmpSave2">שמירה</button>
+        <button type="button" class="btn btn-light btn-sm" id="cmpClear">מחיקה</button>
+      </div>
+      <div class="cmp-namebar" id="cmpNameBar" hidden>
+        <input id="cmpNameIn" type="text" maxlength="40" autocomplete="off" enterkeyhint="done" placeholder="שם ההשוואה" aria-label="שם ההשוואה">
+        <button type="button" class="btn btn-sm" id="cmpNameOk">שמירה</button>
+        <button type="button" class="btn btn-light btn-sm" id="cmpNameX" aria-label="ביטול">&#10005;</button>
       </div>
     </div>
   </section>
@@ -13721,7 +13741,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 504;
+const APP_VER = 505;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{
