@@ -79437,5 +79437,43 @@
     "source_hash": "dcb9efd32be95fa02ef030a83796962d0edde33d38a8aeedd7c6077b3cae1e50"
    }
   }
+ },
+ {
+  "מזהה": "n-16698",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "רוסיה: פוטין אמר לנשיא קובה דיאס-קאנל על \"סולידריות מוחלטת\" וכינה את התקיפה האמריקאית הפרה של החוק הבינלאומי",
+  "כותרת_en": "Russia: Putin tells Cuba's Diaz-Canel of \"unwavering solidarity\" and calls the US strike a violation of international law",
+  "summary": "רוסיה: פוטין אמר לנשיא קובה דיאס-קאנל על \"סולידריות מוחלטת\" וכינה את התקיפה האמריקאית הפרה של החוק הבינלאומי",
+  "summary_en": "Russia: Putin tells Cuba's Diaz-Canel of \"unwavering solidarity\" and calls the US strike a violation of international law",
+  "טקסט": "הקרמלין הודיע שפוטין שוחח בטלפון עם נשיא קובה מיגל דיאס-קאנל ברמודס ב-29 בדצמבר. לפי ההודעה שפורסמה בשעה 17:40 שעון מוסקבה, הצד הרוסי נתן \"הערכה עקרונית\" לשימוש בכוח של ארה\"ב נגד מדינה ריבונית ועצמאית החברה באו\"ם, וקבע שהוא מפר את העקרונות והנורמות הבסיסיים של החוק הבינלאומי. פוטין הביע \"סולידריות מוחלטת\" עם ממשלת קובה ועם עמה.\n\nלפי אותה הודעה, שני המנהיגים דנו גם בדרכים לחזק את שיתוף הפעולה הדו-צדדי בין מוסקבה לחבנה במגוון רחב של תחומים. ההודעה לא פירטה התחייבויות צבאיות או כלכליות ולא מסרה אם נדונו אספקות נשק או סיוע.",
+  "טקסט_en": "The Kremlin said Putin spoke by telephone with Cuban President Miguel Diaz-Canel Bermudez on December 29. According to the readout published at 17:40 Moscow time, the Russian side gave a \"principled assessment\" of the US use of force against a sovereign and independent UN member state, calling it a violation of the fundamental principles and norms of international law. Putin expressed \"unwavering solidarity\" with the government of Cuba and its people.\n\nPer the same readout, the two leaders also discussed ways to further strengthen bilateral cooperation between Moscow and Havana across a wide range of areas. It gave no details of military or economic commitments and did not say whether arms supplies or aid were discussed.",
+  "קישור": "http://en.kremlin.ru/events/president/news/81722",
+  "מקורות": [
+   {
+    "url": "http://en.kremlin.ru/events/president/news/81722",
+    "label": "הודעת הקרמלין, 29 בדצמבר 2026, 17:40 שעון מוסקבה",
+    "label_en": "Kremlin readout, December 29 2026, 17:40 Moscow time"
+   },
+   {
+    "url": "https://www.interfax.com/newsroom/top-stories/120506/",
+    "label": "Interfax, 29 בדצמבר 2026",
+    "label_en": "Interfax, December 29 2026"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "Read directly from the Kremlin's own readout, published December 29, 2026 at 17:40 Moscow time, which is 16:40 Jerusalem; the card is stamped at that time. Interfax carries the same text 34 minutes later. No carrier marker because the primary readout was read directly.",
+  "תאריך": "2026-12-29 16:40",
+  "הועלה": "2026-12-29 16:40",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "b25f5890452fcbea9b305c8b280af4955346b19d958aee9a98a8e0d543818c83"
+   }
+  }
  }
 ]
