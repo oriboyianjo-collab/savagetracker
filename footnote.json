@@ -6258,7 +6258,17 @@
       "author": "Muse",
       "lang": "en",
       "readMinutes": 5,
-      "featured": true
+      "featured": true,
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/nflx-2026-12-29-1000-en-a8ad2201717e2a5b2e775cff0aca93379ba9eeb8132a59191a400ed63233165a-summary.mp3",
+          "durationSeconds": 32.525
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/nflx-2026-12-29-1000-en-a8ad2201717e2a5b2e775cff0aca93379ba9eeb8132a59191a400ed63233165a-full.mp3",
+          "durationSeconds": 298.755
+        }
+      }
     }
   ]
 }
