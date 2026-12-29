@@ -1,9 +1,8 @@
 """Review-only journal audio CLI (Footnote/Frontier). No Git commands or deployment."""
 import argparse
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timezone
 from hashlib import sha256
 import json
-import math
 import os
 from pathlib import Path
 import re
@@ -13,6 +12,7 @@ from urllib.error import HTTPError
 from urllib.parse import urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 import wave
+from zoneinfo import ZoneInfo
 
 from spoken import scripts
 
@@ -40,7 +40,13 @@ MAX_TRACK_BYTES = 15_000_000
 MAX_RELEASE_BYTES = 2_000_000_000
 MAX_ASSETS = 1000
 MAX_FEED_BYTES = 5_000_000
-RETENTION = 200
+# Audio storage buckets (Ori, 2026-12-29): no overall retention cap and no
+# retention deletion. New/regenerated audio lands in a half-week (84-hour)
+# GitHub Release bucket chosen by the article's Israel date/time, per section.
+# Existing audio keeps its legacy '<namespace>-audio' release URL untouched.
+# At three Frontier articles/hour a bucket holds at most 252 articles
+# (504 files, roughly 0.73 GB), under the 1000-file / 2 GB release limits.
+BUCKET_SECONDS = 84 * 3600
 
 
 def set_namespace(namespace):
@@ -52,6 +58,25 @@ def set_namespace(namespace):
     MEDIA = f'https://github.com/{REPO}/releases/download/{TAG}/'
     LIVE_FEED = f'https://oriboyianjo-collab.github.io/savagetracker/{namespace}.json'
     LABEL = re.compile(TAG + r'-v1;duration=([0-9]{1,4}(?:\.[0-9]{1,3})?)(?:;retired=([0-9]{1,12}))?')
+
+
+def media_for(tag):
+    return f'https://github.com/{REPO}/releases/download/{tag}/'
+
+
+def bucket_tag(row):
+    """Half-week bucket tag for an article, from its Israel date/time."""
+    moment = datetime.fromisoformat(f"{row['date']}T{row.get('time') or '00:00'}")
+    moment = moment.replace(tzinfo=ZoneInfo('Asia/Jerusalem'))
+    start = int(moment.timestamp()) // BUCKET_SECONDS * BUCKET_SECONDS
+    stamp = datetime.fromtimestamp(start, timezone.utc).strftime('%Y%m%d%H')
+    return f'{NAMESPACE}-audio-{stamp}'
+
+
+def expected_srcs(row, key):
+    """URLs a current-recipe track may legitimately live at: the legacy
+    release (existing audio, never moved) or the article's bucket."""
+    return {MEDIA + key, media_for(bucket_tag(row)) + key}
 
 
 def encode_json(value):
@@ -90,9 +115,13 @@ def read_feed(raw):
     return feed
 
 
-def latest(feed):
+def english_rows(feed):
+    """Every English article is an audio target; there is no retention cap."""
     return sorted((row for row in feed['items'] if row.get('lang') == 'en'),
-                  key=lambda r: (r['date'], r.get('time') or '', r['id']), reverse=True)[:RETENTION]
+                  key=lambda r: (r['date'], r.get('time') or '', r['id']), reverse=True)
+
+
+latest = english_rows
 
 
 def recipe(row):
@@ -103,18 +132,22 @@ def recipe(row):
 
 
 def managed(audio):
+    pattern = re.compile(
+        r'https://github\.com/' + re.escape(REPO) + r'/releases/download/(' +
+        re.escape(NAMESPACE) + r'-audio(?:-\d{10})?)/(.+)')
     for track in TRACKS:
         if isinstance(audio, dict) and isinstance(audio.get(track), dict):
             src = audio[track].get('src')
-            if isinstance(src, str) and src.startswith(MEDIA):
-                key = src[len(MEDIA):]
-                if KEY.fullmatch(key):
-                    yield key
+            if isinstance(src, str):
+                match = pattern.fullmatch(src)
+                if match and KEY.fullmatch(match[2]):
+                    yield match[2]
 
 
 def apply_audio(feed, resolve):
-    targets = {row['id']: row for row in latest(feed)}
-    updates = {ident: resolve(row, recipe(row)) for ident, row in targets.items()}
+    targets = {row['id']: row for row in english_rows(feed)}
+    recipes = {ident: recipe(row) for ident, row in targets.items()}
+    updates = {ident: resolve(row, recipes[ident]) for ident, row in targets.items()}
     result = {**feed, 'items': [dict(row) for row in feed['items']]}
     for row in result['items']:
         if row.get('lang') != 'en':
@@ -123,8 +156,12 @@ def apply_audio(feed, resolve):
         if pair:
             row['audio'] = pair
         elif list(managed(row.get('audio'))):
-            # Remove outdated/pruned managed metadata, but leave legacy paths alone.
-            del row['audio']
+            # Batch limit reached before regeneration: keep current-recipe
+            # metadata, drop only stale managed metadata. Never delete audio
+            # for age; there is no retention window.
+            current = {key for key, _ in recipes[row['id']].values()}
+            if set(managed(row.get('audio'))) != current:
+                del row['audio']
     if not same_content(feed, result):
         raise RuntimeError('editorial fields changed')
     return result
@@ -275,7 +312,8 @@ def public_get(url, headers):
     return build_opener(NoRedirect).open(Request(url, headers=headers), timeout=20)
 
 
-def verify_range(key, size):
+def verify_range(url, size):
+    key = url.rsplit('/', 1)[-1]
     if not KEY.fullmatch(key) or not 2 <= size <= MAX_TRACK_BYTES:
         raise ValueError('invalid managed audio asset')
     # Fetch a bounded whole-track range to validate the bytes, then prove seeking
@@ -286,7 +324,7 @@ def verify_range(key, size):
                    'Accept-Encoding': 'identity', 'Cache-Control': 'no-cache'}
         # The public URL redirects to a signed CDN URL. Forward only these public headers.
         try:
-            response = public_get(MEDIA + key, headers)
+            response = public_get(url, headers)
         except HTTPError as error:
             with error:
                 if error.code not in (301, 302, 303, 307, 308):
@@ -324,53 +362,72 @@ def api_id(record):
     return ident
 
 
-def asset_label(duration, retired=None):
-    return f'{TAG}-v1;duration={duration:.3f}' + (f';retired={retired}' if retired is not None else '')
+def asset_label(tag, duration, retired=None):
+    return f'{tag}-v1;duration={duration:.3f}' + (f';retired={retired}' if retired is not None else '')
 
 
-def managed_asset(asset):
+def managed_asset(asset, tag):
     """Ignore other assets, even similar-looking filenames without our label."""
     if not KEY.fullmatch(asset['name']) or asset['state'] != 'uploaded':
         return None
-    label = LABEL.fullmatch(asset.get('label') or '')
+    label_re = re.compile(re.escape(tag) + r'-v1;duration=([0-9]{1,4}(?:\.[0-9]{1,3})?)(?:;retired=([0-9]{1,12}))?')
+    label = label_re.fullmatch(asset.get('label') or '')
     if not label:
         return None
     duration, retired = float(label[1]), int(label[2]) if label[2] else None
     if not (1 <= duration <= MAX_DURATION + 1 and 2 <= asset['size'] <= MAX_TRACK_BYTES and
-            asset['content_type'] == 'audio/mpeg' and asset['browser_download_url'] == MEDIA + asset['name']):
+            asset['content_type'] == 'audio/mpeg' and asset['browser_download_url'] == media_for(tag) + asset['name']):
         raise RuntimeError('unexpected metadata on a managed GitHub release asset')
     return duration, retired
 
 
 class GitHubReleases:
+    """Lazy per-bucket GitHub Release store.
+
+    Each half-week bucket is its own release (tag '<namespace>-audio-YYYYMMDDHH',
+    the bucket start hour in UTC). The legacy '<namespace>-audio' release is
+    read-only history: existing URLs keep working and nothing is moved or
+    deleted. Releases are loaded/created only when an article actually needs
+    generation into that bucket, so a steady-state run touches one bucket.
+    """
+
     def __init__(self):
         self.token = os.environ.get('GITHUB_TOKEN')
         if not self.token:
             raise RuntimeError('GITHUB_TOKEN is required for GitHub Releases')
         self.opener = build_opener(NoRedirect)
+        self.releases = {}
+
+    def _release(self, tag):
+        if tag in self.releases:
+            return self.releases[tag]
         try:
-            release = self.request('GET', f'{API}/releases/tags/{TAG}')
+            release = self.request('GET', f'{API}/releases/tags/{tag}')
         except RuntimeError as error:
-            if NAMESPACE != 'frontier' or 'HTTP 404' not in str(error):
+            if 'HTTP 404' not in str(error):
                 raise
+            name = (f'{NAMESPACE.capitalize()} English audio' if tag == TAG
+                    else f'{NAMESPACE.capitalize()} English audio bucket {tag.rsplit("-", 1)[-1]}')
             release = self.request('POST', f'{API}/releases',
-                                   body=encode_json({'tag_name': TAG, 'name': 'Frontier English audio',
+                                   body=encode_json({'tag_name': tag, 'name': name,
                                                      'draft': False, 'prerelease': False}),
                                    content_type='application/json')
-        self.release_id = api_id(release)
-        if release.get('tag_name') != TAG or release.get('draft') is not False or release.get('immutable') is not False:
-            raise RuntimeError(f'require the existing public, mutable {TAG} release')
-        self.assets = {}
+        release_id = api_id(release)
+        if release.get('tag_name') != tag or release.get('draft') is not False or release.get('immutable') is not False:
+            raise RuntimeError(f'require the public, mutable {tag} release')
+        assets = {}
         for page in range(1, MAX_ASSETS // 100 + 2):
-            rows = self.request('GET', f'{API}/releases/{self.release_id}/assets?per_page=100&page={page}')
+            rows = self.request('GET', f'{API}/releases/{release_id}/assets?per_page=100&page={page}')
             for asset in rows:
-                if asset['name'] in self.assets:
+                if asset['name'] in assets:
                     raise RuntimeError('asset inventory changed while listing; retry with one writer')
-                self.assets[asset['name']] = asset
+                assets[asset['name']] = asset
             if not rows or len(rows) < 100:
                 break
-        if len(self.assets) > MAX_ASSETS:
-            raise RuntimeError('release asset-count guard reached')
+        if len(assets) > MAX_ASSETS:
+            raise RuntimeError('bucket asset-count guard reached')
+        self.releases[tag] = {'id': release_id, 'assets': assets}
+        return self.releases[tag]
 
     def request(self, method, url, *, body=None, content_type=None):
         headers = {'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28',
@@ -384,68 +441,86 @@ class GitHubReleases:
             with error:
                 raise RuntimeError(f'GitHub Releases API {method} returned HTTP {error.code}; no automatic overwrite') from None
 
-    def inventory(self):
-        return list(self.assets.values())
+    def bucket_stats(self, tag):
+        assets = self._release(tag)['assets']
+        return len(assets), sum(asset['size'] for asset in assets.values())
 
-    def head(self, key):
-        asset = self.assets.get(key)
+    def head(self, tag, key):
+        asset = self._release(tag)['assets'].get(key)
         if asset is None:
             return None
-        meta = managed_asset(asset)
+        meta = managed_asset(asset, tag)
         if meta is None:
             raise RuntimeError('release asset name is occupied by an unmanaged or incomplete upload')
         return meta[0], asset['size']
 
-    def put(self, key, path, duration):
+    def put(self, tag, key, path, duration):
+        release = self._release(tag)
         size = path.stat().st_size
-        if not KEY.fullmatch(key) or key in self.assets or not 2 <= size <= MAX_TRACK_BYTES or not 1 <= duration <= MAX_DURATION + 1:
+        if not KEY.fullmatch(key) or key in release['assets'] or not 2 <= size <= MAX_TRACK_BYTES or not 1 <= duration <= MAX_DURATION + 1:
             raise ValueError('invalid or duplicate managed upload')
-        query = urlencode({'name': key, 'label': asset_label(duration)})
-        asset = self.request('POST', f'{UPLOAD_API}/releases/{self.release_id}/assets?{query}',
+        query = urlencode({'name': key, 'label': asset_label(tag, duration)})
+        asset = self.request('POST', f"{UPLOAD_API}/releases/{release['id']}/assets?{query}",
                              body=path.read_bytes(), content_type='audio/mpeg')
-        if asset['name'] != key or asset['size'] != size or managed_asset(asset) != (duration, None):
+        if asset['name'] != key or asset['size'] != size or managed_asset(asset, tag) != (duration, None):
             raise RuntimeError('GitHub did not confirm the uploaded audio asset')
-        self.assets[key] = asset
+        release['assets'][key] = asset
 
-    def set_retired(self, key, stamp):
-        asset = self.assets[key]
-        duration, current = managed_asset(asset)
+    def set_retired(self, tag, key, stamp):
+        release = self._release(tag)
+        asset = release['assets'][key]
+        duration, current = managed_asset(asset, tag)
         if stamp == current:
             return
         updated = self.request('PATCH', f'{API}/releases/assets/{api_id(asset)}',
-                               body=encode_json({'label': asset_label(duration, stamp)}), content_type='application/json')
-        if api_id(updated) != api_id(asset) or updated['name'] != key or managed_asset(updated) != (duration, stamp):
+                               body=encode_json({'label': asset_label(tag, duration, stamp)}), content_type='application/json')
+        if api_id(updated) != api_id(asset) or updated['name'] != key or managed_asset(updated, tag) != (duration, stamp):
             raise RuntimeError('GitHub did not confirm the updated asset label')
-        self.assets[key] = updated
+        release['assets'][key] = updated
 
-    def delete(self, key):
-        asset = self.assets[key]
-        if managed_asset(asset) is None:
-            raise RuntimeError('refusing to delete an unmanaged release asset')
-        self.request('DELETE', f'{API}/releases/assets/{api_id(asset)}')
-        del self.assets[key]
+
+def _valid_pair(row, pair):
+    audio = row.get('audio')
+    if not isinstance(audio, dict) or set(audio) != set(TRACKS):
+        return None
+    result = {}
+    for name in TRACKS:
+        track = audio[name]
+        key = pair[name][0]
+        if (not isinstance(track, dict) or set(track) != {'src', 'durationSeconds'} or
+                track['src'] not in expected_srcs(row, key) or
+                type(track['durationSeconds']) not in (int, float) or
+                not 1 <= track['durationSeconds'] <= MAX_DURATION + 1):
+            return None
+        result[name] = {'src': track['src'], 'durationSeconds': track['durationSeconds']}
+    return result
 
 
 def prepare(feed, store, render, max_articles, verify=verify_range, skip=0):
-    inventory = store.inventory()
-    total = sum(row['size'] for row in inventory)
-    if total > MAX_RELEASE_BYTES:
-        raise RuntimeError('release byte guard reached')
     generated = 0
 
     def resolve(row, pair):
-        nonlocal total, generated, skip
-        existing = {key: store.head(key) for key, _ in pair.values()}
+        nonlocal generated, skip
+        # Current-recipe audio already attached (legacy or bucket URL):
+        # keep it exactly where it is; no store access, no move, no delete.
+        existing_pair = _valid_pair(row, pair)
+        if existing_pair:
+            return existing_pair
+        tag = bucket_tag(row)
+        existing = {key: store.head(tag, key) for key, _ in pair.values()}
         missing = [key for key, item in existing.items() if item is None]
         if missing and skip > 0:
             skip -= 1
             return None
         if missing and generated >= max_articles:
             return None
-        if missing and (total + len(missing) * MAX_TRACK_BYTES > MAX_RELEASE_BYTES or
-                        len(store.inventory()) + len(missing) > MAX_ASSETS):
-            raise RuntimeError('release capacity guard would be exceeded; prune before retrying')
         if missing:
+            count, total = store.bucket_stats(tag)
+            if total > MAX_RELEASE_BYTES:
+                raise RuntimeError('bucket byte guard reached')
+            if (total + len(missing) * MAX_TRACK_BYTES > MAX_RELEASE_BYTES or
+                    count + len(missing) > MAX_ASSETS):
+                raise RuntimeError('bucket capacity guard would be exceeded')
             generated += 1
         result = {}
         sizes = {}
@@ -454,20 +529,19 @@ def prepare(feed, store, render, max_articles, verify=verify_range, skip=0):
                 if not existing[key]:
                     file = Path(scratch) / f'{name}.mp3'
                     duration = render(text, file)
-                    store.put(key, file, duration)
+                    store.put(tag, key, file, duration)
                     size = file.stat().st_size
-                    total += size
-                    if store.head(key) != (duration, size):
+                    if store.head(tag, key) != (duration, size):
                         raise RuntimeError('GitHub did not confirm the uploaded audio asset')
                 else:
                     duration, size = existing[key]
-                result[name] = {'src': MEDIA + key, 'durationSeconds': duration}
+                result[name] = {'src': media_for(tag) + key, 'durationSeconds': duration}
                 sizes[key] = size
             if row.get('audio') != result:
                 for key, size in sizes.items():
-                    verify(key, size)
+                    verify(media_for(tag) + key, size)
             for key in sizes:
-                store.set_retired(key, None)
+                store.set_retired(tag, key, None)
         return result
 
     return apply_audio(feed, resolve)
@@ -477,44 +551,6 @@ def live_bytes():
     with public_get(LIVE_FEED, {'Cache-Control': 'no-cache', 'Accept-Encoding': 'identity'}) as response:
         return response.read(MAX_FEED_BYTES + 1)
 
-
-def retirement(feed, store, now):
-    # Protect target versions even before a bounded backfill attaches them.
-    keep = {key for row in latest(feed) for key, _ in recipe(row).values()}
-    keep.update(key for row in feed['items'] for key in managed(row.get('audio')))
-    labels, victims = {}, []
-    clock = math.ceil(now.timestamp())
-    cutoff = (now - timedelta(hours=24)).timestamp()
-    for asset in store.inventory():
-        meta = managed_asset(asset)
-        if meta is None:
-            continue
-        key = asset['name']
-        _, first_seen = meta
-        if first_seen is not None and not 0 < first_seen <= clock:
-            raise ValueError('invalid retirement timestamp')
-        if key in keep:
-            if first_seen is not None:
-                labels[key] = None
-        elif first_seen is None:
-            labels[key] = clock
-        elif first_seen <= cutoff and datetime.fromisoformat(asset['created_at'].replace('Z', '+00:00')).timestamp() < cutoff:
-            victims.append(key)
-    return sorted(victims), labels
-
-
-def prune(raw, feed, store, *, apply, now):
-    victims, labels = retirement(feed, store, now)
-    if apply:
-        if (victims or labels) and live_bytes() != raw:
-            raise RuntimeError('live Pages feed changed during prune validation')
-        for key, stamp in labels.items():
-            store.set_retired(key, stamp)
-        for key in victims:
-            if live_bytes() != raw:
-                raise RuntimeError('live Pages feed changed during prune validation')
-            store.delete(key)
-    return len(victims), len(labels)
 
 
 def main():
@@ -528,13 +564,11 @@ def main():
     writer = sub.add_parser('prepare', help='upload GitHub release assets and a separate candidate feed; does not publish the feed')
     writer.add_argument('--output', required=True, type=Path)
     writer.add_argument('--max-articles', type=int, default=4, choices=range(1, 9), metavar='1..8')
-    cleaner = sub.add_parser('prune', help='prune only after feed publication; dry run unless --apply')
-    cleaner.add_argument('--apply', action='store_true')
     args = cli.parse_args()
     raw = args.feed.read_bytes()
     feed = read_feed(raw)
     if args.command == 'plan':
-        print(encode_json({'selected': [r['id'] for r in latest(feed)], 'maxArticles': RETENTION}).decode(), end='')
+        print(encode_json({'selected': [r['id'] for r in english_rows(feed)], 'buckets': sorted({bucket_tag(r) for r in english_rows(feed)})}).decode(), end='')
     elif args.command == 'render':
         row = next((r for r in feed['items'] if r.get('lang') == 'en' and r['id'] == args.id), None)
         if row is None:
@@ -558,12 +592,6 @@ def main():
         candidate = prepare(feed, GitHubReleases(), render, args.max_articles)
         with args.output.open('xb') as fp:
             fp.write(raw if candidate == feed else encode_json(candidate))
-    else:
-        if live_bytes() != raw:
-            raise RuntimeError('live Pages feed does not match the supplied snapshot; refusing to prune')
-        count, changes = prune(raw, feed, GitHubReleases(), apply=args.apply, now=datetime.now(timezone.utc))
-        print(f'{"Deleted" if args.apply else "Would delete"} {count} managed assets; '
-              f'{changes} retirement label changes')
 
 
 if __name__ == '__main__':
