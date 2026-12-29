@@ -100,8 +100,9 @@ def run_feed(root, feed_name):
     feed = pipeline.read_feed(raw)
     releases = pipeline.GitHubReleases()
     generate_only = os.environ.get('AUDIO_GENERATE_ONLY') == '1'
-    # No retention cap and no retention deletion (Ori, 2026-12-29): audio
-    # lives in half-week buckets per section; existing URLs never move.
+    # 30-day audio retention in half-week buckets (Ori, 2026-12-29):
+    # expired metadata is removed in the candidate; bucket releases are
+    # deleted after publication plus grace, below.
 
     synth = None
 
@@ -118,6 +119,14 @@ def run_feed(root, feed_name):
         PENDING.append(feed_name)
     result = 'generated' if generate_only else publish_candidate(root, base, raw, pipeline.encode_json(candidate))
     print(f'{FEED} audio: {result}')
+    if not generate_only and result in ('published', 'unchanged'):
+        try:
+            live_feed = pipeline.read_feed(pipeline.live_bytes())
+            deleted = pipeline.prune_expired(live_feed, releases)
+            if deleted:
+                print(f'{FEED} audio expired buckets deleted: {deleted}')
+        except Exception as error:
+            print(f'{FEED} audio expiry prune skipped: {error}')
     # A bot push does not trigger Pages. Also recover an earlier failed dispatch
     # when main still has managed audio metadata that Pages has not published.
     if result == 'published' or (result == 'unchanged' and public_audio_pending(raw, pipeline.live_bytes())):
