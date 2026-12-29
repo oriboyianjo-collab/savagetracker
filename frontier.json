@@ -3447,7 +3447,17 @@
       "summary": "Nova Fusion has fired the first plasma in its compact fusion device in Shanghai, moving from assembly into physics experiments. Its backers have put 2.4 billion yuan behind a design that promises net power at far lower fusion gain than a tokamak, aimed at data centres. The deciding evidence is a published 100 million degrees result by 31 December 2027, with density and duration reported beside the temperature.",
       "ticker": "Private",
       "time": "10:30",
-      "title": "Nova Fusion (Private) lights first plasma in Shanghai, but publishes no temperature for the shot"
+      "title": "Nova Fusion (Private) lights first plasma in Shanghai, but publishes no temperature for the shot",
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio/nova-fusion-first-plasma-2026-12-29-en-50e29476600b362fd39887d860fd02b1b0df4e322b19da5bc0f90949bc978da8-summary.mp3",
+          "durationSeconds": 27.401
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio/nova-fusion-first-plasma-2026-12-29-en-50e29476600b362fd39887d860fd02b1b0df4e322b19da5bc0f90949bc978da8-full.mp3",
+          "durationSeconds": 259.176
+        }
+      }
     }
   ]
 }
