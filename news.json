@@ -78103,5 +78103,38 @@
     "source_hash": "37668d47d3990d6f461c0ce2d4d56169363e5c6805cef2d547892580d5cfb7da"
    }
   }
+ },
+ {
+  "מזהה": "n-16664",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "סין רכשה יותר מ-700 אלף טונות סויה אמריקאית בלילה אחד ומתקרבת ליעד של 25 מיליון טונות",
+  "כותרת_en": "China bought more than 700,000 tons of US soybeans overnight, nearing its 25 million ton commitment",
+  "summary": "סין רכשה יותר מ-700 אלף טונות סויה אמריקאית בלילה אחד ומתקרבת ליעד של 25 מיליון טונות",
+  "summary_en": "China bought more than 700,000 tons of US soybeans overnight, nearing its 25 million ton commitment",
+  "טקסט": "**Not verified against a primary source**\n\nסוחרים אמרו לרויטרס ב-29 בדצמבר כי סין רכשה בלילה אחד יותר מ-700 אלף טונות של סויה אמריקאית, בהיקף של עד 11 מטענים, כל אחד כ-65 אלף טונות. זו הרכישה המשמעותית הראשונה מאז פגישת מנהיגי שתי המדינות בתחילת דצמבר, ולפי הסוחרים היא מקרבת את בייג׳ינג לעמידה בהתחייבותה השנתית לרכוש 25 מיליון טונות.\n\nלפי רויטרס, המטענים מיועדים למשלוח בין ינואר לאפריל, והרוכשים ניצלו ירידה במחירים כדי להשלים רכישות במסגרת ההתחייבות שניתנה באוקטובר 2025. לפי הערכות הסוחרים, סין רכשה לפני העסקאות האחרונות כ-22.5 עד 23 מיליון טונות, כך שהפער ליעד קטן.\n\nהרכישות מרגיעות חששות שצמחו אחרי שארה״ב קידמה הגבלות יצוא חדשות על שבבי בינה מלאכותית מתקדמים, ושסין הזהירה כי תגיב עליהן. ב-27 בדצמבר הודיע הנשיא דונלד טראמפ כי יאפשר לחוק בקרת היצוא להיכנס לתוקף ב-1 בינואר בלי חתימתו, וביקר אותו בטענה שהוא פוגע ביחסי הסחר ובחקלאים האמריקאים. החוזים העתידיים על סויה בשיקגו ירדו ב-1.78% ביום שני והתאוששו מעט ביום שלישי.\n\nמשרדי המסחר והחקלאות של סין לא מסרו תגובה מיידית לפניית רויטרס.",
+  "טקסט_en": "**Not verified against a primary source**\n\nChina bought more than 700,000 metric tons of US soybeans overnight, up to 11 cargoes of about 65,000 tons each, three traders told Reuters on December 29. It was China's first major purchase since the two countries' leaders met earlier this month, and it brings Beijing closer to its annual commitment to buy 25 million tons.\n\nThe cargoes are set for shipment between January and April, and the buyers took advantage of a drop in prices to add to purchases under the commitment Beijing made in October 2025. Traders estimated China had bought about 22.5 million to 23 million tons before these deals.\n\nThe purchases eased concern that the new US export curbs on advanced AI chips could push Beijing to hold back on American farm goods. On December 27, President Donald Trump said he would let the export-control bill become law on January 1 without his signature while criticizing it as harmful to trade and to American farmers. Chicago soybean futures fell 1.78% on Monday and rebounded slightly on Tuesday.\n\nChina's commerce and agriculture ministries did not immediately respond to requests for comment.",
+  "קישור": "https://www.investing.com/news/commodities-news/exclusivechinese-state-buyers-snap-up-us-soybeans-despite-concerns-about-ai-chip-bill-5105760",
+  "מקורות": [
+   {
+    "url": "https://www.investing.com/news/commodities-news/exclusivechinese-state-buyers-snap-up-us-soybeans-despite-concerns-about-ai-chip-bill-5105760",
+    "label": "רויטרס (עותק Investing.com), 29 בדצמבר",
+    "label_en": "Reuters (Investing.com copy), December 29"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "Reuters exclusive published December 29, 2026 at 01:22 Eastern, which is 08:22 in Jerusalem, updated 03:30 Eastern. The purchases themselves happened overnight. Fresh item: push on.",
+  "תאריך": "2026-12-29 08:22",
+  "הועלה": "2026-12-29 08:22",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "5643a1648b218a0c60ea6f73e04749de2a8cafefdaaf03c968d615d4e7d8cec0"
+   }
+  }
  }
 ]
