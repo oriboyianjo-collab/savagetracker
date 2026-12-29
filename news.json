@@ -79005,5 +79005,45 @@
     "source_hash": "0ebb86f2c28f6a8f1b8e4017146da026accc64b6d17da9974ef6793b80e245c4"
    }
   }
+ },
+ {
+  "מזהה": "n-16687",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "אורקל (ORCL): מנהלים בחברה רוצים להוריד את מספר העובדים מתחת ל-100 אלף, קיצוץ של יותר מ-41 אלף משרות",
+  "כותרת_en": "Oracle (ORCL): some executives want headcount below 100,000, a cut of more than 41,000 jobs",
+  "summary": "אורקל (ORCL): מנהלים בחברה רוצים להוריד את מספר העובדים מתחת ל-100 אלף, קיצוץ של יותר מ-41 אלף משרות",
+  "summary_en": "Oracle (ORCL): some executives want headcount below 100,000, a cut of more than 41,000 jobs",
+  "טקסט": "**Not verified against a primary source**\n\nלפי דיווח של Business Insider מ-21 בדצמבר, המבוסס על שני אנשים עם ידע ישיר בדיונים פנימיים, חלק ממנהלי אורקל רוצים להוריד את מספר העובדים העולמי של החברה מתחת ל-100 אלף, לעומת כ-141 אלף בסוף מאי 2026, כלומר קיצוץ של יותר מ-41 אלף משרות.\n\nלפי הדיווח, אחד המנכ\"לים המשותפים, קליי מגווירק, אמר למנהלים שוב ושוב שהוא יכול להפעיל את עסקי הענן של אורקל עם 500 עובדים או פחות. לא פורסמו לוח זמנים או מחלקות שייפגעו, והחברה סירבה להגיב.\n\nלפי הדיווח, אורקל כבר קיצצה כ-21 אלף משרות בשנת הכספים שהסתיימה ב-31 במאי 2026, והשיקה סבב פיטורים נוסף בספטמבר.",
+  "טקסט_en": "**Not verified against a primary source**\n\nAccording to a Business Insider report on December 21, based on two people with direct knowledge of internal discussions, some Oracle executives want to cut the company's global headcount below 100,000 from about 141,000 at the end of May 2026, a reduction of more than 41,000 jobs.\n\nAccording to the report, co-CEO Clay Magouyrk has repeatedly told company leaders he could run Oracle's cloud business with 500 people or fewer. No timetable or teams were reported, and the company declined to comment.\n\nAccording to the report, Oracle already cut about 21,000 positions in the financial year ended May 31, 2026 and launched another redundancy round in September.",
+  "קישור": "https://www.investing.com/news/stock-market-news/some-oracle-executives-want-to-shrink-workforce-below-100000-report-says-5098781",
+  "מקורות": [
+   {
+    "url": "https://www.investing.com/news/stock-market-news/some-oracle-executives-want-to-shrink-workforce-below-100000-report-says-5098781",
+    "label": "Investing.com, 21 בדצמבר 2026, 3:12 שעון החוף המזרחי, על בסיס Business Insider",
+    "label_en": "Investing.com, December 21 2026, 3:12 p.m. Eastern, citing Business Insider"
+   },
+   {
+    "url": "https://www.calcalistech.com/ctechnews/article/t3z8p88gi",
+    "label": "CTech, 21 בדצמבר 2026",
+    "label_en": "CTech, December 21 2026"
+   }
+  ],
+  "source_published_date": "2026-12-21",
+  "source_date_basis": "Business Insider first reported the internal target on December 21, 2026, carried the same day by Investing.com at 3:12 p.m. Eastern and by CTech; the item was missed at the time and goes in at that date with no push. Oracle has not confirmed it and declined to comment, so the packet carries the carrier marker. Header is date-only because the report carries no single pinnable time.",
+  "תאריך": "2026-12-21",
+  "הועלה": "2026-12-21",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "ORCL"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "a5747dffdf3396d94052498944752dd776f44a69fe424f51f9d923e23aaf9125"
+   }
+  }
  }
 ]
