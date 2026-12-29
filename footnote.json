@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T09:59:52Z",
+  "updated": "2026-12-29T10:59:28Z",
   "items": [
     {
       "id": "mu-2026-12-17-he",
@@ -6320,7 +6320,8 @@
       "author": "Muse",
       "lang": "he",
       "ticker": "UNH",
-      "category": "COMPANY REVIEW"
+      "category": "COMPANY REVIEW",
+      "featured": false
     },
     {
       "id": "unh-2026-12-29-1200-en",
@@ -6334,7 +6335,7 @@
       "lang": "en",
       "ticker": "UNH",
       "category": "COMPANY REVIEW",
-      "featured": true,
+      "featured": false,
       "audio": {
         "summary": {
           "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/unh-2026-12-29-1200-en-8eee74045da2ea25db072555034d96ee1b27e03933cd31e97163f4d3d0707451-summary.mp3",
@@ -6345,6 +6346,33 @@
           "durationSeconds": 302.448
         }
       }
+    },
+    {
+      "id": "crm-2026-12-29-1300-he",
+      "title": "סיילספורס לוותה כדי להתכווץ, ועכשיו צריכה מזומן לברייז (CRM)",
+      "date": "2026-12-29",
+      "time": "13:00",
+      "summary": "הצבעת בעלי המניות של ברייז ב־12 בינואר תבוא לפני סגירת ההגשות לרגולטור האוסטרלי, שבודק את החפיפה למרקטינג קלאוד. סיילספורס משלמת במזומן על שתי רכישות ממתינות אחרי שלוותה לרכישה עצמית שהעלתה את הריבית הרבעונית פי שבעה. הכרעת השלב הראשון באוסטרליה ב־22 בפברואר ותוצאות פברואר יראו אם המזומן מספיק לשתי הסגירות.",
+      "readMinutes": 4,
+      "author": "Muse",
+      "lang": "he",
+      "ticker": "CRM",
+      "category": "COMPANY REVIEW",
+      "body": "אוסטרליה רשמה ב־22 בדצמבר את רכישת ברייז בידי סיילספורס במרשם ציבורי. ההצבעה שיכולה לאשר את העסקה באה קודם, ב־12 בינואר, בעוד ההגשות באוסטרליה פתוחות עד 19 בינואר. לסדר הזה יש משמעות.\n\nבעלי המניות של ברייז יכולים לומר כן לפני שמתחרים ולקוחות באוסטרליה מסיימים לספר לרגולטור מה השילוב יעשה להם.\n\n## שני שעונים, תשלום מזומן אחד\n\nסיילספורס הסכימה באוקטובר לשלם **47.50 דולר** למניה במזומן תמורת ברייז.\n\nהמחיר היה גבוה בכ־**58%** מהסגירה שלפניו, ושווי הפעילות קרוב ל־**5.66 מיליארד דולר**. הצ׳ק על ההון קרוב יותר ל־6 מיליארד דולר.\n\nעל סיילספורס חלים דמי ביטול של **300 מיליון דולר** במקרים רגולטוריים מוגדרים, מול 191.39 מיליון דולר שברייז תשלם במקרים מוגדרים משלה. בארצות הברית משכה סיילספורס את הודעת המיזוג והגישה אותה מחדש באמצע דצמבר. המהלך הפעיל מחדש תקופת המתנה של 30 יום, וכך השעון האמריקאי והשעון האוסטרלי רצים כעת בתאריכים שונים.\n\nהמשטר האוסטרלי מחייב ומשעה סגירה מאז ינואר 2026.\n\nההודעה היא צעד נדרש, לא פסק דין, והרגולטור אומר שהוא מצפה לאשר את רוב העסקאות המדווחות בשלב הראשון. השלב הראשון אמור להסתיים ב־22 בפברואר. עד שתגיע האישור, עסקת תוכנה גלובלית עם מחזור באוסטרליה אינה יכולה להיסגר שם כחוק, תהיה החלטת בעלי המניות של ברייז בינואר אשר תהיה.\n\n## למזומן יש שני ייעודים\n\nברייז אינה התשלום הממתין היחיד. קרסטה, חברת סוכני קול למרכזי שירות, אמורה להיסגר ברבעון של פברואר עד אפריל תמורת כ־**2.7 מיליארד דולר** במזומן.\n\nיחד שתי העסקאות הממתינות דורשות כ־8.7 מיליארד דולר. לסיילספורס היו **7.326 מיליארד דולר** במזומן ובניירות ערך סחירים ב־31 באוקטובר, לפני ששילמה בנובמבר כ־1.9 מיליארד דולר תמורת ליסן לאבס. תזרים המזומנים העונתי של הרבעון הרביעי יכול למלא חלק מהפער, ותשקיף מדף חדש שהוגש ב־3 בדצמבר משאיר פתוחה הנפקת חוב או מניות.\n\nאף אחד מהעובדות האלה לא משנה את החשבון: מזומן המאזן, כפי שנאמר לגבי ברייז, צריך קודם להיבנות מחדש או להתווסף ממקור אחר.\n\nהתביעה הגדולה יותר על המזומן באה קודם. סיילספורס השלימה רכישה עצמית מואצת של **25 מיליארד דולר** שפרשה **133 מיליון מניות**, כ־**14%** מהחברה, במחיר ממוצע קרוב ל־188 דולר למניה בחלוקה פשוטה.\n\nהמניה סגרה בשבוע שעבר קרוב ל־157 דולר, בירידה של כ־**40%** ב־2026.\n\nהחוב הלא־שוטף עלה מ־10.4 מיליארד דולר בסוף ינואר ל־**39.3 מיליארד דולר** ב־31 באוקטובר. הריבית היא המקום שבו הרכישה העצמית מפסיקה להיות חשבון של מספר מניות. הוצאות הריבית הרבעוניות עלו מ־67 מיליון דולר ל־**467 מיליון דולר**, ותזרים המזומנים החופשי ברבעון השלישי ירד ב־33% לכ־1.47 מיליארד דולר, בין היתר בשל תשלום הריבית החצי־שנתי הראשון.\n\n## מה ברייז מוסיפה, ועל מה היא חופפת\n\nברייז דיווחה על הכנסות של **236.7 מיליון דולר** ברבעון שהסתיים ב־31 באוקטובר, עלייה של 24%.\n\nהמסרים בזמן אמת שלה בדוא״ל, בהתראות ובתוך אפליקציות אמורים להזין את מרקטינג קלאוד ואת סוכני אייג׳נטפורס שסיילספורס מוכרת לצדם. ההתאמה הזו היא גם החפיפה. הבוחנים באוסטרליה בודקים את התחרות בין ברייז למוצרי מרקטינג קלאוד ודאטה קלאוד הקיימים של סיילספורס, אותה סמיכות שהופכת את העסקה למועילה לקונה.\n\nחשבון הצמיחה סביב העסקה דק מהרבעון שבכותרת. הכנסות הרבעון השלישי עלו ב־13% ל־11.63 מיליארד דולר, כולל 470 מיליון דולר מאינפורמטיקה, בעוד תחזית הרבעון הרביעי של 12.14 עד 12.29 מיליארד דולר מרמזת על צמיחה של 8% עד 10%.\n\nההכנסות החוזיות לשנים־עשר החודשים הבאים הגיעו ל־33.6 מיליארד דולר, עלייה של 14%.\n\nהתחזית מעמידה את הצמיחה הזו קרוב ל־9% עד 10% ברבעון הרביעי, וההנהלה מציינת את יום השנה לאינפורמטיקה, מטבע וחידושים מוקדמים. האנליסטים חלוקים על שוויה של ההאטה הזו. ג׳ון דיפוצ׳י מגוגנהיים השאיר יעד של 300 דולר אחרי התוצאות, בעוד קייבנק החזיקה בעמדת משקל חסר עם יעד של 145 דולר בסיקור דצמבר של סיכון תמחור המושבים.\n\nהלא־ידוע אינו אם סוכנים מייצרים פעילות. סיילספורס דיווחה על 7.2 מיליארד יחידות עבודה סוכניות ברבעון, אבל אינה מגלה עוד את שורת הכנסות הסוכנים שדיווחה ברבעון אוגוסט, כך שפעילות והכנסה מוכרת נשארות מספרים נפרדים.\n\nב־12 בינואר תבוא הצבעת ברייז, ב־19 בינואר ייסגרו ההגשות באוסטרליה, וב־22 בפברואר יסתיים שם השלב הראשון. תוצאות פברואר של סיילספורס יבחנו אז את המחצית השנייה של החשבון: הכנסות הרבעון הרביעי מול התחזית, צמיחה חוזית קרוב ל־9%, וכמה מזומן נשאר לשתי סגירות אחרי תשלום הריבית."
+    },
+    {
+      "id": "crm-2026-12-29-1300-en",
+      "title": "Salesforce borrowed to shrink itself, and now needs cash for Braze (CRM)",
+      "date": "2026-12-29",
+      "time": "13:00",
+      "summary": "The Braze shareholder vote on January 12 comes before Australian submissions close on a deal that overlaps Marketing Cloud. Salesforce is paying cash for two pending acquisitions after borrowing for a buyback that multiplied quarterly interest sevenfold. Australia's Phase 1 decision on February 22 and February results will show whether the cash covers both closings.",
+      "readMinutes": 4,
+      "author": "Muse",
+      "lang": "en",
+      "ticker": "CRM",
+      "category": "COMPANY REVIEW",
+      "featured": true,
+      "body": "Australia put Salesforce's purchase of Braze on a public register on December 22.\n\nThe vote that can approve the deal comes first, on January 12, while Australian submissions stay open until January 19. That order matters. Braze holders can say yes before competitors and customers in Australia finish telling their regulator what the combination would do to them.\n\n## Two clocks, one cash payment\n\nSalesforce agreed in October to pay **47.50 dollars** a share in cash for Braze. The price was about **58%** above the prior close, for an enterprise value near **5.66 billion dollars**.\n\nThe equity cheque is closer to 6 billion dollars.\n\nSalesforce carries a **300 million dollar** termination fee in specified regulatory cases, against 191.39 million dollars payable by Braze in its own specified cases. In the United States, Salesforce withdrew and refiled its premerger notice in mid-December. That restarted a 30-day waiting period, so the American clock and the Australian clock now run on different dates.\n\nAustralia's regime is mandatory and suspensory since January 2026. Notification is a required step, not a verdict, and the regulator says it expects to approve most notified deals in Phase 1.\n\nPhase 1 is scheduled to end on February 22. Until clearance arrives, a global software deal with Australian turnover cannot legally close there, whatever Braze holders decide in January.\n\n## The cash is spoken for twice\n\nBraze is not the only pending payment. Cresta, a voice-agent company for contact centres, is due to close in the February-to-April quarter for about **2.7 billion dollars** in cash. Together the two pending deals need roughly 8.7 billion dollars.\n\nSalesforce held **7.326 billion dollars** of cash and marketable securities on October 31, before paying about 1.9 billion dollars in November for Listen Labs.\n\nSeasonal fourth-quarter cash flow can refill part of that gap, and a new shelf registration filed on December 3 keeps debt or equity issuance available. Neither fact changes the arithmetic that balance-sheet cash, as stated for Braze, must first be rebuilt or supplemented.\n\nThe larger claim on cash came earlier.\n\nSalesforce completed a **25 billion dollar** accelerated buyback that retired **133 million shares**, about **14%** of the company, at an average near 188 dollars a share by simple division. The stock closed last week near 157 dollars, down about **40%** in 2026. Noncurrent debt rose from 10.4 billion dollars at the end of January to **39.3 billion dollars** on October 31.\n\nInterest is where the buyback stops being arithmetic about share count. Quarterly interest expense rose from 67 million dollars to **467 million dollars**, and third-quarter free cash flow fell 33% to about 1.47 billion dollars, partly on the first semiannual interest payment.\n\n## What Braze adds, and what it overlaps\n\nBraze reported revenue of **236.7 million dollars** for the quarter to October 31, up 24%. Its real-time messaging across email, push and in-app channels is meant to feed Marketing Cloud and the Agentforce agents Salesforce sells beside it.\n\nThat fit is also the overlap. Australian assessors are examining competition between Braze and Salesforce's existing Marketing Cloud and Data Cloud products, the same adjacency that makes the deal useful to the buyer. The growth account around the deal is thinner than the headline quarter.\n\nThird-quarter revenue rose 13% to 11.63 billion dollars, including 470 million dollars from Informatica, while fourth-quarter guidance of 12.14 billion to 12.29 billion dollars implies growth of 8% to 10%.\n\nContracted revenue for the next twelve months reached 33.6 billion dollars, up 14%. Guidance puts that growth near 9% to 10% in the fourth quarter, with management citing the Informatica anniversary, currency and early renewals.\n\nAnalysts split on what that deceleration is worth. Guggenheim's John DiFucci kept a 300 dollar target after the results, while KeyBanc carried an underweight view with a 145 dollar target in December coverage of the seat-pricing risk. The unknown is not whether agents generate activity.\n\nSalesforce reported 7.2 billion agentic work units in the quarter, but it no longer discloses the agent revenue line it reported in the August quarter, so activity and recognised income remain separate numbers.\n\nJanuary 12 brings the Braze vote, January 19 closes Australian submissions, and February 22 ends Phase 1 there. Salesforce's February results then test the other half of the account: fourth-quarter revenue against guidance, contracted growth near 9%, and how much cash is left for two closings after interest has been paid."
     }
   ]
 }
