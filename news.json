@@ -78665,5 +78665,40 @@
     "source_hash": "00902eee68665aaec38e39dd8de89a996e0c469b1faf366deffc9f42fd2b558f"
    }
   }
+ },
+ {
+  "מזהה": "n-16678",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "דבון אנרג'י (DVN): היו\"ר טום ג'ורדן יפרוש בסוף כהונתו ולא יתמודד לבחירה מחדש ב-2027",
+  "כותרת_en": "Devon Energy (DVN): Chairman Tom Jorden to retire at the end of his term and not stand for re-election in 2027",
+  "summary": "דבון אנרג'י (DVN): היו\"ר טום ג'ורדן יפרוש בסוף כהונתו ולא יתמודד לבחירה מחדש ב-2027",
+  "summary_en": "Devon Energy (DVN): Chairman Tom Jorden to retire at the end of his term and not stand for re-election in 2027",
+  "טקסט": "דבון אנרג'י הודיעה ב-28 בדצמבר כי היו\"ר הלא-מנהל של הדירקטוריון, טום ג'ורדן, הודיע לדירקטוריון על כוונתו לפרוש בסוף הכהונה הנוכחית ולא להתמודד לבחירה מחדש באסיפת בעלי המניות השנתית ב-2027. החברה לא הודיעה מי יחליף אותו.\n\nג'ורדן אמר כי איחוד דבון וקוטרה יצר חברת נפט וגז מובילה בארה\"ב עם היקף פעילות, עומק מלאי קידוחים וחוזק פיננסי המאפשרים להתחרות לאורך מחזורים, וכי תהליך האיחוד מתקדם מהר מהמתוכנן. מנכ\"ל דבון, קליי גספר, הודה לג'ורדן על הובלת החברה ועל ליווי האיחוד של שתי החברות.\n\nהפרישה תיכנס לתוקף בתום הכהונה הנוכחית, כלומר במועד אסיפת בעלי המניות ב-2027, ולא צפוי שינוי מיידי בהרכב הדירקטוריון עד אז.",
+  "טקסט_en": "Devon Energy said on December 28 that non-executive Chairman Tom Jorden has told the board he plans to retire at the end of his current term and will not stand for re-election at the company's 2027 annual meeting of stockholders. The company did not name a successor.\n\nJorden said the combination of Devon and Coterra created a leading U.S. oil and gas company with the scale, inventory depth and financial strength to compete through cycles, and that the integration is ahead of schedule. Devon CEO Clay Gaspar thanked Jorden for his leadership and for guiding the combination of the two companies.\n\nThe retirement takes effect at the end of the current term, at the 2027 annual meeting, so no immediate change to the board's composition is expected before then.",
+  "קישור": "https://www.devonenergy.com/news/2026/Devon-Energy-Announces-Chairman-Tom-Jorden-to-Retire-from-Board",
+  "מקורות": [
+   {
+    "url": "https://www.devonenergy.com/news/2026/Devon-Energy-Announces-Chairman-Tom-Jorden-to-Retire-from-Board",
+    "label": "הודעת דבון אנרג'י, 28 בדצמבר 2026",
+    "label_en": "Devon Energy release, December 28 2026"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "Company release dated December 28, 2026, carded a day late, so it goes in at its source date with no push. Release read directly, so no carrier marker. Header is date-only because the release carries a date without a time.",
+  "תאריך": "2026-12-28",
+  "הועלה": "2026-12-28",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "DVN"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "477b147033e84d4595b1692ace00fe937c4ff3714792e97795109bcacfb242b7"
+   }
+  }
  }
 ]
