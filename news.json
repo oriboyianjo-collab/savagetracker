@@ -77617,5 +77617,45 @@
     "source_hash": "e7d5c797968d30efbd2b04f5285897f49f605f47449019fd557cf98090c67eae"
    }
   }
+ },
+ {
+  "מזהה": "n-16652",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "אנוויזה בברזיל אישרה רישום של אונסוויק (Onswick), האינסולין השבועי של אלי לילי (LLY), למבוגרים עם סוכרת סוג 2",
+  "כותרת_en": "Brazil's Anvisa approves Onswick, Eli Lilly's (LLY) once-weekly insulin, for adults with type 2 diabetes",
+  "summary": "אנוויזה בברזיל אישרה רישום של אונסוויק (Onswick), האינסולין השבועי של אלי לילי (LLY), למבוגרים עם סוכרת סוג 2",
+  "summary_en": "Brazil's Anvisa approves Onswick, Eli Lilly's (LLY) once-weekly insulin, for adults with type 2 diabetes",
+  "טקסט": "סוכנות התרופות הברזילאית אנוויזה אישרה ב-28 בדצמבר את הרישום של אונסוויק (אינסולין אלפאפסיטורה), אינסולין ארוך טווח המוזרק פעם בשבוע מתחת לעור, למבוגרים עם סוכרת מסוג 2. הרישום פורסם ברזולוציה 5.004/2026 בעיתון הרשמי, ובעל הרישום הוא השלוחה הברזילאית של אלי לילי.\n\nלפי אנוויזה, הפינוי האיטי של התרופה מהגוף נובע משלושה מאפיינים: הגודל המולקולרי הגדול, שמצמצם את הפינוי בכליות; היכולת להיקשר לחלבון שמגן על המולקולה מפירוק ומאפשר שימוש חוזר בה במחזור הדם; והזיקה הנמוכה יותר לקולטן האינסולין, שגם היא מאטה את הפינוי.\n\nסוכרת מסוג 2 היא הצורה השכיחה של המחלה, כ-90% מהמקרים, והטיפול בה מבוסס על שינוי אורח חיים ותרופות להשגת איזון סוכר. לפי קורייו ברזיליאנסה, הרישום אינו מאפשר מכירה מיידית: המכירה תלויה בהחלטת מחיר, ומועד ההשקה טרם נמסר. לפי דיווחים בברזיל, הרישום כולל שתי תצוגות בעט הזרקה.",
+  "טקסט_en": "Brazil's drug regulator Anvisa approved the registration of Onswick (insulin efsitora alfa) on December 28, a long-acting insulin injected under the skin once a week, for adults with type 2 diabetes. The registration was published in resolution 5.004/2026 in the official gazette, and the registration holder is Eli Lilly's Brazilian subsidiary.\n\nAccording to Anvisa, the slower elimination of the drug comes from three properties: its large molecular size, which reduces elimination by the kidneys; its ability to bind a protein that protects the molecule from degradation and lets it be reused in circulation; and its lower affinity for the insulin receptor, which also slows elimination.\n\nType 2 diabetes is the most common form of the disease, about 90% of cases, and treatment relies on lifestyle changes and drugs to reach glycaemic control. According to Correio Braziliense, the registration does not allow immediate sales: commercial sale depends on a pricing decision, and no launch date has been announced. Brazilian reports say the registration covers two injection-pen presentations.",
+  "קישור": "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/anvisa-aprova-registro-de-insulina-de-aplicacao-semanal",
+  "מקורות": [
+   {
+    "url": "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/anvisa-aprova-registro-de-insulina-de-aplicacao-semanal",
+    "label": "אנוויזה, הודעה רשמית, 28 בדצמבר",
+    "label_en": "Anvisa, official release, December 28"
+   },
+   {
+    "url": "https://www.correiobraziliense.com.br/ciencia-e-saude/2026/12/7560551-anvisa-aprova-insulina-semanal-inedita-para-tratar-diabetes-tipo-2.html",
+    "label": "קורייו ברזיליאנסה, 28 בדצמבר",
+    "label_en": "Correio Braziliense, December 28"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "Anvisa's own release read directly, published December 28, 2026 at 11:54 Brasilia time; Correio Braziliense read for the Lilly attribution and the pricing caveat. Late item: header at the release time in Jerusalem, no push.",
+  "תאריך": "2026-12-28 16:54",
+  "הועלה": "2026-12-28 16:54",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "LLY"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "8433f4fdc164f3e047db2e2cb63c89a7c2e4709f425d0e35f3f4609afcdecae2"
+   }
+  }
  }
 ]
