@@ -79654,5 +79654,41 @@
     "source_hash": "591d72778d80c5ddd32060e84eedb51d5fb8d428206e1c4cd93b04f90506ca4a"
    }
   }
+ },
+ {
+  "מזהה": "n-16703",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "גוגל (GOOGL): מצפה שהיקף ייצור שבבי ה-TPU אצל יצרניות השבבים יתקרב לזה של אנבידיה (NVDA) בשנה הבאה, לפי רויטרס",
+  "כותרת_en": "Google (GOOGL): expects TPU output at contract chipmakers to roughly match Nvidia's (NVDA) next year, Reuters reports",
+  "summary": "גוגל (GOOGL): מצפה שהיקף ייצור שבבי ה-TPU אצל יצרניות השבבים יתקרב לזה של אנבידיה (NVDA) בשנה הבאה, לפי רויטרס",
+  "summary_en": "Google (GOOGL): expects TPU output at contract chipmakers to roughly match Nvidia's (NVDA) next year, Reuters reports",
+  "טקסט": "**Not verified against a primary source**\n\nלפי רויטרס ב-29 בדצמבר, גוגל מצפה שהיקף הייצור שלה אצל יצרניות שבבים בחוזה כמו TSMC יתקרב לזה של אנבידיה בשנה הבאה, על רקע הרחבת המכירות של שבבי הבינה המלאכותית שלה מעבר למרכזי הנתונים שלה. הדיווח מסתמך על שני אנשים שמכירים את התוכניות. לפי אותו דיווח, מטא הסכימה לאחרונה לשכור את רוב קיבולת 2027 של שבבי ה-TPU של גוגל המוחזקת בידי Crux AI, מיזם משותף שבבעלות גוגל ובלקסטון, לפי מקור נוסף שמכיר את התוכניות.\n\nגוגל ו-Crux AI סירבו להגיב, אנבידיה ומטא לא השיבו לבקשות תגובה, ו-TSMC מסרה שאינה מגיבה לשמועות או ללקוחות בודדים. בדיווח אין מספרי שבבים, שווי כספי או תנאי חוזה. רויטרס מציבה את השינוי על רקע עזיבתו הפתאומית וחזרתו של ג'נסן הואנג לתפקיד מנכ\"ל אנבידיה, שלדבריה הגבירה את הנכונות של לקוחות לדון בחלופות, ובהן AMD.\n\nלפי רויטרס, הדיווח נשען על ראיונות עם תריסר בכירים בתעשייה ויועצים פוליטיים.",
+  "טקסט_en": "**Not verified against a primary source**\n\nReuters reported on December 29 that Google expects its production volumes at contract chipmakers such as TSMC to roughly match Nvidia's next year, as it expands sales of its own AI chips beyond its own data centers. The report rests on two people familiar with the plans. Per the same report, Meta recently agreed to lease most of the 2027 capacity for Google's TPU chips held by Crux AI, a joint venture backed by Google and Blackstone, according to another person familiar with the plans.\n\nGoogle and Crux AI declined to comment, Nvidia and Meta did not respond to requests for comment, and TSMC said it does not comment on rumors or individual customers. The report gives no chip counts, dollar values or contract terms. Reuters frames the shift around Jensen Huang's abrupt departure and return as Nvidia CEO, which it says has made customers more willing to discuss alternatives, including AMD.\n\nReuters said its account drew on interviews with a dozen industry executives and political strategists.",
+  "קישור": "https://economictimes.indiatimes.com/news/international/business/nvidia-faces-growing-customer-pushback-as-google-amd-gain-ground/articleshow/137147465.cms",
+  "מקורות": [
+   {
+    "url": "https://economictimes.indiatimes.com/news/international/business/nvidia-faces-growing-customer-pushback-as-google-amd-gain-ground/articleshow/137147465.cms",
+    "label": "רויטרס, 29 בדצמבר 2026 (פורסם ב-Economic Times)",
+    "label_en": "Reuters, December 29 2026, carried by The Economic Times"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "Reuters published the report on December 29, 2026; the version read was The Economic Times syndication, last updated at 22:36 IST, which is 19:06 Jerusalem, and the card is stamped at that time. The story rests on anonymous sourcing and Reuters gave no chip counts or values, so the packet carries the unverified marker.",
+  "תאריך": "2026-12-29 19:06",
+  "הועלה": "2026-12-29 19:06",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "GOOGL",
+   "NVDA"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "3b80f32a9a8595b34d607d94490b09d37d3b1ccc28aace4aba2f2e50dc32dcc0"
+   }
+  }
  }
 ]
