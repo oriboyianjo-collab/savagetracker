@@ -78585,5 +78585,45 @@
     "source_hash": "103c51722e5ea63ebbd0bbd5e4d6c3ad5b0055e7a31c8aff20b685bbf782131e"
    }
   }
+ },
+ {
+  "מזהה": "n-16676",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "יוניברסל הלת' סרביסז (UHS): תובע הכללי של וושינגטון די.סי. חייב שינוי תנאים ברכישת מרפאת הרופאים של אוניברסיטת ג'ורג' וושינגטון",
+  "כותרת_en": "Universal Health Services (UHS): DC attorney general requires new terms in the purchase of George Washington University's physician practice",
+  "summary": "יוניברסל הלת' סרביסז (UHS): תובע הכללי של וושינגטון די.סי. חייב שינוי תנאים ברכישת מרפאת הרופאים של אוניברסיטת ג'ורג' וושינגטון",
+  "summary_en": "Universal Health Services (UHS): DC attorney general requires new terms in the purchase of George Washington University's physician practice",
+  "טקסט": "תובע הכללי של מחוז קולומביה, בריאן שוולב, הודיע ב-11 בדצמבר כי אוניברסיטת ג'ורג' וושינגטון (GW) ויוניברסל הלת' סרביסז הסכימו לשנות את תנאי העסקה להעברת הבעלות והשליטה ב-Medical Faculty Associates (MFA), קבוצת הרופאים הגדולה במחוז, לידי Foggy Bottom Physicians Group שבבעלות UHS.\n\nההסכם נקבע בפסק דין בהסכמה שהוגש לבית המשפט העליון של המחוז. לפיו UHS ו-FBPG יחויבו להמשיך לספק טיפול רפואי לנזקקים, להגביל העלאות מחירים, לקבל אישור מראש לפני סגירת תחומי טיפול קריטיים, ולמנות מפקח עצמאי שידווח לתובע הכללי במשך חמש שנים ויסייע בפיקוח על עמידת הצדדים בתנאים.\n\nהתובע הכללי בדק את העסקה לפי חוק המרת התאגידים בתחום הבריאות (HECA). לפי הודעתו, הבדיקה הראשונית העלתה חששות לפגיעה באיכות ובנגישות הטיפול, ובהם אפשרות לביטול שירותים, העלאות מחירים ואובדן טיפול לציבור שאינו יכול לממן את החשבון. בהיעדר אישור, הזהיר התובע הכללי, MFA הייתה עלולה להתפרק ולפגוע בגישה לטיפול של אלפי תושבים.\n\nלפי GW, המעבר עצמו נכנס לתוקף בקיץ, אז הסכים התובע הכללי לסגירה התפעולית של העסקה, והרופאים שעברו ל-Capital Medical Group שמרו על מינויים בפקולטה לרפואה. GW מסרה כי תפקידה האקדמי לא השתנה.",
+  "טקסט_en": "District of Columbia Attorney General Brian Schwalb announced on December 11 that George Washington University and Universal Health Services agreed to modify the terms of a deal transferring ownership and control of Medical Faculty Associates (MFA), the District's largest physician practice group, to UHS-owned Foggy Bottom Physicians Group.\n\nThe terms are set in a consent judgment filed in DC Superior Court. Under it, UHS and FBPG must keep providing charity care, cap price increases, get advance approval before winding down critical practice areas, and appoint an Independent Monitor who reports to the attorney general for five years and helps review compliance.\n\nThe attorney general reviewed the deal under the District's Healthcare Entity Conversion Act (HECA). His initial review found the proposal threatened care quality and access, including possible elimination of services, price increases and loss of charity care. Without approval, he said, MFA likely would have dissolved, potentially leaving thousands of DC patients without access to care.\n\nGW said the transition itself took effect this summer, when the attorney general agreed to the transaction's operational close, and that MFA physicians who joined Capital Medical Group kept their faculty appointments. GW said its academic role is unchanged.",
+  "קישור": "https://oag.dc.gov/release/attorney-general-schwalb-requires-george",
+  "מקורות": [
+   {
+    "url": "https://oag.dc.gov/release/attorney-general-schwalb-requires-george",
+    "label": "הודעת משרד התובע הכללי של מחוז קולומביה, 11 בדצמבר 2026",
+    "label_en": "DC Office of the Attorney General release, December 11 2026"
+   },
+   {
+    "url": "https://gwtoday.gwu.edu/gw-mfa-and-uhs-reach-agreement-dc-attorney-general-clinical-services-transition",
+    "label": "GW Today, 11 בדצמבר 2026",
+    "label_en": "GW Today, December 11 2026"
+   }
+  ],
+  "source_published_date": "2026-12-11",
+  "source_date_basis": "Item is from December 11, 2026 and was not carded at the time, so it goes in at its source date with no push. The OAG release was read directly, so no carrier marker. Header is date-only because the release carries a date without a time.",
+  "תאריך": "2026-12-11",
+  "הועלה": "2026-12-11",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "UHS"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "e6cfc91b5c83acf45b462e659819af722994801b12684106cc03e197063bf4e8"
+   }
+  }
  }
 ]
