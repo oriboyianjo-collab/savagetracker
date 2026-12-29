@@ -78136,5 +78136,86 @@
     "source_hash": "5643a1648b218a0c60ea6f73e04749de2a8cafefdaaf03c968d615d4e7d8cec0"
    }
   }
+ },
+ {
+  "מזהה": "n-16665",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "אמקור (AMKR) ואנבידיה (NVDA): הסכם חדש של עד 1.3 מיליארד דולר להרחבת כושר האריזה המתקדמת בקוריאה הדרומית",
+  "כותרת_en": "Amkor (AMKR) and Nvidia (NVDA): new agreement of up to $1.3 billion to expand advanced packaging capacity in South Korea",
+  "summary": "אמקור (AMKR) ואנבידיה (NVDA): הסכם חדש של עד 1.3 מיליארד דולר להרחבת כושר האריזה המתקדמת בקוריאה הדרומית",
+  "summary_en": "Amkor (AMKR) and Nvidia (NVDA): new agreement of up to $1.3 billion to expand advanced packaging capacity in South Korea",
+  "טקסט": "אמקור טכנולוג׳י הודיעה ב-21 באוקטובר על השקעות נוספות בקוריאה הדרומית להרחבת כושר הייצור שלה עבור אנבידיה, במסגרת הסכם חדש של עד 1.3 מיליארד דולר. עם ההתחייבות הזאת מגיעים ההסכמים הרב-שנתיים בין שתי החברות באריזונה ובקוריאה הדרומית ל-3 מיליארד דולר.\n\nלפי ההודעה, התשלומים המוקדמים נועדו להתאים את כושר הייצור של אמקור לתוכניות הצמיחה ארוכות הטווח של אנבידיה ולביקוש הגובר לאריזה מתקדמת. מנכ״ל אמקור, קווין אנגל, מסר כי השותפות ממחישה את התפקיד המרכזי של האריזה המתקדמת בפלטפורמות בינה מלאכותית מדור הבא, ושההשקעות מחזקות את היכולת לשרת לקוחות בארה״ב ובקוריאה הדרומית. סמנכ״לית התפעול של אנבידיה, דבורה שוקוויסט, מסרה שהביקוש הגובר למחשוב מואץ מגדיל את הצורך בכושר אריזה מתקדם ומחזק את חוסן שרשרת האספקה.",
+  "טקסט_en": "Amkor Technology said on October 21 that it is making further investments in South Korea to expand capacity for Nvidia under a new agreement of up to $1.3 billion. With the new commitment, Amkor's multi-year agreements with Nvidia in Arizona and South Korea total $3 billion.\n\nThe company said the prepayments align its manufacturing capacity with Nvidia's long-term growth plans and with rising demand for advanced packaging. Chief executive Kevin Engel said the partnership shows the central role advanced packaging plays in next-generation AI platforms and that the investments strengthen Amkor's ability to serve customers in the United States and South Korea. Nvidia's executive vice president of operations, Debora Shoquist, said growing demand for accelerated computing is increasing the need for advanced packaging capacity and strengthening supply chain resilience.",
+  "קישור": "https://ir.amkor.com/news-releases/news-release-details/amkor-technology-and-nvidia-advance-strategic-partnership-ai",
+  "מקורות": [
+   {
+    "url": "https://ir.amkor.com/news-releases/news-release-details/amkor-technology-and-nvidia-advance-strategic-partnership-ai",
+    "label": "אמקור, הודעה לעיתונות, 21 באוקטובר",
+    "label_en": "Amkor press release, October 21"
+   },
+   {
+    "url": "https://www.investing.com/news/company-news/amkor-announces-13-billion-expansion-deal-with-nvidia-in-korea-93CH-4962647",
+    "label": "Investing.com, 21 באוקטובר",
+    "label_en": "Investing.com, October 21"
+   }
+  ],
+  "source_published_date": "2026-10-21",
+  "source_date_basis": "Company press release dated October 21, 2026, read directly; Investing.com carried it at 07:36 Eastern, which is 14:36 in Jerusalem. Historical backfill: header at source time, no push.",
+  "תאריך": "2026-10-21 14:36",
+  "הועלה": "2026-10-21 14:36",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "AMKR",
+   "NVDA"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "f02d6d5e1db127a786d1ccbb89e6f145d628d5a5465f05e70aa919a577bc6bcf"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16666",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "מיקרוסופט (MSFT): וולס פארגו העלה את מחיר היעד ל-750 דולר מ-725 דולר בהמלצת Overweight",
+  "כותרת_en": "Microsoft (MSFT): Wells Fargo raises the price target to $750 from $725 at Overweight",
+  "summary": "מיקרוסופט (MSFT): וולס פארגו העלה את מחיר היעד ל-750 דולר מ-725 דולר בהמלצת Overweight",
+  "summary_en": "Microsoft (MSFT): Wells Fargo raises the price target to $750 from $725 at Overweight",
+  "טקסט": "**Not verified against a primary source**\n\nוולס פארגו העלה ב-29 באוקטובר את מחיר היעד למניית מיקרוסופט ל-750 דולר מ-725 דולר, בהמלצת Overweight שלא שונתה, לפי Investing.com וסטריט אינסיידר. המניה נסחרה אז סביב 531 דולר.\n\nהבנק נימק את ההעלאה בצמיחה בעסקי הבינה המלאכותית: הכנסות Foundry יותר משולשות לעומת השנה הקודמת, הכנסות ממודלים בקוד פתוח גדלו פי עשרה, ומספר הלקוחות שמפעילים כמה מודלים גדל פי חמישה. עוד צוינו 7.6 מיליארד פעילויות של סוכנים שנבדקו ב-Purview, פי חמישה לעומת הרבעון הקודם, וגידול של 50% במשתמשים יומיים ב-Copilot לעומת הרבעון הקודם.\n\nוולס פארגו העלה את תחזית ההכנסות לשנת הכספים 2027 ל-398.5 מיליארד דולר מ-394.0 מיליארד, את תחזית התזרים החופשי ל-30.3 מיליארד מ-9.4 מיליארד, ואת תחזית הרווח למניה ל-19.83 מ-19.59 דולר. יעד 750 הדולר מבוסס על מכפיל של כ-30 על הרווח החזוי לשנים עשר החודשים הבאים.",
+  "טקסט_en": "**Not verified against a primary source**\n\nWells Fargo raised its price target on Microsoft to $750 from $725 on October 29 while keeping an Overweight rating, according to Investing.com and StreetInsider. The stock traded around $531 at the time.\n\nThe firm based the raise on growth in Microsoft's AI businesses: Foundry revenue more than tripled year over year, revenue from open-source models grew tenfold, and the number of customers running multiple models rose fivefold. It also cited 7.6 billion agent activities audited in Purview, five times the prior quarter, and a 50% quarter-over-quarter increase in Copilot daily active users.\n\nWells Fargo lifted its fiscal 2027 revenue estimate to $398.5 billion from $394.0 billion, its free cash flow estimate to $30.3 billion from $9.4 billion, and its earnings per share estimate to $19.83 from $19.59. The $750 target is based on about 30 times its forward next-twelve-month earnings estimate.",
+  "קישור": "https://www.investing.com/news/analyst-ratings/wells-fargo-raises-microsoft-stock-price-target-to-750-on-ai-growth-93CH-4982350",
+  "מקורות": [
+   {
+    "url": "https://www.investing.com/news/analyst-ratings/wells-fargo-raises-microsoft-stock-price-target-to-750-on-ai-growth-93CH-4982350",
+    "label": "Investing.com, 29 באוקטובר",
+    "label_en": "Investing.com, October 29"
+   },
+   {
+    "url": "https://www.streetinsider.com/Analyst+Comments/Microsoft+%28MSFT%29+PT+Raised+to+%24750+at+Wells+Fargo/27251378.html",
+    "label": "סטריט אינסיידר, 29 באוקטובר",
+    "label_en": "StreetInsider, October 29"
+   }
+  ],
+  "source_published_date": "2026-10-29",
+  "source_date_basis": "StreetInsider published at 05:26 Eastern on October 29, 2026, which is 11:26 in Jerusalem (Israel was already on standard time, the US still on daylight time), and Investing.com at 06:13 Eastern. Historical backfill: header at source time, no push.",
+  "תאריך": "2026-10-29 11:26",
+  "הועלה": "2026-10-29 11:26",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "MSFT"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "f26f8e3f3a930cad2ee7238343ff69bc10cd32ffb37ab982b47a723b7d92c93f"
+   }
+  }
  }
 ]
