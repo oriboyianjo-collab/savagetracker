@@ -77058,10 +77058,15 @@
   "כותרת_en": "Lockheed Martin (LMT): $100 million contract to modernize F-35 software",
   "summary": "Lockheed Martin (LMT): חוזה של 100 מיליון דולר למודרניזציה של תוכנת F-35",
   "summary_en": "Lockheed Martin (LMT): $100 million contract to modernize F-35 software",
-  "טקסט": "**Not verified against a primary source**\n\nלוקהיד מרטין קיבלה חוזה של 100 מיליון דולר מפיקוד מערכות האוויר הימיות של הצי (NAVAIR) למודרניזציה של מערכת ODIN של מטוסי F-35, תשתית התוכנה מבוססת הענן לתחזוקה שמחליפה את מערכת ALIS. כך דיווחה Benzinga דרך Yahoo Finance.\n\nהחוזה הוא חד-מקור, מסוג cost-plus-fixed-fee ועם אספקה בלתי מוגבלת, והעבודה תבוצע באורלנדו, פלורידה, עד דצמבר 2031. לפי הדיווח, מטוסי F-35 מהווים כ-27% ממכירות לוקהיד מרטין.",
-  "טקסט_en": "**Not verified against a primary source**\n\nLockheed Martin received a $100 million contract from Naval Air Systems Command to modernize the F-35's Operational Data Integrated Network, the cloud-based maintenance backbone that replaced the legacy ALIS system, Benzinga reported through Yahoo Finance.\n\nThe award is a sole-source, cost-plus-fixed-fee indefinite-delivery contract, with work performed in Orlando, Florida, through December 2031. According to the report, the F-35 accounts for about 27% of Lockheed Martin's sales.",
+  "טקסט": "משרד ההגנה האמריקאי הודיע ב-28 בדצמבר שלוקהיד מרטין קיבלה חוזה של 100 מיליון דולר מפיקוד מערכות האוויר הימיות של הצי (NAVAIR) למודרניזציה של מערכת ODIN של מטוסי F-35, תשתית התוכנה מבוססת הענן לתחזוקה שמחליפה את מערכת ALIS.\n\nהחוזה הוא חד-מקור, מסוג cost-plus-fixed-fee ועם אספקה בלתי מוגבלת, והעבודה תבוצע באורלנדו, פלורידה, עד דצמבר 2031. לא הוקצו כספים במועד הזיכוי, והם יוקצו בהזמנות בודדות. לפי הדיווח של Benzinga דרך Yahoo Finance, מטוסי F-35 מהווים כ-27% ממכירות לוקהיד מרטין.\n\nבהודעת החוזים של אותו יום נכללה גם הזמנה של סיקורסקי אייר-קראפט, חברה בת של לוקהיד מרטין, בסך 57.7 מיליון דולר לציוד תמיכה להובלה אווירית של מסוקי CH-53K קינג סטליון: 64 סטים כל אחד של מעמדים לרוטור ראשי ולרוטור זנב, תומכות פילון, מפעילים לכריעת כן הנחיתה הראשי, תומכי מנוע וסטים לקשירה, וכן 192 סטים של מגבהים נמוכים. העבודה תבוצע בסיאטל (46%), בסטרטפורד (20%), בגלסטונברי (17%), בשליטון (9%), בסאות'ינגטון (6%) ובמונסון שבמסצ'וסטס (2%), ותושלם בספטמבר 2031. במועד ההזמנה הוקצו 54.3 מיליון דולר מכספי רכש 2025 של הצי ו-3.4 מיליון דולר מכספי רכש 2026.",
+  "טקסט_en": "The US Department of War's December 28 contract announcement said Lockheed Martin received a $100 million contract from Naval Air Systems Command to modernize the F-35's Operational Data Integrated Network, the cloud-based maintenance backbone that replaced the legacy ALIS system.\n\nThe award is a sole-source, cost-plus-fixed-fee indefinite-delivery/indefinite-quantity contract, with work performed in Orlando, Florida, through December 2031. No funds were obligated at award; they will be obligated on individual orders. According to Benzinga's report through Yahoo Finance, the F-35 accounts for about 27% of Lockheed Martin's sales.\n\nThe same day's announcement also included a $57.7 million firm-fixed-price delivery order to Sikorsky Aircraft, a Lockheed Martin subsidiary, for CH-53K King Stallion air transport support equipment and technical data packages: 64 each of main rotor stands, tail rotor stands, pylon struts, main landing gear kneeling actuators, engine supports and tie-down sets, plus 192 low-profile jack sets. Work will be performed in Seattle (46%), Stratford (20%), Glastonbury (17%), Shelton (9%), Southington (6%) and Monson, Massachusetts (2%), and is expected to be completed in September 2031. $54.3 million of fiscal 2025 and $3.4 million of fiscal 2026 Navy aircraft procurement funds were obligated at the award.",
   "קישור": "https://finance.yahoo.com/markets/stocks/articles/lmt-stock-focus-lockheed-martin-030508578.html",
   "מקורות": [
+   {
+    "url": "https://www.war.gov/News/Contracts/Contract/Article/4686260/contracts-for-dec-28-2026/",
+    "label": "משרד ההגנה האמריקאי, הודעת חוזים 28 בדצמבר",
+    "label_en": "US Department of War, contracts announcement, December 28"
+   },
    {
     "url": "https://finance.yahoo.com/markets/stocks/articles/lmt-stock-focus-lockheed-martin-030508578.html",
     "label": "Benzinga via Yahoo Finance, 28 בדצמבר",
@@ -77069,7 +77074,7 @@
    }
   ],
   "source_published_date": "2026-12-28",
-  "source_date_basis": "Contract award reported by Benzinga through Yahoo Finance on Dec 28, 2026, read directly; the Pentagon award notice itself was not read, no marker because the report describes the award terms directly. Late item: header at source time, no push.",
+  "source_date_basis": "Pentagon contracts announcement for Dec 28, 2026 read directly, so no marker; the F-35 share of sales remains attributed to Benzinga's report. Enriched in place on Dec 29 with the Sikorsky CH-53K delivery order from the same announcement. Same ID and time, no push.",
   "תאריך": "2026-12-28",
   "הועלה": "2026-12-28",
   "history_insert": true,
@@ -77080,7 +77085,7 @@
   "_translation": {
    "en": {
     "schema_version": 1,
-    "source_hash": "088e001e0c5d67d70d6568f2009339d63965359233899eff3113e901495adc8e"
+    "source_hash": "26068f3e42ccc49a59d1ff5f3e8f6d7a0c861105a15cf4387b965115020ad8e3"
    }
   }
  },
