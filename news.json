@@ -77542,5 +77542,45 @@
     "source_hash": "a53ebe273613d556b246f4ca3d8e69c3171457787ca214352e06bf62274ee86a"
    }
   }
+ },
+ {
+  "מזהה": "n-16650",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "רפבליק סרביסס (RSG): UBS משאיר המלצת ניטרלי ומעלה מחיר יעד ל-255 דולר מ-235",
+  "כותרת_en": "Republic Services (RSG): UBS keeps Neutral and raises the price target to $255 from $235",
+  "summary": "רפבליק סרביסס (RSG): UBS משאיר המלצת ניטרלי ומעלה מחיר יעד ל-255 דולר מ-235",
+  "summary_en": "Republic Services (RSG): UBS keeps Neutral and raises the price target to $255 from $235",
+  "טקסט": "האנליסט ג'ון וינדהאם מ-UBS השאיר ב-24 בדצמבר את ההמלצה על רפבליק סרביסס על ניטרלי, והעלה את מחיר היעד ל-255 דולר מ-235 דולר.\n\nהעדכון מגיע אחרי סדרת העלאות יעד בחברה בדצמבר: ג'פרז ל-279 דולר ב-15 בדצמבר, ברקליס ל-274 דולר עם שדרוג ל-Overweight ב-16 בדצמבר, וסטיפל ל-274 דולר ב-8 בדצמבר.",
+  "טקסט_en": "UBS analyst Jon Windham kept his Neutral rating on Republic Services on December 24 and raised the price target to $255 from $235.\n\nThe move follows a run of target increases on the company in December: Jefferies to $279 on December 15, Barclays to $274 with an upgrade to Overweight on December 16, and Stifel to $274 on December 8.",
+  "קישור": "https://www.tradingview.com/news/tradingview:22d379ea84392:0-ubs-maintains-republic-services-at-neutral-raises-price-target-to-255-from-235/",
+  "מקורות": [
+   {
+    "url": "https://www.tradingview.com/news/tradingview:22d379ea84392:0-ubs-maintains-republic-services-at-neutral-raises-price-target-to-255-from-235/",
+    "label": "TradingView, 24 בדצמבר",
+    "label_en": "TradingView, December 24"
+   },
+   {
+    "url": "https://www.gurufocus.com/news/9270576/rsg-maintained-by-ubs-pt-raised-to-255",
+    "label": "GuruFocus, 24 בדצמבר",
+    "label_en": "GuruFocus, December 24"
+   }
+  ],
+  "source_published_date": "2026-12-24",
+  "source_date_basis": "TradingView and GuruFocus reports of the UBS note, both published December 24, 2026, read directly. Late item: header at the note's date, no push.",
+  "תאריך": "2026-12-24",
+  "הועלה": "2026-12-24",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "RSG"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "c896ab7d0bc3bc17f494a72959032c4e93acc2bc109ea57c1e638c91b4779c36"
+   }
+  }
  }
 ]
