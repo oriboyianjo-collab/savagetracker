@@ -78217,5 +78217,85 @@
     "source_hash": "f26f8e3f3a930cad2ee7238343ff69bc10cd32ffb37ab982b47a723b7d92c93f"
    }
   }
+ },
+ {
+  "מזהה": "n-16667",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "גוגל (GOOGL): רשות התחרות הבריטית חייבה אותה לאפשר למוציאים לאור לסרב לשימוש בתוכן שלהם בתכונות AI בחיפוש",
+  "כותרת_en": "Google (GOOGL): UK competition authority orders it to let publishers opt out of their content powering AI search features",
+  "summary": "גוגל (GOOGL): רשות התחרות הבריטית חייבה אותה לאפשר למוציאים לאור לסרב לשימוש בתוכן שלהם בתכונות AI בחיפוש",
+  "summary_en": "Google (GOOGL): UK competition authority orders it to let publishers opt out of their content powering AI search features",
+  "טקסט": "רשות התחרות והשווקים הבריטית (CMA) הטילה ב-3 ביוני 2026 דרישת התנהלות על שירותי החיפוש הכלליים של גוגל, הראשונה במשטר השווקים הדיגיטליים הבריטי, לאחר שהכריזה ב-10 באוקטובר 2025 על גוגל כבעלת מעמד שוק אסטרטגי בחיפוש ובפרסום בחיפוש.\n\nלפי הרשות, לראשונה בעולם יוכלו מוציאים לאור למנוע את השימוש בתוכן שלהם כדי להפעיל תכונות בינה מלאכותית בחיפוש, ובהן AI Overviews, מה שאמור לחזק את כוחם במו״מ על עסקאות תוכן עם גוגל. גוגל תחויב גם לייחס תוכן של מוציאים לאור בקישורים ברורים בתוצאות שנוצרות בבינה מלאכותית. בעקבות ההתייעצות נוסף גם חיוב לאפשר למוציאים לאור לסרב לשימוש בתוכן שלהם באימון ממוקד (fine-tuning) של מודלי AI.\n\nהדרישה חלה גם על שינויי החיפוש שגוגל הודיעה עליהם במאי. לגוגל יהיו תשעה חודשים ליישם את כל השינויים, והרשות מסרה שהיא מצפה שחלקים מרכזיים בכלים יהיו זמינים למוציאים לאור מוקדם יותר, ושתמשיך לפקח על ההטמעה.",
+  "טקסט_en": "Britain's Competition and Markets Authority imposed a conduct requirement on Google's general search services on June 3, 2026, the first under the UK's digital markets regime, after its October 10, 2025 decision designating Google as having strategic market status in general search and search advertising.\n\nThe CMA said publishers will for the first time anywhere be able to stop their content from being used to power AI features in search such as AI Overviews, which it said strengthens their hand in negotiating content deals with Google. Google must also attribute publisher content with clear links in AI-generated search results. After consultation the requirement was widened so publishers can also opt out of their content being used to fine-tune AI models.\n\nThe requirement also covers the search changes Google announced in May. Google has nine months to implement all of it, and the CMA said it expects key parts of the controls to reach publishers sooner and that it will keep supervising the rollout.",
+  "קישור": "https://www.gov.uk/government/news/cma-secures-fairer-deal-for-publishers-and-improves-google-search-services-in-uk",
+  "מקורות": [
+   {
+    "url": "https://www.gov.uk/government/news/cma-secures-fairer-deal-for-publishers-and-improves-google-search-services-in-uk",
+    "label": "CMA, 3 ביוני 2026",
+    "label_en": "CMA, June 3, 2026"
+   },
+   {
+    "url": "https://www.gov.uk/cma-cases/googles-general-search-and-search-advertising-services",
+    "label": "עמוד התיק של CMA",
+    "label_en": "CMA case page"
+   }
+  ],
+  "source_published_date": "2026-06-03",
+  "source_date_basis": "CMA press release first published June 3, 2026 at 06:03:56 British summer time, which is 08:03 in Jerusalem, read directly from GOV.UK; the SMS designation date comes from the CMA case page. Historical backfill: header at source time, no push.",
+  "תאריך": "2026-06-03 08:03",
+  "הועלה": "2026-06-03 08:03",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "GOOGL"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "38b744f773082971d6c6937c39b5a11d338f1f701f5c8a4566d49661840eb10c"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16668",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "גוגל (GOOGL): רשות התחרות הבריטית הטילה דרישות דירוג הוגן וניוד נתונים על החיפוש של גוגל",
+  "כותרת_en": "Google (GOOGL): UK competition authority imposes fair ranking and data portability requirements on its search",
+  "summary": "גוגל (GOOGL): רשות התחרות הבריטית הטילה דרישות דירוג הוגן וניוד נתונים על החיפוש של גוגל",
+  "summary_en": "Google (GOOGL): UK competition authority imposes fair ranking and data portability requirements on its search",
+  "טקסט": "רשות התחרות והשווקים הבריטית הטילה ב-17 ביוני 2026 שתי דרישות התנהלות נוספות על שירותי החיפוש של גוגל במשטר השווקים הדיגיטליים, לאחר דרישת ההתנהלות למוציאים לאור שהוטלה בתחילת החודש.\n\nהראשונה מחייבת את גוגל לשפר את השקיפות וההגינות באופן שבו תוצאות החיפוש מדורגות, כולל בתוצאות שנוצרות בבינה מלאכותית, ולתת לעסקים נתיב יעיל להעלות תלונות ולקבל התראה על שינויים בדירוג. השנייה מחייבת לאפשר למשתמשים לנייד את נתוני החיפוש שלהם לצדדים שלישיים מורשים, כמו פלטפורמות תגמולים או חברות שמציעות הצעות אישיות וקודי הנחה; כלי ניוד וולונטרי קיים הועמד במסגרת חובה חוקית.\n\nלפי הרשות, הדרישות נועדו לחזק את האמון בשירותי החיפוש, והיא מסרה שעוד פעולות צפויות בהמשך הקיץ.",
+  "טקסט_en": "Britain's Competition and Markets Authority imposed two more conduct requirements on Google's search services on June 17, 2026 under the UK's digital markets regime, after the publisher requirement it imposed earlier in the month.\n\nThe first requires Google to improve the transparency and fairness of how search results are ranked, including in AI-generated results, and to give businesses an effective route to raise concerns and notice of ranking changes. The second requires it to let users move their search data to authorised third parties such as rewards platforms or companies offering personalised deals and discount codes, putting an existing voluntary porting tool on a legal footing.\n\nThe CMA said the requirements are meant to strengthen trust in Google's search services and that more action was expected over the summer.",
+  "קישור": "https://www.gov.uk/government/news/further-cma-action-to-secure-a-fairer-deal-for-businesses-and-improve-google-search-services-in-uk",
+  "מקורות": [
+   {
+    "url": "https://www.gov.uk/government/news/further-cma-action-to-secure-a-fairer-deal-for-businesses-and-improve-google-search-services-in-uk",
+    "label": "CMA, 17 ביוני 2026",
+    "label_en": "CMA, June 17, 2026"
+   },
+   {
+    "url": "https://www.gov.uk/cma-cases/googles-general-search-and-search-advertising-services",
+    "label": "עמוד התיק של CMA",
+    "label_en": "CMA case page"
+   }
+  ],
+  "source_published_date": "2026-06-17",
+  "source_date_basis": "CMA press release first published June 17, 2026 at 10:01:39 British summer time, which is 12:01 in Jerusalem, read directly from GOV.UK. Historical backfill: header at source time, no push.",
+  "תאריך": "2026-06-17 12:01",
+  "הועלה": "2026-06-17 12:01",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "GOOGL"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "af57221cf8b7554e8606c4bca54ebc1def0e573259753e2d6a495074a440bef1"
+   }
+  }
  }
 ]
