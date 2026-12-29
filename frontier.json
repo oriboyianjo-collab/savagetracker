@@ -3599,7 +3599,17 @@
       "summary": "NASA has taken the Artemis III core stage and boosters to Launch Pad 39B without Orion on top, purely to fuel the rocket and interrogate a redesigned hydrogen fitting. The fitting leaked in the Artemis I and Artemis II campaigns, and the American taxpayer carries a programme whose early flights were estimated at several billion dollars each in production and operations alone. The tanking test on 6 January 2027, followed by a briefing on 7 January, decides whether the new seal holds at flight pressure.",
       "ticker": "State",
       "time": "12:30",
-      "title": "NASA (State) rolls Artemis III to the pad to test the hydrogen fitting that leaked on both earlier rockets"
+      "title": "NASA (State) rolls Artemis III to the pad to test the hydrogen fitting that leaked on both earlier rockets",
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio/nasa-artemis-iii-hydrogen-fitting-2026-12-29-en-77d731e26dec9e42ef45aae40d0495ba7e809a64dbf9c29252717efe5898847b-summary.mp3",
+          "durationSeconds": 31.186
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio/nasa-artemis-iii-hydrogen-fitting-2026-12-29-en-77d731e26dec9e42ef45aae40d0495ba7e809a64dbf9c29252717efe5898847b-full.mp3",
+          "durationSeconds": 276.323
+        }
+      }
     }
   ]
 }
