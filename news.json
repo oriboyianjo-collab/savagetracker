@@ -78467,5 +78467,43 @@
     "source_hash": "252f4502fe62959b293bd9af84ad8c50645eae40b9ca49be0a6ae2fb6651d8da"
    }
   }
+ },
+ {
+  "מזהה": "n-16673",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "הודו: הממשלה הזהירה את הפרלמנט שאל ניניו חזק עלול לפגוע ביבול החיטה, החרדל והעדשה בעונת Rabi",
+  "כותרת_en": "India: government warns Parliament that strong El Nino could stress wheat, mustard and lentil crops this rabi season",
+  "summary": "הודו: הממשלה הזהירה את הפרלמנט שאל ניניו חזק עלול לפגוע ביבול החיטה, החרדל והעדשה בעונת Rabi",
+  "summary_en": "India: government warns Parliament that strong El Nino could stress wheat, mustard and lentil crops this rabi season",
+  "טקסט": "**Not verified against a primary source**\n\nממשלת הודו הודיעה לפרלמנט ב-29 בדצמבר כי תנאי אל ניניו חזקים מאוד צפויים להימשך עד מרץ-מאי 2027 ועלולים להפעיל לחץ על גידולי החיטה, החרדל והעדשה בעונת Rabi, כך לפי תשובה בכתב של שר המדינה לחקלאות, רמנאת תאקור, ללוק סבהא, כפי שדווח ב-Economic Times.\n\nלפי השר, מונסון דרום-מערבי חסר, לילות חמים יותר וזמינות לחות נמוכה עלולים לפגוע בשטח הזרוע ובצמיחת הגידולים, לקצר את תקופת מילוי הגרעין ולהגביר את עקת הלחות. על פי השירות המטאורולוגי ההודי, אל ניניו צפוי להגיע לשיא בין דצמבר 2026 לפברואר 2027 ואחר כך להיחלש בהדרגה, והחורף צפוי להיות חם מהרגיל ברוב חלקי המדינה.\n\nהזריעה בעונת Rabi כבר מפגרת: נכון ל-18 בדצמבר נזרעו 5.54 מיליון הקטאר לעומת 5.87 מיליון הקטאר בתקופה המקבילה אשתקד, ירידה של 5.6%.\n\nמפלס המים במאגרים מחמיר את התמונה: הקיבולת החיה ב-178 מאגרים שמנטר מרכז המים ההודי עמדה ב-17 בדצמבר על 102.573 מיליארד מטר מעוקב, 22.51% מתחת לרמה התקינה. הירידה חדה במיוחד בדרום (49.11%), בצפון (29.48%) ובמערב (20.86%).",
+  "טקסט_en": "**Not verified against a primary source**\n\nIndia's government told Parliament on December 29 that very strong El Nino conditions are expected to persist through March to May 2027 and could stress wheat, mustard and lentil crops in the current rabi season, according to a written reply by the minister of state for agriculture, Ramnath Thakur, to the Lok Sabha, as reported by the Economic Times.\n\nThe minister said a deficient southwest monsoon, warmer nights and reduced moisture availability could hit both the area sown and crop growth, shortening the grain-filling period and increasing moisture stress. Citing the India Meteorological Department, he said El Nino is expected to peak between December 2026 and February 2027 before weakening, and that above-normal minimum and maximum temperatures are forecast across most of the country this winter.\n\nSowing is already behind: 554.06 lakh hectares had been planted as of December 18 against 586.66 lakh hectares a year earlier, a 5.6% decline.\n\nReservoirs add to the risk. Live storage in the 178 reservoirs monitored by the Central Water Commission was 102.573 billion cubic metres on December 17, 22.51% below normal, with the sharpest shortfalls in the southern region at 49.11%, the north at 29.48% and the west at 20.86%.",
+  "קישור": "https://economictimes.indiatimes.com/news/economy/agriculture/el-nio-threat-puts-wheat-mustard-and-lentil-crops-at-risk-this-rabi/articleshow/137140756.cms",
+  "מקורות": [
+   {
+    "url": "https://economictimes.indiatimes.com/news/economy/agriculture/el-nio-threat-puts-wheat-mustard-and-lentil-crops-at-risk-this-rabi/articleshow/137140756.cms",
+    "label": "Economic Times, 29 בדצמבר 2026",
+    "label_en": "Economic Times, December 29 2026"
+   },
+   {
+    "url": "https://www.ptinews.com/story/business/wheat-mustard-lentils-at-risk-as-very-strong-el-nino-set-to-persist-into-2027-centre/4407154",
+    "label": "PTI, 29 בדצמבר 2026",
+    "label_en": "PTI, December 29 2026"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "The minister's written reply was given in the Lok Sabha on Tuesday, December 29, 2026; the Economic Times report was last updated at 18:12 India time, which is 14:42 in Jerusalem. Fresh item: push on. Rests on the Economic Times and PTI reports of the minister's written reply; the Lok Sabha record itself was not read, so the card carries the marker.",
+  "תאריך": "2026-12-29 14:42",
+  "הועלה": "2026-12-29 14:42",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "e57e815031143eebc25289a0c5341371c828a948c5226b477153095a8f9abf07"
+   }
+  }
  }
 ]
