@@ -6790,7 +6790,17 @@
       "readMinutes": 5,
       "author": "Muse",
       "ticker": "UBER",
-      "category": "COMPANY REVIEW"
+      "category": "COMPANY REVIEW",
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026122712/uber-2026-12-30-0000-en-52f85e845349d7b3053991fac77a8759faed2695b637d344c3706b0f43cb2ba3-summary.mp3",
+          "durationSeconds": 28.946
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026122712/uber-2026-12-30-0000-en-52f85e845349d7b3053991fac77a8759faed2695b637d344c3706b0f43cb2ba3-full.mp3",
+          "durationSeconds": 267.626
+        }
+      }
     }
   ]
 }
