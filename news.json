@@ -79619,5 +79619,40 @@
     "source_hash": "8a0356cb0c8788ad9e4feb3cddb418a15d0206e22d638c20ef9c3a3cdedb9ef1"
    }
   }
+ },
+ {
+  "מזהה": "n-16702",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "יונייטד איירליינס (UAL): Freedom Broker העלה את מחיר היעד ל-147 דולר מ-142 דולר, בהמלצת Buy",
+  "כותרת_en": "United Airlines (UAL): Freedom Broker raises the price target to $147 from $142, keeps Buy",
+  "summary": "יונייטד איירליינס (UAL): Freedom Broker העלה את מחיר היעד ל-147 דולר מ-142 דולר, בהמלצת Buy",
+  "summary_en": "United Airlines (UAL): Freedom Broker raises the price target to $147 from $142, keeps Buy",
+  "טקסט": "**Not verified against a primary source**\n\nלפי The Fly, אנליסט Freedom Broker סרגיי גליניאנוב העלה ב-29 בדצמבר את מחיר היעד למניית יונייטד איירליינס ל-147 דולר מ-142 דולר, בהמלצת Buy שלא שונתה.\n\nלפי אותה הערה, החברה עדכנה מחירי יעד בכל סקטור התעופה מתוך הנחה שמחירי כרטיסי הבסיס ב-2027 יהיו נמוכים ב-5% בממוצע לעומת השנה הקודמת, על רקע עלויות דלק נמוכות יותר. לדברי האנליסט, חברות עם פעילות בינלאומית חזקה והצעה פרימיום יצליחו להגביל את הירידה.",
+  "טקסט_en": "**Not verified against a primary source**\n\nPer The Fly, Freedom Broker analyst Sergey Glinyanov raised the price target on United Airlines to $147 from $142 on December 29 and kept a Buy rating on the shares.\n\nPer the same note, the firm adjusted targets across the airline group on the view that base fares in 2027 will be down 5% year over year on average amid lower fuel costs. Airlines with strong international and premium offerings should be able to limit the decline, the analyst told investors.",
+  "קישור": "https://www.tipranks.com/news/the-fly/united-airlines-price-target-raised-to-147-from-142-at-freedom-broker-thefly-news",
+  "מקורות": [
+   {
+    "url": "https://www.tipranks.com/news/the-fly/united-airlines-price-target-raised-to-147-from-142-at-freedom-broker-thefly-news",
+    "label": "The Fly (TipRanks), 29 בדצמבר 2026",
+    "label_en": "The Fly via TipRanks, December 29 2026"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "The Fly carried the Freedom Broker note on December 29, 2026 and gives no publication time, so the header carries the date only. The note itself was not public, so the packet rests on The Fly and carries the carrier marker. Fresh item: push on.",
+  "תאריך": "2026-12-29",
+  "הועלה": "2026-12-29",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "UAL"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "591d72778d80c5ddd32060e84eedb51d5fb8d428206e1c4cd93b04f90506ca4a"
+   }
+  }
  }
 ]
