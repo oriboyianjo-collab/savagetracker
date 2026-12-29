@@ -77499,5 +77499,48 @@
     "source_hash": "3600aee07d713584dde8c8432cbd71f5d16e2456265f404f497097cc17ef0b6d"
    }
   }
+ },
+ {
+  "מזהה": "n-16649",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "רוסיה ואוקראינה יחליפו 700 שבויים ב-30 בדצמבר, וקייב מזהירה ממתקפת טילים גדולה לפני פתיחת חלון ההפוגה",
+  "כותרת_en": "Russia and Ukraine to swap 700 prisoners on December 30, as Kyiv warns of a major missile attack before the next ceasefire window",
+  "summary": "רוסיה ואוקראינה יחליפו 700 שבויים ב-30 בדצמבר, וקייב מזהירה ממתקפת טילים גדולה לפני פתיחת חלון ההפוגה",
+  "summary_en": "Russia and Ukraine to swap 700 prisoners on December 30, as Kyiv warns of a major missile attack before the next ceasefire window",
+  "טקסט": "דוד ארחמיה, מבכירי צוות המשא ומתן של אוקראינה וראש סיעת משרת העם בפרלמנט, הודיע ב-28 בדצמבר שרוסיה ואוקראינה יחליפו 700 שבויים ב-30 בדצמבר, ולפי EuromaidanPress הרשימות כבר סוכמו. ההחלפה תיערך פחות משבועיים אחרי ההחלפה הקודמת, שבמסגרתה שבו הביתה 500 שבויים מכל צד ב-15 בדצמבר ו-502 מכל צד למחרת.\n\nה-30 בדצמבר הוא היום שבו נפתח חלון ההפוגה הבא, אחרי שההפוגה הראשונה פקעה והלחימה התחדשה. נשיא אוקראינה זלנסקי אמר שרוסיה רוצה לבצע מתקפה גדולה נוספת לפני פתיחת החלון.\n\nבמקביל הודיע חיל האוויר האוקראיני ב-28 בדצמבר, בערוץ הטלגרם שלו, שרוסיה מכינה מתקפת טילים נרחבת בתוך 48 שעות, ולפי המידע המודיעיני שהוצג כ-70 טילים יופנו לעבר תשתיות קריטיות ואזרחיות. לפי AP, קייב מזהירה ממתקפה גדולה לפני ההפוגה, בעוד שני הצדדים ממשיכים להילחם.\n\nבהחלפות הקודמות, שהיו בתיווך אמריקאי, שבו יותר מאלף שבויים מכל צד. לפי AP, זו תהיה אחת ההחלפות הגדולות של המלחמה.",
+  "טקסט_en": "Davyd Arakhamia, one of Ukraine's lead negotiators and the head of the Servant of the People faction in parliament, said on December 28 that Russia and Ukraine will exchange 700 prisoners on December 30, and according to EuromaidanPress the lists have already been agreed. The exchange comes less than two weeks after the previous one, in which 500 prisoners from each side returned home on December 15 and 502 from each side the following day.\n\nDecember 30 is the day the next ceasefire window opens, after the first truce lapsed and fighting resumed. President Zelensky said Russia wants to carry out another large attack before the window opens.\n\nUkraine's Air Force said on December 28, on its Telegram channel, that Russia is preparing a large missile attack within 48 hours, and that according to the intelligence it cited about 70 missiles would be aimed at critical and civilian infrastructure. According to AP, Kyiv is warning of a major attack before the ceasefire while both sides keep fighting.\n\nThe earlier exchanges, mediated by the United States, returned more than a thousand prisoners from each side. According to AP, this will be one of the largest exchanges of the war.",
+  "קישור": "https://apnews.com/article/russia-ukraine-war-prisoners-swap-0623d819e8b66487020f87b498a89173",
+  "מקורות": [
+   {
+    "url": "https://apnews.com/article/russia-ukraine-war-prisoners-swap-0623d819e8b66487020f87b498a89173",
+    "label": "AP, 29 בדצמבר",
+    "label_en": "AP, December 29"
+   },
+   {
+    "url": "https://kyivindependent.com/700-ukrainian-pows-to-return-home-in-dec-30-exchange-top-negotiator-says/",
+    "label": "Kyiv Independent, 28 בדצמבר",
+    "label_en": "Kyiv Independent, December 28"
+   },
+   {
+    "url": "https://euromaidanpress.com/2026/12/29/700-ukrainian-pows-expected-home-on-30-december-as-exchange-lists-are-agreed-on-negotiator-says/",
+    "label": "Euromaidan Press, 29 בדצמבר",
+    "label_en": "Euromaidan Press, December 29"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "Arakhamia's announcement read at Kyiv Independent (December 28, 19:16 Kyiv time) and Euromaidan Press; AP's December 29 wrap read as the combined account. Late item: header at the announcement time in Jerusalem, no push.",
+  "תאריך": "2026-12-28 19:16",
+  "הועלה": "2026-12-28 19:16",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "a53ebe273613d556b246f4ca3d8e69c3171457787ca214352e06bf62274ee86a"
+   }
+  }
  }
 ]
