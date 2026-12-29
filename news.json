@@ -77970,5 +77970,40 @@
     "source_hash": "04265d50e8785b8e24332e1bcb8b873d737bc80278440c27507239b36d27e6da"
    }
   }
+ },
+ {
+  "מזהה": "n-16661",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "אקסון מוביל (XOM): TD Cowen מוריד את מחיר היעד ל-189 דולר מ-193 דולר ומשאיר המלצת Buy",
+  "כותרת_en": "Exxon Mobil (XOM): TD Cowen cuts the price target to $189 from $193 and keeps Buy",
+  "summary": "אקסון מוביל (XOM): TD Cowen מוריד את מחיר היעד ל-189 דולר מ-193 דולר ומשאיר המלצת Buy",
+  "summary_en": "Exxon Mobil (XOM): TD Cowen cuts the price target to $189 from $193 and keeps Buy",
+  "טקסט": "**Not verified against a primary source**\n\nTD Cowen הוריד ב-29 בדצמבר את מחיר היעד למניית אקסון מוביל ל-189 דולר מ-193 דולר, תוך שמירה על המלצת Buy, לפי Investing.com.\n\nהבנק נימק את ההורדה בביצועים חלשים שקשורים להשפעות של הסכסוך במזרח התיכון ובירידה במרווחי הזיקוק. לדבריו מרווחי הזיקוק צפויים להתאושש החל מפברואר, והתזרים ממזרח התיכון צפויים לחזור לשגרה במחצית השנייה של 2027, אם כי התחזית הזו לא ודאית.\n\nTD Cowen ציין שתחזית הייצור של אקסון ל-2027 נראית שמרנית במקצת, ושההגדרה החדשה של החברה להוצאות הון מקשה לדעת אם הוא משקף במלואו את חלקה בפרויקטי גז טבעי נוזלי. הבנק צופה לרבעון הרביעי רווח למניה מעט מתחת לקונצנזוס.",
+  "טקסט_en": "**Not verified against a primary source**\n\nTD Cowen cut its price target on Exxon Mobil to $189 from $193 on December 29 while keeping a Buy rating, according to Investing.com.\n\nThe firm tied the cut to lagging performance from the effects of the Middle East conflict and to a reduction in crack spreads. It expects crack spreads to rebound from February and Middle East flows to normalize in the second half of 2027, though it called that outlook highly uncertain.\n\nTD Cowen said Exxon's 2027 production guidance screens as slightly conservative, and that the company's changed capital expenditure definition leaves it unclear whether the new definition fully captures its contribution to liquefied natural gas projects. The firm sees fourth-quarter earnings per share slightly below consensus.",
+  "קישור": "https://ca.investing.com/news/stock-market-news/exxonmobil-stock-price-target-cut-to-189-by-td-cowen-on-crack-spreads-93CH-5030603",
+  "מקורות": [
+   {
+    "url": "https://ca.investing.com/news/stock-market-news/exxonmobil-stock-price-target-cut-to-189-by-td-cowen-on-crack-spreads-93CH-5030603",
+    "label": "Investing.com, TD Cowen מוריד יעד לאקסון, 29 בדצמבר",
+    "label_en": "Investing.com, TD Cowen cuts the Exxon target, December 29"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "Investing.com item published December 29, 2026 at 5:22 a.m. Eastern, which is 12:22 in Jerusalem, describing a Tuesday note. Fresh item: push on.",
+  "תאריך": "2026-12-29 12:22",
+  "הועלה": "2026-12-29 12:22",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "XOM"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "01ce4893adf34f728a3b688acf62570a6ab735aaf37c4a1b46bf6c6b0d587665"
+   }
+  }
  }
 ]
