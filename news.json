@@ -79201,5 +79201,40 @@
     "source_hash": "bff2708008ac01df189bbed95f2217b2e77dea0b7372691595a04b07b1e8b326"
    }
   }
+ },
+ {
+  "מזהה": "n-16692",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "דאו (DOW): החברה פועלת עם יועץ חיצוני לבחינת הפעילות בפוליאוריתן באירופה, כולל אפשרות של עסקה",
+  "כותרת_en": "Dow (DOW): company is working with an external advisor on its European polyurethanes business, including a possible transaction",
+  "summary": "דאו (DOW): החברה פועלת עם יועץ חיצוני לבחינת הפעילות בפוליאוריתן באירופה, כולל אפשרות של עסקה",
+  "summary_en": "Dow (DOW): company is working with an external advisor on its European polyurethanes business, including a possible transaction",
+  "טקסט": "מנכ\"לית דאו, קארן ס. קרטר, אמרה ב-2 בדצמבר בוועידת החומרים הבסיסיים של סיטי כי החברה פועלת עם שותף ייעוץ חיצוני בנוגע לפעילות הפוליאוריתן שלה באירופה, ושהיא מתכוונת לנקוט צעד.\n\nלדבריה, טווח התוצאות האפשריות נע מ\"המשך מיטוב\" של הפעילות ועד לעסקה, וכי החברה תעדכן כשיהיה מה לומר. היא ציינה כי הביקוש באירופה עדיין נמוך מרמתו לפני הקורונה, ושקיימים אתגרים רגולטוריים ועלויות שאינם נפתרים בקרוב.\n\nקרטר הזכירה כי דאו סגרה את פעילות הסילוקסנים בבריטניה, כי נכס CAV והקרוקר ייסגרו בסוף 2027, וכי החברה הפעילה מחדש את הקרוקר בטחנזן. בתחום הפרודוקטיביות מסרה כי כ-85% מתוך 4,500 צמצומי משרות מתוכננים כבר בוצעו, ורובם יושלמו עד סוף השנה.",
+  "טקסט_en": "Dow CEO Karen S. Carter said at Citi's Basic Materials Conference on December 2 that the company is working with an external advisory partner on its European polyurethanes business and intends to take action.\n\nShe said the range of possible outcomes runs from continuing to optimize the business to a transaction, and that the company will say more when it can. She noted that demand in Europe is still below pre-COVID levels and that regulatory and cost challenges there are not going to be solved soon.\n\nCarter noted that Dow has taken down its siloxanes capacity in the U.K., that the CAV asset and the cracker will come down at the end of 2027, and that it restarted the Terneuzen cracker. On productivity, she said about 85% of the planned 4,500 role reductions have been implemented and they should be largely completed by year-end.",
+  "קישור": "https://stockanalysis.com/stocks/dow/transcripts/821535-citi-chemicals-and-basic-materials-conference/",
+  "מקורות": [
+   {
+    "url": "https://stockanalysis.com/stocks/dow/transcripts/821535-citi-chemicals-and-basic-materials-conference/",
+    "label": "StockAnalysis, תמליל ועידת החומרים הבסיסיים של סיטי, 2 בדצמבר 2026",
+    "label_en": "StockAnalysis, Citi Basic Materials Conference transcript, December 2 2026"
+   }
+  ],
+  "source_published_date": "2026-12-02",
+  "source_date_basis": "The remarks were made at the Citi conference on December 2, 2026 and are quoted from the conference transcript, which is the company's own words, so no carrier marker. The item was missed at the time and goes in at that date with no push. Header is date-only because the transcript carries a date without a time.",
+  "תאריך": "2026-12-02",
+  "הועלה": "2026-12-02",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "DOW"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "3b919e5eb82b8bcfaeb3936b582401f37899348e4d3e504dec23871261661ca7"
+   }
+  }
  }
 ]
