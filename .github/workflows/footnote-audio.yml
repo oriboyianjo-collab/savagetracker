@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
     paths: ['footnote.json', 'frontier.json']
-  # Retry coalesced/missed pushes and catch up in bounded batches. Audio is kept in half-week buckets with no retention cap or deletion.
+  # Retry coalesced/missed pushes and catch up in bounded batches. Audio is kept 30 days in half-week buckets, then auto-deleted.
   schedule:
     - cron: '37 */3 * * *'
 
