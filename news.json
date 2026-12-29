@@ -79690,5 +79690,48 @@
     "source_hash": "3b80f32a9a8595b34d607d94490b09d37d3b1ccc28aace4aba2f2e50dc32dcc0"
    }
   }
+ },
+ {
+  "מזהה": "n-16704",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "ארה\"ב: ועדת המודיעין של הסנאט תשאל את ראש המודיעין הלאומי קלייטון ומנהל ה-CIA רטקליף על תקיפת קובה בדיון חסוי ב-5 בינואר",
+  "כותרת_en": "US: Senate Intelligence Committee to question DNI Clayton and CIA director Ratcliffe on the Cuba strike in a classified session on January 5",
+  "summary": "ארה\"ב: ועדת המודיעין של הסנאט תשאל את ראש המודיעין הלאומי קלייטון ומנהל ה-CIA רטקליף על תקיפת קובה בדיון חסוי ב-5 בינואר",
+  "summary_en": "US: Senate Intelligence Committee to question DNI Clayton and CIA director Ratcliffe on the Cuba strike in a classified session on January 5",
+  "טקסט": "**Not verified against a primary source**\n\nהסנאטור מארק וורנר מווירג'יניה, שצפוי לעמוד בראש ועדת המודיעין של הסנאט עם כינוס הקונגרס החדש, אמר ב-28 בדצמבר שהשיג התחייבות מראש המודיעין הלאומי ג'יי קלייטון וממנהל ה-CIA ג'ון רטקליף להופיע בפני הוועדה בישיבה חסויה בשבוע הבא בנושא התקיפות בקובה. לפי NBC News, הישיבה נקבעה ל-5 בינואר ותתקיים בדלתיים סגורות.\n\nוורנר כתב שלא ראה מודיעין שמצביע על כך שקובה היוותה איום מיידי על ארה\"ב, ושהקונגרס והציבור האמריקאי זכאים לתשובות. בנפרד, הסנאטור כריס קונס, היו\"ר הנכנס של ועדת החוץ של הסנאט, אמר שהוא מתכוון לבקש ממזכיר המדינה מרקו רוביו להעיד ב-27 בינואר, ולפי כמה כלי תקשורת רוביו הסכים לכך שלא רשמית. משרד החוץ אמר שרוביו יצר קשר עם יותר מתריסר חברי קונגרס, ובהם קבוצת שמונת הבכירים, לפני התקיפות, ושחלקם לא היו זמינים בשעה המוקדמת; מנהיג הדמוקרטים בסנאט, צ'אק שומר, חלק על כך שהקונגרס התייעץ.",
+  "טקסט_en": "**Not verified against a primary source**\n\nSenator Mark Warner of Virginia, who is set to chair the Senate Intelligence Committee when the new Congress convenes, said on December 28 that he had secured commitments from Director of National Intelligence Jay Clayton and CIA Director John Ratcliffe to appear before the committee in a classified session next week on the strikes on Cuba. NBC News reported that the session is set for January 5 and will be held behind closed doors.\n\nWarner wrote that he has seen no intelligence indicating that Cuba posed an imminent threat to the United States, and that Congress and the American people deserve answers. Separately, Senator Chris Coons, the incoming chairman of the Senate Foreign Relations Committee, said he plans to ask Secretary of State Marco Rubio to testify on January 27, and several outlets reported Rubio has informally agreed. The State Department said Rubio contacted more than a dozen members of Congress, including the Gang of Eight, before the strikes and that some could not be reached at the early hour; Senate Democratic leader Chuck Schumer disputed that Congress was consulted.",
+  "קישור": "https://www.aa.com.tr/en/americas/us-spy-chiefs-to-face-senate-panel-next-week-as-lawmakers-demand-answers-on-cuba/4173739",
+  "מקורות": [
+   {
+    "url": "https://www.aa.com.tr/en/americas/us-spy-chiefs-to-face-senate-panel-next-week-as-lawmakers-demand-answers-on-cuba/4173739",
+    "label": "Anadolu, 28 בדצמבר 2026",
+    "label_en": "Anadolu, December 28 2026"
+   },
+   {
+    "url": "https://tass.com/world/2242543",
+    "label": "TASS, 29 בדצמבר 2026",
+    "label_en": "TASS, December 29 2026"
+   },
+   {
+    "url": "https://www.news1.kr/en/world/1000024547",
+    "label": "News1, 29 בדצמבר 2026, מצטט את NBC News",
+    "label_en": "News1, December 29 2026, citing NBC News"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "Warner announced the commitments on December 28, 2026 and the reports give no publication time, so the header carries the date only. The item was missed at the time and goes in at that date with no push. Warner's post itself was not read, so the packet rests on Anadolu, TASS and NBC via News1 and carries the carrier marker.",
+  "תאריך": "2026-12-28",
+  "הועלה": "2026-12-28",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "d5a7e3546810b3af14bde584f335df5c2a02bb74217e292cc949e38e23a327b4"
+   }
+  }
  }
 ]
