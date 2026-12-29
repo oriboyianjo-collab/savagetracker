@@ -396,12 +396,68 @@ const row = (sym, ret, hidden) => ({ sym, ret, hidden: !!hidden, name: sym, colo
   assert.ok(/pickerSearch\(\);/.test(pick), 'and the picker redraws its marks');
 
   const html = read('index.html');
-  assert.match(html, /const APP_VER = 506;/);
-  assert.match(read('sw.js'), /portfolio-shell-v506/);
+  assert.match(html, /const APP_VER = 507;/);
+  assert.match(read('sw.js'), /portfolio-shell-v507/);
   const notes = JSON.parse(read('whatsnew.json'));
-  assert.ok(notes.v506 && notes.v506.he.length && notes.v506.en.length, 'the version carries a bilingual whatsnew entry');
-  assert.ok([].concat(notes.v506.he, notes.v506.en).every(l => l.length <= 45), 'every note line fits the two-line summary');
-  console.log('PASS Delete, name field, draft and picker wiring; v506 in APP_VER, the SW cache and whatsnew');
+  assert.ok(notes.v507 && notes.v507.he.length && notes.v507.en.length, 'the version carries a bilingual whatsnew entry');
+  assert.ok([].concat(notes.v507.he, notes.v507.en).every(l => l.length <= 45), 'every note line fits the two-line summary');
+  console.log('PASS Delete, name field, draft and picker wiring; v507 in APP_VER, the SW cache and whatsnew');
+}
+
+// 19. toggling a line is incremental: no rebuild, no refetch, no per-bar formatter, and the percentages are untouched
+{
+  const js = read('compare.js');
+  const body = (re) => { const m = js.match(re); assert.ok(m, String(re)); return m[0]; };
+  const list = body(/const list = \$\('cmpList'\)[\s\S]*?\n    \}\);/);
+  assert.ok(/toggleRow\(\(tg \|\| row\)\.dataset\.cmpToggle \|\| row\.dataset\.sym\)/.test(list), 'a tap goes through the incremental toggle');
+  assert.ok(/removeRow\(rm\.dataset\.cmpRemove\)/.test(list), 'remove goes through the incremental path too');
+  assert.ok(!/renderAll\(\)/.test(list), 'a tap never rebuilds the whole screen');
+  const ha = body(/const ha = \$\('cmpHideAll'\);\n    if \(ha\) ha\.addEventListener[\s\S]*?\n    \}\);/);
+  assert.ok(/syncLines\(\);/.test(ha), 'Hide all / Show all syncs the lines');
+  assert.ok(!/renderAll\(\)/.test(ha), 'and keeps the chart it already has');
+  const sync = body(/async function syncLines\(\)[\s\S]*?\n  \}/);
+  assert.ok(/if \(!vis\.length \|\| !chart \|\| !el\.classList\.contains\('cmp-has'\)\) \{ buildChart\(\); return; \}/.test(sync), 'only an empty chart or a visible one rebuilds');
+  assert.ok(/removeLine\(b\.sym\)/.test(sync) && /addLine\(it,/.test(sync), 'only the lines that changed are added or removed');
+  assert.ok(!/fitContent|killChart|renderList/.test(sync), 'the chart, its zoom and the list are left alone');
+  const add = body(/function addLine\(it, r, force\)[\s\S]*?\n  \}/);
+  assert.ok(/rowPoints\(r, force\)/.test(add), 'a line takes the row memo instead of recomputing its points');
+  assert.ok(/chart\.addLineSeries\(/.test(add), 'and joins the chart that is already on screen');
+  const rem = body(/function removeLine\(sym\)[\s\S]*?\n  \}/);
+  assert.ok(/chart\.removeSeries\(b\.series\)/.test(rem), 'the line comes off the same chart');
+  const memo = body(/function rowPoints\(row, force\)[\s\S]*?\n  \}/);
+  assert.ok(/if \(memo\[k\]\) return memo\[k\]/.test(memo) && /memo\[k\] = pts/.test(memo), 'each row keeps its points for the next toggle');
+  assert.ok(/rc\.memo = null/.test(js), 'a row whose data changed computes again');
+  const sp = body(/function seriesPoints\(row, opt\)[\s\S]*?\n  \}/);
+  assert.ok(/const tz = marketTz\(row\.sym\)/.test(sp), 'the market is resolved once per row');
+  assert.ok(!/exchangeDay\(p\[0\], row\.sym\)/.test(sp), 'never once per bar');
+  assert.ok(/const DAY_FMT = new Map\(\)/.test(js) && /function dayFormatter\(tz\)/.test(js), 'one cached formatter per time zone');
+  assert.ok(/Math\.round\(\(price \/ calc\.base - 1\) \* 10000\) \/ 100/.test(sp), 'the percentage math is unchanged');
+  assert.ok(/value: Math\.round\(calc\.pct \* 100\) \/ 100/.test(sp), 'and the last point still takes the row return');
+  const paint = body(/function paintRow\(sym\)[\s\S]*?\n  \}/);
+  assert.ok(/classList\.toggle\('off', off\)/.test(paint) && /aria-pressed/.test(paint), 'the tapped row repaints in place');
+  assert.ok(!/renderList/.test(paint), 'without re-rendering the list');
+  console.log('PASS toggle is incremental: one line added or removed, points memoized, one formatter per time zone, percentages untouched');
+}
+
+// 20. removing the first drawn line keeps touch alive, and a removal during a build rebuilds instead of drawing it
+{
+  const js = read('compare.js');
+  const body = (re) => { const m = js.match(re); assert.ok(m, String(re)); return m[0]; };
+  const rem = body(/function removeLine\(sym\)[\s\S]*?\n  \}/);
+  const off = rem.indexOf('chart.removeSeries');
+  const hand = rem.indexOf('X.S = lastBuilt[0].series');
+  assert.ok(off > 0, 'the line comes off the chart');
+  assert.ok(hand > off, 'and the series handle the gestures hang off is handed on after the removal');
+  assert.ok(/if \(X && !X\.S && lastBuilt\.length\)/.test(rem), 'only when the removed line owned it and another line is left');
+  assert.ok(/\$\('cmpChart'\)\.__xh/.test(rem), 'through the chart element the app attached its gestures to');
+  const row = body(/function removeRow\(sym\)[\s\S]*?\n  \}/);
+  assert.ok(/if \(building \|\| !chart \|\|/.test(row), 'a removal during a build, or with no chart, does not take the incremental path');
+  assert.ok(/\{ renderAll\(\); return; \}/.test(row), 'it rebuilds from the list as it stands now');
+  assert.ok(/building = token;/.test(js) && /finally \{ if \(building === token\) building = 0; \}/.test(js), 'a build in flight is tracked and cleared only by the newest one');
+  const bld = body(/async function buildChart\(\)[\s\S]*?\n  \}/);
+  assert.ok(/try \{ await buildChartInner\(token\); \}/.test(bld), 'the flag covers the whole build, early exits included');
+  assert.ok(/if \(building === token\) building = 0;/.test(bld), 'an older build that was overtaken does not clear the newer flag');
+  console.log('PASS removal: the gesture handle passes to a remaining line, and a removal during a build rebuilds');
 }
 
 console.log('compare screen regressions: all checks passed');

@@ -264,6 +264,7 @@
   let st = C.normState(null);
   let lists = [];                  // saved comparisons, this device
   let chart = null, seq = 0, retMap = {}, loading = new Set(), timeMap = new Map(), crossHandler = null;
+  let building = 0;                // token of the build in flight, 0 when the chart on screen is finished
   let pickerState = { open: false, cat: 'all', q: '' };
   let noLine = new Set();          // rows with a value but no line in this view
   let actionFor = '';              // saved list whose "..." menu is open
@@ -525,12 +526,19 @@
   }
 
   /* (price / base - 1) * 100 for every bar, on one shared axis, starting at 0% on the period start */
-  /* the exchange's own calendar day, not UTC */
-  function exchangeDay(t, sym) {
-    const s = String(sym || '').toUpperCase();
-    let tz = null;
-    try { const mk = D.marketOf ? D.marketOf(s) : null; tz = mk === 'tase' ? 'Asia/Jerusalem' : mk === 'us' ? 'America/New_York' : null; } catch (e) { tz = null; }
-    if (tz) { try { return new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(t)); } catch (e) { } }
+  /* the exchange's own calendar day, not UTC: one market lookup per row and one cached formatter per time zone,
+     never a new Intl.DateTimeFormat per bar */
+  const DAY_FMT = new Map();                       // time zone -> Intl.DateTimeFormat
+  function dayFormatter(tz) {
+    let f = DAY_FMT.get(tz);
+    if (!f) { f = new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }); DAY_FMT.set(tz, f); }
+    return f;
+  }
+  function marketTz(sym) {
+    try { const mk = D.marketOf ? D.marketOf(String(sym || '').toUpperCase()) : null; return mk === 'tase' ? 'Asia/Jerusalem' : mk === 'us' ? 'America/New_York' : null; } catch (e) { return null; }
+  }
+  function exchangeDay(t, tz) {
+    if (tz) { try { return dayFormatter(tz).format(new Date(t)); } catch (e) { } }
     return new Date(t).toISOString().slice(0, 10);
   }
   const intradayOffset = () => -new Date().getTimezoneOffset() * 60;   // the wall-clock shift the card uses
@@ -547,14 +555,15 @@
     const start = wantStart ? (o.rangeStart !== undefined ? o.rangeStart : (D && D.chartRangeStart ? D.chartRangeStart(wantStart) : null)) : null;
     const off = typeof o.offset === 'number' ? o.offset : intradayOffset();
     const anchorAt = intraday && start ? Math.floor(Date.parse(start + 'T00:00:00Z') / 1000) + off : null;
+    const tz = marketTz(row.sym);                                                // resolved once for the whole row
     const out = [];
     pts.forEach(p => {
       const price = p && p[1];
       if (!(price > 0)) return;
-      const time = intraday ? Math.floor(p[0] / 1000) + off : exchangeDay(p[0], row.sym);
+      const time = intraday ? Math.floor(p[0] / 1000) + off : exchangeDay(p[0], tz);
       if (start) {
         if (intraday && row.intraday) { if (time < anchorAt) return; }               // nothing before the period start
-        else if (exchangeDay(p[0], row.sym) < start) return;                         // the base bar is never plotted
+        else if ((intraday ? exchangeDay(p[0], tz) : time) < start) return;          // the base bar is never plotted
       }
       out.push({ time, value: Math.round((price / calc.base - 1) * 10000) / 100 });
     });
@@ -572,6 +581,18 @@
     }
     if (calc.pct != null && out.length) out[out.length - 1] = { time: out[out.length - 1].time, value: Math.round(calc.pct * 100) / 100 };
     return out;
+  }
+
+  /* a row's points are computed once per load and reused by every later toggle; a row keeps its own copy
+     until its data changes (a reload or a quote refresh clears it) */
+  function rowPoints(row, force) {
+    if (!row) return [];
+    const memo = row.memo || (row.memo = {});
+    const k = force ? 'time' : 'day';
+    if (memo[k]) return memo[k];
+    const pts = seriesPoints(row, { forceTime: force });
+    memo[k] = pts;
+    return pts;
   }
 
   /* ---------------- chart ---------------- */
@@ -663,9 +684,13 @@
   }
 
   async function buildChart() {
+    const token = ++seq;
+    building = token;                            // a removal while a build runs must not edit the chart it will replace
+    try { await buildChartInner(token); } finally { if (building === token) building = 0; }
+  }
+  async function buildChartInner(token) {
     const el = $('cmpChart');
     if (!el) return;
-    const token = ++seq;
     killChart();
     const vis = C.visible(st), all = st.items.slice();
     const empty = $('cmpEmpty');
@@ -698,17 +723,7 @@
     const built = [];
     noLine = new Set();
     const anyIntraday = rows.some(r => r && r.intraday);
-    vis.forEach(it => {
-      const r = bySym.get(C.keyOf(it.sym));
-      const norm = seriesPoints(r, { forceTime: anyIntraday && st.range !== '1D' });
-      if (!norm.length) { if (r && r.calc && r.calc.pct != null && !(r.pts && r.pts.length)) noLine.add(C.keyOf(it.sym)); return; }
-      const color = it.color || C.colorFor(st.items, it.sym);
-      const s = chart.addLineSeries({ color, lineWidth: 2, priceLineVisible: false, lastValueVisible: false });
-      s.__ctName = dispSym(it.sym);
-      s.setData(norm);
-      timeMap.set(it.sym, { times: norm.map(p => tk(p.time)), vals: norm.map(p => p.value), intraday: !!(r && (r.intraday || anyIntraday)), row: Object.assign({}, it, { color }) });
-      built.push({ sym: it.sym, color, series: s, pct: r && r.calc ? r.calc.pct : null });
-    });
+    vis.forEach(it => { const b = addLine(it, bySym.get(C.keyOf(it.sym)), anyIntraday && st.range !== '1D'); if (b) built.push(b); });
     try { chart.timeScale().applyOptions({ timeVisible: anyIntraday || st.range === '1D' }); } catch (e) { }
     try { chart.timeScale().fitContent(); } catch (e) { }
     lastBuilt = built;
@@ -716,6 +731,109 @@
     renderList();
     renderHead();
   }
+
+  /* one line for one row: the points come from the row's memo, so a toggle never recomputes a series */
+  function addLine(it, r, force) {
+    const norm = rowPoints(r, force);
+    if (!norm.length) { if (r && r.calc && r.calc.pct != null && !(r.pts && r.pts.length)) noLine.add(C.keyOf(it.sym)); return null; }
+    const color = it.color || C.colorFor(st.items, it.sym);
+    const s = chart.addLineSeries({ color, lineWidth: 2, priceLineVisible: false, lastValueVisible: false });
+    s.__ctName = dispSym(it.sym);
+    s.setData(norm);
+    timeMap.set(it.sym, { times: norm.map(p => tk(p.time)), vals: norm.map(p => p.value), intraday: !!(r && (r.intraday || force)), row: Object.assign({}, it, { color }) });
+    return { sym: it.sym, color, series: s, pct: r && r.calc ? r.calc.pct : null };
+  }
+
+  /* take one line off the chart it is already on; the chart, the zoom and the other lines stay */
+  function removeLine(sym) {
+    const k = C.keyOf(sym);
+    const i = lastBuilt.findIndex(b => C.keyOf(b.sym) === k);
+    if (i < 0) return false;
+    const b = lastBuilt[i];
+    try { if (chart) chart.removeSeries(b.series); } catch (e) { }
+    lastBuilt.splice(i, 1);
+    timeMap.delete(b.sym);
+    noLine.delete(k);
+    /* the crosshair, the pan and the measurement all hang off one series handle (X.S in xhAttach): when the
+       line that owned it is the one that left, hand it to a line that is still drawn, or touch goes dead */
+    const X = $('cmpChart') && $('cmpChart').__xh;
+    if (X && !X.S && lastBuilt.length) { try { X.S = lastBuilt[0].series; } catch (e) { } }
+    return true;
+  }
+
+  /* any intraday row in the list puts every line on the time axis */
+  const anyIntradayView = () => st.items.some(it => { const rc = rowCache.get(rowKey(it.sym)); return !!(rc && rc.intraday); });
+
+  /* visibility changed: add or remove only the lines that changed, on the chart that is already there.
+     The period and the list are untouched, so nothing is fetched and the zoom is left where the user put it. */
+  async function syncLines() {
+    const el = $('cmpChart');
+    if (!el) return;
+    const vis = C.visible(st);
+    /* an empty chart and a chart with lines are two different screens: that change is a real build */
+    if (!vis.length || !chart || !el.classList.contains('cmp-has')) { buildChart(); return; }
+    const visKeys = new Set(vis.map(it => C.keyOf(it.sym)));
+    const builtKeys = new Set(lastBuilt.map(b => C.keyOf(b.sym)));
+    const add = vis.filter(it => !builtKeys.has(C.keyOf(it.sym)));
+    const drop = lastBuilt.filter(b => !visKeys.has(C.keyOf(b.sym)));
+    if (!add.length && !drop.length) return;
+    if (add.length) {
+      const missing = add.filter(it => !rowCache.has(rowKey(it.sym)));
+      if (missing.length) { const rows = await loadRows(missing); if (!rows) return; }
+    }
+    const force = anyIntradayView();
+    drop.forEach(b => removeLine(b.sym));
+    add.forEach(it => { const b = addLine(it, rowCache.get(rowKey(it.sym)) || null, force); if (b) lastBuilt.push(b); paintRow(it.sym); });
+    if (el.isConnected) drawOverlays(el, lastBuilt);
+  }
+
+  /* a tap on a row: that row repaints where it stands and the chart gains or loses one line, at once */
+  function toggleRow(sym) {
+    st = C.normState(Object.assign({}, C.toggle(st, sym), { dirty: true }));
+    save();
+    paintRow(sym); renderHead();
+    syncLines();
+  }
+
+  /* a removed row leaves the list; the chart keeps its zoom and only loses that line */
+  function removeRow(sym) {
+    const wasIntraday = anyIntradayView();
+    st = C.normState(Object.assign({}, C.remove(st, sym), { dirty: true }));
+    save();
+    /* the time axis itself changed, nothing is left to draw, or there is no finished chart to edit because a
+       build is still running (it holds the old list and would draw the removed row): rebuild from this list */
+    if (building || !chart || anyIntradayView() !== wasIntraday || !C.visible(st).length) { renderAll(); return; }
+    removeLine(sym);
+    renderList(); renderHead();
+    const el = $('cmpChart');
+    if (el && chart) drawOverlays(el, lastBuilt);
+  }
+
+  /* the row's own hidden state, painted where it stands: a tap never re-renders the list into a loading state */
+  function paintRow(sym) {
+    const listEl = $('cmpList');
+    if (!listEl) return;
+    const k = C.keyOf(sym), off = C.isHidden(st, sym);
+    const label = off ? T('cmp-27', 'הצגה בגרף') : T('cmp-28', 'הסתרה מהגרף');
+    [...listEl.querySelectorAll('.cmp-row')].forEach(row => {
+      if (C.keyOf(row.dataset.sym) !== k) return;
+      row.classList.toggle('off', off);
+      row.classList.toggle('has-note', noLine.has(k));
+      const btn = row.querySelector('[data-cmp-toggle]');
+      if (btn) {
+        btn.innerHTML = off ? EYE_OFF : EYE;
+        btn.setAttribute('aria-pressed', off ? 'false' : 'true');
+        btn.setAttribute('aria-label', label);
+        btn.title = label;
+      }
+      const rn = row.querySelector('.cmp-rn');
+      let note = rn && rn.querySelector('.cmp-note');
+      if (noLine.has(k)) {
+        if (rn && !note) { note = document.createElement('em'); note.className = 'cmp-note'; note.textContent = T('cmp-63', 'אין גרף לטווח'); rn.appendChild(note); }
+      } else if (note) note.remove();
+    });
+  }
+  function paintRows() { st.items.forEach(it => paintRow(it.sym)); }
 
   /* a tick refreshes quotes only: bars come from instCache while fresh and the series are patched in place,
      so zoom, pan and the crosshair survive */
@@ -738,6 +856,7 @@
         const pts = D.withLive(inst, st.range, raw) || raw;
         rc.pts = pts;
         rc.calc = D.instReturnCalc(inst, st.range, pts);
+        rc.memo = null;                          // this row's data changed: its points are computed again on the next build
         retMap[it.sym] = rc.calc.pct;
       }
       lastBuilt.forEach(b => {
@@ -1064,19 +1183,18 @@
     const list = $('cmpList');
     if (list) list.addEventListener('click', e => {
       const rm = e.target.closest('[data-cmp-remove]');
-      if (rm) { st = C.normState(Object.assign({}, C.remove(st, rm.dataset.cmpRemove), { dirty: true })); save(); renderAll(); return; }
+      if (rm) { removeRow(rm.dataset.cmpRemove); return; }
       const tg = e.target.closest('[data-cmp-toggle]');
       const row = e.target.closest('.cmp-row');
-      if (tg || row) {
-        const sym = (tg || row).dataset.cmpToggle || row.dataset.sym;
-        st = C.normState(Object.assign({}, C.toggle(st, sym), { dirty: true })); save(); renderAll();
-      }
+      if (tg || row) toggleRow((tg || row).dataset.cmpToggle || row.dataset.sym);
     });
     const ha = $('cmpHideAll');
     if (ha) ha.addEventListener('click', () => {
       const vis = C.visible(st).length;
       st = C.normState(Object.assign({}, vis ? C.hideAll(st) : C.showAll(st), { dirty: true }));
-      save(); renderAll();
+      save();
+      paintRows(); renderHead();
+      syncLines();
     });
     const save2 = $('cmpSave2');
     if (save2) save2.addEventListener('click', () => { nameFieldOpen() ? closeNameField() : openNameField(); });
