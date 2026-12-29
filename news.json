@@ -77316,5 +77316,40 @@
     "source_hash": "aa72c18d8b57de842c6ac8778ca6d19dcd1f807027e513fb809172bb55ac41b4"
    }
   }
+ },
+ {
+  "מזהה": "n-16645",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "נורת'רופ גראמן (NOC): חוזה של 14.15 מיליון דולר לתמיכה לוגיסטית במטוסי C-172 ו-C-208 של עיראק",
+  "כותרת_en": "Northrop Grumman (NOC): a $14.15 million contract for logistics support of Iraq's C-172 and C-208 fleets",
+  "summary": "נורת'רופ גראמן (NOC): חוזה של 14.15 מיליון דולר לתמיכה לוגיסטית במטוסי C-172 ו-C-208 של עיראק",
+  "summary_en": "Northrop Grumman (NOC): a $14.15 million contract for logistics support of Iraq's C-172 and C-208 fleets",
+  "טקסט": "משרד ההגנה האמריקאי הודיע שחברת נורת'רופ גראמן סיסטמס, מקאן, וירג'יניה, קיבלה ב-23 בדצמבר חוזה בסך 14,150,567 דולר לתמיכה לוגיסטית קבלנית במטוסי C-172 ו-C-208 של עיראק, הפועלים מבסיס חיל האוויר מרטיר בריגדיר ג'נרל עלי פליח בעיראק.\n\nהחוזה הוא לשנה אחת, עם אפשרות להארכה באופציות עד 31 בדצמבר 2031; העבודה תושלם עד 31 בדצמבר 2027. מדובר במכירה צבאית זרה לעיראק, בהתקשרות ממקור יחיד, והמימון בסך 14,150,567 דולר מגיע מעיראק ויוקצה במועד ההזמנה. מרכז ניהול מחזור החיים של חיל האוויר, תוכניות רכש ניוד ואקוויזיציה בינלאומית, הוא הגורם המתקשר.",
+  "טקסט_en": "The US Department of War said Northrop Grumman Systems Corporation, McLean, Virginia, was awarded a $14,150,567 contract on December 23 for contractor logistics support of Iraq's C-172 and C-208 fleets, operating from Martyr Brigadier General Ali Flaih Air Base in Iraq.\n\nThe award provides one year of support, with options that can extend the term through December 31, 2031; the work is expected to be completed by December 31, 2027. It involves foreign military sales to Iraq and was a sole-source acquisition, with the $14,150,567 funded by Iraq and obligated at the time of award. The Air Force Life Cycle Management Center, Mobility and International Acquisition Programs, is the contracting activity.",
+  "קישור": "https://www.war.gov/News/Contracts/Contract/Article/4686260/contracts-for-dec-28-2026/",
+  "מקורות": [
+   {
+    "url": "https://www.war.gov/News/Contracts/Contract/Article/4686260/contracts-for-dec-28-2026/",
+    "label": "משרד ההגנה האמריקאי, הודעת חוזים 28 בדצמבר",
+    "label_en": "US Department of War, contracts announcement, December 28"
+   }
+  ],
+  "source_published_date": "2026-12-23",
+  "source_date_basis": "Pentagon contracts announcement for Dec 28, 2026 read directly; the entry states the award was made Dec 23. Late item: header at award date, no push.",
+  "תאריך": "2026-12-23",
+  "הועלה": "2026-12-23",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "NOC"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "7a70fe1c9a78e78944e85d560c9fcc6d5a905bf903a6d433854b0d4117c4266b"
+   }
+  }
  }
 ]
