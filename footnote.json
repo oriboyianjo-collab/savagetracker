@@ -6334,7 +6334,17 @@
       "lang": "en",
       "ticker": "UNH",
       "category": "COMPANY REVIEW",
-      "featured": true
+      "featured": true,
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/unh-2026-12-29-1200-en-8eee74045da2ea25db072555034d96ee1b27e03933cd31e97163f4d3d0707451-summary.mp3",
+          "durationSeconds": 30.634
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio/unh-2026-12-29-1200-en-8eee74045da2ea25db072555034d96ee1b27e03933cd31e97163f4d3d0707451-full.mp3",
+          "durationSeconds": 302.448
+        }
+      }
     }
   ]
 }
