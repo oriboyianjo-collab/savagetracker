@@ -2801,7 +2801,17 @@
       "summary": "Kyushu University has built the first Prussian blue crystal with nickel at every metal site, and the gaps in its frame became the fastest proton path in the family. No company stands behind the material yet, so membrane and fuel cell stack makers hunting for a fluorine-free option would pay to turn it into a membrane. Independent reproduction and a single-cell test by 31 December 2027 will decide whether this is a membrane or only an interesting crystal.",
       "ticker": "University",
       "time": "02:00",
-      "title": "Kyushu University (University) builds a nickel-only Prussian blue crystal that conducts protons, at a seventh of Nafion's rate"
+      "title": "Kyushu University (University) builds a nickel-only Prussian blue crystal that conducts protons, at a seventh of Nafion's rate",
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio/kyushu-nickel-prussian-blue-2026-12-29-en-3068946c40c47b3d3711bdfe31ab357bc2001f5af9f673f0bae453580b6840de-summary.mp3",
+          "durationSeconds": 28.329
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio/kyushu-nickel-prussian-blue-2026-12-29-en-3068946c40c47b3d3711bdfe31ab357bc2001f5af9f673f0bae453580b6840de-full.mp3",
+          "durationSeconds": 230.911
+        }
+      }
     }
   ]
 }
