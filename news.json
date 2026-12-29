@@ -78859,5 +78859,40 @@
     "source_hash": "cd5276b29f7a5f65b5c245a060768d2e626866cb8af33ada209ffd2d08d1d6c3"
    }
   }
+ },
+ {
+  "מזהה": "n-16683",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "דיוק אנרג'י (DUK): חשבונות החשמל של לקוחות החברה בפלורידה ירדו ב-33 דולר בינואר 2027",
+  "כותרת_en": "Duke Energy (DUK): Florida customers' bills fall by $33 in January 2027",
+  "summary": "דיוק אנרג'י (DUK): חשבונות החשמל של לקוחות החברה בפלורידה ירדו ב-33 דולר בינואר 2027",
+  "summary_en": "Duke Energy (DUK): Florida customers' bills fall by $33 in January 2027",
+  "טקסט": "דיוק אנרג'י פלורידה הודיעה ב-29 בדצמבר כי לקוחות מגורים שצורכים 1,000 קילוואט-שעה בחודש ישלמו בינואר 2027 כ-33 דולר פחות מאשר בינואר 2026. לפי החברה, הירידה נובעת בין היתר מאסטרטגיית מס שיישמה כדי להימנע מהעלאת תעריף בסיס שתוכננה מראש.\n\nהחל ממרץ 2027 תרד העלות בעוד 10 דולרים לכל 1,000 קילוואט-שעה, בהתאם להפחתה זמנית שדיוק אנרג'י פלורידה מעניקה מדי שנה בין מרץ לנובמבר. נשיאת דיוק אנרג'י פלורידה, מליסה סיישס, אמרה כי החברה מחפשת דרכים יצירתיות להוזיל עלויות ללקוחות תוך המשך השקעה ברשת חשמל חזקה ועמידה יותר.\n\nלפי החברה, טכנולוגיה חכמה שמנתבת מחדש את זרימת החשמל באופן אוטומטי משרתת כיום כ-85% משני מיליון הלקוחות שלה, ובמהלך 2026 מנעה קרוב ל-330 אלף הפסקות חשמל.",
+  "טקסט_en": "Duke Energy Florida said on December 29 that residential customers using 1,000 kilowatt-hours a month will pay about $33 less in January 2027 than in January 2026. The company said the drop comes partly from a tax strategy it used to avoid a previously scheduled base rate increase.\n\nFrom March 2027 the bill falls a further $10 per 1,000 kilowatt-hours, reflecting the temporary reduction Duke Energy Florida offers each year from March through November. Duke Energy Florida state president Melissa Seixas said the company keeps looking for creative ways to lower customer costs while continuing to invest in a stronger, more resilient grid.\n\nAccording to the company, smart self-healing technology that reroutes power automatically now serves about 85% of its 2 million customers and avoided nearly 330,000 outages in 2026.",
+  "קישור": "https://news.duke-energy.com/releases/new-year-brings-lower-rates-for-duke-energy-florida-customers",
+  "מקורות": [
+   {
+    "url": "https://news.duke-energy.com/releases/new-year-brings-lower-rates-for-duke-energy-florida-customers",
+    "label": "הודעת דיוק אנרג'י, 29 בדצמבר 2026",
+    "label_en": "Duke Energy release, December 29 2026"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "Company release dated December 29, 2026 without a time, read directly, so the header is date-only and there is no carrier marker. Fresh item: push on.",
+  "תאריך": "2026-12-29",
+  "הועלה": "2026-12-29",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "DUK"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "476c90f4d13dd7813a8c910f79ec2ec1607194cf7a6230cb4565b1cb811fb658"
+   }
+  }
  }
 ]
