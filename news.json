@@ -77937,5 +77937,43 @@
     "source_hash": "75524ac1d15274c7be9af4e03d157498192a7fea095ae2b03a9405f878867e05"
    }
   }
+ },
+ {
+  "מזהה": "n-16660",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "בריטניה: שר החוץ מיליבנד אומר שהממשלה אינה יכולה לתמוך בתקיפה האמריקנית בקובה",
+  "כותרת_en": "UK: foreign secretary Miliband says the government cannot support the US strike on Cuba",
+  "summary": "בריטניה: שר החוץ מיליבנד אומר שהממשלה אינה יכולה לתמוך בתקיפה האמריקנית בקובה",
+  "summary_en": "UK: foreign secretary Miliband says the government cannot support the US strike on Cuba",
+  "טקסט": "**Not verified against a primary source**\n\nשר החוץ של בריטניה, אד מיליבנד, אמר ב-29 בדצמבר כי ממשלת בריטניה אינה יכולה לתמוך בתקיפה האמריקנית בקובה, משום שלא ראתה ראיות שמצדיקות אותה על פי המשפט הבינלאומי.\n\nמיליבנד אמר לכתבים כי בריטניה לא ראתה את הראיות שיצדיקו את הפעולה הצבאית במשפט הבינלאומי, ולכן אינה יכולה לתמוך בה כממשלה. לדבריו בעיותיה של קובה לא ייפתרו בדרך צבאית, והדרך הנכונה היא הרגעה, דיפלומטיה ודיאלוג ולא פעולה צבאית נוספת.\n\nהוא הוסיף שבריטניה תומכת ברפורמה כלכלית ופוליטית בקובה, כולל סיום דיכוי אזרחיה והסרת הסנקציות הכלכליות.\n\nלפי הגרדיאן זו עמדה תקיפה יותר מזו הקודמת של בריטניה, שהסתפקה בהבעת דאגה ובקריאה לשמירה על המשפט הבינלאומי. משרד החוץ הבריטי יעדכן את אזהרת הנסיעה כך שתמליץ להימנע מכל נסיעה לקובה שאינה הכרחית.",
+  "טקסט_en": "**Not verified against a primary source**\n\nBritain's foreign secretary, Ed Miliband, said on December 29 that the UK government cannot support the US strike on Cuba because it has not seen evidence that would justify the action under international law.\n\nMiliband told broadcasters that Britain had not seen the evidence that would justify the military action in international law, and that this is why the government cannot support it. He said Cuba's problems will not be solved militarily, and that the way forward is de-escalation, diplomacy and dialogue rather than further military action.\n\nHe added that Britain supports economic and political reform in Cuba, including an end to the repression of its people and the lifting of economic sanctions.\n\nThe Guardian described the position as far stronger than Britain's earlier one, which expressed concern and said it was vital to uphold international law. The Foreign Office will change its travel advice to warn against all but essential travel to Cuba.",
+  "קישור": "https://www.theguardian.com/politics/2026/dec/29/uk-us-cuba-strike-ed-miliband",
+  "מקורות": [
+   {
+    "url": "https://www.theguardian.com/politics/2026/dec/29/uk-us-cuba-strike-ed-miliband",
+    "label": "הגרדיאן, מיליבנד על התקיפה בקובה, 29 בדצמבר",
+    "label_en": "The Guardian, Miliband on the Cuba strike, December 29"
+   },
+   {
+    "url": "https://www.the-independent.com/news/uk/home-news/cuba-uk-reaction-ed-miliband-trump-b3109434.html",
+    "label": "The Independent, הממשלה הבריטית אינה יכולה לתמוך בתקיפה, 29 בדצמבר",
+    "label_en": "The Independent, UK government cannot support the strike, December 29"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "Guardian report first published December 29, 2026 at 3:31 a.m. Eastern, which is 10:31 in Jerusalem, on remarks Miliband made to broadcasters that morning; the Independent carried the same statement at 3:38 a.m. Eastern. Fresh item: push on.",
+  "תאריך": "2026-12-29 10:31",
+  "הועלה": "2026-12-29 10:31",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "04265d50e8785b8e24332e1bcb8b873d737bc80278440c27507239b36d27e6da"
+   }
+  }
  }
 ]
