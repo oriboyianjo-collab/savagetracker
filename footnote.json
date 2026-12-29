@@ -6828,7 +6828,17 @@
       "lang": "en",
       "ticker": "XOM",
       "category": "COMPANY REVIEW",
-      "featured": true
+      "featured": true,
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026122712/xom-2026-12-30-en-b0231f034a690aae4e54f7cd9002368bd2ac9174a0ed4f912287e0ebdada343f-summary.mp3",
+          "durationSeconds": 29.667
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026122712/xom-2026-12-30-en-b0231f034a690aae4e54f7cd9002368bd2ac9174a0ed4f912287e0ebdada343f-full.mp3",
+          "durationSeconds": 239.578
+        }
+      }
     }
   ]
 }
