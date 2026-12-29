@@ -76644,5 +76644,75 @@
     "source_hash": "e6f68c470451af1f1aececc2181bdbf614bec0d4eaa6f9d949a93f5e9afc0595"
    }
   }
+ },
+ {
+  "מזהה": "n-16628",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "PDD (PDD): וול סטריט זן העלה את הדירוג מ-Hold ל-Buy",
+  "כותרת_en": "PDD (PDD): Wall Street Zen raises rating to Buy from Hold",
+  "summary": "PDD (PDD): וול סטריט זן העלה את הדירוג מ-Hold ל-Buy",
+  "summary_en": "PDD (PDD): Wall Street Zen raises rating to Buy from Hold",
+  "טקסט": "**Not verified against a primary source**\n\nוול סטריט זן העלה את דירוגה למניית PDD מ-Hold ל-Buy בהערה שהופצה למשקיעים ב-19 בדצמבר 2026, יום שבת. American Market News דיווח על כך ב-21 בדצמבר.",
+  "טקסט_en": "**Not verified against a primary source**\n\nWall Street Zen raised its rating on PDD to Buy from Hold in a note issued to investors on Saturday, December 19, 2026. American Market News reported the change on December 21.",
+  "קישור": "https://www.americanbankingnews.com/2026/12/21/pdd-nasdaqpdd-raised-to-buy-at-wall-street-zen.html",
+  "מקורות": [
+   {
+    "url": "https://www.americanbankingnews.com/2026/12/21/pdd-nasdaqpdd-raised-to-buy-at-wall-street-zen.html",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-21",
+  "source_date_basis": "American Market News report published Dec 21, 2026, date-only because the page carries no publication hour; it states the note was issued to investors on Saturday, Dec 19. A MarketBeat alert dated Dec 19 and a Ticker Report item dated Dec 22 independently describe the same hold-to-buy change. Quantitative vendor grade, not a broker note with a target; no price target stated in any of the three. Historical; suppress push. Issued together with 12666, which records the same vendor’s return to Hold.",
+  "תאריך": "2026-12-21",
+  "הועלה": "2026-12-21",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "PDD"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "cdda3cc2075e28560e4d63ff52ac1d3f2a28608bc5b51fb736851467353f31ee"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16629",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "PDD (PDD): וול סטריט זן הוריד את הדירוג מ-Buy ל-Hold",
+  "כותרת_en": "PDD (PDD): Wall Street Zen cuts rating to Hold from Buy",
+  "summary": "PDD (PDD): וול סטריט זן הוריד את הדירוג מ-Buy ל-Hold",
+  "summary_en": "PDD (PDD): Wall Street Zen cuts rating to Hold from Buy",
+  "טקסט": "**Not verified against a primary source**\n\nוול סטריט זן הורידה את דירוגה למניית PDD מ-Buy ל-Hold בדוח שהופץ ב-27 בדצמבר 2026, יום ראשון. American Market News דיווח על כך באותו יום.",
+  "טקסט_en": "**Not verified against a primary source**\n\nWall Street Zen lowered its rating on PDD to Hold from Buy in a report issued on Sunday, December 27, 2026. American Market News reported the change the same day.",
+  "קישור": "https://www.americanbankingnews.com/2026/12/27/pdd-nasdaqpdd-cut-to-hold-at-wall-street-zen.html",
+  "מקורות": [
+   {
+    "url": "https://www.americanbankingnews.com/2026/12/27/pdd-nasdaqpdd-cut-to-hold-at-wall-street-zen.html",
+    "label": "לפרטים",
+    "label_en": "Details"
+   }
+  ],
+  "source_published_date": "2026-12-27",
+  "source_date_basis": "American Market News report dated Dec 27, 2026, date-only because the page carries no publication hour; it states the report was issued on Sunday, Dec 27. A MarketBeat alert and a Defense World item of the same date independently describe the same buy-to-hold change. No price target stated. Historical; suppress push. Issued together with 12665; the vendor returned to Hold six days after its raise.",
+  "תאריך": "2026-12-27",
+  "הועלה": "2026-12-27",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "PDD"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "0a1cc170bdb254c1ea18b9b0e61a3573c34ec9c3839267c45e5087bc3c0c03b0"
+   }
+  }
  }
 ]
