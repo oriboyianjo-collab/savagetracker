@@ -78058,5 +78058,50 @@
     "source_hash": "fb22c634be367c2567e617f6c016c0154e0538ddede1d5d0d8c9ff252387e4a8"
    }
   }
+ },
+ {
+  "מזהה": "n-16663",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "בוקינג הולדינגס (BKNG): Booking.com תפסיק לקבל מ-1 בינואר 2027 הזמנות חדשות לבתי מלון בסין היבשתית מלקוחות מקומיים",
+  "כותרת_en": "Booking Holdings (BKNG): Booking.com to stop taking new mainland-China hotel bookings from mainland customers from January 1, 2027",
+  "summary": "בוקינג הולדינגס (BKNG): Booking.com תפסיק לקבל מ-1 בינואר 2027 הזמנות חדשות לבתי מלון בסין היבשתית מלקוחות מקומיים",
+  "summary_en": "Booking Holdings (BKNG): Booking.com to stop taking new mainland-China hotel bookings from mainland customers from January 1, 2027",
+  "טקסט": "**Not verified against a primary source**\n\nBooking.com הודיעה ב-28 בדצמבר כי מ-1 בינואר 2027 היא תפסיק לקבל באתר Booking.cn ובאפליקציית Booking.com הזמנות חדשות של משתמשים הנמצאים בסין היבשתית לבתי מלון בסין היבשתית. החברה הגדירה את המהלך כשינוי מיקוד עסקי ולא כיציאה מסין, ומסרה כי תמשיך לפעול להבאת תיירים נכנסים לשותפים שלה בסין היבשתית, ושאותם נכסים יישארו זמינים למטיילים מחו״ל.\n\nהזמנות שאושרו עד 31 בדצמבר 2026 ימולאו ויישארו בתוקף, כולל הזמנות שתאריך הצ׳ק-אין שלהן אחרי סוף השנה. משתמשים בסין היבשתית יוכלו עדיין להזמין דרך הפלטפורמה בתי מלון מחוץ לסין היבשתית.\n\nהמהלך מגיע אחרי שתמונת מסך של הודעה בשם צוות Booking.com הופצה ברשתות החברתיות בסין, ולאחר שהחברה אישרה את הפרטים מול כלי תקשורת ובהם China Daily והבייג׳ינג ניוז. הרקע הוא התחרות העזה מצד סוכנויות הנסיעות המקוונות הסיניות בשוק הפנימי.",
+  "טקסט_en": "**Not verified against a primary source**\n\nBooking.com said on December 28 that from January 1, 2027 it will stop accepting new bookings for accommodation in mainland China from users located in mainland China, through both the Booking.cn website and the Booking.com app. The company described the step as a change of business focus rather than a withdrawal from China, saying it will keep working to bring more inbound travelers to its mainland partners and that their listings stay available to international travelers.\n\nBookings confirmed on or before December 31, 2026 will be honored and stay valid, including those with check-in dates after the end of the year. Users in mainland China can still book accommodation outside the mainland through the platform.\n\nThe step followed a screenshot of a notice attributed to the Booking.com team that circulated on Chinese social media, and the company confirmed the details to outlets including China Daily and Beijing News. It comes as Booking.com faces fierce competition from Chinese online travel agencies in the domestic market.",
+  "קישור": "https://www.chinadaily.com.cn/a/202612/28/WS6b31edaee4b03ebf851a4bc5.html",
+  "מקורות": [
+   {
+    "url": "https://www.chinadaily.com.cn/a/202612/28/WS6b31edaee4b03ebf851a4bc5.html",
+    "label": "China Daily, 28 בדצמבר",
+    "label_en": "China Daily, December 28"
+   },
+   {
+    "url": "https://www.bjnews.com.cn/detail/1798441758129820.html",
+    "label": "בייג׳ינג ניוז, 28 בדצמבר (הודעת החברה)",
+    "label_en": "Beijing News, December 28 (company statement)"
+   },
+   {
+    "url": "https://www.scmp.com/business/china-business/article/3379642/china-retreat-bookingcom-halts-domestic-hotel-bookings-mainland-customers",
+    "label": "SCMP, 29 בדצמבר",
+    "label_en": "SCMP, December 29"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "The company confirmed the change on December 28, 2026; China Daily's update is stamped 13:03 Beijing, which is 07:03 in Jerusalem, and Beijing News carried the company's statement the same day. SCMP reported it on December 29 at 5:00pm Hong Kong. Late item: header at source time, no push.",
+  "תאריך": "2026-12-28 07:03",
+  "הועלה": "2026-12-28 07:03",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "BKNG"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "37668d47d3990d6f461c0ce2d4d56169363e5c6805cef2d547892580d5cfb7da"
+   }
+  }
  }
 ]
