@@ -76767,5 +76767,45 @@
     "source_hash": "c2c677f2985cf94fa20a516141fdfd9ef9a30a535717e76584047cf438185f7e"
    }
   }
+ },
+ {
+  "מזהה": "n-16631",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Amphenol (APH): וול סטריט זן הורידה את הדירוג מ-Buy ל-Hold",
+  "כותרת_en": "Amphenol (APH): Wall Street Zen cut the rating to Hold from Buy",
+  "summary": "Amphenol (APH): וול סטריט זן הורידה את הדירוג מ-Buy ל-Hold",
+  "summary_en": "Amphenol (APH): Wall Street Zen cut the rating to Hold from Buy",
+  "טקסט": "**Not verified against a primary source**\n\nוול סטריט זן הורידה ב-29 בדצמבר את דירוג המודל שלה למניית Amphenol מ-Buy ל-Hold, לפי MarketBeat. זהו דירוג המודל של הספק, ולא שינוי בקונסנזוס האנליסטים או במחיר יעד.\n\nזו הפעולה השלישית של וול סטריט זן במניה בדצמבר: ב-13 בדצמבר היא הורידה את הדירוג ל-Hold מ-Buy, וב-21 בדצמבר העלתה אותו בחזרה ל-Buy. לפי MarketBeat, 16 אנליסטים מדרגים את המניה ב-Buy ואחד ב-Hold, הקונסנזוס הוא Moderate Buy ומחיר היעד הממוצע 108.26 דולר.",
+  "טקסט_en": "**Not verified against a primary source**\n\nWall Street Zen cut its model grade on Amphenol to hold from buy on December 29, MarketBeat reported. This is the vendor's model grade, not a change to analyst consensus or to a price target.\n\nIt is the firm's third change on the stock in December: on December 13 it cut the grade to hold from buy, and on December 21 it raised it back to buy. Per MarketBeat, 16 analysts rate the stock a buy and one a hold, the consensus is Moderate Buy and the average price target is $108.26.",
+  "קישור": "https://www.marketbeat.com/instant-alerts/analyst-amphenol-nyse-aph-stock-rating-lowered-by-wall-street-zen-2026-12-29/",
+  "מקורות": [
+   {
+    "url": "https://www.marketbeat.com/instant-alerts/analyst-amphenol-nyse-aph-stock-rating-lowered-by-wall-street-zen-2026-12-29/",
+    "label": "MarketBeat, 29 בדצמבר",
+    "label_en": "MarketBeat, December 29"
+   },
+   {
+    "url": "https://www.themarketsdaily.com/2026/12/23/amphenol-nyseaph-raised-to-buy-at-wall-street-zen.html",
+    "label": "Markets Daily, 23 בדצמבר",
+    "label_en": "Markets Daily, December 23"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "Wall Street Zen model grade change reported by MarketBeat on Dec 29, 2026, note issued that Tuesday; the Dec 13 and Dec 21 moves in the opposite direction are from the earlier Markets Daily reports of the same model grade. Carrier relay of a vendor model grade, marker included. Fresh item: publish time, push on.",
+  "תאריך": "2026-12-29 09:05",
+  "הועלה": "2026-12-29 09:05",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "APH"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "6484a07e8174b1def58cfc119649b8d7706ec26c33975c91e9c0b824282f82d5"
+   }
+  }
  }
 ]
