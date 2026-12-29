@@ -78972,5 +78972,38 @@
     "source_hash": "d9e96ff7066b7f8f456d18011b8d6431b641fe76e659037cf9ada92aff0fb4f8"
    }
   }
+ },
+ {
+  "מזהה": "n-16686",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "עיראק: שני משלוחי נפט גולמי יצאו מסוריה בחודשיים, כולל מכלית מנמל טרטוס, בניסיון לעקוף את מיצר הורמוז",
+  "כותרת_en": "Iraq: two crude cargoes shipped out of Syria in two months, including a tanker from Tartus, as Baghdad seeks to bypass the Strait of Hormuz",
+  "summary": "עיראק: שני משלוחי נפט גולמי יצאו מסוריה בחודשיים, כולל מכלית מנמל טרטוס, בניסיון לעקוף את מיצר הורמוז",
+  "summary_en": "Iraq: two crude cargoes shipped out of Syria in two months, including a tanker from Tartus, as Baghdad seeks to bypass the Strait of Hormuz",
+  "טקסט": "**Not verified against a primary source**\n\nעיראק הוציאה שני משלוחים של נפט גולמי מנמל טרטוס בסוריה בתוך חודשיים, לפי דיווח של בלומברג ב-29 בדצמבר המסתמך על נתוני מעקב ספינות. המכלית Minerva Pelagia, מסוג Aframax ובקיבולת של עד 700 אלף חביות, יצאה מטרטוס מוקדם יותר החודש כשהיא עמוסה בבצרה כבד, ולפי נתוני MarineTraffic היא נמצאת כעת ליד האיים האזוריים באוקיינוס האטלנטי וממתינה להזמנות.\n\nלפי הדיווח, הנפט הובא לנמל במשאיות מעיראק, וזה כנראה המשלוח השני מסוגו בדרך היבשה. לפי נתוני בלומברג, אותה מכלית הובילה בנובמבר מטען מטרטוס לבית זיקוק ביוון.\n\nעיראק, בניגוד לסעודיה ולאיחוד האמירויות, אינה מחזיקה בצינור יבשתי שיכול לעקוף את הורמוז, ולכן נשענת על נמלים בטורקיה ובסוריה. בחודש שעבר הגדילה עיראק את היצוא דרך נמל ג'ייהאן הטורקי ל-500 אלף חביות ביום, בין היתר באמצעות הובלת נפט מבצרה במשאיות למערכת הצינורות. אין אישור רשמי עיראקי למשלוחים דרך סוריה.",
+  "טקסט_en": "**Not verified against a primary source**\n\nIraq has exported two crude cargoes from Syria's Tartus port within two months, according to a Bloomberg report on December 29 based on ship-tracking data. The Aframax tanker Minerva Pelagia, with capacity of up to 700,000 barrels, left Tartus earlier this month laden with Basrah Heavy and is now near the Azores in the Atlantic signalling for orders, according to MarineTraffic data.\n\nAccording to the report, the crude was trucked to the port from locations in Iraq, likely the second such overland shipment. Bloomberg data show the same tanker carried a cargo from Tartus to a refinery in Greece in November.\n\nUnlike Saudi Arabia or the UAE, Iraq has no land pipeline that can bypass Hormuz, so it relies on ports in Turkey and Syria. Last month it raised exports through Turkey's Ceyhan port to 500,000 barrels a day, partly by trucking Basrah crude to the pipeline system. There is no official Iraqi confirmation of the shipments through Syria.",
+  "קישור": "https://oilprice.com/Latest-Energy-News/World-News/Iraq-Trucks-Crude-to-Syria-as-Hormuz-Attacks-Mount.html",
+  "מקורות": [
+   {
+    "url": "https://oilprice.com/Latest-Energy-News/World-News/Iraq-Trucks-Crude-to-Syria-as-Hormuz-Attacks-Mount.html",
+    "label": "OilPrice, 29 בדצמבר 2026, 6:30 שעון מרכז ארה\"ב",
+    "label_en": "OilPrice, December 29 2026, 6:30 a.m. Central"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "OilPrice published at 6:30 a.m. Central on December 29, 2026, which is 14:30 in Jerusalem, relaying a Bloomberg report based on ship-tracking data; there is no official Iraqi confirmation, so the packet carries the carrier marker. Fresh item: publish time, push on.",
+  "תאריך": "2026-12-29 14:30",
+  "הועלה": "2026-12-29 14:30",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "0ebb86f2c28f6a8f1b8e4017146da026accc64b6d17da9974ef6793b80e245c4"
+   }
+  }
  }
 ]
