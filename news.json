@@ -79863,5 +79863,50 @@
     "source_hash": "412d49b7d966d4b0d290ebb9ac7c12e1dcd2a6abe474699abfadcf03051ef1ce"
    }
   }
+ },
+ {
+  "מזהה": "n-16708",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Fair Isaac (FICO): 12 תובעים כלליים של מדינות דורשים תשובות על תמחור דירוג האשראי עד 25 בינואר",
+  "כותרת_en": "Fair Isaac (FICO): twelve state attorneys general demand answers on credit-score pricing and set a January 25 deadline",
+  "summary": "Fair Isaac (FICO): 12 תובעים כלליים של מדינות דורשים תשובות על תמחור דירוג האשראי עד 25 בינואר",
+  "summary_en": "Fair Isaac (FICO): twelve state attorneys general demand answers on credit-score pricing and set a January 25 deadline",
+  "טקסט": "**Not verified against a primary source**\n\n12 תובעים כלליים של מדינות, בראשות התובע הכללי של קנזס קריס קובאך, שלחו ב-29 בדצמבר מכתב פתוח ל-Fair Isaac (FICO) שלפיו מחירי דירוג האשראי של החברה נראים טורפניים, פוגעים בתחרות ומנצלים את הצרכנים, ועלולים להפר את דיני ההגבלים העסקיים וחוקי הגנת הצרכן של המדינות. נברסקה וקונטיקט מובילות את המכתב יחד עם קנזס.\n\nהמכתב דורש מ-FICO להשיב עד 25 בינואר 2027 ולמסור מסמכים על החלטות התמחור שלה, על הנימוקים להעלאות, על ההשפעה על לווים בעלי הכנסה נמוכה ועל בני מיעוטים, על הרווחים שלה מרוכשי דירה ראשונה ועל תלונות שהתקבלו על התמחור.\n\nקובאך אמר כי FICO העלתה את מחיר מוצר דוח האשראי שלה ביותר מ-1,500% בחמש שנים, וכי המלווים מגלגלים את ההתייקרות לרוכשי הדירות.\n\nהמכתב נשלח שלושה ימים לפני שהמחיר החדש של חבילת דירוגי המשכנתאות של FICO נכנס לתוקף ב-1 בינואר 2027, ובהמשך לדרישה אזרחית למידע ששלחה פלורידה ל-FICO ביולי, ובה ביקשה מסמכים בשאלה אם החברה הפרה את חוק ההגבלים של פלורידה.",
+  "טקסט_en": "**Not verified against a primary source**\n\nKansas Attorney General Kris Kobach and eleven other state attorneys general sent Fair Isaac an open letter on December 29 warning that the company's credit-score pricing looks predatory, anticompetitive and exploitative and may violate state antitrust and consumer-protection laws. Nebraska and Connecticut co-lead the letter with Kansas.\n\nThe letter asks FICO to answer by January 25, 2027 and to hand over documents on its pricing decisions, its reasons for the increases, the effect on low-income and minority borrowers, its profits from first-time homebuyers and any complaints about the pricing.\n\nKobach said FICO has raised the price of its credit report product by more than 1,500% in five years, and that lenders pass the increase on to people buying homes.\n\nThe letter lands three days before FICO's new bundled mortgage-score price takes effect on January 1, 2027, and follows Florida's civil investigative demand to FICO in July, which sought documents on whether the company violated the Florida Antitrust Act.",
+  "קישור": "https://www.newstalkkzrg.com/2026/12/29/kobach-bipartisan-coalition-call-out-fair-isaac-corporations-fico-aggressive-market-tactics/",
+  "מקורות": [
+   {
+    "url": "https://www.newstalkkzrg.com/2026/12/29/kobach-bipartisan-coalition-call-out-fair-isaac-corporations-fico-aggressive-market-tactics/",
+    "label": "Newstalk KZRG, 29 בדצמבר 2026",
+    "label_en": "Newstalk KZRG, December 29 2026"
+   },
+   {
+    "url": "https://www.myfloridalegal.com/newsrelease/attorney-general-james-uthmeier-issues-civil-subpoena-fico-alleged-anticompetitive",
+    "label": "התובע הכללי של פלורידה, 1 ביולי 2026",
+    "label_en": "Florida Attorney General, July 1 2026"
+   },
+   {
+    "url": "https://www.fico.com/en/latest-thinking/video/fico-score-mortgage-2027-program-and-pricing-questions-answered",
+    "label": "FICO, תמחור FICO Score למשכנתאות 2027",
+    "label_en": "FICO, 2027 mortgage score pricing"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "The Kansas Attorney General's release is dated December 29, 2026 with no publication time and the station reprints it with a date only, so the header carries the date and no time. The AG's own news page and the letter text were not retrievable, so the packet rests on the station's verbatim reprint and carries the carrier marker. Fresh item: push on.",
+  "תאריך": "2026-12-29",
+  "הועלה": "2026-12-29",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "FICO"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "424ab50da6a1299cd1dda72c476dd9f6623064f551307e7873f0f6381f15d8be"
+   }
+  }
  }
 ]
