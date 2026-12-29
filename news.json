@@ -78387,5 +78387,45 @@
     "source_hash": "d28773e263df7a094095757902062c1dd2f16898c2f81f60b34847de09b37102"
    }
   }
+ },
+ {
+  "מזהה": "n-16671",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "אסטרהזניקה (AZN): ה-FDA אישר במסלול מואץ את Ultomiris להפחתת חלבון בשתן במבוגרים עם IgA nephropathy",
+  "כותרת_en": "AstraZeneca (AZN): FDA grants accelerated approval to Ultomiris in IgA nephropathy",
+  "summary": "אסטרהזניקה (AZN): ה-FDA אישר במסלול מואץ את Ultomiris להפחתת חלבון בשתן במבוגרים עם IgA nephropathy",
+  "summary_en": "AstraZeneca (AZN): FDA grants accelerated approval to Ultomiris in IgA nephropathy",
+  "טקסט": "מינהל המזון והתרופות האמריקאי (FDA) העניק ב-21 באוקטובר אישור מואץ ל-Ultomiris (ravulizumab) של אלקסיון, חטיבת המחלות הנדירות של אסטרהזניקה, להפחתת חלבון בשתן במבוגרים עם IgA nephropathy, מחלת כליות דלקתית נדירה העלולה להוביל לאי-ספיקת כליות.\n\nהאישור מבוסס על הפחתת חלבון בשתן ולא הוכח כי התרופה מאטה את הידרדרות תפקוד הכליות; אישור המשך עשוי להיות מותנה באימות התועלת הקלינית בניסוי Phase III מתמשך, I CAN, שמודד שינוי בקירוב קצב סינון גלומרולרי (eGFR) בשבוע 106, לקראת אישור רגיל.\n\nהאישור הגיע לאחר מסלול בדיקה מועדפת (Priority Review), ובעקבות ניתוח ביניים מתוכנן מראש של ניסוי I CAN שבו הפחיתה התרופה חלבון בשתן ב-43.4% לעומת פלצבו בשבוע 34. התרופה ניתנת בעירוי תוך-ורידי כל שמונה שבועות לאחר מנת העמסה. לפי אסטרהזניקה, זהו מעכב ה-C5 היחיד שאושר למחלה, והיא מעריכה כי בארה״ב חיים יותר מ-200 אלף חולים ב-IgAN.",
+  "טקסט_en": "The FDA granted accelerated approval on October 21 to Ultomiris (ravulizumab) from Alexion, AstraZeneca's rare disease unit, to reduce proteinuria in adults with primary immunoglobulin A nephropathy, a rare inflammatory kidney disease that can lead to kidney failure.\n\nThe indication is approved on the basis of proteinuria reduction, and it has not been established whether Ultomiris slows the decline of kidney function. Continued approval may depend on verifying clinical benefit in the ongoing I CAN Phase III trial, which measures change in estimated glomerular filtration rate at week 106 as the basis for traditional approval.\n\nThe approval followed a Priority Review and a prespecified interim analysis of I CAN in which Ultomiris reduced proteinuria by 43.4% versus placebo at 34 weeks. It is given intravenously every eight weeks after a loading dose. AstraZeneca said it is the first and only C5 complement inhibitor approved for the disease, which it says affects more than 200,000 people in the United States.",
+  "קישור": "https://www.astrazeneca.com/media-centre/press-releases/2026/ultomiris-approved-in-us-in-igan.html",
+  "מקורות": [
+   {
+    "url": "https://www.astrazeneca.com/media-centre/press-releases/2026/ultomiris-approved-in-us-in-igan.html",
+    "label": "אסטרהזניקה, 21 באוקטובר 2026",
+    "label_en": "AstraZeneca, October 21 2026"
+   },
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000165495426009093/a9580z.htm",
+    "label": "טופס 6-K, 22 באוקטובר 2026",
+    "label_en": "Form 6-K, October 22 2026"
+   }
+  ],
+  "source_published_date": "2026-10-21",
+  "source_date_basis": "AstraZeneca's release is dated 21 October 2026 and the 6-K followed on 22 October; the release carries a date but no time, so the header uses 12:00 Jerusalem as a neutral publication time on that date. Historical backfill: no push.",
+  "תאריך": "2026-10-21 12:00",
+  "הועלה": "2026-10-21 12:00",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "AZN"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "b0073b8a550ee22215ad89f6d06ff8ce50d52cc45c0910eeee5552423ef02919"
+   }
+  }
  }
 ]
