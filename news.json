@@ -42504,20 +42504,30 @@
   "כותרת_en": "Barclays raised its Public Service Enterprise Group (PEG) price target to $78",
   "summary": "Barclays העלה את מחיר היעד של Public Service Enterprise Group (PEG) ל-78 דולר",
   "summary_en": "Barclays raised its Public Service Enterprise Group (PEG) price target to $78",
-  "טקסט": "**Not verified against a primary source**\n\nבדיווח של MT Newswires מ-21 בדצמבר 2026 בשעה 11:27:41 UTC, שפורסם ב-Tiger Brokers, נמסר כי Barclays העלה את מחיר היעד למניית Public Service Enterprise Group מ-76 דולר ל-78 דולר. הדיווח לא ציין את ההמלצה של Barclays.",
-  "טקסט_en": "**Not verified against a primary source**\n\nIn a December 21, 2026 report published by Tiger Brokers at 11:27:41 UTC, MT Newswires reported that Barclays raised its price target on Public Service Enterprise Group from $76 to $78. The report did not specify Barclays’ rating.",
+  "טקסט": "**Not verified against a primary source**\n\nברקליס העלה את מחיר היעד למניית Public Service Enterprise Group מ-76 דולר ל-78 דולר והשאיר את ההמלצה Equal-Weight ללא שינוי. כך לפי MT Newswires מ-21 בדצמבר 2026, ולפי TradingView המבוסס על נתוני FactSet ו-AD HOC NEWS מ-22 בדצמבר.\n\nמחיר היעד החדש גבוה ב-5.7 אחוזים ממחיר הסגירה של 73.77 דולר ב-21 בדצמבר. האנליסט הוא ניקולס קמפנלה.",
+  "טקסט_en": "**Not verified against a primary source**\n\nBarclays raised its price target on Public Service Enterprise Group to $78 from $76 and kept its Equal-Weight rating unchanged, according to MT Newswires on December 21, 2026, and to TradingView's FactSet-sourced report and AD HOC NEWS on December 22.\n\nThe new target is 5.7 percent above the December 21 close of $73.77. The analyst is Nicholas Campanella.",
   "קישור": "https://www.itiger.com/news/2693924470",
   "מקורות": [
    {
     "url": "https://www.itiger.com/news/2693924470",
-    "label": "לפרטים",
-    "label_en": "Details"
+    "label": "MT Newswires דרך Tiger Brokers, 21 בדצמבר",
+    "label_en": "MT Newswires via Tiger Brokers, December 21"
+   },
+   {
+    "url": "https://www.tradingview.com/news/tradingview:732d2c621e6c9:0-barclays-maintains-public-service-enterprise-at-equal-weight-raises-price-target-to-78-from-76/",
+    "label": "TradingView / FactSet, עדכון מחיר יעד ל-PSEG, 22 בדצמבר",
+    "label_en": "TradingView / FactSet, PSEG price target update, December 22"
+   },
+   {
+    "url": "https://www.ad-hoc-news.de/boerse/news/corporate-news/public-service-enterprise-group-stock-barclays-lifts-target-to-usd-78/70695853",
+    "label": "AD HOC NEWS, ברקליס מעלה את מחיר היעד ל-78 דולר, 22 בדצמבר",
+    "label_en": "AD HOC NEWS, Barclays lifts the target to $78, December 22"
    }
   ],
   "source_published_date": "2026-12-21",
   "source_published_time": "11:27:41",
   "source_published_timezone": "UTC",
-  "source_date_basis": "Complete MT Newswires item via Tiger. Native page pubTimestamp 1797852461 gives Dec21 11:27:41 UTC (carrier displays 19:27 in local Asia zone and relative label). Syfe confirms Dec21 11:27 MT publication. FactSet average rating is consensus, not Barclays; Dec22 rewrite’s Tuesday/Benzinga attribution is unverified and conflicts with earlier coverage. Morgan Stanley Dec15 item n-13470 separate.",
+  "source_date_basis": "Complete MT Newswires item via Tiger. Native page pubTimestamp 1797852461 gives Dec21 11:27:41 UTC. Rating added on Dec 29 in place, no push: MT Newswires carried no rating, and the Equal-Weight rating with analyst Nicholas Campanella is confirmed by TradingView's FactSet item and AD HOC NEWS, both Dec 22. Date unchanged at Dec 21, the MT Newswires publication the card rests on. Morgan Stanley Dec15 item n-13470 separate.",
   "תאריך": "2026-12-21 13:27",
   "הועלה": "2026-12-21 13:27",
   "history_insert": true,
@@ -42528,7 +42538,7 @@
   "_translation": {
    "en": {
     "schema_version": 1,
-    "source_hash": "71a33956a56fedb5ed2122ae1371a9bab5859dcb78ac8215a2ca24ad6d01dc9a"
+    "source_hash": "71f2030d6a24591d4f43f878054d9a079ce97e82a03f09edb01a2575ee849a1b"
    }
   }
  },
