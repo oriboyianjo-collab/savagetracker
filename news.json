@@ -79566,5 +79566,53 @@
     "source_hash": "c112101ec585262871182b5c2fbec60f8af5b2f75cedd80aca3454d2fd6e72e1"
    }
   }
+ },
+ {
+  "מזהה": "n-16701",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "ארה\"ב: שופטת פדרלית חסמה את אישור ה-CFTC לחוזי פרפטואל על מניות בודדות של קלשי, קוינבייס וביטנומיאל",
+  "כותרת_en": "US: federal judge blocks CFTC approval of single-stock perpetual futures for Kalshi, Coinbase and Bitnomial",
+  "summary": "ארה\"ב: שופטת פדרלית חסמה את אישור ה-CFTC לחוזי פרפטואל על מניות בודדות של קלשי, קוינבייס וביטנומיאל",
+  "summary_en": "US: federal judge blocks CFTC approval of single-stock perpetual futures for Kalshi, Coinbase and Bitnomial",
+  "טקסט": "**Not verified against a primary source**\n\nשופטת פדרלית במנהטן, לורנה סקופילד מבית המשפט המחוזי הדרומי של ניו יורק, הוציאה ב-29 בדצמבר צו מניעה ראשוני שמעכב את אישורי ה-CFTC מ-3 בנובמבר שאפשרו לקלשי, לחטיבת הנגזרים של קוינבייס ולחברת ביטנומיאל, שבבעלות קראקן, להציע חוזים עתידיים ללא מועד פקיעה על מניות בודדות, לפי CoinDesk, The Block ובלומברג.\n\nהשופטת קבעה שה-CFTC חרג ככל הנראה מסמכותו, משום שהחוזים דומים יותר לסוואפים שבפיקוח ה-SEC מאשר לחוזים עתידיים המחייבים מסירה, ושהוא לא נימק כראוי את היפוך המדיניות שלו עצמו. היא הזהירה גם שהחוזים מאפשרים לסוחרים ליטול פוזיציות גדולות בתשלום קטן מראש, ושאילוצי מכירה עלולים לזלוג לשוקי המניות והאופציות. הצו נותן ל-CFTC שבעה ימים לציית לו כל עוד התביעה נמשכת, והסוכנות יכולה לערער לבית המשפט הפדרלי לערעורים של הסבב השני.\n\nאת העתירה הגישה התאחדות Capital Markets Alliance Association, שחברות בה בין היתר בורסת Cboe וסיטדל סקיוריטיז. לפי הצו כפי שדווח, קלשי החלה עם ארבעה פרפטואלים על מניות בודדות ב-3 בנובמבר והציעה 103 עד 1 בדצמבר, והמסחר בה בנובמבר הסתכם ב-10.75 מיליארד דולר לפי שווי החשיפה למניות שהחוזים מייצגים. לפי The Fly, מניות CME ו-Cboe עלו לאחר ההחלטה.",
+  "טקסט_en": "**Not verified against a primary source**\n\nA federal judge in Manhattan, Lorna Schofield of the Southern District of New York, issued a preliminary injunction on December 29 staying the CFTC's November 3 approvals that let Kalshi, Coinbase Derivatives and Bitnomial, which is owned by Kraken, offer perpetual futures on individual stocks, according to CoinDesk, The Block and Bloomberg.\n\nThe judge found the CFTC likely exceeded its authority because the contracts more closely resemble swaps overseen by the SEC than futures that require delivery, and that the agency failed to justify reversing its own policy. She also warned that the contracts let traders take large positions with little money upfront and that forced sales could spill into the stock and options markets. The order gives the CFTC seven days to comply while the case proceeds, and the agency can appeal to the Second Circuit.\n\nThe challenge was brought by the Capital Markets Alliance Association, whose members include Cboe Global Markets and Citadel Securities. Per the ruling as reported, Kalshi started with four single-stock perpetuals on November 3 and offered 103 by December 1, and its November trading totaled $10.75 billion measured by the stock exposure the contracts represent. CME Group and Cboe shares traded higher after the ruling, according to The Fly.",
+  "קישור": "https://www.coindesk.com/policy/2026/12/29/judge-blocks-u-s-approval-of-single-stock-bets-on-kalshi-coinbase-and-bitnomial",
+  "מקורות": [
+   {
+    "url": "https://www.coindesk.com/policy/2026/12/29/judge-blocks-u-s-approval-of-single-stock-bets-on-kalshi-coinbase-and-bitnomial",
+    "label": "CoinDesk, 29 בדצמבר 2026, 14:11 שעון החוף המזרחי",
+    "label_en": "CoinDesk, December 29 2026, 2:11 p.m. Eastern"
+   },
+   {
+    "url": "https://www.theblock.co/news/regulation/2026-12-29-judge-halts-cftc-approval-single-stock-perpetual-futures-says-agency-acted-unlawfully-458004",
+    "label": "The Block, 29 בדצמבר 2026, 13:54 שעון החוף המזרחי",
+    "label_en": "The Block, December 29 2026, 1:54 p.m. Eastern"
+   },
+   {
+    "url": "https://finance.yahoo.com/markets/options/articles/court-halts-single-stock-perp-175809992.html",
+    "label": "בלומברג (דרך Yahoo Finance), 29 בדצמבר 2026",
+    "label_en": "Bloomberg via Yahoo Finance, December 29 2026"
+   },
+   {
+    "url": "https://www.tipranks.com/news/the-fly/cme-cboe-rise-following-court-ruling-on-cftc-approvals-thefly-news",
+    "label": "The Fly, 29 בדצמבר 2026",
+    "label_en": "The Fly, December 29 2026"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "The order was issued on December 29 and first described in detail by The Block at 1:54 p.m. Eastern, which is 20:54 Jerusalem; the card is stamped at that time so every fact in it was public. The court order itself could not be retrieved (the CourtListener search returned no result and the RECAP API requires credentials), so the packet rests on CoinDesk, The Block and Bloomberg and carries the carrier marker.",
+  "תאריך": "2026-12-29 20:54",
+  "הועלה": "2026-12-29 20:54",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "8a0356cb0c8788ad9e4feb3cddb418a15d0206e22d638c20ef9c3a3cdedb9ef1"
+   }
+  }
  }
 ]
