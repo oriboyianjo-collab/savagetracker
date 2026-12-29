@@ -79163,5 +79163,43 @@
     "source_hash": "b586f9eb591d787b2874ed3bfa02bd6fe474f5b467e325c6d489ba382387be1b"
    }
   }
+ },
+ {
+  "מזהה": "n-16691",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "הורמוז: מלאי הנפט העולמי עלה לראשונה מזה שמונה חודשים; 44 מכליות LNG חצו את המיצר בנובמבר",
+  "כותרת_en": "Hormuz: global crude stocks rise for the first time in eight months; 44 LNG carriers transited the strait in November",
+  "summary": "הורמוז: מלאי הנפט העולמי עלה לראשונה מזה שמונה חודשים; 44 מכליות LNG חצו את המיצר בנובמבר",
+  "summary_en": "Hormuz: global crude stocks rise for the first time in eight months; 44 LNG carriers transited the strait in November",
+  "טקסט": "**Not verified against a primary source**\n\nלפי דיווח של ניקיי המבוסס על נתוני חברת המחקר Kpler, הובלת גז טבעי נוזלי דרך מיצר הורמוז חזרה לכ-50% מרמתה לפני המשבר, אותה רמה שדיווחה בלומברג ב-23 בדצמבר. 44 מכליות LNG חצו את המיצר בנובמבר, המספר הגבוה ביותר מאז שהקרבות עצרו כמעט את כל התנועה, ועד 20 בדצמבר חצו 36 מכליות.\n\nלפי ניתוח חום מתמונות לוויין שצוטט בדיווח, מתקן LNG בקטאר שנפגע בהתקפות איראניות מוקדמות חזר ל-80% מכושר הייצור, והאספקה מגיעה בעיקר לשווקים באסיה. ראש איגוד הגז היפני, אוצ'ידה טקאשי, אמר ב-17 בדצמבר כי ההתאוששות באספקה הקטארית מרחיבה את אפשרויות הרכש ועשויה לסייע לייצוב מחירי הספוט.\n\nמלאי הנפט הגולמי העולמי הגיע ל-3.3 מיליארד חביות בסוף נובמבר, עלייה של 1% לעומת אוקטובר והעלייה הראשונה מזה שמונה חודשים, עם עליות בסין, יפן, הודו, דרום קוריאה, סינגפור ותאילנד. לפי Kpler, אספקת הגז העולמית תצמח בכ-10% בשנה הבאה ל-464.4 מיליון טונות, וסוכנות האנרגיה הבינלאומית צופה אספקת נפט של 106.9 מיליון חביות ביום ב-2027, עלייה של 6%.\n\nהדיווח מסתיים בכך שההתאוששות אינה מובטחת לנוכח איומים ביטחוניים מחודשים.",
+  "טקסט_en": "**Not verified against a primary source**\n\nAccording to a Nikkei report based on data from research firm Kpler, LNG shipping through the Strait of Hormuz has recovered to about 50% of pre-crisis levels, the same level Bloomberg reported on December 23. 44 LNG carriers transited the strait in November, the highest number since the fighting halted almost all traffic, and 36 had passed by December 20.\n\nSatellite heat analysis cited in the report indicates that a Qatari LNG facility damaged in early Iranian attacks has returned to 80% of production capacity, with supplies going mainly to Asian markets. The head of the Japan Gas Association, Uchida Takashi, said on December 17 that the recovery in Qatari supply widens procurement options and may help stabilise spot prices.\n\nGlobal crude stocks reached 3.3 billion barrels at the end of November, up 1% from October and the first increase in eight months, with gains in China, Japan, India, South Korea, Singapore and Thailand. Kpler sees global gas supply growing about 10% next year to 464.4 million tonnes, and the International Energy Agency projects 2027 crude supply of 106.9 million barrels a day, a 6% increase.\n\nThe report concludes that the recovery is not assured given renewed security threats.",
+  "קישור": "https://asia.nikkei.com/business/energy/middle-east-lng-shipping-recovers-to-50-of-precrisis-level",
+  "מקורות": [
+   {
+    "url": "https://asia.nikkei.com/business/energy/middle-east-lng-shipping-recovers-to-50-of-precrisis-level",
+    "label": "ניקיי אסיה, 27 בדצמבר 2026, 6:26 שעון טוקיו",
+    "label_en": "Nikkei Asia, December 27 2026, 6:26 a.m. JST"
+   },
+   {
+    "url": "https://www.arabnews.jp/en/business/middle-east-energy-shipping-shows-signs-of-recovery-amid-lingering-security-risks-report-3002140",
+    "label": "Arab News Japan, 30 בדצמבר 2026, 1:38 שעון טוקיו",
+    "label_en": "Arab News Japan, December 30 2026, 1:38 a.m. JST"
+   }
+  ],
+  "source_published_date": "2026-12-26",
+  "source_date_basis": "The Nikkei original was published on December 26, 2026 (Nikkei Asia timestamped it 06:26 JST on December 27, which is 23:26 on December 26 in Jerusalem). Nikkei's article is paywalled beyond the opening lines, so the figures come from Arab News Japan's relay of it and the packet carries the carrier marker. The item was missed at the time and goes in at the source date with no push; the Arab News Japan page dated December 30 JST is a three-day-late restatement.",
+  "תאריך": "2026-12-26",
+  "הועלה": "2026-12-26",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "bff2708008ac01df189bbed95f2217b2e77dea0b7372691595a04b07b1e8b326"
+   }
+  }
  }
 ]
