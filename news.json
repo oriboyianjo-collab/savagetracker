@@ -32310,26 +32310,31 @@
   "category": "company",
   "sectors": [],
   "tags_version": 1,
-  "כותרת": "Erie Indemnity (ERIE): ‏Erie Insurance השביתה זמנית את הגישה לחשבונות ולאפליקציה",
-  "כותרת_en": "Erie Indemnity (ERIE): Erie Insurance temporarily disables account and app access",
-  "summary": "Erie Indemnity (ERIE): ‏Erie Insurance השביתה זמנית את הגישה לחשבונות ולאפליקציה",
-  "summary_en": "Erie Indemnity (ERIE): Erie Insurance temporarily disables account and app access",
-  "טקסט": "**Not verified against a primary source**\n\nבהודעה שמסרה ל-Erie News Now, שפורסמה ב-21 בדצמבר 2026 בשעה 11:56 EST, אמרה Erie Insurance שבדיקה ראשונית מצאה גישה ללא הרשאה לחלק מהנתונים שלה, ושהיקף הגישה עדיין נבדק. החברה השביתה זמנית את הגישה לחשבונות המקוונים ולאפליקציה. אתר החברה מאשר שהגישה אינה זמינה ושאפשר להגיש תביעות בערוצים אחרים. Erie Indemnity משמשת הגוף המנהל של Erie Insurance Exchange.",
-  "טקסט_en": "**Not verified against a primary source**\n\nIn a statement to Erie News Now published December 21, 2026 at 11:56 EST, Erie Insurance said its preliminary investigation found unauthorized access to some of its data and that the scope was still under investigation. It temporarily disabled online customer accounts and mobile app access. The company’s website confirms the outage and says claims can still be reported through other channels. Erie Indemnity is the managing agent for Erie Insurance Exchange.",
+  "כותרת": "Erie Indemnity (ERIE): לפי דיווח 8-K מידע על פוליסות ותביעות נגיש והוצא מהרשת בתקרית הסייבר; מהותיות התקרית טרם נקבעה",
+  "כותרת_en": "Erie Indemnity (ERIE): 8-K says policy and claims data was accessed and exfiltrated in the cyber incident; materiality not yet assessed",
+  "summary": "Erie Indemnity (ERIE): לפי דיווח 8-K מידע על פוליסות ותביעות נגיש והוצא מהרשת בתקרית הסייבר; מהותיות התקרית טרם נקבעה",
+  "summary_en": "Erie Indemnity (ERIE): 8-K says policy and claims data was accessed and exfiltrated in the cyber incident; materiality not yet assessed",
+  "טקסט": "בהודעה שמסרה ל-Erie News Now, שפורסמה ב-21 בדצמבר 2026 בשעה 11:56 EST, אמרה Erie Insurance שבדיקה ראשונית מצאה גישה ללא הרשאה לחלק מהנתונים שלה, ושהיקף הגישה עדיין נבדק. החברה השביתה זמנית את הגישה לחשבונות המקוונים ולאפליקציה. אתר החברה מאשר שהגישה אינה זמינה ושאפשר להגיש תביעות בערוצים אחרים. Erie Indemnity משמשת הגוף המנהל של Erie Insurance Exchange.\n\nErie Indemnity מסרה בדיווח 8-K שהוגש ב-21 בדצמבר תחת פריט 8.01 לאירועים אחרים כי היא מעריכה שמידע שהיא מחזיקה נגיש והוצא על ידי גורם עוין בלתי מורשה, ובכלל זה מידע שעשוי להיות פרטי או חסוי הנוגע לפוליסות ולתביעות ביטוח של Erie Insurance Exchange והחברות הבנות שלה. לפי הדיווח, החברה הפעילה נהלי תגובה לאירוע, נקטה אמצעי בלימה, שכרה מומחי חוץ ושיתפה פעולה עם רשויות אכיפת החוק, ועד כה נרשמו רק שיבושים קלים בפעילות. החברה מוסיפה כי טרם השלימה את הערכת מהותיות התקרית, וכי היא צופה הוצאות חקירה ותיקון. הדיווח הוגש תחת פריט 8.01 ולא תחת פריט 1.05, המיועד לתקריות סייבר מהותיות.",
+  "טקסט_en": "In a statement to Erie News Now published December 21, 2026 at 11:56 EST, Erie Insurance said its preliminary investigation found unauthorized access to some of its data and that the scope was still under investigation. It temporarily disabled online customer accounts and mobile app access. The company’s website confirms the outage and says claims can still be reported through other channels. Erie Indemnity is the managing agent for Erie Insurance Exchange.\n\nErie Indemnity said in an 8-K filed on December 21 under Item 8.01, other events, that it believes certain information it maintains was accessed and exfiltrated by an unauthorized third-party threat actor, including some information that may be private or confidential related to Erie Insurance Exchange's and its subsidiaries' insurance policies and claims. The filing says the company activated incident response protocols, implemented containment measures, retained third party experts and engaged law enforcement, and that it has seen only minor interruptions to business operations so far. It says it has not completed its assessment of the incident's materiality and expects to incur investigation and remediation expenses. The disclosure was filed under Item 8.01 rather than Item 1.05, the item reserved for material cybersecurity incidents.",
   "קישור": "https://www.erienewsnow.com/news/erie-insurance-investigates-data-breach-and-cyberattacks/article_7fc9774f-17f9-45b8-8495-18e95bd019e6.html",
   "מקורות": [
    {
+    "url": "https://www.sec.gov/Archives/edgar/data/922621/000162828026080658/erie-20261216.htm",
+    "label": "דיווח 8-K לרשות ניירות הערך, 21 בדצמבר 2026",
+    "label_en": "Form 8-K, December 21 2026"
+   },
+   {
     "url": "https://www.erienewsnow.com/news/erie-insurance-investigates-data-breach-and-cyberattacks/article_7fc9774f-17f9-45b8-8495-18e95bd019e6.html",
-    "label": "לפרטים",
-    "label_en": "Details"
+    "label": "Erie News Now, 21 בדצמבר 2026",
+    "label_en": "Erie News Now, December 21 2026"
    }
   ],
   "source_published_date": "2026-12-21",
-  "source_date_basis": "WICU/WSEE exact article main datePublished and HTML time Dec21 11:56:00 EST; quoted company statement is first checked exact preliminary access stage, official alerts confirm only customer access effects and alternate claims route. 2025 incident official archive explicitly says restored; October mirror uses material from June 2025. No attack mechanics, onset, affected record count, or estimate of restoration.",
+  "source_date_basis": "WICU/WSEE exact article main datePublished and HTML time Dec21 11:56:00 EST; quoted company statement is first checked exact preliminary access stage, official alerts confirm only customer access effects and alternate claims route. 2025 incident official archive explicitly says restored; October mirror uses material from June 2025. No attack mechanics, onset, affected record count, or estimate of restoration. Enrichment 2026-12-30: primary 8-K (accession 0001628280-26-080658, filed 21 Dec, Item 8.01) read directly; marker removed; exfiltration, policy and claims data, containment, minor interruptions, materiality not yet assessed and expected expenses added; labels replaced with site and date. Card date and time unchanged.",
   "תאריך": "2026-12-21 18:56",
   "הועלה": "2026-12-21 18:56",
   "history_insert": false,
-  "suppress_push": false,
+  "suppress_push": true,
   "symbols": [
    "ERIE"
   ],
@@ -32338,7 +32343,7 @@
   "_translation": {
    "en": {
     "schema_version": 1,
-    "source_hash": "7b5b63c3e79791491ca43de507a4802bf0e56c5e19990828726819c22003a45f"
+    "source_hash": "1ba93f8d41cfec942074b27c4362ff37157d65d8450e28cf61f671c169e6d2f2"
    }
   }
  },
