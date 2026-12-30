@@ -77836,5 +77836,43 @@
     "source_hash": "292ac17a89061a3d261a56bb5897cd3338aad5b7c14fa13856e6eb09f830b8e3"
    }
   }
+ },
+ {
+  "מזהה": "n-16851",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "ארה\"ב: מלאי הנפט הגולמי עלה ב-5 מיליון חביות בשבוע שהסתיים ב-25 בדצמבר, לעומת תחזית למשיכה",
+  "כותרת_en": "US crude stocks rose 5 million barrels in the week to December 25, against a forecast draw",
+  "summary": "ארה\"ב: מלאי הנפט הגולמי עלה ב-5 מיליון חביות בשבוע שהסתיים ב-25 בדצמבר, לעומת תחזית למשיכה",
+  "summary_en": "US crude stocks rose 5 million barrels in the week to December 25, against a forecast draw",
+  "טקסט": "משרד האנרגיה האמריקאי דיווח כי מלאי הנפט הגולמי המסחרי בארצות הברית, ללא מלאי החירום, עמד על 428.3 מיליון חביות בשבוע שהסתיים ב-25 בדצמבר 2026, עלייה של 5.0 מיליון חביות מהשבוע הקודם, עלייה של 1.2%. התחזית בשוק לפני הפרסום הצביעה על משיכה של כ-2.1 מיליון חביות, וההערכה של מכון הנפט האמריקאי (API) דיברה על עלייה של 8.5 מיליון חביות.\n\nמלאי החירום האסטרטגי ירד ב-3.7 מיליון חביות ל-255.7 מיליון, וסך מלאי הנפט הגולמי, כולל מלאי החירום, עמד על 684.0 מיליון חביות.\n\nמלאי הבנזין עמד על 226.8 מיליון חביות, ירידה של 0.5 מיליון, ומלאי הדיזל והסולר לחימום עלה ב-4.4 מיליון חביות ל-119.4 מיליון, עלייה של 3.8%. מלאי הפרופן-פרופילן ירד ב-5.2 מיליון חביות ל-85.8 מיליון, וסך המלאים המסחריים של מוצרי נפט, ללא מלאי החירום, עלה ב-6.0 מיליון חביות ל-1,232.1 מיליון.\n\nלפי הדיווח, תשומות הנפט הגולמי לבתי הזיקוק עמדו על 17.258 מיליון חביות ביום והניצולת עמדה על 97.3%, לעומת 98.2% בשבוע הקודם. התפוקה המקומית עמדה על 14.156 מיליון חביות ביום, ירידה של 38 אלף חביות ביום, היבוא עמד על 6.033 מיליון חביות ביום, ירידה של 420 אלף חביות ביום, והיצוא עמד על 3.876 מיליון חביות ביום.\n\nסך האספקה למוצרים עמד על 20.439 מיליון חביות ביום, ירידה של 1.390 מיליון חביות ביום מהשבוע הקודם, מתוכה בנזין 8.672 מיליון חביות ביום, דיזל 3.469 מיליון ו-Jet 1.652 מיליון.\n\nהמשך לידיעה n-16718",
+  "טקסט_en": "The US Energy Information Administration reported that commercial crude oil inventories, excluding the Strategic Petroleum Reserve, stood at 428.3 million barrels in the week ended December 25, 2026, an increase of 5.0 million barrels from the previous week, or 1.2%. The pre-release market forecast pointed to a draw of about 2.1 million barrels, while the American Petroleum Institute had estimated a build of 8.5 million barrels.\n\nThe Strategic Petroleum Reserve fell by 3.7 million barrels to 255.7 million, and total crude oil inventories including the SPR stood at 684.0 million barrels.\n\nMotor gasoline inventories stood at 226.8 million barrels, down 0.5 million, and distillate fuel oil inventories rose by 4.4 million barrels to 119.4 million, up 3.8%. Propane/propylene inventories fell by 5.2 million barrels to 85.8 million, and total commercial petroleum inventories excluding the SPR rose by 6.0 million barrels to 1,232.1 million.\n\nAccording to the report, crude oil inputs to refineries averaged 17.258 million barrels a day and refineries operated at 97.3% of capacity, against 98.2% the previous week. Domestic production was 14.156 million barrels a day, down 38,000 barrels a day, imports were 6.033 million barrels a day, down 420,000 barrels a day, and crude exports were 3.876 million barrels a day.\n\nTotal products supplied averaged 20.439 million barrels a day, down 1.390 million barrels a day from the previous week, of which gasoline was 8.672 million barrels a day, distillate 3.469 million and jet fuel 1.652 million.\n\nFollow-up to n-16718",
+  "קישור": "https://ir.eia.gov/wpsr/overview.pdf",
+  "מקורות": [
+   {
+    "url": "https://ir.eia.gov/wpsr/overview.pdf",
+    "label": "EIA, דוח מלאי הנפט השבועי, 30 בדצמבר 2026",
+    "label_en": "EIA Weekly Petroleum Status Report, December 30 2026"
+   },
+   {
+    "url": "https://www.eia.gov/petroleum/supply/weekly/",
+    "label": "EIA, עמוד הפרסום השבועי",
+    "label_en": "EIA weekly release page"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "The EIA released the report for the week ended Dec 25, 2026 at 10:30 a.m. Eastern on Dec 30, which is 17:30 in Israel; fresh release, so it pushes.",
+  "תאריך": "2026-12-30 17:30",
+  "הועלה": "2026-12-30 17:46",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "d35f95d34ede93ef4dad73da1e630f2c2f483a163ca1a0da562712142ed1503d"
+   }
+  }
  }
 ]
