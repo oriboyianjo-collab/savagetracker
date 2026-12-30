@@ -77158,11 +77158,11 @@
   "category": "macro",
   "sectors": [],
   "tags_version": 1,
-  "כותרת": "נושאת רכבים נפגעה מפריט נפץ ליד פוג'יירה ועלתה באש, לפי UKMTO",
+  "כותרת": "אוניית הובלת רכבים נפגעה מקליע לא מזוהה ליד פוג'יירה ועלתה באש, לפי UKMTO",
   "כותרת_en": "Vehicle carrier hit by a projectile near Fujairah and catches fire, UKMTO says",
-  "summary": "נושאת רכבים נפגעה מפריט נפץ ליד פוג'יירה ועלתה באש, לפי UKMTO",
+  "summary": "אוניית הובלת רכבים נפגעה מקליע לא מזוהה ליד פוג'יירה ועלתה באש, לפי UKMTO",
   "summary_en": "Vehicle carrier hit by a projectile near Fujairah and catches fire, UKMTO says",
-  "טקסט": "**Not verified against a primary source**\n\nסוכנות UKMTO, הגוף הבריטי לפיקוח על תנועה ימית, דיווחה ב-30 בדצמבר 2026 כי נושאת רכבים נפגעה מפריט נפץ לא מזוהה כ-5 מייל ימי (9.3 קילומטרים) מזרחית לפוג'יירה שבאיחוד האמירויות, וגרמה לשריפה בכלי השיט.\n\nלפי ההודעה, הדיווח הגיע ממקור שלישי, והרשויות חוקרות את האירוע. לפי ההודעה, לא נמסרו פרטים על זהות כלי השיט, על נפגעים או על היקף השריפה.",
+  "טקסט": "**Not verified against a primary source**\n\nסוכנות UKMTO, הגוף הבריטי לפיקוח על תנועה ימית, דיווחה ב-30 בדצמבר 2026 כי אוניית הובלת רכבים נפגעה מקליע לא מזוהה כ-5 מייל ימי (9.3 קילומטרים) מזרחית לפוג'יירה שבאיחוד האמירויות, וגרמה לשריפה בכלי השיט.\n\nלפי ההודעה, הדיווח הגיע ממקור שלישי, והרשויות חוקרות את האירוע. לפי ההודעה, לא נמסרו פרטים על זהות כלי השיט, על נפגעים או על היקף השריפה.",
   "טקסט_en": "**Not verified against a primary source**\n\nThe UK Maritime Trade Operations agency (UKMTO) reported on December 30, 2026 that a vehicle carrier was struck by an unidentified projectile about 5 nautical miles (9.3 kilometres) east of Fujairah in the United Arab Emirates, causing a fire on board.\n\nAccording to the advisory, the report came from a third party, and authorities are investigating. The advisory gave no details on the vessel's identity, casualties or the extent of the fire.",
   "קישור": "https://aa.com.tr/en/middle-east/vehicle-carrier-hit-by-projectile-catches-fire-off-uae-s-fujairah-ukmto/4175550",
   "מקורות": [
@@ -77182,12 +77182,12 @@
   "תאריך": "2026-12-30",
   "הועלה": "2026-12-30 15:53",
   "history_insert": false,
-  "suppress_push": false,
+  "suppress_push": true,
   "symbols": [],
   "_translation": {
    "en": {
     "schema_version": 1,
-    "source_hash": "e4efda02e41e7517e1ebde53fda0b4ada47a1ef448f9b09eadd1ffd9f3fd6bfc"
+    "source_hash": "16b9f44eb37a6101f9f1e6a386d4f0fa9799e3e9ea87db8ee1c546ebf00a36e6"
    }
   }
  },
