@@ -81266,5 +81266,48 @@
     "source_hash": "19e86a2039247a670f90e605feb23cf7005d8f187dc18624869196c37914acaa"
    }
   }
+ },
+ {
+  "מזהה": "n-16737",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "ספרד: מדד המחירים המקדמי לדצמבר ירד ל-3.5% מ-4.0%, מתחת לצפי של 3.7%; הליבה 2.6%",
+  "כותרת_en": "Spain's December flash CPI falls to 3.5% from 4.0%, below the 3.7% expected, with core at 2.6%",
+  "summary": "ספרד: מדד המחירים המקדמי לדצמבר ירד ל-3.5% מ-4.0%, מתחת לצפי של 3.7%; הליבה 2.6%",
+  "summary_en": "Spain's December flash CPI falls to 3.5% from 4.0%, below the 3.7% expected, with core at 2.6%",
+  "טקסט": "האומדן המקדמי של מדד המחירים לצרכן בספרד הצביע על אינפלציה שנתית של 3.5% בדצמבר, חמש עשיריות פחות מ-4.0% בנובמבר ונמוך מהצפי בשוק שעמד על 3.7%, לפי פרסום המכון הלאומי לסטטיסטיקה (INE) ב-30 בדצמבר. מדד הליבה, הכולל את כל הסעיפים מלבד מזון לא מעובד ואנרגיה, נותר ב-2.6%, ללא שינוי מנובמבר, והמדד ההרמוני עמד על 3.4%.\n\nהלשכה ייחסה את ההאטה בעיקר לירידה במחירי הדלקים והסיכות לרכב פרטי, שירדו בחדות רבה יותר מאשר בדצמבר 2025, ובמידה פחותה לחבילות נופש, שמחיריהן עלו בפחות מאשר בשנה הקודמת. המדד הכללי ירד ב-0.2% לעומת נובמבר.",
+  "טקסט_en": "Spain's flash estimate of consumer prices showed annual inflation at 3.5% in December, five tenths below November's 4.0% and below the 3.7% economists had expected, according to the INE release of December 30. Core inflation, which excludes unprocessed food and energy, held at 2.6%, unchanged from November, and the harmonised index stood at 3.4%.\n\nThe statistics office attributed the slowdown mainly to fuels and lubricants for private vehicles, whose prices fell more sharply than in December 2025, and, to a lesser extent, to package holidays, which rose by less than a year earlier. Consumer prices fell 0.2% on the month.",
+  "קישור": "https://www.ine.es/dyngs/Prensa/en/adIPC1226.htm",
+  "מקורות": [
+   {
+    "url": "https://www.ine.es/dyngs/Prensa/en/adIPC1226.htm",
+    "label": "INE, 30 בדצמבר 2026",
+    "label_en": "INE, December 30 2026"
+   },
+   {
+    "url": "https://www.fxstreet.es/news/espana-la-inflacion-se-modera-al-34-anual-frente-al-39-esperado-202612300816",
+    "label": "FXStreet על הצפי בשוק, 30 בדצמבר 2026",
+    "label_en": "FXStreet on consensus, December 30 2026"
+   },
+   {
+    "url": "https://efe.com/economia/2026-12-30/inflacion-modera-mes-diciembre/",
+    "label": "EFE, 30 בדצמבר 2026",
+    "label_en": "EFE, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "INE פרסם את האומדן המקדמי ב-30 בדצמבר 2026 בשעה 09:00 שעון ספרד (UTC+1), כלומר 10:00 שעון ירושלים. פריט טרי: פוש.",
+  "תאריך": "2026-12-30 10:00",
+  "הועלה": "2026-12-30 10:00",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "284c77fc66bfaad19a5c764fd4252dd8829d128604a0d85a0fe90c7edf920c48"
+   }
+  }
  }
 ]
