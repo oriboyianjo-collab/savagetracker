@@ -77436,5 +77436,45 @@
     "source_hash": "439c7a70cff16715cce6be0b8241419c027a81fd4b5f76ba335cf14f10ce66ff"
    }
   }
+ },
+ {
+  "מזהה": "n-16840",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Zimmer Biomet (ZBH): BMO העלה את הדירוג ל-Outperform והעלה את מחיר היעד ל-119 דולר מ-101 דולר",
+  "כותרת_en": "Zimmer Biomet (ZBH): BMO upgrades to Outperform and raises the price target to $119 from $101",
+  "summary": "Zimmer Biomet (ZBH): BMO העלה את הדירוג ל-Outperform והעלה את מחיר היעד ל-119 דולר מ-101 דולר",
+  "summary_en": "Zimmer Biomet (ZBH): BMO upgrades to Outperform and raises the price target to $119 from $101",
+  "טקסט": "**Not verified against a primary source**\n\nBMO Capital העלה את הדירוג למניית Zimmer Biomet ל-Outperform מ-Market Perform והעלה את מחיר היעד ל-119 דולר מ-101 דולר, כך לפי Investing.com ו-MarketBeat ב-15 בדצמבר 2026.\n\nלפי הדיווחים, בית ההשקעות נימק את ההעלאה בהתקדמות במעבר כוח המכירות בארצות הברית, שהושלם ביותר מ-75% ועם פחות שיבושים מהחשש, ובתחזית הצמיחה האורגנית ל-2026 שהועלתה פעמיים ועומדת כעת על 3.0% עד 3.5%.\n\nלפי הדיווחים, BMO ציין גם את הגשת הבקשה לאישור 510(k) למערכת Monogram, שהשקה צפויה כעת במחצית הראשונה של 2027 במקום 2028 בתכנון המקורי, ואת מנועי הצמיחה ל-2027 שלדעתו נמצאים ברובם בשליטת החברה: שנת ההשוואה בסין, מעבר Paragon 28 לפעילות אורגנית, Monogram וירך מצופה יוד.\n\nלפי הדיווחים, בית ההשקעות ציין שהמניה נסחרת בכ-11.9 פעמים הרווח הצפוי ל-2027, מכפיל צנוע ביחס ל-EV/EBITDA של כ-10.8 פעמים ולשולי רווח גולמי של כ-69% בשנים עשר החודשים האחרונים, ושהיחס בין סיכון לתשואה נוטה לטובה ברמת התמחור הנוכחית. לפי הדיווחים, הוא ראה בסדרת Stage 3 ובברך את הסיכונים המרכזיים.",
+  "טקסט_en": "**Not verified against a primary source**\n\nBMO Capital upgraded Zimmer Biomet to Outperform from Market Perform and raised its price target to $119 from $101, according to Investing.com and MarketBeat on December 15, 2026.\n\nAccording to the reports, the firm cited progress in the US sales force transition, which is more than 75% complete and less disruptive than feared, and the 2026 organic growth guidance that has been raised twice and now stands at 3.0% to 3.5%.\n\nAccording to the reports, BMO also pointed to the 510(k) filing for the Monogram system, with a launch now expected in the first half of 2027 rather than 2028 as originally planned, and to the 2027 growth drivers it sees as largely within the company's control: the China anniversary, Paragon 28 turning organic, Monogram and iodine-coated hips.\n\nAccording to the reports, the firm noted the stock trades at about 11.9 times 2027 estimated earnings, modest against an EV/EBITDA of about 10.8 times and a gross margin near 69% over the last twelve months, and that risk/reward skews favourably at the current valuation. It flagged Stage 3 and Knees as the main risks.",
+  "קישור": "https://www.investing.com/news/analyst-ratings/zimmer-biomet-stock-rating-upgraded-by-bmo-capital-on-sales-progress-raised-price-target-to-119-93CH-5086911",
+  "מקורות": [
+   {
+    "url": "https://www.investing.com/news/analyst-ratings/zimmer-biomet-stock-rating-upgraded-by-bmo-capital-on-sales-progress-raised-price-target-to-119-93CH-5086911",
+    "label": "Investing.com, 15 בדצמבר 2026",
+    "label_en": "Investing.com, December 15 2026"
+   },
+   {
+    "url": "https://www.marketbeat.com/instant-alerts/analyst-zimmer-biomet-nyse-zbh-upgraded-to-outperform-at-bmo-capital-markets-2026-12-15/",
+    "label": "MarketBeat, 15 בדצמבר 2026",
+    "label_en": "MarketBeat, December 15 2026"
+   }
+  ],
+  "source_published_date": "2026-12-15",
+  "source_date_basis": "BMO's note was issued Dec 15, 2026 and both carriers are dated that day, so the header sits on the source date and there is no push. The note itself was not read, so the unverified marker leads both bodies. ZBH is an S&P 500 member. Missed at the time, carded late at the source date.",
+  "תאריך": "2026-12-15",
+  "הועלה": "2026-12-30 16:52",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "ZBH"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "981c994b35fd16428ebfc10579aec82764c7e50f27e85aa2ab7509da47c973d8"
+   }
+  }
  }
 ]
