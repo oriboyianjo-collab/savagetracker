@@ -81142,5 +81142,91 @@
     "source_hash": "d4d09e1a7844c66dc75e779bc178b0d6a111f8877d677079b90129d01b7e8260"
    }
   }
+ },
+ {
+  "מזהה": "n-16734",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "NVIDIA (NVDA) היא לפי הדיווח השוכרת של חוזי השכירות של Hut 8 (HUT) במרכז Beacon Point, בשווי בסיס של 19.6 מיליארד דולר ועד 50.2 מיליארד עם מימוש הארכות",
+  "כותרת_en": "NVIDIA (NVDA) is reportedly the tenant behind Hut 8's (HUT) $19.6 billion Beacon Point leases, worth up to $50.2 billion with renewals",
+  "summary": "NVIDIA (NVDA) היא לפי הדיווח השוכרת של חוזי השכירות של Hut 8 (HUT) במרכז Beacon Point, בשווי בסיס של 19.6 מיליארד דולר ועד 50.2 מיליארד עם מימוש הארכות",
+  "summary_en": "NVIDIA (NVDA) is reportedly the tenant behind Hut 8's (HUT) $19.6 billion Beacon Point leases, worth up to $50.2 billion with renewals",
+  "טקסט": "Hut 8 הודיעה ב-20 ביולי כי חתמה על חוזה שכירות שני ל-15 שנה בהיקף 352 מגה-וואט במרכז הנתונים Beacon Point שלה במחוז נואסס בטקסס, עם אותה שוכרת בדירוג השקעה גבוה שקיבלה את השלב הראשון, ובכך הגדילה את הקיבולת החוזית שלה ל-704 מגה-וואט. שווי החוזים לתקופת הבסיס של המרכז כולו הוא 19.6 מיליארד דולר, 9.8 מיליארד לכל חוזה, עם הצמדה שנתית של 3.0% בדמי השכירות, ושלוש אופציות הארכה של חמש שנים לכל חוזה מעלות את השווי הפוטנציאלי של המרכז ל-50.2 מיליארד דולר.\n\nHut 8 לא נקבה בשם השוכרת. ב-28 ביולי דיווח ה-Financial Times, מפי חמישה מקורות המכירים את העסקה, כי מדובר ב-NVIDIA, שעשויה להשכיר את הקיבולת הלאה למפעילות ה\"ניאוקלאוד\" שרוכשות ממנה מעבדים גרפיים ומוכרות מחשוב ענן. רויטרס לא הצליחה לאמת את הדיווח, Hut 8 לא מסרה תגובה, ודוברת NVIDIA אמרה שהחברה פועלת עם שותפים באקוסיסטם לקידום ארכיטקטורת מפעל ה-AI ‏DSX שלה, בלי לאשר או להכחיש את הדיווח.\n\nלדברי Hut 8, השלב השני ייבנה לפי ארכיטקטורת הייחוס DSX של NVIDIA, והקיבולת החוזית של מרכזי הנתונים ל-AI בתיק החברה מגיעה ל-949 מגה-וואט, בשווי חוזים כולל של 26.6 מיליארד דולר לתקופת הבסיס.",
+  "טקסט_en": "Hut 8 said on July 20 that it had signed a second 15-year lease for 352 megawatts at its one-gigawatt Beacon Point campus in Nueces County, Texas, with the same high-investment-grade tenant that took the first phase, doubling that tenant's contracted capacity to 704 MW. Base-term contract value for the full campus is $19.6 billion, $9.8 billion per lease, with a 3.0% annual rent escalator, and three five-year renewal options per lease lift potential campus value to $50.2 billion.\n\nHut 8 did not name the tenant. On July 28 the Financial Times reported, citing five people familiar with the deal, that it is Nvidia, which could sublet capacity to the \"neocloud\" operators that buy its GPUs and resell AI computing. Reuters could not verify the report, Hut 8 did not comment, and an Nvidia spokesperson said the company was working with ecosystem partners on its DSX AI factory architecture without confirming or denying it.\n\nHut 8 said the second phase would be built to Nvidia's DSX reference architecture, and that contracted AI data-center capacity across its portfolio is 949 MW, with aggregate base-term contract value of $26.6 billion.",
+  "קישור": "https://www.reuters.com/technology/nvidia-behind-50-billion-lease-texas-data-center-ft-reports-2026-07-28/",
+  "מקורות": [
+   {
+    "url": "https://www.reuters.com/technology/nvidia-behind-50-billion-lease-texas-data-center-ft-reports-2026-07-28/",
+    "label": "רויטרס לפי FT, 28 ביולי 2026",
+    "label_en": "Reuters citing the FT, July 28 2026"
+   },
+   {
+    "url": "https://www.hut8.com/news-insights/press-releases/hut-8-fully-commercializes-1-gw-beacon-point-ai-data-center-campus-with-second-352-mw-it-lease",
+    "label": "Hut 8, 20 ביולי 2026",
+    "label_en": "Hut 8, July 20 2026"
+   }
+  ],
+  "source_published_date": "2026-07-28",
+  "source_date_basis": "רויטרס פרסמה ב-28 ביולי 2026 ב-04:13 UTC, כלומר 07:13 שעון ירושלים; דיווח ה-FT עצמו פורסם באותו בוקר, והחוזים נמסרו על ידי Hut 8 ב-20 ביולי. פריט מלפני חמישה חודשים שהוחמץ ונכנס לפי שעת המקור, ללא פוש.",
+  "תאריך": "2026-07-28 07:13",
+  "הועלה": "2026-07-28 07:13",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "NVDA",
+   "HUT"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "0036c5ea7f1c30d464a2452b272ba742ef8338f2eec35e357cf448b73f421a21"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16735",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "KKR (KKR) מעריכה רווחי השקעה כוללים שיא של יותר מ-2.75 מיליארד דולר ברבעון הרביעי, ורושמת 5.8 מיליון מניות לשותפי עסקאות",
+  "כותרת_en": "KKR (KKR) guides to record fourth-quarter Total Investing Earnings above $2.75 billion and registers 5.8 million shares for deal partners",
+  "summary": "KKR (KKR) מעריכה רווחי השקעה כוללים שיא של יותר מ-2.75 מיליארד דולר ברבעון הרביעי, ורושמת 5.8 מיליון מניות לשותפי עסקאות",
+  "summary_en": "KKR (KKR) guides to record fourth-quarter Total Investing Earnings above $2.75 billion and registers 5.8 million shares for deal partners",
+  "טקסט": "KKR הודיעה ב-18 בדצמבר כי רווחי ההשקעה הכוללים שלה (Total Investing Earnings), נטו מתגמולים, צפויים לעלות על 2.75 מיליארד דולר ברבעון המסתיים ב-31 בדצמבר, שיהיה רבעון שיא לחברה. לדבריה, המימושים מתחילת הרבעון נבעו בעיקר ממכירות אסטרטגיות ובהן מכירת USI Insurance Services, ממכירות משניות בבורסה, מדיבידנדים ומהכנסות ריבית ומדמי תמריץ מקרן Marshall Wace. ההערכה מבוססת על מידע שהיה זמין ל-17 בדצמבר ואינה כוללת הכנסות או הוצאות אחרות.\n\nבאותו יום הגישה KKR תשקיף מדף אוטומטי לרישום עד 5,813,265 מניות רגילות שיונפקו לבעלי יחידות ריסטריקטד ב-KKR Holdings III בעת החלפתן, כדי שיוכלו למכור אותן ללא הגבלה; החברה מסרה שלא יגיעו אליה תמורות במזומן. היחידות הונפקו כתמורה בעסקאות רכישה, ובהן Arctos Partners, ‏HealthCare Royalty Management ו-Global Atlantic. לפי מחיר הסגירה ב-17 בדצמבר, 89.44 דולר למניה, שוויין של המניות הנרשמות היה כ-520 מיליון דולר.",
+  "טקסט_en": "KKR said on December 18 that its Total Investing Earnings, net of compensation, are expected to exceed $2.75 billion for the quarter ending December 31, which would be a quarterly record for the firm. It said quarter-to-date monetisation had been driven mainly by strategic sales including USI Insurance Services, public secondary sales, dividends and interest income, and incentive fees from Marshall Wace, and that the estimate is based on information available as of December 17 and does not cover other income or expenses.\n\nThe same day KKR filed an automatic shelf registration covering up to 5,813,265 shares of common stock to be issued to holders of restricted holdings units in KKR Holdings III when they exchange them, so those holders can sell freely; KKR said it will receive no cash proceeds. The units were issued as consideration for acquisitions including Arctos Partners, HealthCare Royalty Management and Global Atlantic. At the December 17 closing price of $89.44 the registered shares were worth about $520 million.",
+  "קישור": "https://www.businesswire.com/news/home/20261218779258/en/KKR-Announces-Monetization-Activity-Update-for-the-Fourth-Quarter",
+  "מקורות": [
+   {
+    "url": "https://www.businesswire.com/news/home/20261218779258/en/KKR-Announces-Monetization-Activity-Update-for-the-Fourth-Quarter",
+    "label": "הודעת KKR, 18 בדצמבר 2026",
+    "label_en": "KKR release, December 18 2026"
+   },
+   {
+    "url": "https://www.otcmarkets.com/filing/html?guid=IesXkHPOSV4JB3h&id=20019710",
+    "label": "תשקיף S-3ASR, 18 בדצמבר 2026",
+    "label_en": "Form S-3ASR, December 18 2026"
+   },
+   {
+    "url": "https://www.marketwatch.com/story/kkr-expects-record-total-investing-earnings-in-fourth-quarter-50ed3da7",
+    "label": "MarketWatch, 18 בדצמבר 2026",
+    "label_en": "MarketWatch, December 18 2026"
+   }
+  ],
+  "source_published_date": "2026-12-18",
+  "source_date_basis": "KKR פרסמה את ההודעה ב-18 בדצמבר 2026 בשעה 07:55 שעון מזרח ארה״ב (UTC-5), כלומר 14:55 שעון ירושלים; התשקיף S-3ASR הוגש באותו יום ב-16:16 שעון מזרח. פריט שהוחמץ בזמנו ונכנס לפי שעת המקור, ללא פוש.",
+  "תאריך": "2026-12-18 14:55",
+  "הועלה": "2026-12-18 14:55",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "KKR"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "5c8f89918c507fbc8b54b7c4a210fec56d449222ad1eb3dc287021833acbd186"
+   }
+  }
  }
 ]
