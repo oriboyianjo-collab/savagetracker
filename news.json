@@ -81228,5 +81228,43 @@
     "source_hash": "5c8f89918c507fbc8b54b7c4a210fec56d449222ad1eb3dc287021833acbd186"
    }
   }
+ },
+ {
+  "מזהה": "n-16736",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "גוש האירו: גידול ה-M3 ירד ל-2.9% בנובמבר מ-3.6%, מתחת לתחזיות; האשראי לתאגידים דווקא עלה ל-4.8%",
+  "כותרת_en": "Euro area M3 growth falls to 2.9% in November from 3.6%, below forecasts, while loans to companies rise to 4.8%",
+  "summary": "גוש האירו: גידול ה-M3 ירד ל-2.9% בנובמבר מ-3.6%, מתחת לתחזיות; האשראי לתאגידים דווקא עלה ל-4.8%",
+  "summary_en": "Euro area M3 growth falls to 2.9% in November from 3.6%, below forecasts, while loans to companies rise to 4.8%",
+  "טקסט": "הבנק המרכזי האירופי דיווח ב-30 בדצמבר כי שיעור הגידול השנתי של אגרגט הכספים הרחב M3 בגוש האירו ירד ל-2.9% בנובמבר 2026, לעומת 3.6% באוקטובר, ובממוצע של 3.3% בשלושת החודשים שהסתיימו בנובמבר. האגרגט הצר M1, הכולל מזומן בידי הציבור ופיקדונות overnight, ירד ל-2.1% מ-2.4%, והפיקדונות לזמן קצר (M2 פחות M1) ירדו ל-4.0% מ-4.8%.\n\nבצד האשראי, שיעור הגידול השנתי של ההלוואות המתואמות למשקי בית עמד על 3.0% בנובמבר לעומת 3.1% באוקטובר, וההלוואות המתואמות לתאגידים לא-פיננסיים עלו ל-4.8% מ-4.5%. הפיקדונות של משקי בית ירדו ל-1.7% מ-2.3% והפיקדונות של תאגידים לא-פיננסיים ל-4.1% מ-4.7%. תחזיות הקלנדרים בשוק עמדו על 3.1% עד 3.4%.",
+  "טקסט_en": "The European Central Bank reported on December 30 that the annual growth rate of the broad monetary aggregate M3 in the euro area fell to 2.9% in November 2026 from 3.6% in October, averaging 3.3% over the three months to November. The narrower aggregate M1, which comprises currency in circulation and overnight deposits, fell to 2.1% from 2.4%, and short-term deposits other than overnight deposits fell to 4.0% from 4.8%.\n\nOn the credit side, the annual growth rate of adjusted loans to households was 3.0% in November against 3.1% in October, while adjusted loans to non-financial corporations rose to 4.8% from 4.5%. Deposits placed by households fell to 1.7% from 2.3% and deposits by non-financial corporations to 4.1% from 4.7%. Market calendars had forecast M3 growth of 3.1% to 3.4%.",
+  "קישור": "https://www.ecb.europa.eu/press/stats/md/html/ecb.md2611~4939064c48.de.html",
+  "מקורות": [
+   {
+    "url": "https://www.ecb.europa.eu/press/stats/md/html/ecb.md2611~4939064c48.de.html",
+    "label": "ECB, 30 בדצמבר 2026",
+    "label_en": "ECB, December 30 2026"
+   },
+   {
+    "url": "https://www.mql5.com/en/economic-calendar/european-union",
+    "label": "קלנדר MQL5, תחזית 3.1%",
+    "label_en": "MQL5 calendar, forecast 3.1%"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "ECB פרסם את נתוני נובמבר ב-30 בדצמבר 2026 בשעה 10:00 שעון מרכז אירופה (UTC+1), כלומר 11:00 שעון ירושלים. פריט טרי: פוש.",
+  "תאריך": "2026-12-30 11:00",
+  "הועלה": "2026-12-30 11:00",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "19e86a2039247a670f90e605feb23cf7005d8f187dc18624869196c37914acaa"
+   }
+  }
  }
 ]
