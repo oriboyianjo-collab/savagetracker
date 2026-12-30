@@ -77909,5 +77909,75 @@
     "source_hash": "d7566d7563ca2c8d46adde1353578c377b12e3fc0271467284fc5f0bdc513458"
    }
   }
+ },
+ {
+  "מזהה": "n-16853",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Truist Financial (TFC): פנמרק ריסרץ' מתחילה כיסוי בהמלצת קנייה ויעד של 49.75 דולר",
+  "כותרת_en": "Truist Financial (TFC): Penmark Research starts coverage at Buy with a $49.75 target",
+  "summary": "Truist Financial (TFC): פנמרק ריסרץ' מתחילה כיסוי בהמלצת קנייה ויעד של 49.75 דולר",
+  "summary_en": "Truist Financial (TFC): Penmark Research starts coverage at Buy with a $49.75 target",
+  "טקסט": "**Not verified against a primary source**\n\nפנמרק ריסרץ' החלה ב-29 בדצמבר 2026 כיסוי של Truist Financial בהמלצת קנייה וביעד מחיר לשנים עשר חודש של 49.75 דולר.\n\nלפי הדיווח, ההמלצה נשענת על התוכנית של הבנק לצמצם הלוואות שאינן בליבה, לשלוט בהוצאות ולהחזיר הון לבעלי המניות. לפי הדיווח, הדוח מצביע על תוצאות הרבעון הרביעי ותוכנית 2027 כנקודת המבחן הבאה של האסטרטגיה של ההנהלה, ואיכות האשראי, מרווח הריבית הנקי ורכישות עצמיות של מניות הם הגורמים המרכזיים בתחזית הבנק.",
+  "טקסט_en": "**Not verified against a primary source**\n\nPenmark Research began coverage of Truist Financial on December 29, 2026 with a Buy rating and a 12-month price target of $49.75.\n\nAccording to the report, the call rests on the bank's plan to reduce non-core lending, control expenses and return capital to shareholders. The report points to the fourth-quarter results and the 2027 plan as the next test of management's strategy, with credit quality, net interest margin and buybacks the central factors in the outlook.",
+  "קישור": "https://www.ad-hoc-news.de/boerse/news/corporate-news/truist-financial-stock-penmark-starts-with-buy-and-49-75-target/70712019",
+  "מקורות": [
+   {
+    "url": "https://www.ad-hoc-news.de/boerse/news/corporate-news/truist-financial-stock-penmark-starts-with-buy-and-49-75-target/70712019",
+    "label": "AD HOC NEWS, 30 בדצמבר 2026",
+    "label_en": "AD HOC NEWS, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "Penmark's note is dated Dec 29, 2026 and was reported the next day, so the header sits on the source date with no push; the wrapper carries no clock time for the note.",
+  "תאריך": "2026-12-29",
+  "הועלה": "2026-12-30 18:12",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "TFC"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "a2519c19d0cec32ec28dff297cca6f7430258ab5ab74672ef6cd7858bdb6ea80"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16854",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Solventum (SOLV): ת'ורו בין המציעות הסופיות ליחידת מערכות המידע הרפואיות, בהצעות של כ-5.5 מיליארד דולר",
+  "כותרת_en": "Solventum (SOLV): Thoreau among the final bidders for the health information systems unit, with offers around $5.5 billion",
+  "summary": "Solventum (SOLV): ת'ורו בין המציעות הסופיות ליחידת מערכות המידע הרפואיות, בהצעות של כ-5.5 מיליארד דולר",
+  "summary_en": "Solventum (SOLV): Thoreau among the final bidders for the health information systems unit, with offers around $5.5 billion",
+  "טקסט": "**Not verified against a primary source**\n\nלפי Axios Pro, ת'ורו, החברה של מאט הולט, נמצאת בין המציעות הסופיות שהגישו הצעות ראשוניות בהיקף של כ-5.5 מיליארד דולר לרכישת חטיבת מערכות המידע הרפואיות של Solventum.\n\nלפי הדיווח, נקודת החיכוך היא שלפני כחודש דחף המשקיע האקטיביסטי טריאן לפיצול החטיבה לחברה נפרדת אם לא תתקבל הצעה מעל 7 מיליארד דולר.\n\nהמשך לידיעה n-5237",
+  "טקסט_en": "**Not verified against a primary source**\n\nAccording to Axios Pro, Matt Holt's Thoreau is among the final bidders that made initial offers of around $5.5 billion for Solventum's health information systems business.\n\nAccording to the report, the friction point is that activist investor Trian pushed last month for Solventum to spin off the unit unless an offer exceeding $7 billion came in.\n\nFollow-up to n-5237",
+  "קישור": "https://www.axios.com/pro/health-tech-deals/2026/12/07/solventum-divest-thoreau-r1-cdr-ensemble",
+  "מקורות": [
+   {
+    "url": "https://www.axios.com/pro/health-tech-deals/2026/12/07/solventum-divest-thoreau-r1-cdr-ensemble",
+    "label": "Axios Pro, 7 בדצמבר 2026",
+    "label_en": "Axios Pro, December 7 2026"
+   }
+  ],
+  "source_published_date": "2026-12-07",
+  "source_date_basis": "Axios Pro published the scoop on Dec 7, 2026, which is well past the 18-hour line, so the card goes in at the source date with no push. Only the preview of the paywalled story was readable, so the card carries just the Thoreau bid and the Trian threshold.",
+  "תאריך": "2026-12-07",
+  "הועלה": "2026-12-30 18:12",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "SOLV"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "60c8914242eb950af1c8e4d0a6af5e323bc82b873add7d788b85bd703c6a5df7"
+   }
+  }
  }
 ]
