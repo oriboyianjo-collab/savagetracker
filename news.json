@@ -77715,5 +77715,83 @@
     "source_hash": "2e67f6098b9663084f0d8a4f190e97311cf2fe389171c1be76c14f5eea451425"
    }
   }
+ },
+ {
+  "מזהה": "n-16848",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Workday (WDAY): הכנסות חוזרות מבינה מלאכותית הגיעו ל-750 מיליון דולר; החברה מתכננת מצבת עובדים קבועה לשנים",
+  "כותרת_en": "Workday (WDAY): AI annual recurring revenue reaches $750 million as the company plans flat headcount for years",
+  "summary": "Workday (WDAY): הכנסות חוזרות מבינה מלאכותית הגיעו ל-750 מיליון דולר; החברה מתכננת מצבת עובדים קבועה לשנים",
+  "summary_en": "Workday (WDAY): AI annual recurring revenue reaches $750 million as the company plans flat headcount for years",
+  "טקסט": "**Not verified against a primary source**\n\nוורקדיי הציגה בוועידת הטכנולוגיה השנתית ה-24 של ברקליס ב-10 בדצמבר 2026 ארגון מחדש של פעילותה סביב בינה מלאכותית, אספקת מוצרים מהירה יותר ומבנה ארגוני שטוח יותר, ולפי MarketBeat היא מתכננת להשאיר את מספר העובדים כמעט ללא שינוי בשנים הקרובות.\n\nלפי הדיווחים, מנכ\"ל החברה אניל בוסרי אמר שהחברה רואה ביקוש חזק לכלי בינה מלאכותית, אך הזהיר שלקוחות ארגוניים עדיין רוצים שליטה, דיוק ותשואה ברורה לפני שהם נוטשים מודלים מסורתיים של תוכנה, ושהיא נמצאת בעיצומו של שינוי פנימי גדול.\n\nלפי הדיווחים, ההכנסות החוזרות השנתיות שקשורות לבינה מלאכותית הגיעו ל-750 מיליון דולר בזמן קצר, ויותר ממחצית מההכנסות החוזרות החדשות מגיעות מסוכנים שפיתחה החברה עצמה. לפי הדיווחים, וורקדיי עוברת מרישוי לפי מושבים למודל צריכה עם Flex Credits, מתרחבת מתחום משאבי האנוש והכספים אל סוכנים, ממשקי תכנות, שירותי נתונים, זהות ואבטחה, ומגדירה את מהלך ה-\"refounding\" (הקמה מחדש) כעניין של מהירות ואחריות ולא כקיצוץ בעלויות.",
+  "טקסט_en": "**Not verified against a primary source**\n\nWorkday used the Barclays 24th Annual Global Technology Conference on December 10, 2026 to lay out a reset of its business around artificial intelligence, faster product delivery and a flatter organisation, and according to MarketBeat it plans to keep headcount roughly flat for the next few years.\n\nAccording to the reports, chief executive Aneel Bhusri said the company is seeing strong demand for AI tools but warned that enterprise customers still want control, accuracy and clear returns before moving away from traditional software models, and that Workday is in the middle of a major internal transformation.\n\nAccording to the reports, AI-related annual recurring revenue has reached $750 million in a short period, and more than half of new AI ARR now comes from agents Workday built itself. The company is moving from seat-based licensing to a consumption model with Flex Credits, expanding beyond core HR and finance into agents, APIs, data services, identity and security, and describing its \"refounding\" as being about speed and accountability rather than cost cutting.",
+  "קישור": "https://www.investing.com/news/transcripts/workday-at-barclays-tech-conference-ai-push-reshapes-growth-model-93CH-5080046",
+  "מקורות": [
+   {
+    "url": "https://www.investing.com/news/transcripts/workday-at-barclays-tech-conference-ai-push-reshapes-growth-model-93CH-5080046",
+    "label": "Investing.com, 10 בדצמבר 2026",
+    "label_en": "Investing.com, December 10 2026"
+   },
+   {
+    "url": "https://www.marketbeat.com/instant-alerts/event-workday-plans-flat-headcount-for-years-as-it-bets-on-ai-agents-and-global-payroll-2026-12-10/",
+    "label": "MarketBeat, 10 בדצמבר 2026",
+    "label_en": "MarketBeat, December 10 2026"
+   }
+  ],
+  "source_published_date": "2026-12-10",
+  "source_date_basis": "The conference was held Dec 10, 2026 and both carriers are dated that day, so the header sits on the source date and there is no push. Neither the transcript itself nor a company release was read, so the unverified marker leads both bodies. WDAY is an S&P 500 member. Missed at the time, carded late at the source date.",
+  "תאריך": "2026-12-10",
+  "הועלה": "2026-12-30 17:15",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "WDAY"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "3159e7d1833f745d8b9ba7e3afaeb30deba921f4fb5a6055a0708fcd1b5b3937"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16849",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "קובה: דיאס-קאנל כינה את ארגנטינה וקולומביה ממשלות \"לקאי\" על תמיכתן בארה\"ב במועצת הביטחון",
+  "כותרת_en": "Cuba: Diaz-Canel calls Argentina and Colombia \"lackey\" governments for backing the US at the Security Council",
+  "summary": "קובה: דיאס-קאנל כינה את ארגנטינה וקולומביה ממשלות \"לקאי\" על תמיכתן בארה\"ב במועצת הביטחון",
+  "summary_en": "Cuba: Diaz-Canel calls Argentina and Colombia \"lackey\" governments for backing the US at the Security Council",
+  "טקסט": "**Not verified against a primary source**\n\nנשיא קובה מיגל דיאס-קאנל כינה את ממשלת ארגנטינה \"לקאי\" על שתמכה במתקפה הצבאית האמריקאית על הוואנה, ואמר בראיון לרדיו רבלדה כי רק \"ממשלות לקאי, אגב אמריקה הלטיניות, כמו ארגנטינה וקולומביה\" העניקו את קולן לארצות הברית במועצת הביטחון של האו\"ם.\n\n\"הם הצביעו בעד הברבריות, הם הצביעו בעד הפשע\", הוסיף דיאס-קאנל, ולפי הדיווחים אמר שרוב הנציגים שהשתתפו בדיון גינו את התוקפנות האמריקאית.\n\nבדיון החירום של מועצת הביטחון ב-29 בדצמבר אמר נציג ארגנטינה, פרנסיסקו טרופפי, שארצו מוכנה לשתף פעולה עם המאמצים הבינלאומיים בנוגע לקובה, כינה \"בלתי קביל\" פיתוח יכולות צבאיות התקפיות שעלולות לאיים על יציבות היבשת, וקרא למעבר דמוקרטי שיבטיח את שחרור האסירים הפוליטיים.\n\nנציג קובה באו\"ם, ארנסטו סובררון, הכחיש באותה ישיבה שארצו רכשה או פיתחה נשק התקפי נגד ארצות הברית, אך אמר שכוחותיה המזוינים נמצאים ב\"כוננות קרבית מלאה\".\n\nהמשך לידיעה n-16699",
+  "טקסט_en": "**Not verified against a primary source**\n\nCuba's president Miguel Diaz-Canel called Argentina's government a \"lackey\" for backing the US military strike on Havana, telling Radio Rebelde that only \"lackey governments, Latin American by the way, like Argentina and Colombia\" gave their vote to the United States at the UN Security Council.\n\n\"They were voting for barbarism, they were voting for the crime,\" Diaz-Canel said, and according to the reports he said most of the representatives taking part in the debate condemned the US aggression.\n\nAt the Security Council's emergency session on December 29, Argentina's representative Francisco Tropepi said his country is willing to cooperate with international efforts on Cuba, called the development of offensive military capabilities that could threaten the continent's stability \"unacceptable\", and called for a democratic transition that guarantees the release of political prisoners.\n\nCuba's UN representative Ernesto Soberon denied at the same session that his country had acquired or developed offensive weapons against the United States, but said its armed forces are at a state of \"full combat readiness\".\n\nFollow-up to n-16699",
+  "קישור": "https://tn.com.ar/internacional/2026/12/30/el-presidente-de-cuba-califico-de-lacayo-al-gobierno-de-milei-por-apoyar-la-ofensiva-militar-de-eeuu/",
+  "מקורות": [
+   {
+    "url": "https://tn.com.ar/internacional/2026/12/30/el-presidente-de-cuba-califico-de-lacayo-al-gobierno-de-milei-por-apoyar-la-ofensiva-militar-de-eeuu/",
+    "label": "TN, 30 בדצמבר 2026",
+    "label_en": "TN, December 30 2026"
+   },
+   {
+    "url": "https://www.infobae.com/america/agencias/2026/12/29/argentina-respalda-a-eeuu-en-la-onu-y-reclama-una-transicion-democratica-en-cuba/",
+    "label": "Infobae / EFE, 29 בדצמבר 2026",
+    "label_en": "Infobae / EFE, December 29 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "TN published the Diaz-Canel remarks at 11:13 Argentina time on Dec 30, 2026, which is 16:13 in Israel, and the Argentina statement is dated Dec 29; fresh item, so it pushes.",
+  "תאריך": "2026-12-30 16:13",
+  "הועלה": "2026-12-30 17:15",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "93eca6d6b49335097d71d7f777671fa93d36bc907697e29f2589b068b7f46eb7"
+   }
+  }
  }
 ]
