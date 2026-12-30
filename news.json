@@ -77273,5 +77273,40 @@
     "source_hash": "ad435a78c31c1d3bbf436920483806ee37f74ffcd378b361ff44f64dcd595efd"
    }
   }
+ },
+ {
+  "מזהה": "n-16836",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Everest Group (EG): TD Cowen העלתה את מחיר היעד ל-425 דולר מ-385 דולר והשאירה החזקה",
+  "כותרת_en": "Everest Group (EG): TD Cowen raises the price target to $425 from $385 and keeps Hold",
+  "summary": "Everest Group (EG): TD Cowen העלתה את מחיר היעד ל-425 דולר מ-385 דולר והשאירה החזקה",
+  "summary_en": "Everest Group (EG): TD Cowen raises the price target to $425 from $385 and keeps Hold",
+  "טקסט": "**Not verified against a primary source**\n\nTD Cowen העלתה את מחיר היעד למניית Everest Group ל-425 דולר מ-385 דולר והשאירה את הדירוג בהחזקה, לפי Investing.com.\n\nלפי הדיווח, בית ההשקעות העלה את תחזית הרווח למניה ל-2026 ל-55.70 דולר מ-50.85 דולר, בעיקר בגלל תוצאות הרבעון השלישי של 2026 שהיו טובות מהתחזית: פחות התפתחות שלילית של שנים קודמות, יותר הכנסות מהשקעות נטו, תשואות חזקות של השקעות פרטיות ויחס עלות-הפסד תפעולי נמוך יותר מהתחזית הקודמת. לפי הדיווח, TD Cowen צופה גם הפסדי אסון נמוכים יותר ברבעון הרביעי של 2026.\n\nלפי הדיווח, תחזית הרווח למניה ל-2027 עלתה ל-59.00 דולר מ-57.75 דולר, בגלל יותר הכנסות מהשקעות נטו ובתיקונים קטנים, בקיזוז חלקי של ירידה בפרמיות ובהכנסות מפעילות הביטוח.\n\nלפי הדיווח, העלאת היעד ל-425 דולר משקפת גם את התחזיות הגבוהות יותר וגם עדכון מתודולוגיה: בית ההשקעות מעריך את החברה לפי רווח חזוי ל-2028, בשיטת סכום החלקים עם מכפילים לפי מגזר.",
+  "טקסט_en": "**Not verified against a primary source**\n\nTD Cowen raised its price target on Everest Group to $425 from $385 and kept a Hold rating, according to Investing.com.\n\nAccording to the report, the firm raised its 2026 earnings per share estimate to $55.70 from $50.85, largely reflecting a third-quarter 2026 beat driven by less unfavourable prior-year development, higher net investment income, strong private equity returns and a lower attritional combined ratio than it had forecast. TD Cowen also expects lower catastrophe losses in the fourth quarter of 2026, according to the report.\n\nAccording to the report, the 2027 earnings per share estimate rose to $59.00 from $57.75 on higher net investment income and minor modelling adjustments, partly offset by lower premiums and underwriting income.\n\nAccording to the report, the increase to $425 reflects both the higher estimates and a methodology update: the firm now values the company on its 2028 earnings estimate, using a sum-of-the-parts analysis with segment multiples.",
+  "קישור": "https://ph.investing.com/news/stock-market-news/td-cowen-raises-everest-group-stock-price-target-to-425-on-higher-eps-estimates-93CH-2771413",
+  "מקורות": [
+   {
+    "url": "https://ph.investing.com/news/stock-market-news/td-cowen-raises-everest-group-stock-price-target-to-425-on-higher-eps-estimates-93CH-2771413",
+    "label": "Investing.com, 30 בדצמבר 2026",
+    "label_en": "Investing.com, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "Investing.com item dated Dec 30, 2026, date-only, header on the source date. Only Investing.com's own language editions carry it and the note itself was not read, so the unverified marker leads both bodies; no independent second source found. Same day, so push on. EG is an S&P 500 member.",
+  "תאריך": "2026-12-30",
+  "הועלה": "2026-12-30 16:10",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "EG"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "62ffac1fb666b1dd6ab426d5fa9aa9f8da9c7afd3f1d0e6c4ada017f7511496e"
+   }
+  }
  }
 ]
