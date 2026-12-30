@@ -74247,5 +74247,50 @@
     "source_hash": "16cf86c5fcbd3e4f18d8efe7c3a08692c766947def70cd75acf6d33679eb857f"
    }
   }
+ },
+ {
+  "מזהה": "n-16748",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Lam Research (LRCX): Mizuho הורידה את יעד המחיר ל-275 דולר מ-360 דולר והשאירה המלצת Outperform",
+  "כותרת_en": "Lam Research (LRCX): Mizuho cuts the price target to $275 from $360 and keeps Outperform",
+  "summary": "Lam Research (LRCX): Mizuho הורידה את יעד המחיר ל-275 דולר מ-360 דולר והשאירה המלצת Outperform",
+  "summary_en": "Lam Research (LRCX): Mizuho cuts the price target to $275 from $360 and keeps Outperform",
+  "טקסט": "**Not verified against a primary source**\n\nMizuho הורידה ב-22 בדצמבר את יעד המחיר של Lam Research ל-275 דולר מ-360 דולר, ירידה של כ-24% ביעד, והשאירה את הדירוג Outperform, כך דיווחו TradingView ו-MarketBeat.\n\nלפי GuruFocus, המניה ירדה 7.35% ל-177.08 דולר עד 10:05 שעון החוף המזרחי באותו בוקר, לאחר שהבית הנבחרים העביר לנשיא הצעת חוק שמרחיבה את מגבלות היצוא מעבר לשבבי AI גם לציוד לייצור שבבים. היעד החדש של Mizuho נמוך מהיעד הקודם אך עדיין גבוה ממחיר השוק באותו יום.",
+  "טקסט_en": "**Not verified against a primary source**\n\nMizuho cut its price target on Lam Research to $275 from $360 on December 22, about 24% lower, and kept an Outperform rating, TradingView and MarketBeat reported.\n\nAccording to GuruFocus, the stock fell 7.35% to $177.08 by 10:05 Eastern that morning, after the House sent President Trump a bill that extends export restrictions beyond AI chips to chipmaking equipment. The new Mizuho target is below the previous one but still above the market price that day.",
+  "קישור": "https://www.tradingview.com/news/tradingview:65f557b5f94f3:0-mizuho-maintains-lam-research-at-outperform-lowers-price-target-to-275-from-360/",
+  "מקורות": [
+   {
+    "url": "https://www.tradingview.com/news/tradingview:65f557b5f94f3:0-mizuho-maintains-lam-research-at-outperform-lowers-price-target-to-275-from-360/",
+    "label": "TradingView, 22 בדצמבר 2026",
+    "label_en": "TradingView, December 22 2026"
+   },
+   {
+    "url": "https://www.marketbeat.com/instant-alerts/analyst-lam-research-nasdaq-lrcx-stock-price-target-lowered-at-mizuho-2026-12-22/",
+    "label": "MarketBeat, 22 בדצמבר 2026",
+    "label_en": "MarketBeat, December 22 2026"
+   },
+   {
+    "url": "https://www.gurufocus.com/news/9267815/mizuho-cuts-lam-research-stock-target-to-275-as-us-chip-tool-bill-awaits-signature",
+    "label": "GuruFocus, 22 בדצמבר 2026",
+    "label_en": "GuruFocus, December 22 2026"
+   }
+  ],
+  "source_published_date": "2026-12-22",
+  "source_date_basis": "ההמלצה פורסמה ב-22 בדצמבר 2026 לפני פתיחת המסחר, לפי TradingView ו-MarketBeat; אין שעה מדויקת במקורות, ולכן המקור בתאריך בלבד ואין שעה בכרטיס. פריט מלפני שבוע, ללא פוש.",
+  "תאריך": "2026-12-22",
+  "הועלה": "2026-12-22",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "LRCX"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "2a1e64efc03aa85dcbc9bde665ab5dfb00f89845462b1cd289ae98bfd26ce899"
+   }
+  }
  }
 ]
