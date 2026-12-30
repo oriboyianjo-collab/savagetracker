@@ -78976,5 +78976,38 @@
     "source_hash": "09ea46a1994068927dd15dfbbfcc45f1146569beef068f0712180a46c1a86b52"
    }
   }
+ },
+ {
+  "מזהה": "n-16882",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "אוקראינה: הפסקת האש השנייה בת 48 השעות נכנסה לתוקף עד לערב 1 בינואר",
+  "כותרת_en": "Ukraine: the second 48-hour ceasefire takes effect, due to run until the evening of January 1",
+  "summary": "אוקראינה: הפסקת האש השנייה בת 48 השעות נכנסה לתוקף עד לערב 1 בינואר",
+  "summary_en": "Ukraine: the second 48-hour ceasefire takes effect, due to run until the evening of January 1",
+  "טקסט": "**Not verified against a primary source**\n\nהפסקת האש השנייה בת 48 השעות בין רוסיה לאוקראינה נכנסה לתוקף ב-30 בדצמבר 2026 בשעה 23:00 לפי שעון ישראל, 21:00 לפי שעון גריניץ', והיא אמורה להימשך עד לערב 1 בינואר 2027. זו השנייה משלוש הפסקות אש מתוכננות סביב חג המולד וראש השנה; הראשונה, ב-24 וב-25 בדצמבר, החזיקה ברובה בלי הפרות משמעותיות.\n\nהפסקת האש נכנסה לתוקף אחרי סדרת תקיפות קטלניות משני הצדדים. לפי הרשויות ברוסיה, 18 בני אדם נהרגו ו-40 נפצעו בתקיפת מל\"טים אוקראינית על העיירה לגוב שבמחוז קורסק. תקיפה רוסית נרחבת במהלך הלילה הרגה אדם אחד בקייב ופצעה כמה נוספים, וניתקה את אספקת החשמל והמים לאלפים.\n\nבמקביל התקיים בבלארוס השלב הראשון של חילופי שבויים שבמסגרתם ישוחררו 1,400 אסירים ביומיים; 700 שוחררו ב-30 בדצמבר והשאר אמורים לעבור ב-31 בדצמבר. לפי הרשויות באוקראינה, סוכם כבר חילוף נוסף של 500 אסירים לתחילת ינואר.\n\nהמשך לידיעה n-16649\n",
+  "טקסט_en": "**Not verified against a primary source**\n\nThe second 48-hour ceasefire between Russia and Ukraine took effect at 23:00 Israel time on December 30, 2026, 21:00 GMT, and is due to last until the evening of January 1, 2027. It is the second of three planned ceasefires over Christmas and New Year; the first, on December 24 and 25, largely held without major violations.\n\nThe truce took effect after a series of deadly strikes from both sides. According to Russian authorities, 18 people were killed and 40 injured in a Ukrainian drone strike on the town of Lgov in the Kursk region. A large-scale Russian attack overnight killed one person in Kyiv, injured several more, and knocked out power and water for thousands.\n\nIn parallel, the first phase of a prisoner exchange took place in Belarus, under which 1,400 prisoners are to be exchanged over two days; 700 were swapped on December 30 and the rest are due on December 31. According to Ukrainian authorities, another exchange of 500 prisoners has already been agreed for early January.\n\nFollow-up to n-16649\n",
+  "קישור": "https://www.bbc.com/news/articles/ckz66dxqwvqyo",
+  "מקורות": [
+   {
+    "url": "https://www.bbc.com/news/articles/ckz66dxqwvqyo",
+    "label": "BBC, 30 בדצמבר 2026",
+    "label_en": "BBC, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "The truce took effect at 21:00 GMT on Dec 30, 23:00 in Israel, which the header carries. The casualty figures come from Russian and Ukrainian authorities as relayed by the BBC rather than from primary statements, so the unverified marker leads.",
+  "תאריך": "2026-12-30 23:00",
+  "הועלה": "2026-12-30 23:22",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "e6bddf0aa3472be5d9a3986d6e20142db4ac832701486608ae32de62ef65a589"
+   }
+  }
  }
 ]
