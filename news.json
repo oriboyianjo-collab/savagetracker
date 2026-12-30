@@ -73804,5 +73804,50 @@
     "source_hash": "284c77fc66bfaad19a5c764fd4252dd8829d128604a0d85a0fe90c7edf920c48"
    }
   }
+ },
+ {
+  "מזהה": "n-16738",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "אפל (AAPL) הסכימה לשלם לסמסונג כ-30% יותר על DRAM לניידים, ו-SK Hynix מנהלת משא ומתן דומה; חוזי הרבעון הראשון של 2027 צפויים לעלות עד 21%",
+  "כותרת_en": "Apple (AAPL) accepted about a 30% mobile DRAM price increase from Samsung, with SK Hynix seeking similar terms, as Q1 2027 DRAM contracts are forecast up to 21%",
+  "summary": "אפל (AAPL) הסכימה לשלם לסמסונג כ-30% יותר על DRAM לניידים, ו-SK Hynix מנהלת משא ומתן דומה; חוזי הרבעון הראשון של 2027 צפויים לעלות עד 21%",
+  "summary_en": "Apple (AAPL) accepted about a 30% mobile DRAM price increase from Samsung, with SK Hynix seeking similar terms, as Q1 2027 DRAM contracts are forecast up to 21%",
+  "טקסט": "**Not verified against a primary source**\n\nאפל הסכימה לשלם לסמסונג אלקטרוניקה כ-30% יותר על זיכרון DRAM לניידים, לפי חברת המחקר Sigmaintell כפי שדווח בעיתון Seoul Economic Daily, לאחר שסמסונג ביקשה את ההעלאה כשההיצע של זיכרון לניידים הצטמצם. גם SK Hynix מנהלת משא ומתן על חוזי DRAM לניידים, ולפי הדיווח הלקוחות שלה פתוחים להעלאות דומות. שלוש החברות לא אישרו את הנתונים.\n\nSigmaintell צופה שההתייקרות תימשך ברבעון הראשון של 2027: מחירי החוזים של LPDDR4X בנפח 4GB יעלו ב-21% לעומת הרבעון הקודם ושל LPDDR5X בנפח 12GB ב-13%, ומחירי DDR4 בנפחים 2GB ו-16GB יעלו ב-8% וב-6%. באחסון הכיוון הפוך: UFS 3.1 בנפח 256GB יורד ב-8%, ‏eMMC 5.1 בנפח 16GB יורד ב-16% וכונני SSD צרכניים בנפח 512GB יורדים ב-4%.\n\nחברת המחקר תלתה את העלייה ב-DRAM במגבלות היצע ולא בביקוש חזק יותר לטלפונים, מכיוון שיצרניות הזיכרון מרכזות קיבולת ב-HBM ובזכרונות DDR5 לשרתים, וקבעה שהפער בין DRAM ל-NAND לשימוש כללי יהיה מאפיין מרכזי של שוק הזיכרון בשנה הבאה.",
+  "טקסט_en": "**Not verified against a primary source**\n\nApple has agreed to pay Samsung Electronics roughly 30% more for mobile DRAM, according to the market research firm Sigmaintell as reported by the Seoul Economic Daily, after Samsung requested the increase as mobile memory supply tightened. SK Hynix is also negotiating mobile DRAM contracts, and its customers are reportedly open to similar increases. None of the three companies confirmed the figures.\n\nSigmaintell expects the increases to continue into the first quarter of 2027: LPDDR4X 4GB contract prices up 21% from the prior quarter and LPDDR5X 12GB up 13%, while DDR4 2GB and 16GB fixed prices rise 8% and 6%. Storage is moving the other way, with UFS 3.1 256GB down 8%, eMMC 5.1 16GB down 16% and 512GB consumer SSDs down 4%.\n\nThe research firm attributed the DRAM increases to supply constraints rather than stronger phone demand, with memory makers concentrating capacity on high-bandwidth memory and server DDR5, and said the divergence between DRAM and general-purpose NAND will be a defining feature of the memory market next year.",
+  "קישור": "https://en.sedaily.com/business/2026/12/30/smartphone-memory-splits-mobile-dram-up-21-percent-nand",
+  "מקורות": [
+   {
+    "url": "https://en.sedaily.com/business/2026/12/30/smartphone-memory-splits-mobile-dram-up-21-percent-nand",
+    "label": "Seoul Economic Daily, 30 בדצמבר 2026",
+    "label_en": "Seoul Economic Daily, December 30 2026"
+   },
+   {
+    "url": "https://www.investing.com/news/stock-market-news/apple-to-pay-samsung-about-30-more-for-mobile-dram-as-supply-tightens--report-5107147",
+    "label": "Investing.com, 30 בדצמבר 2026",
+    "label_en": "Investing.com, December 30 2026"
+   },
+   {
+    "url": "https://www.inews24.com/view/9993573",
+    "label": "iNews24, 30 בדצמבר 2026",
+    "label_en": "iNews24, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "Seoul Economic Daily פרסם ב-30 בדצמבר ב-15:41 שעון קוריאה (UTC+9), כלומר 08:41 שעון ירושלים; Investing.com העביר ב-10:54 שעון ירושלים. פריט מהבוקר: שעת המקור, ללא פוש.",
+  "תאריך": "2026-12-30 08:41",
+  "הועלה": "2026-12-30 08:41",
+  "history_insert": true,
+  "suppress_push": false,
+  "symbols": [
+   "AAPL"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "d503449a62a19acdc7369d09e30059208ebc09e2e24ff4ed7dfb7e8439cf9c7a"
+   }
+  }
  }
 ]
