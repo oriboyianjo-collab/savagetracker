@@ -77874,5 +77874,40 @@
     "source_hash": "d35f95d34ede93ef4dad73da1e630f2c2f483a163ca1a0da562712142ed1503d"
    }
   }
+ },
+ {
+  "מזהה": "n-16852",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Intercontinental Exchange (ICE): מתכננת חוזים עתידיים על נתוני אינפלציה בארה\"ב ובאירופה ונתוני תעסוקה בארה\"ב, במסחר מ-18 בינואר",
+  "כותרת_en": "Intercontinental Exchange (ICE): plans futures on US and European inflation and US payrolls data, trading from January 18",
+  "summary": "Intercontinental Exchange (ICE): מתכננת חוזים עתידיים על נתוני אינפלציה בארה\"ב ובאירופה ונתוני תעסוקה בארה\"ב, במסחר מ-18 בינואר",
+  "summary_en": "Intercontinental Exchange (ICE): plans futures on US and European inflation and US payrolls data, trading from January 18",
+  "טקסט": "**Not verified against a primary source**\n\nלפי בלומברג, מפעילת הבורסות Intercontinental Exchange מתכננת להתחיל ב-18 בינואר מסחר בחוזים עתידיים שנסחרים על פי נתוני האינפלציה בארצות הברית ובאירופה ולפי נתוני התעסוקה בארצות הברית, במוצר שהיא מכנה Macro Economic Futures. לפי הדיווח, תאריך ההתחלה תלוי בהשלמת ההליכים הרגולטוריים הנדרשים, ודובר החברה סירב להגיב.\n\nלפי הדיווח, המהלך מכוון לשוק חוזי האירועים של Kalshi, שעובדת על פלטפורמת חוזים עתידיים משל עצמה המבוססת על האינפלציה בארצות הברית, ודחתה את השקת חוזי האינפלציה שלה בזמן שהיא מגייסת בנקים וקרנות גידור. לפי הדיווח, גם CME Group הציגה שווקי כן-או-לא על נתוני כלכלה, ובעבר השיקה חוזים על נתוני התעסוקה.\n\nלפי הדיווח, החוזים העתידיים כוללים מינוף מובנה, ולכן משקיע יכול לקחת פוזיציה בעלת שווי נומינלי גדול בתשלום התחלתי קטן, בעוד שחוזי האירועים מציעים תשלום קבוע וחד-צדדי.",
+  "טקסט_en": "**Not verified against a primary source**\n\nAccording to Bloomberg, exchange operator Intercontinental Exchange plans to begin trading on January 18 in futures that settle on US and European inflation reports and on US payrolls data, under a product it calls Macro Economic Futures. According to the report, the start date depends on completing the required regulatory steps, and a company spokesperson declined to comment.\n\nAccording to the report, the move targets Kalshi's event-contract market: Kalshi is working on a futures venue of its own based on US inflation and pushed back the rollout of its inflation futures while it tries to recruit banks and hedge funds. According to the report, CME Group has also introduced yes-or-no markets tied to economic data and previously launched futures on payrolls data.\n\nAccording to the report, futures carry built-in leverage, so an investor can take a position with a large notional value against a small initial payment, whereas event contracts offer a fixed, one-sided payout.",
+  "קישור": "https://qz.com/ice-futures-jobs-inflation-data-kalshi-123026",
+  "מקורות": [
+   {
+    "url": "https://qz.com/ice-futures-jobs-inflation-data-kalshi-123026",
+    "label": "Quartz, 30 בדצמבר 2026",
+    "label_en": "Quartz, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "The Bloomberg report on ICE's plans was carried at 09:51 EST on Dec 30, 2026, which is 16:51 in Israel; fresh item, so it pushes.",
+  "תאריך": "2026-12-30 16:51",
+  "הועלה": "2026-12-30 18:10",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "ICE"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "d7566d7563ca2c8d46adde1353578c377b12e3fc0271467284fc5f0bdc513458"
+   }
+  }
  }
 ]
