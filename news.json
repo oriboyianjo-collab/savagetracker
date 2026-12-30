@@ -81119,7 +81119,7 @@
     "label_en": "Press TV, December 30 2026"
    },
    {
-    "url": "https://www.aljazeera.com/news/liveblog/2026/12/30/iran-war-live-trump-says-tehran-desperate-for-dea",
+    "url": "https://www.aljazeera.com/news/liveblog/2026/12/30/iran-war-live-trump-says-tehran-desperate-for-deal-yemen-fighting-rages?update=5290219",
     "label": "אל-ג'זירה, 30 בדצמבר 2026",
     "label_en": "Al Jazeera, December 30 2026"
    },
@@ -81134,12 +81134,12 @@
   "תאריך": "2026-12-30 10:27",
   "הועלה": "2026-12-30 10:27",
   "history_insert": false,
-  "suppress_push": false,
+  "suppress_push": true,
   "symbols": [],
   "_translation": {
    "en": {
     "schema_version": 1,
-    "source_hash": "e6dddf73cc23f2416be80e0d024b1d0c23ac7a70bc868a5fd4732b799c27b383"
+    "source_hash": "d4d09e1a7844c66dc75e779bc178b0d6a111f8877d677079b90129d01b7e8260"
    }
   }
  }
