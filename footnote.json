@@ -7285,7 +7285,17 @@
       "lang": "en",
       "ticker": "DAL",
       "category": "COMPANY REVIEW",
-      "featured": true
+      "featured": true,
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026122712/dal-2026-12-30-1900-en-bade06d5dc7419773b59027c8208e30edbdd87bc9586d708f4841c6aae9aaf69-summary.mp3",
+          "durationSeconds": 24.464
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026122712/dal-2026-12-30-1900-en-bade06d5dc7419773b59027c8208e30edbdd87bc9586d708f4841c6aae9aaf69-full.mp3",
+          "durationSeconds": 231.372
+        }
+      }
     }
   ]
 }
