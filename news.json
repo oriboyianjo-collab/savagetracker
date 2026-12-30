@@ -78505,5 +78505,43 @@
     "source_hash": "75729ab01b50d2b477fbc2879b6a5ee5c5a0d65bf22e86cc65ed782ce07b90dd"
    }
   }
+ },
+ {
+  "מזהה": "n-16869",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "קובה: שר החוץ רודריגס האשים את ארה\"ב שביקשה \"לקנות את שיתוף הפעולה\" של ממשלות בחצי הכדור בכינוס \"מגן האמריקות\"",
+  "כותרת_en": "Cuba: Foreign Minister Rodriguez accuses the US of seeking to \"purchase the complicity\" of hemisphere governments at the Shield of the Americas meeting",
+  "summary": "קובה: שר החוץ רודריגס האשים את ארה\"ב שביקשה \"לקנות את שיתוף הפעולה\" של ממשלות בחצי הכדור בכינוס \"מגן האמריקות\"",
+  "summary_en": "Cuba: Foreign Minister Rodriguez accuses the US of seeking to \"purchase the complicity\" of hemisphere governments at the Shield of the Americas meeting",
+  "טקסט": "**Not verified against a primary source**\n\nשר החוץ של קובה, ברונו רודריגס, תקף ב-30 בדצמבר 2026 את כינוס \"מגן האמריקות\" שקיים נשיא ארצות הברית דונלד טראמפ באחוזת מאר-א-לאגו, וכתב ברשת X כי מטרת הכינוס הייתה להשיג את שיתוף הפעולה של ממשלות בחצי הכדור במה שכינה \"מעשה תוקפנות פלילי נגד קובה\".\n\nלפי הפרסום, רודריגס אמר כי ממשלת ארצות הברית כינסה את הפגישה \"תוך שימוש בכוחו ובהשפעתו של הכסף, באיומים ובשאיפותיהם של מנהיגים מושחתים\", ו\"במטרה היחידה לכפות או לקנות את שיתוף הפעולה של ממשלות מסוימות בחצי הכדור\". לדבריו, \"ההיסטוריה תגבה את המחיר על הבגידה, הכניעה והפחדנות האלה\".\n\nלפי הפרסום, ממשל טראמפ כינס את חברי יוזמת \"מגן האמריקות\" במאר-א-לאגו ביום שלישי, והדיונים התמקדו בביטחון אזורי ובטענות על יכולות צבאיות קובניות.\n\nהמשך לידיעה n-16724",
+  "טקסט_en": "**Not verified against a primary source**\n\nCuba's foreign minister, Bruno Rodriguez, attacked the Shield of the Americas gathering convened by US President Donald Trump at Mar-a-Lago on December 30, 2026, writing on X that the meeting's aim was to secure the complicity of governments across the hemisphere in what he called a \"criminal act of aggression against Cuba\".\n\nAccording to the report, Rodriguez said the US government convened the meeting \"using the power and influence of money, intimidation, and the ambition of corrupt leaders\", with \"the sole objective of imposing or purchasing the complicity of certain governments in the hemisphere\". He added that \"history will take its toll for this betrayal, submission, and cowardice\".\n\nAccording to the report, the Trump administration brought the members of its Shield of the Americas initiative together at Mar-a-Lago on Tuesday, with discussions focused on regional security and allegations about Cuban military capabilities.\n\nFollow-up to n-16724",
+  "קישור": "https://www.aa.com.tr/en/americas/cuban-foreign-minister-condemns-us-led-shield-of-the-americas-meeting/4176147",
+  "מקורות": [
+   {
+    "url": "https://www.aa.com.tr/en/americas/cuban-foreign-minister-condemns-us-led-shield-of-the-americas-meeting/4176147",
+    "label": "Anadolu, 30 בדצמבר 2026",
+    "label_en": "Anadolu, December 30 2026"
+   },
+   {
+    "url": "https://www.abc.es/internacional/cuba-critica-reunion-escudo-americas-historia-pasara-20261230163024-nt.html",
+    "label": "EFE via ABC, 30 בדצמבר 2026",
+    "label_en": "EFE via ABC, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "Rodriguez posted on Dec 30, 2026 and Anadolu and EFE carried it the same day without a clock time, so the card carries the source date; fresh, so it pushes. The X posts were read through the carriers, so the unverified marker leads both bodies.",
+  "תאריך": "2026-12-30",
+  "הועלה": "2026-12-30 21:10",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "67f9566063504f171ddf8ffb5a07bcace5fb034cc915100f11512c166ba4ff86"
+   }
+  }
  }
 ]
