@@ -75455,5 +75455,110 @@
     "source_hash": "4cdf3020bef43bd64ca46efe5457ca29021984c3bcab426641a3c031cd256221"
    }
   }
+ },
+ {
+  "מזהה": "n-16782",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Dow (DOW): ה-EPA ביקשה הארכה של 90 יום בהשהיה בתביעת ה-1,4-דיאוקסן",
+  "כותרת_en": "Dow (DOW): EPA seeks another 90-day pause in the 1,4-dioxane lawsuit",
+  "summary": "Dow (DOW): ה-EPA ביקשה הארכה של 90 יום בהשהיה בתביעת ה-1,4-דיאוקסן",
+  "summary_en": "Dow (DOW): EPA seeks another 90-day pause in the 1,4-dioxane lawsuit",
+  "טקסט": "סוכנות להגנת הסביבה האמריקאית (EPA) ביקשה ביום שני מבית המשפט הפדרלי לערעורים במחוז החמישי להאריך ב-90 יום נוספים את ההשהיה בתביעה Union Carbide Corp. נגד EPA, עד סוף מרץ 2027, כך דיווח WBRZ ב-29 בדצמבר 2026. הבקשה הוגשה בהסכמת הצדדים.\n\nהתביעה עוסקת בקביעה של ה-EPA ש-1,4-דיאוקסן, ממס סינתטי, מהווה סיכון בלתי סביר לבריאות האדם, בין היתר דרך מי שתייה. Union Carbide, חברה בת של Dow, תבעה את הסוכנות בסוף 2024, שבועיים אחרי ש-Dow דיווחה על פליטות עודפות מתמשכות של החומר במתחם האנוויל שלה. ההשהיה מותירה את הגנות מי השתייה והבטיחות הפדרליות באוויר עבור כמיליון תושבים במורד הנהר, ולפי הדיווח ה-EPA פנתה ל-Dow בנוגע לנתונים חסרים.",
+  "טקסט_en": "The US Environmental Protection Agency asked a federal appeals court on Monday for another 90-day extension of the pause in Union Carbide Corp. v. EPA, until late March 2027, WBRZ reported on December 29, 2026. The motion in the Fifth Circuit was unopposed.\n\nThe case concerns the EPA's finding that 1,4-dioxane, a synthetic solvent, poses an unreasonable risk to human health, including through drinking water. Union Carbide, a Dow subsidiary, sued the agency in late 2024, two weeks after Dow reported ongoing excess releases of the chemical at its Hahnville complex. The pause leaves federal drinking-water and safety protections in limbo for about a million downstream residents, and the report says the EPA contacted Dow about missing data.",
+  "קישור": "https://www.wbrz.com/news/epa-asks-court-for-another-90-day-pause-in-1-4-dioxane-lawsuit-contacts-dow-over-missing-data",
+  "מקורות": [
+   {
+    "url": "https://www.wbrz.com/news/epa-asks-court-for-another-90-day-pause-in-1-4-dioxane-lawsuit-contacts-dow-over-missing-data",
+    "label": "WBRZ, 29 בדצמבר 2026",
+    "label_en": "WBRZ, December 29 2026"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "WBRZ (Baton Rouge) story dated Dec 29, 2026, 6:05 PM Central, which is Dec 30 02:05 IST; header on the IST conversion. Fresh, so it pushes. The motion was filed Monday Dec 28. No earlier 1,4-dioxane card for Dow in the archive.",
+  "תאריך": "2026-12-30 02:05",
+  "הועלה": "2026-12-30 02:05",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "DOW"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "c950193d8464b23a4874ecacef417cc30b3956da2a398e02a10d9e4a37e1b778"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16783",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Amazon (AMZN): הסכם עם סטארט-אפ הבינה המלאכותית Instinct להצגת המלצות קנייה ב-Alexa",
+  "כותרת_en": "Amazon (AMZN): deal with AI startup Instinct to show Alexa shopping recommendations",
+  "summary": "Amazon (AMZN): הסכם עם סטארט-אפ הבינה המלאכותית Instinct להצגת המלצות קנייה ב-Alexa",
+  "summary_en": "Amazon (AMZN): deal with AI startup Instinct to show Alexa shopping recommendations",
+  "טקסט": "לפי CNBC, שדיווח ב-21 בדצמבר 2026, אמזון חתמה על הסכם עם סטארט-אפ הבינה המלאכותית Instinct שלפיו יוצגו המלצות קנייה של אלכסה בסוכן הטקסטואלי ובאפליקציה של החברה.\n\nלפי הדיווח זהו היפוך מגמה בולט: אמזון חסמה עד כה את הגישה לאתר שלה לכל סוכני בינה מלאכותית חיצוניים. האינטגרציה לא מאפשרת ל-Instinct לקנות מוצרים באמזון בשם המשתמש, אלא מפנה אותו לאתר ולאפליקציה של אמזון כדי להשלים את הרכישה.",
+  "טקסט_en": "Amazon has struck a deal with the AI startup Instinct under which Alexa shopping recommendations will appear in Instinct's text-based agent and app, CNBC reported on December 21, 2026.\n\nThe report calls it a marked reversal: Amazon had blocked all external AI agents from accessing its site. The integration stops short of letting Instinct buy Amazon products on a user's behalf, and instead sends the user to Amazon's website and app to complete the purchase.",
+  "קישור": "https://www.cnbc.com/2026/12/21/amazon-instinct-ai-agent.html",
+  "מקורות": [
+   {
+    "url": "https://www.cnbc.com/2026/12/21/amazon-instinct-ai-agent.html",
+    "label": "CNBC, 21 בדצמבר 2026",
+    "label_en": "CNBC, December 21 2026"
+   }
+  ],
+  "source_published_date": "2026-12-21",
+  "source_date_basis": "CNBC story by Annie Palmer published Dec 21, 2026, 9:22 AM ET (16:22 IST), updated the same evening. Nine days old, so it is carded at source time with no push. Read directly. No earlier Amazon-Instinct card in the archive.",
+  "תאריך": "2026-12-21 16:22",
+  "הועלה": "2026-12-21 16:22",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "AMZN"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "f53ff20b6b002b6ead1829830526cf0a7c2d59d8115fa55f810e4577e50cd1ea"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16784",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "AMETEK (AME): בכירה מכרה 2,830 מניות ב-240 דולר, לפי Watch List News",
+  "כותרת_en": "AMETEK (AME): an insider sold 2,830 shares at $240, Watch List News reports",
+  "summary": "AMETEK (AME): בכירה מכרה 2,830 מניות ב-240 דולר, לפי Watch List News",
+  "summary_en": "AMETEK (AME): an insider sold 2,830 shares at $240, Watch List News reports",
+  "טקסט": "**Not verified against a primary source**\n\nלפי Watch List News, שדיווח ב-28 בדצמבר 2026, מכרה הבכירה עמנואלה ספרנצה 2,830 מניות של AMETEK ב-23 בדצמבר במחיר ממוצע של 240 דולר, תמורת 679,200 דולר. לאחר המכירה נותרו בידיה 30,516 מניות, שווי של 7,323,840 דולר לפי אותו מחיר, ירידה של 8.49 אחוזים בפוזיציה שלה.\n\nהמניה נסחרה ב-242.20 דולר ב-28 בדצמבר.",
+  "טקסט_en": "**Not verified against a primary source**\n\nWatch List News reported on December 28, 2026 that insider Emanuela Speranza sold 2,830 AMETEK shares on December 23 at an average price of $240, for $679,200. She kept 30,516 shares, worth $7,323,840 at that price, a cut of 8.49% to her position.\n\nThe shares traded at $242.20 on December 28.",
+  "קישור": "https://www.watchlistnews.com/ametek-nyseame-insider-sells-679200-00-in-stock/11352477.html",
+  "מקורות": [
+   {
+    "url": "https://www.watchlistnews.com/ametek-nyseame-insider-sells-679200-00-in-stock/11352477.html",
+    "label": "Watch List News, 28 בדצמבר 2026",
+    "label_en": "Watch List News, December 28 2026"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "Watch List News post dated Dec 28, 2026, no clock on the page. Two days old, so no push. Trade date Dec 23 comes from the aggregator only: the EDGAR atom browse for AMETEK Form 4s returned nothing, so the card carries the unverified line and attributes date and figures to Watch List News, per the parent's Dec 30 direction.",
+  "תאריך": "2026-12-28",
+  "הועלה": "2026-12-28",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "AME"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "ded606cbbfa2ed2b9f757f5550a4c46683b2c81c562039a36f26c4f1f66b2387"
+   }
+  }
  }
 ]
