@@ -78464,5 +78464,46 @@
     "source_hash": "bbc409131a77920427f26a14877959b5a530e5c7f38a3c171f656b8f556513d9"
    }
   }
+ },
+ {
+  "מזהה": "n-16868",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Tesla (TSLA) ו-Anthropic (ANT): מאסק אומר שטסלה חתמה בשבוע שעבר על הסכם שימוש ארוך טווח עם אנתרופיק",
+  "כותרת_en": "Tesla (TSLA) and Anthropic (ANT): Musk says Tesla signed a long-term usage agreement with Anthropic last week",
+  "summary": "Tesla (TSLA) ו-Anthropic (ANT): מאסק אומר שטסלה חתמה בשבוע שעבר על הסכם שימוש ארוך טווח עם אנתרופיק",
+  "summary_en": "Tesla (TSLA) and Anthropic (ANT): Musk says Tesla signed a long-term usage agreement with Anthropic last week",
+  "טקסט": "**Not verified against a primary source**\n\nאילון מאסק מסר ב-30 בדצמבר 2026 בחשבון ה-X שלו כי Tesla חתמה על \"הסכם שימוש ארוך טווח\" עם Anthropic בשבוע שעבר, וכי היחסים עם אנתרופיק \"חיוביים מאוד\".\n\nלפי הפרסום, מאסק הגיב בכך לדיווח של הניו יורק טיימס שלפיו SpaceX השתמשה בחשאי במודלי הבינה המלאכותית של אנתרופיק כדי לאמן את Grok, ולאחר מכן נחסמה הגישה לעובדי SpaceX ול-Tesla. לפי הפרסום, מאסק אמר שהוא היה זה שניתק לזמן קצר את השימוש של SpaceX ו-Tesla באנתרופיק בגלל מחלוקת על מה שכינה \"נתונים מזוהמים\", וכי \"הם לא ניתקו אותנו, אני ניתקתי אותם\". לדבריו, המחלוקת נפתרה במהירות בדרך של הגיון בריא והגישה הושבה בתוך ימים אחדים.\n\nלפי הפרסום, מאסק תקף באותו פוסט גם את הניו יורק טיימס, ותנאי ההסכם החדש עם אנתרופיק לא נמסרו.\n\nהמשך לידיעה n-16859",
+  "טקסט_en": "**Not verified against a primary source**\n\nElon Musk said on his X account on December 30, 2026 that Tesla signed a \"long-term usage agreement\" with Anthropic last week and that the relationship with Anthropic is \"very positive\".\n\nAccording to the report, Musk was responding to a New York Times report that SpaceX had covertly used Anthropic's AI models to train Grok, after which access was cut off for SpaceX and Tesla employees. According to the report, Musk said he was the one who briefly cut off Anthropic usage at SpaceX and Tesla over a dispute about what he called \"tainted data\", and that \"they did not cut us off, I cut them off\". He said the dispute was resolved rapidly in a common-sense way and that he restored access within a few days.\n\nAccording to the report, Musk also attacked the New York Times in the same post, and the terms of the new agreement with Anthropic were not disclosed.\n\nFollow-up to n-16859",
+  "קישור": "https://www.businessinsider.com/tesla-anthropic-dispute-ai-agreement-elon-musk-spacex-nyt-report-2026-12",
+  "מקורות": [
+   {
+    "url": "https://www.businessinsider.com/tesla-anthropic-dispute-ai-agreement-elon-musk-spacex-nyt-report-2026-12",
+    "label": "Business Insider, 30 בדצמבר 2026",
+    "label_en": "Business Insider, December 30 2026"
+   },
+   {
+    "url": "https://www.tipranks.com/news/the-fly/musk-says-he-cut-off-anthropic-at-spacex-and-tesla-not-anthropic-thefly-news",
+    "label": "TheFly, 30 בדצמבר 2026",
+    "label_en": "TheFly, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "Business Insider published at 18:48 UTC on Dec 30, 2026, which is 20:48 in Israel; fresh, so it pushes. Musk's post was read through the carriers, not on X, so the unverified marker leads both bodies.",
+  "תאריך": "2026-12-30 20:48",
+  "הועלה": "2026-12-30 21:06",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "TSLA",
+   "ANT"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "75729ab01b50d2b477fbc2879b6a5ee5c5a0d65bf22e86cc65ed782ce07b90dd"
+   }
+  }
  }
 ]
