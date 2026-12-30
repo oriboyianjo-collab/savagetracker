@@ -78654,5 +78654,40 @@
     "source_hash": "f5fe8de3c19c8a253f58b7a5a34a5f9fda8eef557a514bd7cc4928bf4c801766"
    }
   }
+ },
+ {
+  "מזהה": "n-16873",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Generac (GNRC): זאקס העלתה את הדירוג ל-Rank 2 ‏(קנייה)",
+  "כותרת_en": "Generac (GNRC): Zacks upgrades the stock to Rank #2 (Buy)",
+  "summary": "Generac (GNRC): זאקס העלתה את הדירוג ל-Rank 2 ‏(קנייה)",
+  "summary_en": "Generac (GNRC): Zacks upgrades the stock to Rank #2 (Buy)",
+  "טקסט": "זאקס העלתה את Generac Holdings לדירוג Rank 2 (קנייה) ב-29 בדצמבר 2026. לפי הפרסום, הדירוג של זאקס נקבע בעיקר לפי מגמת תחזיות הרווח, והוא משקף שיפור בתחזית הקונצנזוס לרווח למניה לשנה הנוכחית ולשנה הבאה.\n\nלפי הפרסום, השדרוג משקף עלייה בתחזיות הרווח של האנליסטים, שלדברי זאקס היא אחד הגורמים החזקים ביותר המשפיעים על מחירי מניות.\n",
+  "טקסט_en": "Zacks upgraded Generac Holdings to a Zacks Rank #2 (Buy) on December 29, 2026. According to the publication, the Zacks rating is driven primarily by the trend in earnings estimates and reflects an improving consensus EPS estimate for the current and following years.\n\nAccording to the publication, the upgrade reflects rising analyst earnings estimates, which Zacks describes as one of the most powerful forces affecting stock prices.\n",
+  "קישור": "https://finance.yahoo.com/markets/stocks/articles/generac-holdings-gnrc-upgraded-buy-160004736.html",
+  "מקורות": [
+   {
+    "url": "https://finance.yahoo.com/markets/stocks/articles/generac-holdings-gnrc-upgraded-buy-160004736.html",
+    "label": "Yahoo Finance (זאקס), 29 בדצמבר 2026",
+    "label_en": "Yahoo Finance (Zacks), December 29 2026"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "Zacks published the upgrade at 11:00 a.m. Eastern on Dec 29, 2026, which is 18:00 in Israel and past the 18-hour line, so the card goes in at the source date with no push. Zacks is the producer of the rating, so no unverified marker.",
+  "תאריך": "2026-12-29 18:00",
+  "הועלה": "2026-12-30 22:09",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "GNRC"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "f38840a28a77e5a055c42ac89676c64f48fa89b59ecb20823fceec33888530e8"
+   }
+  }
  }
 ]
