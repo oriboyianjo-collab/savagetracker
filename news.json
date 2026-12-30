@@ -75736,5 +75736,40 @@
     "source_hash": "6eceb9632dbabdbe4c81a5d30a076dec1dc975a614b505db3017e83f2e67dcd7"
    }
   }
+ },
+ {
+  "מזהה": "n-16793",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Charles Schwab (SCHW): חטיבה חדשה לניהול הון ובנקאות בראשות Neesha Hathi",
+  "כותרת_en": "Charles Schwab (SCHW): a new wealth and banking unit under Neesha Hathi",
+  "summary": "Charles Schwab (SCHW): חטיבה חדשה לניהול הון ובנקאות בראשות Neesha Hathi",
+  "summary_en": "Charles Schwab (SCHW): a new wealth and banking unit under Neesha Hathi",
+  "טקסט": "**Not verified against a primary source**\n\nלפי AD HOC NEWS, שדיווח ב-26 בדצמבר 2026, מינתה Charles Schwab ביום רביעי 23 בדצמבר את Neesha Hathi לעמוד בראש ארגון חדש שמאחד את פעילות ניהול ההון והבנקאות של החברה.\n\nהמהלך מכניס שניים מתחומי הליבה של החברה תחת הנהלה אחת, ומרחיב את האחריות של האתי לתחום הבנקאות. לפי הדיווח, הרקע הוא גל של התאמות מבנה תפעולי וסמכויות ניהול בקרב פלטפורמות ניהול העושר. לא נמסרו תנאים כספיים או מועד כניסה לתפקיד.",
+  "טקסט_en": "**Not verified against a primary source**\n\nCharles Schwab named Neesha Hathi on Wednesday, December 23, 2026 to lead a newly created organization spanning its wealth and banking businesses, AD HOC NEWS reported on December 26, 2026.\n\nThe move puts two of the company's core areas under one leadership structure and widens Hathi's remit into banking. The report frames it against a wider round of operating-model and leadership changes across wealth platforms. No financial terms and no start date were disclosed.",
+  "קישור": "https://www.ad-hoc-news.de/boerse/news/corporate-news/charles-schwab-stock-new-wealth-unit-puts-neesha-hathi-in-charge/70701683",
+  "מקורות": [
+   {
+    "url": "https://www.ad-hoc-news.de/boerse/news/corporate-news/charles-schwab-stock-new-wealth-unit-puts-neesha-hathi-in-charge/70701683",
+    "label": "AD HOC NEWS, 26 בדצמבר 2026",
+    "label_en": "AD HOC NEWS, December 26 2026"
+   }
+  ],
+  "source_published_date": "2026-12-23",
+  "source_date_basis": "Appointment announced Wednesday Dec 23, 2026; the AD HOC NEWS report ran Dec 26, 10:38 CET. Header on the announcement date, no clock. Seven days old, so no push. Carded on the parent's Dec 30 direction that no unasked exclusion applies to leadership appointments.",
+  "תאריך": "2026-12-23",
+  "הועלה": "2026-12-23",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "SCHW"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "64a77deba285e9368c34db4d0b54fbab548b48496ac133e47a21f8a8fb037223"
+   }
+  }
  }
 ]
