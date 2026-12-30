@@ -4701,7 +4701,17 @@
       "summary": "FarmTech Solutions, a small Montana maker of precision-farming tools, is selling FarmDefender, a camera kit that opens only the nozzle over each weed on a sprayer the farmer already owns. The farmer pays once, with no charge per acre, while the saving depends entirely on how thin the weeds are and whether the sprayer already has individual nozzle control. Named buyers and measured savings from the spring 2027 season, due by 30 June 2027, will show whether a published price can beat far larger rivals.",
       "ticker": "Private",
       "time": "03:00",
-      "title": "FarmTech Solutions (Private) puts spot-spray cameras on any sprayer for a published price, but only five machines carry them so far"
+      "title": "FarmTech Solutions (Private) puts spot-spray cameras on any sprayer for a published price, but only five machines carry them so far",
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio-2026122712/farmtech-farmdefender-spot-spray-2026-12-30-en-bab606cf83a2b47cfd3e8b1b023f14ed142bf316e0e6d44733c017f3fd8d3513-summary.mp3",
+          "durationSeconds": 32.234
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio-2026122712/farmtech-farmdefender-spot-spray-2026-12-30-en-bab606cf83a2b47cfd3e8b1b023f14ed142bf316e0e6d44733c017f3fd8d3513-full.mp3",
+          "durationSeconds": 300.617
+        }
+      }
     }
   ]
 }
