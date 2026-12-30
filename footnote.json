@@ -7475,7 +7475,17 @@
       "ticker": "BRK.B",
       "category": "COMPANY REVIEW",
       "readMinutes": 3,
-      "featured": true
+      "featured": true,
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026122712/brk-b-2026-12-31-en-8873183d6732967f81270681fef650c4b7e863b08db2c3899d09299d0ee61d4f-summary.mp3",
+          "durationSeconds": 26.945
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026122712/brk-b-2026-12-31-en-8873183d6732967f81270681fef650c4b7e863b08db2c3899d09299d0ee61d4f-full.mp3",
+          "durationSeconds": 187.72
+        }
+      }
     }
   ]
 }
