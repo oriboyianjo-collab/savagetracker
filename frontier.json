@@ -5499,7 +5499,17 @@
       "summary": "DPhi Space will fly OmniSat-1, its first production satellite, on an EnduroSat platform from late 2027, renting onboard graphics processors to developers who process camera data in orbit and send down only answers. The model attacks the downlink bottleneck, yet the satellite's average solar generation sits well below the server's peak draw, so customers will buy bursts of compute rather than a cloud that never sleeps, and no OmniSat customer or price is named yet. A named launch slot, paying tenants and a published duty cycle by 31 December 2027 decide whether shared orbital compute is a business or a demonstration.",
       "ticker": "Private",
       "time": "13:30",
-      "title": "DPhi Space (Private) rents a shared GPU server in orbit on OmniSat-1, but sunlight sets its working hours"
+      "title": "DPhi Space (Private) rents a shared GPU server in orbit on OmniSat-1, but sunlight sets its working hours",
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio-2026122712/dphi-space-omnisat-1-shared-gpu-2026-12-30-en-9f3daf76dcc048258f78efbc03e0e5d02be7f446aae5d1d88ffbf408e3d7b7c6-summary.mp3",
+          "durationSeconds": 38.201
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio-2026122712/dphi-space-omnisat-1-shared-gpu-2026-12-30-en-9f3daf76dcc048258f78efbc03e0e5d02be7f446aae5d1d88ffbf408e3d7b7c6-full.mp3",
+          "durationSeconds": 321.161
+        }
+      }
     }
   ]
 }
