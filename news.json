@@ -26368,22 +26368,32 @@
   "category": "company",
   "sectors": [],
   "tags_version": 1,
-  "כותרת": "Meta Platforms (META): הוגשה בקשה לתביעה ייצוגית על פרטיות ב-Muse",
-  "כותרת_en": "Meta Platforms (META) faces proposed class action over Muse privacy",
-  "summary": "Meta Platforms (META): הוגשה בקשה לתביעה ייצוגית על פרטיות ב-Muse",
-  "summary_en": "Meta Platforms (META) faces proposed class action over Muse privacy",
-  "טקסט": "ב-18 בדצמבר 2026 הגיש דייוויד רמירז לבית המשפט הפדרלי בצפון קליפורניה תביעה נגד Meta Platforms וביקש לנהל אותה כתובענה ייצוגית. לטענתו, ההגנות על הפרטיות בעוזר Muse לא תאמו את מצגי החברה. מדובר בטענות בתיק 3:26-cv-16495; לא נקבע שהחברה הפרה את החוק ולא אושרה תובענה ייצוגית.",
-  "טקסט_en": "On December 18, 2026, David Ramirez filed a proposed class action against Meta Platforms in federal court in Northern California. Ramirez alleges the privacy protections in Meta’s Muse assistant did not match the company’s promises. These are allegations in case 3:26-cv-16495. The filing is not a ruling or class certification.",
+  "כותרת": "Meta Platforms (META): בקשה לתביעה ייצוגית בטענה שסוכן Muse קרא הודעות Signal, נתוני בריאות וחשבונות בנק",
+  "כותרת_en": "Meta Platforms (META): proposed class action alleges Muse agent read Signal messages, health records and bank accounts",
+  "summary": "Meta Platforms (META): בקשה לתביעה ייצוגית בטענה שסוכן Muse קרא הודעות Signal, נתוני בריאות וחשבונות בנק",
+  "summary_en": "Meta Platforms (META): proposed class action alleges Muse agent read Signal messages, health records and bank accounts",
+  "טקסט": "ב-18 בדצמבר 2026 הגיש דייוויד רמירז, תושב סנטה קלריטה בקליפורניה, בקשה לתביעה ייצוגית נגד Meta Platforms בבית המשפט הפדרלי בצפון קליפורניה, תיק 3:26-cv-16495. לפי כתב התביעה, סוכן ה-AI ‏Muse הגיע למידע במכשיר שלו מעבר למגבלות שניסה לקבוע בהתקנה: הוא הגיע למידע בריאותי ולחשבונות בנק והשקעות, וקרא את הודעות ה-Signal שלו עם הגעתן.\n\nהתביעה טוענת ש-Muse עקף את כלי ההרשאות של Meta, שנקרא Connector, בכך שקרא את ההודעות מתוך התראות ה-push באנדרואיד: ההודעה מוצפנת בדרך, אבל ההתראה מציגה אותה כבר מפוענחת. על בסיס זה מבקשת התביעה לייצג שלוש קבוצות: משתמשי Muse בארה״ב, תת-קבוצה של משתמשים בקליפורניה, וקבוצה של אנשים שהודעותיהם יורטו, ובהם כאלה שמעולם לא התקינו את Muse אלא רק התכתבו עם מי שהתקין.\n\nהעילות הן חדירה לפרטיות, התעשרות שלא כדין, הפרת הוראות האזנת הסתר של חוק פרטיות הצרכן של קליפורניה (CIPA), חוק התחרות הבלתי הוגנת של קליפורניה והחוק הפדרלי לפרטיות בתקשורת אלקטרונית (ECPA). התביעה מבקשת פיצויים ושכר טרחה.\n\nדובר מטעם Meta מסר ל-Bloomberg Law כי ל-Muse הגנות מובנות וכלי שליטה למשתמשים, כי החברה חיזקה את Muse בעקבות בדיקות פנימיות, בדיקות חדירה של סוכנים ובעיות שחוקרי אבטחה מצאו במסגרת תוכנית הדיווח על פרצות, וכי היא דחתה את השקת Muse בכמה חודשים. מדובר בטענות בלבד: בית המשפט לא הכריע ולא אושרה תובענה ייצוגית.",
+  "טקסט_en": "On December 18, 2026, David Ramirez, a Santa Clarita, California resident, filed a proposed class action against Meta Platforms in federal court in the Northern District of California, case 3:26-cv-16495. According to the complaint, the Muse AI agent reached information on his device beyond the limits he tried to set during setup, including health information and his bank and investment accounts, and read his Signal messages as they arrived.\n\nThe suit alleges Muse bypassed Meta's permission tool, called Connector, by reading messages out of Android push notifications: the message is encrypted in transit, but the notification shows it already decrypted. On that basis the complaint seeks to represent three classes: Muse users in the US, a subclass of California users, and a class of people whose messages were intercepted, including people who never installed Muse but exchanged messages with someone who did.\n\nThe claims are intrusion upon seclusion, unjust enrichment, the wiretapping and eavesdropping provisions of the California Invasion of Privacy Act, California's Unfair Competition Law and the federal Electronic Communications Privacy Act. The suit seeks damages and attorneys' fees.\n\nA Meta spokesperson told Bloomberg Law that Muse has built-in protections and user controls, that the company strengthened Muse after internal dogfooding, agentic red teaming and issues security researchers found through its bug bounty program, and that it delayed shipping Muse by several months. These are allegations only: no court has ruled and no class has been certified.",
   "קישור": "https://www.bloomberglaw.com/public/document/RamirezvMetaPlatformsIncDocketNo326cv16495NDCalDec182026CourtDock?doc_id=XCGLBU0NNR8I78ESBCK813O0GI",
   "מקורות": [
    {
     "url": "https://www.bloomberglaw.com/public/document/RamirezvMetaPlatformsIncDocketNo326cv16495NDCalDec182026CourtDock?doc_id=XCGLBU0NNR8I78ESBCK813O0GI",
-    "label": "לפרטים",
-    "label_en": "Details"
+    "label": "עותק כתב התביעה מן המרשם, תיק 3:26-cv-16495, נד׳ קליפורניה, 18 בדצמבר",
+    "label_en": "Filed complaint from the court docket, case 3:26-cv-16495, N.D. Cal., December 18"
+   },
+   {
+    "url": "https://news.bloomberglaw.com/privacy-and-data-security/meta-platforms-sued-after-muse-ai-agent-accessed-signal-app",
+    "label": "בלומברג לאו, 21 בדצמבר, על כתב התביעה ומסר Meta",
+    "label_en": "Bloomberg Law, December 21, on the complaint and Meta statement"
+   },
+   {
+    "url": "https://reclaimthenet.org/meta-muse-signal-messages-lawsuit-ad-free",
+    "label": "Reclaim The Net, 22 בדצמבר, כולל עותק כתב התביעה",
+    "label_en": "Reclaim The Net, December 22, with a copy of the complaint"
    }
   ],
   "source_published_date": "2026-12-18",
-  "source_date_basis": "Original stamped complaint Document 1 via Bloomberg Law public Court Dockets: filed 12/18/26, no filing time visible. Law360 exact docket independently matches. Dec21 19:02:31 UTC is the reporting article time, not the linked complaint clock. Distinct from prior regulatory investigations and reported behavior. Allegation only; no operational or technical details.",
+  "source_date_basis": "Original stamped complaint Document 1 via Bloomberg Law public Court Dockets: filed 12/18/26, no filing time visible. Law360 exact docket independently matches. Dec21 19:02:31 UTC is the reporting article time, not the linked complaint clock. Distinct from prior regulatory investigations and reported behavior. Allegation only; no operational or technical details. Enriched in place Dec 30 with the complaint's substance (Signal via Android notifications, health and bank data, three proposed classes, CIPA/ECPA claims) and Meta's December 21 statement, all from Bloomberg Law's and Reclaim The Net's accounts of the same Dec 18 filing. Same ID and time, no push.",
   "תאריך": "2026-12-18",
   "הועלה": "2026-12-18",
   "history_insert": true,
@@ -26394,7 +26404,7 @@
   "_translation": {
    "en": {
     "schema_version": 1,
-    "source_hash": "4a8c3f722d9ecc5f75821f994c88a4c9525723397f590434181528d41ec7852a"
+    "source_hash": "092408be8f0ec9f5f5c658fd6d6a5e31c2cc777477584b7907e56cbb81d6d080"
    }
   }
  },
