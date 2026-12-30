@@ -75946,5 +75946,180 @@
     "source_hash": "90c1fe63e6234d33f626c8652c83fd9422931d30a56abafd63c4a33a67ce5946"
    }
   }
+ },
+ {
+  "מזהה": "n-16799",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Eversource (ES): שיקום נרחב אחרי סערה עם משבים של 88 מייל לשעה במסצ'וסטס",
+  "כותרת_en": "Eversource (ES): extensive restoration after a storm with 88 mph gusts in Massachusetts",
+  "summary": "Eversource (ES): שיקום נרחב אחרי סערה עם משבים של 88 מייל לשעה במסצ'וסטס",
+  "summary_en": "Eversource (ES): extensive restoration after a storm with 88 mph gusts in Massachusetts",
+  "טקסט": "**Not verified against a primary source**\n\nלפי BusinessWest, שדיווח ב-29 בדצמבר 2026, ממשיכות מאות צוותי קו, כריתת עצים ושירות של Eversource לעבוד כדי להשיב את החשמל, לפנות כבישים חסומים ולטפל במוקדי סכנה, אחרי סערת חורף שהביאה משבי רוח של עד 88 מייל לשעה וכמויות גשם של עד 3.5 אינץ' במסצ'וסטס ביום שני.\n\nלפי הדיווח, הצוותים התקדמו משמעותית במהלך הלילה, והחברה מעבירה כוחות לגרייטר בוסטון ולמטרוסט, שבהם נגרם הנזק הנרחב ביותר. השיקום הושלם ברובו במערב מסצ'וסטס. לא נמסר מספר הלקוחות שנותרו בלי חשמל.",
+  "טקסט_en": "**Not verified against a primary source**\n\nHundreds of Eversource line, tree and service crews are still working to restore power, clear blocked roads and handle safety hazards after a winter storm brought wind gusts of up to 88 mph and as much as 3.5 inches of rain to Massachusetts on Monday, BusinessWest reported on December 29, 2026.\n\nAccording to the report the crews made significant progress overnight and the company is moving resources into Greater Boston and MetroWest, where the damage was most extensive. Restoration is largely complete in Western Massachusetts. No figure for customers still without power was given.",
+  "קישור": "https://businesswest.com/blog/eversource-makes-significant-restoration-progress-following-major-storm/",
+  "מקורות": [
+   {
+    "url": "https://businesswest.com/blog/eversource-makes-significant-restoration-progress-following-major-storm/",
+    "label": "BusinessWest, 29 בדצמבר 2026",
+    "label_en": "BusinessWest, December 29 2026"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "BusinessWest post dated Dec 29, 2026, no clock on the page; header on the date. Storm hit Monday Dec 28. Two days old, so no push. ES is an S&P 500 member.",
+  "תאריך": "2026-12-29",
+  "הועלה": "2026-12-29",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "ES"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "66235854d29cf2af786b4b3710f5f40859bb450531706cd81d7ac9095f5de374"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16800",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "CenterPoint (CNP): הפעלת מרכז מבצעים לקראת סופות באזור יוסטון",
+  "כותרת_en": "CenterPoint (CNP): activating its emergency operations centre ahead of Houston storms",
+  "summary": "CenterPoint (CNP): הפעלת מרכז מבצעים לקראת סופות באזור יוסטון",
+  "summary_en": "CenterPoint (CNP): activating its emergency operations centre ahead of Houston storms",
+  "טקסט": "**Not verified against a primary source**\n\nלפי סוכנות רויטרס, שדיווחה ב-21 בדצמבר 2026, הפעילה CenterPoint Energy את מרכז המבצעים לשעת חירום והחלה להיערך לקראת השפעות אפשריות של חזית קרה וסופות באזור יוסטון רבתי, החל מיום שלישי.\n\nלפי הדיווח, ההשפעות המשמעותיות ביותר צפויות בלילה שבין יום שלישי לרביעי, והחברה אומרת שכוח האדם שלה ערוך להגיב לפגיעות אפשריות בשירות החשמל.",
+  "טקסט_en": "**Not verified against a primary source**\n\nCenterPoint Energy activated its emergency operations centre and began preparing for possible effects from a cold front and storms across the Greater Houston area starting on Tuesday, Reuters reported on December 21, 2026.\n\nAccording to the report the most significant impacts were expected late on Tuesday night and into early Wednesday morning, and the company said its workforce was ready to respond to possible effects on electric service.",
+  "קישור": "https://longbridge.com/en/news/309442813.md",
+  "מקורות": [
+   {
+    "url": "https://longbridge.com/en/news/309442813.md",
+    "label": "רויטרס ב-Longbridge, 21 בדצמבר 2026",
+    "label_en": "Reuters via Longbridge, December 21 2026"
+   }
+  ],
+  "source_published_date": "2026-12-21",
+  "source_date_basis": "Reuters brief dated Dec 21, 2026, carried by Longbridge; header on that date. Nine days old, so no push. CNP is an S&P 500 member.",
+  "תאריך": "2026-12-21",
+  "הועלה": "2026-12-21",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "CNP"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "fee872744435fe443108e163932cc12025d98cf87d33a24bc1a5b3b72f80ea1e"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16801",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Digital Realty (DLR): היום האחרון להערות על מתחם נתונים ליד בית ספר בהילסבורו",
+  "כותרת_en": "Digital Realty (DLR): last day to comment on its data centre next to a Hillsboro school",
+  "summary": "Digital Realty (DLR): היום האחרון להערות על מתחם נתונים ליד בית ספר בהילסבורו",
+  "summary_en": "Digital Realty (DLR): last day to comment on its data centre next to a Hillsboro school",
+  "טקסט": "**Not verified against a primary source**\n\nלפי KATU, שדיווחה ב-29 בדצמבר 2026, מסתיים ביום רביעי 30 בדצמבר מועד ההערות הציבוריות על פרויקט Wagon, מתחם נתונים בשתי קומות בשטח של כ-497 אלף רגל רבוע שהגישה Digital Realty Trust ליד בית הספר התיכון ליברטי בהילסבורו, אורגון.\n\nלפי הדיווח, הבקשה לשימוש בקרקע הוגשה ביולי 2026, על כ-15.7 אקרים, והיא הוגשה לפני שנכנסו לתוקף הכללים החדשים של העיר ובהם חיץ של אלף רגל בין מתחמי נתונים לבתי ספר, ולפני שהעיר החילה השהיה זמנית על בקשות חדשות. פרויקטים שהוגשו לפני ההשהיה ממשיכים בבדיקה.\n\nמחוז החינוך של הילסבורו שלח ב-22 בדצמבר מכתב הערות שבו הוא מבקש הבהרות לגבי הקרבה לבית הספר, החלת הכללים החדשים והבקשה להגדלת גובה, וכתב כי שאלות מהציבור נותרו ללא מענה.",
+  "טקסט_en": "**Not verified against a primary source**\n\nThe public comment period closes on Wednesday, December 30 for the Wagon project, a two-storey data centre of about 497,000 square feet that Digital Realty Trust applied to build near Liberty High School in Hillsboro, Oregon, KATU reported on December 29, 2026.\n\nAccording to the report the land-use application was filed in July 2026 on about 15.7 acres, before the city's newer rules took effect, including a 1,000-foot buffer between data centres and schools, and before Hillsboro imposed a temporary moratorium on new applications. Projects filed before the moratorium continue through review.\n\nThe Hillsboro School District sent a comment letter on December 22 asking for answers on the project's proximity to the school, how the newer rules apply and a requested height adjustment, saying questions from the community remained unanswered.",
+  "קישור": "https://katu.com/news/local/residents-have-until-wednesday-to-weigh-in-on-data-center-near-liberty-high-school-digital-realty-trust-hillsboro-wagon-data-center",
+  "מקורות": [
+   {
+    "url": "https://katu.com/news/local/residents-have-until-wednesday-to-weigh-in-on-data-center-near-liberty-high-school-digital-realty-trust-hillsboro-wagon-data-center",
+    "label": "KATU, 29 בדצמבר 2026",
+    "label_en": "KATU, December 29 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "KATU story published Dec 29, 2026 and updated 5:21 PM that day; the event is the comment deadline on Dec 30, so the header is that date with no clock. Fresh, so it pushes. DLR is an S&P 500 member.",
+  "תאריך": "2026-12-30",
+  "הועלה": "2026-12-30",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "DLR"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "5ff8bf7dd75d783d47f2a2b27e67486c2c53a79b66ddded7446fccfdc7674a7e"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16802",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Carvana (CVNA): דיווח לובינג של 50 אלף דולר ברבעון הרביעי",
+  "כותרת_en": "Carvana (CVNA): a $50,000 lobbying disclosure for the fourth quarter",
+  "summary": "Carvana (CVNA): דיווח לובינג של 50 אלף דולר ברבעון הרביעי",
+  "summary_en": "Carvana (CVNA): a $50,000 lobbying disclosure for the fourth quarter",
+  "טקסט": "**Not verified against a primary source**\n\nלפי Quiver Quantitative, שדיווח ב-29 בדצמבר 2026, דווחה Carvana על הוצאות לובינג של 50 אלף דולר ברבעון הרביעי של 2026, בהתאם לחוק גילוי הלובינג.\n\nלפי הדיווח, הנושאים כללו פרטיות ואבטחת מידע, חתימה אלקטרונית מרחוק וחקיקת SECURE Notarization, זיכויי מס לאנרגיה נקייה, ניכוי מס על הלוואות לרכב ויישום חוק המס של 2025.",
+  "טקסט_en": "**Not verified against a primary source**\n\nCarvana disclosed $50,000 of lobbying spending for the fourth quarter of 2026 in a Lobbying Disclosure Act filing, Quiver Quantitative reported on December 29, 2026.\n\nAccording to the report the issues covered included data privacy and security, remote and electronic notarisation and the SECURE Notarization Act, clean energy tax credits, the tax deductibility of auto loans and implementation of the 2025 tax law.",
+  "קישור": "https://www.quiverquant.com/news/Lobbying+Update%3A+%2450%2C000+of+CARVANA+lobbying+was+just+disclosed",
+  "מקורות": [
+   {
+    "url": "https://www.quiverquant.com/news/Lobbying+Update%3A+%2450%2C000+of+CARVANA+lobbying+was+just+disclosed",
+    "label": "Quiver Quantitative, 29 בדצמבר 2026",
+    "label_en": "Quiver Quantitative, December 29 2026"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "Quiver Quantitative post dated Dec 29, 2026, 6:08 PM UTC (20:08 IST); header on that time. One day old, so no push. CVNA is an S&P 500 member.",
+  "תאריך": "2026-12-29 20:08",
+  "הועלה": "2026-12-29 20:08",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "CVNA"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "f07eb3594395a20801f7510204a928a50dbd22475fad2cc3e4191adc636b3b90"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16803",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "IBM (IBM): קליפורניה העניקה מענק קוונטי שבו IBM תשתתף",
+  "כותרת_en": "IBM (IBM): California awarded a quantum grant that IBM will take part in",
+  "summary": "IBM (IBM): קליפורניה העניקה מענק קוונטי שבו IBM תשתתף",
+  "summary_en": "IBM (IBM): California awarded a quantum grant that IBM will take part in",
+  "טקסט": "קליפורניה העניקה מענק במסגרת אתגר Quantum FAST (Funding for Accelerated Scale and Transformation) שיכלול השתתפות של IBM, כך הודיעה IBM ב-29 בדצמבר 2026. המענקים הם חלק מההשקעות ביוזמת Quantum California.\n\nלפי ההודעה, ההשתתפות של IBM כוללת מיזם עם אוניברסיטת קליפורניה בלוס אנג'לס (UCLA) ואוניברסיטת דרום קליפורניה (USC) להכשרת סטודנטים במדעי המחשב, במתמטיקה, בפיזיקה ובהנדסת חשמל. לא נמסר סכום המענק ולא חלקה של IBM בו.\n\nג'יי גמבטה, מנהל IBM Research ועמית IBM, מסר כי מעבדות החברה בסן חוזה ובמליבו פועלות בתחום המחשוב הקוונטי, וכי החברה מרחיבה את שיתופי הפעולה עם אוניברסיטאות במדינה.",
+  "טקסט_en": "California awarded a grant under its Quantum FAST (Funding for Accelerated Scale and Transformation) Challenge that will include IBM's participation, IBM said on December 29, 2026. The awards are part of new investments in the Quantum California initiative.\n\nAccording to the announcement, IBM's participation includes an initiative with the University of California, Los Angeles (UCLA) and the University of Southern California (USC) to train students in computer science, mathematics, physics and electrical engineering. No grant amount and no share for IBM were disclosed.\n\nJay Gambetta, Director of IBM Research and an IBM Fellow, said the company's labs in San Jose and Malibu are working on quantum computing and that IBM is expanding its collaborations with universities across the state.",
+  "קישור": "https://newsroom.ibm.com/2026-12-29-ibm-to-collaborate-with-state-of-california-to-advance-its-quantum-ecosystem",
+  "מקורות": [
+   {
+    "url": "https://newsroom.ibm.com/2026-12-29-ibm-to-collaborate-with-state-of-california-to-advance-its-quantum-ecosystem",
+    "label": "IBM Newsroom, 29 בדצמבר 2026",
+    "label_en": "IBM Newsroom, December 29 2026"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "IBM newsroom release dated Dec 29, 2026, no clock time; header on the date. Read directly from IBM's own newsroom, so no unverified marker. One day old, so no push.",
+  "תאריך": "2026-12-29",
+  "הועלה": "2026-12-29",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "IBM"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "4ca198602cd4776e1a3386c8cc3527cf4a59334baf8b82c699e5a8bbeef01a8a"
+   }
+  }
  }
 ]
