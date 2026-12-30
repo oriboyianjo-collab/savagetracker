@@ -4929,7 +4929,17 @@
       "summary": "The National Energy Technology Laboratory, the United States energy department's critical-minerals lab, has licensed its coal-to-graphite process to US Carbon, which will build a small pilot plant in Gillette, Wyoming, over the next three years. An iron catalyst lets the process run far cooler and faster than the conventional furnace route, and lab-made powder has already worked in battery anodes, but no capacity, cost per tonne or buyer has been named. The pilot's output and price by 31 December 2029 decide whether this becomes domestic graphite supply or stays a laboratory route.",
       "ticker": "Lab",
       "time": "06:00",
-      "title": "NETL (Lab) hands its coal-to-graphite process to US Carbon for a Wyoming pilot, with capacity and price still undisclosed"
+      "title": "NETL (Lab) hands its coal-to-graphite process to US Carbon for a Wyoming pilot, with capacity and price still undisclosed",
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio-2026122712/netl-us-carbon-graphite-2026-12-30-en-a62e03d27403304d597d2d7338c0e0ee7b15d2c4d79115542c623515f733e86a-summary.mp3",
+          "durationSeconds": 36.624
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio-2026122712/netl-us-carbon-graphite-2026-12-30-en-a62e03d27403304d597d2d7338c0e0ee7b15d2c4d79115542c623515f733e86a-full.mp3",
+          "durationSeconds": 297.125
+        }
+      }
     }
   ]
 }
