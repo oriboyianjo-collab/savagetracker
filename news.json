@@ -79284,5 +79284,38 @@
     "source_hash": "212b560417078d9d9bd1e0c1d0cf4bbdc42a010ad9d1f7eb729a48692421d767"
    }
   }
+ },
+ {
+  "מזהה": "n-16890",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "קובה: ארצות הברית הפעילה את אזור ההתראה הצבאי W-174C במצר פלורידה לשני לילות",
+  "כותרת_en": "Cuba: US activates military warning area W-174C in the Florida Straits for two nights",
+  "summary": "קובה: ארצות הברית הפעילה את אזור ההתראה הצבאי W-174C במצר פלורידה לשני לילות",
+  "summary_en": "Cuba: US activates military warning area W-174C in the Florida Straits for two nights",
+  "טקסט": "**Not verified against a primary source**\n\nרשות התעופה הפדרלית של ארצות הברית הפעילה ב-30 בדצמבר 2026 את אזור ההתראה הצבאי W-174C במצר פלורידה לשני לילות רצופים, עד לבוקר 31 בדצמבר, כך דיווחה סוכנות אנאדולו. לפי הדיווח, ההודעות של מרכז הבקרה האווירית של מיאמי מכסות גבהים של 5,000 רגל ועד כ-35,000 רגל.\n\nלפי הדיווח, ההודעה הראשונה חלה ביום רביעי בין 04:01 ל-08:00 לפי שעון גריניץ', והודעה נפרדת חלה ביום חמישי בין 04:01 ל-11:30 לפי שעון גריניץ'. אזורי התראה מתריעים בפני טייסים על פעילות צבאית שעלולה להיות מסוכנת, ואינם סוגרים את המרחב האווירי, ואף אחת מההודעות אינה מפרטת איזו פעילות צבאית מתקיימת.\n\nלפי הדיווח, צו חירום עדיין אוסר על מפעילים אמריקניים לטוס מעל קובה עד ל-19:00 לפי שעון גריניץ' ב-30 בדצמבר, לאחר כשלושים ושש שעות של איסור על כל האי שהחל ב-07:00 לפי שעון גריניץ' ב-28 בדצמבר בנימוק של סיכוני בטיחות טיסה הקשורים לפעילות צבאית מתמשכת.\n",
+  "טקסט_en": "**Not verified against a primary source**\n\nThe U.S. Federal Aviation Administration activated military warning area W-174C in the Florida Straits on December 30, 2026 for two consecutive overnight periods through Thursday morning, Anadolu reported. According to the report, the Miami Air Route Traffic Control Center notices cover 5,000 feet to roughly 35,000 feet.\n\nAccording to the report, the first notice runs Wednesday from 04:01 to 08:00 GMT, and a separate notice runs Thursday from 04:01 to 11:30 GMT. Warning areas alert pilots to potentially hazardous military activity rather than closing airspace, and neither notice specifies an operation.\n\nAccording to the report, an emergency order still bars U.S. operators over Cuba until 19:00 GMT on December 30, narrowing nearly 36 hours of island-wide bans that began at 07:00 GMT on December 28, citing safety-of-flight risks associated with ongoing military activity.\n",
+  "קישור": "https://www.anews.com.tr/world/2026/12/30/us-activates-military-warning-area-near-cuba-for-consecutive-nights",
+  "מקורות": [
+   {
+    "url": "https://www.anews.com.tr/world/2026/12/30/us-activates-military-warning-area-near-cuba-for-consecutive-nights",
+    "label": "אנאדולו, 30 בדצמבר 2026",
+    "label_en": "Anadolu, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "Anadolu published at 11:59 Istanbul time on Dec 30, 10:59 in Israel, which the header uses. The notices are relayed through the agency rather than read on the FAA site, so the unverified marker leads.",
+  "תאריך": "2026-12-30 10:59",
+  "הועלה": "2026-12-31 00:43",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "cf468671f6676c2320293e71d52d0e9cf28d0e23329101a50430ec005324e9c6"
+   }
+  }
  }
 ]
