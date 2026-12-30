@@ -76427,5 +76427,40 @@
     "source_hash": "da47fa4f26a7dab98edf3234d813bc2066a5090d95a75e8508c6b9ce842cc3a8"
    }
   }
+ },
+ {
+  "מזהה": "n-16813",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "SpaceX (SPCX): לואיזיאנה קבעה שימוע ב-3 בפברואר על היתרי המזח והחפירה במפרץ",
+  "כותרת_en": "SpaceX (SPCX): Louisiana set a February 3 hearing on its Gulf wharf and dredging permits",
+  "summary": "SpaceX (SPCX): לואיזיאנה קבעה שימוע ב-3 בפברואר על היתרי המזח והחפירה במפרץ",
+  "summary_en": "SpaceX (SPCX): Louisiana set a February 3 hearing on its Gulf wharf and dredging permits",
+  "טקסט": "**Not verified against a primary source**\n\nלפי Civbits, שדיווח ב-30 בדצמבר 2026, תקיים לואיזיאנה שימוע ב-3 בפברואר על תוכנית של SpaceX להקמת מזח, דרך גישה ועבודות חפירה במפרץ, 26 ימים לפני מועד ההתחלה המתוכנן של 1 במרץ. לפי הדיווח, העבודות הימיות והעפרוניות מיועדות לאתר השיגור של החברה בהיקף של 100 מיליארד דולר, והן אינן יכולות להתחיל לפני שיאושרו שני היתרים, של המדינה ושל חיל ההנדסה של הצבא.\n\nלפי הדיווח, בהודעה של חיל ההנדסה מ-28 בדצמבר נכללים כ-15 מייל של דרך גישה והעמקה של כ-15 מייל של תעלה, העברה או פינוי של 59 צינורות, וכ-14.7 מיליון יארד מעוקב של מילוי, מהם כ-3.1 מיליון של ייצוב קרקע עמוק בצמנט.",
+  "טקסט_en": "**Not verified against a primary source**\n\nLouisiana will hold a February 3 hearing on SpaceX's plan for a Gulf wharf, haul road and dredging work, 26 days before the company's proposed March 1 start, Civbits reported on December 30, 2026. According to the report the marine and earthwork package belongs to SpaceX's $100 billion launch site and cannot start until two permits clear, one from the state and one from the Army Corps of Engineers.\n\nAccording to the report a December 28 Army Corps notice covers about 15 miles of access road and 15 miles of canal deepening, 59 pipelines moved or removed, and about 14.7 million cubic yards of fill, including 3.1 million of deep soil cement.",
+  "קישור": "https://civbits.com/articles/2026-12-30-spacex-louisiana-wharf-hearing",
+  "מקורות": [
+   {
+    "url": "https://civbits.com/articles/2026-12-30-spacex-louisiana-wharf-hearing",
+    "label": "Civbits, 30 בדצמבר 2026",
+    "label_en": "Civbits, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "Civbits story published Dec 30, 2026 at 5:53 a.m. CT = 13:53 Jerusalem; header on that time. Today's item, so push on. SPCX has been a Nasdaq-100 member since July 7, 2026, which puts it in scope.",
+  "תאריך": "2026-12-30 13:53",
+  "הועלה": "2026-12-30 13:53",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "SPCX"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "9ad177b98646ef487f40b416d1cde6a3ef0e513aa6da799f39a42dff75640ee2"
+   }
+  }
  }
 ]
