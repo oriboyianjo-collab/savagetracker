@@ -75593,5 +75593,73 @@
     "source_hash": "254ca7e2b4048d45bb93d3978f2a7b8fd3334e0fa86a0b07caf36fbef218a321"
    }
   }
+ },
+ {
+  "מזהה": "n-16787",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Baker Hughes (BKR): תמיכה בפעולת השבירה ההידראולית הראשונה של מצרים",
+  "כותרת_en": "Baker Hughes (BKR): supporting Egypt's first hydraulic fracturing operation",
+  "summary": "Baker Hughes (BKR): תמיכה בפעולת השבירה ההידראולית הראשונה של מצרים",
+  "summary_en": "Baker Hughes (BKR): supporting Egypt's first hydraulic fracturing operation",
+  "טקסט": "**Not verified against a primary source**\n\nלפי AD HOC NEWS, שדיווח ב-29 בדצמבר 2026, Baker Hughes תומכת בפעולת השבירה ההידראולית הראשונה במצרים, בבאר GPO-1X. הפרויקט הוא חלק מתוכנית רחבה יותר להפקה מחודשת משדות בוגרים.\n\nלפי הדיווח, משרד הנפט המצרי מתכנן תוכנית רחבה שמשלבת שבירה הידראולית וקידוח אופקי, במטרה לשפר את שיעורי ההפקה מהשדות הקיימים. לא נמסרו היקף כספי או לוח זמנים.",
+  "טקסט_en": "**Not verified against a primary source**\n\nBaker Hughes is supporting Egypt's first hydraulic fracturing operation, at the GPO-1X well, AD HOC NEWS reported on December 29, 2026. The project is part of a wider programme to revive output from mature fields.\n\nAccording to the report, Egypt's petroleum ministry plans a broader programme combining hydraulic fracturing and horizontal drilling to improve recovery rates at existing fields. No contract value or timetable was disclosed.",
+  "קישור": "https://www.ad-hoc-news.de/boerse/news/corporate-news/baker-hughes-stock-egypt-launches-first-hydraulic-fracturing-operation/70709224",
+  "מקורות": [
+   {
+    "url": "https://www.ad-hoc-news.de/boerse/news/corporate-news/baker-hughes-stock-egypt-launches-first-hydraulic-fracturing-operation/70709224",
+    "label": "AD HOC NEWS, 29 בדצמבר 2026",
+    "label_en": "AD HOC NEWS, December 29 2026"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "AD HOC NEWS piece published Dec 29, 2026, 15:40 CET (16:40 IST), no date-only clock issue; header on the date. One day old, so no push. No terms disclosed.",
+  "תאריך": "2026-12-29",
+  "הועלה": "2026-12-29",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "BKR"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "fee3303235dc617afe653d0f860d3651b3373bea4cc9f8644995dca27bc59204"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16788",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "טורקיה: הרגולטור מרחיב את חובות הגילוי כדי להשיב את דרישות MSCI",
+  "כותרת_en": "Turkey: regulator adds disclosure rules to answer MSCI's concerns",
+  "summary": "טורקיה: הרגולטור מרחיב את חובות הגילוי כדי להשיב את דרישות MSCI",
+  "summary_en": "Turkey: regulator adds disclosure rules to answer MSCI's concerns",
+  "טקסט": "**Not verified against a primary source**\n\nלפי בלומברג, שדיווחה ב-30 בדצמבר 2026, הרגולטור של שוק ההון הטורקי הוסיף חובות גילוי לחברות הנסחרות בבורסה, במטרה להשיב לחששות של ספקית המדדים MSCI בנוגע לשקיפות הבעלות.\n\nהמהלך נועד להגן על מעמדה של טורקיה במדדים של MSCI. לפי הדיווח, השינוי נוגע לדרישות הגילוי בנושא החזקות ומניות סחירות, ולא נמסרו פרטים על היקף השינוי.",
+  "טקסט_en": "**Not verified against a primary source**\n\nTurkey's capital markets regulator has added disclosure requirements for listed companies in an effort to answer index provider MSCI's concerns about ownership transparency, Bloomberg reported on December 30, 2026.\n\nThe move is aimed at protecting Turkey's status in MSCI's indexes. According to the report the change concerns disclosure of holdings and free float, and no details were given of the size of the change.",
+  "קישור": "https://www.livemint.com/market/turkey-tweaks-free-float-rules-to-appease-msci-protect-status-11798619890450.html",
+  "מקורות": [
+   {
+    "url": "https://www.livemint.com/market/turkey-tweaks-free-float-rules-to-appease-msci-protect-status-11798619890450.html",
+    "label": "בלומברג ב-Livemint, 30 בדצמבר 2026",
+    "label_en": "Bloomberg via Livemint, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "Bloomberg copy carried by Livemint, published Dec 30, 2026, 2:08 PM IST. Fresh, so it pushes. Macro packet, no symbols. The Bloomberg original itself was not read, hence the unverified line.",
+  "תאריך": "2026-12-30 14:08",
+  "הועלה": "2026-12-30 14:08",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "940a5d715da46c809b204c316417eaf9d7da1a74351e4cebbadd5e2012fd7435"
+   }
+  }
  }
 ]
