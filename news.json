@@ -75771,5 +75771,40 @@
     "source_hash": "64a77deba285e9368c34db4d0b54fbab548b48496ac133e47a21f8a8fb037223"
    }
   }
+ },
+ {
+  "מזהה": "n-16794",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Thermo Fisher (TMO): חטיבת PPD נבחרה לפיילוט ה-IND המואץ של ה-FDA",
+  "כותרת_en": "Thermo Fisher (TMO): its PPD unit was picked for the FDA's accelerated IND pilot",
+  "summary": "Thermo Fisher (TMO): חטיבת PPD נבחרה לפיילוט ה-IND המואץ של ה-FDA",
+  "summary_en": "Thermo Fisher (TMO): its PPD unit was picked for the FDA's accelerated IND pilot",
+  "טקסט": "**Not verified against a primary source**\n\nלפי AD HOC NEWS, שדיווח ב-30 בדצמבר 2026, נבחרה ב-22 בדצמבר חטיבת PPD של Thermo Fisher, יחד עם נותן החסות ועם מוסד המחקר Edward Via College of Osteopathic Medicine ‏(VCOM), לפיילוט המואץ של מינהל המזון והתרופות האמריקאי להגשת בקשות IND לקראת ניסויים קליניים.\n\nבמסגרת התוכנית, שהיא חלק מיוזמת Operation TrialBlazer של הממשל האמריקאי למודרניזציה של בדיקות קליניות, PPD אמורה לספק עבודה מדעית, רגולטורית וקלינית עד להכנת בקשות ה-IND. לא נמסרו היקף כספי או מספר הפרויקטים שיוקצו לחטיבה.",
+  "טקסט_en": "**Not verified against a primary source**\n\nThermo Fisher's PPD unit was selected on December 22, 2026, together with the sponsor and the Edward Via College of Osteopathic Medicine (VCOM), for the US Food and Drug Administration's accelerated investigational-new-drug pilot, AD HOC NEWS reported on December 30, 2026.\n\nUnder the programme, part of the US Operation TrialBlazer push to modernise clinical trials, PPD is to provide scientific, regulatory and clinical work through to the preparation of IND applications. No contract value and no number of projects were disclosed.",
+  "קישור": "https://www.ad-hoc-news.de/boerse/news/nebenwerte/thermo-fisher-scientific-aktie-erhaelt-fda-platz-im-ind-pilotprogramm/70710507",
+  "מקורות": [
+   {
+    "url": "https://www.ad-hoc-news.de/boerse/news/nebenwerte/thermo-fisher-scientific-aktie-erhaelt-fda-platz-im-ind-pilotprogramm/70710507",
+    "label": "AD HOC NEWS, 30 בדצמבר 2026",
+    "label_en": "AD HOC NEWS, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-22",
+  "source_date_basis": "Selection announced Dec 22, 2026; AD HOC NEWS reported Dec 30, 2026, 04:43 CET. Header on the event date, no clock. Eight days old, so no push. No earlier Thermo Fisher card for the IND pilot in the archive.",
+  "תאריך": "2026-12-22",
+  "הועלה": "2026-12-22",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "TMO"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "b0c18231eaf32a589eb3d0e500de74a2b3f84bd18f15e4d78d65ecff7cb29e31"
+   }
+  }
  }
 ]
