@@ -78349,5 +78349,40 @@
     "source_hash": "83d4fc0a50b4e4b3bb09790229d4c95e96637a59609a2b88242af981964b4ed9"
    }
   }
+ },
+ {
+  "מזהה": "n-16865",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "O'Reilly Automotive (ORLY): זאקס העלתה את הדירוג ל-Rank 2 ‏(קנייה)",
+  "כותרת_en": "O'Reilly Automotive (ORLY): Zacks upgrades the stock to Rank #2 (Buy)",
+  "summary": "O'Reilly Automotive (ORLY): זאקס העלתה את הדירוג ל-Rank 2 ‏(קנייה)",
+  "summary_en": "O'Reilly Automotive (ORLY): Zacks upgrades the stock to Rank #2 (Buy)",
+  "טקסט": "זאקס שדרגה את O'Reilly Automotive לדירוג Rank 2 (קנייה) ב-30 בדצמבר 2026. לפי הפרסום, הדירוג של זאקס נקבע על ידי מגמת תחזיות הרווח בלבד, והוא מתבסס על השינוי בתחזית הקונצנזוס לרווח למניה לשנה הנוכחית ולשנה הבאה.\n\nלפי הפרסום, השדרוג משקף מגמת עלייה בתחזיות הרווח, שלדברי זאקס היא אחד הגורמים החזקים ביותר המשפיעים על מחירי מניות.",
+  "טקסט_en": "Zacks upgraded O'Reilly Automotive to a Zacks Rank #2 (Buy) on December 30, 2026. According to the publication, the Zacks rating is determined solely by the trend in earnings estimates, tracking the consensus EPS estimate for the current and following years.\n\nAccording to the publication, the upgrade reflects an upward trend in earnings estimates, which Zacks describes as one of the most powerful forces affecting stock prices.",
+  "קישור": "https://finance.yahoo.com/markets/stocks/articles/oreilly-automotive-orly-upgraded-buy-160003246.html",
+  "מקורות": [
+   {
+    "url": "https://finance.yahoo.com/markets/stocks/articles/oreilly-automotive-orly-upgraded-buy-160003246.html",
+    "label": "זאקס, 30 בדצמבר 2026",
+    "label_en": "Zacks, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30 18:00",
+  "source_date_basis": "Zacks published the upgrade at 11:00 a.m. Eastern on Dec 30, 2026, which is 18:00 in Israel; fresh, so it pushes. Zacks is the producer of the rating, so no unverified marker.",
+  "תאריך": "2026-12-30 18:00",
+  "הועלה": "2026-12-30 20:17",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "ORLY"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "524a3f1735795399f1336a0352c7bf29b2bf52a031c0988327bc67902a557d06"
+   }
+  }
  }
 ]
