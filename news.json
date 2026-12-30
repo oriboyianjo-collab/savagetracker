@@ -78798,5 +78798,40 @@
     "source_hash": "aea4ef7e1afe4a2a4a97ba2a7682bc92a037fa217fe46b2b748f07aaf24a110a"
    }
   }
+ },
+ {
+  "מזהה": "n-16877",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Alliant Energy (LNT): FERC דחתה את הבקשה לדחות את הורדת מפלס אגם ויסקונסין",
+  "כותרת_en": "Alliant Energy (LNT): FERC rejects the request to delay the Lake Wisconsin drawdown",
+  "summary": "Alliant Energy (LNT): FERC דחתה את הבקשה לדחות את הורדת מפלס אגם ויסקונסין",
+  "summary_en": "Alliant Energy (LNT): FERC rejects the request to delay the Lake Wisconsin drawdown",
+  "טקסט": "**Not verified against a primary source**\n\nנציבות הרגולציה הפדרלית לאנרגיה (FERC) דחתה את בקשתה של Alliant Energy לדחות את הורדת מפלס אגם ויסקונסין בחמישה רגל ליד סכר פריירי דו סאק, כך דיווחה תחנת הרדיו WRCO ב-30 בדצמבר 2026. לפי הדיווח, ההורדה נועדה להתבצע עד ל-11 בינואר 2027 כאמצעי ביניים להקטנת הסיכון מחלחול מוגבר.\n\nלפי הדיווח, FERC ביקשה ב-15 בדצמבר 2026 בתום ביקור באתר כי החברה תגיש תוכנית להורדת המפלס בחמישה רגל ותבצע אותה עד ל-11 בינואר, וציינה כי המצב אינו מהווה מצב חירום לבטיחות הסכר. Alliant ביקשה ב-21 בדצמבר לדחות את הביצוע עד להשלמת תכנון והתקנה של יריעה גיאוממברנית במעלה הזרם שתשלוט בחלחול. משרדו האזורי של FERC בשיקגו השיב ב-23 בדצמבר כי ההורדה נותרת הכרחית כאמצעי הפחתת סיכון, בין היתר לנוכח אי-ודאות משמעותית לגבי כמות החומר שנע בה ומקורה מתחת ליסודות, ולנוכח אפשרות שהמצב ישתנה במהירות.\n\nלפי הדיווח, FERC ציינה כי ליריעה המוצעת אולי יש ערך, אך יעילותה לא תוכל להיקבע לפני שתותקן ותיבחן לאורך תקופה מתאימה, ולאחר מכן ניתן יהיה לבחון מחדש את הגבלת ההפעלה של המאגר. Alliant מסרה כי תמשיך לעבוד עם FERC. המשך לידיעה n-16858\n",
+  "טקסט_en": "**Not verified against a primary source**\n\nThe Federal Energy Regulatory Commission declined Alliant Energy's request to delay lowering Lake Wisconsin by five feet at the Prairie du Sac Dam, WRCO radio reported on December 30, 2026. According to the report, the drawdown is to be carried out by January 11, 2027 as an interim measure to reduce risk from elevated seepage.\n\nAccording to the report, FERC asked the company in a December 15, 2026 letter following a site visit to submit a plan to lower the reservoir by five feet and carry it out by January 11, and said conditions did not constitute a dam safety emergency. Alliant asked on December 21 to hold off while it designs, installs and evaluates an upstream geomembrane to control the seepage. FERC's Chicago Regional Office replied on December 23 that the drawdown remains necessary as an interim risk-reduction measure, citing significant uncertainty about how much material is moving and where it is coming from beneath the foundation, and the potential for rapidly changing conditions.\n\nAccording to the report, FERC said the proposed geomembrane may have merit but its effectiveness cannot be established until it is installed and monitored over an appropriate period, after which the reservoir operating restriction can be reassessed. Alliant said it will continue working with FERC. Follow-up to n-16858\n",
+  "קישור": "https://wrco.com/news/2026/12/30/regulators-reject-alliant-request-to-delay-lake-wisconsin-drawdown",
+  "מקורות": [
+   {
+    "url": "https://wrco.com/news/2026/12/30/regulators-reject-alliant-request-to-delay-lake-wisconsin-drawdown",
+    "label": "WRCO, 30 בדצמבר 2026",
+    "label_en": "WRCO, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "WRCO published at 1:58 p.m. Central on Dec 30, 21:58 in Israel, which the card uses. The FERC letters are relayed through the station and through Alliant's own letter to residents rather than read directly, so the unverified marker leads.",
+  "תאריך": "2026-12-30 21:58",
+  "הועלה": "2026-12-30 23:03",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "LNT"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "d1b940f822522cd575cfd8f2dbd6af23343c9e257c69b80fa6eeb2c34df208b9"
+   }
+  }
  }
 ]
