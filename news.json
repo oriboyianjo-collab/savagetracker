@@ -76311,18 +76311,23 @@
   "כותרת_en": "EchoStar (ECHO): the FCC cleared early payment of about $835 million to more than 900 DISH creditors",
   "summary": "EchoStar (ECHO): רשות התקשורת אפשרה תשלום מוקדם של כ-835 מיליון דולר ליותר מ-900 נושים של DISH",
   "summary_en": "EchoStar (ECHO): the FCC cleared early payment of about $835 million to more than 900 DISH creditors",
-  "טקסט": "**Not verified against a primary source**\n\nלפי Light Reading, שדיווח ב-23 בדצמבר 2026, אישרה הרשות האמריקאית לתקשורת (FCC) ביום שישי 18 בדצמבר שינוי של תנאי קרן נאמנות של 2.4 מיליארד דולר שהקימה EchoStar עבור DISH Wireless, כך שהקרן תוכל לשלם לפני סוף השנה תביעות שאושרו על ידי בית המשפט לפשיטת רגל.\n\nלפי הדיווח, מדובר ביותר מ-900 הסדרים של DISH Wireless בהיקף של כ-835 מיליון דולר שיכולים להיפרע עד סוף 2026. לפי הדיווח, Crown Castle ממתינה עדיין לתביעה של 3.5 מיליארד דולר בקרן.",
-  "טקסט_en": "**Not verified against a primary source**\n\nThe US Federal Communications Commission agreed on Friday, December 18 to modify the terms of a $2.4 billion trust that EchoStar set up for DISH Wireless so the fund can pay bankruptcy-court-approved claims before the end of the year, Light Reading reported on December 23, 2026.\n\nAccording to the report this covers more than 900 DISH Wireless settlements totalling about $835 million that can be paid before the end of 2026, while Crown Castle is still waiting on a $3.5 billion claim on the fund.",
+  "טקסט": "**Not verified against a primary source**\n\nלפי Light Reading, שדיווח ב-23 בדצמבר 2026, הסכימה הרשות האמריקאית לתקשורת (FCC) ביום שישי 18 בדצמבר לשנות ולהאיץ את לוח התשלומים של כ-835 מיליון דולר ליותר מ-900 נושים שהגיעו להסדרים עם DISH Wireless, ובהם כמה מבעלי המגדלים וספקי תשתית. לפי הדיווח, הצו מאפשר חלוקה חד-פעמית בתשלום מזומן לפני סוף 2026, ומקורו בשינוי תנאי קרן נאמנות של 2.4 מיליארד דולר שהקימה EchoStar.\n\nלפי Wireless Estimator, שדיווח באותו יום, מדובר בכ-907 הסדרים שישולמו עד 31 בדצמבר, כאשר American Tower צפויה לקבל 525 מיליון דולר ו-SBA Communications כ-88 מיליון דולר. לפי אותו דיווח, Crown Castle, שאינה צד להסדר ואומרת שמגיעים לה יותר מ-3.5 מיליארד דולר, התנגדה, והפסידה הן ברשות התקשורת והן בבית המשפט לפשיטת רגל, ותיכנס לשנה החדשה עם תביעתה הבלתי פתורה. לפי הדיווח, ההסדרים מכסים תביעות בשווי נקוב של כ-2.8 מיליארד דולר, כ-30 סנט לדולר, לעומת תביעות של כ-8.5 מיליארד דולר לפני ההסדרים.",
+  "טקסט_en": "**Not verified against a primary source**\n\nThe US Federal Communications Commission agreed on Friday, December 18 to modify and accelerate the payout schedule for about $835 million to more than 900 claimants that reached settlements with DISH Wireless, including several tower owners and infrastructure providers, Light Reading reported on December 23, 2026. According to the report the order allows a one-time cash distribution before the end of 2026 and stems from a change to the terms of a $2.4 billion trust fund EchoStar was required to set up.\n\nWireless Estimator reported the same day that about 907 settlements can be paid by December 31, with American Tower in line for $525 million and SBA Communications about $88 million. It reported that Crown Castle, which is not a party to any settlement and says it is owed more than $3.5 billion, objected and lost both at the FCC and in bankruptcy court, and enters the new year with its claim unresolved. According to that report the settlements resolve claims with a face value of about $2.8 billion, roughly 30 cents on the dollar, against claims of about $8.5 billion before the settlements.",
   "קישור": "https://www.lightreading.com/regulatory-politics/fcc-opens-early-payout-path-for-835m-in-dish-wireless-settlements",
   "מקורות": [
    {
     "url": "https://www.lightreading.com/regulatory-politics/fcc-opens-early-payout-path-for-835m-in-dish-wireless-settlements",
     "label": "Light Reading, 23 בדצמבר 2026",
     "label_en": "Light Reading, December 23 2026"
+   },
+   {
+    "url": "https://wirelessestimator.com/articles/2026/fcc-clears-way-for-835-million-in-year-end-dish-payouts-as-crown-castle-waits-on-its-3-5-billion-claim/",
+    "label": "Wireless Estimator, 23 בדצמבר 2026",
+    "label_en": "Wireless Estimator, December 23 2026"
    }
   ],
   "source_published_date": "2026-12-18",
-  "source_date_basis": "FCC order dated Friday Dec 18, 2026, reported by Light Reading on Dec 23 with no clock time on the order; header on the order date. Twelve days old, so no push. EchoStar is off-index but Crown Castle, a creditor in the same trust, is an S&P 500 member.",
+  "source_date_basis": "Correction to the published n-16809: the Crown Castle $3.5bn line was attributed to Light Reading, which does not carry it; it comes from Wireless Estimator, now added as a second source with the American Tower and SBA figures and the claim values. Same ID and time (2026-12-18, FCC order date), no push. EchoStar is off-index; Crown Castle, a creditor in the same trust, is an S&P 500 member.",
   "תאריך": "2026-12-18",
   "הועלה": "2026-12-18",
   "history_insert": true,
@@ -76334,7 +76339,7 @@
   "_translation": {
    "en": {
     "schema_version": 1,
-    "source_hash": "6753ce4780915f88856903db15f71d5ad4a3e91b1c4656e8b1d370537d089ca9"
+    "source_hash": "e58679623a6f59026112bce5aee468af90d9dc829e62987f92387c4f0d2f6568"
    }
   }
  },
@@ -76347,18 +76352,23 @@
   "כותרת_en": "Anthropic (ANT): its second post-IPO quiet period ended, letting underwriters publish research",
   "summary": "Anthropic (ANT): הסתיים תקופת השקט שלאחר ההנפקה; החתמים רשאים לפרסם מחקר",
   "summary_en": "Anthropic (ANT): its second post-IPO quiet period ended, letting underwriters publish research",
-  "טקסט": "**Not verified against a primary source**\n\nלפי StreetInsider, שדיווח ב-29 בדצמבר 2026, פגה תקופת השקט השנייה שלאחר ההנפקה של Anthropic, ומכאן שיותר בנקים יכולים לפרסם מחקר על המניה. לפי הדיווח, המניה עלתה 1.7% במסחר הבוקר, וקרן ARK ציינה שהיא רואה ערך במניה.\n\nלפי הדיווח, תקופת השקט הראשונה פגה ב-14 בדצמבר, ואז החלו שמונה בנקים לסקר את Anthropic בדירוגי קנייה וביעדים של עד 175 דולר.",
-  "טקסט_en": "**Not verified against a primary source**\n\nAnthropic's second post-IPO quiet period expired, which allows more banks to publish research on the stock, StreetInsider reported on December 29, 2026. According to the report the shares gained 1.7% in morning trading and ARK said it sees value in the stock.\n\nThe report noted that the first quiet period ended on December 14, when eight banks began coverage with buy ratings and targets of up to $175.",
+  "טקסט": "**Not verified against a primary source**\n\nלפי StreetInsider, שדיווח ב-29 בדצמבר 2026, פגה תקופת השקט השנייה שלאחר ההנפקה של Anthropic, ומכאן שיותר בנקים יכולים לפרסם מחקר על המניה. לפי הדיווח, המניה עלתה 1.7% במסחר הבוקר והגיעה ל-156.77 דולר, מול שיא של 158.10 דולר באותו יום ושיא שנתי של 161.87 דולר.\n\nלפי הדיווח, ברט וינטון, ה-chief futurist של ARK Invest, פרסם באותו יום מקרה שווי שלפיו הטרנספורמציה הכלכלית שמובילה הבינה המלאכותית עשויה להפוך את שווי החברה, 2.1 טריליון דולר, לאטרקטיבי בדיעבד; לפי הדיווח, גם ניתוח של Zacks באותו יום הצביע על צמיחה במערכת Claude לארגונים ועל עלייה של כ-45% במניה בחודש האחרון.\n\nלפי StockAnalysis, תקופת השקט הראשונה פגה ב-14 בדצמבר, ולפחות שמונה בנקים החלו אז לסקר את Anthropic בדירוגי קנייה וביעדים שנעו בין 145 דולר של Mizuho ל-175 דולר של TD Cowen, מול מחיר סגירה של 121.64 דולר ביום שישי שלפני כן.",
+  "טקסט_en": "**Not verified against a primary source**\n\nAnthropic's second post-IPO quiet period expired, allowing more banks to publish research on the stock, StreetInsider reported on December 29, 2026. According to the report the shares gained 1.7% in morning trading and reached $156.77, against a session high of $158.10 and a 52-week high of $161.87.\n\nThe report said ARK Invest chief futurist Brett Winton published a valuation case that day arguing the economic transformation driven by artificial intelligence could make the company's $2.1 trillion valuation look attractive in retrospect, and that a Zacks analysis the same day pointed to growth in Anthropic's Claude enterprise business and a roughly 45% gain in the stock over the past month.\n\nStockAnalysis reported that the first quiet period ended on December 14, when at least eight banks began coverage with buy ratings and targets ranging from $145 at Mizuho to $175 at TD Cowen, against a close of $121.64 the preceding Friday.",
   "קישור": "https://www.streetinsider.com/Investing/Anthropic+stock+rises+as+quiet+period+ends%2C+ARK+sees+value/27521488.html",
   "מקורות": [
    {
     "url": "https://www.streetinsider.com/Investing/Anthropic+stock+rises+as+quiet+period+ends%2C+ARK+sees+value/27521488.html",
     "label": "StreetInsider, 29 בדצמבר 2026",
     "label_en": "StreetInsider, December 29 2026"
+   },
+   {
+    "url": "https://stockanalysis.com/news/anthropic-ipo-underwriters-start-coverage-buy-ratings/",
+    "label": "StockAnalysis, 14 בדצמבר 2026",
+    "label_en": "StockAnalysis, December 14 2026"
    }
   ],
   "source_published_date": "2026-12-29",
-  "source_date_basis": "StreetInsider item published Dec 29, 2026, 10:08 AM EST = 17:08 Jerusalem; header on that time. One day old, so no push. ANT is a recent IPO in the index.",
+  "source_date_basis": "Correction to the published n-16810: the December 14 first-quiet-period, eight-bank and $175 details were attributed to StreetInsider, which does not carry them; they come from StockAnalysis of December 14, now added as a second source. Same ID and time (2026-12-29 17:08), no push. ANT is a recent IPO in the index.",
   "תאריך": "2026-12-29 17:08",
   "הועלה": "2026-12-29 17:08",
   "history_insert": true,
@@ -76369,42 +76379,7 @@
   "_translation": {
    "en": {
     "schema_version": 1,
-    "source_hash": "d55161a560b4eddd474a419f5d82c5e2201e8f35103926079af1b6d17b3f842d"
-   }
-  }
- },
- {
-  "מזהה": "n-16811",
-  "category": "company",
-  "sectors": [],
-  "tags_version": 1,
-  "כותרת": "Church & Dwight (CHD): נשיא ארה\"ב עוזב ב-31 בינואר; מייקל ריד ימלא את מקומו זמנית",
-  "כותרת_en": "Church & Dwight (CHD): its US president leaves January 31, with Michael Read stepping in interim",
-  "summary": "Church & Dwight (CHD): נשיא ארה\"ב עוזב ב-31 בינואר; מייקל ריד ימלא את מקומו זמנית",
-  "summary_en": "Church & Dwight (CHD): its US president leaves January 31, with Michael Read stepping in interim",
-  "טקסט": "צ'רץ' אנד דווייט הודיעה כי צ'ארלס ר. ראופ, סמנכ\"ל בכיר ונשיא הפעילות המקומית בארה\"ב, יעזוב את החברה ב-31 בינואר 2027 ויעסוק בתחומים אחרים, כך עולה מדוח 8-K שהגישה החברה לרשות ניירות הערך האמריקאית ב-23 בדצמבר 2026.\n\nלפי הדוח, ראופ ימשיך בתפקידו ויסייע למעבר עד למועד העזיבה. מייקל ג. ריד ייקח על עצמו באחריות זמנית את תפקיד נשיא הפעילות המקומית בארה\"ב, לצד תפקידו הנוכחי כסמנכ\"ל בכיר ונשיא הפעילות הבינלאומית, וצוות החדשנות במוצרים ידווח ישירות למנכ\"ל ונשיא החברה, ריצ'רד א. דירקר, באופן זמני. הדוח אינו מוסר תנאים כספיים או הסבר מעבר לאמור.",
-  "טקסט_en": "Church & Dwight said Charles R. Raup, its Executive Vice President and U.S. Domestic President, will leave the company on January 31, 2027 to pursue outside interests, according to a Form 8-K the company filed with the SEC on December 23, 2026.\n\nAccording to the filing Raup will continue in his role and help with the transition until then. Michael G. Read will take interim responsibility as President of U.S. Domestic alongside his current role as Executive Vice President and President, International, and the product innovation team will report directly to Chief Executive Officer and President Richard A. Dierker on an interim basis. The filing gives no financial terms and no further explanation.",
-  "קישור": "https://www.sec.gov/Archives/edgar/data/313927/000119312526508751/chd-20261218.htm",
-  "מקורות": [
-   {
-    "url": "https://www.sec.gov/Archives/edgar/data/313927/000119312526508751/chd-20261218.htm",
-    "label": "דוח 8-K לרשות ניירות הערך, 23 בדצמבר 2026",
-    "label_en": "SEC Form 8-K, December 23 2026"
-   }
-  ],
-  "source_published_date": "2026-12-23",
-  "source_date_basis": "Form 8-K filed Dec 23, 2026, date of earliest event Dec 18, 2026; header on the filing date. Read directly from the SEC filing, so no unverified marker. Seven days old, so no push. CHD is an S&P 500 member.",
-  "תאריך": "2026-12-23",
-  "הועלה": "2026-12-23",
-  "history_insert": true,
-  "suppress_push": true,
-  "symbols": [
-   "CHD"
-  ],
-  "_translation": {
-   "en": {
-    "schema_version": 1,
-    "source_hash": "87d29cbcda3924ac20e16dc50173720d90baa662aa5f1114f11cc2cc53dad3f2"
+    "source_hash": "078debca10f10c252f83d1a51de071bd76520b8fd8bbef4b270bba3785e42f17"
    }
   }
  }
