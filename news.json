@@ -75701,5 +75701,40 @@
     "source_hash": "24e8c7ba8b3b01b36ad1528734859bd36c6a8c1d32dcce1ba7faca3cf6d69e9d"
    }
   }
+ },
+ {
+  "מזהה": "n-16792",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Palo Alto Networks (PANW): StoneX הוריד את הדירוג ל-Hold מ-Buy וביטל את יעד המחיר",
+  "כותרת_en": "Palo Alto Networks (PANW): StoneX cuts to Hold from Buy and withdraws its target",
+  "summary": "Palo Alto Networks (PANW): StoneX הוריד את הדירוג ל-Hold מ-Buy וביטל את יעד המחיר",
+  "summary_en": "Palo Alto Networks (PANW): StoneX cuts to Hold from Buy and withdraws its target",
+  "טקסט": "**Not verified against a primary source**\n\nלפי TheFly, שדיווח ב-30 בדצמבר 2026, הוריד האנליסט Yi Fu Lee מ-StoneX את הדירוג של Palo Alto Networks ל-Hold מ-Buy וביטל את יעד המחיר הקודם של החברה.\n\nהנימוק: החברה ממשיכה להיחשב להשקעה טובה בטווח הארוך בתחום הסייבר, אבל הדירוג המופחת משקף שינוי במודל הצמיחה, במדיניות הקצאת ההון ובתמחור שהפך תובעני. לפי האנליסט, סבב ההשוואה השנתי של תרומת CyberArk ו-Chronosphere מלמד שהצמיחה בהכנסות תתמתן מכ-38 אחוזים במחצית הראשונה של שנת הכספים 2027 ל-18 אחוזים במחצית השנייה. הרכישה המוצעת של Applied Compute ב-4.5 מיליארד דולר, והוצאות מחשוב אפשריות של פחות מ-3 מיליארד דולר עד 2030, מחלישות את התזה של מודל קל בהון.",
+  "טקסט_en": "**Not verified against a primary source**\n\nStoneX analyst Yi Fu Lee downgraded Palo Alto Networks to Hold from Buy and withdrew the firm's previous price target, TheFly reported on December 30, 2026.\n\nThe reasoning: the firm still likes the secular cybersecurity opportunity, but the lower rating reflects a changed growth model, capital allocation and an increasingly demanding valuation. The analyst says the anniversary of the revenue contribution from CyberArk and Chronosphere implies growth moderating from about 38% in the first half of fiscal 2027 to 18% in the second half. The proposed $4.5 billion acquisition of Applied Compute, plus prospective compute capital spending of under $3 billion through fiscal 2030, weaken the firm's original capital-light thesis.",
+  "קישור": "https://www.tipranks.com/news/the-fly/stonex-downgrades-palo-alto-networks-to-hold-on-demanding-valuation-thefly-news",
+  "מקורות": [
+   {
+    "url": "https://www.tipranks.com/news/the-fly/stonex-downgrades-palo-alto-networks-to-hold-on-demanding-valuation-thefly-news",
+    "label": "TheFly via TipRanks, 30 בדצמבר 2026",
+    "label_en": "TheFly via TipRanks, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "TheFly item carried by TipRanks, dated Dec 30, 2026, no clock on the page; header on the date. Fresh, so it pushes. No earlier StoneX call on Palo Alto in the archive.",
+  "תאריך": "2026-12-30",
+  "הועלה": "2026-12-30",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "PANW"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "6eceb9632dbabdbe4c81a5d30a076dec1dc975a614b505db3017e83f2e67dcd7"
+   }
+  }
  }
 ]
