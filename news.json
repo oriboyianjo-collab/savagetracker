@@ -77190,5 +77190,45 @@
     "source_hash": "e4efda02e41e7517e1ebde53fda0b4ada47a1ef448f9b09eadd1ffd9f3fd6bfc"
    }
   }
+ },
+ {
+  "מזהה": "n-16834",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Nvidia (NVDA): לפי ניו יורק טיימס, שותפים שלחו למגהספיד שבבים ב-780 מיליון דולר בלי לדעת שהיא חסומה",
+  "כותרת_en": "Nvidia (NVDA): partners shipped $780 million of chips to Megaspeed unaware of the internal block, NYT reports",
+  "summary": "Nvidia (NVDA): לפי ניו יורק טיימס, שותפים שלחו למגהספיד שבבים ב-780 מיליון דולר בלי לדעת שהיא חסומה",
+  "summary_en": "Nvidia (NVDA): partners shipped $780 million of chips to Megaspeed unaware of the internal block, NYT reports",
+  "טקסט": "ה\"ניו יורק טיימס\" דיווח ב-30 בדצמבר 2026 כי Nvidia הכניסה את Megaspeed לרשימת \"אין למכור\" פנימית באוקטובר 2025, אך לא עדכנה על כך לא את הציבור ולא את השותפים שמרכיבים את השבבים שלה בשרתים.\n\nלפי הדיווח, אותם שותפים המשיכו לשלוח ל-Megaspeed שבבי Blackwell, השבב המתקדם ביותר של החברה, בשווי של יותר מ-780 מיליון דולר, ו-Megaspeed נותרה מוצגת באתר Nvidia כשותפה מועדפת. לפי הדיווח, את הרשימה חשף היועץ המשפטי הראשי של Nvidia, טים טטר, בעדותו בקונגרס.\n\nלפי הדיווח, בסתיו 2025 עדכנו בכירים בממשל ובבית הלבן את הנשיא דונלד טראמפ במידע מודיעיני שלפיו אליס חואנג, מנכ\"לית Megaspeed, הייתה בקשר עם שירות הביטחון הממלכתי של סין, ובעלה קאנג וויי היה נכס סיני, וגם כמה מבכירי Megaspeed היו בקשר קרוב עם השירות. לפי הדיווח, הממשל לא נתן לג'נסן חואנג תדרוך הגנתי, והנשיא התייחס לפרשה כאל סקנדל מיני ולא כאל עניין ביטחוני.\n\nלפי הדיווח, ב-3 בדצמבר 2025 סיכמו טראמפ וחואנג על נתח של 25% מהכנסות ממכירת שבבים לסין, אחרי שהנשיא דרש 50% וחואנג הציע 15%. לפי הדיווח, Nvidia ביקשה לאחר מכן רישיונות יצוא למאות אלפי שבבים לאליבאבא ולבייטדאנס ולחברה חדשה בשם Maginfra. לפי הדיווח, Nvidia סירבה להגיב, בייג'ין הכחישה את טענות הריגול, ו-Megaspeed לא הגיבה לבקשת תגובה.\n\nהמשך ל-n-10099.",
+  "טקסט_en": "The New York Times reported on December 30, 2026 that Nvidia added Megaspeed to an internal \"no-sell\" list in October 2025 but told neither the public nor the partners that package its chips into servers.\n\nAccording to the report, those partners kept sending Megaspeed shipments of Blackwell, Nvidia's most advanced chip, worth more than $780 million, and Megaspeed remained listed on Nvidia's website as a preferred partner. The list was disclosed by Nvidia's general counsel, Tim Teter, in his congressional testimony, the report says.\n\nAccording to the report, in the autumn of 2025 senior administration and White House officials briefed President Donald Trump on intelligence that Alice Huang, Megaspeed's chief executive, was in contact with China's Ministry of State Security and that her husband, Kang Wei, was also a Chinese asset, with several Megaspeed executives in close contact with the agency as well. The administration did not give Jensen Huang a defensive briefing, and the president treated the matter as a sex scandal rather than a security concern, the report says.\n\nAccording to the report, on December 3, 2025 Trump and Huang settled on a 25% cut of US revenue from chip sales to China after the president proposed 50% and Huang countered with 15%. Nvidia then sought export licences for hundreds of thousands of chips for Alibaba and ByteDance and for a new company called Maginfra, according to the report. Nvidia declined to comment, Beijing denied the espionage claims, and Megaspeed did not respond to a request for comment.\n\nFollow-up to n-10099.",
+  "קישור": "https://dnyuz.com/2026/12/30/the-end-of-the-affair-a-spy-warning-trumps-silence-and-the-undoing-of-jensen-huang/",
+  "מקורות": [
+   {
+    "url": "https://dnyuz.com/2026/12/30/the-end-of-the-affair-a-spy-warning-trumps-silence-and-the-undoing-of-jensen-huang/",
+    "label": "ניו יורק טיימס, 30 בדצמבר 2026 (עותק מלא ב-DNYUZ)",
+    "label_en": "The New York Times, December 30 2026 (full syndicated copy at DNYUZ)"
+   },
+   {
+    "url": "https://www.smh.com.au/world/north-america/the-start-of-the-affair-jensen-huang-alice-huang-and-china-s-chip-pipeline-20261230-p61pag.html",
+    "label": "ניו יורק טיימס דרך Sydney Morning Herald, 30 בדצמבר 2026",
+    "label_en": "The New York Times via Sydney Morning Herald, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "NYT investigation dated Dec 30, 2026, read as a full syndicated copy (DNYUZ) plus the SMH syndication, so the Times's own text was read rather than a summary, no unverified marker; every allegation in the body is attributed to the Times. Date-only, header on the source date. Same day, so push on. Follow-up to n-10099, the Teter transcript card that first carried the no-sell list.",
+  "תאריך": "2026-12-30",
+  "הועלה": "2026-12-30 15:55",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "NVDA"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "5e6beaaa8e14f9181b57dba52569e3e3aca3144420002c7fe2b26b8c6e328ca7"
+   }
+  }
  }
 ]
