@@ -6,7 +6,7 @@ const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const grab=(a,b)=>{const i=html.indexOf(a),j=html.indexOf(b,i);assert(i>=0&&j>i,'tracking implementation markers missing');return html.slice(i,j)};
 const ctx={Intl,Date,Set,Map,Math,Number,console,US_HOLIDAYS:new Set(['2026-12-25']),US_EARLY:new Set(['2026-11-27']),tzFmt:{},quotes:{},etfP0:{},I18n:{language:'en'},haltOf:q=>q.hlt||null,iq:it=>ctx.quotes[it.sym]||null,addDays:(d,n)=>new Date(Date.parse(d+'T12:00:00Z')+n*864e5).toISOString().slice(0,10)};
 vm.createContext(ctx);
-vm.runInContext(grab('function zoned(', '// ---- US trading sessions')+grab('function usSession(', '// usable pre-market quote')+grab('function preOf(', '// v65: small extended-hours line')+grab('function etfEstimate(', 'const etfInst ='),ctx);
+vm.runInContext(grab('function zoned(', '// ---- US trading sessions')+grab('function usSession(', '// usable pre-market quote')+grab('function etDate(', '// v65: small extended-hours line')+grab('function etfEstimate(', 'const etfInst ='),ctx);
 const d={asOf:'2026-11-09',rows:[['AAA','Alpha',60],['BBB','Beta',40]]},its=d.rows.map(x=>({sym:x[0]}));
 ctx.etfP0['TST|2026-11-09']={p:{AAA:100,BBB:100}};
 let tests=0;const close=(a,b)=>assert(Math.abs(a-b)<1e-8,`${a} != ${b}`);
@@ -15,14 +15,15 @@ for(const [now,phase] of [['2026-11-10T13:00:00Z','pre'],['2026-11-10T20:00:00Z'
  const t=setup(now,phase),e=ctx.etfEstimate('TST',d,its,t);assert.equal(e.session,phase);close(e.weights.reduce((a,b)=>a+b,0),100);close(e.pct,3);close(e.covered,100);assert(!e.partial);close(e.weights[0],phase==='reg'?63/103*100:64.8/104.8*100);if(phase!=='reg')close(e.extPct,(104.8/103-1)*100);tests++;
 }
 let t=setup('2026-11-10T13:00:00Z','pre');ctx.quotes.AAA.pre.ts=t-16*60000;let e=ctx.etfEstimate('TST',d,its,t);close(e.covered,40);close(e.weights[0],63/103*100);assert(e.partial);tests++;
-t=setup('2026-11-10T13:00:00Z','pre');ctx.quotes.AAA.pre.kind='night';e=ctx.etfEstimate('TST',d,its,t);close(e.covered,40);tests++;
+t=setup('2026-11-10T13:00:00Z','pre');ctx.quotes.AAA.pre.kind='night';ctx.quotes.AAA.pre.ts=t-60000;e=ctx.etfEstimate('TST',d,its,t);close(e.covered,100);assert(!e.partial);tests++;
+t=setup('2026-11-10T13:00:00Z','pre');ctx.quotes.AAA.pre.kind='night';ctx.quotes.AAA.pre.ts=Date.parse('2026-11-09T20:00:00Z');e=ctx.etfEstimate('TST',d,its,t);close(e.covered,40);assert(e.partial);tests++;
 t=setup('2026-11-10T13:00:00Z','pre');ctx.quotes.AAA.pre.ts=t+121000;e=ctx.etfEstimate('TST',d,its,t);close(e.covered,40);tests++;
 t=setup('2026-11-10T20:00:00Z','reg');delete ctx.etfP0['TST|2026-11-09'].p.AAA;e=ctx.etfEstimate('TST',d,its,t);close(e.covered,40);assert(e.partial);ctx.etfP0['TST|2026-11-09'].p.AAA=100;tests++;
 t=setup('2026-11-10T20:00:00Z','reg');ctx.quotes.AAA.hlt='Halted';e=ctx.etfEstimate('TST',d,its,t);close(e.covered,40);assert(e.partial);tests++;
 t=setup('2026-11-10T20:00:00Z','reg');ctx.quotes.AAA.ts=t-16*60000;e=ctx.etfEstimate('TST',d,its,t);close(e.covered,40);tests++;
 ctx.quotes={};e=ctx.etfEstimate('TST',d,its,t);assert.equal(e.pct,null);assert(e.partial);close(e.weights[0],60);tests++;
 assert.equal(ctx.usSession(new Date('2026-12-25T17:00:00Z')),'closed');assert.equal(ctx.usSession(new Date('2026-11-27T19:00:00Z')),'post');tests++;
-assert(html.includes('etfEstimateHtml(estimate)'),'estimate is not connected to the displayed fund');assert(html.includes('estimate.weights'),'weights are not connected to the estimate');assert(html.includes('etfItems(etfData[etfUi.sel]).filter'),'selected fund is not in the live quote subscriptions');tests++;
+assert(html.includes('estimate = etfEstimate(t, d, its)'),'estimate is not connected to the displayed fund');assert(html.includes('estimate.weights'),'weights are not connected to the estimate');assert(html.includes('etfItems(etfData[etfUi.sel]).filter'),'selected fund is not in the live quote subscriptions');tests++;
 const report={checked_at:new Date().toISOString(),logic_tests:tests,phases:['pre','regular','after','night'],live_sample:null,warnings:[]};
 async function main(){
  if(process.argv.includes('--live')){
