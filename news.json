@@ -76532,5 +76532,43 @@
     "source_hash": "71185bb506743c5709fa013b353daa70fb9fcfa021715595939ee6287a605d1e"
    }
   }
+ },
+ {
+  "מזהה": "n-16816",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "קובה: טראמפ אומר שהשיחות עם הוואנה \"טובות מאוד\" ושארה\"ב לא תתנצל; 32 פצצות הוטלו על הנמל",
+  "כותרת_en": "Cuba: Trump calls the Havana talks \"extremely good\" and says the US will never apologise, after 32 bombs on the port",
+  "summary": "קובה: טראמפ אומר שהשיחות עם הוואנה \"טובות מאוד\" ושארה\"ב לא תתנצל; 32 פצצות הוטלו על הנמל",
+  "summary_en": "Cuba: Trump calls the Havana talks \"extremely good\" and says the US will never apologise, after 32 bombs on the port",
+  "טקסט": "**Not verified against a primary source**\n\nלפי AFP, שדיווח ב-30 בדצמבר 2026, אמר הנשיא דונלד טראמפ ביום שלישי כי מתנהלות עם קובה שיחות \"טובות מאוד\" אחרי התקיפה האמריקאית באי, בשעה שמעצמות עולם הזהירו את וושינגטון מפני פעולה צבאית נוספת.\n\nלפי The Independent, שדיווח באותו יום, אמר טראמפ בכנס של ברית ״מגן האמריקות״ בפלורידה כי מזכיר המדינה מרקו רוביו מנהל עם קובה שיחות \"טובות מאוד\", וכי ארה\"ב \"לא מתנצלת לעולם על שימוש בכוח להגנת אזרחים אמריקאים\". לפי הדיווח, מטוסים אמריקאיים הטילו 32 פצצות על נמל הוואנה.\n\nלפי הדיווח, שגריר ארה\"ב באו\"ם מייק וולץ הגן על התקיפה בדיון החירום של מועצת הביטחון ואמר שהנשיא פעל להגנת המולדת מפני איום צבאי מתגבר במרחק 90 מייל מפלורידה. לפי הדיווח, בריטניה מסרה שלא ראתה ראיות שיצדיקו את הפעולה הצבאית על פי המשפט הבינלאומי, והנשיא הקובני מיגל דיאס-קאנל כינה את ההצדקה האמריקאית \"השמצה שקרית לחלוטין\" ואמר שקובה לא פיתחה ולא רכשה נשק התקפי נגד ארה\"ב.",
+  "טקסט_en": "**Not verified against a primary source**\n\nPresident Donald Trump said on Tuesday that the United States was having \"extremely good talks\" with Cuba after its airstrikes on the island, as world powers warned Washington against further military action, AFP reported on December 30, 2026.\n\nThe Independent reported the same day that Trump, speaking at a meeting of the Shield of the Americas coalition in Florida, said Secretary of State Marco Rubio was having \"extremely good talks\" with Cuba and that the US \"never apologises for using force to defend American citizens\". It reported that American jets dropped 32 bombs on the Port of Havana.\n\nAccording to the report US ambassador to the UN Mike Waltz defended the strike at the emergency Security Council session, saying the president acted to protect the homeland from a growing military threat 90 miles from Florida. Britain said it had not seen evidence that would justify the military action in international law, and Cuban President Miguel Díaz-Canel called the American justification \"utterly slanderous and false\", saying Cuba had not developed or acquired offensive weapons intended to attack the US.",
+  "קישור": "https://www.afp.com/en/trump-hails-extremely-good-cuba-talks-world-warns-against-more-strikes",
+  "מקורות": [
+   {
+    "url": "https://www.afp.com/en/trump-hails-extremely-good-cuba-talks-world-warns-against-more-strikes",
+    "label": "AFP, 30 בדצמבר 2026",
+    "label_en": "AFP, December 30 2026"
+   },
+   {
+    "url": "https://www.the-independent.com/news/world/americas/us-cuba-trump-strikes-live-updates-attack-havana-b3109899.html",
+    "label": "The Independent, 30 בדצמבר 2026",
+    "label_en": "The Independent, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "Trump spoke on Tuesday Dec 29; AFP published Dec 30 at 11:36 and The Independent's live file is dated Dec 30 00:04 EST. Header on the reporting date. Today's item, so push on.",
+  "תאריך": "2026-12-30 13:36",
+  "הועלה": "2026-12-30 14:42",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "3df164ed25d553f522ef3a2a67c3e68ddccc4195b4eada20474d92a0022655f4"
+   }
+  }
  }
 ]
