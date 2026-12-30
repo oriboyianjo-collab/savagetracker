@@ -75558,5 +75558,40 @@
     "source_hash": "3b19047ed965faf277a3b608fe7136db0efeebc4519a5e8a58393e42bdd13759"
    }
   }
+ },
+ {
+  "מזהה": "n-16786",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Copart (CPRT): כ-40 כלי רכב עלו באש במגרש המכרזים באנטלופ, קליפורניה",
+  "כותרת_en": "Copart (CPRT): about 40 vehicles burned at its Antelope, California auction yard",
+  "summary": "Copart (CPRT): כ-40 כלי רכב עלו באש במגרש המכרזים באנטלופ, קליפורניה",
+  "summary_en": "Copart (CPRT): about 40 vehicles burned at its Antelope, California auction yard",
+  "טקסט": "כ-40 כלי רכב עלו באש בליל יום שני במגרש של Copart באנטלופ, קליפורניה, כך דיווחה KCRA ב-29 בדצמבר 2026.\n\nלפי שירות הכבאות של מחוז סקרמנטו, השריפה פרצה במתחם בכתובת 8650 אנטלופ נורת' רוד והיא הושגה תחת שליטה. לא דווח על נפגעים, והצוותים נשארו במקום כדי לכבות מוקדים חמים. לא נמסרו סיבת השריפה ולא הערכה של הנזק לרכוש או לרכבים.",
+  "טקסט_en": "About 40 vehicles caught fire on Monday night at Copart's yard in Antelope, California, KCRA reported on December 29, 2026.\n\nAccording to the Sacramento Metropolitan Fire District, the fire broke out at the facility at 8650 Antelope North Road and has been contained. No injuries were reported, and crews stayed at the scene to put out hot spots. No cause was given and no estimate of damage to the property or the vehicles was disclosed.",
+  "קישור": "https://www.kcra.com/article/40-vehicles-catch-fire-at-auto-salvage-yard-in-antelope/74807706",
+  "מקורות": [
+   {
+    "url": "https://www.kcra.com/article/40-vehicles-catch-fire-at-auto-salvage-yard-in-antelope/74807706",
+    "label": "KCRA, 29 בדצמבר 2026",
+    "label_en": "KCRA, December 29 2026"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "KCRA story updated 9:51 PM PST on Dec 28, 2026, which is 07:51 IST on Dec 29; header on that time. Two days old, so no push. Fire was Monday night, Dec 28. Read directly.",
+  "תאריך": "2026-12-29 07:51",
+  "הועלה": "2026-12-29 07:51",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "CPRT"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "254ca7e2b4048d45bb93d3978f2a7b8fd3334e0fa86a0b07caf36fbef218a321"
+   }
+  }
  }
 ]
