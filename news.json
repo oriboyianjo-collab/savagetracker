@@ -76708,5 +76708,40 @@
     "source_hash": "97a71a22f882db8ba73a88c7a00de9fa1461bdda963bdea47291ca8f1a9c22f1"
    }
   }
+ },
+ {
+  "מזהה": "n-16821",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Ciena (CIEN): התחייבויות רכש של 6.6 מיליארד דולר מול הזמנות מחייבות של 4.1 מיליארד",
+  "כותרת_en": "Ciena (CIEN): $6.6 billion of supplier commitments against $4.1 billion of firm orders",
+  "summary": "Ciena (CIEN): התחייבויות רכש של 6.6 מיליארד דולר מול הזמנות מחייבות של 4.1 מיליארד",
+  "summary_en": "Ciena (CIEN): $6.6 billion of supplier commitments against $4.1 billion of firm orders",
+  "טקסט": "**Not verified against a primary source**\n\nלפי Fifty Degrees, שדיווח ב-30 בדצמבר 2026, עמדו ל-Ciena ב-31 באוקטובר 2026 התחייבויות רכש של 6.6 מיליארד דולר כלפי יצרנים קבלניים וספקי רכיבים, לעומת 4.1 מיליארד דולר של הזמנות לקוחות שאינן ניתנות לביטול, לפי הדוח השנתי שהגישה החברה לרשות ניירות הערך ב-11 בדצמבר 2026.\n\nלפי הדיווח, שנה קודם לכן, ב-1 בנובמבר 2025, עמדו שני הנתונים על 2.1 מיליארד דולר כל אחד, כך שהתחייבויות הספקים גדלו פי 3.1 בתוך שנים עשר חודש וההזמנות שנכללות בהתחייבויות הביצוע גדלו פי 1.95. לפי הדיווח, אותו דוח הצביע על צבר הזמנות שיא של 10.9 מיליארד דולר, לעומת 5.0 מיליארד דולר, ומהם כ-6.8 מיליארד דולר מחוץ להזמנות הלקוחות שאינן ניתנות לביטול. לפי הדיווח, הכנסות שנת הכספים 2026 עמדו על 6.466 מיליארד דולר, עלייה של 35.6% מ-4.770 מיליארד דולר.",
+  "טקסט_en": "**Not verified against a primary source**\n\nCiena had $6.6 billion of purchase commitments to contract manufacturers and component suppliers on October 31, 2026, against $4.1 billion of non-cancelable customer orders, according to its annual report filed with the SEC on December 11, 2026, Fifty Degrees reported on December 30, 2026.\n\nAccording to the report both figures stood at $2.1 billion a year earlier, on November 1, 2025, so supplier commitments rose 3.1 times in twelve months while the orders counted as remaining performance obligations rose 1.95 times. The same filing reported a record order backlog of $10.9 billion, up from $5.0 billion, of which about $6.8 billion sat outside the non-cancelable customer orders. Fiscal 2026 revenue was $6.466 billion, up 35.6% from $4.770 billion.",
+  "קישור": "https://fifty.degree/news/2026-12-30-ciena-6-6b-supplier-commitments-4-1b-firm-orders/",
+  "מקורות": [
+   {
+    "url": "https://fifty.degree/news/2026-12-30-ciena-6-6b-supplier-commitments-4-1b-firm-orders/",
+    "label": "Fifty Degrees, 30 בדצמבר 2026",
+    "label_en": "Fifty Degrees, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "Analysis published Dec 30, 2026 at 15:58 GST, based on the 10-K filed Dec 11, 2026 for the period ended Oct 31, 2026; header on the publication date. Nineteen days after the filing, so no push.",
+  "תאריך": "2026-12-30 13:58",
+  "הועלה": "2026-12-30 14:54",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "CIEN"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "ab809eceee97b67a94760047db68919aa6639c28244ea823eb2ecd4291bd7760"
+   }
+  }
  }
 ]
