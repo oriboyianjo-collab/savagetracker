@@ -77001,5 +77001,38 @@
     "source_hash": "0a8de464bdbc1b343c249ce1ca933f5602be6193a6f6224facd4184246e7aa5f"
    }
   }
+ },
+ {
+  "מזהה": "n-16829",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "רוסיה ואוקראינה החלו את השלב האחרון של חילופי השבויים: 700 מכל צד בבלארוס עד יום חמישי",
+  "כותרת_en": "Russia and Ukraine begin the final stage of the prisoner swap: 700 from each side in Belarus through Thursday",
+  "summary": "רוסיה ואוקראינה החלו את השלב האחרון של חילופי השבויים: 700 מכל צד בבלארוס עד יום חמישי",
+  "summary_en": "Russia and Ukraine begin the final stage of the prisoner swap: 700 from each side in Belarus through Thursday",
+  "טקסט": "**Not verified against a primary source**\n\nרוסיה ואוקראינה החלו ב-30 בדצמבר את השלב האחרון של חילופי השבויים הגדולים ביותר במלחמה, לפי סוכנויות הידיעות הרוסיות RIA Novosti ו-TASS.\n\nלפי הדיווח, 700 שבויים מכל צד אמורים לעבור בבלארוס עד יום חמישי, וזו השלמה של חילופים שנועדו להחזיר הביתה יותר מ-3,400 שבויים בדצמבר.\n\nלפי הדיווח, חרף החילופים המתוכננים ניתקו מתקפות טילים ורחפנים רוסיות את אספקת המים והחשמל בחלקים מקייב ובאזורים בארבעה מחוזות נוספים, כך מסר נשיא אוקראינה וולודימיר זלנסקי ב-30 בדצמבר.\n\nהחילוף נועד להיערך ב-30-31 בדצמבר, כשבועיים אחרי החילוף הקודם שבו שבו הביתה 500 שבויים מכל צד ב-15 בדצמבר ו-502 מכל צד למחרת.\n\nהמשך ל-n-16649.",
+  "טקסט_en": "**Not verified against a primary source**\n\nRussia and Ukraine began the final stage of their largest prisoner of war swap on December 30, according to the Russian state news agencies RIA Novosti and TASS.\n\nAccording to the report, 700 prisoners from each side are due to be exchanged in Belarus through Thursday, completing exchanges aimed at bringing home a total of just over 3,400 prisoners in December.\n\nAccording to the report, despite the planned exchange Russian missile and drone attacks knocked out water and power supply in parts of Kyiv and in areas of four other regions, President Volodymyr Zelenskyy said on December 30.\n\nThe exchange was scheduled for December 30-31, about two weeks after the previous one, in which 500 prisoners from each side returned home on December 15 and 502 from each side the following day.\n\nFollow-up to n-16649.",
+  "קישור": "https://apnews.com/article/russia-ukraine-war-attack-prisoner-swap-ceasefire-d0b8232d8d353420dae9849ba5166116",
+  "מקורות": [
+   {
+    "url": "https://apnews.com/article/russia-ukraine-war-attack-prisoner-swap-ceasefire-d0b8232d8d353420dae9849ba5166116",
+    "label": "AP, 30 בדצמבר 2026",
+    "label_en": "AP, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "AP report dated Dec 30, 2026, date-only, no clock time; header on the source date. Swap start attributed to Russian state agencies RIA Novosti and TASS, so the unverified marker leads both bodies. Same day, so push on. Follow-up to n-16649, which carded the plan.",
+  "תאריך": "2026-12-30",
+  "הועלה": "2026-12-30 15:20",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "1d9865be57a2491f3e7ce9e8fc1a6d21a12eb16586bc119443743d46809b5910"
+   }
+  }
  }
 ]
