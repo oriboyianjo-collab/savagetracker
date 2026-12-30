@@ -78092,5 +78092,40 @@
     "source_hash": "67d9f6664bcbebbb0eea6b9937ceb901efc5a4d92c2ac275c6fcca83048c31ff"
    }
   }
+ },
+ {
+  "מזהה": "n-16858",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Alliant Energy (LNT): ‏FERC הורתה להתחיל בהורדת מפלס מאגר לייק ויסקונסין עד 11 בינואר בגלל חלחול בסכר",
+  "כותרת_en": "Alliant Energy (LNT): FERC orders a Lake Wisconsin reservoir drawdown to begin by January 11 over dam seepage",
+  "summary": "Alliant Energy (LNT): ‏FERC הורתה להתחיל בהורדת מפלס מאגר לייק ויסקונסין עד 11 בינואר בגלל חלחול בסכר",
+  "summary_en": "Alliant Energy (LNT): FERC orders a Lake Wisconsin reservoir drawdown to begin by January 11 over dam seepage",
+  "טקסט": "אליאנט אנרג'י מסרה כי רשות האנרגיה הפדרלית של ארצות הברית (FERC) הודיעה לה ב-15 בדצמבר 2026 כי עליה להתחיל בהורדת מפלס מאגר לייק ויסקונסין עד 11 בינואר 2027. לפי ההודעה, הצעד מגיע לאחר הערכה עדכנית של סכר פריירי דו סאק, כ-30 מייל צפון-מערבית למדיסון, שיוצר את המאגר, ולפיה המצב אינו מהווה מצב חירום לבטיחות הסכר, אך החברה נדרשת להורדה חלקית של המפלס.\n\nלפי ההודעה, במהלך ניטור שגרתי זיהו מומחי החברה חלחול בסכר. לפי ההודעה, חלחול במידה מסוימת הוא תקין וצפוי בסכרים מסוג זה, אך המהנדס הראשי לבטיחות סכרים ומנהל ההידרו של החברה קבעו שרמות החלחול גבוהות מהרגיל, והחברה עדכנה את FERC מיד והחלה להתייעץ עם מומחים חיצוניים. לפי ההודעה, החברה יישמה כמה פתרונות קצרי טווח להקלת החלחול ופועלת לפתרון ארוך טווח.\n\nסגן נשיא החברה לייצור ואסטרטגיית גז, ג'יי.פי. ברומונד, מסר כי \"הסכר יציב\" והחברה ממשיכה לפעול לפתרון ארוך טווח שימנע סחיפה, נזק פנימי או בעיות מבניות, וכי הסכר פועל בבטחה יותר מ-100 שנה. לפי ההודעה, עם תחילת הורדת המפלס מבקשת החברה מבתי עסק ותושבים לסגור את נקודות השיט לנוחות הציבור ולשם הגנה על משאבי האזור, והחברה נמצאת בקשר עם FERC, עם מחלקת משאבי הטבע של ויסקונסין ועם רשויות פדרליות, מדינתיות ומקומיות נוספות.",
+  "טקסט_en": "Alliant Energy said the Federal Energy Regulatory Commission notified it on December 15, 2026 that it must begin drawdown of the Lake Wisconsin reservoir by January 11, 2027. According to the release, the step follows FERC's latest evaluation of the Prairie du Sac Dam, about 30 miles northwest of Madison, which creates the reservoir, and FERC found that conditions do not constitute a dam safety emergency while requiring a partial drawdown.\n\nAccording to the release, Alliant's experts identified seepage at the dam during routine monitoring. While some seepage is normal and expected at dams of this design, the company's chief dam safety engineer and manager of hydro determined the seepage levels were elevated, and Alliant informed FERC promptly and began consulting outside experts. According to the release, Alliant has implemented several near-term measures to alleviate the seepage while working toward a long-term solution.\n\nJP Brummond, vice president of generation and gas strategy, said \"the dam remains stable\" and the company continues to work toward a long-term resolution to prevent erosion, internal damage or structural issues, adding that the dam has run safely for more than 100 years. According to the release, as the drawdown begins Alliant is asking residents and businesses to close boat landings for public safety and to protect area resources, and the company is in close communication with FERC, the Wisconsin DNR and other federal, state and local agencies.",
+  "קישור": "https://www.alliantenergy.com/news/news-center/2026/12/122926-pds-update",
+  "מקורות": [
+   {
+    "url": "https://www.alliantenergy.com/news/news-center/2026/12/122926-pds-update",
+    "label": "Alliant Energy, 29 בדצמבר 2026",
+    "label_en": "Alliant Energy, December 29 2026"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "Alliant dated the release Dec 29, 2026 without a clock time, which is past the 18-hour line, so the card goes in at the source date with no push. Read from the company release itself, so no unverified marker.",
+  "תאריך": "2026-12-29",
+  "הועלה": "2026-12-30 19:05",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "LNT"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "b9a3102322b2d38fd63203453931e7c047dd4aa9f3ffb2fb2941b0bafde0e5bf"
+   }
+  }
  }
 ]
