@@ -75082,10 +75082,15 @@
   "כותרת_en": "Meta (META): drops its appeal against a €25 million fine from Italy's privacy regulator",
   "summary": "Meta (META): משכה את הערעור על קנס של 25 מיליון אירו מהרשות לפרטיות באיטליה",
   "summary_en": "Meta (META): drops its appeal against a €25 million fine from Italy's privacy regulator",
-  "טקסט": "מטא משכה את הערעור שהגישה נגד רשות הגנת המידע האיטלקית (Garante), וכך נכנסה לתוקף החלטה 609/2024 של הרשות, שהטילה על החברה קנס של 25 מיליון אירו. לפי ANSA, שדיווחה ב-30 בדצמבר 2026 מרומא, הכסף ייגבה על ידי המדינה האיטלקית.\n\nההחלטה נוגעת לפרקטיקות פרטיות של החברה, שבבעלותה פייסבוק, וואטסאפ ואינסטגרם. המחלוקת נגעה לנתונים שנאספו בפייסבוק ובאינסטגרם לקראת הבחירות הכלליות ב-2022.",
-  "טקסט_en": "Meta has dropped its appeal against Italy's data protection authority, the Garante, which puts the authority's ruling 609/2024 into effect and makes a €25 million fine enforceable. ANSA reported from Rome on December 30, 2026 that the funds will be collected by the Italian state.\n\nThe ruling concerns the privacy practices of the company that owns Facebook, WhatsApp and Instagram. The dispute concerned data collected on Facebook and Instagram in the run-up to the 2022 general election.",
-  "קישור": "https://www.ansa.it/english/news/business/2026/12/30/meta-faces-25-mn-fine-as-group-drops-legal-challenge-agst-italian-privacy_96f56a1b-fdaf-48f0-a144-7b98bc4b36d6.html",
+  "טקסט": "מטא משכה את התביעה שהגישה נגד רשות הגנת המידע האיטלקית (Garante), וכך נכנס לתוקף החלטה מספר 609/2024 של הרשות, שהטיל על החברה קנס של 25 מיליון אירו שייגבה על ידי המדינה האיטלקית, כך הודיעה הרשות ב-30 בדצמבר 2026.\n\nלפי הודעת הרשות, בספטמבר 2022, חמישה ימים לפני הבחירות הפוליטיות, הפעילה מטא בפייסבוק ובאינסטגרם קמפיין לאיסוף נתונים בשם Election Day Information, בלי שנתנה למשתמשים מידע ברור על השימוש בנתונים, על שמירתם ועל איסופם מחדש לאחר מכן. הרשות קבעה הפרות של תקנת ה-GDPR על ידי Meta Platforms Ireland Limited: העדר בסיס חוקי הולם, הפרת עקרונות החוקיות וההגינות, והיעדר שיתוף פעולה עם הרשות, שאליה נמסרו תשובות כלליות ומטעות.\n\nהרשות ציינה כי בגזירת הקנס נלקחו בחשבון גם הפרות קודמות שמצאה אצל מטא. ההתנגדות של מטא התמקדה בטענה שהרשות האירית היא המוסמכת, ולא במהות, אולם גם הרשות האירית עצמה אישרה את סמכותה של הרשות האיטלקית.",
+  "טקסט_en": "Meta has withdrawn its court case against Italy's data protection authority, the Garante, which puts the authority's ruling 609/2024 into effect and makes its €25 million fine enforceable, with the funds to be collected by the Italian state, the Garante said on December 30, 2026.\n\nAccording to the authority, in September 2022, five days before the national elections, Meta ran a data collection campaign on Facebook and Instagram called Election Day Information without giving users clear information about how the data would be used, kept and re-aggregated afterwards. The Garante found violations of the GDPR by Meta Platforms Ireland Limited: no adequate legal basis, breaches of the lawfulness and fairness principles, and a failure to cooperate with the authority, to which it gave generic and misleading responses.\n\nThe authority cited earlier violations it had found at Meta in setting the fine. Meta's objections centred on the claim that the Irish authority was competent rather than on the substance, and the Irish authority itself confirmed the Italian regulator's competence.",
+  "קישור": "https://www.garanteprivacy.it/web/guest/home/docweb/-/docweb-display/docweb/10343332",
   "מקורות": [
+   {
+    "url": "https://www.garanteprivacy.it/web/guest/home/docweb/-/docweb-display/docweb/10343332",
+    "label": "Garante Privacy, 30 בדצמבר 2026",
+    "label_en": "Garante Privacy, December 30 2026"
+   },
    {
     "url": "https://www.ansa.it/english/news/business/2026/12/30/meta-faces-25-mn-fine-as-group-drops-legal-challenge-agst-italian-privacy_96f56a1b-fdaf-48f0-a144-7b98bc4b36d6.html",
     "label": "ANSA, 30 בדצמבר 2026",
@@ -75093,18 +75098,18 @@
    }
   ],
   "source_published_date": "2026-12-30",
-  "source_date_basis": "ANSA dateline Rome, 30 December 2026, 11:45 CET = 12:45 Jerusalem. Today's item, so push on.",
+  "source_date_basis": "In-place update of n-16773, same ID and time (2026-12-30 12:45), no push. Primary Garante release dated 30 December 2026 added and made the lead source; ANSA kept as the second source. ANSA dateline Rome 11:45 CET = 12:45 Jerusalem.",
   "תאריך": "2026-12-30 12:45",
   "הועלה": "2026-12-30 12:45",
   "history_insert": false,
-  "suppress_push": false,
+  "suppress_push": true,
   "symbols": [
    "META"
   ],
   "_translation": {
    "en": {
     "schema_version": 1,
-    "source_hash": "01f93186c4aaee8f263c520bbb64fb5dc7d72ba9b43451eb9ebb9a63d5f72233"
+    "source_hash": "57c195d48be48c0e167fc2e88498767f34f6ba5c429a000e97aa6dde1d25cd2c"
    }
   }
  },
