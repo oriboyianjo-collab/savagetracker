@@ -75492,41 +75492,6 @@
   }
  },
  {
-  "מזהה": "n-16783",
-  "category": "company",
-  "sectors": [],
-  "tags_version": 1,
-  "כותרת": "Amazon (AMZN): הסכם עם סטארט-אפ הבינה המלאכותית Instinct להצגת המלצות קנייה ב-Alexa",
-  "כותרת_en": "Amazon (AMZN): deal with AI startup Instinct to show Alexa shopping recommendations",
-  "summary": "Amazon (AMZN): הסכם עם סטארט-אפ הבינה המלאכותית Instinct להצגת המלצות קנייה ב-Alexa",
-  "summary_en": "Amazon (AMZN): deal with AI startup Instinct to show Alexa shopping recommendations",
-  "טקסט": "לפי CNBC, שדיווח ב-21 בדצמבר 2026, אמזון חתמה על הסכם עם סטארט-אפ הבינה המלאכותית Instinct שלפיו יוצגו המלצות קנייה של אלכסה בסוכן הטקסטואלי ובאפליקציה של החברה.\n\nלפי הדיווח זהו היפוך מגמה בולט: אמזון חסמה עד כה את הגישה לאתר שלה לכל סוכני בינה מלאכותית חיצוניים. האינטגרציה לא מאפשרת ל-Instinct לקנות מוצרים באמזון בשם המשתמש, אלא מפנה אותו לאתר ולאפליקציה של אמזון כדי להשלים את הרכישה.",
-  "טקסט_en": "Amazon has struck a deal with the AI startup Instinct under which Alexa shopping recommendations will appear in Instinct's text-based agent and app, CNBC reported on December 21, 2026.\n\nThe report calls it a marked reversal: Amazon had blocked all external AI agents from accessing its site. The integration stops short of letting Instinct buy Amazon products on a user's behalf, and instead sends the user to Amazon's website and app to complete the purchase.",
-  "קישור": "https://www.cnbc.com/2026/12/21/amazon-instinct-ai-agent.html",
-  "מקורות": [
-   {
-    "url": "https://www.cnbc.com/2026/12/21/amazon-instinct-ai-agent.html",
-    "label": "CNBC, 21 בדצמבר 2026",
-    "label_en": "CNBC, December 21 2026"
-   }
-  ],
-  "source_published_date": "2026-12-21",
-  "source_date_basis": "CNBC story by Annie Palmer published Dec 21, 2026, 9:22 AM ET (16:22 IST), updated the same evening. Nine days old, so it is carded at source time with no push. Read directly. No earlier Amazon-Instinct card in the archive.",
-  "תאריך": "2026-12-21 16:22",
-  "הועלה": "2026-12-21 16:22",
-  "history_insert": true,
-  "suppress_push": true,
-  "symbols": [
-   "AMZN"
-  ],
-  "_translation": {
-   "en": {
-    "schema_version": 1,
-    "source_hash": "f53ff20b6b002b6ead1829830526cf0a7c2d59d8115fa55f810e4577e50cd1ea"
-   }
-  }
- },
- {
   "מזהה": "n-16784",
   "category": "company",
   "sectors": [],
