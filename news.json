@@ -76196,5 +76196,75 @@
     "source_hash": "15ad4894c09514be65f299c49ddc13c7812261b5fe2eee6a08dade4b21a286ae"
    }
   }
+ },
+ {
+  "מזהה": "n-16806",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Tractor Supply (TSCO): פתיחה בינואר בקנזס סיטי, בשטח של חנות JoAnn לשעבר",
+  "כותרת_en": "Tractor Supply (TSCO): January opening in Kansas City in a former JoAnn store",
+  "summary": "Tractor Supply (TSCO): פתיחה בינואר בקנזס סיטי, בשטח של חנות JoAnn לשעבר",
+  "summary_en": "Tractor Supply (TSCO): January opening in Kansas City in a former JoAnn store",
+  "טקסט": "**Not verified against a primary source**\n\nלפי Kansas City Business Journal, שדיווח ב-30 בדצמבר 2026, מתכננת Tractor Supply לפתוח בינואר חנות בקנזס סיטי בשטח שבו פעלה קודם חנות הרשת JoAnn Fabrics and Crafts.\n\nלפי הדיווח, השטח הוא בניין בשטח של 35,353 רגל רבוע, גדול בהרבה מהחנות האופיינית של הרשת, והערכת שווי היתר הבנייה בעיריות עומדת על 1.6 מיליון דולר. לא נמסר מספר העובדים או עלות ההשקעה בחנות.",
+  "טקסט_en": "**Not verified against a primary source**\n\nTractor Supply plans a January opening in Kansas City in space previously occupied by JoAnn Fabrics and Crafts, the Kansas City Business Journal reported on December 30, 2026.\n\nAccording to the report the building is 35,353 square feet, far larger than the company's typical store, and city filings put the building permit valuation at $1.6 million. No employee count or investment figure for the store was given.",
+  "קישור": "https://www.bizjournals.com/kansascity/news/2026/12/30/former-joann-fabrics-in-kc-lands-tenant.html",
+  "מקורות": [
+   {
+    "url": "https://www.bizjournals.com/kansascity/news/2026/12/30/former-joann-fabrics-in-kc-lands-tenant.html",
+    "label": "Kansas City Business Journal, 30 בדצמבר 2026",
+    "label_en": "Kansas City Business Journal, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "Kansas City Business Journal story dated Dec 30, 2026, no clock time; header on the date. Today's item, so push on. TSCO is an S&P 500 member.",
+  "תאריך": "2026-12-30",
+  "הועלה": "2026-12-30",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "TSCO"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "87d30678a924b78ceebcda79984fbd9f3eeb86ee01b08c508bd9116e48df9a89"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16807",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Waste Management (WM): שריפה בתחנת מעבר במרשפילד, החקירה נמשכת",
+  "כותרת_en": "Waste Management (WM): fire at its Marshfield transfer station, investigation ongoing",
+  "summary": "Waste Management (WM): שריפה בתחנת מעבר במרשפילד, החקירה נמשכת",
+  "summary_en": "Waste Management (WM): fire at its Marshfield transfer station, investigation ongoing",
+  "טקסט": "**Not verified against a primary source**\n\nלפי 715Newsroom, שדיווח ב-30 בדצמבר 2026, פרצה לפנות בוקר שריפה בתחנת המעבר של Waste Management במרשפילד, והחקירה נמשכת. לא דווח על נפגעים או על נזק מבני.\n\nלפי הדיווח, צוותי כיבוי הוזעקו לכתובת ב-South Hume Avenue זמן קצר לפני 3:20 לפנות בוקר ומצאו אש בוערת בערימת אשפה גדולה. מערכת הספרינקלרים של המבנה סייעה לבלום את האש עד הגעתם, והצוותים, בסיוע מפעיל ציוד של Waste Management, פיזרו את האשפה וכיבו את השריפה.",
+  "טקסט_en": "**Not verified against a primary source**\n\nA fire broke out early in the morning at Waste Management's transfer station in Marshfield and the investigation is ongoing, 715Newsroom reported on December 30, 2026. No injuries or structural damage were reported.\n\nAccording to the report Marshfield Fire and Rescue responded to the facility on South Hume Avenue shortly before 3:20 a.m. and found a fire burning inside a large pile of garbage. The building's sprinkler system helped contain the fire until crews arrived, and crews, assisted by a Waste Management equipment operator, spread out the garbage and put the fire out.",
+  "קישור": "https://715newsroom.com/2026/12/30/fire-at-waste-management-transfer-station-under-investigation/",
+  "מקורות": [
+   {
+    "url": "https://715newsroom.com/2026/12/30/fire-at-waste-management-transfer-station-under-investigation/",
+    "label": "715Newsroom, 30 בדצמבר 2026",
+    "label_en": "715Newsroom, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "715Newsroom story dated Dec 30, 2026, no clock time; header on the date. Fire reported shortly before 3:20 a.m. that day. Today's item, so push on. WM is an S&P 500 member.",
+  "תאריך": "2026-12-30",
+  "הועלה": "2026-12-30",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "WM"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "903615dad87835e23ecb5b894da358f368edac0d97bdf3365f38742ef9bdf263"
+   }
+  }
  }
 ]
