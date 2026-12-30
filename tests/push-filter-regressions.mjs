@@ -505,5 +505,46 @@ for (const withState of [false, true]) {
     && ps.isStatement('החברה הצהירה כי תסגור מפעל') === true);
 }
 
+
+// --- 4.8 US scope: אמריקאי forms and the named US data publishers (Ori, 30.12.2026) ---
+{
+  const it = (id, over = {}) => ({ 'מזהה': id, category: 'macro', 'תאריך': '2026-12-01', 'הועלה': '2026-12-01 12:00', 'מקורות': [{ label: 'Reuters' }], ...over });
+  const S = (a) => ps.score(ps.toScorerArticle(a), { rank: RANK });
+
+  const us = [
+    ['4.8: an אמריקאי GDP headline is US data', 'תמ"ג אמריקאי צמח ב-2.8% ברבעון השלישי, מעל הצפי', 'macro_us_key'],
+    ['4.8: an EIA inventory headline is US data', 'EIA: מלאי הנפט ירד ב-3 מיליון חביות', 'macro_us'],
+    ['4.8: an API inventory headline is US data', 'API: מלאי הנפט הגולמי עלה ב-1.2 מיליון חביות', 'macro_us'],
+    ['4.8: a Census retail sales headline is US data', 'Census: מכירות קמעונאיות בארה"ב עלו ב-0.4% בנובמבר', 'macro_us'],
+    ['4.8: a Baker Hughes rig count headline is US data', 'Baker Hughes: מספר אסדות הקידוח ירד ב-2 ל-412', 'macro_us'],
+    ['4.8: a DOE inventory headline is US data', 'DOE: מלאי הנפט האסטרטגי ירד ב-1.5 מיליון חביות', 'macro_us'],
+  ];
+  for (const [name, title, type] of us) {
+    const sc = S(it('u', { 'כותרת': title }));
+    ok(name, sc.type === type && sc.ineligible === false, JSON.stringify({ type: sc.type, score: sc.score, why: sc.why }));
+  }
+  const latam = [
+    ['4.8: a דרום אמריקאי GDP headline is not US data', 'תמ"ג דרום אמריקאי צמח ב-1.8% ברבעון השלישי'],
+    ['4.8: an אמריקה הלטינית inflation headline is not US data', 'האינפלציה באמריקה הלטינית עלתה ל-5% בנובמבר'],
+    ['4.8: a מרכז אמריקאי headline is not US data', 'יצוא מרכז אמריקאי עלה ב-6% באוקטובר'],
+    ['4.8: a לטינו-אמריקאי headline is not US data', 'המטבע הלטינו-אמריקאי נחלש ב-2% מול הדולר'],
+  ];
+  for (const [name, title] of latam) {
+    const sc = S(it('l', { 'כותרת': title }));
+    ok(name, !['macro_us', 'macro_us_key'].includes(sc.type), JSON.stringify({ type: sc.type, score: sc.score }));
+  }
+  const mixed = [
+    ['4.8: a headline naming ארה"ב and אמריקה הלטינית stays US', 'ארה"ב: היצוא לאמריקה הלטינית עלה ב-4% בנובמבר', 'macro_us'],
+    ['4.8: a headline naming EIA and דרום אמריקה stays US', 'EIA: מלאי הנפט בדרום אמריקה ירד ב-3 מיליון חביות', 'macro_us'],
+  ];
+  for (const [name, title, type] of mixed) {
+    const sc = S(it('m', { 'כותרת': title }));
+    ok(name, sc.type === type, JSON.stringify({ type: sc.type, score: sc.score }));
+  }
+  const de = S(it('g', { 'כותרת': 'התפוקה התעשייתית בגרמניה עלתה ב-1.1% באוקטובר' }));
+  ok('4.8: a non-US data headline is not typed as US data', !['macro_us', 'macro_us_key'].includes(de.type),
+    JSON.stringify({ type: de.type, score: de.score }));
+}
+
 console.log(failed ? failed + ' FAILURES' : 'ALL PASS');
 process.exit(failed ? 1 : 0);

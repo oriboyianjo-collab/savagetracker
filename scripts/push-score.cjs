@@ -164,7 +164,15 @@ function detect(t, a, rank) {
   if (macroItem || /הפד|ECB|בנק ישראל|BoJ|BoE/.test(t)) {
     const cb = /החליט|הותיר|הותירה|העלה את הריבית|הוריד את הריבית|החלטת ריבית|הפחית[הה]? ריבית|העלתה ריבית/.test(t) && /ריבית/.test(t) && !stmt && !/דרישה|דרישתו|דורש|חזר|קורא|אין החלטה|ללא החלטה/.test(t);
     if (cb) return { type: 'cb', base: /הפד|Fed|FOMC/.test(t) ? 84 : /ECB|BoE|BoJ|בנק ישראל|בנק אנגליה|בנק יפן/.test(t) ? 66 : 28 };
-    const us = /ארה"?ב|ארה״ב|ארצות הברית|BEA|BLS/.test(t);
+    // US scope also covers the אמריקאי forms and the named US data publishers (Ori, 30.12.2026), so an
+    // "אמריקאי" GDP line or an EIA/API/DOE/Census/Baker Hughes release is typed as US data, not macro_other.
+    const usForms = /ארה"?ב|ארה״ב|ארצות הברית|אמריקא|BEA|BLS|\bAPI\b|\bEIA\b|\bDOE\b|Census|Baker Hughes/;
+    // אמריקה also names Latin America: דרום אמריקה, מרכז אמריקה, אמריקה הלטינית and לטינו-אמריקה are not US
+    // headlines, so those must not be typed as US data (Ori, 30.12.2026).
+    const nonUsAmerica = /(?:דרום|מרכז|לטינו[\s-]?)\s*אמריק[א-ת]*|אמריקה הלטינית/g;
+    // Strip those forms out of the text and test what is left, so a headline that names ארה"ב or EIA alongside
+    // אמריקה הלטינית stays US: only the America form itself must not count.
+    const us = usForms.test(t.replace(nonUsAmerica, ' '));
     const big = /CPI|PCE|מדד המחירים לצרכן|מדד המחירים ליצרן|אינפלציית|תמ"?ג|GDP|NFP|דוח התעסוקה|משרות (שנוספו|חדשות)|שיעור האבטלה|ריבית הפד/.test(t) && !/אמון|ציפיות|תביעות|JOLTS|משרות פנויות|מניות|חוזי|Nikkei|שימוע/.test(t);
     const sur = /מעל (ה)?(צפי|תחזית|הציפיות|קונצנזוס)|מתחת ל(צפי|תחזית|ציפיות|קונצנזוס)|הפתיע|לעומת צפי|מול צפי|לעומת תחזית/.test(t);
     // Inventory/stockpile words type a headline as macro data only alongside a named publisher, so a generic
