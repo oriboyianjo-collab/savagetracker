@@ -80529,5 +80529,50 @@
     "source_hash": "6cebded979f78ca5739eb590e62d987c0bdf9d2de8ab4e4f5127f9ff14892604"
    }
   }
+ },
+ {
+  "מזהה": "n-16721",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "יוניון פסיפיק (UNP): 21 קרונות ירדו מהפסים בבייטאון שבטקסס וחסמו את כביש 146 רוב היום; אין נפגעים והקרונות ריקים",
+  "כותרת_en": "Union Pacific (UNP): 21 railcars derailed in Baytown, Texas, closing Highway 146 for most of a day; no injuries and the cars were empty",
+  "summary": "יוניון פסיפיק (UNP): 21 קרונות ירדו מהפסים בבייטאון שבטקסס וחסמו את כביש 146 רוב היום; אין נפגעים והקרונות ריקים",
+  "summary_en": "Union Pacific (UNP): 21 railcars derailed in Baytown, Texas, closing Highway 146 for most of a day; no injuries and the cars were empty",
+  "טקסט": "**Not verified against a primary source**\n\nעשרים ואחת קרונות של יוניון פסיפיק ירדו מהפסים סמוך לשעה 9:00 ב-28 בדצמבר בבייטאון שבטקסס, כ-25 מייל ממזרח ליוסטון, סמוך לכביש 146 ולפאינהרסט דרייב מדרום לקילגור פארקווי, כך מסרה החברה. בצילומי אוויר נראו כמה קרונות הפוכים וחלקם נשענים על הגשר שמעל הכביש.\n\nמכבי האש של בייטאון מסרו תחילה שהקרונות נשאו סחורה יבשה בתפזורת שאינה מסוכנת, ויוניון פסיפיק אישרה לאחר מכן שהם היו ריקים. לא דווח על נפגעים. מחלקת התחבורה של טקסס סגרה את כביש 146 מדרום לקילגור פארקווי וגם את כביש Farm-to-Market 565; צוותים השתמשו במנופים כדי להעמיד את הקרונות, וחברת CenterPoint אנרג'י אבטחה קווי חשמל החוצים את הכביש. שירותי החירום של מחוז צ'יימברס הודיעו ב-5:10 ב-29 בדצמבר שהכביש נפתח מחדש.\n\nיוניון פסיפיק מסרה שהסיבה, מהירות הרכבת ונקודת הירידה מהפסים נמצאות בחקירה. כעשרה קרונות של יוניון פסיפיק ירדו מהפסים בשכונת פיפת' וורד ביוסטון ב-25 בנובמבר.",
+  "טקסט_en": "**Not verified against a primary source**\n\nTwenty-one Union Pacific railcars derailed around 9 a.m. on December 28 in Baytown, Texas, about 25 miles east of Houston, near Highway 146 and Pinehurst Drive just south of Kilgore Parkway, the railroad said. Aerial footage showed several cars overturned and some leaning on the trestle above the highway.\n\nThe Baytown Fire Department first said the cars carried non-hazardous dry bulk goods, and Union Pacific later confirmed they were empty. No injuries were reported. The Texas Department of Transportation closed Highway 146 south of Kilgore Parkway, and Farm-to-Market Road 565 also closed; crews used cranes to right the cars and CenterPoint Energy secured power lines crossing the highway. Chambers County Emergency Services said at 5:10 a.m. on December 29 that Highway 146 had reopened.\n\nUnion Pacific said the cause, the train's speed and the point of derailment are under investigation. About 10 Union Pacific cars derailed in Houston's Fifth Ward on November 25.",
+  "קישור": "https://www.freightwaves.com/news/union-pacific-train-derailment-shuts-houston-highway",
+  "מקורות": [
+   {
+    "url": "https://www.freightwaves.com/news/union-pacific-train-derailment-shuts-houston-highway",
+    "label": "FreightWaves, 29 בדצמבר 2026",
+    "label_en": "FreightWaves, December 29 2026"
+   },
+   {
+    "url": "https://abc13.com/story/highway-146-train-derailment-no-hazard-community-21-cars-derail-pinehurst-drive-baytown-fire-department-says/20201859/",
+    "label": "ABC13 יוסטון, 28 בדצמבר 2026",
+    "label_en": "ABC13 Houston, December 28 2026"
+   },
+   {
+    "url": "https://www.houstonchronicle.com/news/houston-texas/trending/article/baytown-train-derailment-22599899.php",
+    "label": "יוסטון כרוניקל, 29 בדצמבר 2026",
+    "label_en": "Houston Chronicle, December 29 2026"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "האירוע ב-28 בדצמבר סמוך לשעה 9:00 שעון מרכז ארה״ב; ABC13 ו-FOX 26 פורסמו ב-28 בדצמבר ב-10:20-10:39 שעון מרכז (18:20-18:39 שעון ירושלים). פריט מאוחר: שעת המקור, ללא פוש.",
+  "תאריך": "2026-12-28 18:20",
+  "הועלה": "2026-12-28 18:20",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "UNP"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "df43b8cfd5efd340f16a3dc01e79510be983e235780584b421e59f19c5c231ff"
+   }
+  }
  }
 ]
