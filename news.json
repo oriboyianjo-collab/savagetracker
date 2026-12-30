@@ -78689,5 +78689,81 @@
     "source_hash": "f38840a28a77e5a055c42ac89676c64f48fa89b59ecb20823fceec33888530e8"
    }
   }
+ },
+ {
+  "מזהה": "n-16874",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "קובה: רשות התעופה האמריקנית האריכה את הגבלות הטיסה מעל מזרח קובה עד ל-1 בינואר",
+  "כותרת_en": "FAA extends flight restrictions over eastern Cuba through January 1",
+  "summary": "קובה: רשות התעופה האמריקנית האריכה את הגבלות הטיסה מעל מזרח קובה עד ל-1 בינואר",
+  "summary_en": "FAA extends flight restrictions over eastern Cuba through January 1",
+  "טקסט": "**Not verified against a primary source**\n\nרשות התעופה הפדרלית של ארצות הברית האריכה ב-30 בדצמבר 2026 את ההגבלות על טיסות מעל מזרח קובה עד ל-1 בינואר 2027 בשעה 14:00 לפי שעון החוף המזרחי, 19:00 לפי שעון גריניץ'. ההארכה ניתנה בהודעת NOTAM ‏A0064/26, שגבולותיה הגאוגרפיים זהים לאלה שנקבעו יום קודם, והיא חלה בכל הגבהים על רוב כלי הטיס האזרחיים האמריקניים ועל טייסים בעלי הסמכה אמריקנית באזור הכולל את סנטיאגו דה קובה ואת מפרץ גואנטנמו. ההוראה הקודמת פגה ב-30 בדצמבר.\n\nהאיסור המקורי, שהוטל ב-28 בדצמבר לאחר התקיפה האמריקנית, כיסה את כל אזור המידע הטיסתי (FIR) של הוואנה. לפי רויטרס, שני מטוסים של אמריקן איירליינס ממיאמי לג'מייקה חצו ב-30 בדצמבר את מרכז קובה, החצייה הראשונה של חברת תעופה אמריקנית מאז התקיפה. אמריקן איירליינס לא חידשה טיסות לנמלי התעופה בקובה ומצפה לחדש אותן ב-2 בינואר.\n\nסוכנות הבטיחות האווירית של האיחוד האירופי, EASA, ממליצה למפעילים שבאחריותה להימנע מכל אזור המידע הטיסתי (FIR) של הוואנה עד ל-4 בינואר 2027, ואייר אירופה הודיעה ב-30 בדצמבר כי טיסותיה בקו מדריד-הוואנה מבוטלות עד לתאריך זה.",
+  "טקסט_en": "**Not verified against a primary source**\n\nThe U.S. Federal Aviation Administration extended its restrictions on flights over eastern Cuba on December 30, 2026, through 2:00 p.m. Eastern on January 1, 2027, 19:00 GMT. The extension came in NOTAM A0064/26, whose geographic boundaries are the same as those set a day earlier; it applies at all altitudes to most U.S. civil aircraft and FAA-certificated pilots in an area that includes Santiago de Cuba and Guantanamo Bay. The previous notice had been due to expire on December 30.\n\nThe original prohibition, imposed on December 28 after the U.S. strike, covered the entire Havana Flight Information Region. According to Reuters, two American Airlines aircraft from Miami to Jamaica crossed central Cuba on December 30, the first such overflight by a U.S. airline since the strike. American has not resumed service to Cuban airports and expects to restart on January 2.\n\nThe European Union Aviation Safety Agency advises operators under its jurisdiction to avoid the entire Havana Flight Information Region through January 4, 2027, and Air Europa said on December 30 that its Madrid-Havana flights are canceled through that date.",
+  "קישור": "https://avweb.com/aviation-news/restrictions-over-cuba-airspace-extended/",
+  "מקורות": [
+   {
+    "url": "https://avweb.com/aviation-news/restrictions-over-cuba-airspace-extended/",
+    "label": "AVweb, 30 בדצמבר 2026",
+    "label_en": "AVweb, December 30 2026"
+   },
+   {
+    "url": "https://www.airwaysmag.com/new-post/faa-cuba-airspace-ban-military-strikes",
+    "label": "Airways, 30 בדצמבר 2026",
+    "label_en": "Airways, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "AVweb reported the extension at 1:16 p.m. Eastern on Dec 30; the FAA action itself was announced around 1:07 p.m. Eastern, 20:07 in Israel, which the card uses. Both sources are aviation trade outlets relaying the FAA notice, so the unverified marker leads.",
+  "תאריך": "2026-12-30 20:07",
+  "הועלה": "2026-12-30 22:14",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "f1c1ac6962c01bd66a4d169efccb7f39c4c38f34b06c9c3f891843ebfe08d430"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16875",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "נתניהו מכחיש כי ידע על מודיעין ישראלי על מל\"טים איראניים בקובה: \"חדשות כזב מוחלטות\"",
+  "כותרת_en": "Netanyahu denies knowing of Israeli intelligence on Iranian drones in Cuba: \"completely fake news\"",
+  "summary": "נתניהו מכחיש כי ידע על מודיעין ישראלי על מל\"טים איראניים בקובה: \"חדשות כזב מוחלטות\"",
+  "summary_en": "Netanyahu denies knowing of Israeli intelligence on Iranian drones in Cuba: \"completely fake news\"",
+  "טקסט": "**Not verified against a primary source**\n\nלשכתו של ראש הממשלה לשעבר בנימין נתניהו הכחישה ב-30 בדצמבר 2026 כי ידע על העברת מודיעין ישראלי לארצות הברית בנושא אספקת מל\"טים איראניים לקובה. בהודעה שמסר דובר הלשכה, כפי שצוטטה בכלי התקשורת בישראל: \"ראש הממשלה נתניהו מעולם לא שוחח עם הנשיא טראמפ על שום איום מקובה, וגם לא היה ידוע לראש הממשלה נתניהו על איום כזה. כל טענה אחרת היא חדשות כזב מוחלטות\".\n\nההכחשה באה בתגובה לתחקיר של רויטרס שפורסם ב-29 בדצמבר, אשר הסתמך על שלושה מקורות בעלי ידע ישיר ולפיו המודיעין הישראלי העביר ביוני 2025 לארצות הברית מידע על משלוחי מל\"טים מאיראן לקובה ועל האפשרות שישמשו לתקיפה. לפי רויטרס, שניים מהמקורות אמרו כי יעד אפשרי היה אחוזת מאר-א-לאגו של טראמפ, ושני מקורות אחרים אמרו כי המודיעין האמריקני לא אימת את הדיווח הישראלי.\n\nנתניהו כיהן כראש ממשלה בעת העברת המידע לכאורה וסיים את תפקידו ב-10 בדצמבר. לשכתו של ראש הממשלה גבי אייזנקוט לא הגיבה לדיווח. ממשל טראמפ הצדיק את התקיפה בהוואנה ביום שני בכך שתוכנית המל\"טים של קובה היוותה סכנה לארצות הברית, ולפי הידיעה מומחים וחברי קונגרס המכירים את המודיעין האמריקני הטילו ספק באיום וטענו כי טכנולוגיית המל\"טים של קובה נראית בסיסית ומיושנת.",
+  "טקסט_en": "**Not verified against a primary source**\n\nThe office of former prime minister Benjamin Netanyahu denied on December 30, 2026, that he knew of Israeli intelligence passed to the United States about Iranian drone deliveries to Cuba. In a statement by a spokesperson for the office, as carried by Israeli media: \"Prime Minister Netanyahu never spoke to President Trump about any threat from Cuba, nor was any such threat known to Prime Minister Netanyahu. Anything to the contrary is completely fake news.\"\n\nThe denial responded to a Reuters investigation published on December 29, which cited three people with direct knowledge as saying Israeli intelligence passed information to the United States in June 2025 about Iranian drone shipments to Cuba and their potential use in an attack. According to Reuters, two of the sources said a possible target was Trump's Mar-a-Lago estate, and two other people said U.S. intelligence has not corroborated the Israeli report.\n\nNetanyahu was prime minister at the time of the reported intelligence sharing and left office on December 10. The office of Prime Minister Gadi Eisenkot has not commented on the report. The Trump administration cited Cuba's drone programme as a danger to the United States as justification for Monday's strike on Havana; the report said experts and members of Congress familiar with U.S. intelligence have cast doubt on the threat, saying Cuba's drone technology appears rudimentary and outdated.",
+  "קישור": "https://www.jpost.com/israel-news/article-919813",
+  "מקורות": [
+   {
+    "url": "https://www.jpost.com/israel-news/article-919813",
+    "label": "ג'רוזלם פוסט, 30 בדצמבר 2026",
+    "label_en": "The Jerusalem Post, December 30 2026"
+   },
+   {
+    "url": "https://www.aljazeera.com/news/2026/12/30/netanyahu-denies-knowledge-of-israel-intel-sharing-on-iran-drones-in-cuba",
+    "label": "אל-ג'זירה, 30 בדצמבר 2026",
+    "label_en": "Al Jazeera, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "The Jerusalem Post published the statement at 13:48 Israel time on Dec 30 (updated 15:53), which the card uses. The statement is quoted through Israeli media rather than read from the office's own release, so the unverified marker leads.",
+  "תאריך": "2026-12-30 13:48",
+  "הועלה": "2026-12-30 22:14",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "56d297fbe7f7a5c0730c467dd54284c0af390d7bb2207c66e2d2e2b421af06f1"
+   }
+  }
  }
 ]
