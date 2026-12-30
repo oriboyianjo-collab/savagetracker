@@ -80428,5 +80428,48 @@
     "source_hash": "d24f6f7faf7709c76eb0fd22cffd3e415b40e9d94c70851fcb9e884d599cd823"
    }
   }
+ },
+ {
+  "מזהה": "n-16719",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "מצר הורמוז: מכלית נפגעה מקליע לא מזוהה במעבר נכנס; הצוות בטוח",
+  "כותרת_en": "Strait of Hormuz: a tanker is struck by an unknown projectile during an inbound transit; crew safe",
+  "summary": "מצר הורמוז: מכלית נפגעה מקליע לא מזוהה במעבר נכנס; הצוות בטוח",
+  "summary_en": "Strait of Hormuz: a tanker is struck by an unknown projectile during an inbound transit; crew safe",
+  "טקסט": "**Not verified against a primary source**\n\nמרכז הסחר הימי הבריטי (UKMTO) דיווח ב-29 בדצמבר ב-20:30 GMT כי קיבל דיווח על תקרית במצר הורמוז שבה מכלית נפגעה מקליע לא מזוהה בעת מעבר נכנס. לפי ההודעה, הצוות דווח בטוח ולא דווח על נזק סביבתי, בהסתמך על מקור מאומת. המרכז לא נקב בשם האונייה, בדגלה או בגורם שתקף.\n\nהדיווח הגיע שעות אחרי שהחות'ים הורו לפנות את הנמלים הסעודיים בים האדום, ולפני שלפנות בוקר 30 בדצמבר דווח שמכלית נפגעה בבית הזיקוק בג'אזאן; UKMTO לא מסר אם יש קשר בין האירועים. הוא מצטרף לשורת פגיעות בכלי שיט במצר החודש, ובהן מכלית שנפגעה מקליע לא מזוהה 9 מייל ימי ממזרח לקומזאר שבעומאן ב-28 בדצמבר, ותקיפת כטב\"ם על אוניית מטען ב-29 בדצמבר שבה נהרג ימאי הודי.",
+  "טקסט_en": "**Not verified against a primary source**\n\nUKMTO said on December 29 at 20:30 GMT that it had received a report of an incident in the Strait of Hormuz in which a tanker was struck by an unknown projectile while conducting an inbound transit. The crew were reported safe and no environmental impact was reported, UKMTO said, citing a verified source. The agency did not name the vessel, its flag or the attacker.\n\nThe report came hours after the Houthis ordered the evacuation of Saudi Red Sea ports, and before the early hours of December 30, when a tanker was reported struck at the Jazan refinery; UKMTO did not say whether the incidents are connected. It follows repeated strikes on shipping in the strait this month, including a tanker hit by an unknown projectile nine nautical miles east of Kumzar, Oman, on December 28, and a drone attack on a cargo ship on December 29 in which an Indian seafarer was killed.",
+  "קישור": "https://www.arabnews.com/middle-east/tanker-hit-by-projectile-during-strait-of-hormuz-transit-ukmto-says-3018235",
+  "מקורות": [
+   {
+    "url": "https://www.arabnews.com/middle-east/tanker-hit-by-projectile-during-strait-of-hormuz-transit-ukmto-says-3018235",
+    "label": "רויטרס (Arab News), 30 בדצמבר 2026",
+    "label_en": "Reuters via Arab News, December 30 2026"
+   },
+   {
+    "url": "https://u.aa.com.tr/en/middle-east/tanker-struck-by-unknown-projectile-in-strait-of-hormuz-ukmto/4175143",
+    "label": "אנאדולו, 30 בדצמבר 2026",
+    "label_en": "Anadolu Agency, December 30 2026"
+   },
+   {
+    "url": "https://gulfnews.com/business/energy/another-tanker-hit-in-hormuz-ukmto-issues-fresh-warning-as-gulf-shipping-risks-mount-1.500800033",
+    "label": "Gulf News, 30 בדצמבר 2026",
+    "label_en": "Gulf News, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "Arab News מצטט את רויטרס בשעה 01:20 שעון סעודיה (UTC+3) ב-30 בדצמבר, כלומר 00:20 שעון ירושלים. הודעת UKMTO לא נקראה במקור, ולכן הסימון.",
+  "תאריך": "2026-12-30 00:20",
+  "הועלה": "2026-12-30 00:20",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "b3c91691bceb1578eaed824ad3cdf2ef3a237cea16a2cccb93a2dc373ca5e8cc"
+   }
+  }
  }
 ]
