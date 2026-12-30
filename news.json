@@ -76121,5 +76121,75 @@
     "source_hash": "4ca198602cd4776e1a3386c8cc3527cf4a59334baf8b82c699e5a8bbeef01a8a"
    }
   }
+ },
+ {
+  "מזהה": "n-16804",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Fox (FOXA): אירוע משקיעים על אסטרטגיית הצמיחה הדיגיטלית ב-18 במאי 2027",
+  "כותרת_en": "Fox (FOXA): investor event on its digital growth strategy on May 18, 2027",
+  "summary": "Fox (FOXA): אירוע משקיעים על אסטרטגיית הצמיחה הדיגיטלית ב-18 במאי 2027",
+  "summary_en": "Fox (FOXA): investor event on its digital growth strategy on May 18, 2027",
+  "טקסט": "פוקס הודיעה ב-21 בדצמבר 2026 כי תקיים אירוע משקיעים שיתמקד באסטרטגיית הצמיחה הדיגיטלית של החברה. האירוע יתקיים בניו יורק ביום שלישי, 18 במאי 2027.\n\nלפי ההודעה, שידור שמע חי של המצגת וגרסה מוקלטת יהיו זמינים באתר investor.foxcorporation.com. החברה מסרה כי פרטים נוספים יפורסמו בהמשך, ולא נמסרו תחזיות, יעדים או מספרים לאירוע.",
+  "טקסט_en": "Fox said on December 21, 2026 that it will hold an investor event focused on the company's digital growth strategy. The event will take place in New York on Tuesday, May 18, 2027.\n\nAccording to the release, a live audio webcast of the presentation and an archived webcast will be available at investor.foxcorporation.com. The company said additional details would follow, and no targets, forecasts or figures were given for the event.",
+  "קישור": "https://www.foxcorporation.com/news/corp-press-releases/2026/fox-corporation-to-host-an-investor-event-on-may-18-2027/",
+  "מקורות": [
+   {
+    "url": "https://www.foxcorporation.com/news/corp-press-releases/2026/fox-corporation-to-host-an-investor-event-on-may-18-2027/",
+    "label": "Fox Corporation, 21 בדצמבר 2026",
+    "label_en": "Fox Corporation, December 21 2026"
+   }
+  ],
+  "source_published_date": "2026-12-21",
+  "source_date_basis": "Fox press release dated Dec 21, 2026, no clock time; header on that date. Read directly from Fox's own site, so no unverified marker. Nine days old, so no push. FOXA is an S&P 500 member.",
+  "תאריך": "2026-12-21",
+  "הועלה": "2026-12-21",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "FOXA"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "1ea346ed425ce362143babbfd1f0d873a8343b7b77c57e93d34e7d490f4f8314"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16805",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "IBM (IBM): מנהל ה-AI של החברה על סוכן הקוד Bob 2.0 ואבטחה מובנית",
+  "כותרת_en": "IBM (IBM): its AI chief on the Bob 2.0 coding agent and built-in governance",
+  "summary": "IBM (IBM): מנהל ה-AI של החברה על סוכן הקוד Bob 2.0 ואבטחה מובנית",
+  "summary_en": "IBM (IBM): its AI chief on the Bob 2.0 coding agent and built-in governance",
+  "טקסט": "בפרק של הפודקאסט של Stack Overflow שפורסם ב-29 בדצמבר 2026, שוחח ניל סונדרסן, המנהל הכללי של חטיבת ה-AI והאוטומציה ב-IBM, על בניית סוכני קוד לארגונים כמו Bob 2.0, עם אבטחה וממשל מובנים מראש.\n\nלפי תיאור הפרק, שצולם בכנס IBM TechXchange באטלנטה, Bob הוא סוכן קוד ארגוני שנועד לטפל בין היתר בזיהוי פרצות אבטחה ובמודרניזציה של מערכות ותיקות. סונדרסן דיבר גם על כך שמודרניזציה של שפות ותיקות כמו COBOL ו-Java דורשת יותר מ\"וייב קודינג\", ועל הכשרת מהנדסים זוטרים בגישה של AI-first. לא נמסרו מחירים, יעדים או מספרי לקוחות.",
+  "טקסט_en": "In a Stack Overflow podcast episode published on December 29, 2026, Neel Sundaresan, general manager of AI and Automation at IBM, discussed building enterprise coding agents such as Bob 2.0 with security and governance built in from day one.\n\nAccording to the episode notes, recorded at the IBM TechXchange conference in Atlanta, Bob is an enterprise coding agent built to handle tasks including vulnerability detection and modernisation of legacy systems. Sundaresan also spoke about why modernising legacy languages such as COBOL and Java takes more than vibe coding, and about training junior engineers to be AI-first. No pricing, targets or customer numbers were given.",
+  "קישור": "https://stackoverflow.blog/2026/12/29/what-about-bob-the-coding-agent-with-governance-baked-in/",
+  "מקורות": [
+   {
+    "url": "https://stackoverflow.blog/2026/12/29/what-about-bob-the-coding-agent-with-governance-baked-in/",
+    "label": "Stack Overflow Blog, 29 בדצמבר 2026",
+    "label_en": "Stack Overflow Blog, December 29 2026"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "Stack Overflow podcast episode published Dec 29, 2026, no clock time; header on the date. This is an interview, not a release: Bob 2.0 itself launched on June 24, 2026. One day old, so no push. IBM is an S&P 500 member.",
+  "תאריך": "2026-12-29",
+  "הועלה": "2026-12-29",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "IBM"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "15ad4894c09514be65f299c49ddc13c7812261b5fe2eee6a08dade4b21a286ae"
+   }
+  }
  }
 ]
