@@ -78024,5 +78024,38 @@
     "source_hash": "8f624c3595671b5dcdf99582a30f4fa93128631064a198fe2d15391d06803f40"
    }
   }
+ },
+ {
+  "מזהה": "n-16856",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "ארה\"ב: יותר מ-319 יעדים הקשורים לאיראן ו-33 כלי שיט תחת \"Economic Outcast\", ואיראן לא העמסה נפט גולמי מאז 25 באוגוסט",
+  "כותרת_en": "US Treasury: more than 319 Iran-linked targets and 33 vessels under Operation Economic Outcast, with no Iranian crude loaded since August 25",
+  "summary": "ארה\"ב: יותר מ-319 יעדים הקשורים לאיראן ו-33 כלי שיט תחת \"Economic Outcast\", ואיראן לא העמסה נפט גולמי מאז 25 באוגוסט",
+  "summary_en": "US Treasury: more than 319 Iran-linked targets and 33 vessels under Operation Economic Outcast, with no Iranian crude loaded since August 25",
+  "טקסט": "משרד האוצר האמריקאי מסר בדוח סיכום שנתי שפרסם ב-30 בדצמבר 2026 כי מאז השקת מבצע \"Economic Outcast\" באוגוסט 2026 הטיל משרד האוצר סנקציות על יותר מ-319 יעדים הקשורים לאיראן, ובהם 33 כלי שיט, ברשתות שקשורות לנפט, לבנקאות צל, לקריפטו, לספנות, לרכש נשק ולמימון ארגוני טרור. מדובר בנתון מצטבר ולא בהכרזות חדשות.\n\nלפי הדוח, המשרד פעל להקפיא מאות מיליוני דולרים בשווי קריפטוגרפי, ונקט צעדים נגד מוסדות פיננסיים בחמש מדינות שסייעו לפעילות האיראנית: שווייץ, טורקיה, איחוד האמירויות, רוסיה וסיישל.\n\nלפי הדוח, איראן לא העמסה נפט גולמי על כלי שיט מאז 25 באוגוסט 2026, יום לאחר הכרזת המבצע, וממשלת ארצות הברית נטרלה את רוב צי הצל שנותר למשטר.\n\nלפי הדוח, מספר מדינות אסרו על חברות תעופה איראניות לפעול בשטחן, ובהן איחוד האמירויות, עומאן, גאורגיה ואזרבייג'ן, וטורקיה ותאילנד עצרו את כל טיסות מהאן אייר. לפי הדוח, משרד האוצר פרסם הנחיות שלפיהן גורמים ימיים אינם יכולים לתקשר עם איראן לצורך מעבר בטוח במיצר הורמוז בלי סיכון להטלת סנקציות, וכי מוסדות פיננסיים זרים שממשיכים לעבוד עם בנקים איראניים מסומנים חשופים לאותו סיכון.",
+  "טקסט_en": "The US Treasury said in a year-end report published on December 30, 2026 that since launching Operation Economic Outcast in August 2026 it has sanctioned more than 319 Iran-linked targets, including 33 vessels, across networks tied to oil, shadow banking, crypto, shipping, weapons procurement and financing of terrorist groups. The figure is cumulative and not a set of new designations.\n\nAccording to the report, Treasury worked to immobilise hundreds of millions of dollars equivalent in cryptocurrency and took action against financial institutions in five countries that facilitated Iran's activity: Switzerland, Turkey, the United Arab Emirates, Russia and the Seychelles.\n\nAccording to the report, Iran has not loaded any crude oil onto vessels since August 25, 2026, the day after the operation was announced, and the US government has neutralised most of the regime's remaining shadow fleet.\n\nAccording to the report, several countries have barred Iranian airlines from operating in their jurisdiction, including the United Arab Emirates, Oman, Georgia and Azerbaijan, and Turkey and Thailand have stopped all Mahan Air flights. According to the report, Treasury published guidance that maritime actors cannot engage with Iran for safe passage through the Strait of Hormuz without designation risk, and that foreign financial institutions continuing to do business with designated Iranian banks face the same risk.",
+  "קישור": "https://home.treasury.gov/news/press-releases/sb0723",
+  "מקורות": [
+   {
+    "url": "https://home.treasury.gov/news/press-releases/sb0723",
+    "label": "משרד האוצר האמריקאי, 30 בדצמבר 2026",
+    "label_en": "US Treasury, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "Treasury published the year-end report on Dec 30, 2026 without a clock time, so the card carries the source date; fresh, so it pushes. Read from the Treasury release itself, so no unverified marker.",
+  "תאריך": "2026-12-30",
+  "הועלה": "2026-12-30 18:41",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "1b1b32dc46e52c4a324210e915744c364bbe5862cc35d36e1f230e91fdaa0c06"
+   }
+  }
  }
 ]
