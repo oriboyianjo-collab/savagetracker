@@ -75661,5 +75661,45 @@
     "source_hash": "7b4a44e9bf104bd6310fa778c1dc738d96f5bfa9e7e934debbfcc2eddd30ae26"
    }
   }
+ },
+ {
+  "מזהה": "n-16791",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Welltower (WELL): סיטי שמה 15.9 אחוזים מתיק הנדל\"ן שלה ל-2027 במניה",
+  "כותרת_en": "Welltower (WELL): Citi puts 15.9% of its 2027 REIT model portfolio in the stock",
+  "summary": "Welltower (WELL): סיטי שמה 15.9 אחוזים מתיק הנדל\"ן שלה ל-2027 במניה",
+  "summary_en": "Welltower (WELL): Citi puts 15.9% of its 2027 REIT model portfolio in the stock",
+  "טקסט": "**Not verified against a primary source**\n\nלפי The Inference, שדיווח ב-24 בדצמבר 2026, מקצה Citi Research 15.9 אחוזים מתיק המודל שלה למניות נדל\"ן מניב ל-2027 למניית Welltower, יותר מפי שניים מהשם הבא בתיק.\n\nלפי הדיווח, סיטי מממנת את המשקל הזה על ידי הורדת Simon Property Group, Realty Income ו-Extra Space Storage לאפס. ההימור נשען על צמיחת התפוסה בדיור מוגן לגיל השלישי שמצדיקה, לפי סיטי, את השווי בשיא.\n\nלפי NAI 500, שדיווח ב-23 בדצמבר, האסטרטגיה של סיטי לתחום צופה תשואה כוללת של 10 עד 15 אחוזים לסקטור ב-2027, על בסיס צמיחת רווחים של כ-7 אחוזים ותשואת דיבידנד של כ-4 אחוזים, וסביבה נוחה של היצע מוגבל.",
+  "טקסט_en": "**Not verified against a primary source**\n\nCiti Research is putting 15.9% of its 2027 REIT model portfolio into Welltower, more than twice the next name in the book, The Inference reported on December 24, 2026.\n\nAccording to the report, Citi funds that weight by cutting Simon Property Group, Realty Income and Extra Space Storage to zero. The bet rests on senior-housing occupancy growth that Citi argues justifies a record-high valuation.\n\nNAI 500 reported on December 23 that Citi's sector strategy projects total returns of 10% to 15% for REITs in 2027, on roughly 7% earnings growth and a dividend yield near 4%, with a favourable supply backdrop.",
+  "קישור": "https://theinference.org/article/citi-puts-15-9-of-its-2027-reit-model-portfolio-in-welltower-twice-the-next-name",
+  "מקורות": [
+   {
+    "url": "https://theinference.org/article/citi-puts-15-9-of-its-2027-reit-model-portfolio-in-welltower-twice-the-next-name",
+    "label": "The Inference, 24 בדצמבר 2026",
+    "label_en": "The Inference, December 24 2026"
+   },
+   {
+    "url": "https://nai500.com/blog/2026/12/citis-2027-reit-strategy-welltower-public-storage-lead-overweights/",
+    "label": "NAI 500, 23 בדצמבר 2026",
+    "label_en": "NAI 500, December 23 2026"
+   }
+  ],
+  "source_published_date": "2026-12-23",
+  "source_date_basis": "Citi's note was reported on Dec 23, 2026 by NAI 500 and on Dec 24 by The Inference; header on the earlier date, no clock. Six days old, so no push. Analyst portfolio view on an index member, carded on the parent's Dec 30 direction. No earlier Welltower card for this call in the archive.",
+  "תאריך": "2026-12-23",
+  "הועלה": "2026-12-23",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "WELL"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "24e8c7ba8b3b01b36ad1528734859bd36c6a8c1d32dcce1ba7faca3cf6d69e9d"
+   }
+  }
  }
 ]
