@@ -81054,5 +81054,50 @@
     "source_hash": "eee6de4d0bddb443f40e30533fc4b4d483eada65f35f870ff150308a23e34200"
    }
   }
+ },
+ {
+  "מזהה": "n-16732",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Corpay (CPAY): רשות הסחר הפדרלית אישרה סופית צו לתשלום 100 מיליון דולר בגין עמלות לא מדווחות בכרטיסי דלק, והמנכ״ל רונלד קלארק הוא משיב בהליך",
+  "כותרת_en": "Corpay (CPAY): FTC finalises a $100 million order over undisclosed fuel-card fees, with chief executive Ronald Clarke a respondent",
+  "summary": "Corpay (CPAY): רשות הסחר הפדרלית אישרה סופית צו לתשלום 100 מיליון דולר בגין עמלות לא מדווחות בכרטיסי דלק, והמנכ״ל רונלד קלארק הוא משיב בהליך",
+  "summary_en": "Corpay (CPAY): FTC finalises a $100 million order over undisclosed fuel-card fees, with chief executive Ronald Clarke a respondent",
+  "טקסט": "רשות הסחר הפדרלית של ארה״ב (FTC) אישרה סופית ב-15 בדצמבר צו מינהלי המחייב את FleetCor, כיום Corpay, ואת המנכ״ל רונלד קלארק לשלם 100 מיליון דולר כפיצוי ללקוחות, שרובם עסקים קטנים, שלהם גבתה החברה עמלות שלא נמסרו להם בגין כרטיסי דלק שאותם שיווקה ככאלה שחוסכים להם כסף.\n\nההליך החל בדצמבר 2019, כשהרשות תבעה בבית המשפט המחוזי בצפון ג׳ורג׳יה בחמישה אישומים לפי סעיף 5 לחוק FTC בנוגע לנוהגי העמלות ולהצהרות השיווק. בית המשפט קיבל את בקשת הרשות לפסק דין מקוצר בכל חמשת האישומים באוגוסט 2022 והוציא צו מניעה קבוע ביוני 2023, ובינואר 2026 אישר בית המשפט לערעורים של הסבב ה-11 את האחריות של Corpay בכל חמישה האישומים ואת זו של קלארק בכל האישומים מלבד אחד. הצו המינהלי בא בעקבות תלונה מקבילה שהרשות הגישה באוגוסט 2021, לאחר פסק הדין AMG Capital של בית המשפט העליון.",
+  "טקסט_en": "The Federal Trade Commission gave final approval on December 15 to an administrative order requiring FleetCor, now Corpay, and chief executive Ronald Clarke to pay $100 million in redress to customers, mostly small businesses, that the company charged undisclosed fees on fuel cards it marketed as saving them money.\n\nThe case began in December 2019, when the commission sued in the Northern District of Georgia on five counts under Section 5 of the FTC Act over fee practices and marketing claims. The district court granted summary judgment for the commission on all five counts in August 2022 and issued a permanent injunction in June 2023, and the Eleventh Circuit affirmed Corpay's liability on all five counts and Clarke's on all but one in January 2026. The administrative order follows a parallel complaint filed in August 2021 after the Supreme Court's AMG Capital decision.",
+  "קישור": "https://search.ftc.gov/system/files/ftc_gov/pdf/Fleetcor-DecisionandOrder_1.pdf",
+  "מקורות": [
+   {
+    "url": "https://search.ftc.gov/system/files/ftc_gov/pdf/Fleetcor-DecisionandOrder_1.pdf",
+    "label": "החלטת ה-FTC בתיק D-9403, 15 בדצמבר 2026",
+    "label_en": "FTC decision, Docket D-9403, December 15 2026"
+   },
+   {
+    "url": "https://search.ftc.gov/system/files/ftc_gov/pdf/Fleetcor-ACCO-signed.pdf",
+    "label": "הסכם הכולל צו הסכמה, 15 בדצמבר 2026",
+    "label_en": "Agreement containing consent order, December 15 2026"
+   },
+   {
+    "url": "https://www.forth.news/lists/ftc/Ci424tSspBXbQXWNgi1fX",
+    "label": "הודעת ה-FTC, 15 בדצמבר 2026",
+    "label_en": "FTC release, December 15 2026"
+   }
+  ],
+  "source_published_date": "2026-12-15",
+  "source_date_basis": "ה-FTC פרסמה את ההודעה ואת הצו ב-15 בדצמבר 2026, בשעה 10:54 לפי חותם ההודעה כפי שהופץ בעדכון הרשמי (18:54 UTC), כלומר 20:54 שעון ירושלים. פריט שהוחמץ בזמנו ונכנס לפי שעת המקור, ללא פוש.",
+  "תאריך": "2026-12-15 20:54",
+  "הועלה": "2026-12-15 20:54",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "CPAY"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "8534de6bced3cd68b656b57e0660f50d4fc6aa3c71d9f25f678584980fb7acaa"
+   }
+  }
  }
 ]
