@@ -5765,7 +5765,17 @@
       "summary": "NESR has bought control of Salttech, whose evaporator turns very salty oilfield water into reusable fresh water and solid salt in one step. The buyer pays for a tool it already adapted with Salttech for Middle East brines, while the purchase price, installed capacity and energy bill per cubic metre stay undisclosed. The account is decided by 31 December 2027, when Aramco's lithium demonstration is due to start and NESR either names a commercial order with measured energy or does not.",
       "ticker": "NESR",
       "time": "17:00",
-      "title": "National Energy Services Reunited (NESR) buys control of Salttech's brine evaporator, but the lithium in Gulf water is still unmeasured"
+      "title": "National Energy Services Reunited (NESR) buys control of Salttech's brine evaporator, but the lithium in Gulf water is still unmeasured",
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio-2026122712/nesr-salttech-dyvar-2026-12-30-en-0171b806d18cc1439fbec3d35e7d780a2347702540f725fd0a713a02f2ec969a-summary.mp3",
+          "durationSeconds": 31.339
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio-2026122712/nesr-salttech-dyvar-2026-12-30-en-0171b806d18cc1439fbec3d35e7d780a2347702540f725fd0a713a02f2ec969a-full.mp3",
+          "durationSeconds": 283.755
+        }
+      }
     }
   ]
 }
