@@ -78127,5 +78127,79 @@
     "source_hash": "b9a3102322b2d38fd63203453931e7c047dd4aa9f3ffb2fb2941b0bafde0e5bf"
    }
   }
+ },
+ {
+  "מזהה": "n-16859",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "SpaceX (SPCX) ו-Tesla (TSLA): ניו יורק טיימס מדווח שספייס אקס השתמשה בחשאי ב-Claude של אנתרופיק כדי לאמן את Grok",
+  "כותרת_en": "SpaceX (SPCX) and Tesla (TSLA): NYT reports SpaceX secretly used Anthropic's Claude to train Grok, prompting a cutoff",
+  "summary": "SpaceX (SPCX) ו-Tesla (TSLA): ניו יורק טיימס מדווח שספייס אקס השתמשה בחשאי ב-Claude של אנתרופיק כדי לאמן את Grok",
+  "summary_en": "SpaceX (SPCX) and Tesla (TSLA): NYT reports SpaceX secretly used Anthropic's Claude to train Grok, prompting a cutoff",
+  "טקסט": "**Not verified against a primary source**\n\nלפי דיווח של הניו יורק טיימס מ-30 בדצמבר 2026, מהנדסים ב-SpaceX השתמשו בחשאי במודלי הבינה המלאכותית של אנתרופיק, ובהם Claude, כדי לאמן את הצ'אטבוט Grok, בשיטה של זיקוק מודל אחד מתשובותיו של אחר - שיטה נפוצה בתעשייה שאסורה בתנאי השירות של אנתרופיק.\n\nלפי הדיווח, לאחר תלונות של בכירים באנתרופיק נאמר לעובדי SpaceX ולעובדי Tesla שהגישה למודלים תושבת \"באופן מיידי\", ופרויקטים שבהם היו מעורבים מאות עובדים באימון Grok הופסקו. לפי הדיווח, Tesla קיבלה את הגישה חזרה כעבור ימים אחדים, ואילו המהנדסים ב-SpaceX שעסקו באימון Grok נותקו לצמיתות. לפי הדיווח, לאנתרופיק יש כעת זכות לבחון כיצד SpaceX משתמשת במודלים שלה.\n\nלפי הדיווח, לאחר ניתוק מוקדם יותר בינואר השתמשו כמה מהנדסים ב-SpaceX בחשבונות אישיים ובשירותי צד שלישי כמו Blackbox AI כדי לעקוף את החסימה. לפי רויטרס, מניית SpaceX ירדה ביותר מ-3% במסחר הבוקר. לפי הדיווחים, SpaceX ו-Tesla לא הגיבו לפניות ניו יורק טיימס ואנתרופיק סירבה להגיב.",
+  "טקסט_en": "**Not verified against a primary source**\n\nAccording to a New York Times report on December 30, 2026, engineers at SpaceX covertly used Anthropic's artificial intelligence models, including Claude, to train the Grok chatbot, using distillation, in which one model is trained on another's answers, a widespread practice that Anthropic's terms of service prohibit.\n\nAccording to the report, after complaints from senior Anthropic leaders, SpaceX and Tesla staff were told their access would be \"disabled, effective immediately\", and projects involving hundreds of workers training Grok were shut down. According to the report, Tesla got its access back a few days later, while the SpaceX engineers who worked on training Grok were permanently cut off. Anthropic now has the right to audit how SpaceX uses its models, the report says.\n\nAccording to the report, after an earlier cutoff in January some SpaceX engineers used personal accounts and third-party services such as Blackbox AI to get around it. Reuters reports SpaceX shares fell more than 3% in morning trading. According to the reports, SpaceX and Tesla did not respond to the Times' requests for comment and Anthropic declined to comment.",
+  "קישור": "https://electrek.co/2026/12/30/tesla-claude-access-spacex-grok-training/",
+  "מקורות": [
+   {
+    "url": "https://electrek.co/2026/12/30/tesla-claude-access-spacex-grok-training/",
+    "label": "Electrek, 30 בדצמבר 2026",
+    "label_en": "Electrek, December 30 2026"
+   },
+   {
+    "url": "https://www.investing.com/news/stock-market-news/spacex-covertly-used-anthropic-ai-to-train-grok-new-york-times-reports-5107637",
+    "label": "רויטרס, 30 בדצמבר 2026",
+    "label_en": "Reuters, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30 17:27",
+  "source_date_basis": "The New York Times published at 10:27 a.m. Eastern on Dec 30, 2026, which is 17:27 in Israel; fresh, so it pushes.",
+  "תאריך": "2026-12-30 17:27",
+  "הועלה": "2026-12-30 19:21",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "SPCX",
+   "TSLA"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "95408deac094b314356ee3062408e7832873e8cf40c1e708880c909043263558"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16860",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "ארה\"ב: מדד העסקים של שיקגו ירד ל-53.9 בדצמבר, מתחת לתחזיות, אך נותר חודש רביעי ברציפות מעל 50",
+  "כותרת_en": "US: Chicago Business Barometer falls to 53.9 in December, below forecasts but a fourth month above 50",
+  "summary": "ארה\"ב: מדד העסקים של שיקגו ירד ל-53.9 בדצמבר, מתחת לתחזיות, אך נותר חודש רביעי ברציפות מעל 50",
+  "summary_en": "US: Chicago Business Barometer falls to 53.9 in December, below forecasts but a fourth month above 50",
+  "טקסט": "מדד העסקים של שיקגו (Chicago Business Barometer), הנערך על ידי MNI, ירד ב-3.5 נקודות ל-53.9 בדצמבר 2026, מרמה של 57.4 בנובמבר, ולפי הפרסום מדובר ברמה הנמוכה ביותר מאז אוגוסט.\n\nלפי הפרסום, המדד נותר מעל רף 50 הנקודות, ולכן מסמן חודש רביעי ברציפות של התרחבות. לפי הפרסום, הירידה הונעה בעיקר על ידי ירידה ברכיב הייצור. הנתון נמוך מהתחזיות בשוק, שהיו סביב 56.",
+  "טקסט_en": "The Chicago Business Barometer, produced with MNI, fell 3.5 points to 53.9 in December 2026 from 57.4 in November, and according to the release it is the lowest reading since August.\n\nAccording to the release, the index stayed above the neutral 50 mark, marking a fourth consecutive month of expansion, and the fall was driven mainly by a decline in the production component. The reading came in below market forecasts of about 56.",
+  "קישור": "https://www.mnimarkets.com/articles/chicago-business-barometertm-softened-to-539-in-december-1798641900391",
+  "מקורות": [
+   {
+    "url": "https://www.mnimarkets.com/articles/chicago-business-barometertm-softened-to-539-in-december-1798641900391",
+    "label": "MNI, 30 בדצמבר 2026",
+    "label_en": "MNI, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30 16:45",
+  "source_date_basis": "MNI published the December barometer at 14:45 GMT on Dec 30, 2026, which is 16:45 in Israel; fresh release, so it pushes. Read from the MNI release, so no unverified marker.",
+  "תאריך": "2026-12-30 16:45",
+  "הועלה": "2026-12-30 19:21",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "08d9de8a80a543b187aa0d5c15ef96837ac8c741632affe874f3ed1bd2b42493"
+   }
+  }
  }
 ]
