@@ -77308,5 +77308,50 @@
     "source_hash": "62ffac1fb666b1dd6ab426d5fa9aa9f8da9c7afd3f1d0e6c4ada017f7511496e"
    }
   }
+ },
+ {
+  "מזהה": "n-16837",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Verisk (VRSK): 1.24 מיליון הקצאות תביעות נכס בארה\"ב ברבעון השלישי, עלייה של כ-10.6%",
+  "כותרת_en": "Verisk (VRSK): 1.24 million US property claim assignments in Q3, up about 10.6%",
+  "summary": "Verisk (VRSK): 1.24 מיליון הקצאות תביעות נכס בארה\"ב ברבעון השלישי, עלייה של כ-10.6%",
+  "summary_en": "Verisk (VRSK): 1.24 million US property claim assignments in Q3, up about 10.6%",
+  "טקסט": "**Not verified against a primary source**\n\nהנתונים מדוח הנכסים הרבעוני של Verisk לרבעון השלישי של 2026, שפורסם ב-23 בדצמבר 2026: מספר הקצאות תביעות הנכס בארצות הברית הגיע ל-1.24 מיליון, עלייה של כ-10.6% לעומת הרבעון המקביל אשתקד, והעלייה הראשונה לעומת השנה שעברה מאז הרבעון הרביעי של 2024.\n\nלפי הדיווחים, העלייה נרשמה דווקא בעונה שקטה של הוריקנים, והנזק התרכז בפנים הארץ, בעיקר בשתי סופות קונבקטיביות ביולי ובאוגוסט. לפי הדיווחים, תביעות אסון עלו ב-27.7% והן 39% מההקצאות, תביעות רוח עלו ב-48% ותביעות ברד ב-71%, ושתי הקטגוריות יחד מהוות 52.5% מההקצאות, בעוד תביעות הוריקן ירדו בכ-69%. למרות העלייה, הנפח הכולל נותר כ-9.5% מתחת לממוצע חמש השנים.\n\nלפי הדיווחים, אילינוי עקפה את טקסס עם 119,232 הקצאות, עלייה של כ-94.5%, בעוד טקסס ירדה ב-18.6%, ותביעות אסון עלו ב-155% באילינוי, ב-242% באוהיו וב-398% בקונטיקט. לפי הדיווחים, שווי השיקום הממוצע של תביעה בארצות הברית עומד על 16,540 דולר, כ-13% מתחת לרבעון המקביל אשתקד וכ-5.2% מתחת לממוצע חמש השנים, והממוצע של הרבעון השני, שנאמד תחילה ב-17,085 דולר, התפתח מאז ב-10.2% ל-18,831 דולר.",
+  "טקסט_en": "**Not verified against a primary source**\n\nThe figures are from Verisk's quarterly property report for the third quarter of 2026, published on December 23, 2026: US property claim assignments reached 1.24 million, up about 10.6% from the same quarter a year earlier, the first year-over-year increase since the fourth quarter of 2024.\n\nAccording to the reports, the increase came in a quiet hurricane season, with the damage concentrated inland, mainly from two convective storms in July and August. Catastrophe claims rose 27.7% and made up 39% of assignments, wind claims rose 48% and hail claims 71%, together 52.5% of assignments, while hurricane claims fell about 69%. Despite the increase, total volume remained about 9.5% below the five-year average.\n\nAccording to the reports, Illinois overtook Texas with 119,232 assignments, up about 94.5%, while Texas fell 18.6%, and catastrophe claims rose 155% in Illinois, 242% in Ohio and 398% in Connecticut. The average US claim's replacement cost value is $16,540, about 13% below the third quarter of 2025 and 5.2% below the five-year average, and the second-quarter average, first reported at $17,085, has since matured 10.2% to $18,831.",
+  "קישור": "https://www.insurancejournal.com/news/national/2026/12/23/896866.htm",
+  "מקורות": [
+   {
+    "url": "https://www.insurancejournal.com/news/national/2026/12/23/896866.htm",
+    "label": "Insurance Journal, 23 בדצמבר 2026",
+    "label_en": "Insurance Journal, December 23 2026"
+   },
+   {
+    "url": "https://insurmatter.com/insurance/property-claims-surge-in-one-state-the-new-leader-surprises",
+    "label": "Insurmatter, 23 בדצמבר 2026",
+    "label_en": "Insurmatter, December 23 2026"
+   },
+   {
+    "url": "https://theinference.org/article/verisk-counted-1-24-million-us-property-claims-in-q3-up-9-6-year-on-year",
+    "label": "The Inference, 24 בדצמבר 2026",
+    "label_en": "The Inference, December 24 2026"
+   }
+  ],
+  "source_published_date": "2026-12-23",
+  "source_date_basis": "Verisk's Quarterly Property Report was published Dec 23, 2026, so the header sits on that date and there is no push. Verisk's own report was not read, only press coverage of it, so the unverified marker leads both bodies. The 10.6% growth figure is the one Insurance Journal and Insurmatter both report; The Inference gives 9.59% and is not used.",
+  "תאריך": "2026-12-23",
+  "הועלה": "2026-12-30 16:25",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "VRSK"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "27bdcefa550a100500e886a552d7c7c9fd325352c1318a7433d093fc3d5d7ae8"
+   }
+  }
  }
 ]
