@@ -78833,5 +78833,43 @@
     "source_hash": "d1b940f822522cd575cfd8f2dbd6af23343c9e257c69b80fa6eeb2c34df208b9"
    }
   }
+ },
+ {
+  "מזהה": "n-16878",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "תימן: 42 אזרחים נפצעו בתקיפת טילים בשכונת מגורים בתעז; החות'ים מכחישים",
+  "כותרת_en": "Yemen: missile strike wounds 42 civilians in a Taiz residential neighbourhood; Houthis deny responsibility",
+  "summary": "תימן: 42 אזרחים נפצעו בתקיפת טילים בשכונת מגורים בתעז; החות'ים מכחישים",
+  "summary_en": "Yemen: missile strike wounds 42 civilians in a Taiz residential neighbourhood; Houthis deny responsibility",
+  "טקסט": "**Not verified against a primary source**\n\nמתקפת טילים פגעה בשכונת מגורים בעיר תעז שבדרום-מערב תימן ב-30 בדצמבר 2026 ופצעה 42 אזרחים, כך לפי משרד ענייני המצור של תעז שפרסם את הנתון ברשת X. לפי ההודעה, חלק מהפצועים במצב קשה.\n\nדובר הצבא התימני, מאג'ד אל-נוזיילי, האשים את החות'ים בתקיפת אזור מגורים בתעז ואמר כי היו הרוגים ופצועים, בלי למסור מספרים. דובר הצבא של החות'ים, יחיא סארי, הכחיש את ההאשמה מכל וכל ואמר כי הארגון \"לא שיגר שום טיל לעבר העיר\", הכחיש גם תקיפות דומות בעבר בתעז והדגיש את מחויבותו לבטיחות האזרחים. ערב ניוז דיווח כי בתקיפה נהרגו ונפצעו אזרחים, בהם נשים וילדים.\n\nהתקיפה אירעה על רקע קריאות מחודשות של מועצת ההגנה הלאומית של תימן להסיר את המצור החות'י על תעז. מושל תעז, נביל שמסאן, אמר ב-29 בדצמבר כי כ-1.6 מיליון בני אדם מתמודדים עם תנאים הומניטריים קשים ביותר בגלל המצור. לפי הדיווח, שש משאיות שנשאו תרופות וציוד רפואי של הצלב האדום הבינלאומי הגיעו לתעז ב-29 בדצמבר לאחר חודש של מאמצים להבטיח את כניסתן.\n",
+  "טקסט_en": "**Not verified against a primary source**\n\nA missile strike hit a residential neighbourhood in the southwestern Yemeni city of Taiz on December 30, 2026, wounding 42 civilians, according to Taiz's Siege Affairs Office, which published the figure on X. According to the statement, some of the wounded are in critical condition.\n\nYemeni army spokesperson Majid al-Nuzaili accused the Houthis of attacking a residential area in Taiz and said civilians had been killed and wounded, without giving figures. Houthi military spokesperson Yahya Saree categorically denied the accusation, saying the group \"did not fire any missile toward the city\", denied similar past attacks on Taiz and stressed its commitment to the safety of civilians. Arab News reported that the strike killed and wounded civilians, including women and children.\n\nThe strike came amid renewed calls by Yemen's National Defense Council to lift the Houthi siege on Taiz. Taiz Governor Nabil Shamsan said on December 29 that about 1.6 million people face extremely difficult humanitarian conditions because of the siege. According to the report, six trucks carrying medicines and medical supplies from the International Committee of the Red Cross reached Taiz on December 29 after a month of efforts to secure their entry.\n",
+  "קישור": "https://www.aa.com.tr/en/middle-east/missile-strike-wounds-42-civilians-in-yemens-taiz-houthis-deny-responsibility/4175996",
+  "מקורות": [
+   {
+    "url": "https://www.aa.com.tr/en/middle-east/missile-strike-wounds-42-civilians-in-yemens-taiz-houthis-deny-responsibility/4175996",
+    "label": "אנאדולו, 30 בדצמבר 2026",
+    "label_en": "Anadolu, December 30 2026"
+   },
+   {
+    "url": "https://www.arabnews.com/middle-east/houthi-missile-kills-civilians-in-taiz-as-yemeni-forces-press-offensive-3018278",
+    "label": "ערב ניוז, 30 בדצמבר 2026",
+    "label_en": "Arab News, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "Anadolu carries no clock time for the report and Arab News timestamps in Riyadh time, so the header carries the date only. The toll and the denial come through local authorities and the group's spokesperson as relayed by the outlets, so the unverified marker leads.",
+  "תאריך": "2026-12-30",
+  "הועלה": "2026-12-30 23:09",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "2fdbd226a1478b45bb8569cd1c922f10350b1f4ae425566fae54309396902fae"
+   }
+  }
  }
 ]
