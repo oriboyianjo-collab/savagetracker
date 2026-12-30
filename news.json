@@ -76966,5 +76966,40 @@
     "source_hash": "11db244ec8d084c001613d01453a115e8a51820354fe5afc0df6aaf4a474093a"
    }
   }
+ },
+ {
+  "מזהה": "n-16828",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Expedia (EXPE): רוזנבלט הורידה את מחיר היעד ל-280 דולר מ-320 דולר והשאירה ניטרלי",
+  "כותרת_en": "Expedia (EXPE): Rosenblatt cuts the price target to $280 from $320 and keeps Neutral",
+  "summary": "Expedia (EXPE): רוזנבלט הורידה את מחיר היעד ל-280 דולר מ-320 דולר והשאירה ניטרלי",
+  "summary_en": "Expedia (EXPE): Rosenblatt cuts the price target to $280 from $320 and keeps Neutral",
+  "טקסט": "**Not verified against a primary source**\n\nרוזנבלט הורידה את מחיר היעד למניית Expedia ל-280 דולר מ-320 דולר והשאירה את ההמלצה בניטרלי, לפי The Fly.\n\nלפי הדיווח, ההורדה נעשתה במסגרת תחזית 2027 של בית ההשקעות לקבוצת האינטרנט והטכנולוגיה הצרכנית. לפי הדיווח, רוזנבלט הורידה יעדים לשמונה חברות בגלל התמתנות איטית יותר של שולי הרווח בטווח הארוך, על רקע השקעות חוזרות ורקע מאקרו לא ודאי.\n\nלפי הדיווח, בית ההשקעות מעריך שהדיון בשוק ב-2027 יעבור לשאלה איך הופכים תנועה שמגיעה מסוכנים חכמים להכנסה ומי שולט בקשר עם הלקוח, ושהוא ממשיך להעריך שהסיכונים האלה מוגזמים ברוב הקבוצה. לפי הדיווח, הבחירות המובילות של רוזנבלט ל-2027 הן Amazon, Xometry, Airbnb ו-Wayfair, משום שהן שולטות באספקה, במילוי או בקשר עם הלקוח.\n\nלפי הדיווח, הקבוצה נכנסת ל-2027 עם בסיס פונדמנטלי יציב, גם כשחששות משיבוש פעילות העיקו על הסנטימנט ב-2026.",
+  "טקסט_en": "**Not verified against a primary source**\n\nRosenblatt lowered its price target on Expedia to $280 from $320 and kept a Neutral rating, according to The Fly.\n\nAccording to the report, the cut was made as part of the firm's 2027 outlook for the internet and consumer technology group. Rosenblatt cut targets on eight names, citing slower longer-term margin expansion from reinvestments and an uncertain macro backdrop.\n\nAccording to the report, the firm expects the 2027 investor debate to shift toward how agent traffic gets monetised and who controls the customer relationship, and it continues to believe those risks are overblown for most of the group. Rosenblatt's top picks for 2027 are Amazon, Xometry, Airbnb and Wayfair, because each owns supply, fulfilment or the customer relationship.\n\nAccording to the report, the group enters 2027 with fundamentals intact even as disruption fears weighed on sentiment in 2026.",
+  "קישור": "https://www.tipranks.com/news/the-fly/expedia-price-target-lowered-to-280-from-320-at-rosenblatt-thefly-news",
+  "מקורות": [
+   {
+    "url": "https://www.tipranks.com/news/the-fly/expedia-price-target-lowered-to-280-from-320-at-rosenblatt-thefly-news",
+    "label": "The Fly דרך TipRanks, 30 בדצמבר 2026",
+    "label_en": "The Fly via TipRanks, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "The Fly item carried by TipRanks, dated Dec 30, 2026, date-only, no clock time; header on the source date. Research note itself not read, only The Fly's summary, so the unverified marker leads both bodies. Same day, so push on. EXPE is an S&P 500 member. No prior Rosenblatt card for EXPE in the archive.",
+  "תאריך": "2026-12-30",
+  "הועלה": "2026-12-30 15:18",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "EXPE"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "0a8de464bdbc1b343c249ce1ca933f5602be6193a6f6224facd4184246e7aa5f"
+   }
+  }
  }
 ]
