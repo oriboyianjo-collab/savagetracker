@@ -7209,7 +7209,17 @@
       "lang": "en",
       "ticker": "CBOE",
       "category": "COMPANY REVIEW",
-      "featured": true
+      "featured": true,
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026122712/cboe-2026-12-30-1700-en-f813da47d276e0dc98d1f1bd2efdcf2e1fe172994df59f44e0066b8dc2d75a90-summary.mp3",
+          "durationSeconds": 23.74
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026122712/cboe-2026-12-30-1700-en-f813da47d276e0dc98d1f1bd2efdcf2e1fe172994df59f44e0066b8dc2d75a90-full.mp3",
+          "durationSeconds": 203.624
+        }
+      }
     }
   ]
 }
