@@ -78276,5 +78276,45 @@
     "source_hash": "b0df134ea6515c12da3d27730df6d7b4fcde4e8835dc5606d5f8960e2e0e2972"
    }
   }
+ },
+ {
+  "מזהה": "n-16863",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Alphabet (GOOGL): ההורים ביטלו מרצון את התביעה הייצוגית על איסוף מידע מתלמידים, לאחר קנס של מיליארד דולר ל-FTC",
+  "כותרת_en": "Alphabet (GOOGL): parents voluntarily dismissed the student-data class action, after the $1 billion FTC penalty",
+  "summary": "Alphabet (GOOGL): ההורים ביטלו מרצון את התביעה הייצוגית על איסוף מידע מתלמידים, לאחר קנס של מיליארד דולר ל-FTC",
+  "summary_en": "Alphabet (GOOGL): parents voluntarily dismissed the student-data class action, after the $1 billion FTC penalty",
+  "טקסט": "**Not verified against a primary source**\n\nההורים שהגישו בקליפורניה תביעה ייצוגית פדרלית נגד Google, בטענה שהחברה אספה מידע על ילדים דרך מוצרי החינוך שלה לכיתות א'-י\"ב בלי הסכמה, הגישו ב-29 בדצמבר 2026 הודעת ביטול מרצון של התביעה, ללא דעה קדומה.\n\nלפי מסמך בית המשפט, ההליך הוא Schwarz נגד Google LLC בבית המשפט המחוזי הפדרלי במחוז הצפוני של קליפורניה, סן פרנסיסקו, מספר 3:25-cv-03125-RS, מסמך 91, והתובעים הם ג'ואל שוורץ בשם ילדו הקטין, אמילי דנבר בשם ילדתה הקטינה, ומייקל ואליזבת גרידלי בשם ילדיהם הקטינים. לפי כתב התביעה, גוגל אספה אלפי נקודות מידע על חיי תלמידים דרך חבילת יישומי הפרודוקטיביות בענן שלה, שבשימוש בכמעט 70% מבתי הספר לכיתות א'-י\"ב בארצות הברית.\n\nלפי Bloomberg Government, הביטול מגיע לאחר שגוגל הסכימה לשלם מיליארד דולר, בעקבות מהלך שלה לשלב כלי בינה מלאכותית במוצרים לילדים. מדובר בקנס האזרחי של מיליארד דולר שנקבע בהסדר עם נציבות הסחר הפדרלית (FTC) בדצמבר 2026, ולא בתשלום לתובעים בהליך הזה.",
+  "טקסט_en": "**Not verified against a primary source**\n\nThe parents who filed a proposed federal class action in California against Google, alleging the company gathered information about school-age children through its K-12 education products without consent, filed a notice of voluntary dismissal of the suit without prejudice on December 29, 2026.\n\nAccording to the court filing, the case is Schwarz v. Google LLC in the US District Court for the Northern District of California, San Francisco Division, No. 3:25-cv-03125-RS, document 91, and the plaintiffs are Joel Schwarz on behalf of his minor child, Emily Dunbar on behalf of her minor child, and Michael and Elizabeth Gridley on behalf of their minor children. According to the complaint, Google collected thousands of data points about students' lives through its suite of cloud-based productivity apps, used by nearly 70% of K-12 schools in the United States.\n\nAccording to Bloomberg Government, the dismissal comes after Google agreed to pay $1 billion, following its move to incorporate AI tools into products for children. That is the $1 billion civil penalty in the December 2026 settlement with the Federal Trade Commission, not a payment to the plaintiffs in this case.",
+  "קישור": "https://storage.courtlistener.com/recap/gov.uscourts.cand.447629/gov.uscourts.cand.447629.91.0_1.pdf",
+  "מקורות": [
+   {
+    "url": "https://storage.courtlistener.com/recap/gov.uscourts.cand.447629/gov.uscourts.cand.447629.91.0_1.pdf",
+    "label": "בית המשפט המחוזי, מחוז צפוני של קליפורניה, מסמך 91, 29 בדצמבר 2026",
+    "label_en": "N.D. Cal. Doc 91, December 29 2026"
+   },
+   {
+    "url": "https://news.bgov.com/business-and-practice/google-escapes-parents-suit-over-student-information-gathering",
+    "label": "Bloomberg Government, 30 בדצמבר 2026",
+    "label_en": "Bloomberg Government, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "The dismissal notice was filed on Dec 29, 2026, which is past the 18-hour line, so the card goes in at the source date with no push. The filing was read directly; the link to the $1 billion FTC order rests on Bloomberg Government, so the unverified marker leads both bodies.",
+  "תאריך": "2026-12-29",
+  "הועלה": "2026-12-30 19:36",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "GOOGL"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "9be35f9fb43b561a67ed7efc03380c451e5cca238f357c1e9602af19a5ec7681"
+   }
+  }
  }
 ]
