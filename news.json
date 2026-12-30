@@ -77034,5 +77034,45 @@
     "source_hash": "1d9865be57a2491f3e7ce9e8fc1a6d21a12eb16586bc119443743d46809b5910"
    }
   }
+ },
+ {
+  "מזהה": "n-16830",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Regeneron (REGN): ה-FDA קבע שפערים בנתוני הניסוי של Livsayis אינם מערערים את האישור",
+  "כותרת_en": "Regeneron (REGN): FDA says the Livsayis trial data discrepancies do not undermine the approval",
+  "summary": "Regeneron (REGN): ה-FDA קבע שפערים בנתוני הניסוי של Livsayis אינם מערערים את האישור",
+  "summary_en": "Regeneron (REGN): FDA says the Livsayis trial data discrepancies do not undermine the approval",
+  "טקסט": "**Not verified against a primary source**\n\nמינהל המזון והתרופות האמריקאי (FDA) קבע כי הפרות של כללי נוהג קליני טוב ופערים בנתוני ניסוי לא ערערו את הראיות שעליהן התבסס אישור Livsayis (cemdisiran) של Regeneron ב-18 בנובמבר 2026, לפי סיכום של fdaweb.com מ-29 בדצמבר 2026.\n\nלפי הסיכום, הסקירה המשולבת של המינהל הסתמכה על ניסוי פאזה 3 מרכזי יחיד, NIMBLE, בתוספת ראיות פרמקודינמיות ומכניות מאששות. לפי הסיכום, חמישה משתתפים באתר ניסוי בהודו הוצאו מהניתוחים העיקריים בגלל הפרות של כללי הנוהג הקליני הטוב, ובקרת האיכות סימנה ציונים זהים בביקורים שונים ואפשרות לשימוש בשאלוני נייר בניגוד לנוהל. לפי הסיכום, בדיקות נוספות הראו שהכללת חמשת המשתתפים לא שינתה מהותית את המסקנות.\n\nלפי הסיכום, באתר ניסוי בצרפת נמצאו פערים בין המדידות הגולמיות לבין דרגות החומרה שקבעו החוקרים, ו-Regeneron זיהתה פערים ב-152 מתוך 20,405 נקודות נתונים, כלומר 0.74%. לפי הסיכום, בבדיקות בשני אתרים נמצאו מדידות נשימה לא תקפות שהוכנסו להערכת היעילות, ושלושה ניתוחי רגישות של החברה מצאו שאי-הסדרים לא השפיעו מהותית על התוצאות.\n\nלפי הסיכום, המינהל הסיק שהשפעת הטיפול נותרה מובהקת סטטיסטית ובעלת משמעות קלינית, ושאישור התרופה חל על מבוגרים עם מיאסתניה גראביס ונוגדנים לקולטן לאצטילכולין.",
+  "טקסט_en": "**Not verified against a primary source**\n\nThe US Food and Drug Administration (FDA) determined that Good Clinical Practice violations and trial data discrepancies did not undermine the evidence supporting its November 18, 2026 approval of Regeneron's Livsayis (cemdisiran), according to a fdaweb.com summary dated December 29, 2026.\n\nAccording to the summary, the agency's integrated review relied on a single pivotal Phase 3 trial, NIMBLE, supplemented by confirmatory pharmacodynamic and mechanistic evidence. Five participants at an Indian trial site were excluded from the primary efficacy analyses because of Good Clinical Practice violations, and quality monitoring had flagged identical assessment scores across visits and the possible use of paper questionnaires contrary to study procedures. Further analyses showed that including the five participants did not substantially change the conclusions.\n\nAccording to the summary, a review at a French trial site found discrepancies between raw measurements and the severity scores assigned by investigators, and Regeneron identified discrepancies in 152 of 20,405 data points, or 0.74%. Inspections at two sites found invalid spirometry measurements that had been included in the efficacy assessment, and three further sensitivity analyses by the company found that the irregularities did not meaningfully affect the results.\n\nAccording to the summary, the agency concluded that the treatment effect remained statistically significant and clinically meaningful, and that the approval covers adults with generalized myasthenia gravis who are anti-acetylcholine receptor antibody-positive.",
+  "קישור": "https://www.fdaweb.com/fda-accepted-livsayis-trial-data-despite-gcp-data-quality-issues/",
+  "מקורות": [
+   {
+    "url": "https://www.fdaweb.com/fda-accepted-livsayis-trial-data-despite-gcp-data-quality-issues/",
+    "label": "fdaweb.com, 29 בדצמבר 2026",
+    "label_en": "fdaweb.com, December 29 2026"
+   },
+   {
+    "url": "https://www.ad-hoc-news.de/boerse/news/corporate-news/regeneron-aktie-fda-bestaetigt-tragfaehigkeit-von-livsayis-daten/70711685",
+    "label": "ad-hoc-news, 30 בדצמבר 2026",
+    "label_en": "ad-hoc-news, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "fdaweb.com summary dated Dec 29, 2026, date-only, no clock time; header on the source date. The FDA's own integrated review document was not read, only fdaweb.com's summary of it, so the unverified marker leads both bodies. One day old, so no push. REGN is an S&P 500 member.",
+  "תאריך": "2026-12-29",
+  "הועלה": "2026-12-30 15:40",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "REGN"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "21465fa4acae98995c21eaa58ba5e142292b29740ae9d54894ef492886a6f346"
+   }
+  }
  }
 ]
