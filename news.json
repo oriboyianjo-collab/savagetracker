@@ -80966,5 +80966,50 @@
     "source_hash": "5687100450e98d830bf4a1f8194b094fa279b9f9fb6ab2f005d06a3b432e2eef"
    }
   }
+ },
+ {
+  "מזהה": "n-16730",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "SK Hynix תרכוש מ-ASML (ASML) סורקי DUV ב-6.53 מיליארד אירו, 5.3% מנכסיה, לייצור שבבי זיכרון",
+  "כותרת_en": "SK Hynix to buy 6.53 billion euros of DUV scanners from ASML (ASML), 5.3% of its assets, for memory chip output",
+  "summary": "SK Hynix תרכוש מ-ASML (ASML) סורקי DUV ב-6.53 מיליארד אירו, 5.3% מנכסיה, לייצור שבבי זיכרון",
+  "summary_en": "SK Hynix to buy 6.53 billion euros of DUV scanners from ASML (ASML), 5.3% of its assets, for memory chip output",
+  "טקסט": "**Not verified against a primary source**\n\nSK Hynix הודיעה בהגשה לרשות ניירות הערך ב-30 בדצמבר כי תרכוש מכונות סורקים באולטרה-סגול עמוק (DUV) מ-ASML Netherlands B.V. תמורת 9.31 טריליון וון, שהם 6.53 מיליארד אירו, כדי להבטיח ציוד לייצור שבבי זיכרון.\n\nהסכום שווה ל-5.3% מסך נכסי החברה, 176.1 טריליון וון בסוף שנת הכספים האחרונה, והוא הומר לפי שער הייחוס של בנק האנה, 1,426.26 וון לאירו, שנקבע ב-29 בדצמבר. הציוד יירכש במשך שנתיים, והתשלום יבוצע בתשלומים עם אספקת כל מכונה; מועד הרכישה הצפוי הוא 31 בדצמבר 2028. רויטרס העריכה את השווי ב-6.94 מיליארד דולר.\n\nההזמנה נפרדת מ-11.95 טריליון וון של סורקי EUV ש-SK Hynix הסכימה לרכוש מ-ASML במרץ, חוזה בשווי 6.91 מיליארד אירו.",
+  "טקסט_en": "**Not verified against a primary source**\n\nSK Hynix said in a regulatory filing on December 30 that it will acquire deep ultraviolet (DUV) scanner machinery from ASML Netherlands B.V. for 9.31 trillion won, 6.53 billion euros, to secure equipment for memory chip production.\n\nThe amount equals 5.3% of the company's total assets of 176.1 trillion won at the end of its last fiscal year, and was converted at the Hana Bank reference rate of 1,426.26 won per euro quoted on December 29. The equipment is to be acquired over two years, with payment in installments as each machine is delivered, and the expected acquisition date is December 31, 2028. Reuters put the value at $6.94 billion.\n\nThe order is separate from the 11.95 trillion won of EUV scanners SK Hynix agreed to buy from ASML in March, a contract worth 6.91 billion euros.",
+  "קישור": "https://www.streetinsider.com/Reuters/South+Koreas+SK+Hynix+to+acquire+DUV+scanners+from+ASML+for+%246.9+billion/27524695.html",
+  "מקורות": [
+   {
+    "url": "https://www.streetinsider.com/Reuters/South+Koreas+SK+Hynix+to+acquire+DUV+scanners+from+ASML+for+%246.9+billion/27524695.html",
+    "label": "רויטרס (StreetInsider), 30 בדצמבר 2026",
+    "label_en": "Reuters via StreetInsider, December 30 2026"
+   },
+   {
+    "url": "https://www.datatooza.com/article/20261230170314124052ef3dd964_80",
+    "label": "DataTooza, 30 בדצמבר 2026",
+    "label_en": "DataTooza, December 30 2026"
+   },
+   {
+    "url": "https://www.newsis.com/view/NISX20261230_0003930039",
+    "label": "Newsis, 30 בדצמבר 2026",
+    "label_en": "Newsis, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "SK Hynix הגישה את ההודעה ל-DART ב-30 בדצמבר ב-17:00 שעון קוריאה (UTC+9), כלומר 10:00 שעון ירושלים; רויטרס פרסמה ב-10:11 שעון ירושלים. פריט טרי: פוש.",
+  "תאריך": "2026-12-30 10:00",
+  "הועלה": "2026-12-30 10:00",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "ASML"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "58132171c7801fb8417a0fd5dab5603580b714bdabb94949c82683801847b486"
+   }
+  }
  }
 ]
