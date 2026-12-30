@@ -74794,41 +74794,6 @@
   }
  },
  {
-  "מזהה": "n-16763",
-  "category": "company",
-  "sectors": [],
-  "tags_version": 1,
-  "כותרת": "Tyson Foods (TSN): Allied Beef השלימה הסכם לאספקת בקר למפעל באמרילו",
-  "כותרת_en": "Tyson Foods (TSN): Allied Beef closes a deal to supply cattle to the Amarillo plant",
-  "summary": "Tyson Foods (TSN): Allied Beef השלימה הסכם לאספקת בקר למפעל באמרילו",
-  "summary_en": "Tyson Foods (TSN): Allied Beef closes a deal to supply cattle to the Amarillo plant",
-  "טקסט": "‏Allied Beef Company הודיעה ב-29 בדצמבר 2026 כי השלימה שותפות ישירה עם Tyson Foods לאספקת בקר למפעל של Tyson באמרילו, טקסס. לפי Meatingplace, ההסכם אמור להחזיר את המשמרת השנייה במפעל במחצית הראשונה של 2027.\n\nמייסד שותף ב-Allied Beef, מונטה קלאק, מסר כי העסקה נסגרה, וכי היא נותנת לרפתנים ולמפטמים שותף ארוך טווח. לא נמסרו בדיווח היקפים כספיים או מספרי ראשים.",
-  "טקסט_en": "Allied Beef Company said on December 29, 2026 that it finalized a direct partnership with Tyson Foods to supply cattle to Tyson's plant in Amarillo, Texas. Meatingplace reported that the arrangement is expected to restore the plant's second shift in the first half of 2027.\n\nAllied Beef co-founder Monte Cluck said the deal is closed and gives ranchers and feeders a long-term partner. The report gave no financial terms or head counts.",
-  "קישור": "https://meatingplace.com/win-for-cattle-producers-allied-beef-completes-deal-to-supply-tysons-amarillo-plant/",
-  "מקורות": [
-   {
-    "url": "https://meatingplace.com/win-for-cattle-producers-allied-beef-completes-deal-to-supply-tysons-amarillo-plant/",
-    "label": "Meatingplace, 29 בדצמבר 2026",
-    "label_en": "Meatingplace, December 29 2026"
-   }
-  ],
-  "source_published_date": "2026-12-29",
-  "source_date_basis": "Meatingplace dated Dec 29, 2026, no clock on the page. A day old, so no push; header at source date.",
-  "תאריך": "2026-12-29",
-  "הועלה": "2026-12-29",
-  "history_insert": true,
-  "suppress_push": true,
-  "symbols": [
-   "TSN"
-  ],
-  "_translation": {
-   "en": {
-    "schema_version": 1,
-    "source_hash": "003272c5e8367451c74dd8487428d178ff08dc20c7df12d23d38853a31c3c557"
-   }
-  }
- },
- {
   "מזהה": "n-16764",
   "category": "company",
   "sectors": [],
@@ -74965,41 +74930,6 @@
    "en": {
     "schema_version": 1,
     "source_hash": "043b8e70f650c98e50a71f13c5fc129ee5dd51829c1298b7195ec1dab0bc7857"
-   }
-  }
- },
- {
-  "מזהה": "n-16768",
-  "category": "company",
-  "sectors": [],
-  "tags_version": 1,
-  "כותרת": "Eli Lilly (LLY): הסכם עם בית החולים המלך פייסל לייצור מקומי של רדיופרמצבטיקה לאבחון אלצהיימר",
-  "כותרת_en": "Eli Lilly (LLY): agreement with King Faisal Specialist Hospital for local radiopharmaceutical manufacturing",
-  "summary": "Eli Lilly (LLY): הסכם עם בית החולים המלך פייסל לייצור מקומי של רדיופרמצבטיקה לאבחון אלצהיימר",
-  "summary_en": "Eli Lilly (LLY): agreement with King Faisal Specialist Hospital for local radiopharmaceutical manufacturing",
-  "טקסט": "**Not verified against a primary source**\n\nלפי fiscal.ai, Eli Lilly חתמה על הסכם עם בית החולים המלך פייסל (KFSH) בערב הסעודית לתמיכה בייצור מקומי של רדיופרמצבטיקה מתמחה לאבחון מחלת אלצהיימר. הדיווח פורסם ב-29 בדצמבר 2026.\n\nהדיווח לא פירט היקפים כספיים, כמויות או לוחות זמנים, ולא נמסר אם מדובר בהקמת קו ייצור או בהעברת טכנולוגיה.",
-  "טקסט_en": "**Not verified against a primary source**\n\nEli Lilly signed an agreement with Saudi Arabia's King Faisal Specialist Hospital (KFSH) to support local manufacturing of specialized radiopharmaceuticals for detecting Alzheimer's disease, according to fiscal.ai, which reported on December 29, 2026.\n\nThe report gave no financial terms, volumes or timetable, and did not say whether the arrangement covers a production line or technology transfer.",
-  "קישור": "https://poisar.com/news/151809115",
-  "מקורות": [
-   {
-    "url": "https://poisar.com/news/151809115",
-    "label": "fiscal.ai דרך Poisar, 29 בדצמבר 2026",
-    "label_en": "fiscal.ai via Poisar, December 29 2026"
-   }
-  ],
-  "source_published_date": "2026-12-29",
-  "source_date_basis": "fiscal.ai item 2026-12-29 16:01:49 UTC = 18:01 Jerusalem, carried by the Poisar aggregator, which stores only headline and summary, so the marker applies. About 20 hours old, so no push.",
-  "תאריך": "2026-12-29 18:01",
-  "הועלה": "2026-12-29 18:01",
-  "history_insert": true,
-  "suppress_push": true,
-  "symbols": [
-   "LLY"
-  ],
-  "_translation": {
-   "en": {
-    "schema_version": 1,
-    "source_hash": "cfba31eebba8d8f04cce2b1a9dce30e0100b19aba0465520a0a3ab645efde3b5"
    }
   }
  },
@@ -75659,6 +75589,76 @@
    "en": {
     "schema_version": 1,
     "source_hash": "940a5d715da46c809b204c316417eaf9d7da1a74351e4cebbadd5e2012fd7435"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16789",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Fastenal (FAST): Weiss העלתה את הדירוג מ-Buy (B) ל-Buy (B+)",
+  "כותרת_en": "Fastenal (FAST): Weiss raises its rating to Buy (B+) from Buy (B)",
+  "summary": "Fastenal (FAST): Weiss העלתה את הדירוג מ-Buy (B) ל-Buy (B+)",
+  "summary_en": "Fastenal (FAST): Weiss raises its rating to Buy (B+) from Buy (B)",
+  "טקסט": "**Not verified against a primary source**\n\nלפי Ticker Report, שדיווח ב-25 בדצמבר 2026, העלתה Weiss Ratings את הדירוג של Fastenal מ-Buy (B) ל-Buy (B+) בהמלצה שנשלחה ללקוחות ביום שלישי, 22 בדצמבר. זהו דירוג המודל של Weiss ולא דירוג של אנליסט בשם, ולא נמסר איתו יעד מחיר.\n\nההעלאה נשארת בתוך רצועת Buy. באותו חודש הוריד ג׳פריס את הדירוג ל-Hold והוריד את היעד ל-56 דולר מ-60 ב-4 בדצמבר, ו-DA Davidson העלה את היעד ל-53 דולר בהמלצת Neutral ב-11 בדצמבר.",
+  "טקסט_en": "**Not verified against a primary source**\n\nTicker Report reported on December 25, 2026 that Weiss Ratings raised its rating on Fastenal to Buy (B+) from Buy (B) in a note sent to clients on Tuesday, December 22. It is Weiss' model rating, not a named analyst's call, and no price target came with it.\n\nThe move stays inside the Buy band. Earlier in the month Jefferies cut the shares to Hold and lowered its target to $56 from $60 on December 4, and DA Davidson raised its target to $53 at Neutral on December 11.",
+  "קישור": "https://www.tickerreport.com/banking-finance/13702443/fastenal-nasdaqfast-upgraded-at-weiss-ratings.html",
+  "מקורות": [
+   {
+    "url": "https://www.tickerreport.com/banking-finance/13702443/fastenal-nasdaqfast-upgraded-at-weiss-ratings.html",
+    "label": "Ticker Report, 25 בדצמבר 2026",
+    "label_en": "Ticker Report, December 25 2026"
+   }
+  ],
+  "source_published_date": "2026-12-25",
+  "source_date_basis": "Ticker Report relay dated Dec 25, 2026, same day as the note, no clock. Five days old, so no push. Distinct from Barclays' raise to $52 (n-13086) and DA Davidson's to $53 (n-11254).",
+  "תאריך": "2026-12-25",
+  "הועלה": "2026-12-25",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "FAST"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "79eb82d5807a99aaf1d1f407078723e87a1fd61694749b1affe567c5bf6c9a32"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16790",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Arista Networks (ANET): עדכון אבטחה לפגיעות בחומרה גבוהה ב-CloudVision Portal",
+  "כותרת_en": "Arista Networks (ANET): security advisory for a high-severity flaw in CloudVision Portal",
+  "summary": "Arista Networks (ANET): עדכון אבטחה לפגיעות בחומרה גבוהה ב-CloudVision Portal",
+  "summary_en": "Arista Networks (ANET): security advisory for a high-severity flaw in CloudVision Portal",
+  "טקסט": "**Not verified against a primary source**\n\nלפי AD HOC NEWS, שדיווח ב-30 בדצמבר 2026, פרסמה Arista Networks ב-29 בדצמבר עדכון אבטחה לפגיעות בליבת לינוקס ברמת חומרה גבוהה שמשפיעה על CloudVision Portal בגרסה המקומית. הפרטים בייעוץ האבטחה 0243 של החברה.\n\nהפגיעות מזוהה כ-CVE-2026-145930, המכונה Dirty Wrap: כתיבה מחוץ לגבולות הזיכרון בתת-המערכת kTLS של ליבת לינוקס. אריסטה נותנת לה ציון CVSSv3.1 של 7.8, ולפי הייעוץ ניצול מוצלח עלול לאפשר למשתמש ללא הרשאות לדרוס את זיכרון המטמון של קבצים לקריאה בלבד.\n\nהחברה ממליצה לשדרג ולפי הדיווח מפרטת דרכי הקלה בתחום מודול הליבה, בקרת הגישה והרצת סקריפטים. לא נמסר אם הפגיעות נוצלה בפועל.",
+  "טקסט_en": "**Not verified against a primary source**\n\nArista Networks published a security update on December 29, 2026 for a high-severity Linux kernel flaw affecting CloudVision Portal on-premises, AD HOC NEWS reported on December 30, 2026. The details are in the company's Security Advisory 0243.\n\nThe vulnerability is CVE-2026-145930, known as Dirty Wrap: an out-of-bounds write in the Linux kernel's kernel TLS subsystem. Arista gives it a CVSSv3.1 base score of 7.8, and according to the advisory successful exploitation could let an unprivileged user overwrite the in-memory page cache of read-only files.\n\nThe company recommends upgrades and, the report says, lists mitigations covering the kernel module, access control and script execution. No exploitation in the wild was reported.",
+  "קישור": "https://www.ad-hoc-news.de/boerse/news/corporate-news/arista-networks-stock-faces-cloudvision-security-vulnerability/70711513",
+  "מקורות": [
+   {
+    "url": "https://www.ad-hoc-news.de/boerse/news/corporate-news/arista-networks-stock-faces-cloudvision-security-vulnerability/70711513",
+    "label": "AD HOC NEWS, 30 בדצמבר 2026",
+    "label_en": "AD HOC NEWS, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "AD HOC NEWS published Dec 30, 2026, 12:52 CET (13:52 IST); header on that time. Fresh, so it pushes. The advisory itself is dated Dec 29. Distinct from the earlier Arista advisories: n-9006 (Dec 3, nginx), n-9781 (Dec 4, CVE-2026-11705), n-11732 (Dec 8) and n-12486 (Dec 15, 9.1 severity).",
+  "תאריך": "2026-12-30 13:52",
+  "הועלה": "2026-12-30 13:52",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "ANET"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "7b4a44e9bf104bd6310fa778c1dc738d96f5bfa9e7e934debbfcc2eddd30ae26"
    }
   }
  }
