@@ -67,7 +67,19 @@ function amounts(t0) { // USD-ish billions (no FX conversion - only for magnitud
 }
 const pcts = (t) => [...t.matchAll(/([+\-−]?\d+(?:\.\d+)?)\s?%/g)].map((m) => parseFloat(m[1].replace('−', '-')));
 const RUMOR = /לפי דיווח|דיווחים|שמועות|מדווח|ייתכן|מגלה עניין|במגעים|בוחנת|שוקלת|נשקלת|טרם אומת|לא אומת|ללא אימות|מיוחס/;
-const STATEMENT = /אומר|אמר|הצהיר|מתאר|טוען|טענה|מזהיר|קורא ל|במאמר|מכתב|מצטט|ללא הוכחה|בריאיון|מעריך|מעריכה/;
+// Statement verbs, matched as words rather than substrings: bare אמר also sits inside אמריקאי/אמריקה and מאמר, which
+// made every US headline a "statement" (and every "תקיפה אמריקאית" a geo_statement) once the data branch started
+// excluding statements (Main, 30.12.2026). מאמר is the noun, במאמר stays a reported claim.
+const STATEMENT = /(?<!מ)אמר(?!יק)|אומר|הצהיר|מתאר|טוען|טענה|מזהיר|קורא ל|במאמר|מכתב|מצטט|ללא הוכחה|בריאיון|מעריך|מעריכה/;
+// A published data release is not a statement: an inventory, stockpile or rig-count headline uses verbs such as
+// מעריך/מעריכה ("estimates") without being a statement of position. It counts as data only when the headline names
+// the publisher - API, EIA, DOE, Baker Hughes, an OPEC monthly report, or an official statistics bureau - and carries
+// an inventory/data noun plus a number. A generic "the data shows" or "output will grow" headline stays a statement
+// (Ori, 30.12.2026). The bare נתון/נתוני/תפוקה/אחסון path is deliberately gone: it let real statements escape.
+const DATA_PUBLISHER = /(?:\bAPI\b|\bEIA\b|\bDOE\b|Baker Hughes|OPEC monthly|\bBLS\b|\bBEA\b|Census|הלשכה המרכזית לסטטיסטיקה)/i;
+const DATA_NOUN = /מלאי|מלאים|קידוח|stockpile|inventor|rig count/i;
+const isDataRelease = (t) => DATA_PUBLISHER.test(t) && DATA_NOUN.test(t) && /\d/.test(t);
+const isStatement = (t) => STATEMENT.test(t) && !isDataRelease(t);
 const STALE_MON = { 'ינואר': 1, 'פברואר': 2, 'מרץ': 3, 'אפריל': 4, 'מאי': 5, 'יוני': 6, 'יולי': 7, 'אוגוסט': 8, 'ספטמבר': 9, 'אוקטובר': 10, 'נובמבר': 11, 'דצמבר': 12 };
 function staleDays(t, pd) { // pd = 'YYYY-MM-DD' (push date)
   const d0 = new Date(pd + 'T12:00:00Z'); let best = 0;
@@ -82,7 +94,7 @@ function detect(t, a, rank) {
   const tk = (a.tickers || '').split(' ').filter(Boolean);
   const mega = tk.some((s) => MEGA.has(s));
   const mp = pcts(t), maxPct = mp.length ? Math.max(...mp.map(Math.abs)) : 0, amt = amounts(t), maxAmt = amt.length ? Math.max(...amt) : 0;
-  const rumor = RUMOR.test(t), stmt = STATEMENT.test(t);
+  const rumor = RUMOR.test(t), stmt = isStatement(t);
   const macroItem = !tk.length || /^(macro|מאקרו)$/i.test(a.orig_category);
   // ---- noise first
   if (/בדיקת טענות|Pomerantz|Rosen Law|Levi & Korsinsky|Bragar|Faruqi|Schall|Gross Law|Bronstein|תביעה ייצוגית|משקיעים שהפסידו/.test(t)) return { type: 'law_firm', base: 2 };
@@ -155,7 +167,12 @@ function detect(t, a, rank) {
     const us = /ארה"?ב|ארה״ב|ארצות הברית|BEA|BLS/.test(t);
     const big = /CPI|PCE|מדד המחירים לצרכן|מדד המחירים ליצרן|אינפלציית|תמ"?ג|GDP|NFP|דוח התעסוקה|משרות (שנוספו|חדשות)|שיעור האבטלה|ריבית הפד/.test(t) && !/אמון|ציפיות|תביעות|JOLTS|משרות פנויות|מניות|חוזי|Nikkei|שימוע/.test(t);
     const sur = /מעל (ה)?(צפי|תחזית|הציפיות|קונצנזוס)|מתחת ל(צפי|תחזית|ציפיות|קונצנזוס)|הפתיע|לעומת צפי|מול צפי|לעומת תחזית/.test(t);
-    const data = /אינפלציה|מדד|PMI|CPI|PCE|PPI|תמ"?ג|GDP|אבטלה|תעסוקה|משרות|ייצור תעשייתי|מכירות קמעונאיות|סחר חוץ|מאזן סחר|צמיחה|ISM|הוצאות משקי הבית|הזמנות|יצוא|יבוא/.test(t) && (/\d/.test(t));
+    // Inventory/stockpile words type a headline as macro data only alongside a named publisher, so a generic
+    // headline with תפוקה or אחסון is not swallowed into the data branch (Ori, 30.12.2026). A statement stays a
+    // statement even when it quotes a number: the data branch no longer captures it.
+    const dataCore = /אינפלציה|מדד|PMI|CPI|PCE|PPI|תמ"?ג|GDP|אבטלה|תעסוקה|משרות|ייצור תעשייתי|מכירות קמעונאיות|סחר חוץ|מאזן סחר|צמיחה|ISM|הוצאות משקי הבית|הזמנות|יצוא|יבוא/.test(t) && /\d/.test(t);
+    const dataExtra = DATA_PUBLISHER.test(t) && /מלאי|מלאים|אחסון|תפוקה|קידוח|stockpile|inventor/i.test(t) && /\d/.test(t);
+    const data = (dataCore || dataExtra) && !stmt;
     if (data) {
       if (us && big) return { type: 'macro_us_key', base: sur ? 86 : 66, sur };
       if (us) return { type: 'macro_us', base: sur ? 56 : 28, sur };
@@ -164,6 +181,8 @@ function detect(t, a, rank) {
     if (/OPEC|אופ"?ק|אופק\+/.test(t) && /החליט|הסכימו על|הגדל|הפחת/.test(t) && !/הדגישו|הוולונטריות|אמר|מדגיש/.test(t)) return { type: 'opec', base: 68 };
     if (/מכס(ים)?|סנקציות|אמברגו/.test(t) && /\d+%|הוטלו|הוטל|אושרו|נכנס|חותם|נחתם|הוכרזו/.test(t) && !stmt) return { type: 'tariff', base: 62 };
     if (/תקיפה|הותקפ|הפצצה|פיצוץ|הפסקת אש|הסכם שלום|הורמוז|מכליות|חסימת מצר|פלישה|הוטבע|הוטבעה|כורה|מוקשים/.test(t)) {
+      // 16 clears the normal day floor (T0 10) and sits one point under the weekday night bar (17), so a geo
+      // statement is held overnight and released at 07:00 instead of being dropped by the midnight floor reset.
       if (stmt) return { type: 'geo_statement', base: 16 };
       let b = 46; if (/נפט|גז|הורמוז|מכליות|שבבים|מצר|תעלת|ים האדום|נמל/.test(t)) b += 14; if (/הרוגים|הרוג|\d+ (פצועים|ספינות|מכליות)/.test(t)) b += 4; if (rumor) b -= 10;
       return { type: 'geo_hard', base: b };
@@ -186,7 +205,13 @@ function detect(t, a, rank) {
   return { type: 'other', base: 14 };
 }
 
-// score(article, ctx) -> { score: 0..100, type, why, d, rank }. article = toScorerArticle() shape. ctx = { rank }.
+// Classes that must never notify, whatever the dynamic floor is. The push wiring skips these explicitly
+// (push-news.cjs reads the ineligible flag) instead of relying on the capped score being under a floor that can
+// fall to 6 on a quiet evening. pr keeps its large-$ exception.
+const INELIGIBLE_TYPES = new Set(['analyst', 'law_firm', 'holdings_13f', 'technical', 'earnings_headline', 'macro_statement', 'dividend', 'pr']);
+const isIneligible = (d) => !!d && INELIGIBLE_TYPES.has(d.type) && !(d.type === 'pr' && (d.base || 0) >= 28);
+
+// score(article, ctx) -> { score: 0..100, type, why, d, rank, ineligible }. article = toScorerArticle() shape. ctx = { rank }.
 function score(a, ctx = {}) {
   const t = a.title; const tk = (a.tickers || '').split(' ').filter(Boolean);
   const ranks = ctx.rank || {};
@@ -199,23 +224,27 @@ function score(a, ctx = {}) {
   if (!['analyst', 'law_firm', 'pr', 'earnings_headline', 'dividend', 'technical', 'macro_statement', 'geo_statement'].includes(d.type)) { s += fame; if (fame) why.push('fame+' + fame); }
   else if (fame >= 9) { s += 3; why.push('fame+3'); }
   // specificity
-  if (/[\d]/.test(t) && /(\$|%|מיליארד|מיליון)/.test(t) && !['analyst', 'law_firm', 'pr'].includes(d.type)) { s += 3; why.push('numbers+3'); }
+  if (/[\d]/.test(t) && /(\$|%|מיליארד|מיליון)/.test(t) && !['analyst', 'law_firm', 'pr', 'geo_statement'].includes(d.type)) { s += 3; why.push('numbers+3'); }
   // freshness / provenance penalties
   const late = a.late === 'True'; const stale = staleDays(t, a.date);
   if (late || stale > 2) { s = Math.min(s * 0.55, 45); why.push('stale×0.55,cap45'); }
   if (/קריאה שניונית|קריאה משנית/.test(t)) { s -= 8; why.push('secondary-8'); }
   if (/טרם אומת|לא אומת|ללא אימות|\(דיווח, לא/.test(t) && !['ma'].includes(d.type)) { s -= 10; why.push('unverified-10'); }
-  if (STATEMENT.test(t) && !['geo_statement', 'macro_statement', 'analyst'].includes(d.type)) { s -= 8; why.push('statement-8'); }
+  if (isStatement(t) && !['geo_statement', 'macro_statement', 'analyst'].includes(d.type)) { s -= 8; why.push('statement-8'); }
   if (/לפי (StockTwits|Kalkine|Longbridge|TIKR|MarketBeat|StockAnalysis|GuruFocus|Gokhshtein|Tickerreport|TokenPost|Quiver)/.test(t) || /^(MarketBeat|StockAnalysis|GuruFocus|TIKR|TipRanks)/.test(a.source || '')) { s -= 8; why.push('aggregator-8'); }
   if (a.dup_of) { s = Math.min(s, 30); why.push('dup:cap30'); }
-  // v2 hard-out caps: these classes stay below the push floor (12) so they never notify.
-  // Exception: a PR / financing item whose base is already >= 28 (large disclosed $ amount) stays eligible.
-  const OUT_CAP = { analyst: 6, law_firm: 6, holdings_13f: 6, technical: 6, earnings_headline: 6, macro_statement: 6, geo_statement: 6, dividend: 6, pr: 6 };
-  if (OUT_CAP[d.type] != null && !(d.type === 'pr' && (d.base || 0) >= 28)) {
+  // Hard-out classes never notify, day or night. The cap keeps their score low for display, but eligibility is
+  // decided by isIneligible() below rather than by the score happening to sit under a dynamic floor that can drop
+  // to its minimum of 6. Exception: a PR / financing item whose base is already >= 28 (large disclosed $ amount)
+  // stays eligible. geo_statement is not hard-out any more (Ori, 30.12.2026): a statement of position tied to a
+  // hard geopolitical event is held at night and released at 07:00 like any other item.
+  const OUT_CAP = { analyst: 6, law_firm: 6, holdings_13f: 6, technical: 6, earnings_headline: 6, macro_statement: 6, dividend: 6, pr: 6 };
+  const out = isIneligible(d);
+  if (OUT_CAP[d.type] != null) {
     if (s > OUT_CAP[d.type]) { why.push('outcap' + OUT_CAP[d.type]); s = OUT_CAP[d.type]; }
   }
   s = Math.max(0, Math.min(100, Math.round(s)));
-  return { score: s, type: d.type, why: why.join(' '), d, rank };
+  return { score: s, type: d.type, why: why.join(' ') + (out ? ' ineligible' : ''), d, rank, ineligible: out };
 }
 
 // ---------- push title builder (deterministic, <= 60 chars, notification only) ----------
@@ -324,13 +353,14 @@ function floorFor(now) { return isWeekendIL(now) ? FLOOR_WEEKEND : FLOOR_WEEKDAY
 // scored = score() result; article = ORIGINAL news.json record (for suppress_push / follow-up markers, read-only)
 function pushable(scored, article, now) {
   if (!scored) return false;
+  if (scored.ineligible) return false;                                  // class hard-out: never notifies
   if (article && article.suppress_push === true) return false;           // read, never write
   if (isFollowUp(article || {}) && scored.score < DUP_BYPASS) return false; // one story, one push
   return scored.score >= floorFor(now);
 }
 
 module.exports = {
-  score, build, detect, staleDays, amounts,
+  score, build, detect, staleDays, amounts, isStatement, isIneligible, INELIGIBLE_TYPES,
   toScorerArticle, tickersOf, isLate, isFollowUp, loadRank,
   pushable, floorFor, isWeekendIL,
   ilParts, isNightIL, targetsFor, expectedByNow, dynamicFloor,

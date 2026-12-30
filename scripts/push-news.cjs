@@ -124,7 +124,7 @@ function scoreNewsForPush(items, opts = {}) {
   const now = opts.now != null ? new Date(opts.now) : new Date();
   const scoreFn = opts._score || pushScore.score;
   const warnFn = opts.warn || warn;
-  const out = []; let omitted = 0, errors = 0, held = 0, capped = 0, folded = 0, released = 0, seen = 0;
+  const out = []; let omitted = 0, errors = 0, held = 0, capped = 0, folded = 0, released = 0, seen = 0, ineligible = 0;
   const relIds = new Set();
   const il = pushScore.ilParts(now);
   const st = opts.state === undefined ? undefined : opts.state;
@@ -168,6 +168,7 @@ function scoreNewsForPush(items, opts = {}) {
       warnFn('scorer failed for ' + ((item && item['מזהה']) || '?') + ': ' + e.message + '; push skipped for this item');
       continue;
     }
+    if (r.ineligible) { ineligible++; continue; }   // class hard-out (analyst, macro_statement, pr under $28, ...): never notifies, day or night
     const payload = () => ({ ...item, score: r.score, score_type: r.type, push_title: title });
     const baseId = newsId(item), id = updates.get(baseId) || baseId;
     if (!st) {   // no usable state: fixed 13/15 floor only
@@ -199,7 +200,7 @@ function scoreNewsForPush(items, opts = {}) {
     if (baseId && baseId !== id && !st.ids.includes(baseId)) st.ids.push(baseId);
     if (skey) st.story[skey] = now.getTime();
   }
-  return { news: out, omitted, errors, held, capped, folded, released, seen, openingCount };
+  return { news: out, omitted, errors, held, capped, folded, released, seen, ineligible, openingCount };
 }
 module.exports = { freshNewsIds, footnoteCandidates, frontierCandidates, publicationPayload, newsCandidates, alertReports, scoreNewsForPush, loadPushState, savePushState, freshState, STATE_FILE };
 
@@ -269,6 +270,7 @@ if (require.main === module) (async () => {
         + ' / effective opening floor ' + Number(effective.toFixed(4)) + ' / opening count ' + (s.openingCount ?? 'n/a'));
       // v2: state is saved after the POST succeeds (or when there is nothing to POST), so items of a failed run count as new again next run
       const parts = [];
+      if (s.ineligible) parts.push(s.ineligible + ' ineligible by class');
       if (s.omitted) parts.push(s.omitted + ' below the bar');
       if (s.held) parts.push(s.held + ' held for 07:00');
       if (s.released) parts.push(s.released + ' released from overnight');

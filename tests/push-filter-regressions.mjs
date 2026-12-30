@@ -362,5 +362,148 @@ for (const withState of [false, true]) {
   ok('no-push: without a previous news.json nothing is treated as newly added', pn.freshNewsIds(null, before).size === 0);
 }
 
+// --- 4.5 push-filter fix (Ori, 30.12.2026): geo statements may notify, class hard-outs never do, data is not a statement ---
+{
+  const item = (id, over = {}) => ({ 'מזהה': id, category: 'macro', 'תאריך': '2026-12-01', 'הועלה': '2026-12-01 12:00', 'מקורות': [{ label: 'Reuters' }], ...over });
+  const S = (a) => ps.score(ps.toScorerArticle(a), { rank: RANK });
+
+  // (1) a geo statement clears the normal day floor and sits under the weekday night bar
+  const geo = item('geo1', { 'כותרת': 'הורמוז: משמרות המהפכה טוענים ששתי מכליות "מפרות" עלו באש, אחת ממזרח למצר ואחת ממערב; מזהירים את המפעילים שההשלכות לא יישארו מקומיות' });
+  const g = S(geo);
+  ok('4.5: a geo statement is typed geo_statement and is not class-ineligible',
+    g.type === 'geo_statement' && g.ineligible === false, JSON.stringify(g));
+  ok('4.5: a geo statement scores above the day floor (10) and under the night bar (17)',
+    g.score >= ps.FLOOR_WEEKDAY && g.score < ps.NIGHT_BAR_WEEKDAY, JSON.stringify({ score: g.score, type: g.type, why: g.why }));
+
+  // night: held for 07:00 (not sent, not dropped), then released at 07:00
+  const NIGHT = new Date('2026-11-30T21:00:00Z');    // 23:00 Israel, weekday, night, day behind pace (floor 6)
+  const nightState = st('2026-11-30');
+  const nightRun = pn.scoreNewsForPush([geo], { rank: RANK, now: NIGHT, state: nightState, warn: () => {} });
+  ok('4.5: a geo statement at night is HELD for 07:00 rather than sent or dropped',
+    nightRun.held === 1 && nightRun.omitted === 0 && !nightRun.news.length && nightState.holds.length === 1,
+    JSON.stringify({ held: nightRun.held, omitted: nightRun.omitted, news: nightRun.news.map((x) => x['מזהה']) }));
+  const MORNING = new Date('2026-11-30T05:05:00Z');  // 07:05 Israel
+  const morningRun = pn.scoreNewsForPush([], { rank: RANK, now: MORNING, state: nightState, warn: () => {} });
+  ok('4.5: the held geo statement is released at 07:00 exactly once',
+    morningRun.released === 1 && morningRun.news.some((x) => x['מזהה'] === 'geo1') && nightState.holds.length === 0
+    && nightState.ids.filter((x) => x === 'geo1').length === 1, JSON.stringify({ released: morningRun.released, ids: nightState.ids }));
+  // day: sent
+  const DAY = new Date('2026-11-30T10:00:00Z');      // 12:00 Israel, floor at its minimum 6
+  const dayRun = pn.scoreNewsForPush([geo], { rank: RANK, now: DAY, state: st('2026-11-30'), warn: () => {} });
+  ok('4.5: a geo statement sends during the day', dayRun.news.some((x) => x['מזהה'] === 'geo1'), JSON.stringify(dayRun.news.map((x) => x['מזהה'])));
+
+  // (2) class hard-outs never notify, even with the dynamic floor at its minimum of 6, before and after midnight
+  const macroStmt = item('stmt1', { 'כותרת': 'מפקד הצי האיראני אומר שטהרן תנקוט "בקרוב" צעדים חדשים בים' });
+  const analyst = item('an1', { category: 'company', symbols: ['PCAR'], 'כותרת': 'PACCAR (PCAR): JPMorgan מורידה את מחיר היעד ל-132 דולר' });
+  const quietEvening = new Date('2026-11-30T21:00:00Z');   // 23:00 Israel: night, floor 6, before midnight
+  const afterMidnight = new Date('2026-11-30T22:30:00Z');  // 00:30 Israel: count reset, floor 10
+  ok('4.5: the floor really is at its minimum 6 on the quiet-evening fixture',
+    Math.abs(ps.dynamicFloor(0, quietEvening) - 6) < 1e-9 && ps.isNightIL(ps.ilParts(quietEvening).minutes), String(ps.dynamicFloor(0, quietEvening)));
+  for (const [tag, now] of [['before midnight', quietEvening], ['after midnight', afterMidnight], ['during the day', DAY]]) {
+    for (const [label, a] of [['macro_statement', macroStmt], ['analyst', analyst]]) {
+      const sc = S(a);
+      const r = pn.scoreNewsForPush([a], { rank: RANK, now, state: st(ps.ilParts(now).day), warn: () => {} });
+      ok('4.5: ' + label + ' never notifies ' + tag + ' (class-ineligible, independent of the floor)',
+        sc.ineligible === true && r.ineligible === 1 && !r.news.some((x) => x['מזהה'] === a['מזהה']),
+        JSON.stringify({ score: sc.score, ineligible: sc.ineligible, news: r.news.map((x) => x['מזהה']) }));
+    }
+  }
+
+  // (3) a published data estimate is data, not a statement
+  const api = item('api1', { 'כותרת': 'מלאי הנפט הגולמי בארה״ב: API מעריך עלייה של 8.5 מיליון חביות מול צפי לירידה של 2.1 מיליון; בנזין ירד ב-2.1 מיליון' });
+  const ap = S(api);
+  ok('4.5: the API inventory headline is not classified as a statement',
+    ps.isStatement(api['כותרת']) === false && ap.type !== 'macro_statement' && ap.type !== 'geo_statement', JSON.stringify(ap));
+  ok('4.5: the API inventory headline is typed as macro data and is eligible',
+    ap.type === 'macro_us' && ap.ineligible === false && ap.score >= ps.FLOOR_WEEKDAY, JSON.stringify({ score: ap.score, type: ap.type, why: ap.why }));
+}
+
+
+// --- 4.6 data vs statement (Ori review 30.12.2026): the DATA_RELEASE exception is publisher-gated ---
+{
+  const it = (id, over = {}) => ({ 'מזהה': id, category: 'macro', 'תאריך': '2026-12-01', 'הועלה': '2026-12-01 12:00', 'מקורות': [{ label: 'Reuters' }], ...over });
+  const S = (a) => ps.score(ps.toScorerArticle(a), { rank: RANK });
+  const DAY = new Date('2026-11-30T10:00:00Z');
+
+  // a statement that quotes numbers is still a statement, not a data release
+  const stmtCases = [
+    ['4.6: Powell "the data shows 3% inflation" stays a macro statement',
+      it('s1', { 'כותרת': 'פאוול אומר שהנתונים מראים אינפלציה של 3% בארה״ב' })],
+    ['4.6: Trump "the data shows 4% growth" stays a macro statement',
+      it('s2', { 'כותרת': 'טראמפ טוען שהנתונים מראים צמיחה של 4% בארה״ב' })],
+  ];
+  for (const [name, a] of stmtCases) {
+    const sc = S(a);
+    const r = pn.scoreNewsForPush([a], { rank: RANK, now: DAY, state: st('2026-11-30'), warn: () => {} });
+    ok(name, ps.isStatement(a['כותרת']) === true && sc.type === 'macro_statement' && sc.ineligible === true
+      && r.ineligible === 1 && !r.news.length,
+      JSON.stringify({ type: sc.type, score: sc.score, ineligible: sc.ineligible, run: { ineligible: r.ineligible, news: r.news.length } }));
+  }
+
+  // a company statement keeps the statement-8 penalty and is not a macro statement
+  const intel = it('s3', { category: 'company', symbols: ['INTC'], 'כותרת': 'מנכ״ל אינטל אומר שהתפוקה תגדל ב-20% ב-2027' });
+  const si = S(intel);
+  ok('4.6: a company "output will grow" statement keeps the statement-8 penalty and is not class-ineligible',
+    ps.isStatement(intel['כותרת']) === true && si.type === 'other' && /statement-8/.test(si.why) && si.ineligible === false,
+    JSON.stringify({ type: si.type, score: si.score, why: si.why }));
+
+  // a real published data release stays data
+  const api = it('d1', { 'כותרת': 'מלאי הנפט הגולמי בארה״ב: API מעריך עלייה של 8.5 מיליון חביות מול צפי לירידה של 2.1 מיליון; בנזין ירד ב-2.1 מיליון' });
+  const sa = S(api);
+  ok('4.6: the API inventory headline is data, typed macro_us and eligible',
+    ps.isStatement(api['כותרת']) === false && sa.type === 'macro_us' && sa.ineligible === false && sa.score >= ps.FLOOR_WEEKDAY,
+    JSON.stringify({ type: sa.type, score: sa.score, why: sa.why }));
+  const rig = it('d2', { 'כותרת': 'EIA: ספירת קידוחי האבן בארה״ב ירדה ב-3 ל-412' });
+  const sr = S(rig);
+  ok('4.6: an EIA rig-count headline is data, not a statement',
+    ps.isStatement(rig['כותרת']) === false && sr.type === 'macro_us', JSON.stringify({ type: sr.type, score: sr.score, why: sr.why }));
+
+  // without a named publisher the same nouns do not turn a headline into macro data
+  const generic = it('d3', { 'כותרת': 'התפוקה התעשייתית בסין עלתה ב-4.2% בנובמבר' });
+  const sg = S(generic);
+  ok('4.6: a generic תפוקה headline is not typed as macro data without a publisher',
+    !['macro_us', 'macro_us_key', 'macro_other'].includes(sg.type), JSON.stringify({ type: sg.type, score: sg.score, why: sg.why }));
+}
+
+
+// --- 4.7 statement verbs match as words, not substrings (Main review 30.12.2026) ---
+{
+  const it = (id, over = {}) => ({ 'מזהה': id, category: 'macro', 'תאריך': '2026-12-01', 'הועלה': '2026-12-01 12:00', 'מקורות': [{ label: 'Reuters' }], ...over });
+  const S = (a) => ps.score(ps.toScorerArticle(a), { rank: RANK });
+
+  // אמר inside אמריקאי / אמריקה must not turn a US data release into a statement
+  const usCases = [
+    ['4.7: a US GDP release containing אמריקאי is not a statement', 'התמ״ג האמריקאי צמח ב-3.1% ברבעון השלישי, מעל הצפי'],
+    ['4.7: a US CPI release containing אמריקאי is not a statement', 'אינפלציית CPI בארה״ב עלתה ל-3.4%, מעל התחזית; הדולר האמריקאי מתחזק'],
+    ['4.7: a BLS payrolls release containing אמריקאי is not a statement', 'BLS: המשק האמריקאי הוסיף 250 אלף משרות, שיעור האבטלה 4.1%'],
+  ];
+  for (const [name, title] of usCases) {
+    const a = it('u' + usCases.findIndex((c) => c[1] === title), { 'כותרת': title });
+    const sc = S(a);
+    ok(name, ps.isStatement(title) === false && sc.type !== 'macro_statement' && sc.ineligible === false && sc.score >= ps.FLOOR_WEEKDAY,
+      JSON.stringify({ type: sc.type, score: sc.score, why: sc.why }));
+  }
+  const cpi = S(it('u1', { 'כותרת': usCases[1][1] }));
+  ok('4.7: the US CPI release is typed macro_us_key and stays eligible', cpi.type === 'macro_us_key' && cpi.ineligible === false,
+    JSON.stringify({ type: cpi.type, score: cpi.score }));
+  const bls = S(it('u2', { 'כותרת': usCases[2][1] }));
+  ok('4.7: the BLS payrolls release is typed macro_us_key and stays eligible', bls.type === 'macro_us_key' && bls.ineligible === false,
+    JSON.stringify({ type: bls.type, score: bls.score }));
+
+  // אמריקה/אמריקאי inside a geo headline must not make it a geo_statement
+  const geo = it('g1', { 'כותרת': 'תקיפה אמריקאית על מתקן בדרום לבנון' });
+  const sg = S(geo);
+  ok('4.7: a US strike headline is geo_hard, not geo_statement',
+    ps.isStatement(geo['כותרת']) === false && sg.type === 'geo_hard', JSON.stringify({ type: sg.type, score: sg.score }));
+
+  // מאמר is the noun; במאמר stays a reported claim
+  ok('4.7: מאמר alone is not a statement verb', ps.isStatement('מאמר: החברה מתכננת פיטורים') === false);
+  ok('4.7: במאמר stays a statement', ps.isStatement('במאמר בוול סטריט ג׳ורנל נטען שהחברה תמכור חטיבה') === true);
+  ok('4.7: the plain verbs still count as statements',
+    ps.isStatement('פאוול אומר שהנתונים מראים אינפלציה של 3% בארה״ב') === true
+    && ps.isStatement('טראמפ טוען שהנתונים מראים צמיחה של 4% בארה״ב') === true
+    && ps.isStatement('החברה הצהירה כי תסגור מפעל') === true);
+}
+
 console.log(failed ? failed + ' FAILURES' : 'ALL PASS');
 process.exit(failed ? 1 : 0);
