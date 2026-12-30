@@ -78057,5 +78057,40 @@
     "source_hash": "1b1b32dc46e52c4a324210e915744c364bbe5862cc35d36e1f230e91fdaa0c06"
    }
   }
+ },
+ {
+  "מזהה": "n-16857",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Coinbase (COIN): מעריכה את ההפסד מניצול הפרצה בהפקדות סולאנה ב-25 בדצמבר ב-87.5 מיליון דולר מכספי החברה",
+  "כותרת_en": "Coinbase (COIN) puts the loss from its December 25 Solana deposit exploit at $87.5 million of corporate funds",
+  "summary": "Coinbase (COIN): מעריכה את ההפסד מניצול הפרצה בהפקדות סולאנה ב-25 בדצמבר ב-87.5 מיליון דולר מכספי החברה",
+  "summary_en": "Coinbase (COIN) puts the loss from its December 25 Solana deposit exploit at $87.5 million of corporate funds",
+  "טקסט": "קוינבייס פרסמה ב-29 בדצמבר 2026 עדכון על התקיפה שאירעה ב-25 בדצמבר, ולפיו ניצול פרצה באופן שבו החברה מעבדת הפקדות סולאנה אפשר לתוקפים למשוך כ-87.5 מיליון דולר מכספי החברה, סכום השווה לכ-1% מ-8.6 מיליארד דולר במזומן ושווי מזומנים שדווחו ל-30 בספטמבר 2026.\n\nלפי ההודעה, כספי לקוחות לא נפגעו, נכסי הלקוחות מוחזקים ביחס של 1:1, ולא היה גישה בלתי מורשית למערכות החברה. לפי ההודעה, החברה עצרה את התקיפה בזמן אמת, חסמה את החשבונות המעורבים ותיקנה את הבאג.\n\nלפי ההודעה, התקיפה אירעה בין 07:45 ל-08:19 UTC, ובמערכות החברה נרשמו הפקדות שלא התקבלו בפועל ונזקפו לחשבונות בשליטת התוקף. לפי ההודעה, ניטור יתרות עצמאי זיהה את הפער ב-07:53 UTC, שמונה דקות לאחר ההפקדה הראשונה, האירוע נפתח ב-08:05, סנכרון סולאנה הושהה ב-08:16, התיקון הוטמע ב-09:09 והרשת הופעלה מחדש ב-10:24 UTC.\n\nלפי ההודעה, התוקף ניסה 298 הפקדות מזויפות ב-54 חשבונות. החברה עצרה את זיכוי ההפקדות המזויפות בתוך 34 דקות, מנעה זיכוי של 42 הפקדות מזויפות בהיקף של 16.2 מיליון דולר, והחזירה כ-11 מיליון דולר בזיכויים מזויפים לפני שנמשכו. לאחר הפעלת סולאנה מחדש דחה התיקון 162 הפקדות מזויפות נוספות.\n\nלפי ההודעה, החברה עדכנה את קרן סולאנה, את Crypto-ISAC ובורסות נוספות, ופועלת עם רשויות אכיפת החוק כדי לאתר את האחראים ולהשיב את הכספים.\n\nהמשך לידיעה n-16392",
+  "טקסט_en": "Coinbase published an update on December 29, 2026 on the December 25 attack, saying an exploit in how the company processes Solana deposits let attackers withdraw about $87.5 million of corporate funds, equal to roughly 1% of the $8.6 billion in cash and cash equivalents it reported as of September 30, 2026.\n\nAccording to the statement, no customer funds were affected, customer assets are held 1:1 and there was no unauthorised access to Coinbase systems. The company says it stopped the attack in progress, blocked the accounts involved and fixed the bug.\n\nAccording to the statement, the attack ran between 07:45 and 08:19 UTC, with the systems crediting deposits that were never received to accounts controlled by the attacker. Independent balance monitoring detected the discrepancy at 07:53 UTC, eight minutes after the first fraudulent deposit, an incident was opened at 08:05, Solana syncing was paused at 08:16, a fix was deployed at 09:09 and Solana was re-enabled at 10:24 UTC.\n\nAccording to the statement, the attacker attempted 298 fake deposits across 54 accounts. Coinbase stopped crediting fraudulent deposits within 34 minutes, prevented 42 fraudulent deposits worth $16.2 million from being credited and reversed about $11 million in fraudulent credits before they could be withdrawn. After Solana was restarted, the fix rejected another 162 fake deposits.\n\nAccording to the statement, Coinbase notified the Solana Foundation, Crypto-ISAC and other exchanges, and is working with law enforcement to pursue those responsible and recover the funds.\n\nFollow-up to n-16392",
+  "קישור": "https://www.coinbase.com/blog/update-on-our-december-25-2026-incident",
+  "מקורות": [
+   {
+    "url": "https://www.coinbase.com/blog/update-on-our-december-25-2026-incident",
+    "label": "Coinbase, 29 בדצמבר 2026",
+    "label_en": "Coinbase, December 29 2026"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "Coinbase published the update on Dec 29, 2026 without a clock time, which is past the 18-hour line, so the card goes in at the source date with no push. Read from the company's own post, so no unverified marker.",
+  "תאריך": "2026-12-29",
+  "הועלה": "2026-12-30 19:03",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "COIN"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "67d9f6664bcbebbb0eea6b9937ceb901efc5a4d92c2ac275c6fcca83048c31ff"
+   }
+  }
  }
 ]
