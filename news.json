@@ -77509,5 +77509,38 @@
     "source_hash": "7bbd8fe85a4a6457a989da50974606a730cd88af3f119ca247dd7ea9c49e902b"
    }
   }
+ },
+ {
+  "מזהה": "n-16842",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "ה-EIA: יצוא הגז האמריקאי למקסיקו בצנרת הגיע לשיא של 7.6 מיליארד רגל מעוקב ביום ברבעון השלישי",
+  "כותרת_en": "EIA: US pipeline gas exports to Mexico hit a record 7.6 Bcf/d in the third quarter",
+  "summary": "ה-EIA: יצוא הגז האמריקאי למקסיקו בצנרת הגיע לשיא של 7.6 מיליארד רגל מעוקב ביום ברבעון השלישי",
+  "summary_en": "EIA: US pipeline gas exports to Mexico hit a record 7.6 Bcf/d in the third quarter",
+  "טקסט": "מינהל המידע לאנרגיה של ארצות הברית (EIA) פרסם ב-29 בדצמבר 2026 כי יצוא הגז הטבעי בצנרת מארצות הברית למקסיקו עמד ברבעון השלישי של 2026 על 7.6 מיליארד רגל מעוקב ביום בממוצע, שיא, והשנה הרביעית ברציפות שבה יצוא הקיץ קובע שיא.\n\nלפי הניתוח, הצריכה הגוברת של גז טבעי במקסיקו, בעיקר במגזר החשמל, והייצור המקומי היורד הגבירו את התלות בגז אמריקאי. לפי הניתוח, בין 2015 ל-2025 עלתה צריכת הגז הטבעי היבש במקסיקו ב-24% ל-9.4 מיליארד רגל מעוקב ביום, בעוד הייצור המקומי ירד בכ-29% מ-3.9 מיליארד ל-2.8 מיליארד רגל מעוקב ביום, בגלל דלדול מאגרים ותשתית מזדקנת.",
+  "טקסט_en": "The US Energy Information Administration (EIA) said on December 29, 2026 that US natural gas pipeline exports to Mexico averaged a record 7.6 billion cubic feet per day in the third quarter of 2026, the fourth consecutive year that summer exports set a record.\n\nAccording to the analysis, rising natural gas consumption in Mexico, particularly in the power sector, and declining domestic production increased Mexico's reliance on US gas. Between 2015 and 2025 Mexico's dry gas consumption rose 24% to 9.4 Bcf/d while domestic production fell about 29% from 3.9 Bcf/d to 2.8 Bcf/d, as resource depletion and aging infrastructure cut output.",
+  "קישור": "https://www.eia.gov/todayinenergy/detail.php?id=68664",
+  "מקורות": [
+   {
+    "url": "https://www.eia.gov/todayinenergy/detail.php?id=68664",
+    "label": "EIA Today in Energy, 29 בדצמבר 2026",
+    "label_en": "EIA Today in Energy, December 29 2026"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "EIA Today in Energy dated Dec 29, 2026, date-only, header on the source date and no push. Read directly from the EIA's own page, so no unverified marker.",
+  "תאריך": "2026-12-29",
+  "הועלה": "2026-12-30 16:58",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "ffa350ae24843fd726f573aa7c99bb26a3761e3ef3ede03549badb8fc708f214"
+   }
+  }
  }
 ]
