@@ -77152,5 +77152,43 @@
     "source_hash": "2c4ec1f3cf82d2132be57dff399024a80e991481a40b4aa207f66442e4e96289"
    }
   }
+ },
+ {
+  "מזהה": "n-16833",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "נושאת רכבים נפגעה מפריט נפץ ליד פוג'יירה ועלתה באש, לפי UKMTO",
+  "כותרת_en": "Vehicle carrier hit by a projectile near Fujairah and catches fire, UKMTO says",
+  "summary": "נושאת רכבים נפגעה מפריט נפץ ליד פוג'יירה ועלתה באש, לפי UKMTO",
+  "summary_en": "Vehicle carrier hit by a projectile near Fujairah and catches fire, UKMTO says",
+  "טקסט": "**Not verified against a primary source**\n\nסוכנות UKMTO, הגוף הבריטי לפיקוח על תנועה ימית, דיווחה ב-30 בדצמבר 2026 כי נושאת רכבים נפגעה מפריט נפץ לא מזוהה כ-5 מייל ימי (9.3 קילומטרים) מזרחית לפוג'יירה שבאיחוד האמירויות, וגרמה לשריפה בכלי השיט.\n\nלפי ההודעה, הדיווח הגיע ממקור שלישי, והרשויות חוקרות את האירוע. לפי ההודעה, לא נמסרו פרטים על זהות כלי השיט, על נפגעים או על היקף השריפה.",
+  "טקסט_en": "**Not verified against a primary source**\n\nThe UK Maritime Trade Operations agency (UKMTO) reported on December 30, 2026 that a vehicle carrier was struck by an unidentified projectile about 5 nautical miles (9.3 kilometres) east of Fujairah in the United Arab Emirates, causing a fire on board.\n\nAccording to the advisory, the report came from a third party, and authorities are investigating. The advisory gave no details on the vessel's identity, casualties or the extent of the fire.",
+  "קישור": "https://aa.com.tr/en/middle-east/vehicle-carrier-hit-by-projectile-catches-fire-off-uae-s-fujairah-ukmto/4175550",
+  "מקורות": [
+   {
+    "url": "https://aa.com.tr/en/middle-east/vehicle-carrier-hit-by-projectile-catches-fire-off-uae-s-fujairah-ukmto/4175550",
+    "label": "Anadolu, 30 בדצמבר 2026",
+    "label_en": "Anadolu, December 30 2026"
+   },
+   {
+    "url": "https://english.alarabiya.net/News/middle-east/2026/12/30/vehicle-carrier-hit-by-projectile-off-fujairah-ukmto-says",
+    "label": "רויטרס דרך Al Arabiya, 30 בדצמבר 2026",
+    "label_en": "Reuters via Al Arabiya, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "UKMTO advisory reported by Anadolu and Reuters on Dec 30, 2026; incident time 07:00 GMT, so the header carries 09:00 Jerusalem. The UKMTO advisory itself was not read, only the reports of it, so the unverified marker leads both bodies. Same day, so push on.",
+  "תאריך": "2026-12-30",
+  "הועלה": "2026-12-30 15:53",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "e4efda02e41e7517e1ebde53fda0b4ada47a1ef448f9b09eadd1ffd9f3fd6bfc"
+   }
+  }
  }
 ]
