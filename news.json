@@ -75420,5 +75420,40 @@
     "source_hash": "bfdbb534f73977230868bc16662050f32d04472c7c1fa15dbf3bd8f788c67e7f"
    }
   }
+ },
+ {
+  "מזהה": "n-16781",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Equinix (EQIX): תוכנית של יותר מ-4 מיליארד אירו לשבעה מרכזי נתונים באיטליה",
+  "כותרת_en": "Equinix (EQIX): a plan of more than EUR 4 billion for seven data centres in Italy",
+  "summary": "Equinix (EQIX): תוכנית של יותר מ-4 מיליארד אירו לשבעה מרכזי נתונים באיטליה",
+  "summary_en": "Equinix (EQIX): a plan of more than EUR 4 billion for seven data centres in Italy",
+  "טקסט": "Equinix מתכננת להשקיע יותר מ-4 מיליארד אירו בשבעה מרכזי נתונים חדשים באיטליה, לפי ראיון עם מנהלת הפעילות באיטליה, עמנואלה גרנדי, שפורסם ב-29 בדצמבר 2026 ב-Industria Italiana.\n\nלפי הראיון, חמישה מהמרכזים מיועדים לשטח שבו פעל בעבר מפעל איטלטל בשטימו מילאנזה, ושניים נוספים מתוכננים בקוזאגו. שלושה מהפרויקטים בשטימו נמצאים כבר בשלב מתקדם. קצב ההשקעה יהיה תלוי בהיתרים ובביקוש.\n\nהחברה מתכוונת לחבר במישרין את השרתים של הלקוחות למספר ספקי ענן ובינה מלאכותית, כך שארגונים יוכלו להחזיק את הנתונים באיטליה ולהקצות את המודלים היקרים יותר למשימות המורכבות.",
+  "טקסט_en": "Equinix plans to invest more than EUR 4 billion in seven new data centres in Italy, according to an interview with its managing director for Italy, Emanuela Grandi, published by Industria Italiana on December 29, 2026.\n\nFive of the sites are planned on the former Italtel works at Settimo Milanese and two more at Cusago. Three of the Settimo projects are already at an advanced stage. The pace of investment will depend on permits and on demand.\n\nThe company aims to connect customers' servers directly to several cloud and AI providers, so that companies can keep their data in Italy and reserve the more expensive models for the hardest tasks.",
+  "קישור": "https://www.industriaitaliana.it/piu-di-quattro-miliardi-per-sette-nuovi-data-center-la-scommessa-di-equinix-sullitalia/",
+  "מקורות": [
+   {
+    "url": "https://www.industriaitaliana.it/piu-di-quattro-miliardi-per-sette-nuovi-data-center-la-scommessa-di-equinix-sullitalia/",
+    "label": "Industria Italiana, 29 בדצמבר 2026",
+    "label_en": "Industria Italiana, December 29 2026"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "Industria Italiana article dated Dec 29, 2026, no clock on the page. Header on the date. One day old, so no push. The figures come from an interview with Equinix's Italy managing director, read directly. No earlier Equinix Italy plan card in the archive; the December 15 notes issue (n-12426) and the Barclays upgrade (n-15243) are different events.",
+  "תאריך": "2026-12-29",
+  "הועלה": "2026-12-29",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "EQIX"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "4cdf3020bef43bd64ca46efe5457ca29021984c3bcab426641a3c031cd256221"
+   }
+  }
  }
 ]
