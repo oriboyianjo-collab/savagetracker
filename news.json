@@ -76382,5 +76382,50 @@
     "source_hash": "078debca10f10c252f83d1a51de071bd76520b8fd8bbef4b270bba3785e42f17"
    }
   }
+ },
+ {
+  "מזהה": "n-16812",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Nvidia (NVDA): דירקטורים עצמאיים מינו את Joon Kim לבדיקת חשדות לשוחד מצד הקרטל של קינהאן",
+  "כותרת_en": "Nvidia (NVDA): independent directors hired Joon Kim to investigate alleged Kinahan cartel bribes",
+  "summary": "Nvidia (NVDA): דירקטורים עצמאיים מינו את Joon Kim לבדיקת חשדות לשוחד מצד הקרטל של קינהאן",
+  "summary_en": "Nvidia (NVDA): independent directors hired Joon Kim to investigate alleged Kinahan cartel bribes",
+  "טקסט": "**Not verified against a primary source**\n\nהדירקטורים העצמאיים של Nvidia שכרו את ג'ון ה. קים, לשעבר התובע הפדרלי בפועל במחוז הדרומי של ניו יורק, ואת משרד וואכטל, ליפטון, רוזן אנד כץ, לבצע בדיקה עצמאית ומקיפה, כך עולה מהודעה שפרסמה החברה. לפי ההודעה, הבדיקה היא ההמשך של מה שהוכרז ביום ראשון.\n\nלפי דיווחים שפורסמו ב-27 וב-28 בדצמבר 2026, ובהם דיווח של Chip Dispatch ב-30 בדצמבר, בודקת Nvidia עדות שלפיה הקרטל האירי של משפחת קינהאן, שנתון לעיצומים אמריקאיים, שילם 100 אלף דולר במזומן לעובד בכיר בחברה תמורת גישה לשבבי AI. לפי הדיווחים, המידע הגיע ממודיע שפנה ליחידת הציות של החברה באוגוסט ומסר הודעות וואטסאפ, ולפיהם הכסף עבר דרך מתווך שעבד כיועץ לחברות טכנולוגיה ובעל הרשעה פלילית וקשרים לארגון; לפי הדיווחים נטען גם לתשלומים נוספים במזומן ובמטבע קריפטוגרפי, לרכב עם נהג ולאירוח בחופשה.\n\nלפי הדיווחים, Nvidia מסרה רק תגובה כללית ולפיה היא מתייחסת ברצינות לטענות להתנהלות פסולה ובוחנת פניות שהתקבלו, ולא התייחסה לטענות הספציפיות. הדיווחים מדגישים כי הטענות לא הוכחו.",
+  "טקסט_en": "**Not verified against a primary source**\n\nNvidia's independent directors have retained Joon H. Kim, a former acting US Attorney for the Southern District of New York, and his firm Wachtell, Lipton, Rosen & Katz to conduct a thorough and independent investigation, according to a statement the company published. The statement says the review is the investigation that was announced on Sunday.\n\nReports published on December 27 and 28, 2026, including a Chip Dispatch relay on December 30, say Nvidia is examining evidence that the US-sanctioned Irish Kinahan crime cartel paid $100,000 in cash to a senior employee for access to its AI chips. According to the reports an informant approached Nvidia's compliance unit in August with WhatsApp messages appearing to connect the employee to an associate of the group, and said the money moved through a middleman who works as a consultant to technology companies and has a criminal conviction and ties to the organisation; the reports also allege further payments in cash and cryptocurrency, chauffeur-driven cars and an all-expenses-paid holiday.\n\nAccording to the reports Nvidia gave only a general statement that it takes allegations of misconduct seriously and reviews concerns raised with it, and did not discuss the specific claims. The reports stress that the allegations have not been proven.",
+  "קישור": "https://chipdispatch.com/articles/100-000-in-cash-nvidia-probes-alleged-cartel-bribe-for-ai-chips",
+  "מקורות": [
+   {
+    "url": "https://chipdispatch.com/articles/100-000-in-cash-nvidia-probes-alleged-cartel-bribe-for-ai-chips",
+    "label": "Chip Dispatch, 30 בדצמבר 2026",
+    "label_en": "Chip Dispatch, December 30 2026"
+   },
+   {
+    "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/6af36be33d63322d0a03d13c/",
+    "label": "הודעת הדירקטורים העצמאיים של Nvidia",
+    "label_en": "Statement from Nvidia's independent directors"
+   },
+   {
+    "url": "https://www.tomshardware.com/tech-industry/big-tech/u-s-sanctioned-irish-kinahan-cartel-allegedly-bribed-senior-nvidia-employee-for-ai-chips-for-middle-eastern-supply-chain-report-cites-usd100-000-cash-payment-perks-and-fixer-photo",
+    "label": "Tom's Hardware, 28 בדצמבר 2026",
+    "label_en": "Tom's Hardware, December 28 2026"
+   }
+  ],
+  "source_published_date": "2026-12-27",
+  "source_date_basis": "Sunday Times report and the board's announcement on Sunday Dec 27, 2026, first relayed Dec 28; the Nvidia statement carries no date of its own and says the investigation was announced on Sunday. Header on the report date. Three days old, so no push.",
+  "תאריך": "2026-12-27",
+  "הועלה": "2026-12-27",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "NVDA"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "da47fa4f26a7dab98edf3234d813bc2066a5090d95a75e8508c6b9ce842cc3a8"
+   }
+  }
  }
 ]
