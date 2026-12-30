@@ -7437,7 +7437,17 @@
       "lang": "en",
       "ticker": "MA",
       "category": "COMPANY REVIEW",
-      "featured": true
+      "featured": true,
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026122712/ma-2026-12-30-2300-en-b6f9d9272d9997f833557c44237d4ae56e59c9096268cdab778aa5ed1296e9c5-summary.mp3",
+          "durationSeconds": 24.771
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026122712/ma-2026-12-30-2300-en-b6f9d9272d9997f833557c44237d4ae56e59c9096268cdab778aa5ed1296e9c5-full.mp3",
+          "durationSeconds": 280.643
+        }
+      }
     }
   ]
 }
