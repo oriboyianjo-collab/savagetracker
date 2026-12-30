@@ -78576,5 +78576,43 @@
     "source_hash": "46e7abfecedf9d9d7581c5c5d57e977855e6e90de02d05abebbc9958ac73af29"
    }
   }
+ },
+ {
+  "מזהה": "n-16871",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "דרום קוריאה: הייצור בכל הענפים עלה ב-0.6% בנובמבר, אך המכירות הקמעונאיות ירדו ב-1.8% וההשקעות ב-1.3%",
+  "כותרת_en": "South Korea: all-industry output rose 0.6% in November, while retail sales fell 1.8% and facility investment 1.3%",
+  "summary": "דרום קוריאה: הייצור בכל הענפים עלה ב-0.6% בנובמבר, אך המכירות הקמעונאיות ירדו ב-1.8% וההשקעות ב-1.3%",
+  "summary_en": "South Korea: all-industry output rose 0.6% in November, while retail sales fell 1.8% and facility investment 1.3%",
+  "טקסט": "משרד הנתונים והסטטיסטיקה של דרום קוריאה דיווח ב-30 בדצמבר 2026 כי מדד הייצור בכל הענפים עלה ב-0.6% בנובמבר לעומת אוקטובר, לאחר ירידה של 2.1% באוקטובר, וב-5.7% לעומת נובמבר 2025.\n\nלפי הדיווח, הייצור במגזר הכרייה והתעשייה ירד ב-0.2% לעומת החודש הקודם, הייצור התעשייתי לבדו ירד ב-0.5% אך עלה ב-8.9% לעומת השנה שעברה, המשלוחים ירדו ב-0.5% והמלאי עלה ב-3.8% לעומת החודש הקודם וב-15.7% לעומת השנה שעברה. לפי הדיווח, שיעור הניצולת עמד על 73.6%, ירידה של 1.1 נקודת אחוז.\n\nלפי הדיווח, הייצור במגזר השירותים עלה ב-1.0% לעומת החודש הקודם וב-4.1% לעומת השנה שעברה. לפי יונהאפ, הירידה בייצור התעשייתי נבעה מירידה של 1.9% בייצור שבבים ושל 2.6% בייצור כלי רכב, בעוד ייצור מוצרי מתכת עלה ב-5%, ובשירותים בלטו סחר סיטונאי וקמעונאי שעלה ב-4.5% ותחבורה ואחסון שעלו ב-2.4%, בעוד החינוך ירד ב-3.9%.\n\nלפי הדיווח, מכירות הקמעונאות ירדו ב-1.8% לעומת החודש הקודם, חודש שני ברציפות של ירידה, וההשקעה בציוד ירדה ב-1.3%.",
+  "טקסט_en": "South Korea's Ministry of Data and Statistics reported on December 30, 2026 that the index of all industry production rose 0.6% in November from October, after a 2.1% decline in October, and 5.7% from November 2025.\n\nAccording to the release, output in mining and manufacturing fell 0.2% on the month, manufacturing production alone fell 0.5% but was up 8.9% year on year, shipments fell 0.5% and inventories rose 3.8% on the month and 15.7% year on year. The capacity utilisation rate stood at 73.6%, down 1.1 percentage points.\n\nAccording to the release, services output rose 1.0% on the month and 4.1% year on year. Yonhap reports that the manufacturing decline came from a 1.9% drop in semiconductor output and a 2.6% drop in automobiles while fabricated metal products rose 5%, and that within services wholesale and retail trade rose 4.5% and transportation and storage 2.4%, while education fell 3.9%.\n\nAccording to the release, retail sales fell 1.8% on the month, a second consecutive decline, and facility investment fell 1.3%.",
+  "קישור": "https://mods.go.kr/board.es?act=view&bid=11721&list_no=448742&mid=a20103030000",
+  "מקורות": [
+   {
+    "url": "https://mods.go.kr/board.es?act=view&bid=11721&list_no=448742&mid=a20103030000",
+    "label": "משרד הנתונים והסטטיסטיקה של דרום קוריאה, 30 בדצמבר 2026",
+    "label_en": "Ministry of Data and Statistics, December 30 2026"
+   },
+   {
+    "url": "https://en.yna.co.kr/view/AEN20261230001351320",
+    "label": "יונהאפ, 30 בדצמבר 2026",
+    "label_en": "Yonhap, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "The ministry released the November report on Dec 30, 2026 (Yonhap moved it at 08:10 KST, 01:10 in Israel), which is past the 18-hour line, so the card carries the source date and does not push. Read from the official release, so no unverified marker.",
+  "תאריך": "2026-12-30",
+  "הועלה": "2026-12-30 21:53",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "118a0cbb842f4cdd8b0c17c3f4a8eca73911e7aca718cf5edbf5feb29dc8d9ec"
+   }
+  }
  }
 ]
