@@ -75385,5 +75385,40 @@
     "source_hash": "448dd39de93997892e29750e07a04538d55371ae6cf90ae141953be5f72ad198"
    }
   }
+ },
+ {
+  "מזהה": "n-16780",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Tractor Supply (TSCO): כותב ב-Seeking Alpha הוריד את הדירוג מ-Buy ל-Hold",
+  "כותרת_en": "Tractor Supply (TSCO): Seeking Alpha contributor cuts to Hold from Buy",
+  "summary": "Tractor Supply (TSCO): כותב ב-Seeking Alpha הוריד את הדירוג מ-Buy ל-Hold",
+  "summary_en": "Tractor Supply (TSCO): Seeking Alpha contributor cuts to Hold from Buy",
+  "טקסט": "כותב בשם העט Treading Softly מ-Seeking Alpha הוריד את הדירוג של Tractor Supply מ-Buy ל-Hold במאמר שפורסם ב-29 בדצמבר 2026 תחת הכותרת Time To Hold Or Exit, עם התווית Rating Downgrade. זה דעתו האישית של הכותב ולא דירוג של בית השקעות.\n\nהנימוק המרכזי: המניה התקרבה לשווי ההוגן שהוא מעריך ב-37 דולר. לפי המאמר היא נסחרת ב-18.7 פעמים הרווח הצפוי, מה שנותן תשואה כוללת מוערכת של 4.7 אחוזים עד דצמבר 2027 ו-8 אחוזים בשנה עד 2031.\n\nלטובת החברה הוא מונה התאוששות במכירות בחנויות זהות, התרחבות במספר החנויות וחיסכון של יותר מ-75 מיליון דולר בשנה בהוצאות הנהלה ומכירה, שמובילים לכיוון של שולי תפעול של 9 אחוזים ומעלה. מנגד, שחיקת שוליים וביקוש חלש למוצרים לא חיוניים נשארים סיכונים, והתשואה לדיבידנד היא 2.8 אחוזים.",
+  "טקסט_en": "A Seeking Alpha contributor writing as Treading Softly cut Tractor Supply to Hold from Buy in an article published on December 29, 2026, headlined Time To Hold Or Exit and labelled a rating downgrade. It is the author's own opinion, not a brokerage rating.\n\nThe central reason: the shares have moved close to the $37 fair value he estimates. At 18.7 times forward earnings, according to the article, that implies an estimated total return of 4.7% through December 2027 and 8% a year through 2031.\n\nIn the company's favour he lists rebounding same-store sales, store expansion and more than $75 million a year of SG&A savings, which support earnings growth and a path toward operating margins of 9% or more. Against it, margin compression and weak discretionary demand remain risks, and the dividend yields 2.8%.",
+  "קישור": "https://seekingalpha.com/article/4980685-tractor-supply-time-to-hold-or-exit",
+  "מקורות": [
+   {
+    "url": "https://seekingalpha.com/article/4980685-tractor-supply-time-to-hold-or-exit",
+    "label": "Seeking Alpha, 29 בדצמבר 2026",
+    "label_en": "Seeking Alpha, December 29 2026"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "Seeking Alpha article by Treading Softly published Dec 29, 2026, 8:00 AM ET (15:00 IST). One day old, so no push. Contributor-opinion precedent n-5923, n-5927, n-6761, n-6777. No earlier Tractor Supply contributor card in the archive.",
+  "תאריך": "2026-12-29 15:00",
+  "הועלה": "2026-12-29 15:00",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "TSCO"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "bfdbb534f73977230868bc16662050f32d04472c7c1fa15dbf3bd8f788c67e7f"
+   }
+  }
  }
 ]
