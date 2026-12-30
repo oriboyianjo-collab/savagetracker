@@ -5651,7 +5651,17 @@
       "summary": "Xiaomi unveiled Xiaomi-Robotics-2, one robot model that follows plain-language instructions in places it never trained in, without retraining for each job. The account is split: it folded thousands of factory boxes for 20 hours in Xiaomi's own plant, yet fully succeeded in only 54.2% of scored unfamiliar tasks, and outside developers still cannot download it. Weights, an application programming interface and independent replication by 31 January 2027 decide whether this is a product or a demonstration.",
       "ticker": "1810.HK",
       "time": "15:30",
-      "title": "Xiaomi (1810.HK) gives one robot brain 200 unfamiliar jobs, but it finishes barely half"
+      "title": "Xiaomi (1810.HK) gives one robot brain 200 unfamiliar jobs, but it finishes barely half",
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio-2026122712/xiaomi-robotics-2-2026-12-30-en-7f4591c34c30069c6bff30f3636821e67c6c874464f8e86a44d24d8bf1f68702-summary.mp3",
+          "durationSeconds": 32.306
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio-2026122712/xiaomi-robotics-2-2026-12-30-en-7f4591c34c30069c6bff30f3636821e67c6c874464f8e86a44d24d8bf1f68702-full.mp3",
+          "durationSeconds": 323.066
+        }
+      }
     }
   ]
 }
