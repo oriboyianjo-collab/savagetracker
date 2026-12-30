@@ -74068,5 +74068,48 @@
     "source_hash": "df2a8d2cadf5e95e26cee6d22e1df0a953c1915bcfa7401630adfdf0f2b27d61"
    }
   }
+ },
+ {
+  "מזהה": "n-16744",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "שגרירויות ארה״ב בסעודיה, בחריין וכווית מזהירות את האמריקאים במזרח התיכון מפני תקיפות איראניות וחות׳יות, ביטולי טיסות וסגירות מרחב אווירי",
+  "כותרת_en": "US embassies in Saudi Arabia, Bahrain and Kuwait warn Americans across the Middle East of Iranian and Houthi attacks, flight cancellations and airspace closures",
+  "summary": "שגרירויות ארה״ב בסעודיה, בחריין וכווית מזהירות את האמריקאים במזרח התיכון מפני תקיפות איראניות וחות׳יות, ביטולי טיסות וסגירות מרחב אווירי",
+  "summary_en": "US embassies in Saudi Arabia, Bahrain and Kuwait warn Americans across the Middle East of Iranian and Houthi attacks, flight cancellations and airspace closures",
+  "טקסט": "ב-29 בדצמבר פרסמו הנציגויות האמריקניות בריאד, במנאמה ובכווית אזהרות ביטחוניות זהות, שלפיהן אמריקאים במזרח התיכון נדרשים לגלות ערנות מוגברת בשל האיום הגובר של תקיפות חמושות מצד החות׳ים הנתמכים על ידי איראן ושל ניסיונות איראניים לפגוע בפקידים אמריקניים ובמתקנים אמריקניים באזור. האזהרות מפרטות חשש לביטולי טיסות, לסגירות של מרחב אווירי ולשיבושים בנסיעות.\n\nלפי האזהרות, איראן ביצעה תקיפות שפגעו בנכסים אמריקניים גם בבחריין וגם בכווית, והחות׳ים ניהלו לחימה נגד סעודיה, כולל תקיפות על שדות תעופה אזרחיים ועל תשתיות קריטיות אחרות, שגרמו לנפגעים ולשיבושים חמורים בתנועה האווירית. האזהרות מוסיפות שהלחימה עלולה להסלים במהירות, וממליצות לנוסעים לבדוק את מצב הטיסה ישירות מול חברת התעופה ומול שדה התעופה ולהיערך מראש לחלופות.\n\nברקע, משרד החוץ האמריקני הורה כבר ב-23 באוקטובר לעובדי ממשל אמריקניים שאינם חיוניים ולבני משפחותיהם לעזוב את סעודיה, ועובדי ממשל אמריקניים זקוקים לאישור מיוחד כדי להשתמש בשדה תעופה כלשהו במדינה. נמל התעופה המלך חאלד בריאד נפתח חלקית ב-23 באוקטובר לטיסות פנים ולחלק מהטיסות הבינלאומיות, ושדות התעופה בג׳דה ובדמאם פועלים עם עיכובים וביטולים.",
+  "טקסט_en": "On December 29 the US missions in Riyadh, Manama and Kuwait City issued identical security alerts telling Americans in the Middle East to exercise heightened vigilance because of the increased threat of armed attacks by Iranian-supported Houthis and of Iranian efforts to target US government officials and facilities in the region. The alerts warn of potential flight cancellations, airspace closures and travel disruptions.\n\nAccording to the alerts, Iran has launched attacks affecting US assets in both Bahrain and Kuwait, and the Houthis have fought Saudi Arabia, including attacks on civilian airports and other critical infrastructure that caused civilian casualties and severe travel disruption. The alerts say the hostilities could escalate rapidly and advise travellers to check their flight status directly with the airline and the airport and to prepare contingency plans in advance.\n\nIn the background, the State Department ordered non-emergency US government employees and their family members to leave Saudi Arabia effective October 23, and US government employees need special authorization to use any airport in the country. Riyadh's King Khalid International Airport partially reopened on October 23 for domestic flights and some international flights, and the airports in Jeddah and Dammam are operating with delays and cancellations.",
+  "קישור": "https://sa.usembassy.gov/security-alert-u-s-mission-to-saudi-arabia-december-29-2026/",
+  "מקורות": [
+   {
+    "url": "https://sa.usembassy.gov/security-alert-u-s-mission-to-saudi-arabia-december-29-2026/",
+    "label": "הנציגות האמריקנית בסעודיה, 29 בדצמבר 2026",
+    "label_en": "US Mission to Saudi Arabia, December 29 2026"
+   },
+   {
+    "url": "https://bh.usembassy.gov/security-alert-u-s-embassy-manama-december-29-2026/",
+    "label": "שגרירות ארה״ב במנאמה, 29 בדצמבר 2026",
+    "label_en": "US Embassy Manama, December 29 2026"
+   },
+   {
+    "url": "https://kw.usembassy.gov/security-alert-u-s-embassy-kuwait-december-29-2026/",
+    "label": "שגרירות ארה״ב בכווית, 29 בדצמבר 2026",
+    "label_en": "US Embassy Kuwait, December 29 2026"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "שלוש האזהרות נושאות תאריך 29 בדצמבר 2026 בלי שעה. המקור בתאריך בלבד, ולכן אין שעה בכרטיס; פריט מאתמול שנכנס לפי תאריך המקור, ללא פוש.",
+  "תאריך": "2026-12-29",
+  "הועלה": "2026-12-29",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "2971c9511165fe30c8fe5bfba05ee0e0b1bd2bab58d0c8e63587d619abc342ac"
+   }
+  }
  }
 ]
