@@ -8083,7 +8083,17 @@
       "lang": "en",
       "ticker": "PLTR",
       "category": "COMPANY REVIEW",
-      "featured": true
+      "featured": true,
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026123100/pltr-2026-12-31-2200-en-83dffd078e932ca2af2cf904dfc702dbc4b323c1852c1da8b1a23bffd25fe727-summary.mp3",
+          "durationSeconds": 34.55
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026123100/pltr-2026-12-31-2200-en-83dffd078e932ca2af2cf904dfc702dbc4b323c1852c1da8b1a23bffd25fe727-full.mp3",
+          "durationSeconds": 272.836
+        }
+      }
     }
   ]
 }
