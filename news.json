@@ -74903,5 +74903,50 @@
     "source_hash": "47fdd0302b896c6ecfb541ce098ea869c6c5092ba3f490a50fe692a1a58378a5"
    }
   }
+ },
+ {
+  "מזהה": "n-16967",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "אמג׳ן (AMGN): הנציבות האירופית ביטלה את אישור השיווק של Tavneos באיחוד האירופי",
+  "כותרת_en": "Amgen (AMGN): European Commission revokes the EU marketing authorisation for Tavneos",
+  "summary": "אמג׳ן (AMGN): הנציבות האירופית ביטלה את אישור השיווק של Tavneos באיחוד האירופי",
+  "summary_en": "Amgen (AMGN): European Commission revokes the EU marketing authorisation for Tavneos",
+  "טקסט": "ב-4 באוגוסט 2026 אימצה הנציבות האירופית החלטה מיישמת C(2026) 5725 final המבטלת את אישור השיווק באיחוד האירופי לתרופה Tavneos (avacopan), תרופה יתומה לטיפול ב-GPA חמור ופעיל וב-MPA, וזאת לפי סעיף 20 לתקנה 726/2004. ההחלטה באה בעקבות המלצת ועדת התרופות למוצרי שימוש באדם (CHMP) מ-26 ביוני 2026, שקבעה כי אין עוד הוכחה שהיתרונות של התרופה עולים על הסיכונים שלה.\n\nהבדיקה נפתחה בעקבות מידע חדש שהעלה שאלות לגבי שלמות הנתונים במחקר המרכזי, ADVOCATE, שכלל 331 חולים. Tavneos אושרה באיחוד האירופי ב-2022, והשיווק שלה מחוץ לארה״ב נמצא בידי Vifor Fresenius Medical Care Renal Pharma ו-CSL, שפרסמו הודעה על ההחלטה ב-6 באוגוסט.",
+  "טקסט_en": "On August 4, 2026 the European Commission adopted Implementing Decision C(2026) 5725 final revoking the EU marketing authorisation for Tavneos (avacopan), an orphan medicine for severe active GPA and MPA, under Article 20 of Regulation 726/2004. The decision followed the recommendation of the CHMP on June 26, 2026, which concluded that the medicine's benefits are no longer proven to outweigh its risks.\n\nThe review was opened over new information that raised questions about the integrity of the data in the main study, ADVOCATE, which included 331 patients. Tavneos was authorised in the EU in 2022, and its commercialisation outside the United States sits with Vifor Fresenius Medical Care Renal Pharma and CSL, which announced the decision on August 6.",
+  "קישור": "https://ec.europa.eu/health/documents/community-register/2026/20260804170469/dec_170469_en.pdf",
+  "מקורות": [
+   {
+    "url": "https://ec.europa.eu/health/documents/community-register/2026/20260804170469/dec_170469_en.pdf",
+    "label": "הנציבות האירופית, 4 באוגוסט 2026",
+    "label_en": "European Commission, August 4 2026"
+   },
+   {
+    "url": "https://www.ema.europa.eu/en/news/ema-recommends-revoking-marketing-authorisation-tavneos",
+    "label": "EMA, 26 ביוני 2026",
+    "label_en": "EMA, June 26 2026"
+   },
+   {
+    "url": "https://newsroom.csl.com/2026-08-06-European-Commission-EC-adopts-decision-to-revoke-marketing-authorisation-for-TAVNEOS-R-avacopan-in-the-European-Union-and-European-Economic-Area-countries",
+    "label": "CSL, 6 באוגוסט 2026",
+    "label_en": "CSL, August 6 2026"
+   }
+  ],
+  "source_published_date": "2026-08-04",
+  "source_date_basis": "Decision C(2026) 5725 final of August 4, 2026 was read directly from the Commission's community register, with the EMA recommendation of June 26, 2026 and CSL's August 6 release read alongside it, so no unverified marker. The referral dated the revocation December 29, 2026 and attributed it to EMA; the Commission revoked it on August 4 after the CHMP recommendation of June 26. Older than 18 hours, so a history insert at the decision date with no push.",
+  "תאריך": "2026-08-04",
+  "הועלה": "2026-12-31 14:22",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "AMGN"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "3f46e6591a032aee833e6704fdc09c8ecf632b9fd1dcc95bb1cc691ec3c62a4d"
+   }
+  }
  }
 ]
