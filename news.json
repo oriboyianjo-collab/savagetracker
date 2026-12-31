@@ -75980,5 +75980,76 @@
     "source_hash": "5943100c9d91ea7b6720d075e67c29ec8f28c3e7f2b310afec6cc43691ee6fbe"
    }
   }
+ },
+ {
+  "מזהה": "n-16996",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "ארה״ב: תשואת האג״ח ל-10 שנים עלתה ל-5.17%, בדרך לסיים את 2026 מעל 5% לראשונה מאז 2001",
+  "כותרת_en": "US 10-year Treasury yield rises to 5.17%, set to end 2026 above 5% for the first time since 2001",
+  "summary": "ארה״ב: תשואת האג״ח ל-10 שנים עלתה ל-5.17%, בדרך לסיים את 2026 מעל 5% לראשונה מאז 2001",
+  "summary_en": "US 10-year Treasury yield rises to 5.17%, set to end 2026 above 5% for the first time since 2001",
+  "טקסט": "**Not verified against a primary source**\n\nתשואת האג״ח של ממשלת ארה״ב ל-10 שנים עלתה ב-31 בדצמבר ב-10 נקודות בסיס ל-5.17%, בדרכה לסגור את 2026 מעל 5% לראשונה מאז 2001, כך לפי בלומברג.\n\nלפי בלומברג, זו תהיה הרמה הגבוהה ביותר ביום המסחר האחרון של שנה ב-27 השנים האחרונות. התשואה עלתה היום יחד עם זינוק במחירי הנפט.\n\nקוורץ דיווח, בציטוט בלומברג וסיאן־בי־סי, כי התשואה לשנתיים עלתה ב-5 נקודות בסיס ל-4.814% וזו ל-30 שנה ב-8 נקודות בסיס ל-5.555%. החוזים על הנפט הגולמי מסוג WTI עלו ב-4.5% ל-79.85 דולר לחבית, והברנט עלה ב-4.2% ל-87.85 דולר.\n\nלפי קוורץ, התשואה ל-10 שנים ירדה בתחילת השנה לשפל של 3.92% והחלה לעלות עם מתקפות ארה״ב וישראל על איראן בסוף פברואר. היא הגיעה לשיא של 5.36% באוקטובר, רמה שלא נראתה 24 שנה, ובנק הפדרלי העלה את הריבית פעמיים השנה. לפי בלומברג, ריביות המשכנתאות בארה״ב עומדות כעת מעל 7%.",
+  "טקסט_en": "**Not verified against a primary source**\n\nYields on US 10-year Treasuries rose 10 basis points to 5.17% on December 31, leaving the benchmark on course to end 2026 above 5% for the first time since 2001, Bloomberg reported.\n\nThat would be the highest level for the final trading day of any year in the past 27, according to Bloomberg's data. The yield rose as oil prices jumped.\n\nQuartz, citing Bloomberg and CNBC, reported that the two-year yield rose 5 basis points to 4.814% and the 30-year by 8 basis points to 5.555%, while West Texas Intermediate crude gained 4.5% to $79.85 a barrel and Brent rose 4.2% to $87.85.\n\nThe 10-year yield fell to a low of 3.92% near the start of the year and began climbing once the US and Israel attacked Iran in late February, Quartz reported. It peaked at 5.36% in October, a 24-year high, and the Federal Reserve raised rates twice this year. Home loan rates now exceed 7%, according to Bloomberg.",
+  "קישור": "https://asreport.americanbanker.com/external-article/us-benchmark-yield-set-to-end-2026-at-highest-in-27-years",
+  "מקורות": [
+   {
+    "url": "https://asreport.americanbanker.com/external-article/us-benchmark-yield-set-to-end-2026-at-highest-in-27-years",
+    "label": "בלומברג, 31 בדצמבר 2026",
+    "label_en": "Bloomberg, December 31 2026"
+   },
+   {
+    "url": "https://qz.com/treasury-10-year-yield-end-2026-above-5-123126",
+    "label": "קוורץ, 31 בדצמבר 2026",
+    "label_en": "Quartz, December 31 2026"
+   }
+  ],
+  "source_published_date": "2026-12-31",
+  "source_date_basis": "Read from the Bloomberg story by Michael MacKenzie, published December 31, 2026 at 11:05 EST and carried in full by Asset Securitization Report, plus the Quartz write-up of the same date for the other maturities and the year's path. Both are news reports rather than a primary release, so the unverified marker leads. Distinct from n-16696 (December 29), which covered the crossing above 5% on weak two- and five-year auctions; this is the year-end close at 5.17% and the multi-decade milestone, with oil as the driver. Macro card, no symbols. Same-day item, so no history insert and push stays on.",
+  "תאריך": "2026-12-31",
+  "הועלה": "2026-12-31 19:28",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "574a22723fa27fd2d22aab222fd03e9ce8bab6e120e182e8faed7aa82479b9e4"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16997",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "קובה: עדים של רויטרס ראו רכב צבאי חמוש וסוללות נ״מ בכיכר המהפכה בהוואנה, והצבא הגביר את נוכחותו בבירה",
+  "כותרת_en": "Cuba: Reuters witnesses see armed military vehicles and anti-aircraft batteries in Havana's Plaza de la Revolucion as the military steps up its presence",
+  "summary": "קובה: עדים של רויטרס ראו רכב צבאי חמוש וסוללות נ״מ בכיכר המהפכה בהוואנה, והצבא הגביר את נוכחותו בבירה",
+  "summary_en": "Cuba: Reuters witnesses see armed military vehicles and anti-aircraft batteries in Havana's Plaza de la Revolucion as the military steps up its presence",
+  "טקסט": "**Not verified against a primary source**\n\nשלושה עדים של רויטרס ראו ב-31 בדצמבר לפחות רכב צבאי חמוש אחד וסוללות נ״מ בכיכר המהפכה בהוואנה, כך לפי דיווח של רויטרס מהבירה הקובנית, בזמן שכוחות הצבא הגבירו את נוכחותם לאחר התקיפות האמריקניות ביום שני.\n\nלפי הדיווח, רחוב שליד משרד הפנים נסגר לתנועת כלי רכב ואובטח בידי אנשי כוחות חמושים ברובים ארוכים. חיילים במדים ירוקים עם רובים ארוכים הוצבו סמוך לשכונת נאוטיקו במערב הוואנה, ורכב צבאי חמוש נראה גם בצומת מרכזי בשכונת סיבוני, שבה מתגוררים בכירים בממשל.\n\nרויטרס מציינת שנדיר לראות חיילים עם רובים ארוכים ברחובות קובה, וחלק מהתושבים אמרו כי לא ראו טנקים במקומות ציבוריים כבר עשורים, מאז סמוך לתחילת המהפכה של פידל קסטרו ב-1959.\n\nהפריסה מגיעה שלושה ימים לאחר שתקיפות אמריקניות פגעו במספר מתקנים צבאיים ליד נמל הוואנה. הנשיא מיגל דיאס־קאנל אמר כי הוואנה תעשה כל שביכולתה כדי להימנע מהסלמה צבאית, תוך שמירה על זכותה להגן על עצמה.\n\nהמשך לידיעה n-16531\n\nהמשך לידיעה n-16985",
+  "טקסט_en": "**Not verified against a primary source**\n\nThree Reuters witnesses saw at least one armed military vehicle and anti-aircraft batteries in Havana's Plaza de la Revolucion on December 31, the agency reported from the Cuban capital, as the armed forces stepped up their presence after the US strikes on Monday.\n\nA street alongside the Interior Ministry was closed to car traffic and guarded by officials carrying long arms, Reuters reported. Soldiers in green uniforms carrying long guns were posted near the Nautico district west of Havana, and an armed military vehicle was seen at a key intersection in the upscale Siboney neighbourhood, where key government officials live.\n\nReuters said it is rare to see soldiers with high-powered rifles on the street in Cuba, and some residents said they had not seen tanks in public places in decades, since near the start of Fidel Castro's 1959 revolution.\n\nThe deployment comes three days after US strikes hit several military installations near Havana's port. President Miguel Diaz-Canel has said Havana would do everything possible to avoid military escalation while reserving its right to defend itself.\n\nFollow-up to n-16531\n\nFollow-up to n-16985",
+  "קישור": "https://theprint.in/world/armed-military-vehicles-soldiers-posted-in-cubas-capital-reuters-witnesses-say/3141410/",
+  "מקורות": [
+   {
+    "url": "https://theprint.in/world/armed-military-vehicles-soldiers-posted-in-cubas-capital-reuters-witnesses-say/3141410/",
+    "label": "רויטרס, 31 בדצמבר 2026",
+    "label_en": "Reuters, December 31 2026"
+   }
+  ],
+  "source_published_date": "2026-12-31",
+  "source_date_basis": "Read from the Reuters dispatch by Dave Sherwood from Havana, dated December 31, 2026 and carried by ThePrint's Reuters feed at 21:00 IST. The referral described this as a single unattributed witness report; the wire copy is in fact a staff dispatch resting on three Reuters witnesses, with named locations, so it is carded rather than declined. It is not a duplicate: the archive has the strike itself (n-16531), the AP footage of the impact (n-16966), the US intelligence finding (n-16936) and the contingency planning (n-16985), but nothing on the visible deployment in the capital. Reuters is a news agency, not a primary source, so the marker leads. Macro card, no symbols. Same-day item, push on.",
+  "תאריך": "2026-12-31",
+  "הועלה": "2026-12-31 19:28",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "9f7576f8b6099eae294ece8c0d8fda8c8bb4a96b42fbc8429ede0ff76659e875"
+   }
+  }
  }
 ]
