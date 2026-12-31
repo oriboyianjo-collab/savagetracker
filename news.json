@@ -76461,5 +76461,50 @@
     "source_hash": "7125816eab0ce38f8dc2daaea694576d2f4644719b501b47b2d1b0b7d2e5b406"
    }
   }
+ },
+ {
+  "מזהה": "n-17009",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "טסלה (TSLA): הציגה את Optimus Gen 3 בסרטון של רובוטים משחקים כדורגל; החברה אומרת שהכול אוטונומי בלי הפעלה מרחוק",
+  "כותרת_en": "Tesla (TSLA): unveils Optimus Gen 3 in a video of its robots playing soccer, saying everything is autonomous with no teleop",
+  "summary": "טסלה (TSLA): הציגה את Optimus Gen 3 בסרטון של רובוטים משחקים כדורגל; החברה אומרת שהכול אוטונומי בלי הפעלה מרחוק",
+  "summary_en": "Tesla (TSLA): unveils Optimus Gen 3 in a video of its robots playing soccer, saying everything is autonomous with no teleop",
+  "טקסט": "**Not verified against a primary source**\n\nטסלה הציגה ב-31 בדצמבר את Optimus Gen 3, הדור השלישי של הרובוט ההומנואידי שלה, בסרטון באורך 159 שניות שפרסמה ב-X. בהודעה כתבה החברה: \"כל מה שאתם רואים הוא אוטונומי ובלי הפעלה מרחוק, ופועל כולו על בסיס המצלמות וכוח החישוב של הבינה המלאכותית שעל הרובוט עצמו\".\n\nהסרטון נפתח במטה ההנדסה של טסלה בפאלו אלטו, שם שני רובוטים משחקים כדורגל אחד על אחד במגרש חיצוני. בהמשך נראים רובוטים הולכים במסדרון משרדי ומטפסים על מדרון עפר, שני רובוטים נושאים ספה כחולה על רצפת מפעל, ורובוט נכנס למכונית Cybercab זהובה. במרחב אימון בשם Optimus Academy מפספס רובוט אחיזה בכדור אדום, מתקן את עצמו ומרים אותו בניסיון השני, ורובוטים אחרים מעבירים לימונים, בקבוקים, קופסאות מיץ ואורז ותפוחים ממדפים לתיבות כחולות.\n\nמהנדסים בסרטון אומרים שהתנועה מבוססת רק על חיישנים שעל הרובוט, בעיקר מצלמות, ושאין שימוש בחיישנים או במצלמות חיצוניים באימון. לפי Inven Global, טסלה לא פרסמה מפרט, מחיר או לוח זמנים למכירה, ובסרטון מופיע לקראת סופו הכיתוב שמדובר בהדגמה של מוצר שאינו זמין למכירה. החברה פרסמה בהמשך אותו שרשור סרטון נוסף באורך כשלוש דקות, ובו משחק כדורגל מלא בלי קיצוצים.",
+  "טקסט_en": "**Not verified against a primary source**\n\nTesla showed Optimus Gen 3, the third generation of its humanoid robot, on December 31 in a 159-second video it posted on X. In the post the company wrote: \"Everything you see is autonomous & no teleop, running fully based on the cameras & the AI compute on the bot itself.\"\n\nThe video opens at Tesla's engineering headquarters in Palo Alto, where two robots play one-on-one soccer on an outdoor pitch. Later footage shows robots walking an office hallway and climbing a dirt slope, two robots carrying a blue couch across a factory floor, and a robot stepping into a gold Cybercab. In a training space labelled Optimus Academy, a robot misses a grasp on a red ball, readjusts and picks it up on the second attempt, and other robots move lemons, bottles, juice boxes, rice boxes and apples from wire shelves into blue bins.\n\nEngineers in the video say the movement relies only on sensors on the robot, primarily cameras, and that no external sensors or cameras were used in the training. According to Inven Global, Tesla posted no specifications, pricing or sales timeline, and on-screen text near the end of the video says it is a demonstration of a product that is not currently available for sale. The company later posted a second video in the same thread, about three minutes long, showing an uncut soccer match.",
+  "קישור": "https://www.teslarati.com/tesla-optimus-gen-3-autonomous/",
+  "מקורות": [
+   {
+    "url": "https://www.teslarati.com/tesla-optimus-gen-3-autonomous/",
+    "label": "Teslarati, 31 בדצמבר 2026",
+    "label_en": "Teslarati, December 31 2026"
+   },
+   {
+    "url": "https://www.invenglobal.com/articles/30691/no-teleop-tesla-unveils-optimus-gen-3-playing-soccer",
+    "label": "Inven Global, 31 בדצמבר 2026",
+    "label_en": "Inven Global, December 31 2026"
+   },
+   {
+    "url": "https://tech.yahoo.com/ai/meta-ai/articles/tesla-finally-shows-optimus-gen-174811906.html",
+    "label": "פורבס, 31 בדצמבר 2026",
+    "label_en": "Forbes, December 31 2026"
+   }
+  ],
+  "source_published_date": "2026-12-31",
+  "source_date_basis": "Verified against three independent write-ups of the same post rather than the single trading-preview carrier: Teslarati, Inven Global and Forbes via Yahoo, all dated December 31, 2026, all quoting Tesla's own X post and the same 159-second video. I did not open the X post or the video itself, so the unverified marker leads and the autonomy claim is attributed to Tesla and to its engineers on camera. The card carries the company's own limitation, that the on-screen text calls it a demonstration of a product not currently available for sale, and leaves out the production-rate and delivery-timing figures that appear only in some of the secondary write-ups, since nothing in what I read from Tesla supports them. No archive row on Optimus Gen 3; the nearest are the November Shanghai output item and the prior Optimus mentions. Fresh same-day item, so push stays on.",
+  "תאריך": "2026-12-31",
+  "הועלה": "2026-12-31 20:42",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "TSLA"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "ef0a8441196d6fd00b5329328db656635be8df973c478d611a44e7cd1f89a7c6"
+   }
+  }
  }
 ]
