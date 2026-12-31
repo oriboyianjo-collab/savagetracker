@@ -75053,5 +75053,41 @@
     "source_hash": "637ea2bbc0a759e550c6607735d496df1573ad29dcf0462b819f86152170fbb9"
    }
   }
+ },
+ {
+  "מזהה": "n-16971",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "דומיניון (D) ונקסטרה (NEE): ה-NRC פתח מחדש את ההערות על העברת רישיונות הגרעין, לאחר שהוצע תאגיד נפרד כהורה הישיר של וירג׳יניה פאוור",
+  "כותרת_en": "Dominion (D) and NextEra (NEE): NRC reopens comment on the nuclear licence transfer after a bankruptcy-remote parent was proposed for Virginia Power",
+  "summary": "דומיניון (D) ונקסטרה (NEE): ה-NRC פתח מחדש את ההערות על העברת רישיונות הגרעין, לאחר שהוצע תאגיד נפרד כהורה הישיר של וירג׳יניה פאוור",
+  "summary_en": "Dominion (D) and NextEra (NEE): NRC reopens comment on the nuclear licence transfer after a bankruptcy-remote parent was proposed for Virginia Power",
+  "טקסט": "הוועדה לרגולציה גרעינית בארה״ב (NRC) פרסמה ב-31 בדצמבר הודעה שפותחת מחדש את תקופת ההערות על העברת השליטה העקיפה ברישיונות הגרעין של דומיניון לחברה בת של נקסטרה, במסגרת המיזוג בין השתיים. ההערות יתקבלו עד 1 בפברואר 2027, ובקשות לקיים שימוע יש להגיש עד 20 בינואר 2027.\n\nהבקשה הוגשה ב-15 ביולי 2026, ובתוספת מ-15 בדצמבר ביקשו החברות אישור לשינוי: אם המיזוג יאושר ותנאי ועדת השירותים הציבוריים של וירג׳יניה יוטלו, יוקם תאגיד ייעודי המוגן מפני חדלות פירעון שישמש כחברה האם הישירה וכבעל המניות היחיד של Virginia Electric and Power. ההודעה המקורית פורסמה ב-27 באוגוסט 2026 ולא הוגשו לגביה בקשות לשימוע.\n\nהרישיונות שבהם מדובר הם של סארי 1 ו-2, נורת׳ אנה 1 ו-2, וירג׳יל סי סאמר 1 ומילסטון 1, 2 ו-3, וכן הרישיון המשולב של נורת׳ אנה 3 והיתר האתר המוקדם של נורת׳ אנה, יחד עם מתקני אחסון הדלק המשומש. לפי הבקשה המתקנים ימשיכו להיות מופעלים בידי החברות הרגולטוריות הקיימות, ולא מוצעים שינויים פיזיים או תפעוליים.",
+  "טקסט_en": "The US Nuclear Regulatory Commission published a notice on December 31 reopening comment on the indirect transfer of control of Dominion's nuclear licences to a NextEra subsidiary under the two companies' merger. Comments are due February 1, 2027, and requests for a hearing must be filed by January 20, 2027.\n\nThe application was filed on July 15, 2026, and a supplement dated December 15 asked the NRC to approve a change: if the merger is approved and the commitments are imposed by the Virginia State Corporation Commission, the applicants would establish a bankruptcy-remote special purpose entity to serve as the direct parent and sole shareholder of Virginia Electric and Power.\n\nThe licences covered are Surry Units 1 and 2, North Anna Units 1 and 2, V.C. Summer Unit 1 and Millstone Units 1, 2 and 3, along with the combined licence for North Anna Unit 3 and the North Anna early site permit, and the associated spent-fuel storage installations. Under the application the plants would continue to be operated by the existing regulated companies, and no physical or operational changes are proposed. The original notice, published on August 27, 2026, drew no hearing requests.",
+  "קישור": "https://www.federalregister.gov/documents/2026/12/31/2026-26603/nextera-energy-inc-dominion-energy-inc-virginia-electric-and-power-company-dominion-energy-nuclear",
+  "מקורות": [
+   {
+    "url": "https://www.federalregister.gov/documents/2026/12/31/2026-26603/nextera-energy-inc-dominion-energy-inc-virginia-electric-and-power-company-dominion-energy-nuclear",
+    "label": "ה-NRC ברישום הפדרלי, 31 בדצמבר 2026",
+    "label_en": "NRC in the Federal Register, December 31 2026"
+   }
+  ],
+  "source_published_date": "2026-12-31",
+  "source_date_basis": "Read directly from the Federal Register notice of December 31, 2026, 91 FR 88197, docket NRC-2026-4060, so no unverified marker. The notice itself records that the August 27, 2026 notice (91 FR 55363) covered the original application and drew no hearing requests, and that the December 15 supplement added the bankruptcy-remote parent proposal tied to the Virginia commission's commitments, which is what makes this a new procedural step rather than a re-serve. Same-day item, so no history insert and push on.",
+  "תאריך": "2026-12-31",
+  "הועלה": "2026-12-31 14:43",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "D",
+   "NEE"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "d7fb8a7ec90a93f3f40f6b2e68e856a98ffef77d12481775c9a0f8ad85edfb62"
+   }
+  }
  }
 ]
