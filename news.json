@@ -76191,5 +76191,85 @@
     "source_hash": "f4eacff190b84f8403a49d09dbbfeba5feb0baf9da8e89ff35b56208c6807799"
    }
   }
+ },
+ {
+  "מזהה": "n-17002",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "אנתרופיק (ANT): תביעה ייצוגית נגד החברה על תוכנית Umber Finch שבדקה מחשבים של משתמשי Claude Desktop",
+  "כותרת_en": "Anthropic (ANT): class action filed over Umber Finch, the program that checked Claude Desktop users' computers",
+  "summary": "אנתרופיק (ANT): תביעה ייצוגית נגד החברה על תוכנית Umber Finch שבדקה מחשבים של משתמשי Claude Desktop",
+  "summary_en": "Anthropic (ANT): class action filed over Umber Finch, the program that checked Claude Desktop users' computers",
+  "טקסט": "**Not verified against a primary source**\n\nשני מנויים בתשלום של קלוד הגישו ב-30 בדצמבר בקשה לתביעה ייצוגית נגד אנתרופיק בבית המשפט הפדרלי המחוזי בצפון קליפורניה, בסן פרנסיסקו, בעניין תוכנית בשם Umber Finch שהחברה הפעילה באפליקציית Claude Desktop. מספר התיק הוא ‎3:26-cv-17205‎, והתביעה דורשת חבר מושבעים. לפי הודעת משרדי עורכי הדין Hall Attorneys ו-Cutter Law, שמייצגים את התובעים, מדובר במנוי Claude Pro מטקסס שחויב ב-19 בדצמבר, בתוך תקופת הניסוי, ובמנוי Ultra ממישיגן.\n\nלפי אנתרופיק, הניסוי נועד למניעת הונאה ונערך בין 15 ל-27 בדצמבר, והגיע לפחות מ-10% מחשבונות Free, Pro, Max ו-Ultra שהשתמשו באפליקציה. לפי ההודעה, המידע שנאסף כלל מספרים סידוריים של חומרה, מפתחות של שבבי אבטחה, מצב הצפנת הדיסק והגנת נוגדני וירוסים, והאם היה בשימוש VPN או פרוקסי.\n\nהתביעה טוענת שהתוכנית הופצה בעדכונים שגרתיים בלי שנזכרה בהערות הגרסה, שהאפליקציה ביקשה הרשאה משרתי אנתרופיק ולא מהלקוח, שלא עמדה ללקוחות אפשרות לסרב, וכי כיבוי השימוש בשיחות לאימון לא עצר אותה. עוד נטען שהמידע יכול היה לעזור לאנתרופיק לזהות את אותו מחשב בחשבונות שונים. אנתרופיק מסרה שהקוד היה \"רחב יותר ממה שהניסוי דרש\", שהוא לא קרא שיחות, מסמכים או טקסט שהוקלד, ושהתוכנית כבויה והנתונים נמחקים.\n\nהתביעה כוללת 11 עילות לפי דיני קליפורניה, טקסס ומישיגן, ובהן חדירה למרחב הפרטי והפרת פרטיות, והתובעים מבקשים צו שיגביל את השימוש במידע, מחיקה מאומתת שלו, והרשאה מראש לפני בדיקה דומה. לפי מעקב התיק, ב-31 בדצמבר לא היה שופט משויך ולא אושר מעמד ייצוגי. התביעה עצמה מודה שלאף אחד מהתובעים אין תיעוד שמחשבו שלו נבדק.",
+  "טקסט_en": "**Not verified against a primary source**\n\nTwo paying Claude subscribers filed a proposed class action against Anthropic in the US District Court for the Northern District of California in San Francisco on December 30 over a program called Umber Finch that the company ran in the Claude Desktop app. The case is No. 3:26-cv-17205 and the complaint demands a jury. According to the announcement by Hall Attorneys and Cutter Law, which represent the plaintiffs, the two are a Claude Pro subscriber in Texas who was billed on December 19, inside the test window, and an Ultra subscriber in Michigan.\n\nAnthropic says the test was for fraud prevention, ran from December 15 to 27, and reached fewer than 10% of the Free, Pro, Max and Ultra accounts using the app. According to the announcement, the information collected included hardware serial numbers, security chip keys, disk encryption and antivirus status, and whether a VPN or proxy was in use.\n\nThe complaint alleges that the program was delivered through routine updates without being mentioned in the release notes, that the app asked Anthropic's own servers for permission rather than the customer, that customers had no setting to refuse it, and that turning off the use of chats for training did not stop it. It also alleges the information could help Anthropic recognise the same computer across different accounts. Anthropic has said the code was \"broader than the test required\", that it did not read chats, documents or anything users typed, and that the program is off and the data is being deleted.\n\nThe complaint pleads eleven claims under California, Texas and Michigan law, including intrusion upon seclusion and privacy claims, and the plaintiffs seek an order limiting how Anthropic uses the information, verified deletion of it, and permission before any similar inspection. According to a tracker of the case, no judge was listed on the docket as of December 31 and no class has been certified. The complaint itself concedes that neither plaintiff has records showing his own computer was inspected.",
+  "קישור": "https://www.hallattorneys.com/news/anthropic-class-action",
+  "מקורות": [
+   {
+    "url": "https://www.hallattorneys.com/news/anthropic-class-action",
+    "label": "Hall Attorneys, 30 בדצמבר 2026",
+    "label_en": "Hall Attorneys, December 30 2026"
+   },
+   {
+    "url": "https://ailitigationtracker.org/cases/boswell-v-anthropic/",
+    "label": "AI Litigation Tracker, בדיקה ב-31 בדצמבר 2026",
+    "label_en": "AI Litigation Tracker, checked December 31 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "Read from the filing firms' own announcement of the case and from a litigation tracker that cites the CourtListener docket; the complaint PDF itself was not opened. The announcement carries the case number, court, filing date, the Umber Finch details, the plaintiffs and the allegations, and every sentence here traces to those two pages. Filed December 30, so this is a missed item inserted at its source date with no push rather than a fresh card. New to the archive: n-16690 and n-16991 cover the tracking controversy and the fingerprinting research, but there is no row on the lawsuit. The card is the suit, not the share-price move, which is tape.",
+  "תאריך": "2026-12-30",
+  "הועלה": "2026-12-31 19:42",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "ANT"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "c017ab74d970999ee2f3d113a20ac22fa01ce638d33cf3cdffe7f895ee791a0f"
+   }
+  }
+ },
+ {
+  "מזהה": "n-17003",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "אנתרופיק (ANT): רוזנבלט מעלה את מחיר היעד ל-165 דולר מ-145 דולר, בהמלצת Buy",
+  "כותרת_en": "Anthropic (ANT): Rosenblatt raises the price target to $165 from $145, keeps Buy",
+  "summary": "אנתרופיק (ANT): רוזנבלט מעלה את מחיר היעד ל-165 דולר מ-145 דולר, בהמלצת Buy",
+  "summary_en": "Anthropic (ANT): Rosenblatt raises the price target to $165 from $145, keeps Buy",
+  "טקסט": "**Not verified against a primary source**\n\nרוזנבלט העלה ב-30 בדצמבר את מחיר היעד למניית אנתרופיק ל-165 דולר מ-145 דולר, והשאיר את ההמלצה על Buy, במסגרת עדכון היעדים לסקטור האינטרנט והטכנולוגיה הצרכנית לקראת 2027.\n\nלפי הדיווח על ההערה, בית ההשקעות סבור שהסקטור נכנס ל-2027 כשהבסיס העסקי יציב, גם אם חששות משיבוש פעילות הכבידו על הסנטימנט ב-2026, והוא מצפה שהדיון בקרב המשקיעים יעבור לשאלה כיצד ממונטים תנועה של סוכני בינה מלאכותית ומי שולט ביחסי הלקוח. רוזנבלט ממשיך להחזיק בעמדה שהסיכונים האלה מוגזמים עבור רוב החברות בסקטור, ובמקביל הוריד יעדים בשמונה מניות בשל האטה צפויה בהתרחבות המרווח בטווח הארוך, על רקע השקעות חוזרות ואי ודאות מקרו-כלכלית.\n\nלפי ad-hoc-news, האנליסט סקוט דיוויט טוען שהחששות מהיקף ההשקעה בבינה מלאכותית מוגזמות, ושיש לאנתרופיק מקום לשפר מרווחים אם תנתב יותר מכושר המחשוב החדש לשירותים בתשלום. ההערכה נשענת על הביקוש הארגוני לקלוד, והטענה היא שהכושר לבדו לא יביא את השיפור במרווח אלא האופן שבו תמיר אותו החברה לשימוש בתשלום.",
+  "טקסט_en": "**Not verified against a primary source**\n\nRosenblatt raised its price target on Anthropic to $165 from $145 on December 30 and kept a Buy rating on the shares, as part of an update to its targets across the internet and consumer technology group for 2027.\n\nAccording to the report on the note, the firm believes the sector enters 2027 with fundamentals intact, even as disruption fears weighed on sentiment in 2026, and expects the investor debate to shift to how agent traffic gets monetised and who controls the customer relationship. Rosenblatt continues to believe those risks are overblown for most of the group, and it cut targets on eight names on expectations of slower longer-term margin expansion, citing reinvestment and the uncertain macroeconomic backdrop.\n\nAccording to ad-hoc-news, analyst Scott Devitt argues that worries about the scale of AI investment are overdone, and that Anthropic has room to improve margins if it channels more of its new computing capacity into paid services. The call rests on enterprise demand for Claude, and the argument is that capacity alone will not deliver the margin expansion, but how much of it the company converts into billable use.",
+  "קישור": "https://www.tipranks.com/news/the-fly/anthropic-price-target-raised-to-165-from-145-at-rosenblatt-thefly-news",
+  "מקורות": [
+   {
+    "url": "https://www.tipranks.com/news/the-fly/anthropic-price-target-raised-to-165-from-145-at-rosenblatt-thefly-news",
+    "label": "TheFly, 30 בדצמבר 2026",
+    "label_en": "TheFly, December 30 2026"
+   },
+   {
+    "url": "https://www.ad-hoc-news.de/boerse/news/unternehmensnachrichten/rosenblatt-lifts-anthropic-target-to-165-backing-a-margin-bet-that-depends-on-paid-usage/70714011",
+    "label": "ad-hoc-news, 31 בדצמבר 2026",
+    "label_en": "ad-hoc-news, December 31 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "Read from TheFly's report of the Rosenblatt note, carried by TipRanks and dated December 30, 2026, plus the ad-hoc-news write-up of the same call for the margin and compute argument. The note itself was not read, so the unverified marker leads and the reasoning is attributed to Rosenblatt as reported. December 30, so a missed item inserted at its source date with no push, and analyst cards carry push off in any case. No prior Rosenblatt row on Anthropic in the archive. The top-picks list in the same note covers four other names and is left out, since this card is the Anthropic target change.",
+  "תאריך": "2026-12-30",
+  "הועלה": "2026-12-31 19:42",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "ANT"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "7da36c5f9e8bcaada4d774d305bffaf676dbd56cbb973e1c725a90a95c920dd6"
+   }
+  }
  }
 ]
