@@ -80762,5 +80762,40 @@
     "source_hash": "f3ad98ae7f46a4fe7d298070ae9687464f1786b1d5f73a81514cd340144b5cd6"
    }
   }
+ },
+ {
+  "מזהה": "n-16929",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "דיימונדבק (FANG): המנכ\"ל מכר 5,000 מניות תמורת כ-860 אלף דולר",
+  "כותרת_en": "Diamondback (FANG): the CEO sold 5,000 shares for about $860,000",
+  "summary": "דיימונדבק (FANG): המנכ\"ל מכר 5,000 מניות תמורת כ-860 אלף דולר",
+  "summary_en": "Diamondback (FANG): the CEO sold 5,000 shares for about $860,000",
+  "טקסט": "לפי טופס 4 שהגישה דיימונדבק לרשות ניירות הערך האמריקנית ב-22 בדצמבר, המנכ\"ל והדירקטור קייס ואן-ט הוף מכר ב-21 בדצמבר 5,000 מניות רגילות במחיר ממוצע משוקלל של 172.0899 דולר למניה, תמורת כ-860,449 דולר, ומחזיק 105,940 מניות לאחר המכירה.\n\nלפי הטופס, המניות נמכרו במספר עסקאות במחירים שבין 172.0801 ל-172.145 דולר למניה.\n",
+  "טקסט_en": "In a Form 4 filed on December 22, Diamondback said chief executive and director Kaes Van't Hof sold 5,000 common shares on December 21 at a weighted average price of $172.0899, for about $860,449, and holds 105,940 shares after the sale.\n\nThe shares were sold in several transactions at prices between $172.0801 and $172.145, according to the filing.\n",
+  "קישור": "https://www.sec.gov/Archives/edgar/data/1704666/0001539838-26-000193.txt",
+  "מקורות": [
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/1704666/0001539838-26-000193.txt",
+    "label": "טופס 4 של דיימונדבק, 22 בדצמבר 2026",
+    "label_en": "Diamondback Form 4, December 22 2026"
+   }
+  ],
+  "source_published_date": "2026-12-22",
+  "source_date_basis": "The Form 4 was filed on Dec 22, 2026 at 4:01 p.m. Eastern, which is 23:01 in Israel, and the header uses that; the sale itself took place on Dec 21. The filing was read directly, so there is no unverified marker. More than 18 hours old, so it goes in at its source date without a push.",
+  "תאריך": "2026-12-22 23:01",
+  "הועלה": "2026-12-31 09:44",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "FANG"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "16451ae6c507b261f4814823c2e066a26262a81f48568231b2d440b135af1292"
+   }
+  }
  }
 ]
