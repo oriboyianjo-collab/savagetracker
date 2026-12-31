@@ -8197,7 +8197,17 @@
       "lang": "en",
       "ticker": "PFE",
       "category": "COMPANY REVIEW",
-      "featured": true
+      "featured": true,
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026123100/pfe-2027-01-01-en-2f4ca9d42221ce4026ccc1339db0634f5c4bc33e7dc7a89187ed70c1a01b963a-summary.mp3",
+          "durationSeconds": 28.88
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026123100/pfe-2027-01-01-en-2f4ca9d42221ce4026ccc1339db0634f5c4bc33e7dc7a89187ed70c1a01b963a-full.mp3",
+          "durationSeconds": 213.844
+        }
+      }
     }
   ]
 }
