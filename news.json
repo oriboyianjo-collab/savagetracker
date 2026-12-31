@@ -75649,5 +75649,40 @@
     "source_hash": "91f2364bd1613623c7f5eeb73b960f27f2b8c37b8325938ad50c5963fdf9ed52"
    }
   }
+ },
+ {
+  "מזהה": "n-16987",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "DuPont (DD): ארגוס מעלה את מחיר היעד ל-176 דולר מ-156 דולר ומשאירה המלצת Buy",
+  "כותרת_en": "DuPont (DD): Argus raises the price target to $176 from $156 and keeps a Buy rating",
+  "summary": "DuPont (DD): ארגוס מעלה את מחיר היעד ל-176 דולר מ-156 דולר ומשאירה המלצת Buy",
+  "summary_en": "DuPont (DD): Argus raises the price target to $176 from $156 and keeps a Buy rating",
+  "טקסט": "**Not verified against a primary source**\n\nהאנליסטית אלכסנדרה ייטס מארגוס העלתה ב-31 בדצמבר את מחיר היעד למניית דופונט ל-176 דולר מ-156 דולר, והשאירה את ההמלצה על Buy. לפי עיקרי ההערה כפי שדווחו למשקיעים, המניה ממשיכה להציע פוטנציאל עלייה מהותי במחיר הנוכחי, משום שהחברה מחזיקה עסקים בעלי שולי רווח גבוהים וצמיחה מעל הממוצע, עם תזרים מזומנים יציב שמאפשר דיבידנד גבוה יותר ורכישות עצמיות מוגברות.\n\nמחיר היעד החדש מתיישב עם היעדים שקבעו בתי השקעות אחרים בדצמבר: גולדמן זקס העלה ל-176 דולר ב-17 בדצמבר, סיטי ו-וולס פארגו קבעו 180 דולר, ומיזוהו 180 דולר.\n\nהמשך לידיעה n-14171\nהמשך לידיעה n-16459",
+  "טקסט_en": "**Not verified against a primary source**\n\nArgus analyst Alexandra Yates raised the price target on DuPont to $176 from $156 on December 31 and kept a Buy rating on the shares. According to the main points of the note as reported to investors, the shares continue to offer meaningful upside at current prices because the company holds high-margin businesses with above-average growth prospects, along with solid cash flow to support a higher dividend and increased buybacks.\n\nThe new target sits alongside other December targets on the name: Goldman Sachs raised to $176 on December 17, and Citi and Wells Fargo are at $180, as is Mizuho.\n\nFollow-up to n-14171\nFollow-up to n-16459",
+  "קישור": "https://www.tipranks.com/news/the-fly/dupont-price-target-raised-to-176-from-156-at-argus-thefly-news",
+  "מקורות": [
+   {
+    "url": "https://www.tipranks.com/news/the-fly/dupont-price-target-raised-to-176-from-156-at-argus-thefly-news",
+    "label": "TheFly דרך TipRanks, 31 בדצמבר 2026",
+    "label_en": "TheFly via TipRanks, December 31 2026"
+   }
+  ],
+  "source_published_date": "2026-12-31",
+  "source_date_basis": "Read from the TipRanks page carrying TheFly item, whose own published date is December 31, 2026, matching the referral. The Argus note itself was not read, so the unverified marker leads and the reasoning is attributed to the analyst as TheFly reports it. No prior Argus action on DuPont in the archive; the nearest is Goldman's raise to $176 from $169 on December 17 (n-14171), so this is a distinct firm change rather than a re-serve. Analyst rating and target cards carry push off under the standing rule. Same-day item, so no history insert.",
+  "תאריך": "2026-12-31",
+  "הועלה": "2026-12-31 17:24",
+  "history_insert": false,
+  "suppress_push": true,
+  "symbols": [
+   "DD"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "ef499cf29359cc798999cca0876d7f9c9fe002b28331fa2c72cfa18100a3f18f"
+   }
+  }
  }
 ]
