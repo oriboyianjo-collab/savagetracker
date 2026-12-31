@@ -70335,12 +70335,12 @@
   "category": "company",
   "sectors": [],
   "tags_version": 1,
-  "כותרת": "Insulet (PODD): ברנשטיין הוריד את הדירוג ל-Hold מדירוג Strong Buy",
-  "כותרת_en": "Insulet (PODD): Bernstein downgrades to Hold from Strong Buy",
-  "summary": "Insulet (PODD): ברנשטיין הוריד את הדירוג ל-Hold מדירוג Strong Buy",
-  "summary_en": "Insulet (PODD): Bernstein downgrades to Hold from Strong Buy",
-  "טקסט": "**Not verified against a primary source**\n\nסנפורד סי ברנשטיין הוריד את הדירוג למניית Insulet ל-Hold מדירוג Strong Buy בדוח שפורסם ב-24 בדצמבר 2026, לפי MarketBeat.\n\nלפי הדיווח, לא צוין בדוח מחיר יעד חדש. לפי הדיווח, הקונסנזוס בקרב האנליסטים הוא Hold, עם 15 אנליסטים בהחזקה, עשרה בקנייה ואחד במכירה, ומחיר יעד ממוצע של 173.72 דולר.\n\nלפי הדיווח, בין הפעולות האחרונות: Mizuho החלה כיסוי בהמלצת Underperform עם יעד 110 דולר, Jefferies שמרה על Buy עם יעד 200 דולר, וסטיפל הורידה את הדירוג ל-Hold וחתכה את היעד ל-165 דולר מ-180 דולר.",
-  "טקסט_en": "**Not verified against a primary source**\n\nSanford C. Bernstein downgraded Insulet to Hold from Strong Buy in a report published on December 24, 2026, according to MarketBeat.\n\nAccording to the report, no new price target was cited with the downgrade. The analyst consensus is Hold, with 15 Hold ratings, 10 Buy ratings and one Sell, and an average price target of $173.72.\n\nAccording to the report, recent actions include Mizuho starting coverage at Underperform with a $110 target, Jefferies keeping Buy with a $200 target, and Stifel cutting its rating to Hold and its target to $165 from $180.",
+  "כותרת": "Insulet (PODD): ברנשטיין הוריד את הדירוג ל-Hold מ-Strong Buy וחתך את מחיר היעד ל-155 דולר מ-200 דולר",
+  "כותרת_en": "Insulet (PODD): Bernstein downgrades to Hold from Strong Buy and cuts the price target to $155 from $200",
+  "summary": "Insulet (PODD): ברנשטיין הוריד את הדירוג ל-Hold מ-Strong Buy וחתך את מחיר היעד ל-155 דולר מ-200 דולר",
+  "summary_en": "Insulet (PODD): Bernstein downgrades to Hold from Strong Buy and cuts the price target to $155 from $200",
+  "טקסט": "**Not verified against a primary source**\n\nסנפורד סי ברנשטיין הוריד את הדירוג למניית Insulet ל-Hold מדירוג Strong Buy בדוח שפורסם ב-23 בדצמבר 2026, לפי MarketBeat.\n\nלפי הפתק, ברנשטיין חתכה את מחיר היעד ל-155 דולר מ-200 דולר. הנימוקים: תחרות גוברת במשאבות ללא צינור ב-2027, אי-ודאות בשימור משתמשי סוכרת סוג 2 והרחבת ערוץ הרפואה הראשונית; לפי הדוח, מכפיל המכירות של החברה כבר קרוב לשפל היסטורי, ולכן ברנשטיין אינה מניחה התרחבות מכפיל בשנה הקרובה.\n\nלפי הדיווח, הקונסנזוס בקרב האנליסטים הוא Hold, עם 15 אנליסטים בהחזקה, עשרה בקנייה ואחד במכירה, ומחיר יעד ממוצע של 173.72 דולר.\n\nלפי הדיווח, בין הפעולות האחרונות: Mizuho החלה כיסוי בהמלצת Underperform עם יעד 110 דולר, Jefferies שמרה על Buy עם יעד 200 דולר, וסטיפל הורידה את הדירוג ל-Hold וחתכה את היעד ל-165 דולר מ-180 דולר.",
+  "טקסט_en": "**Not verified against a primary source**\n\nSanford C. Bernstein downgraded Insulet to Hold from Strong Buy in a report published on December 23, 2026, according to MarketBeat.\n\nAccording to the note, Bernstein cut its price target to $155 from $200. The reasoning: intensifying competition in tubeless pumps in 2027, uncertainty over retention of type 2 diabetes users, and the ramp of the primary-care channel; the report notes the sales multiple is already near a historical low, so it does not assume multiple expansion over the next year.\n\nThe analyst consensus is Hold, with 15 Hold ratings, 10 Buy ratings and one Sell, and an average price target of $173.72.\n\nAccording to the report, recent actions include Mizuho starting coverage at Underperform with a $110 target, Jefferies keeping Buy with a $200 target, and Stifel cutting its rating to Hold and its target to $165 from $180.",
   "קישור": "https://www.marketbeat.com/instant-alerts/analyst-insulet-nasdaq-podd-stock-dropped-to-hold-by-sanford-c-bernstein-2026-12-24/",
   "מקורות": [
    {
@@ -70351,8 +70351,8 @@
   ],
   "source_published_date": "2026-12-24",
   "source_date_basis": "Bernstein's note was issued Dec 24, 2026 and MarketBeat is dated that day, so the header sits on the source date and there is no push. The note itself was not read, so the unverified marker leads both bodies. PODD is an S&P 500 member. Missed at the time, carded late at the source date.",
-  "תאריך": "2026-12-24",
-  "הועלה": "2026-12-30 17:08",
+  "תאריך": "2026-12-23",
+  "הועלה": "2026-12-31 14:54",
   "history_insert": true,
   "suppress_push": true,
   "symbols": [
@@ -70361,7 +70361,7 @@
   "_translation": {
    "en": {
     "schema_version": 1,
-    "source_hash": "3d5ad091f419470e5c7ccc1ee0af33b2bfc9b5279e75b4a69ccb60e6f8dc6026"
+    "source_hash": "cda778cb7ebdbc3dc8ae371d53525c43ecb05b64bfcf8201b260ec31ff37d85d"
    }
   }
  },
