@@ -75573,5 +75573,43 @@
     "source_hash": "83b79caf256c8b75584ee9ec0361779b15151de6bdbcf3ec0e3503f3b1d551c6"
    }
   }
+ },
+ {
+  "מזהה": "n-16985",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "קובה: הפנטגון הנחה את פיקוד הדרום לעדכן תוכניות מגירה לתגובה קובנית ולקריסה אפשרית של המשטר",
+  "כותרת_en": "Cuba: Pentagon directs Southern Command to update contingency plans for a Cuban response and a possible collapse of the government",
+  "summary": "קובה: הפנטגון הנחה את פיקוד הדרום לעדכן תוכניות מגירה לתגובה קובנית ולקריסה אפשרית של המשטר",
+  "summary_en": "Cuba: Pentagon directs Southern Command to update contingency plans for a Cuban response and a possible collapse of the government",
+  "טקסט": "**Not verified against a primary source**\n\nלפי גורם אמריקאי שצוטט ב-NBC News, הפנטגון הנחה את פיקוד הדרום של ארה״ב לעדכן תוכניות מגירה למקרה של תגובה קובנית נגד בסיס גואנטנמו או נכסים אמריקאיים אחרים באזור, ולהיערך גם לתרחישים ארוכי טווח הכוללים קריסה אפשרית של הממשלה הקובנית.\n\nביום רביעי פרסם הפיקוד ברשת X כי ציוד לוגיסטי הועמס על נגרר בבסיס גואנטנמו ביום שלישי, ותיאר את טיסות המטען לבסיס כחלק מהאספקה השוטפת של הבסיס. ביום שני אמר יו״ר המטות המשולבים, הגנרל דן קיין, כי כוחות הגנה נוספים נפרסו בגואנטנמו בהוראת שר ההגנה פיט הגסת׳, ובהם אנשי כוח המשימה של חצי הכדור המערבי בפיקוד קצין בדרגת מייג׳ור ג׳נרל מחיל הנחתים.\n\nהמשך לידיעה n-16600\nהמשך לידיעה n-16892",
+  "טקסט_en": "**Not verified against a primary source**\n\nThe Pentagon has directed US Southern Command to update contingency plans for a possible Cuban response against Guantanamo Bay or other American assets in the region, and to prepare as well for longer-term scenarios that include a possible collapse of the Cuban government, according to an American official cited by NBC News.\n\nOn Wednesday the command said in a post on X that logistical supplies were loaded onto a trailer at Naval Station Guantanamo Bay on Tuesday, describing cargo flights to the base as part of its routine resupply. On Monday the chairman of the Joint Chiefs of Staff, General Dan Caine, said additional defensive forces had been deployed to Guantanamo on the order of Defense Secretary Pete Hegseth, including personnel from Joint Task Force Western Hemisphere led by a Marine Corps major general.\n\nFollow-up to n-16600\nFollow-up to n-16892",
+  "קישור": "https://aa.com.tr/en/americas/pentagon-updates-contingency-plans-for-possible-cuban-retaliation-report/4176395",
+  "מקורות": [
+   {
+    "url": "https://aa.com.tr/en/americas/pentagon-updates-contingency-plans-for-possible-cuban-retaliation-report/4176395",
+    "label": "Anadolu Agency, 31 בדצמבר 2026",
+    "label_en": "Anadolu Agency, December 31 2026"
+   },
+   {
+    "url": "https://www.tribuneindia.com/news/usa-news/pentagon-directs-us-southern-command-to-refine-contingency-plans-for-potential-cuban-retaliation-regime-collapse-report/",
+    "label": "ANI דרך The Tribune, 31 בדצמבר 2026",
+    "label_en": "ANI via The Tribune, December 31 2026"
+   }
+  ],
+  "source_published_date": "2026-12-31",
+  "source_date_basis": "Traced to NBC News reporting that cites a US official, carried on December 31, 2026 by Anadolu Agency and by ANI through The Tribune, both read directly. The NBC original page was not located, so the unverified marker leads and the reporting is attributed to the official rather than stated as established fact. The SOUTHCOM post on X and General Caine's Monday remarks come from the same Anadolu report. The packet's line that the command fears Cuba will miscalculate its response to Monday's strike appears in neither source, so it is not in the card. Separate from n-16892, which is the War Powers letter and already carries the 'postured to defend Guantanamo Bay' language, and from n-16600, Caine's account of the strike itself; this card is about contingency planning. Same-day item, so no history insert and push on.",
+  "תאריך": "2026-12-31",
+  "הועלה": "2026-12-31 16:47",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "c32609f89d1de5ef95c87a5be8ec0a7c0268bac0bf0b9bc193d1c6972bb9960e"
+   }
+  }
  }
 ]
