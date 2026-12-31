@@ -79661,5 +79661,43 @@
     "source_hash": "d9d076936a24e26932ca549aa49681c0bb4a1d720176f5fd2ff27727a9cdb07f"
    }
   }
+ },
+ {
+  "מזהה": "n-16899",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "ארה\"ב: טראמפ חתם על החוק שאוסר כלי רכב סיניים עד 2042 לפחות",
+  "כותרת_en": "US: Trump signs the law banning Chinese vehicles through at least 2042",
+  "summary": "ארה\"ב: טראמפ חתם על החוק שאוסר כלי רכב סיניים עד 2042 לפחות",
+  "summary_en": "US: Trump signs the law banning Chinese vehicles through at least 2042",
+  "טקסט": "**Not verified against a primary source**\n\nטראמפ חתם ב-30 בדצמבר 2026 על הצעת החוק H.R. 8730, \"חוק אבטחת כלי רכב מקושרים\" (Connected Vehicle Security Act of 2026), כך מסר פקיד בבית הלבן לרויטרס. לפי נוסח ההצעה, היא אוסרת יבוא, ייצור, מכירה ומכירה חוזרת של כלי רכב ושל תוכנה וחומרת קישוריות המשויכים לסין, לרוסיה, לאיראן ולקוריאה הצפונית, ואת הכנסתם למסחר בין-מדינתי בארה\"ב.\n\nלפי רויטרס, האיסור על כלי רכב סיניים יחול עד 2042 לפחות, ומשרד המסחר יוכל להאריך אותו ללא הגבלת זמן; האיסורים יורחבו למשאיות כבדות ולאוטובוסים סיניים עד 2032. לפי רויטרס, החוק עשוי להשאיר כלי רכב סיניים מחוץ לשוק האמריקני, הרווחי בעולם, לפחות לדור שלם.\n\nהמסלול החקיקתי לפי אתר הקונגרס: בית הנבחרים אישר את ההצעה ב-9 בדצמבר בהצבעה קולית, הסנאט אישר אותה עם תיקונים פה אחד בהסכמה ב-16 בדצמבר, בית הנבחרים קיבל את תיקוני הסנאט ב-17 בדצמבר ברוב של 405 מול 7 (ונמנע אחד), וההצעה הוגשה לנשיא ב-22 בדצמבר.\n\nהמשך לידיעה n-10779\n",
+  "טקסט_en": "**Not verified against a primary source**\n\nTrump signed H.R. 8730, the Connected Vehicle Security Act of 2026, on December 30, 2026, a White House official told Reuters. Under the bill's text, it prohibits the import, manufacture, sale and resale of motor vehicles and of software and connectivity hardware associated with China, Russia, Iran and North Korea, and their introduction into US interstate commerce.\n\nAccording to Reuters, the ban on Chinese vehicles will run through at least 2042, and the Commerce Department will be able to extend it indefinitely; the prohibitions extend to Chinese heavy-duty trucks and buses by 2032. According to Reuters, the law could keep Chinese vehicles out of the world's most profitable car market for at least a generation.\n\nThe legislative path, per the congressional record: the House passed the bill by voice vote on December 9, the Senate passed it with amendments by unanimous consent on December 16, the House agreed to the Senate amendments 405-7 with one present on December 17, and the bill was presented to the president on December 22.\n\nFollow-up to n-10779\n",
+  "קישור": "https://www.channelnewsasia.com/business/trump-signs-legislation-ban-chinese-cars-through-least-2042-6744106",
+  "מקורות": [
+   {
+    "url": "https://www.channelnewsasia.com/business/trump-signs-legislation-ban-chinese-cars-through-least-2042-6744106",
+    "label": "רויטרס, 31 בדצמבר 2026",
+    "label_en": "Reuters, December 31 2026"
+   },
+   {
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/8730/summary/53",
+    "label": "אתר הקונגרס, H.R. 8730, מצב החקיקה",
+    "label_en": "Congress.gov, H.R. 8730 legislative status"
+   }
+  ],
+  "source_published_date": "2026-12-31",
+  "source_date_basis": "Reuters filed at 10:11 p.m. Eastern on Dec 30, 2026, which is 05:11 in Israel on Dec 31, and the header uses that. The signing rests on a White House official speaking to Reuters: there is no public signing statement and congress.gov still shows the last action as presented to the president on Dec 22, so the unverified marker leads. Fresh, so it pushes.",
+  "תאריך": "2026-12-31 05:11",
+  "הועלה": "2026-12-31 05:46",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "f94d494eb8e952fa87dd4ae47a12d49d42ce65f6a9a0eb2d7015b4839d92b049"
+   }
+  }
  }
 ]
