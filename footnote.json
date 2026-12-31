@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T16:00:35Z",
+  "updated": "2026-12-31T17:03:53Z",
   "items": [
     {
       "id": "mu-2026-12-17-he",
@@ -7931,7 +7931,7 @@
       "lang": "en",
       "ticker": "LLY",
       "category": "COMPANY REVIEW",
-      "featured": true,
+      "featured": false,
       "audio": {
         "summary": {
           "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026123100/lly-2026-12-31-1800-en-62e2b6eacc331e0fb519b8d6374084133dcc47b7b248d99ec29912e1f6a63fd0-summary.mp3",
@@ -7942,6 +7942,34 @@
           "durationSeconds": 206.33
         }
       }
+    },
+    {
+      "id": "ant-2026-12-31-1900-he",
+      "title": "אנתרופיק בדקה מחשבים בלי לספר, ועכשיו האמון נבחן מול שחרור מניות (ANT)",
+      "summary": "אנתרופיק, מפתחת צ׳אט הבינה המלאכותית קלוד, נתבעת על בדיקת מכשירים שלא הודיעה עליה למנויים משלמים, והמניה ירדה ביום האחרון של השנה הרבה מעבר לשוק. החברה אומרת שזו הייתה בדיקת מניעת הונאה מוגבלת בלי קריאת שיחות, אבל במקביל היא מעבירה מהנדסי מודלים להגנה מפני גניבה ומקבלת האטה בפיתוח. ב־5 בינואר 2027 עד 303 מיליון מניות נוספות יוכלו להימכר, בלי קונה מדד מתוכנן לצידן.",
+      "body": "אנתרופיק ירדה ב־**5.72%** ל־**144.60** דולר ב־11:02 שעון ניו יורק, ביום האחרון של השנה. מדד S&P 500 ירד אז בערך ב־0.9%, כך שהירידה לא הייתה רק שוק.\n\nהחברה מפתחת את קלוד, עוזר בינה מלאכותית שמנויים משלמים עליו ועסקים מחברים למערכות שלהם.\n\nהמוצר שהיא מוכרת הוא לא רק תשובות חכמות, אלא גם הבטחה שהמידע של הלקוח נשאר אצלו.\n\nביום רביעי הוגשה נגדה בקליפורניה תביעה ייצוגית מוצעת בשם שני מנויים משלמים. לפי התביעה, רכיב בשם אמבר פינץ׳ הגיע בעדכוני אפליקציית המחשב ובדק מכשירים בלי הודעה ובלי הסכמה. אנתרופיק אישרה את הבדיקה עוד לפני התביעה. היא אומרת שהיא רצה מ־15 עד 27 בדצמבר על פחות מ־**10%** מחשבונות היחידים באפליקציה, כדי למצוא חשבונות מזויפים שנוצרו בכמויות ונמכרו מחדש.\n\n## מה נבדק, ומה לא\n\nלפי החברה, הבדיקה אספה מזהי מכשיר, דגם חומרה, מצב הצפנת דיסק ואנטי־וירוס, שימוש ברשת פרטית וירטואלית, והאם המחשב מנוהל בידי מעסיק או בית ספר.\n\nהיא אומרת שלא קראה שיחות, מסמכים או טקסט שהוקלד. חשבונות צוות, ארגון וממשק תכנות לא נכללו.\n\nהתביעה טוענת אחרת על המשמעות, לא רק על הרשימה. לטענתה, מזהה מכשיר קבוע מאפשר לקשר חשבונות שונים לאותו מחשב, והחברה יכלה לשמור את כללי הגילוי בסוד ועדיין לספר ללקוח מה היא בודקת.\n\nאנתרופיק הודתה שהקוד היה רחב מהנדרש לבדיקה.\n\nהיא כיבתה אותו, אומרת שהיא מוחקת את הנתונים חוץ ממה שהחוק מחייב לשמור, והבטיחה שקיפות רבה יותר בפעם הבאה.\n\nעדיין לא פורסם כמה מכשירים נבדקו בפועל, כמה רשומות נשמרו, או מה סכום הפיצוי הנתבע. אין אישור תביעה ייצוגית ואין קביעה של בית משפט. אלה טענות בשלב ראשון.\n\n## האיום השני מגיע מבחוץ\n\nבאותו ערב כתב המנכ״ל דריו אמודאי שאנתרופיק בלמה השבוע ניסיונות פריצה למערכותיה. הוא אמר שההצלחה תלויה גם במזל, ושהאבטחה חייבת להתחזק בהרבה בקרוב. הוא אמר שהחברה כבר העבירה חלק מאנשי היכולות הטובים ביותר שלה לאבטחה, ותגביר זאת בינואר. הוא קיבל במפורש האטה בפיתוח מודלים אם זה המחיר.\n\nכאן החשבון כפול. מנויים שילמו על שירות ובדיקת המכשיר נעשתה בלי שידעו, לפי התביעה, ובעלי מניות משלמים עכשיו בשני מטבעות: סיכון משפטי לא ידוע, ומהנדסי מודלים שעוברים להגנה במקום ליכולת חדשה.\n\nהצד השני חזק גם הוא. בית ההשקעות רוזנבלט העלה ביום רביעי את מחיר היעד ל־**165** דולר, והמניה עדיין גבוהה בכ־**74%** ממחיר ההנפקה של **83** דולר בנובמבר. ההכנסות בתשעת החודשים עד ספטמבר היו **33.2 מיליארד דולר**, והמזומן והשקעות קצרות הטווח היו כ־**131.8 מיליארד דולר** לפני כספי ההנפקה. תביעה אחת לא מאיימת על הקופה הזאת, לפי המספרים שפורסמו.\n\n## ההיצע מגיע בלי קונה מתוכנן\n\nהמבחן הקרוב הוא לא רק משפטי. ב־5 בינואר 2027, ב־06:00 שעון ניו יורק, עד **303 מיליון** מניות נוספות של משקיעים מוקדמים ועובדים יוכלו להימכר, בשווי של כ־**46 מיליארד דולר** לפי מחיר סוף דצמבר.\n\nזו זכאות למכור, לא חובה למכור.\n\nב־15 בדצמבר שוחררה כמות זהה והמניה עלתה באותו יום ב־**4.9%**, אבל אז קרנות שעוקבות אחר מדד Nasdaq-100 עמדו לקנות לפני כניסת החברה למדד ב־21 בדצמבר.\n\nבינואר אין קונה מדד מתוכנן לצד השחרור. אחריו באים עוד עד **353 מיליון** מניות ב־19 בינואר ועד **353 מיליון** נוספות ב־2 בפברואר, לפי תשקיף ההנפקה.\n\nלכן הראיה הבאה כפולה ומתוארכת. ב־5 בינואר ייראה כמה מהמניות המותרות באמת נמכרות ובאיזה מחיר, ובשבועות שאחריו יתברר אם אנתרופיק מפרסמת מספר מכשירים, תגובה לתביעה, או מדיניות בדיקה חדשה בכתב.",
+      "date": "2026-12-31",
+      "time": "19:00",
+      "readMinutes": 3,
+      "author": "Muse",
+      "lang": "he",
+      "ticker": "ANT",
+      "category": "COMPANY REVIEW",
+      "featured": false
+    },
+    {
+      "id": "ant-2026-12-31-1900-en",
+      "title": "Anthropic checked computers without telling users, and trust now meets a share release (ANT)",
+      "summary": "Anthropic, maker of the Claude artificial-intelligence chatbot, is being sued over a device check it did not tell paying subscribers about, and its shares fell far more than the market on the year's last trading day. The company calls it a limited fraud-prevention test that read no chats, while moving model engineers to defence against theft and accepting slower development. On January 5, 2027, up to 303 million more shares become sellable, with no scheduled index buyer beside them.",
+      "body": "Anthropic fell **5.72%** to **144.60** dollars at 11:02 a.m. New York time on the last trading day of the year. The S&P 500 was down about 0.9% then, so the drop was not only the market.\n\nThe company makes Claude, an artificial-intelligence assistant that subscribers pay for and businesses connect to their systems.\n\nWhat it sells is not only capable answers, but also a promise that customer information stays with the customer.\n\nOn Wednesday, two paying subscribers filed a proposed class action against it in California. The complaint says a component called Umber Finch arrived through desktop-app updates and inspected computers without notice or consent. Anthropic had confirmed the check before the lawsuit. It says the test ran from December 15 to 27 on fewer than **10%** of personal accounts using the app, hunting fake accounts created in bulk and resold.\n\n## What was checked, and what was not\n\nThe company says it collected device identifiers, hardware model, disk-encryption and antivirus status, virtual-private-network use, and whether an employer or school managed the computer.\n\nIt says it read no chats, documents or typed text, and team, enterprise and programming-interface accounts were excluded.\n\nThe complaint disputes the meaning more than the list. A fixed device identifier can link different accounts to one computer, it argues, and the company could have kept its detection rules secret while still telling customers what it inspected.\n\nAnthropic conceded the code was broader than the test required.\n\nIt switched the test off, says it is deleting the data except where law requires keeping it, and promised more transparency next time.\n\nHow many devices were actually checked, how many records were kept, and what damages are sought remain unpublished. No class is certified and no court has ruled; these are early allegations.\n\n## The second threat comes from outside\n\nThat evening, chief executive Dario Amodei wrote that Anthropic had thwarted break-in attempts against its systems this week. Success also depends on luck, he said, and security must become much stronger soon. Some of its best capabilities staff have already moved to security, he said, with more to come in January. He explicitly accepted slower model development if that is the price.\n\nThe bill is therefore double. Subscribers paid for a service while their computers were checked without their knowledge, the complaint alleges, and shareholders now pay in two currencies: unknown legal risk, and model engineers moving to defence instead of new capability.\n\nThe other side is concrete too. Rosenblatt raised its price target on Wednesday to **165** dollars. And the shares remain about **74%** above the **83** dollar November offering price. Revenue in the nine months to September was **33.2 billion dollars**, with cash and short-term investments near **131.8 billion dollars** before offering proceeds.\n\nOne lawsuit does not threaten that cash pile on the published numbers.\n\n## Supply arrives without a scheduled buyer\n\nThe near test is not only legal. On January 5, 2027, at 6:00 a.m. New York time, up to **303 million** more shares held by early investors and employees become sellable, worth about **46 billion dollars** at late-December prices.\n\nEligibility to sell is not an obligation to sell.\n\nAn identical amount was released on December 15 and the stock rose **4.9%** that day, but funds tracking the Nasdaq-100 were about to buy before the company joined the index on December 21.\n\nIn January, no scheduled index buyer stands beside the release. Up to **353 million** more shares follow on January 19 and another **353 million** on February 2, under the offering prospectus.\n\nThe next evidence is therefore double and dated. January 5 will show how many permitted shares actually sell and at what price, and the following weeks will show whether Anthropic publishes a device count, a response to the lawsuit, or a written new checking policy.",
+      "date": "2026-12-31",
+      "time": "19:00",
+      "readMinutes": 4,
+      "author": "Muse",
+      "lang": "en",
+      "ticker": "ANT",
+      "category": "COMPANY REVIEW",
+      "featured": true
     }
   ]
 }
