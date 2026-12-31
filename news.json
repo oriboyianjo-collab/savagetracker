@@ -80918,5 +80918,46 @@
     "source_hash": "460700808f93ea2278c69944359b22fa5a0d07f370a3a6dcdd7fc43f4b205f33"
    }
   }
+ },
+ {
+  "מזהה": "n-16933",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "אמזון (AMZN) ומיקרוסופט (MSFT): הנציבות האירופית סימנה את AWS ואת Azure כשומרי סף בחוק השווקים הדיגיטליים",
+  "כותרת_en": "Amazon (AMZN) and Microsoft (MSFT): European Commission designates AWS and Azure as gatekeepers under the Digital Markets Act",
+  "summary": "אמזון (AMZN) ומיקרוסופט (MSFT): הנציבות האירופית סימנה את AWS ואת Azure כשומרי סף בחוק השווקים הדיגיטליים",
+  "summary_en": "Amazon (AMZN) and Microsoft (MSFT): European Commission designates AWS and Azure as gatekeepers under the Digital Markets Act",
+  "טקסט": "הנציבות האירופית הודיעה ב-8 בדצמבר כי סימנה לראשונה שירותי מחשוב ענן כשומרי סף לפי חוק השווקים הדיגיטליים: אמזון בכל הנוגע לשירות AWS ומיקרוסופט בכל הנוגע ל-Azure. לפי ההודעה, לשתי החברות שישה חודשים להבטיח עמידה מלאה של שירותי הענן שלהן בחובות החלות עליהן לפי החוק.\n\nלפי ההודעה, ההחלטות התקבלו לאחר שני הליכי חקירה נפרדים שנפתחו ב-18 בנובמבר 2025, ובמהלכם הודיעה הנציבות לשתי החברות ב-25 ביוני 2026 על עמדה ראשונית שלפיה הן עומדות בתנאים להכרזה. לפי ההודעה, AWS ו-Azure הן ספקיות הענן הגדולות באיחוד האירופי, הן משמשות שער כניסה לעסקים רבים בתעשיות שונות, והן מחזיקות בעמדת שוק מובילה ויציבה כמעט שני עשורים, כך שהתלות בהן גדולה בגלל מאפיינים טכנולוגיים קנייניים שמקשים על מעבר לספק אחר.\n\nלפי פוליטיקו, אף אחד משני השירותים לא עמד בסף הקבוע בחוק להכרזה אוטומטית, והנציבות השתמשה בגישה פרטנית. לפי פוליטיקו, הנציבה תרזה ריברה אמרה כי המהלך נועד להבטיח ששירותי ענן יתחרו לפי כישורים, ושהוא אוסר על שומרי סף להעדיף את השירותים שלהם ומחייב להקל על המשתמשים לעבור למתחרים.\n",
+  "טקסט_en": "The European Commission said on December 8 that it had designated cloud computing services as gatekeepers under the Digital Markets Act for the first time: Amazon for AWS and Microsoft for Azure. The two companies now have six months to bring their cloud services into full compliance with the obligations that apply to them.\n\nThe decisions followed two separate investigations opened on November 18, 2025, during which the Commission told both companies on June 25, 2026 that it took the preliminary view that they met the conditions for designation. The Commission found that AWS and Azure are the largest cloud providers in the EU, that they are gateways for countless businesses across industries, and that they have held a durable leading position for nearly two decades, with proprietary technical features making it hard for customers to switch.\n\nNeither service met the DMA's thresholds for automatic designation and the Commission used a case-by-case approach, POLITICO reported. EU competition chief Teresa Ribera said the move ensures cloud services compete on merit, and the law bars gatekeepers from favouring their own services and requires them to make switching easier, according to POLITICO.\n",
+  "קישור": "https://digital-strategy.ec.europa.eu/en/news/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act",
+  "מקורות": [
+   {
+    "url": "https://digital-strategy.ec.europa.eu/en/news/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act",
+    "label": "הנציבות האירופית, 8 בדצמבר 2026",
+    "label_en": "European Commission, December 8 2026"
+   },
+   {
+    "url": "https://www.politico.eu/article/eu-amazon-microsoft-cloud-big-tech-law/",
+    "label": "פוליטיקו, 8 בדצמבר 2026",
+    "label_en": "POLITICO, December 8 2026"
+   }
+  ],
+  "source_published_date": "2026-12-08",
+  "source_date_basis": "The Commission published the decision at 9:00 a.m. Brussels time on Dec 8, 2026, which is 10:00 in Israel, and the header uses that. The Commission's press release was read directly, so there is no unverified marker; POLITICO is the source only for the automatic-designation threshold point, attributed in the text. More than 18 hours old, so it goes in at its source date without a push.",
+  "תאריך": "2026-12-08 10:00",
+  "הועלה": "2026-12-31 10:14",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "AMZN",
+   "MSFT"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "2e7f517c1e081b6f7e615f4bab93595b8a2dd5dac927777cdb78f3aa25b5ddc1"
+   }
+  }
  }
 ]
