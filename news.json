@@ -75229,5 +75229,40 @@
     "source_hash": "86b207ec2bc01df5a7ff62754f33e19c4452cb15f536e8375a99cc20770931e0"
    }
   }
+ },
+ {
+  "מזהה": "n-16976",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "L3Harris (LHX): נפתח מתקן אוטומטי חדש להנעת Javelin בווירג׳יניה, שאמור לכמעט להכפיל את כושר הייצור",
+  "כותרת_en": "L3Harris (LHX): New automated Javelin propulsion plant opens in Virginia, set to nearly double Javelin motor capacity",
+  "summary": "L3Harris (LHX): נפתח מתקן אוטומטי חדש להנעת Javelin בווירג׳יניה, שאמור לכמעט להכפיל את כושר הייצור",
+  "summary_en": "L3Harris (LHX): New automated Javelin propulsion plant opens in Virginia, set to nearly double Javelin motor capacity",
+  "טקסט": "L3Harris הודיעה ב-18 בדצמבר על פתיחת מתקנים חדשים להנעת Javelin באתר החברה במחוז אורנג׳ שבווירג׳יניה. המתקנים כוללים תכנון מפעלי מודולרי, תאי רובוטיקה גמישים, יציקה אוטומטית ומדורגת של מנועים, ותהליכי טיפול והרכבה משופרים.\n\nלפי החברה, בשילוב עם ההרחבות באתרים באלבמה ובארקנזס, ההשקעה תכמעט להכפיל את כושר הייצור של מנועי Javelin ותקצר בכ-מחצית את זמן הייצור האנרגטי. הייצור במתקנים צפוי להתחיל עוד השנה, וייצור בהיקף גבוה צפוי ברבעון הראשון של 2027, לאחר תהליכי אימות, בדיקה והסמכה מול הלקוח.\n\nההודעה נפרדת מהנחת אבן הפינה לאותו יום להרחבת מתחם Virginia Advanced Propulsion Facilities.\n\nמקורות קודמים: n-14141 (הרחבת מתחם הייצור בווירג׳יניה, באותו יום).",
+  "טקסט_en": "L3Harris announced on December 18 the opening of new Javelin propulsion facilities at its Orange County, Virginia site. The facilities use a modular factory design, robotic flex cells, automated progressive motor casting and improved handling and assembly processes.\n\nAccording to the company, together with expansions at its sites in Alabama and Arkansas, the investment will nearly double Javelin production capacity and cut energetic manufacturing time by about half. Production at the facilities is expected to begin this year, with high-volume production anticipated in the first quarter of 2027 after verification, validation and customer qualification.\n\nThe announcement is separate from the groundbreaking held the same day for the Virginia Advanced Propulsion Facilities campus expansion.\n\nReferences: n-14141 (the VAPF groundbreaking on the same day).",
+  "קישור": "https://www.l3harris.com/newsroom/editorial/2026/12/accelerating-javelin-production-through-modernized-solid-rocket-motor",
+  "מקורות": [
+   {
+    "url": "https://www.l3harris.com/newsroom/editorial/2026/12/accelerating-javelin-production-through-modernized-solid-rocket-motor",
+    "label": "L3Harris, 18 בדצמבר 2026",
+    "label_en": "L3Harris, December 18 2026"
+   }
+  ],
+  "source_published_date": "2026-12-18",
+  "source_date_basis": "Read directly from L3Harris's own editorial of December 18, 2026, so no unverified marker. The issuer says high-volume production is anticipated in the first quarter of 2027, while trade rewrites of the same material say the first half of 2027, so the card follows the issuer. This item was missed at the time; it goes in at the source date with no push, and it is separate from the VAPF groundbreaking carded the same day as n-14141.",
+  "תאריך": "2026-12-18",
+  "הועלה": "2026-12-31 15:05",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "LHX"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "1a4fda1919eabbc33935d7710ab7c5e05809996990e74c6de76f4e46bd378726"
+   }
+  }
  }
 ]
