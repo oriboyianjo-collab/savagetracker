@@ -74835,5 +74835,40 @@
     "source_hash": "79a8585304cf61922c4448846c3c7327ec2caed4684f065b351f03da9af07a06"
    }
   }
+ },
+ {
+  "מזהה": "n-16965",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "אוטוזון (AZO): מיזוהו העלתה את מחיר היעד ל-3,045 דולר מ-3,000 דולר, בהמלצת נייטרלי",
+  "כותרת_en": "AutoZone (AZO): Mizuho raises price target to $3,045 from $3,000, keeps Neutral",
+  "summary": "אוטוזון (AZO): מיזוהו העלתה את מחיר היעד ל-3,045 דולר מ-3,000 דולר, בהמלצת נייטרלי",
+  "summary_en": "AutoZone (AZO): Mizuho raises price target to $3,045 from $3,000, keeps Neutral",
+  "טקסט": "**Not verified against a primary source**\n\nמיזוהו העלתה את מחיר היעד של אוטוזון ל-3,045 דולר מ-3,000 דולר, בהמלצת \"נייטרלי\" שלא שונתה, יום לאחר הדוחות לרבעון הראשון.\n\nלפי הפתק, אוטוזון עקפה את התחזיות בכל השורות, אך ההערות של החברה על נובמבר חלש יותר העלו בקרב המשקיעים חששות מהשפעת אל ניניו חזק במיוחד בחורף הקרוב ובחודשים שאחריו.\n\nההעלאה בלטה מול גל הורדות יעד לאחר הדוחות, ובהן של רות' קפיטל, TD קאוון, טרואיסט, בנק אוף אמריקה וג'יי-פי מורגן.",
+  "טקסט_en": "**Not verified against a primary source**\n\nMizuho raised its price target on AutoZone to $3,045 from $3,000 and keeps a Neutral rating on the shares, a day after the fiscal first-quarter results.\n\nThe analyst wrote that AutoZone beat across the board, but that its commentary on a softer November has investors worried about a strong El Nino effect taking hold this winter and what it could mean for the next few months.\n\nThe raise stood out against a wave of target cuts after the results, from Roth Capital, TD Cowen, Truist, Bank of America and JPMorgan.",
+  "קישור": "https://www.tipranks.com/news/the-fly/autozone-price-target-raised-to-3045-from-3000-at-mizuho-thefly-news",
+  "מקורות": [
+   {
+    "url": "https://www.tipranks.com/news/the-fly/autozone-price-target-raised-to-3045-from-3000-at-mizuho-thefly-news",
+    "label": "The Fly (דרך TipRanks), 9 בדצמבר 2026",
+    "label_en": "The Fly (via TipRanks), December 9 2026"
+   }
+  ],
+  "source_published_date": "2026-12-09",
+  "source_date_basis": "Mizuho's note was reported on December 9, 2026 at 06:35 Eastern by Street Insider, with Investing.com and GuruFocus carrying the same call the same morning; the note itself was not read, so the unverified marker leads. The TipRanks capture carried no date, which is why the date was established from those reports. Older than 18 hours and an analyst rating card, so a history insert with no push.",
+  "תאריך": "2026-12-09",
+  "הועלה": "2026-12-31 14:09",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "AZO"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "ebb97ccc498dd7c9137210cd649479a26eb9c4b07e7a9fb2fa55bc5b5d585b71"
+   }
+  }
  }
 ]
