@@ -76645,5 +76645,43 @@
     "source_hash": "544e8e466d75a26e9552fac94bb1609db9d4837476ff00eb4ddf550fad5911a0"
    }
   }
+ },
+ {
+  "מזהה": "n-17014",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "איראן: דובר הצבא אכרמיניה — כל תוקפנות תיענה בתגובה מיידית ובלתי מוגבלת, ואיראן תקבע את היקף המלחמה",
+  "כותרת_en": "Iran: army spokesman Akraminia says any aggression gets an immediate and unlimited response, and Iran will set the war's scope",
+  "summary": "איראן: דובר הצבא אכרמיניה — כל תוקפנות תיענה בתגובה מיידית ובלתי מוגבלת, ואיראן תקבע את היקף המלחמה",
+  "summary_en": "Iran: army spokesman Akraminia says any aggression gets an immediate and unlimited response, and Iran will set the war's scope",
+  "טקסט": "**Not verified against a primary source**\n\nדובר צבא איראן, תת-אלוף מוחמד אכרמיניה, כתב ב-31 בדצמבר בחשבון ה-X שלו כי \"מלחמה מוגבלת\" היא אחד החישובים השגויים של האויב, שאותו איראן לא תסבול, וכי כל תוקפנות תיענה בתגובה מיידית ובלתי מוגבלת. לדבריו, איראן היא שתקבע את היקף הזמן והמרחב הגיאוגרפי של המלחמה.\n\nסוכנות הידיעות הממלכתית אירנ\"א דיווחה על הדברים, והעיתון הפקיסטני דון ציטט את הנוסח בפרסית. ההודעה מגיעה על רקע האפשרות שארה\"ב תחדש תקיפות באיראן, אחרי שהנשיא טראמפ אמר ביום חמישי שהוא טרם החליט.\n\nהמשך לידיעה n-16903",
+  "טקסט_en": "**Not verified against a primary source**\n\nIran's army spokesman, Brigadier General Mohammad Akraminia, wrote on his X account on December 31 that a \"limited war\" is one of the enemy's miscalculations, one that Iran will not tolerate, and that any aggression will be met with an immediate and unlimited response. He added that Iran will determine the duration and the geographical scope of the war.\n\nThe state news agency IRNA reported the remarks, and Pakistan's Dawn quoted the Persian text. The statement comes as the US weighs resuming strikes on Iran, after President Trump said on Thursday that he has not yet decided.\n\nFollow-up to n-16903",
+  "קישור": "https://www2.irna.ir/en/news/86364853/",
+  "מקורות": [
+   {
+    "url": "https://www2.irna.ir/en/news/86364853/",
+    "label": "אירנ\"א, 31 בדצמבר 2026",
+    "label_en": "IRNA, December 31 2026"
+   },
+   {
+    "url": "https://www.dawn.com/news/2055016/iran-warns-of-immediate-and-unlimited-response-to-any-aggression",
+    "label": "דון, 31 בדצמבר 2026",
+    "label_en": "Dawn, December 31 2026"
+   }
+  ],
+  "source_published_date": "2026-12-31",
+  "source_date_basis": "Read from IRNA's English report of December 31, 2026, Iran's state news agency, and from Dawn's account of the same day, which quotes the Persian text of the post. The X post itself was not read, so the unverified marker leads and the wording is attributed to the spokesman as reported. This is the regular army's spokesman, distinct from the Revolutionary Guards statement earlier today about action without geographical limits and from the foreign minister's \"locked and loaded\" line, and the wording here is a step further because it sets out who decides the scope of a war. Macro card, no symbols. Fresh same-day item, so push stays on, with a closing line to n-16903, the meeting on new strikes that the statement answers.",
+  "תאריך": "2026-12-31",
+  "הועלה": "2026-12-31 21:12",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "3ccf18926497eb671d3d45dd19962ed0d76075bc73ab6ee85256215026a30eb6"
+   }
+  }
  }
 ]
