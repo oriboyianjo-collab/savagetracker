@@ -7589,7 +7589,17 @@
       "lang": "en",
       "ticker": "GS",
       "category": "COMPANY REVIEW",
-      "featured": true
+      "featured": true,
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026123100/gs-2026-12-31-0900-en-5cfaae476d5f636b79095e305da6c4d61a7171d8a15e2c824cb7abf40474ab19-summary.mp3",
+          "durationSeconds": 28.087
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026123100/gs-2026-12-31-0900-en-5cfaae476d5f636b79095e305da6c4d61a7171d8a15e2c824cb7abf40474ab19-full.mp3",
+          "durationSeconds": 272.669
+        }
+      }
     }
   ]
 }
