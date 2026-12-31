@@ -76393,5 +76393,40 @@
     "source_hash": "880e0126c2a70a70d5c3c4395c003a96b994c081b8bb8f8509b4fcfd6501ab4f"
    }
   }
+ },
+ {
+  "מזהה": "n-17007",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "דאטהדוג (DDOG): דיווח על גישה לא מורשית למערכת החברה ועל חשיפת מידע של שותף",
+  "כותרת_en": "Datadog (DDOG): report says an unauthorized party reached a company system and exposed partner data",
+  "summary": "דאטהדוג (DDOG): דיווח על גישה לא מורשית למערכת החברה ועל חשיפת מידע של שותף",
+  "summary_en": "Datadog (DDOG): report says an unauthorized party reached a company system and exposed partner data",
+  "טקסט": "**Not verified against a primary source**\n\nדאטהדוג הודיעה לחברה ברשת השותפים שלה כי גורם לא מורשה השיג גישה למערכת של החברה מוקדם יותר השבוע והשיג מידע רגיש, כך דיווח The Information ב-31 בדצמבר, לפי רויטרס. לפי הדיווח, התקרית פגעה בחברה בתוך מערך המשווקים והאינטגרציה של דאטהדוג, וחשפה נתונים ובהם שמות וכתובות דוא\"ל, לפי הודעה שנשלחה ביום רביעי.\n\nלפי הדיווח, הגורם הלא מורשה השתמש במפתח אפליקציה ששמור במערכת כדי להגיע למפתחות ה-API של אפליקציה של שותף של דאטהדוג, להגדרות הארגון ולפרטי הקשר של המשתמשים.\n\nרויטרס מסרה כי דאטהדוג לא הגיבה מיד לבקשתה לתגובה, וכי מניית החברה ירדה ביותר מ-3%.",
+  "טקסט_en": "**Not verified against a primary source**\n\nDatadog told a company in its partner network that an unauthorized party gained access to a Datadog system earlier this week and was able to obtain sensitive information, The Information reported on December 31, according to Reuters. The reported breach affected a firm within Datadog's reseller and integration ecosystem and exposed data including names and email addresses, according to a notice sent on Wednesday.\n\nAccording to the report, the unauthorized party used a stored application key to reach a Datadog partner's API keys, organization settings and user contact information.\n\nReuters said Datadog did not immediately respond to its request for comment, and that the company's shares fell more than 3%.",
+  "קישור": "https://www.streetinsider.com/Reuters/Hackers+breached+Datadog+system+and+accessed+partner+data%2C+The+Information+reports/27530396.html",
+  "מקורות": [
+   {
+    "url": "https://www.streetinsider.com/Reuters/Hackers+breached+Datadog+system+and+accessed+partner+data%2C+The+Information+reports/27530396.html",
+    "label": "רויטרס, 31 בדצמבר 2026",
+    "label_en": "Reuters, December 31 2026"
+   }
+  ],
+  "source_published_date": "2026-12-31",
+  "source_date_basis": "Read from the Reuters dispatch of December 31, 2026, carried by StreetInsider at 12:55 EST, which reports The Information's account of the security notice Datadog sent to a partner network company. The notice itself was not read and The Information's story sits behind a paywall, so the unverified marker leads and every detail is attributed to the report as Reuters relayed it. Datadog is an S&P 500 member. No security incident row on Datadog in the archive; the nearest items are the routine insider sales (n-16725, n-12845, n-11887) and product news, none of which covers this. Fresh same-day item, so push stays on.",
+  "תאריך": "2026-12-31",
+  "הועלה": "2026-12-31 20:22",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "DDOG"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "fe25a34e5132efa4dfe283c4e2fc1d8bee87883d48c765ae80d00477d37fb630"
+   }
+  }
  }
 ]
