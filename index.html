@@ -11637,7 +11637,7 @@ function createJournal({tab,title,langKey,readLanguage,subtitleText,onLanguageCh
       if(!t || typeof t.src!=='string'||t.src!==t.src.trim())return null;
       const ns=tab==='frontier'?'frontier':'footnote';
       const local=new RegExp('^'+ns+'-audio/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\\.mp3$').test(t.src);
-      const hosted=new RegExp('^https://github\\.com/oriboyianjo-collab/savagetracker/releases/download/'+ns+'-audio/[A-Za-z0-9_-]+\\.mp3$').test(t.src);
+      const hosted=new RegExp('^https://github\\.com/oriboyianjo-collab/savagetracker/releases/download/'+ns+'-audio(?:-[0-9]{10})?/[A-Za-z0-9_-]+\\.mp3$').test(t.src);
       if(!local&&!hosted)return null;
       if(!Number.isFinite(t.durationSeconds)||t.durationSeconds<1)return null;
       return {src:t.src,durationSeconds:t.durationSeconds};
@@ -13752,7 +13752,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 507;
+const APP_VER = 508;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{

@@ -10,7 +10,7 @@ const between=(from,to)=>{
   assert.ok(start>=0&&end>start);
   return html.slice(start,end);
 };
-const ctx=vm.createContext({});
+const ctx=vm.createContext({tab:'footnote'});
 vm.runInContext(between('function fnNormalizeAudio(', 'let fnAudioPlayer=')+
   between('function fnAudioClock(', 'function fnStopAudio(')+
   between('function fnNormalize(items)', 'const fnSearchText='),ctx);
@@ -23,6 +23,36 @@ const assetStem=`article-en-${'a'.repeat(64)}-`;
 const hosted={summary:{...summary,src:hostedBase+assetStem+'summary.mp3'},full:{...full,src:hostedBase+assetStem+'full.mp3'}};
 assert.equal(JSON.stringify(ctx.fnNormalizeAudio(hosted)),JSON.stringify(hosted));
 assert.ok(ctx.fnNormalizeAudio({summary:{...summary,src:hostedBase+'safe-name_1.mp3'},full}));
+
+// Bucket releases (footnote-audio-<10 digits> / frontier-audio-<10 digits>) and
+// legacy releases are accepted for the matching section only.
+for(const section of ['footnote','frontier']){
+  ctx.tab=section;
+  const other=section==='footnote'?'frontier':'footnote';
+  const base='https://github.com/oriboyianjo-collab/savagetracker/releases/download/';
+  const bucket=base+section+'-audio-1767225600/';
+  const legacy=base+section+'-audio/';
+  const bucketPair={summary:{...summary,src:bucket+'article-en-summary.mp3'},full:{...full,src:bucket+'article-en-full.mp3'}};
+  assert.equal(JSON.stringify(ctx.fnNormalizeAudio(bucketPair)),JSON.stringify(bucketPair));
+  const legacyPair={summary:{...summary,src:legacy+'article-en-summary.mp3'},full:{...full,src:legacy+'article-en-full.mp3'}};
+  assert.equal(JSON.stringify(ctx.fnNormalizeAudio(legacyPair)),JSON.stringify(legacyPair));
+  for(const src of [
+    base.replace('/savagetracker/','/other-repo/')+section+'-audio-1767225600/summary.mp3',
+    base.replace('/oriboyianjo-collab/','/other-owner/')+section+'-audio-1767225600/summary.mp3',
+    base+other+'-audio-1767225600/summary.mp3',
+    base+other+'-audio/summary.mp3',
+    base+section+'-audio-123/summary.mp3',
+    base+section+'-audio-17672256001/summary.mp3',
+    base+section+'-audio-176722560a/summary.mp3',
+    base+section+'-audio-/summary.mp3',
+    base+section+'-audio-1767225600-extra/summary.mp3',
+    base.replace('github.com','example.test')+section+'-audio-1767225600/summary.mp3',
+    base.replace('github.com','github.com.example.test')+section+'-audio-1767225600/summary.mp3',
+    base.replace('https:','http:')+section+'-audio-1767225600/summary.mp3']){
+    assert.equal(ctx.fnNormalizeAudio({summary:{...summary,src},full:{...full,src:bucket+'article-en-full.mp3'}}),null,src);
+  }
+}
+ctx.tab='footnote';
 for(const src of [hostedBase.replace('https:', 'http:')+'summary.mp3',
   hostedBase.replace('github.com', 'github.com.example.test')+'summary.mp3',
   hostedBase.replace('github.com', 'github.com@other.test')+'summary.mp3',
