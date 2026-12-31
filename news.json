@@ -75797,5 +75797,80 @@
     "source_hash": "c6830a385ad04b3c2a6fcfa4ec0e570698f12931e775c700274065c199aaa38d"
    }
   }
+ },
+ {
+  "מזהה": "n-16991",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Anthropic (ANT): חוקרים מצאו שני רכיבי טביעת אצבע נוספים ב-Claude Desktop, ובהם שירות צד שלישי שקיבל כותרות שיחות",
+  "כותרת_en": "Anthropic (ANT): researchers find two more fingerprinting components in Claude Desktop, including a third-party service that received chat titles",
+  "summary": "Anthropic (ANT): חוקרים מצאו שני רכיבי טביעת אצבע נוספים ב-Claude Desktop, ובהם שירות צד שלישי שקיבל כותרות שיחות",
+  "summary_en": "Anthropic (ANT): researchers find two more fingerprinting components in Claude Desktop, including a third-party service that received chat titles",
+  "טקסט": "**Not verified against a primary source**\n\nלאחר שאנתרופיק הסירה את רכיב המעקב Umber Finch מעדכון Claude Desktop מ-28 בדצמבר, מצאו חוקרים שני רכיבים נוספים לאיסוף טביעות אצבע של מכשירים באפליקציה. הראשון הוא סקריפט של Sift, שירות צד שלישי למניעת הונאות שמופיע ברשימת מעבדי הנתונים של אנתרופיק, והשני רכיב בשם Glistening Summit שפותח בחברה עצמה.\n\nלפי חוקר בשם דיוויד בלמי, שאומת על ידי מפתח בשם פריישׁ, גרסת Claude Desktop למק ולחלונות שלחה ל-Sift כותרות שיחות בטקסט גלוי, כתובות של שיחות, פעילות עם חותמות זמן, טביעות אצבע של המכשיר ומזהי משתמש, בניתוב שהוסווה באמצעות רשומת CNAME. לדבריהם אין פטור ללקוחות ארגוניים, אך יש חריגה לחשבונות עם התחברות עובדים בסיומת anthropic.com, והמעקב מוגבל לאפליקציית הדסקטופ ואינו מופיע ב-Claude Code. אנתרופיק הפסיקה לאחרונה את שיתוף כותרות השיחות עם Sift.\n\nGlistening Summit, שפותח באנתרופיק, אוסף מידע שמשמש לבניית טביעת אצבע של הדפדפן ובכלל זה חומרת גרפיקה ואופן הצגת תמונת בדיקה. לפי הניתוח, הרכיב היה כבוי כברירת מחדל בעותק המותקן, לא ברור אם אי פעם שלח נתונים, והוא הוסר מגרסאות המק והחלונות בגרסה 20.10192.1 שמתוארכת ל-29 בדצמבר. הרכיב קדם ל-Umber Finch, ושמו נמצא כבר בגרסת לינוקס מ-1 בדצמבר. נכון ל-31 בדצמבר לא פורסמה דוגמה ציבורית שבה נשלחו נתונים של Glistening Summit.\n\nהודעת התמיכה של אנתרופיק מתייחסת ל-Umber Finch בלבד.\n\nהמשך לידיעה n-16690",
+  "טקסט_en": "**Not verified against a primary source**\n\nAfter Anthropic removed the Umber Finch tracking component in its December 28 Claude Desktop update, researchers found two more device-fingerprinting components in the app. One is a script from Sift, a third-party fraud-prevention service that appears on Anthropic's subprocessor list; the other is an in-house component called Glistening Summit.\n\nAccording to a researcher named David Bellamy, whose findings were verified by a developer named Priyesh, Claude Desktop for Mac and Windows sent Sift plaintext chat titles, chat URLs, timestamped activity, device fingerprints and user account IDs, routed through CNAME cloaking. They said there is no exemption for enterprise customers but there is a carveout for accounts signing in with an anthropic.com employee address, and that the tracking is limited to the desktop app and does not appear in Claude Code. Anthropic recently stopped sharing chat titles with Sift.\n\nGlistening Summit, which Anthropic built, collects information used to build a browser fingerprint, including graphics hardware and how a test image renders. According to the code analysis it was disabled by default in the installed copy, it is unclear whether it ever transmitted data, and it was removed from the Mac and Windows builds in version 20.10192.1, dated December 29. The component predates Umber Finch, with its name found in a December 1 Linux build. As of December 31 no public capture showed Glistening Summit data being transmitted.\n\nAnthropic's support notice addresses Umber Finch only.\n\nFollow-up to n-16690",
+  "קישור": "https://appleinsider.com/articles/26/12/31/first-claude-desktop-data-stealer-deletion-opened-the-door-for-a-second",
+  "מקורות": [
+   {
+    "url": "https://appleinsider.com/articles/26/12/31/first-claude-desktop-data-stealer-deletion-opened-the-door-for-a-second",
+    "label": "AppleInsider, 31 בדצמבר 2026",
+    "label_en": "AppleInsider, December 31 2026"
+   },
+   {
+    "url": "https://www.tomshardware.com/tech-industry/cyber-security/claude-desktop-sent-plaintext-chat-titles-to-third-party-tracker-sift-through-a-cloaked-subdomain-telemetry-included-hardware-details-timestamps-and-chat-urls-with-zero-exemptions-for-enterprise-customers",
+    "label": "Tom's Hardware, 31 בדצמבר 2026",
+    "label_en": "Tom's Hardware, December 31 2026"
+   }
+  ],
+  "source_published_date": "2026-12-31",
+  "source_date_basis": "Read from AppleInsider and Tom's Hardware, both published December 31, 2026, which report the code analyses by David Bellamy, Priyesh, LiteLoaderCC and Sulat. Anthropic's own support notice covers only the Umber Finch test, so the new components rest on press reporting and third-party analysis, and the unverified marker leads. The card keeps the researchers' hedges: Glistening Summit was disabled by default, it is not established that it ever sent data, and no public capture of a transmission existed as of December 31. Distinct from n-16690, which is the Umber Finch test and its removal. Same-day item, so no history insert and push on.",
+  "תאריך": "2026-12-31",
+  "הועלה": "2026-12-31 18:18",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "ANT"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "887ca0f03f8358058833bc607c3b51b33e44ffb2ab8f746e22523bc4abc1b2d8"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16992",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Phillips 66 (PSX): תשואת דיסטילט של 41% ברבעון השלישי, וחוזי חכירה של מכליות לפני עליית מחירי ההובלה",
+  "כותרת_en": "Phillips 66 (PSX): a 41% distillate yield in the third quarter and tanker charters locked before freight rates rose",
+  "summary": "Phillips 66 (PSX): תשואת דיסטילט של 41% ברבעון השלישי, וחוזי חכירה של מכליות לפני עליית מחירי ההובלה",
+  "summary_en": "Phillips 66 (PSX): a 41% distillate yield in the third quarter and tanker charters locked before freight rates rose",
+  "טקסט": "סגן נשיא בכיר לזיקוק בפיליפס 66, ריץ' הארביסון, אמר בראיון לפלטס שפורסם ב-14 בדצמבר כי החברה העלתה את תפוקת הדיסטילט לשיא, נערכת להפרעות במצר הורמוז, ומצפה שהמעבר של הענף לייצור מקסימלי של דיסטילט יימשך.\n\nלפי הראיון, תשואת הדיסטילט של החברה ברבעון השלישי הגיעה ל-41%, מהגבוהות שנרשמו ברבעון שלישי, לאחר שיצאה מהטווח המסורתי של 39% עד 40%. הארביסון אמר כי כשמזקקים כ-700 מיליון חביות בשנה, מדובר בתוספת נפח משמעותית לשוק. לדבריו, מערך הזיקוק של החברה תוכנן למקסם דיסטילט, והביקוש נובע ממחסורים שנגרמו מהפרעות בבתי זיקוק במזרח התיכון וברוסיה.\n\nהארביסון אמר שהחברה נעלה חוזי חכירה של מכליות לפני עליית מחירי ההובלה, כהערכות להפרעות במצר הורמוז, ושהיא רואה בייצוא הדיסטילט ממפרץ מקסיקו מודל בר-קיימא. בראיון נאמר גם כי צינור Western Gateway מכוון להפעלה ב-2029.",
+  "טקסט_en": "Phillips 66's executive vice president of refining, Rich Harbison, told Platts in an interview published on December 14 that the company has raised distillate output to record levels, is positioning for disruption in the Strait of Hormuz, and expects the industry's shift toward distillate-maximum production to continue.\n\nAccording to the interview, the company's third-quarter distillate yield reached 41%, among the highest on record for a third quarter, after moving out of its traditional 39% to 40% range. Harbison said that when the company processes about 700 million barrels a year, that translates into significant additional volume for the market. He said the refining system was designed to maximize distillate, and that demand is being driven by shortfalls caused by refinery disruptions in the Middle East and Russia.\n\nHarbison said the company locked in tanker charters before freight rates surged, as preparation for disruption in the Strait of Hormuz, and that it sees US Gulf Coast distillate exports as a sustainable model. The interview also says the Western Gateway pipeline targets a 2029 launch.",
+  "קישור": "https://www.spglobal.com/energy/en/news-research/latest-news/crude-oil/121426-interview-phillips-66s-harbison-sees-high-us-diesel-exports-as-sustainable",
+  "מקורות": [
+   {
+    "url": "https://www.spglobal.com/energy/en/news-research/latest-news/crude-oil/121426-interview-phillips-66s-harbison-sees-high-us-diesel-exports-as-sustainable",
+    "label": "S&P Global Commodity Insights, 14 בדצמבר 2026",
+    "label_en": "S&P Global Commodity Insights, December 14 2026"
+   }
+  ],
+  "source_published_date": "2026-12-14",
+  "source_date_basis": "Read from the S&P Global Commodity Insights interview with Rich Harbison, published December 14, 2026; the interview itself was conducted on December 2. Seventeen days old, so it enters at its source date with no push. No existing card covers this content: n-12205 is the December 14 capital budget release, which includes $685 million for Western Gateway but none of the yield or chartering detail. The 41% figure is the company's own third-quarter yield as Harbison describes it. Same-day? No, backfill.",
+  "תאריך": "2026-12-14",
+  "הועלה": "2026-12-31 18:18",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "PSX"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "f898316545e6150535c244d65172df3a7648dbb74d38de5565fee5e315e7f01a"
+   }
+  }
  }
 ]
