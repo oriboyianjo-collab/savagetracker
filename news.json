@@ -76572,5 +76572,38 @@
     "source_hash": "ffe1a4eff873ffe194f42f28b427a33db9dafb74e7db493549b9b4d2f8b407e2"
    }
   }
+ },
+ {
+  "מזהה": "n-17012",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "מעגלי mSAP לתקשורת אופטית: TrendForce — מחיריהם עלו בכמעט 50% ב-2026, ופער בכישורים מגביל את ההיצע",
+  "כותרת_en": "mSAP PCBs for optical transceivers: TrendForce says prices rose nearly 50% in 2026, with a skills mismatch capping supply",
+  "summary": "מעגלי mSAP לתקשורת אופטית: TrendForce — מחיריהם עלו בכמעט 50% ב-2026, ופער בכישורים מגביל את ההיצע",
+  "summary_en": "mSAP PCBs for optical transceivers: TrendForce says prices rose nearly 50% in 2026, with a skills mismatch capping supply",
+  "טקסט": "מחירי מעגלי mSAP המשמשים למשדרים אופטיים עלו בכמעט 50% מצטבר ב-2026, כך לפי TrendForce בהודעה מ-31 בדצמבר. לפי החברה, האימוץ של טכנולוגיית mSAP הפך לכללי במשדרים מדור 1.6T, ככל שהשוק עובר למוצרי 800G ו-1.6T.\n\nהמגבלה, לפי TrendForce, היא פער בכישורים: יצרניות מעגלים מבוססות שמשרתות משדרים בקצבים נמוכים יותר עשויות לחסר יכולת ייצור ב-mSAP, בעוד שליצרניות שכבר שולטות ב-mSAP יש ניסיון מוגבל ביישומי משדרים אופטיים. הפער הזה מנע מההיצע של המעגלים לעמוד בביקוש של לקוחות הקצה.\n\nלפי TrendForce, יצרניות כמו Unimicron, ‏Zhen Ding ו-Compeq כבר מייצרות ושולחות בהיקף מסחרי מעגלים למשדרים אופטיים מהירים.\n\nהמשך לידיעה n-17010",
+  "טקסט_en": "Prices for the mSAP PCBs used in optical transceivers have risen by nearly 50% cumulatively in 2026, according to a TrendForce release on December 31. The firm says adoption of mSAP technology has become universal across 1.6T transceivers as the market moves to 800G and 1.6T products.\n\nThe constraint, according to TrendForce, is a skills mismatch: established PCB suppliers serving lower-speed optical transceiver applications may lack mSAP manufacturing capability, while manufacturers with established mSAP expertise may have limited experience in optical transceiver applications. That gap has kept PCB supply from keeping pace with end-customer demand.\n\nAccording to TrendForce, suppliers such as Unimicron, Zhen Ding and Compeq are already in volume production and shipping PCBs for high-speed optical transceivers.\n\nFollow-up to n-17010",
+  "קישור": "https://www.trendforce.com/presscenter/news/20261231-13382.html",
+  "מקורות": [
+   {
+    "url": "https://www.trendforce.com/presscenter/news/20261231-13382.html",
+    "label": "TrendForce, 31 בדצמבר 2026",
+    "label_en": "TrendForce, December 31 2026"
+   }
+  ],
+  "source_published_date": "2026-12-31",
+  "source_date_basis": "Read directly from TrendForce's December 31, 2026 release, the same document behind the InP and DSP cards, so no unverified marker. This is the third leg of that release and is carded separately at the publisher's request: the roughly 50% cumulative price increase in 2026, mSAP now universal in 1.6T transceivers, the skills mismatch as the binding constraint, and Unimicron, Zhen Ding and Compeq already shipping in volume. Macro card with no symbols, since the subject is the supply chain. Closing line to n-17010, the InP and 1.6T card from the same release. Fresh same-day item, so push stays on.",
+  "תאריך": "2026-12-31",
+  "הועלה": "2026-12-31 21:07",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "aaea1198489c834c187fa64a0db34eeaa57c408498b92f10a7db526d6be63362"
+   }
+  }
  }
 ]
