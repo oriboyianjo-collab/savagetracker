@@ -7703,7 +7703,17 @@
       "lang": "en",
       "ticker": "CVX",
       "category": "COMPANY REVIEW",
-      "featured": true
+      "featured": true,
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026123100/cvx-2026-12-31-1200-en-806ea7070de2bbe131f46dc7448782719bf3d480793d7445741725e7246ff855-summary.mp3",
+          "durationSeconds": 28.295
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026123100/cvx-2026-12-31-1200-en-806ea7070de2bbe131f46dc7448782719bf3d480793d7445741725e7246ff855-full.mp3",
+          "durationSeconds": 298.719
+        }
+      }
     }
   ]
 }
