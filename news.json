@@ -74195,5 +74195,43 @@
     "source_hash": "fc27defe3652e3ad3a3f3593fa5722b0c3df6e5b816dafb7febef1ad2395491f"
    }
   }
+ },
+ {
+  "מזהה": "n-16947",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "איראן: הדולר חצה 3 מיליון ריאלים והאינפלציה הגיעה ל-91 אחוזים, והתקציב הבא מניח אפס הכנסות מנפט",
+  "כותרת_en": "Iran: the dollar crossed 3 million rials with inflation at 91 percent, and the next budget assumes no oil revenue",
+  "summary": "איראן: הדולר חצה 3 מיליון ריאלים והאינפלציה הגיעה ל-91 אחוזים, והתקציב הבא מניח אפס הכנסות מנפט",
+  "summary_en": "Iran: the dollar crossed 3 million rials with inflation at 91 percent, and the next budget assumes no oil revenue",
+  "טקסט": "**Not verified against a primary source**\n\nהדולר עבר את רף שלושת מיליון הריאלים בסוף נובמבר, לעומת כ-1.15 מיליון ריאלים לדולר שנה קודם, לפי נשיונל סקיוריטי ג'ורנל. לפי פרסום של משרד החוץ האמריקני בשפה הפרסית ברשת X ב-28 בדצמבר, שאותו ציטטה איראן אינטרנשיונל, האינפלציה באיראן הגיעה ל-91 אחוזים. משרד החוץ האמריקני האשים את הרשויות באיראן שהן מחפשות שעירים לעזאזל בקרב סוחרי מטבע וזהב במקום להתמודד עם השחיתות ועם המדיניות הכושלת שלהן.\n\nלפי אותו פרסום, היחידה האיראנית למודיעין פיננסי הכניסה לרשימה שחורה 339 אנשים נוספים, מתוך יותר מ-600 משתתפים בשוק, ואיימה להחרים את נכסיהם בטענות של הלבנת הון ומימון טרור, שארה\"ב הגדירה כחסרות בסיס.\n\nברקע, לפי נשיונל סקיוריטי ג'ורנל, איראן מכינה תקציב שמניח אפס הכנסות מנפט בשנה הבאה, לנוכח המצור הימי האמריקני שסוגר את היצוא המרכזי שלה. מוחמד קאסמי מארגון התכנון והתקציב אמר בנובמבר כי מדובר בתקציב הקשה ביותר מאז שהמדינה השתלטה על תעשיית הנפט במרץ 1951, ובלשונו \"אנחנו בעיצומה של מלחמה כלכלית חריפה\". לפי הפרסום, ראש סוכנות הביון המרכזית האמריקנית, ג'ון ראטקליף, אמר שכספי הנפט של איראן ייגמרו החודש, ומשרדים ובתי ספר נסגרו כדי לחסוך בדלק.",
+  "טקסט_en": "**Not verified against a primary source**\n\nThe dollar passed three million rials in late November, from about 1.15 million a year earlier, according to National Security Journal. According to a Persian-language post on X by the US State Department on December 28, cited by Iran International, inflation in Iran has reached 91 percent. The State Department accused Iran's authorities of scapegoating currency and gold traders instead of confronting their own corruption and failed policies.\n\nAccording to the same post, Iran's Financial Intelligence Unit added 339 people to its blacklist, out of more than 600 market participants, and threatened to seize their assets on charges of money laundering and terrorist financing that Washington called baseless.\n\nIn the background, according to National Security Journal, Iran is preparing a budget that assumes no oil revenue at all next year, as the US naval blockade shuts down its main export. Mohammad Ghasemi of the Planning and Budget Organization said in November that it is the toughest budget since Iran took over its oil industry in March 1951, calling it \"a severe economic war.\" According to the report, CIA Director John Ratcliffe said Iran's oil money will run out this month, and offices and schools have closed to save fuel.",
+  "קישור": "https://www.iranintl.com/en/202612289963",
+  "מקורות": [
+   {
+    "url": "https://www.iranintl.com/en/202612289963",
+    "label": "איראן אינטרנשיונל, 28 בדצמבר 2026",
+    "label_en": "Iran International, December 28 2026"
+   },
+   {
+    "url": "https://nationalsecurityjournal.org/iran-is-in-deep-trouble-now-its-next-budget-assumes-no-oil-revenue-at-all-and-its-currency-the-rial-has-passed-3-million-to-the-dollar/",
+    "label": "נשיונל סקיוריטי ג'ורנל, 28 בדצמבר 2026",
+    "label_en": "National Security Journal, December 28 2026"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "Iran International published at 05:15 GMT on December 28, 2026 and National Security Journal the same day. The threshold and the 91 percent inflation figure come from a State Department post as reported by Iran International rather than from an Iranian primary source, so the unverified marker leads. More than 18 hours old, so it goes in at its source date without a push.",
+  "תאריך": "2026-12-28",
+  "הועלה": "2026-12-31 11:55",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "43667b1f58e9739bea73a841df923c2291c1bbd479efed9cd0a1b5d4c6fd4093"
+   }
+  }
  }
 ]
