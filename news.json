@@ -76506,5 +76506,38 @@
     "source_hash": "ef0a8441196d6fd00b5329328db656635be8df973c478d611a44e7cd1f89a7c6"
    }
   }
+ },
+ {
+  "מזהה": "n-17010",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "תקשורת אופטית: TrendForce — מחסור במצעי InP מייקר את המשדרים ב-1.6T, ומחירי ספוט עלו ב-25% עד 30%",
+  "כותרת_en": "Optical communications: TrendForce says InP substrate shortages are driving up 1.6T transceiver costs, with spot prices up 25-30%",
+  "summary": "תקשורת אופטית: TrendForce — מחסור במצעי InP מייקר את המשדרים ב-1.6T, ומחירי נקודתיים עלו ב-25% עד 30%",
+  "summary_en": "Optical communications: TrendForce says InP substrate shortages are driving up 1.6T transceiver costs, with spot prices up 25-30%",
+  "טקסט": "מחסור ברכיבים במעלה שרשרת האספקה של תקשורת אופטית — מצעי אינדיום פוספיד (InP), לייזרים, שבבי DSP ומעגלי mSAP למשדרים מהירים — מייקר את המשדרים האופטיים מדור 1.6T שבהם משתמשים בחיבורים אופטיים למרכזי נתונים של בינה מלאכותית, כך לפי TrendForce בהודעה מ-31 בדצמבר.\n\nלפי החברה, מחיר מצע InP בקוטר שלושה אינץ' הגיע ל-1,600 דולר לווייפר ברבעון הרביעי של 2026, פי 3.56 בקירוב מהרמה ברבעון המקביל ב-2025. הסיבה היא ביקוש חזק לצד דרישות רישוי יצוא בסין, וכשני שלישים מהביקוש אינם מסופקים.\n\nבפלח הלייזרים, לייזרים בטווח הביניים ובקצה הגבוה בהספק של 100 מיליוואט ומעלה מתמודדים עם חסמי טכנולוגיה גבוהים יותר והיצע מצומצם, ומחיריהם כבר עולים בעקבות עלות המצעים. לפי TrendForce, שריפה בדצמבר 2026 באחד ממפעלי הרכיבים האופטיים של Furukawa Electric ביפן החמירה עוד את מגבלת ההיצע. בדיקות מול לקוחות במורד השרשרת מראות שמחירי לייזרי InP בטווח הביניים ובקצה הגבוה עלו ב-8% עד 9%, אחרי שברודקום ולומנטום העלו מחירים.\n\nבשוק החוזים, לפי TrendForce, כוח הקנייה של ספקיות הענן והסכמים ארוכי הטווח שאיתן מגבילים את היכולת של יצרניות המשדרים להעלות מחירים באופן ניכר, וההעלאות עשויות להגיע בהזמנות חדשות של מוצרים מהדור הבא כמו NPO, ‏XPO ו-USFP. בשוק הנקודתי נרשמו בסוף 2026 עליות מחיר בהזמנות דחופות בסין: 10% במוצרי 800G ו-25% עד 30% במוצרי 1.6T, כאשר היצרניות נותנות עדיפות לאספקה ללקוחות הגדולים ומצמצמות את ההיצע לזמינות מיידית, מה שפוגע בעיקר בקונים בהיקפים קטנים. בתחתית השוק, בתקשורת בינונית ובסיסית מתחת ל-800G, הרחבת כושר הייצור של יצרניות סיניות מגבילה את אפשרות ההעלאה.\n\nהמשך לידיעה n-9411\nהמשך לידיעה n-16944",
+  "טקסט_en": "Shortages across key upstream components for optical communications, including indium phosphide (InP) substrates, lasers, DSP chips and mSAP PCBs for high-speed transceivers, are driving up the cost of 1.6T optical transceivers used in AI optical interconnects, according to a TrendForce release on December 31.\n\nThe firm says the price of three-inch InP substrates reached $1,600 per wafer in the fourth quarter of 2026, about 3.56 times the level in the same period of 2025. It attributes that to strong demand alongside China's export licensing requirements, with about two-thirds of demand still unmet.\n\nIn lasers, mid-range and high-end parts at 100 milliwatts and above face higher technological barriers and limited supply, and their prices are already rising with substrate costs. According to TrendForce, a fire in December 2026 at one of Furukawa Electric's optical semiconductor device plants in Japan further tightened supply. Feedback from downstream customers shows mid-range and high-end InP laser prices up 8% to 9%, after Broadcom and Lumentum raised prices.\n\nIn the contract market, TrendForce says the purchasing power of cloud service providers and their long-term agreements limit how far transceiver makers can raise contract prices, and that increases may instead come on new orders for next-generation products such as NPO, XPO and USFP modules. In the spot market, late 2026 brought higher quotations for urgent orders in China, 10% on 800G products and 25% to 30% on 1.6T, as manufacturers prioritise supply for large customers and cut what is available for immediate delivery, which hits smaller buyers hardest. At the low end, below 800G, capacity expansion by Chinese manufacturers limits room to raise prices.\n\nFollow-up to n-9411\nFollow-up to n-16944",
+  "קישור": "https://www.trendforce.com/presscenter/news/20261231-13382.html",
+  "מקורות": [
+   {
+    "url": "https://www.trendforce.com/presscenter/news/20261231-13382.html",
+    "label": "TrendForce, 31 בדצמבר 2026",
+    "label_en": "TrendForce, December 31 2026"
+   }
+  ],
+  "source_published_date": "2026-12-31",
+  "source_date_basis": "Read directly from TrendForce's own release of December 31, 2026, which carries the substrate prices, the unmet-demand share, the laser price increases, the Furukawa fire and the spot and contract market split, so no unverified marker. TrendForce is the primary source for its own research, and the Broadcom and Lumentum price increases are reported inside that release rather than taken from anywhere else. Not a duplicate: today's other TrendForce card, n-16977, is DRAM and NAND contract pricing and covers no part of this, and the archive's optical items are different events, n-9411 on Lumentum and Coherent capacity tightness and n-16944 on Coherent's InP substrate supply agreement. Macro card with no symbols because the subject is the supply chain, though Broadcom and Lumentum are named in the body. Fresh same-day item, so push stays on.",
+  "תאריך": "2026-12-31",
+  "הועלה": "2026-12-31 21:03",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "b90da9c46d2bd327af58299779c8f5b4c8ab70e674ea4c8c00c3bcaabfd1f5c7"
+   }
+  }
  }
 ]
