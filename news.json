@@ -81295,5 +81295,40 @@
     "source_hash": "937f52add31e980412c3e2a751666cb18a219d30c5b56f1dcc40efd6ee3568a3"
    }
   }
+ },
+ {
+  "מזהה": "n-16943",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "בלוק (XYZ): אישור ראשוני להסדר בתביעות הנגזרות, עם תשלום של 150 מיליון דולר מהמבטחים לחברה ודיון לאישור סופי ב-24 בפברואר",
+  "כותרת_en": "Block (XYZ): preliminary approval for the derivative-suit settlement, with $150 million from the insurers to the company and a final hearing on February 24",
+  "summary": "בלוק (XYZ): אישור ראשוני להסדר בתביעות הנגזרות, עם תשלום של 150 מיליון דולר מהמבטחים לחברה ודיון לאישור סופי ב-24 בפברואר",
+  "summary_en": "Block (XYZ): preliminary approval for the derivative-suit settlement, with $150 million from the insurers to the company and a final hearing on February 24",
+  "טקסט": "בלוק דיווחה בטופס 8-K שהוגש ב-28 בדצמבר כי בית המשפט המחוזי הפדרלי בצפון קליפורניה נתן ב-17 בדצמבר אישור ראשוני להסדר שהוסכם קודם לכן בסכסוכי הנגזרות של בעלי המניות. הדיון לאישור סופי של ההסדר נקבע ל-24 בפברואר 2027 בשעה 9:00 לפי שעון החוף המערבי, בסן פרנסיסקו.\n\nלפי הדיווח, תביעות נגזרות הוגשו החל מפברואר 2025 נגד נושאי משרה ומנהלים נוכחיים ולשעבר של החברה, ואוחדו לתביעה אחת. בנוסף, דירקטוריון החברה קיבל מכתבי דרישה מתשעה בעלי מניות בטענות דומות. באוקטובר 2026 הסכימו הצדדים על הסדר כולל, ובמסגרתו ישלמו המבטחים של הנתבעים לחברה 150 מיליון דולר, בניכוי שכר טרחה שיפסוק בית המשפט לעורכי הדין של התובעים.\n\nהסכם הפשרה נחתם ב-6 בנובמבר ותוקן ב-9 בדצמבר, והוגש לבית המשפט ב-9 בנובמבר. החברה מסרה כי השלמת ההסדר מותנית באישור בית המשפט. את הטופס חתמה המנהלת המשפטית, כריסטי אספרנסה.",
+  "טקסט_en": "Block reported in an 8-K filed on December 28 that the federal district court for the Northern District of California granted preliminary approval on December 17 to a settlement it had already agreed in its shareholder derivative litigation. A final approval hearing is set for February 24, 2027 at 9:00 a.m. Pacific in San Francisco.\n\nAccording to the filing, derivative actions were filed beginning in February 2025 against current and former officers and directors of the company and were consolidated into a single action. The board also received demand letters from nine stockholders raising similar allegations. In October 2026 the parties agreed on a global resolution under which the defendants' insurers will pay the company $150 million, less any fee award to plaintiffs' counsel ordered by the court.\n\nThe stipulation of settlement was signed on November 6, amended on December 9 and filed with the court on November 9. The company said completion of the settlement depends on court approval. Chief Legal Officer Chrysty Esperanza signed the filing.",
+  "קישור": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026081268/xyz-20261228.htm",
+  "מקורות": [
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026081268/xyz-20261228.htm",
+    "label": "טופס 8-K, רשות ניירות הערך האמריקנית, 28 בדצמבר 2026",
+    "label_en": "Form 8-K, US SEC, December 28 2026"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "The 8-K was filed on December 28, 2026 and was read directly, so no marker. More than 18 hours old, so it goes in at its filing date without a push.",
+  "תאריך": "2026-12-28",
+  "הועלה": "2026-12-31 11:37",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "XYZ"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "ea699eb7005cba24372df093ebf5a3dca4b55d3f68c255fda3871fa8340366fa"
+   }
+  }
  }
 ]
