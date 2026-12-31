@@ -76789,5 +76789,40 @@
     "source_hash": "d11c73b8a8d0dfc2729f1cafd8aada44aa9b9ac7c706de6a6e9e10c3dd011cce"
    }
   }
+ },
+ {
+  "מזהה": "n-17018",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "סאנדיסק (SNDK): יתרת ההתחייבויות בחוזים ארוכי הטווח עומדת על 88.9 מיליארד דולר, וכ-20% ממנה יוכרו כהכנסה בשנה הקרובה",
+  "כותרת_en": "Sandisk (SNDK): contracted obligations stand at $88.9bn, with about 20% due as revenue within a year",
+  "summary": "סאנדיסק (SNDK): יתרת ההתחייבויות בחוזים ארוכי הטווח עומדת על 88.9 מיליארד דולר, וכ-20% ממנה יוכרו כהכנסה בשנה הקרובה",
+  "summary_en": "Sandisk (SNDK): contracted obligations stand at $88.9bn, with about 20% due as revenue within a year",
+  "טקסט": "בדוח הרבעוני לרבעון הראשון של שנת הכספים 2027, שהגישה סאנדיסק ב-30 באוקטובר, נמסר כי יתרת התמורה שהוקצתה להתחייבויות ביצוע שטרם מולאו עמדה ב-2 באוקטובר 2026 על 88.9 מיליארד דולר, מתוכם 87.4 מיליארד דולר שטרם חויבו ו-1.5 מיליארד דולר שנרשמו כהתחייבות חוזית. לפי הדוח, כ-20% מהיתרה הזו צפויה להירשם כהכנסה בשנים עשר החודשים הקרובים, וכולה נובעת מהסכמי הלקוחות ארוכי הטווח של החברה.\n\nלפי הדוח, ההסכמים האלה, שהחברה מכנה New Business Models, נחתמו מהמחצית השנייה של שנת הכספים 2026 עם כמה לקוחות בתחומי מרכזי הנתונים והקצה. הם מחייבים את סאנדיסק לספק וללקוחות לרכוש כמות מוצרים מוגדרת, לרוב על פני תקופות של כמה שנים, וכוללים מנגנוני תמחור עם רכיב קבוע ורכיב משתנה, והם נתמכים בערבויות פיננסיות שנועדו להגן על החברה אם לקוח לא יעמוד בהתחייבות הרכישה.\n\nעוד נמסר כי סך הבטוחות שהונפקו או הוחזקו בידי מוסדות פיננסיים של צד שלישי עמד על 12.8 מיליארד דולר ב-2 באוקטובר 2026, וזהו הסכום המרבי שהחברה עשויה לקבל אם לקוח יכשל או יפר את ההסכם. הבטוחות האלה אינן מוכרות במאזן משום שלחברה אין שליטה בכספים ואין לה זכות בלתי מותנית לקבלם כל עוד לא אירע אירוע כזה. התחייבויות חוזיות עמדו על 1.5 מיליארד דולר, לעומת 1.2 מיליארד דולר ב-3 ביולי 2026, מתוכן 281 מיליון דולר נרשמו כהכנסה ברבעון.",
+  "טקסט_en": "In the quarterly report for the first quarter of fiscal 2027, filed on October 30, Sandisk said the transaction price allocated to remaining performance obligations was $88.9 billion as of October 2, 2026, of which $87.4 billion had not yet been billed and $1.5 billion was recorded as contract liabilities. According to the filing, about 20% of that balance is expected to be recognised as revenue over the next twelve months, and all of it relates to the company's long-term customer agreements.\n\nThose agreements, which the company calls New Business Models, were signed from the second half of fiscal 2026 with several datacenter and edge customers. They commit Sandisk to deliver, and the customers to purchase, a stated volume of products, mostly over multi-year periods, include pricing mechanisms with fixed and variable components, and are supported by financial guarantees meant to protect the company if a customer does not meet its purchase obligations.\n\nThe filing also says the aggregate collateral issued or held by third-party financial institutions was $12.8 billion as of October 2, 2026, which is the maximum potential proceeds available to the company if a customer defaults or breaches. That collateral is not recognised on the balance sheet because the company does not control the funds and has no unconditional right to them unless such an event occurs. Contract liabilities were $1.5 billion, against $1.2 billion at July 3, 2026, of which $281 million was recognised as revenue during the quarter.",
+  "קישור": "https://www.sec.gov/Archives/edgar/data/2023554/000162828026068601/sndk-20261002.htm",
+  "מקורות": [
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/2023554/000162828026068601/sndk-20261002.htm",
+    "label": "סאנדיסק, דוח 10-Q, 30 באוקטובר 2026",
+    "label_en": "Sandisk Form 10-Q, October 30 2026"
+   }
+  ],
+  "source_published_date": "2026-10-30",
+  "source_date_basis": "Read directly from Sandisk's Form 10-Q for the quarter ended October 2, 2026, filed October 30, accession 0001628280-26-068601, so no unverified marker. The card uses only figures stated in the filing. Two figures from the summary were left out because they are not in the text I read: the $59.8 billion book as of July and the $31.3 billion added by two agreements. The filing does say the increase in contract liabilities was driven by new agreements, so the direction of travel is in the card without the unverified comparison. Filed October 30, so it goes in at its source date with no push. No prior Sandisk row carries the size of this book.",
+  "תאריך": "2026-10-30",
+  "הועלה": "2026-12-31 22:12",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "SNDK"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "16bc6bbdc8db882496b840242509874e835621fb947daa5be529319085f846d2"
+   }
+  }
  }
 ]
