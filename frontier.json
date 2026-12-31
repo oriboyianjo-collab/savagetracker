@@ -7057,7 +7057,17 @@
       "summary": "Aemetis has started selling truck fuel made from dairy-cow manure at Keyes, California, at a planned price under 2 dollars per gasoline gallon equivalent. The pump price rests on a stack of policy credits earned by the same molecule, while station capacity and outside fleet customers remain unnamed. Dispensed volume and named external fleets by 30 June 2027 decide whether the station is a distribution channel or a showcase beside the pipeline.",
       "ticker": "AMTX",
       "time": "10:00",
-      "title": "Aemetis (AMTX) opens its first dairy-gas truck station in California, priced under 2 dollars against diesel above 6.50"
+      "title": "Aemetis (AMTX) opens its first dairy-gas truck station in California, priced under 2 dollars against diesel above 6.50",
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio-2026123100/aemetis-dairy-rng-station-2026-12-31-en-b73f4903794c3bc06c206871784b4e368679f7b67752e397dc31f7e9db1a7f66-summary.mp3",
+          "durationSeconds": 29.5
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio-2026123100/aemetis-dairy-rng-station-2026-12-31-en-b73f4903794c3bc06c206871784b4e368679f7b67752e397dc31f7e9db1a7f66-full.mp3",
+          "durationSeconds": 204.166
+        }
+      }
     }
   ]
 }
