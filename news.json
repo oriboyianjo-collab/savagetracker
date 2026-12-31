@@ -75872,5 +75872,40 @@
     "source_hash": "f898316545e6150535c244d65172df3a7648dbb74d38de5565fee5e315e7f01a"
    }
   }
+ },
+ {
+  "מזהה": "n-16993",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Arista Networks (ANET): עדכון אבטחה 0244 על CVE-2026-157642, פגיעות בליבת לינוקס שמאפשרת לעקוף חומות אש ב-EOS וב-CloudVision",
+  "כותרת_en": "Arista Networks (ANET): advisory 0244 flags CVE-2026-157642, a Linux kernel flaw that can bypass stateful firewalls in EOS and CloudVision",
+  "summary": "Arista Networks (ANET): עדכון אבטחה 0244 על CVE-2026-157642, פגיעות בליבת לינוקס שמאפשרת לעקוף חומות אש ב-EOS וב-CloudVision",
+  "summary_en": "Arista Networks (ANET): advisory 0244 flags CVE-2026-157642, a Linux kernel flaw that can bypass stateful firewalls in EOS and CloudVision",
+  "טקסט": "אריסטה פרסמה ב-30 בדצמבר את עדכון האבטחה 0244, גרסה 1.0, על הפגיעות CVE-2026-157642 הידועה בשם BunkerBuster. מדובר בפגיעות בליבת לינוקס במנגנון Netfilter למעקב חיבורי IPv6 ולהרכבת מקטעים. לפי ההודעה, כאשר מורכבים מקטעי IPv6 שבהם כותרת הרחבה מקדימה את כותרת ה-Fragment, מצביע כותרת התעבורה מתאפס באופן שגוי ונוצר פער בפירוש בין Netfilter לבין מחסנית ה-IPv6. תוקף מרוחק ולא מאומת יכול לנצל זאת בחבילות IPv6 שנבנו במיוחד כדי לעקוף חומות אש במצב stateful ולהגיע לשירותים שאמורים להיות חסומים.\n\nאריסטה מדגישה שהפגיעות אינה עוקפת אימות שהשירות המקבל אוכף ואינה מאפשרת הרצת קוד מרחוק ישירות. ציון החומרה CVSSv3.1 הוא 7.6, לפי Red Hat.\n\nהגרסאות המושפעות ב-EOS הן 4.37.1F ומטה, 4.36.4M ומטה, 4.35.8M ומטה, 4.34.10M ומטה, 4.33.12M ומטה, כל הגרסאות במסילת 4.32.x וכל מסילות התמיכה שהסתיימו. ברשימת הפלטפורמות המושפעות נכללות משפחות 7050X3 ו-7050X4, 7060X, 7260X, 7280R, 7300X, 7320X, 7358X4, 7368X4, 7500R, 7800R3 ו-7800R4, 7700R4, וכן CloudEOS, ‏cEOS-lab, ‏vEOS-lab, ‏CloudVision eXchange, ו-VeloCloud Gateway ו-VeloCloud Edge. החברה מוסרת שהיא בוחנת את כל מסילות המוצרים שלה, תעדכן את ההודעה באמצעי מיטיגציה וגרסאות מתוקנות כשיהיו, ומציינת שמוצרים שאינם ברשימת הגרסאות המושפעות אינם פגיעים.\n\nהמשך לידיעה n-16790",
+  "טקסט_en": "Arista published Security Advisory 0244, revision 1.0, on December 30 for CVE-2026-157642, known as BunkerBuster. The flaw is in the Linux kernel's Netfilter IPv6 connection tracking and fragment reassembly. According to the advisory, when fragmented IPv6 packets are reassembled with an IPv6 extension header preceding the Fragment header, the transport header pointer is reset incorrectly, creating a parsing discrepancy between Netfilter and the IPv6 stack. A remote, unauthenticated attacker could use specially crafted IPv6 packets to bypass stateful firewall rules and reach network services that are supposed to be blocked.\n\nArista stresses that the flaw does not bypass authentication enforced by the receiving service and does not directly enable remote code execution. The CVSSv3.1 base score is 7.6, from Red Hat.\n\nAffected EOS releases are 4.37.1F and earlier, 4.36.4M and earlier, 4.35.8M and earlier, 4.34.10M and earlier, 4.33.12M and earlier, every release in the 4.32.x train, and all end-of-support trains. The affected platform list includes the 7050X3 and 7050X4, 7060X, 7260X, 7280R, 7300X, 7320X, 7358X4, 7368X4, 7500R, 7800R3 and 7800R4 and 7700R4 families, along with CloudEOS, cEOS-lab, vEOS-lab, CloudVision eXchange, VeloCloud Gateway and VeloCloud Edge. Arista says it is reviewing all its product lines, will update the advisory with mitigations and fixed software when available, and notes that deployments on releases not listed as affected are not vulnerable.\n\nFollow-up to n-16790",
+  "קישור": "https://www.arista.com/en/support/advisories-notices/security-advisory/25464-security-advisory-0244",
+  "מקורות": [
+   {
+    "url": "https://www.arista.com/en/support/advisories-notices/security-advisory/25464-security-advisory-0244",
+    "label": "Arista, עדכון אבטחה 0244, 30 בדצמבר 2026",
+    "label_en": "Arista, Security Advisory 0244, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "Read directly from Arista Security Advisory 0244 on arista.com, revision 1.0 dated December 30, 2026, so the card takes no marker. The advisory already lists affected EOS releases and platforms, which is more than the trade report suggested: what is still open is the triage of other product lines and the mitigations and fixed software, not whether EOS and CloudVision are exposed. Distinct from the two Arista kernel advisories already carded, Dirty Wrap (advisory 0243, CVE-2026-145930, n-16790) and NoisyTCP (advisory 0229, CVE-2026-99288, n-4028), and a different CVE from both. Dated December 30 and surfaced in the feed on December 31, so it goes in at source date with no push rather than as a fresh item.",
+  "תאריך": "2026-12-30",
+  "הועלה": "2026-12-31 18:24",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "ANET"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "61c172714390a2c015fdcdcc3b8378973e181e6bc49b361a35acf08e63710ca7"
+   }
+  }
  }
 ]
