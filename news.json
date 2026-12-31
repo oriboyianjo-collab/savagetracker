@@ -75945,5 +75945,40 @@
     "source_hash": "5c8ede1408b257f625530065dea45e62028284f804c341079434febbb9dae8ea"
    }
   }
+ },
+ {
+  "מזהה": "n-16995",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Pinnacle West (PNW): BofA מעלה את מחיר היעד ל-115 דולר מ-113 דולר, בהמלצת Buy",
+  "כותרת_en": "Pinnacle West (PNW): BofA raises the price target to $115 from $113, keeps Buy",
+  "summary": "Pinnacle West (PNW): BofA מעלה את מחיר היעד ל-115 דולר מ-113 דולר, בהמלצת Buy",
+  "summary_en": "Pinnacle West (PNW): BofA raises the price target to $115 from $113, keeps Buy",
+  "טקסט": "**Not verified against a primary source**\n\nBofA Securities העלה ב-31 בדצמבר את מחיר היעד למניית Pinnacle West Capital ל-115 דולר מ-113 דולר, והשאיר את ההמלצה על Buy. לפי עיקרי ההערה, הבנק מצפה להפסד של 0.05 דולר למניה ברבעון הרביעי של 2026, לעומת רווח של 0.13 דולר ברבעון המקביל ב-2025 וקונסנזוס של 0.01 דולר.\n\nהתחזית השנתית של BofA ל-2026 עומדת על רווח של 5.15 דולר למניה, בהתאם לאמצע טווח התחזית של החברה ועוד 6 סנט מעל הקונסנזוס. הבנק מציין הכנסות גבוהות יותר מהתאמת עלויות הולכה, מזג אוויר נוח והכנסות אחרות נטו גבוהות יותר כקיזוז חלקי לעלייה בפחת, בריבית, במיסים ובהוצאות תפעול ותחזוקה.\n\nלפי BofA, המשקיעים צפויים להביט מעבר לרבעון הנוכחי ולהתמקד בתוכניות העסקים והמימון המעודכנות של החברה ובשאלה כיצד יתקדמו תיק התעריפים של חברת החשמל של אריזונה ותוכנית התעריף הנוסחתי.\n\nהמשך לידיעה n-16557",
+  "טקסט_en": "**Not verified against a primary source**\n\nBofA Securities raised its price target on Pinnacle West Capital to $115 from $113 on December 31 and kept a Buy rating on the shares. According to the main points of the note, the bank expects a fourth-quarter 2026 loss of $0.05 a share, against earnings of $0.13 in the same quarter of 2025 and a consensus estimate of $0.01.\n\nBofA's full-year 2026 estimate is earnings of $5.15 a share, in line with the midpoint of the company's guidance and $0.06 above consensus. The bank cites higher transmission cost adjustment revenues, favourable weather and higher net other income as partial offsets to increased depreciation, interest, taxes and operating and maintenance costs.\n\nBofA said it expects investors to look past the current quarter to Pinnacle West's updated business and financing plans, and to how the Arizona Public Service rate case and formula rate plan develop.\n\nFollow-up to n-16557",
+  "קישור": "https://www.investing.com/news/analyst-ratings/pinnacle-west-stock-price-target-raised-to-115-by-bofa-on-earnings-outlook-93CH-5108573",
+  "מקורות": [
+   {
+    "url": "https://www.investing.com/news/analyst-ratings/pinnacle-west-stock-price-target-raised-to-115-by-bofa-on-earnings-outlook-93CH-5108573",
+    "label": "Investing.com, 31 בדצמבר 2026",
+    "label_en": "Investing.com, December 31 2026"
+   }
+  ],
+  "source_published_date": "2026-12-31",
+  "source_date_basis": "Read from the Investing.com report of the BofA note, published December 31, 2026 at 05:30, which carries the target change and the estimate detail. The note itself was not read, so the unverified marker leads and the reasoning is attributed to BofA as reported. No prior BofA card on Pinnacle West in the archive; the nearest is KeyBanc's Overweight with a $113 target on December 28 (n-16557), so this is a distinct firm change rather than a re-serve. Analyst rating and target cards carry push off under the standing rule. Same-day item, so no history insert.",
+  "תאריך": "2026-12-31",
+  "הועלה": "2026-12-31 19:18",
+  "history_insert": false,
+  "suppress_push": true,
+  "symbols": [
+   "PNW"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "5943100c9d91ea7b6720d075e67c29ec8f28c3e7f2b310afec6cc43691ee6fbe"
+   }
+  }
  }
 ]
