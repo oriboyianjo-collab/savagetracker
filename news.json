@@ -80880,5 +80880,43 @@
     "source_hash": "5bbb7cbd4388505311e3bf0d93b08b95ed8887dfc50c612fda685564689603e0"
    }
   }
+ },
+ {
+  "מזהה": "n-16932",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "ארה\"ב: מכס של 15 אחוז על ייבוא נחושת מזוקקת מ-1 בינואר 2027, ו-30 אחוז מ-2028",
+  "כותרת_en": "US: a 15 percent tariff on refined copper imports from January 1 2027, rising to 30 percent in 2028",
+  "summary": "ארה\"ב: מכס של 15 אחוז על ייבוא נחושת מזוקקת מ-1 בינואר 2027, ו-30 אחוז מ-2028",
+  "summary_en": "US: a 15 percent tariff on refined copper imports from January 1 2027, rising to 30 percent in 2028",
+  "טקסט": "הנשיא דונלד טראמפ חתם ב-30 בדצמבר על צו לפי סעיף 232 לחוק הרחבת הסחר של 1962, שמטיל מכס של 15 אחוז על ייבוא נחושת מזוקקת, כולל סגסוגות נחושת, החל מ-1 בינואר 2027, ומכס של 30 אחוז על אותו ייבוא החל מ-1 בינואר 2028. לפי הצו, המכס של 15 האחוזים יחול על טובין שיובאו לצריכה או שיוצאו ממחסן לצריכה מ-12:01 לפנות בוקר לפי שעון החוף המזרחי ב-1 בינואר 2027 ועד 23:59 ב-31 בדצמבר 2027, ואילו המכס של 30 האחוזים יחול על טובין כאלה מ-1 בינואר 2028 ויישאר בתוקף עד שיופחת, ישונה או יבוטל במפורש. שני המכסים באים בנוסף למכסים, אגרות ותשלומים אחרים.\n\nלפי הבית הלבן, משרד המסחר ימליץ בשבועות הקרובים על תוספות למכסים על מוצרי נחושת נגזרים. לפי דוח משרד המסחר, איום הביטחון הלאומי שזוהה ב-2025 ממשיך להתקיים בכל הנוגע לנחושת מזוקקת, ויש צורך בהגדלת כושר העיבוד בארצות הברית. בצו קובע הנשיא כי יש צורך לנהל משא ומתן עם שותפות סחר כדי להתאים את ייבוא מוצרי הנחושת.\n",
+  "טקסט_en": "President Donald Trump signed a proclamation on December 30 under section 232 of the Trade Expansion Act of 1962 imposing a 15 percent tariff on imports of refined copper, including copper alloys, from January 1, 2027, and a 30 percent tariff on the same imports from January 1, 2028. Under the proclamation, the 15 percent duty applies to goods entered for consumption, or withdrawn from a warehouse for consumption, from 12:01 a.m. eastern time on January 1, 2027 until 11:59 p.m. eastern time on December 31, 2027, while the 30 percent duty applies to such goods from January 1, 2028 and remains in effect unless expressly reduced, modified or terminated. Both come in addition to other duties, fees and charges.\n\nThe Commerce Department will propose additional inclusions to the tariffs on copper derivatives in the coming weeks, according to the White House. The department's report found the national security threat identified in 2025 persists for refined copper and that U.S. processing capacity needs to grow faster. The proclamation states that it is necessary and appropriate to enter into negotiations with trading partners to adjust imports of copper articles.\n",
+  "קישור": "https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states/",
+  "מקורות": [
+   {
+    "url": "https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states/",
+    "label": "הצו הנשיאותי, 30 בדצמבר 2026",
+    "label_en": "Presidential proclamation, December 30 2026"
+   },
+   {
+    "url": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-addresses-national-security-risks-by-protecting-the-american-copper-refining-industry/",
+    "label": "דף העובדות של הבית הלבן, 30 בדצמבר 2026",
+    "label_en": "White House fact sheet, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "The White House issued the proclamation and fact sheet on Dec 30, 2026 without a clock time, so the header is the date only. Both were read directly, so there is no unverified marker. Fresh, so it pushes; the tariff takes effect on Jan 1, 2027.",
+  "תאריך": "2026-12-30",
+  "הועלה": "2026-12-31 10:13",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "460700808f93ea2278c69944359b22fa5a0d07f370a3a6dcdd7fc43f4b205f33"
+   }
+  }
  }
 ]
