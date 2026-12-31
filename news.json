@@ -76683,5 +76683,40 @@
     "source_hash": "3ccf18926497eb671d3d45dd19962ed0d76075bc73ab6ee85256215026a30eb6"
    }
   }
+ },
+ {
+  "מזהה": "n-17015",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "אפולו (APO): רואן ובלאק ויתרו באופן בלתי חוזר על זכותם למנות דירקטור, והאריס ממשיך להחזיק בזכותו",
+  "כותרת_en": "Apollo (APO): Rowan and Black irrevocably waive their board nomination rights, while Harris keeps his",
+  "summary": "אפולו (APO): רואן ובלאק ויתרו באופן בלתי חוזר על זכותם למנות דירקטור, והאריס ממשיך להחזיק בזכותו",
+  "summary_en": "Apollo (APO): Rowan and Black irrevocably waive their board nomination rights, while Harris keeps his",
+  "טקסט": "בדיווח 8-K שהגישה אפולו ב-30 בדצמבר נמסר כי מארק רואן ולאון בלאק ויתרו כל אחד באופן בלתי חוזר על זכותו למנות את עצמו או מי מטעמו לדירקטוריון, לפי הסכם בעלי המניות מ-1 בינואר 2022. הוויתורים צורפו כנספחים 10.1 ו-10.2 לדיווח.\n\nלפי הדיווח, ג'ושוע האריס ממשיך להחזיק בזכות למנות את עצמו או מי מטעמו לדירקטוריון לפי אותו הסכם. אם האריס יממש את זכות המינוי, בלאק ומספר ישויות של משפחת בלאק העניקו באופן בלתי חוזר ליישות בשליטת נושאי משרה של אפולו ייפוי כוח להצביע בכל מניותיהן, כנדרש בהסכם בעלי המניות.\n\nהדיווח נכלל בסעיף 1.01, כניסה להסכם מהותי.",
+  "טקסט_en": "In a Form 8-K filed on December 30, Apollo said that Marc Rowan and Leon Black each irrevocably waived his right to nominate himself or any designee to the board of directors under the Stockholders Agreement dated January 1, 2022. The waivers are filed as Exhibits 10.1 and 10.2 to the report.\n\nAccording to the filing, Joshua Harris continues to have the right to nominate himself or any designee to the board under the same agreement. If Harris exercises that nomination right, Black and various Black family entities have irrevocably granted to an entity controlled by officers of Apollo a proxy to vote all of their shares of common stock, as required by the Stockholders Agreement.\n\nThe report falls under Item 1.01, entry into a material definitive agreement.",
+  "קישור": "https://www.sec.gov/Archives/edgar/data/1858681/000095014226003393/eh260871525_8k.htm",
+  "מקורות": [
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/1858681/000095014226003393/eh260871525_8k.htm",
+    "label": "דיווח 8-K של אפולו, 30 בדצמבר 2026",
+    "label_en": "Apollo Form 8-K, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "Read directly from the Form 8-K Apollo filed on December 30, 2026, accession 0000950142-26-003393, whose Item 1.01 carries the waivers, the Harris right and the proxy, so no unverified marker. The Kalkine write-up was only the lead; every sentence here comes from the filing. Filed December 30, which puts it past the eighteen-hour line by the time it reached me, so it goes in at its source date with no push. No prior row on the waivers or the Stockholders Agreement in the archive; the nearest Apollo items are the Athene systems incident, the Silicon Ranch acquisition and the management appointments, none of which covers board nomination rights.",
+  "תאריך": "2026-12-30",
+  "הועלה": "2026-12-31 21:21",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "APO"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "f418aaa46a90de0baa2fd477fcf171136057d419521e81adf116b66cff2c903a"
+   }
+  }
  }
 ]
