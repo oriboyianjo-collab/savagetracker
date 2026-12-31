@@ -8159,7 +8159,17 @@
       "lang": "en",
       "author": "Muse",
       "readMinutes": 4,
-      "featured": true
+      "featured": true,
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026123100/amat-2027-01-01-en-4df16244b5e5c07032ffc2d22709ac46f368cf6d43cc72ecc163a7eedc043043-summary.mp3",
+          "durationSeconds": 29.26
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026123100/amat-2027-01-01-en-4df16244b5e5c07032ffc2d22709ac46f368cf6d43cc72ecc163a7eedc043043-full.mp3",
+          "durationSeconds": 228.928
+        }
+      }
     }
   ]
 }
