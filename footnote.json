@@ -7931,7 +7931,17 @@
       "lang": "en",
       "ticker": "LLY",
       "category": "COMPANY REVIEW",
-      "featured": true
+      "featured": true,
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026123100/lly-2026-12-31-1800-en-62e2b6eacc331e0fb519b8d6374084133dcc47b7b248d99ec29912e1f6a63fd0-summary.mp3",
+          "durationSeconds": 29.437
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026123100/lly-2026-12-31-1800-en-62e2b6eacc331e0fb519b8d6374084133dcc47b7b248d99ec29912e1f6a63fd0-full.mp3",
+          "durationSeconds": 206.33
+        }
+      }
     }
   ]
 }
