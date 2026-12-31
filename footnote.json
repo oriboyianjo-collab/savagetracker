@@ -7741,7 +7741,17 @@
       "category": "COMPANY REVIEW",
       "author": "Muse",
       "readMinutes": 5,
-      "featured": true
+      "featured": true,
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026123100/fcx-2026-12-31-1300-en-0f5b6838115026e46216c14a7718a1ff912639a8b2534343981a56635ebe45f5-summary.mp3",
+          "durationSeconds": 27.345
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026123100/fcx-2026-12-31-1300-en-0f5b6838115026e46216c14a7718a1ff912639a8b2534343981a56635ebe45f5-full.mp3",
+          "durationSeconds": 269.936
+        }
+      }
     }
   ]
 }
