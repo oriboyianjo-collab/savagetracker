@@ -76306,5 +76306,49 @@
     "source_hash": "a850900828ad047558720cda862ccfc053b1c9aa70dd09dc0fc3cf08e52d68e2"
    }
   }
+ },
+ {
+  "מזהה": "n-17005",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "רג'נרון (REGN): ה-FDA רשם חשש לפגיעה בכבד בתרופה Arcalyst, שאותה היא משווקת עם קיניקסה",
+  "כותרת_en": "Regeneron (REGN): FDA lists a liver injury signal for Arcalyst, which it markets with Kiniksa",
+  "summary": "רג'נרון (REGN): ה-FDA רשם חשש לפגיעה בכבד בתרופה Arcalyst, שאותה היא משווקת עם קיניקסה",
+  "summary_en": "Regeneron (REGN): FDA lists a liver injury signal for Arcalyst, which it markets with Kiniksa",
+  "טקסט": "מינהל המזון והתרופות האמריקני רשם בדוח הניטור שלו לאירועים חריגים לרבעון יולי עד ספטמבר 2026 את התרופה Arcalyst, שקיניקסה משווקת במשותף עם רג'נרון, תחת החשש לפגיעה בכבד הנגרמת מתרופה. באותה שורה ברשימה מופיעות גם Kineret ו-Ilaris, שתי תרופות נוספות מקבוצת מעכבי האינטרלוקין-1, וההערה של המינהל היא שהוא בוחן את הצורך בפעולה רגולטורית.\n\nלפי העמוד, העמודה של מידע נוסף נכונה ל-14 בדצמבר 2026. לפי GuruFocus, המינהל לא מסר מתי התרופה נוספה לרשימה, ולכן קשה להעריך כמה זמן הבדיקה נמשכת וכמה היא התקדמה. הרישום עצמו אינו קובע שהתרופה גרמה לנזק, אלא מסמן אות שהמינהל בוחן.\n\nArcalyst, שרילונספט הוא החומר הפעיל שלה, הוא המוצר המוביל של קיניקסה ומאושר לטיפול בפריקרדיטיס חוזרת. מניית קיניקסה ירדה ביום חמישי, ומניית רג'נרון ירדה גם היא, לפי Seeking Alpha. קיניקסה אינה נכללת במדד S&P 500, ורג'נרון כן.",
+  "טקסט_en": "The US Food and Drug Administration has listed Arcalyst, a product of Kiniksa that Regeneron also markets jointly, in its adverse event monitoring report for the July to September 2026 quarter over a potential risk of drug-induced liver injury. The same row lists Kineret and Ilaris, two other interleukin-1 blockers, and the agency's note is that it is evaluating the need for regulatory action.\n\nAccording to the page, the additional-information column is current as of December 14, 2026. GuruFocus reports that the agency has not said when Arcalyst was added, so it is not possible to gauge how long the review has been under way or how far it has progressed. The listing itself does not establish that the drug caused any harm; it flags a signal the agency is examining.\n\nArcalyst, whose active ingredient is rilonacept, is Kiniksa's lead product and is approved for recurrent pericarditis. Kiniksa shares fell on Thursday and Regeneron shares fell as well, according to Seeking Alpha. Kiniksa is not an S&P 500 member; Regeneron is.",
+  "קישור": "https://www.fda.gov/drugs/fda-adverse-event-monitoring-system-aems/july-september-2026-new-safety-information-or-potential-signals-serious-risks-identified-fda-adverse",
+  "מקורות": [
+   {
+    "url": "https://www.fda.gov/drugs/fda-adverse-event-monitoring-system-aems/july-september-2026-new-safety-information-or-potential-signals-serious-risks-identified-fda-adverse",
+    "label": "ה-FDA, רשימת AEMS לרבעון יולי-ספטמבר 2026",
+    "label_en": "FDA, AEMS list for July-September 2026"
+   },
+   {
+    "url": "https://seekingalpha.com/news/4687860-kiniksa-regeneron-down-as-fda-cites-arcalyst-over-safety",
+    "label": "Seeking Alpha, 31 בדצמבר 2026",
+    "label_en": "Seeking Alpha, December 31 2026"
+   },
+   {
+    "label": "GuruFocus, 31 בדצמבר 2026",
+    "url": "https://www.gurufocus.com/news/9277013/knsa-arcalyst-added-to-fda-liver-injury-adverse-event-list"
+   }
+  ],
+  "source_published_date": "2026-12-31",
+  "source_date_basis": "Read directly from the FDA's own adverse event monitoring page for the July to September 2026 quarter, which carries the Arcalyst row, the liver injury signal and the \"evaluating the need for regulatory action\" note, so no unverified marker on the listing itself. The point that the agency has not said when the product was added comes from GuruFocus of December 31, and the joint marketing and the share moves come from Seeking Alpha of the same day. Carded as Regeneron because Kiniksa is not in the index. One judgment call: the FDA page does not date the row, only the additional-information column, so the item is dated today when it became public rather than at some unknowable earlier date; if you would rather it went in without a push as a possibly older listing, that is a one-field change.",
+  "תאריך": "2026-12-31",
+  "הועלה": "2026-12-31 20:07",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "REGN"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "57fdbde3376da71d25356a4ea65d2ce3128d9c02b581fb9f2a582379820f782e"
+   }
+  }
  }
 ]
