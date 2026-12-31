@@ -80722,5 +80722,45 @@
     "source_hash": "6cb25e53358298c7e00d576acaf9b669e0e2dbce4ad89d27455ce17e118ae7bc"
    }
   }
+ },
+ {
+  "מזהה": "n-16928",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "מטא (META): חברות בנות של אגורה תובעות 181.3 מיליון זלוטי מחברות מטא בפולין בגין פרסום מותאם אישית",
+  "כותרת_en": "Meta (META): Agora units sue Meta's Irish and Polish companies for 181.3 million zloty over personalised advertising",
+  "summary": "מטא (META): חברות בנות של אגורה תובעות 181.3 מיליון זלוטי מחברות מטא בפולין בגין פרסום מותאם אישית",
+  "summary_en": "Meta (META): Agora units sue Meta's Irish and Polish companies for 181.3 million zloty over personalised advertising",
+  "טקסט": "חברות בנות של קבוצת המדיה הפולנית אגורה - גזטה.פל, ויבורצ'ה, אירוזט וקבוצת הרדיו של אגורה - הגישו ב-30 בדצמבר תביעה לבית המשפט המחוזי בוורשה נגד מטא פלטפורמס אירלנד ופייסבוק פולין, כך עולה מדוח שוטף 29/2026 שפרסמה אגורה.\n\nלפי הדוח, החברות דורשות סכום כולל של 181,262,197.26 זלוטי, עם ריבית פיגורים מיום 29 בדצמבר 2026 ועד לתשלום. התביעה מבוססת על עוולות של תחרות בלתי הוגנת: הפניית פרסום התנהגותי ומותאם אישית למשתמשי פייסבוק ואינסטגרם בלי הרשאה לעבד את נתוני המשתמשים לצורכי פרופילנות, ומכירת שירותי פרסום כאלה בפולין.\n\nלפי הדוח, החברות טוענות שהשיטות האלה פגעו בהכנסות הפרסום של אתריהן שלהן, והתביעה מתייחסת לתקופה שבין 25 במאי 2018, היום שבו החל יישום תקנת הגנת המידע האירופית, לבין 31 בדצמבר 2025. לפי וירטואלנה מדיה, מוציאים לאור בספרד כבר זכו בתביעה דומה נגד מטא.\n",
+  "טקסט_en": "Subsidiaries of the Polish media group Agora - Gazeta.pl, Wyborcza, Eurozet and Grupa Radiowa Agory - filed suit in the Warsaw Regional Court on December 30 against Meta Platforms Ireland and Facebook Poland, according to Agora's current report 29/2026.\n\nThe companies are seeking 181,262,197.26 zloty in total, with late-payment interest from December 29, 2026 until payment, the report said. The claim rests on unfair competition: targeting behavioural and personalised advertising at Facebook and Instagram users without a right to process their data for profiling, and selling those advertising services in Poland.\n\nAgora's subsidiaries say the practices cut their own advertising revenue, and the claim covers the period from May 25, 2018, when the EU data protection regulation took effect, to December 31, 2025. Spanish publishers have already won a similar case against Meta, Wirtualnemedia reported.\n",
+  "קישור": "https://biznes.pap.pl/wiadomosci/firmy/agora-sa-292026-wniesienie-przez-spolki-zalezne-agora-sa-pozwu-o-zaplate-przeciwko",
+  "מקורות": [
+   {
+    "url": "https://biznes.pap.pl/wiadomosci/firmy/agora-sa-292026-wniesienie-przez-spolki-zalezne-agora-sa-pozwu-o-zaplate-przeciwko",
+    "label": "דוח שוטף 29/2026 של אגורה, 30 בדצמבר 2026",
+    "label_en": "Agora current report 29/2026, December 30 2026"
+   },
+   {
+    "url": "https://www.wirtualnemedia.pl/agora-eurozet-gazeta-wyborcza-pozew-meta-facebook-instagram-reklamy-adresowalne%2C7367289358068128a",
+    "label": "וירטואלנה מדיה, 30 בדצמבר 2026",
+    "label_en": "Wirtualnemedia, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "Agora published current report 29/2026 at 18:13 Polish time on Dec 30, 2026, which is 19:13 in Israel, and the header uses that. The report text was read through PAP's reproduction of the filing, so there is no unverified marker. More than 18 hours old, so it goes in at its source date without a push.",
+  "תאריך": "2026-12-30 19:13",
+  "הועלה": "2026-12-31 09:43",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "META"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "f3ad98ae7f46a4fe7d298070ae9687464f1786b1d5f73a81514cd340144b5cd6"
+   }
+  }
  }
 ]
