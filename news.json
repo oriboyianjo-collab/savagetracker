@@ -76937,5 +76937,43 @@
     "source_hash": "e4639138e78fea495952c8c7a90064faef13f3d19594e37d89d98a1313310cd4"
    }
   }
+ },
+ {
+  "מזהה": "n-17022",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "ליברמן: עד 15 באפריל על מועצת השלום לפרק את חמאס מנשקו, ומכאן ואילך לישראל חופש פעולה",
+  "כותרת_en": "Liberman: the Board of Peace has until April 15 to disarm Hamas, and after that Israel has a free hand",
+  "summary": "ליברמן: עד 15 באפריל על מועצת השלום לפרק את חמאס מנשקו, ומכאן ואילך לישראל חופש פעולה",
+  "summary_en": "Liberman: the Board of Peace has until April 15 to disarm Hamas, and after that Israel has a free hand",
+  "טקסט": "**Not verified against a primary source**\n\nשר הביטחון אביגדור ליברמן אמר ב-31 בדצמבר בראיון לרדיו הצבאי כי ישראל נותנת לחברי מועצת השלום הזדמנות לפרק את חמאס מנשקו בעצמם: \"אין לי שום בעיה שהם יפרקו את חמאס\". לדבריו, \"הם עצמם קבעו את 15 באפריל כתאריך\", ומאז אותו תאריך \"יש לנו חופש פעולה\".\n\n\"אני לא אומר שכבר ב-16 באפריל נפלוש ונכבוש כדי לפרק את חמאס, אבל מאותו תאריך מדינת ישראל תהיה רשאית לפעול בכל אמצעי שתמצא לנכון\", הוסיף ליברמן.\n\nמועצת השלום, שהוקמה במסגרת הפסקת האש בתיווך הנשיא טראמפ, לא הודיעה בפומבי על מועד כלשהו לפירוק הנשק. כלי תקשורת בישראל דיווחו כי ראש הממשלה גבי אייזנקוט קבע את 15 באפריל כמועד היעד בשיחות עם הגוף, ולפי הגרסה ברדיו הצבאי ליברמן ייחס את קביעת התאריך למועצה עצמה.\n\nליברמן אמר בראיון גם כי \"הממשלה הקודמת השאירה לנו חזית מסובכת מאוד בסוריה\", וכי \"אנחנו צריכים לסגור חזיתות\".\n\nהמשך לידיעה n-16611",
+  "טקסט_en": "**Not verified against a primary source**\n\nDefense Minister Avigdor Liberman said on December 31 in an interview with Israeli army radio that Israel is giving the members of the Board of Peace a chance to disarm Hamas themselves: \"I have no problem if they disarm Hamas.\" According to him, \"they themselves named April 15 as the date,\" and from that date \"we have freedom of action.\"\n\n\"I'm not saying that on April 16 we will invade and occupy to dismantle Hamas, but from that date the State of Israel will be entitled to act by any means it sees fit,\" Liberman added.\n\nThe Board of Peace, set up as part of the US-brokered ceasefire, has not publicly announced any deadline for disarmament. Israeli media have reported that Prime Minister Gadi Eisenkot set April 15 as the cutoff in discussions with the body, while in the army radio interview Liberman attributed the date to the board itself.\n\nLiberman also said in the interview that \"the previous government left us a very complicated front in Syria,\" and that \"we need to close fronts.\"\n\nFollow-up to n-16611",
+  "קישור": "https://english.aawsat.com/arab-world/5358999-israel-gives-board-peace-until-april-disarm-hamas-gaza",
+  "מקורות": [
+   {
+    "url": "https://english.aawsat.com/arab-world/5358999-israel-gives-board-peace-until-april-disarm-hamas-gaza",
+    "label": "אי-שרק אל-אווסט (AFP), 31 בדצמבר 2026",
+    "label_en": "Asharq Al-Awsat (AFP), December 31 2026"
+   },
+   {
+    "url": "https://www.timesofisrael.com/liveblog_entry/liberman-israel-needs-to-close-war-fronts-am-willing-to-give-board-of-peace-a-chance-in-gaza/",
+    "label": "טיימס אוף ישראל, 31 בדצמבר 2026",
+    "label_en": "The Times of Israel, December 31 2026"
+   }
+  ],
+  "source_published_date": "2026-12-31",
+  "source_date_basis": "Read from Asharq Al-Awsat's account of the AFP story on December 31, 2026, and from the Times of Israel's liveblog entry by its military correspondent on the same day, which quotes the army radio interview directly. No government transcript and no recording of the interview were read, so the unverified marker leads. The two accounts differ on who set the date: AFP says Israeli media reported that Eisenkot set the April 15 cutoff in discussions with the Board of Peace, while the Times of Israel quotes Liberman saying the board members named the date themselves, so the card gives both rather than choosing. This follows n-16611 from December 27, the Maariv report that Israel was giving the board about three months until April 15, which noted that no official statement had confirmed the plan; this card is the minister stating the deadline and the post-deadline posture on the record, plus his line that the previous government left a complicated front in Syria and that fronts need closing. Published December 31, so it is a fresh item and push stays on.",
+  "תאריך": "2026-12-31",
+  "הועלה": "2027-01-01 00:43",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "fe962bfb198af7462e0af01e31f22d580999c3873b6240f0781ee719980ad890"
+   }
+  }
  }
 ]
