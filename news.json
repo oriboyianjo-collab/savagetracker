@@ -76271,5 +76271,40 @@
     "source_hash": "7da36c5f9e8bcaada4d774d305bffaf676dbd56cbb973e1c725a90a95c920dd6"
    }
   }
+ },
+ {
+  "מזהה": "n-17004",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "שארקנינג'ה (SN): משרד הבריאות של קנדה בודק תלונת צרכן על מסכת CryoGlow",
+  "כותרת_en": "SharkNinja (SN): Health Canada is investigating a consumer complaint about the CryoGlow mask",
+  "summary": "שארקנינג'ה (SN): משרד הבריאות של קנדה בודק תלונת צרכן על מסכת CryoGlow",
+  "summary_en": "SharkNinja (SN): Health Canada is investigating a consumer complaint about the CryoGlow mask",
+  "טקסט": "**Not verified against a primary source**\n\nמשרד הבריאות של קנדה הודיע ב-31 בדצמבר כי הוא בודק תלונת צרכן בנוגע למסכת CryoGlow של שארק. בהודעת דוא\"ל ביום חמישי מסר המשרד כי הצרכן דיווח על תחושת צריבה בשימוש במסכה ועל אדמומיות זמנית בעור.\n\nההודעה מגיעה ימים אחדים לאחר שמינהל המזון והתרופות האמריקני מסר כי הוא מודע לדיווחים על כוויות עור, שלפוחיות ושינוי צבע, וכן על גירוי ופגיעה בעיניים, הקשורים למסכות CryoGlow ו-Cryoglow Plus. לפי המינהל, הסיבות לתופעות האלה ושכיחותן אינן ידועות עדיין.\n\nמשרד הבריאות הקנדי מסר כי הוא עוקב אחר המידע על המסכות ומעודד כל מי שנתקל בבעיה לדווח דרך טופס התלונות המקוון שלו, וכי מסכת CryoGlow היא אחת ממספר מסכות LED שקיבלו רישיון לשימוש בקנדה.\n\nשארקנינג'ה, החברה שמייצרת את המסכות, מסרה ל-Canadian Press בדוא\"ל ביום חמישי כי היא מתקשרת עם משרד הבריאות \"במהלך עסקים רגיל\", אך אינה יכולה להתייחס לפרטים של צרכן מסוים. לפי דוברת החברה, מולי דילייני, החברה פועלת בשיתוף פעולה הדוק עם מינהל המזון והתרופות האמריקני בזמן שהוא בוחן את הדיווחים בארה\"ב, והעמדה שלה היא שהודעת המינהל אינה ממליצה או מחייבת להוציא את המוצרים מהשוק. דילייני מסרה כי החברה בטוחה שהצרכנים יכולים להמשיך להשתמש במוצרים בבטחה, וכי היא מעודדת אותם לקרוא ולפעול לפי ההוראות בתווית.\n\nהמשך לידיעה n-15917\nהמשך לידיעה n-15951",
+  "טקסט_en": "**Not verified against a primary source**\n\nHealth Canada said on December 31 that it is looking into a consumer complaint about a Shark CryoGlow LED face mask. In an email on Thursday, the department said the consumer reported a burning sensation while using the mask, along with temporary skin redness.\n\nThe statement comes several days after the US Food and Drug Administration said it was aware of reports of skin burns, blisters and discolouration, as well as eye irritation and damage, associated with the Shark CryoGlow and Shark Cryoglow Plus masks. The FDA says the reasons for and frequency of these issues are not yet known.\n\nHealth Canada said it is monitoring information about the masks and encourages anyone with an issue to report it through the department's online complaint form, and that the CryoGlow is among several LED face masks licensed for use in Canada.\n\nSharkNinja, which makes the masks, told The Canadian Press in an email on Thursday that it communicates with Health Canada \"in the course of normal business\" but cannot comment on the specifics of any particular consumer. Spokesperson Molly Delaney said the company is working closely with the FDA as it evaluates the reports in the US, and that the FDA's communication does not recommend or require products to be removed from the market. Delaney said SharkNinja is confident consumers can continue to use the products safely and encourages them to review and follow the instructions in the labelling.\n\nFollow-up to n-15917\nFollow-up to n-15951",
+  "קישור": "https://www.ctvnews.ca/business/article/health-canada-investigating-consumer-complaint-about-shark-cryoglow-led-face-mask/",
+  "מקורות": [
+   {
+    "url": "https://www.ctvnews.ca/business/article/health-canada-investigating-consumer-complaint-about-shark-cryoglow-led-face-mask/",
+    "label": "The Canadian Press / CTV News, 31 בדצמבר 2026",
+    "label_en": "The Canadian Press / CTV News, December 31 2026"
+   }
+  ],
+  "source_published_date": "2026-12-31",
+  "source_date_basis": "Read from The Canadian Press report carried by CTV News, published December 31, 2026 at 12:29 EST, which quotes Health Canada's email of the same day and SharkNinja's emailed response. Health Canada's own statement was not read, so the unverified marker leads and the regulator's position is attributed as reported. Fresh same-day item, so push stays on. The archive has the FDA leg (n-15917 on the FDA reviewing injury reports, n-15951 on the company working with the FDA, n-15941 and n-15893 on the sell-side reaction) but nothing on Health Canada, so this is a second regulator rather than a re-serve. Two closing lines, one per ID.",
+  "תאריך": "2026-12-31",
+  "הועלה": "2026-12-31 20:05",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "SN"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "a850900828ad047558720cda862ccfc053b1c9aa70dd09dc0fc3cf08e52d68e2"
+   }
+  }
  }
 ]
