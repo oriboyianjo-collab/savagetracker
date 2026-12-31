@@ -76975,5 +76975,43 @@
     "source_hash": "fe962bfb198af7462e0af01e31f22d580999c3873b6240f0781ee719980ad890"
    }
   }
+ },
+ {
+  "מזהה": "n-17023",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "ארה״ב: מכס של 35% על כלי רכב וחלקי רכב מקנדה, במקום 25%",
+  "כותרת_en": "US: 35% tariff on Canadian passenger vehicles and core auto parts, up from 25%",
+  "summary": "ארה״ב: מכס של 35% על כלי רכב וחלקי רכב מקנדה, במקום 25%",
+  "summary_en": "US: 35% tariff on Canadian passenger vehicles and core auto parts, up from 25%",
+  "טקסט": "טראמפ חתם ב-31 בדצמבר על צו שלפיו המכס על כלי רכב נוסעים המיובאים מקנדה יעלה מ-25% ל-35%, וחלקי רכב מרכזיים מקנדה ימוכסו ב-35%. לפי הודעת הבית הלבן, הצעד בא בתגובה ל\"פעולות של קנדה שפוגעות בביטחון הלאומי של תעשיית הרכב האמריקנית\", כלומר למכסי התגמול שהטילה קנדה.\n\nלפי הבית הלבן, כלי רכב וחלקים מרכזיים הזכאים להעדפה במסגרת הסכם הסחר בין ארה״ב, מקסיקו וקנדה ימוכסו רק על שווי התוכן שאינו אמריקני שבהם. המכס ייכנס לתוקף בתוך שבוע מפרסום הודעה של משרד המסחר ברשומות הפדרליות.\n\nהשיעור החדש נמוך מהמכס של 50% שאיים טראמפ להטיל עד 1 בינואר אם לא יושג הסכם רחב, איום שלא מומש. לפי רויטרס, השיחות בין הצדדים קרסו בין השאר על השאלה אם ההקלה תוחל גם על משאיות בינוניות וכבדות. לפי רויטרס, החברות החשופות ביותר הן טויוטה והונדה, שמייצאות רכבי שטח ממפעלים בקנדה, ויצרנים אמריקניים מייבאים מקנדה חלקים בשווי מיליארדי דולרים, ובהם מנועים.\n\nהבית הלבן פרסם תחילה את השיעור החדש, מחק אותו ופרסם אותו שוב, ולפי רויטרס מדובר כנראה בטעות תקשורתית. ההכרזה באה שעות אחרי שסין האריכה את הפטור ממכס על פירות ים ומוצרים חקלאיים מסוימים מקנדה. לשכתו של ראש הממשלה מארק קרני ושרת הסחר לא הגיבו לפני הפרסום.\n\nהמשך לידיעה n-17021",
+  "טקסט_en": "Trump signed a proclamation on December 31 raising the tariff on passenger vehicles imported from Canada to 35% from 25%, with Canadian core automobile parts to be tariffed at 35%. According to the White House, the move came in response to \"actions taken by Canada that undermine the national security of the American automotive industry,\" meaning the retaliatory tariffs Canada imposed.\n\nAccording to the White House, Canadian passenger vehicles and core parts that qualify for preferential treatment under the U.S.-Mexico-Canada Agreement will be tariffed only on the value of the non-U.S. content in them. The tariffs take effect within one week of the Commerce Department publishing a notice in the Federal Register.\n\nThe new rate is below the 50% duty Trump threatened to impose by January 1 absent a broader agreement, a threat he did not carry out. According to Reuters, talks between the two sides collapsed partly over whether tariff relief would extend to medium- and heavy-duty trucks. Reuters reports that the most exposed companies are Toyota and Honda, which export SUVs from Canadian factories, and that U.S. automakers import billions of dollars of parts from Canada, including engines.\n\nThe White House first posted the new rate, deleted it and posted it again, which Reuters reported was likely a communications error. The announcement came hours after China extended duty-free treatment to Canadian seafood and some agricultural products. The prime minister's office and Canada's trade minister did not respond before publication.\n\nFollow-up to n-17021",
+  "קישור": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-takes-action-to-bolster-the-american-automobile-sector-by-increasing-tariffs-on-canadian-passenger-vehicles-and-core-automobile-parts/",
+  "מקורות": [
+   {
+    "url": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-takes-action-to-bolster-the-american-automobile-sector-by-increasing-tariffs-on-canadian-passenger-vehicles-and-core-automobile-parts/",
+    "label": "הבית הלבן, 31 בדצמבר 2026",
+    "label_en": "The White House, December 31 2026"
+   },
+   {
+    "url": "https://www.investing.com/news/economy-news/us-raises-tariff-on-canadian-passenger-vehicles-to-35-from-25-5109303",
+    "label": "רויטרס, 31 בדצמבר 2026",
+    "label_en": "Reuters, December 31 2026"
+   }
+  ],
+  "source_published_date": "2026-12-31",
+  "source_date_basis": "Read from the White House fact sheet of December 31, 2026 and from Reuters's account of the same day, so no unverified marker. The fact sheet carries the rates, the Section 232 basis, the USMCA carve-out under which only non-U.S. content is tariffed, and the effective-date condition of a Federal Register notice from Commerce; Reuters carries the exposure detail, the collapse of the talks over medium- and heavy-duty trucks, and the posting-and-deletion of the rate. This is the outcome of the thread in n-17021, the iPolitics card from earlier on December 31 in which the industry association saw a landing zone around a 5% effective rate; the outcome is a 35% rate with the USMCA carve-out, not the negotiated quota, so the new card carries the pointer back. CNBC and CBC carry the same rates and the same effective-date condition. Published December 31, so it is a fresh item and push stays on.",
+  "תאריך": "2026-12-31",
+  "הועלה": "2027-01-01 01:11",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "faad3c6f6dfbebc0f95d9c0a6fe37e74092386f25a62eb8ff9c9eedd7a499421"
+   }
+  }
  }
 ]
