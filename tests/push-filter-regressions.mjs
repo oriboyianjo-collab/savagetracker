@@ -681,5 +681,94 @@ for (const withState of [false, true]) {
   ok('4.10: a hyperscaler headline is not typed pr', S(hyperscaler).type !== 'pr', JSON.stringify({ type: S(hyperscaler).type }));
 }
 
+
+// --- 4.11 scorer keyword review (Ori, 31.12.2026) ---
+// Every keyword below used to be a bare substring. The matches and non-matches are the live-corpus cases that
+// motivated each change, plus the two classification rules: an analyst call needs an instrument, and a senior
+// foreign official on a geopolitical subject is a geo statement.
+{
+  const S = (a) => ps.score(ps.toScorerArticle(a), { rank: RANK });
+  const item = (id, over = {}) => ({ 'מזהה': id, category: 'company', 'תאריך': '2026-12-01', 'הועלה': '2026-12-01 12:00', 'מקורות': [{ label: 'Reuters' }], ...over });
+
+  // merger: רוכש is the acquirer, רוכשות/רוכשים are buyers
+  const buyers = item('k-buyers', { symbols: [], category: 'macro', 'כותרת': 'פטרונט LNG: כוח עליון מול רוכשות הגז ההודיות' });
+  ok('4.11: רוכשות (buyers) is not typed ma', S(buyers).type !== 'ma', JSON.stringify({ type: S(buyers).type }));
+  const acquirer = item('k-acq', { symbols: ['MSFT'], 'כותרת': 'מיקרוסופט (MSFT) רוכשת את Contoso בעסקה של 2 מיליארד דולר' });
+  ok('4.11: רוכשת is still typed ma', S(acquirer).type === 'ma', JSON.stringify({ type: S(acquirer).type }));
+
+  // analyst: a price target needs an instrument, and תיעדה is not a target
+  const recorded = item('k-rec', { symbols: [], category: 'macro', 'כותרת': 'Kpler תיעדה לפחות 7,053 מעברים במצר הורמוז ממרץ עד 20 בדצמבר' });
+  ok('4.11: תיעדה (recorded) is not typed analyst', S(recorded).type !== 'analyst', JSON.stringify({ type: S(recorded).type }));
+  const pt = item('k-pt', { symbols: ['URI'], 'כותרת': 'United Rentals (URI): ברנשטיין העלתה את מחיר היעד ל-1,400 דולר מ-1,258 דולר' });
+  ok('4.11: a price target on a ticker is still typed analyst', S(pt).type === 'analyst', JSON.stringify({ type: S(pt).type }));
+
+  // research firm market forecast: not an analyst call, and not a statement either
+  const tf = item('k-tf', { symbols: [], category: 'macro', 'כותרת': 'Omdia מעריכה שמחירי ה-DRAM יעלו ב-20% ב-2027' });
+  ok('4.11: a research firm forecast is macro_other_item', S(tf).type === 'macro_other_item', JSON.stringify({ type: S(tf).type, why: S(tf).why }));
+  ok('4.11: a research firm forecast is eligible', S(tf).ineligible === false, JSON.stringify({ score: S(tf).score }));
+
+  // geo: תקיפות is an attack, בכורה is preferred stock
+  const attacks = item('k-att', { symbols: [], category: 'macro', 'כותרת': 'ישראל תקפה גל תקיפות במזרח לבנון' });
+  ok('4.11: תקיפות is typed geo', S(attacks).type.startsWith('geo'), JSON.stringify({ type: S(attacks).type }));
+  const pref = item('k-pref', { symbols: ['MRVL'], 'כותרת': 'Marvell (MRVL) השלימה מכירת מניות בכורה להמרה ב-2 מיליארד דולר' });
+  ok('4.11: בכורה is not typed geo', !S(pref).type.startsWith('geo'), JSON.stringify({ type: S(pref).type }));
+
+  // geo statement without a geo keyword: senior official plus country plus subject
+  const fm = item('k-fm', { symbols: [], category: 'macro', 'כותרת': 'רוסיה: שר החוץ לברוב אומר שאין שיחות עם וושינגטון על הפסקת הלחימה' });
+  ok('4.11: a foreign minister statement is geo_statement', S(fm).type === 'geo_statement', JSON.stringify({ type: S(fm).type }));
+
+  // legal: חסמה is a decision, הפסקת שירות is not
+  const blocked = item('k-block', { symbols: [], category: 'macro', 'כותרת': 'ה-FCC חסמה אישור לחברה לפריסת רשת דור חמישי' });
+  ok('4.11: חסמה counts as a legal decision', S(blocked).type === 'legal', JSON.stringify({ type: S(blocked).type }));
+  const blocked2 = item('k-block2', { symbols: [], category: 'macro', 'כותרת': 'רגולטור בבריטניה חסם תוכנית תעריפים של חברת האנרגיה' });
+  ok('4.11: bare חסם still counts as a legal decision', S(blocked2).type === 'legal', JSON.stringify({ type: S(blocked2).type }));
+  const ceased = item('k-cease', { symbols: ['VZ'], 'כותרת': 'Verizon (VZ): ה-FCC עצרה אישור אוטומטי להפסקת שירותי טלפון' });
+  ok('4.11: הפסקת is not read as a court ruling', S(ceased).type !== 'legal', JSON.stringify({ type: S(ceased).type }));
+
+  // earnings: דוחה is a rejection, not a report
+  const rejects = item('k-rej', { symbols: ['SN'], 'כותרת': 'SharkNinja (SN): בית משפט בקליפורניה נתן פסק דין שדוחה תביעה על פטנט' });
+  ok('4.11: דוחה is not typed earnings', !['earnings', 'earnings_headline'].includes(S(rejects).type), JSON.stringify({ type: S(rejects).type }));
+
+  // the three live cards from today
+  const mem = item('k-mem', { symbols: [], category: 'macro', 'כותרת': 'זיכרון: מחירי החוזים של DRAM נעצרו בדצמבר אחרי שמונה חודשי עליות, ו-TrendForce הורידה את תחזית הרבעון הראשון ל-0%–5%' });
+  const memS = S(mem);
+  ok('4.11: n-16977 types macro_other_item, not analyst', memS.type === 'macro_other_item', JSON.stringify({ type: memS.type, why: memS.why }));
+  ok('4.11: n-16977 is eligible', memS.ineligible === false && memS.score >= 6, JSON.stringify({ score: memS.score }));
+  const iran = item('k-iran', { symbols: [], category: 'macro', 'כותרת': 'איראן: עראג׳צ׳י אומר שהכוחות ״טעונים ונעולים״ ושיש מסלול לסיום המלחמה אם וושינגטון תהיה רצינית' });
+  const iranS = S(iran);
+  ok('4.11: n-16979 types geo_statement', iranS.type === 'geo_statement', JSON.stringify({ type: iranS.type, why: iranS.why }));
+  ok('4.11: n-16979 is eligible', iranS.ineligible === false && iranS.score >= 6, JSON.stringify({ score: iranS.score }));
+  const petro = item('k-petro', { symbols: [], category: 'macro', 'כותרת': 'פטרונט LNG: אין מידע מקטאראנרג׳י על משלוחים מינואר 2027, וכוח עליון הוכרז מחדש מול רוכשות הגז ההודיות' });
+  ok('4.11: n-16984 is not typed ma', S(petro).type !== 'ma', JSON.stringify({ type: S(petro).type }));
+  ok('4.11: n-16984 stays eligible', S(petro).ineligible === false, JSON.stringify({ score: S(petro).score }));
+}
+
+
+// --- 4.12 geo statement lists are whole words (Ori, 31.12.2026, review round two) ---
+// A state name, a title or a subject that matches inside a longer word types a headline as geo when it is not:
+// ברית inside ארצות הברית, מצר inside מצרים, סין inside סינגפור. A US statement on tariffs or rates stays macro.
+{
+  const S = (t, cat = 'macro', sym = []) => ps.score(ps.toScorerArticle({ 'מזהה': 'g', category: cat, 'תאריך': '2026-12-01', 'הועלה': '2026-12-01 12:00', 'כותרת': t, symbols: sym, 'מקורות': [{ label: 'Reuters' }] }), { rank: RANK });
+  ok('4.12: ברית inside ארצות הברית is not a geo subject', S('ארה״ב: הנשיא טראמפ אומר שהממשל ימשיך במדיניותו הכלכלית').type !== 'geo_statement');
+  ok('4.12: מצר inside מצרים is not a strait', S('מצרים: הנשיא א-סיסי אומר שהמדינה תמשיך ברפורמות הכלכליות').type !== 'geo_statement');
+  ok('4.12: סין inside סינגפור is not China', S('סינגפור: שר החוץ אומר שהמדינה תארח ועידה אזורית').type !== 'geo_statement');
+  ok('4.12: שיחות alone is not a geo subject', S('האיחוד האירופי: שיחות הסחר עם ארה״ב יימשכו בשבוע הבא').type !== 'geo_statement');
+  ok('4.12: שיחות next to a state is a geo subject', S('איראן: שר החוץ אומר ששיחות עם ארה״ב יחודשו בשבוע הבא').type === 'geo_statement');
+  ok('4.12: a company president is not a head of state', S('חברת אקסל: נשיא החברה אומר שההשקעה תושלם ב-2027').type !== 'geo_statement');
+  ok('4.12: vice president never counts', S('ארה״ב: סגן הנשיא אומר שהממשל מתנגד להעלאת הריבית').type !== 'geo_statement');
+  const tariff = S('טראמפ אומר שיטיל מכסים על איראן אם השיחות ייכשלו');
+  ok('4.12: a Trump tariff line naming a country stays macro_statement', tariff.type === 'macro_statement', JSON.stringify({ type: tariff.type }));
+  const fed = S('טראמפ אומר שהפד צריך להוריד את הריבית מהר יותר');
+  ok('4.12: a Trump Fed line stays macro_statement', fed.type === 'macro_statement', JSON.stringify({ type: fed.type }));
+  const kaf = S('המורדים תקפו את העיר, וכתקיפה השנייה השבוע נפגעו עשרה');
+  ok('4.12: a כ-prefixed כתקיפה counts as geo', kaf.type.startsWith('geo'), JSON.stringify({ type: kaf.type }));
+  const insider = S('Illinois Tool Works (ITW): דיווח מ-2024 תיעד רכישה של 635 מניות בידי דירקטור', 'company', ['ITW']);
+  ok('4.12: an insider share purchase is not typed ma', insider.type !== 'ma', JSON.stringify({ type: insider.type }));
+  const cuba = S('קובה: טראמפ אומר שהשיחות עם הוואנה "טובות מאוד" ושארה"ב לא תתנצל; 32 פצצות הוטלו על הנמל');
+  ok('4.12: a Trump statement on Cuba with strikes is geo_statement', cuba.type === 'geo_statement', JSON.stringify({ type: cuba.type }));
+  const iran = S('איראן: עראג׳צ׳י אומר שהכוחות ״טעונים ונעולים״ ושיש מסלול לסיום המלחמה אם וושינגטון תהיה רצינית');
+  ok('4.12: the Araghchi card still types geo_statement', iran.type === 'geo_statement', JSON.stringify({ type: iran.type }));
+}
+
 console.log(failed ? failed + ' FAILURES' : 'ALL PASS');
 process.exit(failed ? 1 : 0);

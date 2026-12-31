@@ -117,6 +117,60 @@ const HE_MAJOR_SHELL = /(?:^|[^א-ת])של\s+(?:[והבלמשכ]{0,2})(?:זכת�
 // (basis points) cannot read as a company. Covers the names Ori listed plus every MEGA constituent.
 const EN_MAJOR = /\b(?:Shell|ExxonMobil|Exxon|Chevron|BP|TotalEnergies|Microsoft|Google|Alphabet|Amazon|Apple|Nvidia|NVIDIA|Meta|Tesla|Broadcom|Oracle|Boeing|Lockheed(?: Martin)?|Walmart|Pfizer)\b/;
 const CONTRACT_MAJOR_BASE = 15, CONTRACT_MAJOR_MAX = 16;
+// ---- whole-word Hebrew keywords (Ori, 31.12.2026) ----
+// A bare Hebrew stem matches inside longer words, and that is how the pr prize token silenced regulatory notices
+// and power-deal headlines. Every keyword below is anchored the same way the prize fix was: no Hebrew letter
+// before or after, with the optional prefixes ה/ב/ו/ל/מ/ש. Inflections that carry meaning are spelled out.
+const W = (stem, suffix) => `(?<![א-ת])[הבולמשכ]{0,2}${stem}${suffix || ''}(?![א-ת])`;
+// A multi-word name is anchored without the prefix class: ארצות הברית and צפון קוריאה are not prefixed words.
+const WB = (phrase) => `(?<![א-ת])${phrase}(?![א-ת])`;
+// A research firm publishes market data and price forecasts. That is not an analyst call on a stock and not a
+// statement of position, so a headline that names one and carries no instrument is macro commentary (Ori, 31.12.2026).
+const RESEARCH_FIRM = /TrendForce|טרנדפורס|DRAMeXchange|Omdia|Counterpoint|\bIDC\b|Gartner|Canalys|Kpler|Wood Mackenzie|Rystad|BloombergNEF|\bBNEF\b|ICIS|Platts|Argus|TechInsights|\bSEMI\b|S&P Global|\bIHS\b|Morningstar|FactSet|LSEG|Refinitiv|Visible Alpha|Zacks|Kalkine|TipRanks|MarketBeat|GuruFocus|StockAnalysis|Seeking Alpha|Bloomberg Intelligence|CEIC|Oxford Institute|\bOIES\b|\bEIA\b|\bOPEC\b|\bIEA\b/;
+// A statement by a senior foreign official on a geopolitical subject is a geo statement even when the headline
+// carries no geo keyword: the actor and the subject decide, not a vocabulary hit (Ori, 31.12.2026). Every list
+// below is anchored with the same whole-word form as the other keywords, because a bare stem inside a longer word
+// is how the geo lane picked up headlines it had no business typing: סין inside סינגפור, מצר inside מצרים, and
+// ברית inside ארצות הברית, which let any US headline with a president pass the subject test.
+const GEO_STATE = new RegExp([
+  W('איראן'), WB('ארה"?ב'), WB('ארה״ב'), WB('ארצות הברית'), W('רוסיה'), W('סין'), W('אוקראינה'), W('ישראל'),
+  W('לבנון'), W('סוריה'), W('עיראק'), W('תימן'), WB("חות'ים"), WB('חות׳ים'), W('סעודיה'), W('קטאר'), W('טורקיה'),
+  W('מצרים'), W('ירדן'), W('פקיסטן'), W('אפגניסטן'), W('ונצואלה'), WB('צפון קוריאה'), W('טייוואן'), W('הורמוז'),
+  W('עזה'), W('חיזבאללה'), W('חמאס'), W('קובה'), W('סודאן'), W('סומליה'), W('לוב'), W('מקסיקו'), W('קנדה'), WB('קוריאה הדרומית'), WB('משמרות המהפכה'), WB('נאט"?ו'), WB('נאט״ו'), WB('האיחוד האירופי'),
+].join('|'));
+// Titles that belong to a state whatever the headline says. A bare נשיא or president does not: a company has a
+// president and a press office has a spokesperson, so those count only next to a state name (Ori, 31.12.2026),
+// and vice president never counts at all.
+const GEO_TITLE_STRONG = /שר החוץ|שרת החוץ|שר הביטחון|ראש הממשלה|מזכיר המדינה|מזכיר ההגנה|הרמטכ|רמטכ|יועץ לביטחון לאומי|שגריר|foreign minister|prime minister|secretary of state|secretary of defense/i;
+const GEO_TITLE_WEAK = /(?<![א-ת])נשיא(?![א-ת])|(?<!vice\s)(?<!Vice\s)\bpresident\b/i;
+// Known state actors, whole word, no places and no duplicate entries.
+const GEO_ACTOR = new RegExp([
+  WB('עראג׳צ׳י'), WB("עראג'צ'י"), WB("עראקצ'י"), W('נתניהו'), W('פוטין'), W('זלנסקי'), W('טראמפ'),
+  W("ח'אמנאי"), W('חמינאי'), WB('בן סלמאן'), W('ארדואן'), WB('א-סיסי'), W('מקרון'),
+].join('|'));
+const GEO_SUBJECT_STRONG = new RegExp([
+  W('מלחמה'), W('לחימה'), WB('הפסקת אש'), W('תקיפ', '(?:ה|ות|ים)?'), W('סנקציות'), W('צבא'), W('צבאי'),
+  W('טילים'), WB('כטב"?ם'), W('גרעין'), WB('משא ומתן'), W('הורמוז'), W('מצר'), W('מיצר', '(?:ים)?'),
+  W('פלישה'), W('נסיגה'), W('התחמשות'), W('איום'), W('כוחות'), W('אמברגו'), W('ברית'), W('פצצות'),
+].join('|'));
+// שיחות alone covers trade talks and earnings calls, so it counts as a geo subject only next to a state name.
+const GEO_TALK = new RegExp(W('שיחות'));
+// A US statement about tariffs, rates, the Fed or the economy stays a macro statement even when it names a
+// country (Ori, 31.12.2026): naming Iran while announcing a tariff is not a geopolitical statement of position.
+const GEO_ECON = new RegExp([W('מכס'), W('מכסים'), W('תעריף', '(?:ים)?'), W('ריבית'), W('הפד'), '\\bFed\\b', 'FOMC',
+  W('אינפלציה'), W('תמ״ג'), '\\bGDP\\b', W('כלכל', '(?:ה|י|ית)?'), W('מטבע'), W('אג״ח'), W('אבטלה'), WB('שוק העבודה')].join('|'));
+const GEO_HARDSUBJ = new RegExp([W('מלחמה'), W('לחימה'), W('תקיפ', '(?:ה|ות|ים)?'), W('טילים'), W('גרעין'), W('הורמוז'), W('פלישה')].join('|'));
+const US_ACTOR = /טראמפ|Trump|וושינגטון|הבית הלבן|ארה"?ב|ארה״ב|ארצות הברית/;
+const nearBy = (t, a, b, win) => { const x = t.match(a), y = t.match(b); return !!(x && y) && Math.abs(x.index - y.index) <= win; };
+function isGeoStatement(t, stmt) {
+  if (!stmt || !GEO_STATE.test(t)) return false;
+  const actor = GEO_ACTOR.test(t) || GEO_TITLE_STRONG.test(t) || nearBy(t, GEO_STATE, GEO_TITLE_WEAK, 30);
+  if (!actor) return false;
+  const subject = GEO_SUBJECT_STRONG.test(t) || nearBy(t, GEO_STATE, GEO_TALK, 30);
+  if (!subject) return false;
+  if (GEO_ECON.test(t) && US_ACTOR.test(t) && !GEO_HARDSUBJ.test(t)) return false;
+  return true;
+}
 // The existing pr keyword test, named so the contract upgrade uses exactly the same test the pr line uses.
 const PR_RE = /משיק|משיקה|מציגה|מציג|מכריז|הכריז|הודיעה|נבחרה|(?<![א-ת])(?<!מפרץ )[הבולמש]{0,2}פרס(?:ים|י)?(?![א-ת])|הוכרה|תורמת|תרומה|מענק|Giving|מקצה|השקעה|משקיעה|תוכנית|פוסט|בלוג|גרסה|מוצר|AI\b/;
 // rank is the article's best market-cap rank (a number, 9999 when unknown), the same value detect() already holds.
@@ -142,7 +196,17 @@ function detect(t, a, rank) {
   if (/דוח שורט|Short report|Hindenburg|Muddy Waters|Citron/i.test(t) && !/לפי דיווח/.test(t)) return { type: 'short_report', base: 58 };
   if (/מצטרפת למדד S&P 500|תתווסף למדד S&P 500|תצטרף למדד S&P 500|הצטרפה למדד S&P 500|נכנסת ל-?S&P 500/.test(t)) return { type: 'index_add', base: 62 };
   // ---- analyst (never push): base low, tiny bumps
-  if (/אומדן|Zacks|(העלה|העלתה|מעלה|העלו) (את )?תחזית EPS|תחזית EPS|הפחית[הו]? (את )?(תחזית|אומדן)|הוריד[הו]? (את )?(תחזית|אומדן)|יעד( מחיר| ה?מחיר)?[^\n]{0,25}\d|מחיר יעד|Overweight|Outperform|Underweight|Underperform|Equal.?Weight|Market Perform|Neutral\b|Buy\b|Sell\b|Hold\b|משדרג|מדרג|הורידה דירוג|העלתה דירוג|מורידה את הדירוג|מעלה את הדירוג|פותח?ת? (בסיקור|בכיסוי)|החלה לסקר|חידשה סיקור|קריאה שניונית|קריאה משנית/.test(t) && !/תוצאות|רבעון/.test(t.slice(0, 50))) {
+  // An analyst call is about one instrument: a rating, a price target, an upgrade, a downgrade or an EPS estimate
+  // for a named stock. A research firm's market data or price forecast is not an analyst call (Ori, 31.12.2026),
+  // so the action now needs a ticker to type as analyst, and the bare "הורידה את תחזית" phrase is gone from the
+  // branch: inside a TrendForce memory-price headline it was a forecast revision, and it silenced the card.
+  const AN_ACTION = new RegExp(
+    'מחיר(?:\\s+ה)?יעד|יעד(?:\\s+ה)?מחיר|' + W('יעד', '') + '[^;\\n]{0,18}(?:דולר|אירו|ליש"ט|\\$)|price target|Overweight|Outperform|Underweight|Underperform|Equal.?Weight|Market Perform|Neutral\\b|Buy\\b|Sell\\b|Hold\\b'
+    + '|משדרג|מדרג|הוריד[הו]? (?:את )?הדירוג|הורידה דירוג|העל[הת][הה]? (?:את )?הדירוג|העלתה דירוג|מורידה את הדירוג|מעלה את הדירוג'
+    + '|הוריד[הו]? (?:את )?ההמלצה|העל[הת][הה]? (?:את )?ההמלצה|שינ[הת][הה]? (?:את )?ההמלצה|Zacks|זאקס|Rank #?\\d'
+    + '|פותח?ת? (?:בסיקור|בכיסוי)|החלה לסקר|חידשה סיקור|קריאה שניונית|קריאה משנית'
+    + '|תחזית EPS|אומדן EPS|(?:הוריד[הו]?|הפחית[הו]?) (?:את )?(?:תחזית|אומדן) EPS');
+  if (AN_ACTION.test(t) && tk.length && !/תוצאות|רבעון/.test(t.slice(0, 50))) {
     let b = 12; const ch = t.match(/מ-?\s?(\d[\d.,]*)\s*ל-?\s?(\d[\d.,]*)/); if (ch) { const p = Math.abs(+ch[2].replace(/,/g, '') / +ch[1].replace(/,/g, '') - 1) * 100; if (p >= 15) b += 10; else if (p >= 8) b += 4; }
     if (/משדרג|מורידה? (את )?הדירוג|הורידה דירוג|downgrade|upgrade/i.test(t)) b += 8;
     if (/שומרת|שמרה|חוזרת על|הותירה|נשאר/.test(t)) b -= 6;
@@ -151,7 +215,7 @@ function detect(t, a, rank) {
     return { type: 'analyst', base: Math.min(b, 38) };
   }
   // ---- insider / dividends / buybacks
-  if (/מכר[וה] מניות|רכש[הו] מניות בהיקף|עסקת פנים|Form 4|קנה מניות ב|מכירת מניות של/.test(t)) return { type: 'insider', base: maxAmt >= 0.1 ? 40 : maxAmt >= 0.02 ? 28 : 8 };
+  if (/מכר[וה] מניות|רכש[הו] מניות בהיקף|עסקת פנים|Form 4|קנה מניות ב|מכירת מניות של|בידי דירקטור|רכיש[הת]? [\d,]{2,} מניות/.test(t)) return { type: 'insider', base: maxAmt >= 0.1 ? 40 : maxAmt >= 0.02 ? 28 : 8 };
   if (/דיבידנד/.test(t)) { if (/הושעה|בוטל|ביטול|הופחת|קיצוץ/.test(t)) return { type: 'dividend_cut', base: 62 }; if (/העלאת הדיבידנד|העלתה את הדיבידנד|הגדילה את הדיבידנד/.test(t) && maxPct >= 10) return { type: 'dividend_hike', base: 36 }; return { type: 'dividend', base: 10 }; }
   if (/רכישה חוזרת|רכישה עצמית|הרשאת רכישה/.test(t)) return { type: 'buyback', base: maxAmt >= 10 ? 52 : maxAmt >= 2 ? 38 : 14 };
   // ---- management
@@ -162,7 +226,7 @@ function detect(t, a, rank) {
   }
   // ---- guidance / earnings
   const raise = /(העלת[הה]?|מעלה|העלאת|מעלות|הועלתה) (את )?(ה)?תחזית|תחזית[^;]{0,25}הועלתה/.test(t), cut = /(קיצו[ץצ]|הפחית[הה]?|הורידה|מורידה|חתכה|חותכת|הפחתת|קיצוץ) (ב|את )?(ה)?תחזית|תחזית[^;]{0,40}מתחת לצפי/.test(t);
-  const earn = !/סקירת [A-Z]/.test(t) && !/שיחת תוצאות|נקבעה|תתקיים|מכחיש|הכחיש|ללא קשר/.test(t) && /תוצאות|דוח|הכנסות|מכירות|EPS|רווח|הפסד|Core FFO/.test(t) && /תוצאות (ה?רבעון|ה?רבעוניות|כספיות|הדוח|שנתיות|Q\d)|דוח(ות)? (רבעוני|שנתי|כספי)|רבעון (ראשון|שני|שלישי|רביעי)|ברבעון|Q[1-4]\b|FY ?\d{2}|הכנסות|רווח (למניה|נקי|תפעולי)|EPS|מכירות (ברבעון|הרבעון)|הפסד (נקי|למניה)/.test(t) && !/מועד פרסום|תפרסם|צפויה לפרסם|יפרסם|שיחת ועידה|ישתתפ|בכנס/.test(t.slice(0, 80));
+  const earn = !/סקירת [A-Z]/.test(t) && !/שיחת תוצאות|נקבעה|תתקיים|מכחיש|הכחיש|ללא קשר/.test(t) && new RegExp('תוצאות|' + W('דוח', '(?:ות)?') + '|הכנסות|מכירות|EPS|' + W('רווח', '(?:ים|י)?') + '|הפסד|Core FFO').test(t) && /תוצאות (ה?רבעון|ה?רבעוניות|כספיות|הדוח|שנתיות|Q\d)|דוח(ות)? (רבעוני|שנתי|כספי)|רבעון (ראשון|שני|שלישי|רביעי)|ברבעון|Q[1-4]\b|FY ?\d{2}|הכנסות|רווח (למניה|נקי|תפעולי)|EPS|מכירות (ברבעון|הרבעון)|הפסד (נקי|למניה)/.test(t) && !/מועד פרסום|תפרסם|צפויה לפרסם|יפרסם|שיחת ועידה|ישתתפ|בכנס/.test(t.slice(0, 80));
   if (/אזהרת רווח|פרסום מוקדם|preannounce/i.test(t)) return { type: 'preannounce', base: 72 };
   const hasRevEps = /הכנסות|מכירות|EPS|רווח (למניה|מתואם|נקי)|Core FFO/.test(t) && /\d/.test(t);
   if ((raise || cut) && !hasRevEps && !/סקירת|Kalkine|צופה|מעריך/.test(t) && tk.length) return { type: 'guidance', base: 64, dir: cut ? -1 : 1 };
@@ -179,7 +243,7 @@ function detect(t, a, rank) {
   if (earn) return { type: 'earnings_headline', base: 8 };
   if (/עמוד הסטטוס|דף הסטטוס|עדכון מצב|סומנו כפתורות|מגה.?ואט|גיגה.?ואט|\bPPA\b|הסכם רכישת חשמל|רכישת חשמל|רכישת אנרגיה/.test(t)) return { type: 'status_or_ppa', base: 14 };
   // ---- M&A
-  if (/רוכש|רכישת|רכישה|נרכש|מיזוג|מתמזג|השתלטות|הצעת רכש|הצעה לרכישה|acquire|acquisition|merger|buyout|take[- ]?private|תמכור את|מוכרת את|מכירת (פעילות|חטיבת|חברת)|פיצול|ספין/.test(t) && !/הנפקה/.test(t.slice(0, 20))) {
+  if (new RegExp(W('רוכש', '(?:ת)?') + '|' + W('רכיש', '(?:ה|ת)') + '|' + W('נרכש', '(?:ה|ו)?') + '|' + W('מיזוג', '(?:ים)?') + '|' + W('מתמזג', '(?:ת|ים|ות)?') + '|' + W('השתלטות') + '|' + W('פיצול', '(?:ים)?') + '|(?<![א-ת])ספין(?![א-ת])|הצעת רכש|הצעה לרכישה|acquire|acquisition|merger|buyout|take[- ]?private|תמכור את|מוכרת את|מכירת (פעילות|חטיבת|חברת)').test(t) && !/הנפקה/.test(t.slice(0, 20)) && !/בידי דירקטור|עסקת פנים|Form 4|רכיש[הת]? [\d,]{2,} מניות/.test(t)) {
     let b = rumor ? 38 : 56; if (/ללא הצעת|אין הצעה|לא הוכרז|לא הודיעה|לא הושלמה|טרם נקבע|ללא הכרזה/.test(t)) b -= 24; if (/נכס|בניין|Square|Street|משרדי|מגרש/.test(t)) b -= 22; const done = /השלימה את|הושלמה|השלמת/.test(t); if (done) b = 50;
     if (maxAmt >= 50) b += 34; else if (maxAmt >= 10) b += 28; else if (maxAmt >= 2) b += 20; else if (maxAmt >= 1) b += 14; else if (maxAmt >= 0.3) b += 6; else b -= 18;
     if (/מימון|תמחור|איגרות חוב|אג"ח|GPU|רכישת (שרתים|שבבים)/.test(t)) return { type: 'financing', base: 28 };
@@ -193,7 +257,7 @@ function detect(t, a, rank) {
   }
   if (/(שלב (2|3)|ניסוי קליני)/.test(t) && /(נכשל|כשל|לא עמד ביעד|עמד ביעד|הצליח|תוצאות חיוביות)/.test(t)) return { type: 'trial', base: /נכשל|כשל|לא עמד/.test(t) ? 70 : 58 };
   if (/FTC|DOJ|משרד המשפט|SEC\b|בית המשפט|שופט|הנציבות האירופית|CMA|בית הדין|רגולטור|ITC|FCC/.test(t)) {
-    const decided = /אישר[הו]?|דחת[הו]?|החליט|קנס|פסק|הכריע|הטיל|הורה|ביטל|חסם|אושרה|הסדר/.test(t) && !/לא פסק|טרם|מבקש|עתירה|דורש|צפוי|עשוי|טוען|לבדיקה|תעריף/.test(t);
+    const decided = /אישר[הו]?|דחת[הו]?|החליט|קנס|(?<![א-ת])פסק(?:ה|ו)?(?![א-ת])|הכריע|הטיל|הורה|ביטל|(?:חסמ(?:ה|ו|ים)?|חסם(?![א-ת]))|אושרה|הסדר/.test(t) && !/לא פסק|טרם|מבקש|עתירה|דורש|צפוי|עשוי|טוען|לבדיקה|תעריף/.test(t);
     if (decided) { let b = 38; if (maxAmt >= 1) b = 66; else if (maxAmt >= 0.1) b = 48; if (/חסם|חוסם|מונע|מאשר את (המיזוג|הרכישה)|אישר את (המיזוג|הרכישה)/.test(t)) b = Math.max(b, 66); return { type: 'legal', base: b }; }
     return { type: 'legal_soft', base: 18 };
   }
@@ -225,13 +289,20 @@ function detect(t, a, rank) {
     }
     if (/OPEC|אופ"?ק|אופק\+/.test(t) && /החליט|הסכימו על|הגדל|הפחת/.test(t) && !/הדגישו|הוולונטריות|אמר|מדגיש/.test(t)) return { type: 'opec', base: 68 };
     if (/מכס(ים)?|סנקציות|אמברגו/.test(t) && /\d+%|הוטלו|הוטל|אושרו|נכנס|חותם|נחתם|הוכרזו/.test(t) && !stmt) return { type: 'tariff', base: 62 };
-    if (/תקיפה|הותקפ|הפצצה|פיצוץ|הפסקת אש|הסכם שלום|הורמוז|מכליות|חסימת מצר|פלישה|הוטבע|הוטבעה|כורה|מוקשים/.test(t)) {
+    if (new RegExp(W('תקיפ', '(?:ה|ות)') + '|הותקפ|הפצצה|(?<![א-ת])פיצוצ(?:ים)?(?![א-ת])|הפסקת אש|הסכם שלום|הורמוז|מכליות|חסימת מצר|פלישה|הוטבע|הוטבעה|(?<![א-ת])כורה(?![א-ת])|מוקשים').test(t)) {
       // 16 clears the normal day floor (T0 10) and sits one point under the weekday night bar (17), so a geo
       // statement is held overnight and released at 07:00 instead of being dropped by the midnight floor reset.
       if (stmt) return { type: 'geo_statement', base: 16 };
       let b = 46; if (/נפט|גז|הורמוז|מכליות|שבבים|מצר|תעלת|ים האדום|נמל/.test(t)) b += 14; if (/הרוגים|הרוג|\d+ (פצועים|ספינות|מכליות)/.test(t)) b += 4; if (rumor) b -= 10;
       return { type: 'geo_hard', base: b };
     }
+    // A research firm's price or market forecast is macro commentary, not a statement of position (Ori,
+    // 31.12.2026). Without this line a TrendForce price forecast that says "מעריכה" typed as macro_statement
+    // and was muted, while the same story worded without the verb pushed.
+    if (RESEARCH_FIRM.test(t)) return { type: 'macro_other_item', base: 14 };
+    // A statement by a senior foreign official on a geopolitical subject takes the geo lane even when the headline
+    // has no geo keyword (Ori, 31.12.2026). Same 16 as the keyword lane, so it is held overnight, not dropped.
+    if (isGeoStatement(t, stmt)) return { type: 'geo_statement', base: 16 };
     if (stmt) return { type: 'macro_statement', base: 10 };
     return { type: 'macro_other_item', base: 14 };
   }
