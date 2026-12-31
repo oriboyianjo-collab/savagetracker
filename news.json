@@ -69764,14 +69764,19 @@
   "כותרת_en": "Airbnb (ABNB): Chesky files Form 144 for a $20 million share sale",
   "summary": "Airbnb (ABNB): צ׳סקי הגיש Form 144 למכירת מניות ב-20 מיליון דולר",
   "summary_en": "Airbnb (ABNB): Chesky files Form 144 for a $20 million share sale",
-  "טקסט": "**Not verified against a primary source**\n\nמייסד Airbnb ומנהלה, בריאן צ׳סקי, הגיש ב-28 בדצמבר הודעת Form 144 על כוונה למכור 109,755 מניות Class A בשווי שוק כולל של 19,991,654 דולר, באמצעות Fidelity Brokerage Services בנאסד״ק. כך דיווח Kalkine.\n\nלפי ההודעה, לחברה 424,579,862 מניות Class A רשומות נכון למועד ההודעה. מדובר בהודעת כוונה ולא בדיווח על מכירה שבוצעה.",
-  "טקסט_en": "**Not verified against a primary source**\n\nAirbnb co-founder and officer Brian Chesky filed a Form 144 notice of proposed sale on December 28 covering 109,755 Class A shares with an aggregate market value of $19,991,654, to be sold on Nasdaq through Fidelity Brokerage Services, Kalkine reported.\n\nThe filing reports 424,579,862 Class A shares outstanding as of the notice date. This is a notice of intent, not a report of a completed sale.",
+  "טקסט": "**Not verified against a primary source**\n\nמייסד Airbnb ומנהלה, בריאן צ׳סקי, הגיש ב-28 בדצמבר הודעת Form 144 על כוונה למכור 109,755 מניות Class A בשווי שוק כולל של 19,991,654 דולר, באמצעות Fidelity Brokerage Services בנאסד״ק. כך דיווח Kalkine.\n\nלפי ההודעה, לחברה 424,579,862 מניות Class A רשומות נכון למועד ההודעה. במועד ההודעה הייתה זו כוונה למכור, ולא דיווח על מכירה שבוצעה.\n\nב-30 בדצמבר דווח כי צ'סקי מכר בפועל מניות Class A בהיקף של 37,871,384 דולר במספר עסקאות ב-28 וב-29 בדצמבר, במחירים שבין 180.6994 ל-183.6521 דולר למניה, במסגרת תוכנית מסחר 10b5-1 שאומצה ב-28 באוגוסט 2026, לפי דיווח ל-SEC כפי שדווח ב-Investing.com.\n",
+  "טקסט_en": "**Not verified against a primary source**\n\nAirbnb co-founder and officer Brian Chesky filed a Form 144 notice of proposed sale on December 28 covering 109,755 Class A shares with an aggregate market value of $19,991,654, to be sold on Nasdaq through Fidelity Brokerage Services, Kalkine reported.\n\nThe filing reports 424,579,862 Class A shares outstanding as of the notice date. At the time of the notice this was an intent to sell, not a report of a completed sale.\n\nOn December 30 it was reported that Chesky actually sold $37,871,384 of Class A stock across several transactions on December 28 and 29, at prices between $180.6994 and $183.6521 per share, under a Rule 10b5-1 trading plan adopted on August 28, 2026, according to an SEC filing as reported by Investing.com.\n",
   "קישור": "https://kalkine.com/news/announcements/brian-chesky-files-form-144-to-sell-109755-airbnb-shares",
   "מקורות": [
    {
     "url": "https://kalkine.com/news/announcements/brian-chesky-files-form-144-to-sell-109755-airbnb-shares",
     "label": "Kalkine, 28 בדצמבר",
     "label_en": "Kalkine, December 28"
+   },
+   {
+    "url": "https://au.investing.com/news/stock-market-news/airbnb-ceo-brian-chesky-sells-379-million-in-stock-93CH-4858470",
+    "label": "Investing.com, 30 בדצמבר 2026",
+    "label_en": "Investing.com, December 30 2026"
    }
   ],
   "source_published_date": "2026-12-28",
@@ -69786,7 +69791,7 @@
   "_translation": {
    "en": {
     "schema_version": 1,
-    "source_hash": "4bb5e97da9dead60c743dfbd80b0e96478333d4545d16e37b8fd27e955dd84af"
+    "source_hash": "440902f3a416890e914cc12ce6f7af96e22a49129b02e6f3a1b90f9a2ff9dee0"
    }
   }
  },
@@ -80067,6 +80072,39 @@
    "en": {
     "schema_version": 1,
     "source_hash": "907f6ec032d23f8638bdbf86d23771a707d56866953f644de32194c91132b5ae"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16910",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "לבנון: מנדט יוניפי\"ל פג ב-31 בדצמבר; גוטרס שיבח את הכוח, שייצא מלבנון עד סוף 2027",
+  "כותרת_en": "Lebanon: UNIFIL mandate expires on December 31; Guterres praises the force, which will leave Lebanon by the end of 2027",
+  "summary": "לבנון: מנדט יוניפי\"ל פג ב-31 בדצמבר; גוטרס שיבח את הכוח, שייצא מלבנון עד סוף 2027",
+  "summary_en": "Lebanon: UNIFIL mandate expires on December 31; Guterres praises the force, which will leave Lebanon by the end of 2027",
+  "טקסט": "**Not verified against a primary source**\n\nמזכיר האו\"ם אנטוניו גוטרס שיבח את פועלה של יוניפי\"ל בלבנון ואמר שכוח השלום \"הציל חיים שאין להם מספר\", עם פקיעת המנדט של הכוח ביום חמישי, 31 בדצמבר 2026, כך דיווחה אל-ג'זירה. לפי הדיווח, גוטרס, שמסיים ביום חמישי גם עשר שנות כהונה כמזכ\"ל האו\"ם, הודה לעשרות אלפי שומרי השלום מ-72 מדינות ששירתו בכוח מאז הקמתו ב-1978.\n\nלפי הדיווח, יוניפי\"ל, שהוקם במרץ 1978 אחרי פלישת ישראל לדרום לבנון, מורשה להמשיך בפעילות מוגבלת במהלך נסיגה בת שנה לפי החלטה 2844 שקיבלה מועצת הביטחון ב-18 בדצמבר, ויסיים את יציאתו מלבנון עד סוף 2027. לפי אל-ג'זירה, לכוח כ-7,500 אנשי סגל, וגוטרס קרא בהצהרתו להפסקה מלאה של הלחימה, לנסיגת כוחות ישראליים מכל השטח שמצפון לקו הכחול ולפירוק כל הארגונים החמושים.\n",
+  "טקסט_en": "**Not verified against a primary source**\n\nUN Secretary-General Antonio Guterres praised the work of UNIFIL in Lebanon, saying the peacekeeping force had \"saved countless lives\", as its mandate expires on Thursday, December 31, 2026, Al Jazeera reported. According to the report, Guterres, who also ends his ten-year tenure as UN chief on Thursday, paid tribute to the tens of thousands of peacekeepers from 72 countries who have served with the force since it was established in 1978.\n\nAccording to the report, UNIFIL, set up in March 1978 after Israel's invasion of southern Lebanon, is authorised to continue limited operations during a year-long withdrawal under Resolution 2844, adopted by the Security Council on December 18, and will complete its withdrawal from Lebanon by the end of 2027. According to Al Jazeera, the force has about 7,500 personnel, and Guterres called in his statement for a full cessation of hostilities, the withdrawal of Israeli forces from all areas north of the Blue Line and the disarmament of all armed groups.\n",
+  "קישור": "https://www.aljazeera.com/news/2026/12/31/guterres-praises-unifil-mission-in-lebanon-as-peacekeepers-mandate-ends",
+  "מקורות": [
+   {
+    "url": "https://www.aljazeera.com/news/2026/12/31/guterres-praises-unifil-mission-in-lebanon-as-peacekeepers-mandate-ends",
+    "label": "אל-ג'זירה ו-AFP, 31 בדצמבר 2026",
+    "label_en": "Al Jazeera and AFP, December 31 2026"
+   }
+  ],
+  "source_published_date": "2026-12-31",
+  "source_date_basis": "Al Jazeera published on Dec 31, 2026 without a clock time, so the header is the date only. Guterres' statement was not read at source, so the unverified marker leads. Fresh, so it pushes.",
+  "תאריך": "2026-12-31",
+  "הועלה": "2026-12-31 09:14",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "fb9fd2eef6e01fae553bba8a1346e7f45e0d4ab6a3e279d36a19e6d8a247cb60"
    }
   }
  }
