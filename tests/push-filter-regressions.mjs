@@ -650,5 +650,36 @@ for (const withState of [false, true]) {
   }
 }
 
+
+// --- 4.10 the pr "prize" token is a whole word (Ori, 31.12.2026) ---
+// The bare substring פרס used to match inside פרסם / פרסום / קומפרסיה / היפרסקיילר and even inside
+// "המפרץ הפרסי", typing regulatory notices and power-deal headlines as press releases and silencing them.
+{
+  const words = [
+    ['פרס', true], ['הפרס', true], ['בפרס', true], ['פרסים', true], ['בפרסים', true], ['פרסי', true],
+    ['פרסם', false], ['פרסמה', false], ['פרסום', false], ['קומפרסיה', false], ['היפרסקיילר', false],
+  ];
+  for (const [w, want] of words) {
+    ok('4.10: the pr token ' + (want ? 'matches ' : 'does not match ') + w,
+      ps.PR_RE.test('חברה מסרה הודעה על ' + w + ' בעניין החוזה') === want, w);
+  }
+  ok('4.10: "המפרץ הפרסי" is not read as a prize', ps.PR_RE.test('המפרץ הפרסי') === false);
+  ok('4.10: "מהמפרץ הפרסי" is not read as a prize', ps.PR_RE.test('מהמפרץ הפרסי') === false);
+
+  // end to end: a regulatory notice that says פרסם is no longer a pr card, and it is eligible
+  const item = (id, over = {}) => ({ 'מזהה': id, category: 'company', 'תאריך': '2026-12-01', 'הועלה': '2026-12-01 12:00', 'מקורות': [{ label: 'Reuters' }], ...over });
+  const S = (a) => ps.score(ps.toScorerArticle(a), { rank: RANK });
+  const notice = item('pr-notice', { symbols: ['DUK'], 'כותרת': 'דיוק אנרג׳י (DUK): ה-NRC פרסם את טיוטת הסקירה הסביבתית להיתר האתר המוקדם בבילוז קריק, וההערות יתקבלו עד 22 בפברואר' });
+  const noticeSc = S(notice);
+  ok('4.10: an NRC notice headline is no longer typed pr', noticeSc.type !== 'pr', JSON.stringify({ type: noticeSc.type, score: noticeSc.score }));
+  ok('4.10: an NRC notice headline is eligible', noticeSc.ineligible === false, JSON.stringify({ type: noticeSc.type, score: noticeSc.score }));
+
+  const prize = item('pr-prize', { symbols: ['PAYX'], 'כותרת': 'Paychex (PAYX): ‏WISE ו-SixFifty זכו בפרסי כסף של Brandon Hall' });
+  ok('4.10: a prize headline is still typed pr', S(prize).type === 'pr', JSON.stringify({ type: S(prize).type }));
+
+  const hyperscaler = item('pr-hyp', { symbols: ['XEL'], 'כותרת': 'אקסל אנרג׳י (XEL): הסכם עם היפרסקיילר לאספקת חשמל למרכז נתונים' });
+  ok('4.10: a hyperscaler headline is not typed pr', S(hyperscaler).type !== 'pr', JSON.stringify({ type: S(hyperscaler).type }));
+}
+
 console.log(failed ? failed + ' FAILURES' : 'ALL PASS');
 process.exit(failed ? 1 : 0);

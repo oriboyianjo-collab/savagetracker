@@ -118,7 +118,7 @@ const HE_MAJOR_SHELL = /(?:^|[^א-ת])של\s+(?:[והבלמשכ]{0,2})(?:זכת�
 const EN_MAJOR = /\b(?:Shell|ExxonMobil|Exxon|Chevron|BP|TotalEnergies|Microsoft|Google|Alphabet|Amazon|Apple|Nvidia|NVIDIA|Meta|Tesla|Broadcom|Oracle|Boeing|Lockheed(?: Martin)?|Walmart|Pfizer)\b/;
 const CONTRACT_MAJOR_BASE = 15, CONTRACT_MAJOR_MAX = 16;
 // The existing pr keyword test, named so the contract upgrade uses exactly the same test the pr line uses.
-const PR_RE = /משיק|משיקה|מציגה|מציג|מכריז|הכריז|הודיעה|נבחרה|פרס|הוכרה|תורמת|תרומה|מענק|Giving|מקצה|השקעה|משקיעה|תוכנית|פוסט|בלוג|גרסה|מוצר|AI\b/;
+const PR_RE = /משיק|משיקה|מציגה|מציג|מכריז|הכריז|הודיעה|נבחרה|(?<![א-ת])(?<!מפרץ )[הבולמש]{0,2}פרס(?:ים|י)?(?![א-ת])|הוכרה|תורמת|תרומה|מענק|Giving|מקצה|השקעה|משקיעה|תוכנית|פוסט|בלוג|גרסה|מוצר|AI\b/;
 // rank is the article's best market-cap rank (a number, 9999 when unknown), the same value detect() already holds.
 function isContractMajor(t, tk, rank, maxAmt) {
   if (maxAmt > 0) return false;                                             // a disclosed amount stays big_contract / pr
