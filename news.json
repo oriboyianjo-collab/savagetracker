@@ -75500,5 +75500,40 @@
     "source_hash": "6fed9a1dd7354132c5cc09c96379499211bccf2869a87baf453dc09b96a13969"
    }
   }
+ },
+ {
+  "מזהה": "n-16983",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "C.H. Robinson (CHRW): דמי הביטוח ל-2027 צפויים לעלות בכ-15 מיליון דולר, מבנה הכיסוי ללא שינוי",
+  "כותרת_en": "C.H. Robinson (CHRW): 2027 insurance premium seen up about $15 million, coverage structure unchanged",
+  "summary": "C.H. Robinson (CHRW): דמי הביטוח ל-2027 צפויים לעלות בכ-15 מיליון דולר, מבנה הכיסוי ללא שינוי",
+  "summary_en": "C.H. Robinson (CHRW): 2027 insurance premium seen up about $15 million, coverage structure unchanged",
+  "טקסט": "חברת C.H. Robinson Worldwide פרסמה ב-31 בדצמבר עדכון על חידוש תוכנית הביטוח שלה לשנת 2027. לפי ההודעה, דמי הביטוח בגין אחריות רכב מותנית ואחריות עודפת לנזקי גוף צפויים לעלות בכ-15 מיליון דולר לעומת 2026, ותקרות הביטוח ומבנה ההשתתפות העצמית לא השתנו באופן מהותי.\n\nהחברה צופה שעלות דמי הביטוח ב-2027 תישאר מתחת ל-25 נקודות בסיס מסך ההכנסות שלה. העדכון מתייחס לתוכנית הביטוח העצמאית של החברה ואינו כולל השפעה אפשרית כלשהי מהרכישה המוצעת של RXO.\n\nסמנכ״ל הכספים דיימון לי אמר שהחברה מרוצה מהשלמת החידוש עם עלייה סבירה וניתנת לניהול בתעריפים ובשמירה על מבנה הכיסוי. לדבריו, תוצאת החידוש משקפת את הערכת שוק הביטוח את פרופיל הסיכון העתידי של החברה, בין היתר בזכות הטכנולוגיה שלה, יכולות ניהול הסיכונים והשיפורים בבחינת המובילים בשלוש השנים האחרונות. לי הוסיף שהחברה בטוחה ביכולתה לנהל את עליית מחירי הביטוח באמצעים של תמחור ופריון.",
+  "טקסט_en": "C.H. Robinson Worldwide published an update on December 31 on its 2027 insurance renewal. The release says its contingent automobile liability and excess casualty premium for 2027 is expected to increase by approximately $15 million compared with 2026, with no material change to its insurance limits or deductible structure.\n\nThe company expects its 2027 contingent auto liability and excess casualty premium costs to remain below 25 basis points of total revenues. The update reflects C.H. Robinson's standalone insurance program and excludes any potential impact from the proposed acquisition of RXO.\n\nChief financial officer Damon Lee said the company was pleased to complete the renewal with a reasonable and manageable increase in rates while maintaining its insurance tower. He said the outcome reflects the insurance market's assessment of its forward-looking risk profile, supported by its technology, risk management and the enhancements to its carrier vetting over the past three years, and that the company is confident it can manage insurance inflation through pricing and productivity initiatives.",
+  "קישור": "https://www.businesswire.com/news/home/20261231935458/en/C.H.-Robinson-Provides-Update-on-2027-Insurance-Renewal",
+  "מקורות": [
+   {
+    "url": "https://www.businesswire.com/news/home/20261231935458/en/C.H.-Robinson-Provides-Update-on-2027-Insurance-Renewal",
+    "label": "C.H. Robinson, 31 בדצמבר 2026 (Business Wire)",
+    "label_en": "C.H. Robinson, December 31 2026 (Business Wire)"
+   }
+  ],
+  "source_published_date": "2026-12-31",
+  "source_date_basis": "The C.H. Robinson release issued through Business Wire on December 31, 2026 was read directly, so the card takes no marker. It is a press release only: no Form 8-K was filed on December 31, the company's latest 8-K being December 18 (Item 5.02), so the figures are the company's own renewal estimates and not an SEC-furnished disclosure. The $15 million and the 25 basis point ceiling are the company's characterisations and are kept as such. The RXO exclusion is the company's own caveat and is stated rather than resolved. Same-day item, so no history insert and push on.",
+  "תאריך": "2026-12-31",
+  "הועלה": "2026-12-31 16:26",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "CHRW"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "8e219f6b03a17e7d504ce01dd4765986cbd41100a1f1990cce5e2a4e60512b98"
+   }
+  }
  }
 ]
