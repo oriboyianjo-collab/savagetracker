@@ -81180,5 +81180,45 @@
     "source_hash": "139bfc9993a2dd0080391db9a8623d7d792f6243867d5f2b033cc59619067d4f"
    }
   }
+ },
+ {
+  "מזהה": "n-16940",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "IQVIA (IQV): נושא משרה מכר 7,868 מניות בכ-2.14 מיליון דולר, 59 אחוזים מאחזקתו הישירה",
+  "כותרת_en": "IQVIA (IQV): an officer sold 7,868 shares for about $2.14 million, 59 percent of his direct holding",
+  "summary": "IQVIA (IQV): נושא משרה מכר 7,868 מניות בכ-2.14 מיליון דולר, 59 אחוזים מאחזקתו הישירה",
+  "summary_en": "IQVIA (IQV): an officer sold 7,868 shares for about $2.14 million, 59 percent of his direct holding",
+  "טקסט": "נושא משרה ב-IQVIA, וו. ריצ'רד סטאב, מכר ב-22 בדצמבר 7,868 מניות רגילות בשתי עסקאות, לפי דיווח טופס 4 שהחברה הגישה לרשות ניירות הערך האמריקנית ב-23 בדצמבר. 7,228 מניות נמכרו במחיר ממוצע משוקלל של 271.45 דולר ו-640 מניות במחיר ממוצע משוקלל של 272.07 דולר. לפי החישוב מהמחירים בטופס, התמורה ברוטו עמדה על כ-2.14 מיליון דולר.\n\nלפי הטופס, סטאב החזיק 13,312 מניות במישרין לפני המכירה ו-5,444 מניות אחריה, כלומר המכירה צמצמה את אחזקתו הישירה ב-59.1 אחוזים. הטופס מגדיר אותו כנושא משרה; לפי הדיווח, הוא עומד בראש חטיבת המחקר והפיתוח של החברה. המניות היו בבעלותו הישירה, ולא אופציות או יחידות מוגבלות.",
+  "טקסט_en": "An IQVIA officer, W. Richard Staub, sold 7,868 common shares on December 22 in two transactions, according to a Form 4 the company filed with the SEC on December 23. Of those, 7,228 shares were sold at a weighted average of $271.45 and 640 shares at a weighted average of $272.07. On the filing's prices the gross proceeds came to about $2.14 million.\n\nAccording to the filing, Staub held 13,312 shares directly before the sale and 5,444 after it, so the sale cut his direct holding by 59.1 percent. The filing lists him as an officer; the report says he heads the company's research and development solutions business. The shares were held directly, not as options or restricted units.",
+  "קישור": "https://www.sec.gov/Archives/edgar/data/1478242/000162828026081179/wk-form4_1798063516.xml",
+  "מקורות": [
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/1478242/000162828026081179/wk-form4_1798063516.xml",
+    "label": "טופס 4, רשות ניירות הערך האמריקנית, 23 בדצמבר 2026",
+    "label_en": "Form 4, US SEC, December 23 2026"
+   },
+   {
+    "url": "https://www.americanbankingnews.com/2026/12/27/iqvia-nyse-iqv-executive-sells-more-than-half-of-direct-stake.html",
+    "label": "אמריקן בנקינג ניוז, 27 בדצמבר 2026",
+    "label_en": "American Banking News, December 27 2026"
+   }
+  ],
+  "source_published_date": "2026-12-23",
+  "source_date_basis": "The Form 4 was filed on December 23, 2026 for transactions on December 22, and it was read directly, so no marker. More than 18 hours old, so it goes in at its filing date without a push.",
+  "תאריך": "2026-12-23",
+  "הועלה": "2026-12-31 11:26",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "IQV"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "bb6a078d93b0fc77ad701286d2bc30a45cb48c6b8227b7566f9838df20ab7da1"
+   }
+  }
  }
 ]
