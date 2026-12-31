@@ -71753,29 +71753,34 @@
   "כותרת_en": "Palantir (PLTR): William Blair analyst puts Maven annualized revenue above $1 billion, seen at $2 billion in 2027",
   "summary": "Palantir (PLTR): אנליסט William Blair מעריך הכנסות Maven שנתיות של מיליארד דולר, ושתי מיליארדים ב-2027",
   "summary_en": "Palantir (PLTR): William Blair analyst puts Maven annualized revenue above $1 billion, seen at $2 billion in 2027",
-  "טקסט": "**Not verified against a primary source**\n\nהאנליסט לואי די-פלמה מ-William Blair אמר כי שיעור ההכנסה השנתית של Palantir מחוזה Maven Smart System של משרד ההגנה האמריקני חצה מיליארד דולר, וכי הוא צפוי להגיע לשני מיליארד דולר בשנה הבאה, כך דיווח MarketWatch ב-30 בדצמבר 2026. לפי הדיווח, די-פלמה אמר כי הכנסות החברה צפויות להיות \"לוהטות\" ב-2027, וציין את הפופולריות של המערכת בקרב הממשל האמריקני ואת העניין בה בפולין.\n\nמדובר בהערכת אנליסט ולא בנתון שפרסמה החברה.\n",
-  "טקסט_en": "**Not verified against a primary source**\n\nWilliam Blair analyst Louie DiPalma said the annualized revenue run-rate for Palantir's U.S. Defense Department Maven Smart System contract has crossed $1 billion and will likely reach $2 billion next year, MarketWatch reported on December 30, 2026. According to the report, DiPalma said the company's revenue is set to be \"scorching hot\" in 2027, and noted the system's popularity with the U.S. government and interest from Poland.\n\nThis is an analyst's estimate, not a figure the company published.\n",
+  "טקסט": "**Not verified against a primary source**\n\nהאנליסט לואי די-פלמה מ-William Blair אמר כי שיעור ההכנסה השנתית של Palantir מחוזה Maven Smart System של משרד ההגנה האמריקני חצה מיליארד דולר, וכי הוא צפוי להגיע לשני מיליארד דולר בשנה הבאה, כך דיווח MarketWatch ב-30 בדצמבר 2026. לפי הדיווח, די-פלמה אמר כי הכנסות החברה צפויות להיות \"לוהטות\" ב-2027, וציין את הפופולריות של המערכת בקרב הממשל האמריקני ואת העניין בה בפולין. לפי אותו פתק, הצמיחה היא בשיעור של 158% לעומת השנה הקודמת, החלטת תקציב מתמשכת שאושרה בדצמבר מספקת עד 568 מיליון דולר למימון Maven מדצמבר ועד מרץ, ומשרד ההגנה מבקש להפוך את Maven למערכת ההפעלה הארגונית התקנית שלו לתכנון קרבי, כאשר פולין, בריטניה ונאט״ו פורסות את המערכת.\n\nמדובר בהערכת אנליסט ולא בנתון שפרסמה החברה.",
+  "טקסט_en": "**Not verified against a primary source**\n\nWilliam Blair analyst Louie DiPalma said the annualized revenue run-rate for Palantir's U.S. Defense Department Maven Smart System contract has crossed $1 billion and will likely reach $2 billion next year, MarketWatch reported on December 30, 2026. According to the report, DiPalma said the company's revenue is set to be \"scorching hot\" in 2027, and noted the system's popularity with the U.S. government and interest from Poland. The same note puts the growth at 158% from a year earlier, says a continuing resolution passed in December provides up to $568 million of Maven funding from December through March, and says the Pentagon is seeking to make Maven its standard enterprise operating system for battlefield planning, with Poland, the UK and NATO rolling the system out.\n\nThis is an analyst's estimate, not a figure the company published.",
   "קישור": "https://www.marketwatch.com/story/palantir-deepens-u-s-defense-ties-with-pentagon-ai-revenue-set-to-double-in-2027-analyst-says-dafd1550",
   "מקורות": [
    {
     "url": "https://www.marketwatch.com/story/palantir-deepens-u-s-defense-ties-with-pentagon-ai-revenue-set-to-double-in-2027-analyst-says-dafd1550",
     "label": "MarketWatch, 30 בדצמבר 2026",
     "label_en": "MarketWatch, December 30 2026"
+   },
+   {
+    "url": "https://finance.yahoo.com/technology/article/palantir-stock-hits-record-high-as-its-biggest-pentagon-contract-surges-133636052.html",
+    "label": "Yahoo Finance, 31 בדצמבר 2026",
+    "label_en": "Yahoo Finance, December 31 2026"
    }
   ],
   "source_published_date": "2026-12-30",
-  "source_date_basis": "MarketWatch published at 3:11 p.m. Eastern on Dec 30, 22:11 in Israel, which the card uses. The figures are the analyst's, relayed by MarketWatch rather than read from a William Blair note, so the unverified marker leads.",
+  "source_date_basis": "MarketWatch published at 3:11 p.m. Eastern on Dec 30, 22:11 in Israel, which the card uses. The figures are the analyst's, relayed by MarketWatch rather than read from a William Blair note, so the unverified marker leads. Enriched in place on December 31 with the 158% growth rate, the up to $568 million of December continuing-resolution funding for Maven from December through March, and the standard-operating-system framing with Poland, the UK and NATO, all from Yahoo Finance's account of the same note; the ID and timestamp are unchanged and the analyst class is push-off.",
   "תאריך": "2026-12-30 22:11",
-  "הועלה": "2026-12-30 23:12",
-  "history_insert": false,
-  "suppress_push": false,
+  "הועלה": "2026-12-31 15:58",
+  "history_insert": true,
+  "suppress_push": true,
   "symbols": [
    "PLTR"
   ],
   "_translation": {
    "en": {
     "schema_version": 1,
-    "source_hash": "09ea46a1994068927dd15dfbbfcc45f1146569beef068f0712180a46c1a86b52"
+    "source_hash": "56a139888de0ee5f6a88a0eaf60418fa66d5bc2ccfc9b2b35f64cb45befeabe5"
    }
   }
  },
@@ -75262,6 +75267,127 @@
    "en": {
     "schema_version": 1,
     "source_hash": "1a4fda1919eabbc33935d7710ab7c5e05809996990e74c6de76f4e46bd378726"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16977",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "זיכרון: מחירי החוזים של DRAM נעצרו בדצמבר אחרי שמונה חודשי עליות, ו-TrendForce הורידה את תחזית הרבעון הראשון ל-0%–5%",
+  "כותרת_en": "Memory: December DRAM contract prices stall after eight months of gains, and TrendForce cuts its first-quarter forecast to 0%-5%",
+  "summary": "זיכרון: מחירי החוזים של DRAM נעצרו בדצמבר אחרי שמונה חודשי עליות, ו-TrendForce הורידה את תחזית הרבעון הראשון ל-0%–5%",
+  "summary_en": "Memory: December DRAM contract prices stall after eight months of gains, and TrendForce cuts its first-quarter forecast to 0%-5%",
+  "טקסט": "**Not verified against a primary source**\n\nמחירי החוזים של זיכרון DRAM כללי למחשבים אישיים נשארו זהים בדצמבר, לראשונה אחרי שמונה חודשים רצופים של עליות. מחיר החוזה הקבוע הממוצע של DDR4 בנפח 8 ג'יגה-ביט (Gb) עמד על 28 דולר, כמו בנובמבר, לאחר שעלה מ-13 דולר במרץ.\n\nבמקביל ירד מחיר החוזה של NAND מסוג MLC בנפח 128 ג'יגה-ביט ל-24.25 דולר, ירידה של כ-14% לעומת נובמבר וחודש שני של ירידות, בחזרה לרמה של אפריל.\n\nלפי TrendForce, הירידה נובעת מעלייה במלאי אצל יצרניות המחשבים, שנאמד ב-12 עד 15 שבועות, מהורדת תחזיות ביקוש ל-2027 ומהגבלות היצוא האמריקאיות שמכבידות על הביקוש בשרתים. החברה הורידה את תחזית עליית המחירים של DRAM למחשבים לרבעון הראשון של 2027 לטווח של 0% עד 5%, אחרי שבפרסום מ-29 בדצמבר העריכה עלייה של 3% עד 8%. בין החברות החשופות לכך נמצאות מיקרון, SK הייניקס וסמסונג.\n\nהמשך לידיעה n-16847",
+  "טקסט_en": "**Not verified against a primary source**\n\nContract prices for general-purpose PC DRAM were unchanged in December, the first month without an increase after eight consecutive monthly gains. The average fixed contract price for 8Gb DDR4 held at $28, the same as November, after rising from $13 in March.\n\nThe contract price for 128Gb MLC NAND fell to $24.25, down about 14% from November and a second consecutive monthly decline, back to its April level.\n\nTrendForce attributes the stall to rising inventories at PC makers, now at 12 to 15 weeks, cuts to 2027 demand forecasts and US export restrictions weighing on server demand. The firm cut its forecast for PC DRAM price gains in the first quarter of 2027 to 0% to 5%, after estimating a 3% to 8% increase in its December 29 release. Micron, SK Hynix and Samsung are the names most exposed.\n\nFollow-up to n-16847",
+  "קישור": "https://www.trendforce.com/research/download/RP261231CP",
+  "מקורות": [
+   {
+    "url": "https://www.yna.co.kr/view/AKR20261231150300003?section=economy%2Fall",
+    "label": "יונהאפ, 31 בדצמבר 2026",
+    "label_en": "Yonhap, December 31 2026"
+   },
+   {
+    "url": "https://finance.biggo.com/news/c24a5acd-357c-4079-87b3-79458bcdc9d7",
+    "label": "BigGo Finance, 31 בדצמבר 2026",
+    "label_en": "BigGo Finance, December 31 2026"
+   }
+  ],
+  "source_published_date": "2026-12-31",
+  "source_date_basis": "TrendForce's December contract-price release is dated December 31, 2026 but sits behind a paywall, so the figures here come from Yonhap's report on the DRAMeXchange data of December 31 and BigGo's summary of the same release, and the unverified marker leads. The cut to a 0% to 5% first-quarter forecast is a revision of the 3% to 8% the firm published on December 29, which is carded as n-16847. Same-day item, so no history insert and push on.",
+  "תאריך": "2026-12-31",
+  "הועלה": "2026-12-31 15:55",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "be04549595b75fb736123608731d9cc0950091a210766161b832a6cc05022e20"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16978",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "אפל (AAPL): בית משפט בהולנד קבע שאפל חסמה את אפליקציית Rave בטענת תוכנה זדונית בלי הוכחה, וחייב אותה לתקן את ההודעה",
+  "כותרת_en": "Apple (AAPL): Dutch court finds Apple blocked the Rave app as malware without proof and orders it to correct the warning",
+  "summary": "אפל (AAPL): בית משפט בהולנד קבע שאפל חסמה את אפליקציית Rave בטענת תוכנה זדונית בלי הוכחה, וחייב אותה לתקן את ההודעה",
+  "summary_en": "Apple (AAPL): Dutch court finds Apple blocked the Rave app as malware without proof and orders it to correct the warning",
+  "טקסט": "**Not verified against a primary source**\n\nבית המשפט המחוזי באמסטרדם קבע בפסק דין מ-4 בדצמבר, שהתפרסם השבוע, כי אפל פעלה שלא כדין כשאמרה למשתמשי מק בהולנד שאפליקציית Rave מכילה תוכנה זדונית. בית המשפט חייב את אפל להסיר את ההודעות ולשלוח דואר אלקטרוני מתקן למשתמשים ההולנדיים, עם קנס של 10,000 אירו ועד 500,000 אירו ליום של אי-ציות.\n\nלפי בית המשפט, אפל ביססה את הטענה רק על קומץ ביקורות אנונימיות, וכי אלה אינן אומרות דבר על תוכנה זדונית. בית המשפט קבע שאין לו סמכות לדון בדרישותיה של Rave להחזיר את האפליקציה לחנות האפליקציות או לאשר אותה בחתימה, שכן אלה שייכות לבתי המשפט באירלנד, וסירב לאסור על אפל הצהרות דומות בעתיד.\n\nלפי Rave, אפל הסירה את האזהרה ב-22 בדצמבר ושלחה מאז דואר אלקטרוני למשתמשים ההולנדיים. אפל מסרה שהיא דוחה את ״ההאשמות חסרות הבסיס״ של Rave, ולפיה האפליקציה הוסרה בשל הפרות חוזרות של ההנחיות, ובהן אירוח והפצה של תוכן פורנוגרפי ותוכן פיראטי ותלונות משתמשים בנוגע לחומרים של התעללות מינית בילדים. תביעות ההגבלים העסקיים של Rave נמשכות בארה״ב ובמדינות נוספות.",
+  "טקסט_en": "**Not verified against a primary source**\n\nThe Amsterdam District Court found in a December 4 judgment, publicised this week, that Apple acted unlawfully when it told Mac users in the Netherlands that the Rave app contained malware. The court ordered Apple to remove the notifications and email a correction to Dutch users, with a penalty of 10,000 euros and up to 500,000 euros for each day it failed to comply.\n\nThe court said Apple supported the claim only with a handful of anonymous reviews, and that those say nothing about malware. It held that it had no jurisdiction over Rave's demands to be reinstated in the App Store or to have the app notarised, which belong in Irish courts, and it declined to bar Apple from making similar statements in future.\n\nRave says Apple removed the warning on December 22 and has since emailed Dutch users. Apple said it rejects what it called Rave's baseless allegations, and says the app was removed for repeated guideline violations, including hosting and sharing pornographic and pirated content and user complaints about child sexual abuse material. Rave's antitrust lawsuits continue in the United States and elsewhere.",
+  "קישור": "https://appleinsider.com/articles/26/12/30/rave-might-stream-porn-but-a-court-says-it-isnt-malware",
+  "מקורות": [
+   {
+    "url": "https://appleinsider.com/articles/26/12/30/rave-might-stream-porn-but-a-court-says-it-isnt-malware",
+    "label": "AppleInsider, 30 בדצמבר 2026",
+    "label_en": "AppleInsider, December 30 2026"
+   },
+   {
+    "url": "https://www.macrumors.com/2026/12/31/apple-blocked-app-malware-without-proof/",
+    "label": "MacRumors, 31 בדצמבר 2026",
+    "label_en": "MacRumors, December 31 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "The judgment is dated December 4, 2026 and was publicised by Rave this week; the first reporting was AppleInsider on December 30 at 10:09 Eastern, with MacRumors following on December 31. The judgment itself was not read, only the two accounts and the translation Rave published, so the unverified marker leads. Header at the first reporting date, which makes it more than 18 hours old, so a history insert with no push.",
+  "תאריך": "2026-12-30",
+  "הועלה": "2026-12-31 15:55",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "AAPL"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "d6d732aa2b1dd0445d7272f868bb45081b1932ad1f2d358f40aa14b0c154a45a"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16979",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "איראן: עראג׳צ׳י אומר שהכוחות ״טעונים ונעולים״ ושיש מסלול לסיום המלחמה אם וושינגטון תהיה רצינית",
+  "כותרת_en": "Iran: Araghchi says the armed forces are \"locked and loaded\" and that a path to ending the war exists if Washington is serious",
+  "summary": "איראן: עראג׳צ׳י אומר שהכוחות ״טעונים ונעולים״ ושיש מסלול לסיום המלחמה אם וושינגטון תהיה רצינית",
+  "summary_en": "Iran: Araghchi says the armed forces are \"locked and loaded\" and that a path to ending the war exists if Washington is serious",
+  "טקסט": "**Not verified against a primary source**\n\nשר החוץ של איראן, עבאס עראג׳צ׳י, אמר ב-31 בדצמבר כי איראן שמעה שייתכן סבב תקיפות נוסף, וכי הכוחות המזוינים שלה ״טעונים ונעולים״ להתמודד עם כל תוקפנות חדשה. את הדברים אמר במסיבת עיתונאים בבית ספר במינאב, שבו לפי הרשויות המקומיות נהרגו לפחות 156 בני אדם בתקיפת טילים אמריקאית בפברואר.\n\nלדבריו, תקיפה אמריקאית חדשה תחתור תחת המאמצים לסיים את המלחמה ותסכן את כל האזור, וכי מתנהל דיאלוג בין מדינות האזור שיש מי שמבקש להרוס אותו. לפי Iran International, עראג׳צ׳י הוסיף כי בוושינגטון לא רואים רצינות אמיתית בניהול המשא ומתן, וכי ״אם ארה״ב תהיה רצינית, יש דרך לסיים את המלחמה״.\n\nהדברים באו לאחר שדווח כי טראמפ כינס את צוות הביטחון הלאומי ב-30 בדצמבר ושקל לחדש פעולות לחימה נרחבות באיראן, ולקראת פגישה שתתקיים ביום שני, 4 בינואר, בטהראן בין בכירים מסעודיה, טורקיה ופקיסטן לבין גורמים איראניים. מחירי הנפט עלו על רקע הדיווחים, כאשר ה-BBC דיווח על עלייה של יותר מ-6% בברנט ורויטרס על יותר מ-4%.\n\nהמשך לידיעה n-16903\nהמשך לידיעה n-16930",
+  "טקסט_en": "**Not verified against a primary source**\n\nIran's foreign minister, Abbas Araghchi, said on December 31 that Iran has heard there could be another round of strikes and that its armed forces are \"locked and loaded to confront any new aggression\". He spoke at a news conference at a school in Minab, where local authorities say at least 156 people were killed in a US missile strike in February.\n\nHe said a new US attack would undermine efforts to end the war and endanger the whole region, and that a dialogue is under way between the countries of the region that spoilers want to destroy. According to Iran International, he added that Washington has shown no real seriousness in the negotiations and that \"if the United States is serious, there is a way to end it\".\n\nThe remarks followed reports that Trump convened his national security team on December 30 and weighed resuming major combat operations in Iran, and came ahead of a meeting in Tehran on Monday, January 4, between senior officials from Saudi Arabia, Turkey and Pakistan and Iranian officials. Oil prices rose on the reports, with the BBC putting Brent's gain above 6% and Reuters above 4%.\n\nFollow-up to n-16903\nFollow-up to n-16930",
+  "קישור": "https://www.bbc.com/news/articles/c6zjjnpp0nmko",
+  "מקורות": [
+   {
+    "url": "https://www.bbc.com/news/articles/c6zjjnpp0nmko",
+    "label": "BBC, 31 בדצמבר 2026",
+    "label_en": "BBC, December 31 2026"
+   },
+   {
+    "url": "https://www.nbcnews.com/world/middle-east/iran-says-new-us-attack-threaten-whole-region-rcna617211",
+    "label": "רויטרס דרך NBC, 31 בדצמבר 2026",
+    "label_en": "Reuters via NBC, December 31 2026"
+   },
+   {
+    "url": "https://www.iranintl.com/en/202612314029",
+    "label": "Iran International, 31 בדצמבר 2026",
+    "label_en": "Iran International, December 31 2026"
+   }
+  ],
+  "source_published_date": "2026-12-31",
+  "source_date_basis": "Araghchi's news conference was reported on December 31, 2026 by the BBC and by Reuters through NBC, which is where the quotes on the strikes and the oil move come from; his remarks that Washington is not serious and that there is a way to end the war if the US is serious are carried by Iran International from the same conference. No transcript or Iranian foreign ministry text was read, so the unverified marker leads. The card is a follow-up to n-16903 on the strike deliberation and to n-16930 on the Tehran meeting of January 4. The oil move is reported with the two outlets' differing figures rather than one number. Same-day item, so no history insert and push on.",
+  "תאריך": "2026-12-31",
+  "הועלה": "2026-12-31 15:55",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "358b50ea4ed9ffd1f3babcd4a7cb4ac59050563d826bef849f6e6aeb4b7fcf22"
    }
   }
  }
