@@ -74948,5 +74948,40 @@
     "source_hash": "3f46e6591a032aee833e6704fdc09c8ecf632b9fd1dcc95bb1cc691ec3c62a4d"
    }
   }
+ },
+ {
+  "מזהה": "n-16968",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Flex (FLEX): Axiom Solutions הגדילה את מסגרת האשראי המסתובבת ל-1.4 מיליארד דולר לפני השלמת הפיצול",
+  "כותרת_en": "Flex (FLEX): Axiom raises its revolving credit facility to $1.4 billion ahead of the spin-off",
+  "summary": "Flex (FLEX): Axiom Solutions הגדילה את מסגרת האשראי המסתובבת ל-1.4 מיליארד דולר לפני השלמת הפיצול",
+  "summary_en": "Flex (FLEX): Axiom raises its revolving credit facility to $1.4 billion ahead of the spin-off",
+  "טקסט": "Axiom Solutions International, החברה הבת המלאה של Flex שנמצאת בדרך לפיצול, חתמה ב-21 בדצמבר על תיקון מס' 1 להסכם האשראי שלה, והוסיפה התחייבויות אשראי מסובב בהיקף של 135 מיליון דולר מבנק רויאל בנק אוף קנדה ומבנק Regions. בכך גדלה מסגרת האשראי המסתובבת המובטחת של Axiom מ-1.265 מיליארד דולר ל-1.4 מיליארד דולר.\n\nההתחייבויות החדשות נושאות את אותם תנאים כמו ההתחייבויות הקיימות, והן ייכנסו לתוקף כאשר יתקיימו התנאים בתיקון, ובהם השלמת הפיצול, שצפויה ב-4 בינואר 2027. אם התנאים לא יתקיימו עד 30 ביוני 2027, התיקון יבוטל אוטומטית. Flex אינה ערבה להתחייבויות לפי הסכם האשראי. הפרטים נחשפו בדוח 8-K שהוגש ב-29 בדצמבר.",
+  "טקסט_en": "Axiom Solutions International, the wholly owned Flex subsidiary being spun off, entered Amendment No. 1 to its credit agreement on December 21, adding $135 million of incremental revolving commitments from Royal Bank of Canada and Regions Bank. That lifts Axiom's senior secured revolving facility from $1.265 billion to $1.4 billion.\n\nThe new commitments carry the same terms as the existing ones and become available when the conditions in the amendment are met, including the closing, which depends on the spin-off completing, currently expected on January 4, 2027. The amendment terminates automatically if those conditions are not satisfied by June 30, 2027. Flex does not guarantee the obligations under the facility. The terms were disclosed in a Form 8-K filed on December 29.",
+  "קישור": "https://www.sec.gov/Archives/edgar/data/866374/000110465926141180/tm2632564d1_8k.htm",
+  "מקורות": [
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/866374/000110465926141180/tm2632564d1_8k.htm",
+    "label": "Flex, דוח 8-K, 29 בדצמבר 2026",
+    "label_en": "Flex, Form 8-K, December 29 2026"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "Read directly from Flex's Form 8-K, accession 0001104659-26-141180, filed December 29, 2026, reporting an event of December 21, so no unverified marker. Axiom Solutions International filed its own 8-K on the same amendment the same day (accession 0001193125-26-511430). Header at the filing date, which is when the terms became public, with the amendment date in the body. Older than 18 hours, so a history insert with no push.",
+  "תאריך": "2026-12-29",
+  "הועלה": "2026-12-31 14:24",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "FLEX"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "fd2cfdcd3bf88788be65d89814ca7833ceab6bd96fab7617b8538df3e4d59ff7"
+   }
+  }
  }
 ]
