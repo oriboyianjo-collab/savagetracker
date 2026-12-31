@@ -75390,5 +75390,82 @@
     "source_hash": "358b50ea4ed9ffd1f3babcd4a7cb4ac59050563d826bef849f6e6aeb4b7fcf22"
    }
   }
+ },
+ {
+  "מזהה": "n-16980",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "יונייטד (UAL), דלתא (DAL) וסאות׳ווסט (LUV): טראמפ חתם על חוק ROTOR שמחייב התקנת ADS-B In במטוסים עד סוף 2031",
+  "כותרת_en": "United (UAL), Delta (DAL) and Southwest (LUV): Trump signs the ROTOR Act requiring ADS-B In equipment on aircraft by the end of 2031",
+  "summary": "יונייטד (UAL), דלתא (DAL) וסאות׳ווסט (LUV): טראמפ חתם על חוק ROTOR שמחייב התקנת ADS-B In במטוסים עד סוף 2031",
+  "summary_en": "United (UAL), Delta (DAL) and Southwest (LUV): Trump signs the ROTOR Act requiring ADS-B In equipment on aircraft by the end of 2031",
+  "טקסט": "משרד התחבורה האמריקאי הודיע ב-31 בדצמבר כי הנשיא טראמפ חתם השבוע על חוק ROTOR (Rotorcraft Operations Transparency and Oversight Reform Act), שקובע דרישות חדשות לציוד בטיחות בתעופה. לפי לשון החוק כפי שאושר, כל מטוס שנדרש כיום להפעיל משדר ADS-B Out יחויב להיות מצויד ומפעיל גם מקלט ADS-B In עד 31 בדצמבר 2031, ומטוסים נבחרים יחויבו במערכת משולבת ולא במקלט נייד.\n\nהחוק קובע גם מסלול הארכה של עד שנתיים לבעלים או מפעיל של מטוס נבחר שקיבל אישור כושר אווירי לפני תוקף התקנה הסופית, בכפוף להצדקה, לתיאור הפעולות שכבר בוצעו, ללוח זמנים מוצע ולאישור רשות התעופה. בין היתר נדרשים גם מגבלות זמן-בעמדה לעובדי פיקוח אווירי, הודעה מסודרת על אירועי כמעט-התנגשות, ובחינה מחדש של נתיבי המסוקים סביב נמל התעופה רייגן בוושינגטון. החוק נחקק לאחר התנגשות האוויר בוושינגטון ב-2025 שבה נהרגו 67 בני אדם.\n\nהדרישה חלה על חברות התעופה המפעילות מטוסים גדולים, ובהן יונייטד, דלתא וסאות׳ווסט, ועל מטוסי משרד ההגנה מלבד מטוסי משימה מיוחדים.",
+  "טקסט_en": "The US Transportation Department said on December 31 that President Trump signed the ROTOR Act into law this week, setting new aviation safety equipment requirements. Under the text Congress passed, every aircraft now required to operate with ADS-B Out must also be equipped with and operating ADS-B In by December 31, 2031, and selected aircraft must carry an integrated system rather than a portable receiver.\n\nThe law sets out an extension of up to two years for an owner or operator of a selected aircraft with an airworthiness certificate issued before the final rule takes effect, subject to a justification, a plan of action and the FAA's approval. It also requires time-on-position limits for supervisory air traffic control staff, a process for notifying parties to near-miss incidents, and a review of helicopter routes around Reagan Washington National Airport. It follows the 2025 midair collision over Washington in which 67 people were killed.\n\nThe requirement applies to airlines operating larger aircraft, including United, Delta and Southwest, and to Defense Department aircraft other than certain special-mission aircraft.",
+  "קישור": "https://www.transportation.gov/briefing-room/trumps-transportation-secretary-sean-p-duffy-celebrates-president-trump-signing-rotor",
+  "מקורות": [
+   {
+    "url": "https://www.transportation.gov/briefing-room/trumps-transportation-secretary-sean-p-duffy-celebrates-president-trump-signing-rotor",
+    "label": "משרד התחבורה האמריקאי, 31 בדצמבר 2026",
+    "label_en": "US Transportation Department, December 31 2026"
+   },
+   {
+    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr7613enr/html/BILLS-119hr7613enr.htm",
+    "label": "הצעת החוק המאושרת H.R.7613",
+    "label_en": "Enrolled bill H.R.7613"
+   }
+  ],
+  "source_published_date": "2026-12-31",
+  "source_date_basis": "The signing is reported in the Transportation Department's release of December 31, 2026, which carries quotes from the FAA Administrator and the acting Army Secretary thanking the president for signing it, and the deadlines and the extension process are read from the enrolled text of H.R.7613 on govinfo, so no unverified marker. Congress.gov still shows December 22, 2026 as its latest recorded action, presentation to the president, and an NBC Washington report earlier on December 31 said the bill was awaiting signature, so the card rests on the department's announcement of the signing rather than on a public law number. Same-day item, so no history insert and push on.",
+  "תאריך": "2026-12-31",
+  "הועלה": "2026-12-31 16:10",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "UAL",
+   "DAL",
+   "LUV"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "abb5ae268001ed880de02e0edfc3253c166e23edff9e1ce79cc6aa553f832ad2"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16981",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "United Rentals (URI): ברנשטיין העלתה את מחיר היעד ל-1,400 דולר מ-1,258 דולר",
+  "כותרת_en": "United Rentals (URI): Bernstein raises the price target to $1,400 from $1,258",
+  "summary": "United Rentals (URI): ברנשטיין העלתה את מחיר היעד ל-1,400 דולר מ-1,258 דולר",
+  "summary_en": "United Rentals (URI): Bernstein raises the price target to $1,400 from $1,258",
+  "טקסט": "**Not verified against a primary source**\n\nברנשטיין העלתה את מחיר היעד של United Rentals ל-1,400 דולר מ-1,258 דולר, לפי MT Newswires ב-18 בדצמבר 2026.\n\nלפי FactSet, הדירוג הממוצע בקרב האנליסטים למניה הוא Overweight ומחיר היעד הממוצע עומד על 1,310.50 דולר.",
+  "טקסט_en": "**Not verified against a primary source**\n\nBernstein raised its price target on United Rentals to $1,400 from $1,258, according to MT Newswires on December 18, 2026.\n\nAccording to FactSet, the average rating on the shares is overweight and the mean price target is $1,310.50.",
+  "קישור": "https://www.itiger.com/news/2692395570",
+  "מקורות": [
+   {
+    "url": "https://www.itiger.com/news/2692395570",
+    "label": "MT Newswires דרך Tiger Brokers, 18 בדצמבר 2026",
+    "label_en": "MT Newswires via Tiger Brokers, December 18 2026"
+   }
+  ],
+  "source_published_date": "2026-12-18",
+  "source_date_basis": "MT Newswires carried the Bernstein target change on December 18, 2026, and the item was held in earlier cycles before being decided now, so it goes in at the source date with no push. The note itself was not read, only the MT Newswires item as republished by Tiger Brokers, so the unverified marker leads. No Bernstein card on United Rentals exists in the archive; the nearest is Truist's cut to $1,437 on December 14.",
+  "תאריך": "2026-12-18",
+  "הועלה": "2026-12-31 16:10",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "URI"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "8791cf4e898a1af66bf43717f5213496dec05ffe5cffdf3059d164cf893d087e"
+   }
+  }
  }
 ]
