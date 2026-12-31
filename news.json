@@ -80959,5 +80959,40 @@
     "source_hash": "2e7f517c1e081b6f7e615f4bab93595b8a2dd5dac927777cdb78f3aa25b5ddc1"
    }
   }
+ },
+ {
+  "מזהה": "n-16934",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "פדקס פרייטס (FDXF): ארגוס העלה את מחיר היעד ל-129 דולר בהמלצת \"החזק\"",
+  "כותרת_en": "FedEx Freight (FDXF): Argus raised its price target to $129 with a \"hold\" rating",
+  "summary": "פדקס פרייטס (FDXF): ארגוס העלה את מחיר היעד ל-129 דולר בהמלצת \"החזק\"",
+  "summary_en": "FedEx Freight (FDXF): Argus raised its price target to $129 with a \"hold\" rating",
+  "טקסט": "ארגוס העלה את מחיר היעד של פדקס פרייטס, החברה שנפרדה מפדקס, ל-129 דולר, בהמלצת \"החזק\", כך עולה מדוח החברה מ-30 בדצמבר. לפי הדוח, מחיר המניה בעת הפרסום היה 121.29 דולר.\n\nלפי הדוח, ארגוס מדרגת את הסקטור בדירוג גבוה ואת בטיחות החברה בדירוג גבוה, ואת ההנהלה ואת הצמיחה בדירוג נמוך.\n",
+  "טקסט_en": "Argus raised its price target on FedEx Freight, the business spun off from FedEx, to $129 while keeping a hold rating, according to the firm's report dated December 30. The report gives the share price at the time as $121.29.\n\nArgus rates the sector high and the company's safety high, with management and growth both rated low, according to the report.\n",
+  "קישור": "https://finance.yahoo.com/research/reports/ARGUS_6802_QuantitativeReport_1798588800000",
+  "מקורות": [
+   {
+    "url": "https://finance.yahoo.com/research/reports/ARGUS_6802_QuantitativeReport_1798588800000",
+    "label": "ארגוס, 30 בדצמבר 2026",
+    "label_en": "Argus, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "Argus published the report on Dec 30, 2026 without a clock time, so the header is the date only. The Argus report page was read directly, so there is no unverified marker. More than 18 hours old, so it goes in at its source date without a push. The report gives the current price as $121.29, not a prior target.",
+  "תאריך": "2026-12-30",
+  "הועלה": "2026-12-31 10:24",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "FDXF"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "f7285f565943cec6392c83447514e6631ab5c954838a0b3f434a920394178ded"
+   }
+  }
  }
 ]
