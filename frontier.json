@@ -7019,7 +7019,17 @@
       "summary": "Ajou University researchers published a peer-reviewed silicon photodetector whose applied voltage retunes how it multiplies light signals, moving part of machine vision into the sensor itself. No company, licensee or funder is named, so the saving in power and delay still has no buyer, while Sony, Samsung and Prophesee already sell sensors that compute at the edge. A multi-pixel array with measured power per pixel by 31 December 2027 would decide whether this is a camera technology or a laboratory effect.",
       "ticker": "University",
       "time": "09:30",
-      "title": "Ajou University (University) turns a light sensor into a calculator, but the camera array is still missing"
+      "title": "Ajou University (University) turns a light sensor into a calculator, but the camera array is still missing",
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio-2026123100/ajou-harmonic-photodetector-2026-12-31-en-6d0d7fd8e1112eaac8bd3f1c9f434971e22abd99fd940ca22152a018ab529c55-summary.mp3",
+          "durationSeconds": 31.635
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio-2026123100/ajou-harmonic-photodetector-2026-12-31-en-6d0d7fd8e1112eaac8bd3f1c9f434971e22abd99fd940ca22152a018ab529c55-full.mp3",
+          "durationSeconds": 175.368
+        }
+      }
     }
   ]
 }
