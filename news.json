@@ -75611,5 +75611,43 @@
     "source_hash": "c32609f89d1de5ef95c87a5be8ec0a7c0268bac0bf0b9bc193d1c6972bb9960e"
    }
   }
+ },
+ {
+  "מזהה": "n-16986",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "תימן: הקואליציה הסעודית מאשימה את החות׳ים בהנחת מוקשים ימיים בדרום הים האדום ואומרת שפינתה 26 מהם",
+  "כותרת_en": "Yemen: the Saudi-led coalition accuses the Houthis of laying naval mines in the southern Red Sea and says it cleared 26",
+  "summary": "תימן: הקואליציה הסעודית מאשימה את החות׳ים בהנחת מוקשים ימיים בדרום הים האדום ואומרת שפינתה 26 מהם",
+  "summary_en": "Yemen: the Saudi-led coalition accuses the Houthis of laying naval mines in the southern Red Sea and says it cleared 26",
+  "טקסט": "דובר הקואליציה להחזרת הלגיטימיות בתימן, מייג׳ור ג׳נרל טורקי אל-מלכי, מסר ב-31 בדצמבר כי החות׳ים החלו להניח מוקשים ימיים נסחפים בדרום הים האדום, בלי הבחנה. לדבריו, כוחות הים של הקואליציה איתרו ופינו 26 מוקשים ימיים שהונחו במכוון לאורך נתיבי השיט והמסחר הבינלאומיים.\n\nאל-מלכי כינה את הנחת המוקשים טרור ימי וניסיון לפגוע בביטחון הימי, בחופש השיט ובבטיחות כלי השיט המסחריים, ואמר שהיא מאיימת על עורקי הכלכלה העולמית ועל שרשרות האספקה. הוא מסר שהקואליציה תמשיך לאתר ולפנות מוקשים כחלק מתרומתה לביטחון הימי העולמי.\n\nההודעה אינה נוקבת במקום מדויק מעבר לדרום הים האדום, אינה מציינת תאריך לתחילת הנחת המוקשים ואינה כוללת ראיות, ולא נמצאה בה תגובה חות׳ית.\n\nהמשך לידיעה n-16716\nהמשך לידיעה n-16982",
+  "טקסט_en": "The spokesman of the Coalition to Restore Legitimacy in Yemen, Major General Turki Al-Malki, said on December 31 that the Houthis have begun deploying drifting naval mines in the southern Red Sea without discrimination. He said coalition naval forces detected and removed a total of 26 naval mines deliberately laid along international shipping and trade routes.\n\nAl-Malki called the deployment maritime terrorism and an attempt to undermine maritime security, freedom of navigation and the safety of commercial vessels, and said it threatens the lifeblood of the global economy and supply chains. He said the coalition will continue to detect and remove mines as part of its contribution to global maritime security.\n\nThe statement gives no location beyond the southern Red Sea, no date for when the deployments began and no evidence, and no Houthi response was found.\n\nFollow-up to n-16716\nFollow-up to n-16982",
+  "קישור": "https://www.spa.gov.sa/en/N2769213",
+  "מקורות": [
+   {
+    "url": "https://www.spa.gov.sa/en/N2769213",
+    "label": "סוכנות הידיעות הסעודית (SPA), 31 בדצמבר 2026",
+    "label_en": "Saudi Press Agency (SPA), December 31 2026"
+   },
+   {
+    "url": "https://www.arabnews.com/saudi-arabia/coalition-accuses-houthis-of-planting-naval-mines-in-southern-red-sea-3018425",
+    "label": "Arab News, 31 בדצמבר 2026",
+    "label_en": "Arab News, December 31 2026"
+   }
+  ],
+  "source_published_date": "2026-12-31",
+  "source_date_basis": "Read directly from the Saudi Press Agency statement of December 31, 2026, issued at 17:15 local time and 14:15 GMT, which quotes coalition spokesman Major General Turki Al-Malki. Arab News carried the same statement and adds that it was posted on X. The statement is the coalition's own, so the card takes no marker, but it is an accusation by one party to the conflict: the mine count of 26 is the coalition's figure for mines its forces removed, there is no evidence published with it, no location beyond the southern Red Sea, no date for the start of the deployments, and no Houthi response, all of which the card states. Follows the Red Sea attacks of December 30 (n-16716) and sits on the Hormuz shipping aggregate (n-16982). Same-day item, so no history insert and push on.",
+  "תאריך": "2026-12-31",
+  "הועלה": "2026-12-31 17:12",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "91f2364bd1613623c7f5eeb73b960f27f2b8c37b8325938ad50c5963fdf9ed52"
+   }
+  }
  }
 ]
