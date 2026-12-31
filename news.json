@@ -74870,5 +74870,38 @@
     "source_hash": "ebb97ccc498dd7c9137210cd649479a26eb9c4b07e7a9fb2fa55bc5b5d585b71"
    }
   }
+ },
+ {
+  "מזהה": "n-16966",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "קובה: AP השיגה תיעוד ממצלמות אבטחה של רגע פגיעת הטילים במספנת מפעל התעשייה הצבאית גרנמה בהוואנה",
+  "כותרת_en": "Cuba: AP obtains security-camera footage of missiles striking the Granma Military Industrial Enterprise shipyard in Havana",
+  "summary": "קובה: AP השיגה תיעוד ממצלמות אבטחה של רגע פגיעת הטילים במספנת מפעל התעשייה הצבאית גרנמה בהוואנה",
+  "summary_en": "Cuba: AP obtains security-camera footage of missiles striking the Granma Military Industrial Enterprise shipyard in Havana",
+  "טקסט": "**Not verified against a primary source**\n\nAP פרסמה ב-31 בדצמבר תיעוד ממצלמות אבטחה שהשיגה, של הרגע שבו פגעו טילים במספנה של מפעל התעשייה הצבאית גרנמה בקובה, ברובע קאזבלנקה שמעבר לנמל מול הוואנה העתיקה. בעלי חדר כושר במקום, שמצלמותיו קלטו את הפיצוצים, תיארו את הבלבול והפחד בשעות הבוקר המוקדמות של יום שני, 28 בדצמבר.\n\nזהו המתקן שתמונות לוויין הראו כפגוע ימים קודם, וזהו התיעוד הראשון בסקירה של רגע הפגיעה שאומת על ידי סוכנות חדשות גדולה. AP מתארת את מה שפגע במספנה כ\"טילים\"; בסקירה יושב ראש המטות המשולבים אומר שארבעה מטוסי F-35A הטילו פצצות בקוטר קטן, ומה היה במתקן עדיין שנוי במחלוקת.\n\nהערכת הנזקים מתמונות הלוויין פורסמה ב-n-16684.\n\nהמשך לידיעה n-16531",
+  "טקסט_en": "**Not verified against a primary source**\n\nAP published on December 31 security-camera footage it obtained showing the moment missiles struck a shipyard belonging to Cuba's Granma Military Industrial Enterprise, in the Casablanca district across the harbor from Old Havana. The owners of a gym there, whose cameras recorded the explosions, described the confusion and fear in the early hours of Monday, December 28.\n\nThe yard is the one satellite imagery showed damaged days earlier, and this is the first impact footage in the record verified by a major news agency. AP describes what hit the yard as missiles; the record has the chairman of the Joint Chiefs saying four F-35A jets dropped small-diameter bombs, and what the facility held is still in dispute.\n\nThe satellite damage assessment was carded as n-16684.\n\nFollow-up to n-16531",
+  "קישור": "https://apnews.com/video/witnesses-show-images-and-tell-what-they-experienced-during-the-us-attacks-on-cuba-f50b55c64e064ffea990c351f4cf5ad8",
+  "מקורות": [
+   {
+    "url": "https://apnews.com/video/witnesses-show-images-and-tell-what-they-experienced-during-the-us-attacks-on-cuba-f50b55c64e064ffea990c351f4cf5ad8",
+    "label": "AP, 31 בדצמבר 2026",
+    "label_en": "AP, December 31 2026"
+   }
+  ],
+  "source_published_date": "2026-12-31",
+  "source_date_basis": "AP published the video on December 31, 2026, credited to AP Video: Ariel Fernandez, with the footage described on AP's own page as showing the moment missiles struck a shipyard belonging to Cuba's Granma Military Industrial Enterprise and gym owners in Casablanca recalling the early hours of Monday. The AP page text was read; the footage itself was not viewed, so the unverified marker leads. Same-day item, so no history insert and push on.",
+  "תאריך": "2026-12-31",
+  "הועלה": "2026-12-31 14:16",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "47fdd0302b896c6ecfb541ce098ea869c6c5092ba3f490a50fe692a1a58378a5"
+   }
+  }
  }
 ]
