@@ -7779,7 +7779,17 @@
       "lang": "en",
       "ticker": "NVDA",
       "category": "COMPANY REVIEW",
-      "featured": true
+      "featured": true,
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026123100/nvda-2026-12-31-1400-en-6b455268e95b38e54fc0869755947e5b6a2a5b63a4861890551782255102d98b-summary.mp3",
+          "durationSeconds": 29.337
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026123100/nvda-2026-12-31-1400-en-6b455268e95b38e54fc0869755947e5b6a2a5b63a4861890551782255102d98b-full.mp3",
+          "durationSeconds": 172.781
+        }
+      }
     }
   ]
 }
