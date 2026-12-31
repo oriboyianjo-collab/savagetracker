@@ -81255,5 +81255,45 @@
     "source_hash": "2fa27103d7da06ffa5edc5f5a8e154e39197402404e3c522559144a579a294fb"
    }
   }
+ },
+ {
+  "מזהה": "n-16942",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "טסלה (TSLA): בקשה להיתר להקמת אולם הייצור של ה-Cybercab בגרינהיידה, ובקשה להתחיל בבנייה לפני קבלת ההיתר",
+  "כותרת_en": "Tesla (TSLA): files for a permit for the Grünheide Cybercab production hall and asks to start building before it is granted",
+  "summary": "טסלה (TSLA): בקשה להיתר להקמת אולם הייצור של ה-Cybercab בגרינהיידה, ובקשה להתחיל בבנייה לפני קבלת ההיתר",
+  "summary_en": "Tesla (TSLA): files for a permit for the Grünheide Cybercab production hall and asks to start building before it is granted",
+  "טקסט": "**Not verified against a primary source**\n\nטסלה הגישה ב-30 בדצמבר למשרד לאיכות הסביבה של מדינת ברנדנבורג בקשה להיתר חלקי שני להרחבת המפעל בגרינהיידה, כך דיווחו וירטשאפט סווכה ו-n-tv. לפי הדיווחים, הבקשה כוללת בעיקר עבודות הכנה לבנייה, ובהן הקמת מפעל בטון, ולצידה הוגשה בקשה לאישור תחילת בנייה מוקדמת לפני מתן ההיתר. מנהל המפעל, אנדרה טיריג, מסר כי הבקשה הגיעה למשרד אחר הצהריים.\n\nההשקעה המתוכננת באולם החדש עומדת על כ-3 מיליארד אירו, ולפי החברה אפשר יהיה לייצר בגרינהיידה עד מיליון רכבי Cybercab בשנה, שישמשו כרובוטקסי. טיריג מעריך כי חלקים מהמבנה יימסרו להרכבת קווי ייצור באמצע 2028, והיעד הוא להתחיל בייצור ב-2029.\n\nלפי הדיווחים, שטח הייצור באולם החדש גדול כמעט פי שניים וחצי מזה של הבניין הראשי, ויוטבעו בו כ-20 אלף כלונסאות. נדרשת תוספת הספק של 200 מגה-וואט, והרשת בברנדנבורג נמצאת בהרחבה. במפעל מועסקים כיום כ-13 אלף עובדים, ולפי החברה יתווספו כמה אלפי עובדים. ב-22 בדצמבר אישר משרד התחבורה הפדרלי את מערכת הסיוע בנהיגה של טסלה בגרמניה, על בסיס הכרה באישור ההולנדי.\n\nהמשך לידיעה n-11464",
+  "טקסט_en": "**Not verified against a primary source**\n\nTesla filed an application with Brandenburg's state environment office on December 30 for a second partial permit for the plant expansion at Grünheide, WirtschaftsWoche and n-tv reported. According to the reports, the application covers mainly construction preparation, including a concrete mixing plant, and was accompanied by a request to allow construction to start early, before the permit is granted. Plant manager André Thierig said the application reached the office in the afternoon.\n\nThe planned investment in the new hall is about 3 billion euros, and according to the company Grünheide could eventually build up to a million Cybercabs a year for use as robotaxis. Thierig expects parts of the building to be handed over for production equipment around mid-2028, with production targeted to start in 2029.\n\nAccording to the reports, production space in the new hall is almost two and a half times that of the main building, and about 20,000 piles will be sunk into the ground. The expansion needs an additional 200 megawatts, and the Brandenburg grid is being expanded. The plant employs about 13,000 people now, and the company expects to add several thousand. On December 22 the federal transport ministry approved Tesla's driver assistance system in Germany, on the basis of recognition of the Dutch type approval.\n\nFollow-up to n-11464",
+  "קישור": "https://www.wiwo.de/unternehmen/auto/tesla-werk-gruenheide-teslas-bauantrag-fuer-neue-cybercab-halle-ist-da/100281154.html",
+  "מקורות": [
+   {
+    "url": "https://www.wiwo.de/unternehmen/auto/tesla-werk-gruenheide-teslas-bauantrag-fuer-neue-cybercab-halle-ist-da/100281154.html",
+    "label": "וירטשאפט סווכה, 30 בדצמבר 2026",
+    "label_en": "WirtschaftsWoche, December 30 2026"
+   },
+   {
+    "url": "https://www.n-tv.de/wirtschaft/Tesla-beantragt-Bau-grosser-neuer-Werkshalle-fuer-Cybercabs-id31690707.html",
+    "label": "n-tv, 30 בדצמבר 2026",
+    "label_en": "n-tv, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "WirtschaftsWoche published at 5:23 p.m. and n-tv at 7:57 p.m. German time on December 30, 2026, which is 6:23 p.m. and 8:57 p.m. in Israel; the header uses the earlier of the two. Both rest on dpa reporting and the application itself was not read, so the unverified marker leads. Within 18 hours, so it pushes.",
+  "תאריך": "2026-12-30 18:23",
+  "הועלה": "2026-12-31 11:34",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "TSLA"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "937f52add31e980412c3e2a751666cb18a219d30c5b56f1dcc40efd6ee3568a3"
+   }
+  }
  }
 ]
