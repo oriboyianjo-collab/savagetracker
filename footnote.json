@@ -7969,7 +7969,17 @@
       "lang": "en",
       "ticker": "ANT",
       "category": "COMPANY REVIEW",
-      "featured": true
+      "featured": true,
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026123100/ant-2026-12-31-1900-en-76875301ab733013ad2a010beca517fe0fc12072fb4148085ee063915e30b0d0-summary.mp3",
+          "durationSeconds": 29.487
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026123100/ant-2026-12-31-1900-en-76875301ab733013ad2a010beca517fe0fc12072fb4148085ee063915e30b0d0-full.mp3",
+          "durationSeconds": 209.725
+        }
+      }
     }
   ]
 }
