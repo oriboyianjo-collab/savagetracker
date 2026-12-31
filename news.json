@@ -75722,5 +75722,80 @@
     "source_hash": "92a360762eac02f852332d0cd1f6f64434bb0a55be4b56c13c5e879cd3fb29fd"
    }
   }
+ },
+ {
+  "מזהה": "n-16989",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Intuitive Surgical (ISRG): da Vinci SP אושר לשיווק בסין",
+  "כותרת_en": "Intuitive Surgical (ISRG): China approves the da Vinci SP system for marketing",
+  "summary": "Intuitive Surgical (ISRG): da Vinci SP אושר לשיווק בסין",
+  "summary_en": "Intuitive Surgical (ISRG): China approves the da Vinci SP system for marketing",
+  "טקסט": "**Not verified against a primary source**\n\nרשות התרופות והמכשירים הרפואיים של סין (NMPA) אישרה ב-31 בדצמבר את מערכת da Vinci SP, מערכת ניתוח רובוטית אנדוסקופית דרך פתח יחיד, לשיווק בסין. את האישור מסרה Intuitive Fosun, המיזם המשותף של Intuitive Surgical בסין.\n\nלפי הודעת המיזם, מדובר במערכת אנדוסקופית חד-פתחית שנבנתה סביב זרוע ופתח יחידים, עם שדה ראייה תלת-ממדי בקרינה פלואורסצנטית ומכשירים עם מפרק כפול בקוטר 6 מילימטרים שמאפשרים תנועה רדודה, עמוקה ורחבה יותר. לדבריו, המערכת מאפשרת לבצע ניתוחים מורכבים דרך נקודת גישה אחת, ומאפשרת גישות שונות ובהן ניתוחי גידולים ממאירים בפתח יחיד, גישה דרך פתחים טבעיים, גישה חוץ-צפקית ותת-צפקית, וגישה תת-צלעית בחלק מניתוחי החזה.\n\nלפי דיווח ב-The Paper, המערכת משמשת בשבעה תחומי ניתוח ובהם אורולוגיה, כירורגיית חזה, כירורגיה קולורקטלית, גינקולוגיה וכירורגיית כבד, לבלב ומרה. עד ספטמבר 2026 הותקנו בעולם יותר מ-480 מערכות da Vinci SP, והן שימשו קרוב ל-200 אלף מטופלים, עם עלייה של 87% במספר המטופלים ב-2025.",
+  "טקסט_en": "**Not verified against a primary source**\n\nChina's National Medical Products Administration approved the da Vinci SP system, a single-port endoscopic robotic surgery platform, for marketing in China on December 31. The approval was announced by Intuitive Fosun, Intuitive Surgical's joint venture in the country.\n\nAccording to the venture's announcement, the system is a single-port endoscopic platform built around a single arm and a single port, with a 3D fluorescence field of view and 6-millimetre elbow-and-wrist dual-joint instruments that allow shallower, deeper and wider motion. It said the system allows complex procedures through a single access point, and supports approaches including single-port surgery for malignant tumours, natural orifice, extraperitoneal and retroperitoneal access, and a subcostal approach in certain thoracic procedures.\n\nThe Paper reported that the platform is used across seven surgical fields, including urology, thoracic surgery, colorectal surgery, gynaecology and hepatobiliary and pancreatic surgery. More than 480 da Vinci SP systems had been installed worldwide as of September 2026, treating close to 200,000 patients, with patient numbers up 87% in 2025.",
+  "קישור": "https://g-medtech.com/news/intuitive-fosun-receives-nmpa-approval-for-da-vinci-sp-single-port-surgical-system-in-china/",
+  "מקורות": [
+   {
+    "url": "https://g-medtech.com/news/intuitive-fosun-receives-nmpa-approval-for-da-vinci-sp-single-port-surgical-system-in-china/",
+    "label": "G-MedTech, 31 בדצמבר 2026",
+    "label_en": "G-MedTech, December 31 2026"
+   },
+   {
+    "url": "https://www.thepaper.cn/newsDetail_forward_34821436",
+    "label": "The Paper, 31 בדצמבר 2026",
+    "label_en": "The Paper, December 31 2026"
+   }
+  ],
+  "source_published_date": "2026-12-31",
+  "source_date_basis": "Read from the Intuitive Fosun announcement as reported by G-MedTech on December 31, 2026, and from The Paper's December 31 report, which carries the installed-base figures. Intuitive Surgical's own English release was not located and the NMPA database was not read, so the unverified marker leads and the approval rests on the joint venture's announcement. The clinical-fields and installed-base numbers appear in both G-MedTech's account and The Paper's and are attributed to The Paper. The packet's line that the registration covers a 3D electronic endoscope and accessories is not in either account, so the card describes the system as both sources do instead. No prior card on a da Vinci SP approval in China; the nearest Intuitive cards are the Korean training memorandum (n-16769) and da Vinci 5 deliveries (n-12246). Same-day item, so no history insert and push on.",
+  "תאריך": "2026-12-31",
+  "הועלה": "2026-12-31 18:08",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "ISRG"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "30f7a61c4551f8ceea966361622eeba0e50ae82b72f01755e70495b14dadc081"
+   }
+  }
+ },
+ {
+  "מזהה": "n-16990",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "lululemon (LULU): הוגשה תביעה ייצוגית נגד החברה ומספר נושאי משרה",
+  "כותרת_en": "lululemon (LULU): a class action has been filed against the company and certain officers",
+  "summary": "lululemon (LULU): הוגשה תביעה ייצוגית נגד החברה ומספר נושאי משרה",
+  "summary_en": "lululemon (LULU): a class action has been filed against the company and certain officers",
+  "טקסט": "**Not verified against a primary source**\n\nמשרד עורכי הדין Pomerantz הודיע ב-31 בדצמבר כי הוגשה תביעה ייצוגית נגד lululemon athletica ונגד מספר נושאי משרה בחברה, בבית המשפט הפדרלי המחוזי של ניו ג׳רזי, תחת מספר תיק ‎26-cv-14271‎.\n\nלפי ההודעה, התביעה הוגשה בשם כל מי שרכש ניירות ערך של החברה בין 18 במרץ ל-3 בספטמבר 2026, בטענה להפרות של סעיפים 10(b) ו-20(a) לחוק ניירות הערך ובשל תקנה 10b-5. בעלי מניות המעוניינים לבקש מבית המשפט למנותם כתובעים ראשיים חייבים לעשות זאת עד 4 בינואר 2027.\n\nההודעה אינה מפרטת אילו מצגים כוזבים לכאורה מיוחסים לחברה, אינה נוקבת בסכום נזק, ונוסח התביעה עצמו לא נקרא.",
+  "טקסט_en": "**Not verified against a primary source**\n\nLaw firm Pomerantz announced on December 31 that a class action has been filed against lululemon athletica and certain of its officers in the US District Court for the District of New Jersey, docketed as 26-cv-14271.\n\nAccording to the announcement, the suit was filed on behalf of everyone who bought the company's securities between March 18 and September 3, 2026, alleging violations of Sections 10(b) and 20(a) of the Securities Exchange Act and of Rule 10b-5. Shareholders who want the court to appoint them lead plaintiff must act by January 4, 2027.\n\nThe announcement does not say which statements are alleged to be false, gives no damages figure, and the complaint itself was not read.",
+  "קישור": "https://www.prnewswire.com/news-releases/pomerantz-law-firm-announces-the-filing-of-a-class-action-against-lululemon-athletica-inc-and-certain-officers--lulu-302976562.html",
+  "מקורות": [
+   {
+    "url": "https://www.prnewswire.com/news-releases/pomerantz-law-firm-announces-the-filing-of-a-class-action-against-lululemon-athletica-inc-and-certain-officers--lulu-302976562.html",
+    "label": "Pomerantz, 31 בדצמבר 2026 (PR Newswire)",
+    "label_en": "Pomerantz, December 31 2026 (PR Newswire)"
+   }
+  ],
+  "source_published_date": "2026-12-31",
+  "source_date_basis": "Read from the Pomerantz release carried by PR Newswire on December 31, 2026. The complaint itself was not read and the docket was not opened, so the unverified marker leads and the card says plainly what the announcement does not contain: no alleged misstatements and no damages figure. A filed action with a docket number, which is the step beyond the law-firm notice declined earlier in the month. No prior lululemon card on litigation. Same-day item, so no history insert and push on.",
+  "תאריך": "2026-12-31",
+  "הועלה": "2026-12-31 18:08",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "LULU"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "c6830a385ad04b3c2a6fcfa4ec0e570698f12931e775c700274065c199aaa38d"
+   }
+  }
  }
 ]
