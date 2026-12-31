@@ -75535,5 +75535,43 @@
     "source_hash": "8e219f6b03a17e7d504ce01dd4765986cbd41100a1f1990cce5e2a4e60512b98"
    }
   }
+ },
+ {
+  "מזהה": "n-16984",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "פטרונט LNG: אין מידע מקטאראנרג׳י על משלוחים מינואר 2027, וכוח עליון הוכרז מחדש מול רוכשות הגז ההודיות",
+  "כותרת_en": "Petronet LNG: no word from QatarEnergy on January 2027 loadings, and force majeure renewed toward its Indian offtakers",
+  "summary": "פטרונט LNG: אין מידע מקטאראנרג׳י על משלוחים מינואר 2027, וכוח עליון הוכרז מחדש מול רוכשות הגז ההודיות",
+  "summary_en": "Petronet LNG: no word from QatarEnergy on January 2027 loadings, and force majeure renewed toward its Indian offtakers",
+  "טקסט": "**Not verified against a primary source**\n\nפטרונט LNG, יבואנית הגז הטבעי הנוזלי הגדולה בהודו, מסרה ב-31 בדצמבר בדיווח לבורסת מומבאי כי קטאראנרג׳י הכריזה כוח עליון על טעינת משלוחים עד 31 בדצמבר 2026 בלבד, וכי לא התקבל ממנה כל עדכון על כמויות לטעינה החל מינואר 2027 במסגרת תוכנית האספקה השנתית של שנת החוזה 2027.\n\nבמקביל הודיעה החברה כי שבה והכריזה כוח עליון מול קטאראנרג׳י בגין מכליות ה-LNG שלה, בנימוק הלחימה המתמשכת באזור וחסימת מצר הורמוז, לאחר הודעה דומה שמסרה במרץ 2026. פטרונט הכריזה כוח עליון גם מול רוכשות הגז שלה (GAIL, Indian Oil, Bharat Petroleum) לפי הסכמי המכר והרכישה. לדבריה היא מספקת לרוכשות מקומות פנויים ותוספת קיבולת איגזוז, ואינה יכולה להעריך בשלב זה את ההשפעה המהותית של האירועים.\n\nההסכם עם קטאראנרג׳י הוא לאספקת 7.5 מיליון טון בשנה עד אפריל 2028. בדצמבר דיווחה פטרונט על קיצוץ של כשליש מהכמויות המתוכננות ל-2027. לפי המכון לחקר האנרגיה של אוניברסיטת אוקספורד, כ-17% מיכולת ייצוא ה-LNG של קטאר נפגעה, והתיקון צפוי להימשך כשלוש שנים.\n\nהמשך לידיעה n-12283\nהמשך לידיעה n-14082",
+  "טקסט_en": "**Not verified against a primary source**\n\nPetronet LNG, India's largest importer of liquefied natural gas, said in a filing with the Bombay Stock Exchange on December 31 that QatarEnergy declared force majeure on cargo loadings only through December 31, 2026, and that it has received no further communication on volumes for loadings from January 2027 under the annual delivery programme for contract year 2027.\n\nThe company said it has again issued a force majeure notice to QatarEnergy covering its LNG tankers, citing continued fighting in the region and the closure of the Strait of Hormuz, after an earlier notice in March 2026. Petronet also declared force majeure toward its own gas buyers, GAIL, Indian Oil and Bharat Petroleum, under their sale and purchase agreements. It said it is giving the buyers additional slots and regasification capacity, and that it cannot estimate the material impact of these events at this point.\n\nIts contract with QatarEnergy is for 7.5 million tonnes a year through April 2028. In December, Petronet reported a cut of about a third to its scheduled 2027 volumes. According to the Oxford Institute for Energy Studies, about 17% of Qatar's LNG export capacity was damaged and is expected to take roughly three years to repair.\n\nFollow-up to n-12283\nFollow-up to n-14082",
+  "קישור": "https://www.thehindubusinessline.com/markets/commodities/no-communication-from-qatar-energy-on-lng-supply-from-january-petronet-lng/article71876911.ece",
+  "מקורות": [
+   {
+    "url": "https://www.thehindubusinessline.com/markets/commodities/no-communication-from-qatar-energy-on-lng-supply-from-january-petronet-lng/article71876911.ece",
+    "label": "The Hindu BusinessLine, 31 בדצמבר 2026",
+    "label_en": "The Hindu BusinessLine, December 31 2026"
+   },
+   {
+    "url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/petronet-lng-renews-force-majeure-on-gas-supplies-to-gail-ioc-bpcl-amid-qatar-disruption/articleshow/137197511.cms",
+    "label": "The Economic Times, 31 בדצמבר 2026",
+    "label_en": "The Economic Times, December 31 2026"
+   }
+  ],
+  "source_published_date": "2026-12-31",
+  "source_date_basis": "Read from The Hindu BusinessLine report of December 31, 2026 on Petronet's Regulation 30 filing with the BSE, which quotes the filing at length. The filing itself was not opened: BSE's announcement endpoint refused the request, so the unverified marker leads. The same filing was reported the same day by the Economic Times and three specialist outlets, all describing the December 31 BSE and NSE disclosure, which is why the substance is stated plainly despite the marker. The Oxford Institute figures come from the same article and are attributed to it. Separate from n-12283, which covered the December 14 scheduled volume cut, and from n-14082, the Edison extension. Same-day item, so no history insert and push on.",
+  "תאריך": "2026-12-31",
+  "הועלה": "2026-12-31 16:40",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "83b79caf256c8b75584ee9ec0361779b15151de6bdbcf3ec0e3503f3b1d551c6"
+   }
+  }
  }
 ]
