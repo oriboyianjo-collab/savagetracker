@@ -7969,7 +7969,17 @@
       "summary": "North Carolina State University researchers report that a neural network rewriting the starting error probabilities for an existing quantum decoder cut the simulated logical error rate by a mean of 71.7% across every tested setting. There is no company behind the method yet, so quantum system builders would pay to integrate and run it if it survives real hardware. An independent test on measured syndrome data, with the network inside a real-time decoder, by 30 June 2027 would decide whether the gain leaves simulation.",
       "ticker": "University",
       "time": "22:00",
-      "title": "North Carolina State University (University) teaches a neural network to brief the quantum error decoder, cutting simulated failures 71.7%"
+      "title": "North Carolina State University (University) teaches a neural network to brief the quantum error decoder, cutting simulated failures 71.7%",
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio-2026123100/nc-state-neural-prior-calibration-2026-12-31-en-39a8d44433a1fb0de9e24697b630a29917c980b8a2b1a7af2db8012139b96b72-summary.mp3",
+          "durationSeconds": 33.026
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio-2026123100/nc-state-neural-prior-calibration-2026-12-31-en-39a8d44433a1fb0de9e24697b630a29917c980b8a2b1a7af2db8012139b96b72-full.mp3",
+          "durationSeconds": 307.43
+        }
+      }
     }
   ]
 }
