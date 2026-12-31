@@ -6905,7 +6905,17 @@
       "summary": "South Korea's Ministry of Science and ICT approved a plan on December 30 to build one privately led frontier AI company, rather than keep spreading support across rival domestic model teams. The state commits 4.645 trillion won in 2027 while private investors must hold at least 70% and match or exceed the public money, yet no consortium, company name or first model exists yet. Applications close on March 30, 2027, and the bids will show whether any private group accepts state vetoes at that scale.",
       "ticker": "State",
       "time": "08:00",
-      "title": "South Korea's Ministry of Science and ICT (State) will pay half the bill for a frontier AI company it will not control"
+      "title": "South Korea's Ministry of Science and ICT (State) will pay half the bill for a frontier AI company it will not control",
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio-2026123100/korea-frontier-ai-company-2026-12-31-en-b944bb86beac456689685636805e4683786277dc65a831f29b60d510d85fed1b-summary.mp3",
+          "durationSeconds": 34.922
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio-2026123100/korea-frontier-ai-company-2026-12-31-en-b944bb86beac456689685636805e4683786277dc65a831f29b60d510d85fed1b-full.mp3",
+          "durationSeconds": 315.807
+        }
+      }
     }
   ]
 }
