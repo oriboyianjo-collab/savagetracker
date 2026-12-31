@@ -76539,5 +76539,38 @@
     "source_hash": "b90da9c46d2bd327af58299779c8f5b4c8ab70e674ea4c8c00c3bcaabfd1f5c7"
    }
   }
+ },
+ {
+  "מזהה": "n-17011",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "שבבי DSP לתקשורת אופטית: TrendForce — ברודקום ומרוול היחידות שמספקות אמינות ל-1.6T, וזמני האספקה מעל שנה",
+  "כותרת_en": "Optical DSP chips: TrendForce says Broadcom and Marvell are the only reliable 1.6T suppliers, with lead times beyond a year",
+  "summary": "שבבי DSP לתקשורת אופטית: TrendForce — ברודקום ומרוול היחידות שמספקות אמינות ל-1.6T, וזמני האספקה מעל שנה",
+  "summary_en": "Optical DSP chips: TrendForce says Broadcom and Marvell are the only reliable 1.6T suppliers, with lead times beyond a year",
+  "טקסט": "בשבבי ה-DSP המתקדמים שנדרשים למשדרים אופטיים מדור 1.6T, היצע מצומצם בתהליכי ייצור מתקדמים הותיר את ברודקום ואת מרוול כספקיות היחידות שמסוגלות לספק הזמנות באופן אמין, כך לפי TrendForce בהודעה מ-31 בדצמבר. לפי החברה, זמני האספקה התארכו מעבר לשנה, ולקוחות מסוימים ממתינים עד שנתיים.\n\nלפי TrendForce, מחירי שבבי ה-DSP עלו בכ-10% ב-2026. מקסליניאר צפויה להיכנס לשרשרת האספקה של DSP למשדרי 1.6T ב-2027, אך לפי החברה המחירים צפויים להמשיך לעלות, וקצב העלייה תלוי במידה רבה בהתאמות המחיר של TSMC בייצור בתהליכים מתקדמים.\n\nהמשך לידיעה n-17010",
+  "טקסט_en": "In the high-end DSP chips required for 1.6T optical transceivers, tight capacity at advanced semiconductor process nodes has left Broadcom and Marvell as the only suppliers currently able to fulfil orders reliably, according to a TrendForce release on December 31. Lead times have extended beyond one year, with some customers facing waits of up to two years.\n\nAccording to TrendForce, DSP chip prices rose by about 10% in 2026. MaxLinear is expected to enter the 1.6T DSP supply chain in 2027, but the firm expects prices to stay on an upward path, with the size of further increases depending largely on TSMC's pricing for advanced-node manufacturing.\n\nFollow-up to n-17010",
+  "קישור": "https://www.trendforce.com/presscenter/news/20261231-13382.html",
+  "מקורות": [
+   {
+    "url": "https://www.trendforce.com/presscenter/news/20261231-13382.html",
+    "label": "TrendForce, 31 בדצמבר 2026",
+    "label_en": "TrendForce, December 31 2026"
+   }
+  ],
+  "source_published_date": "2026-12-31",
+  "source_date_basis": "Read directly from TrendForce's December 31, 2026 release, the same document behind today's other optical card, so no unverified marker. Carded separately because the DSP leg has its own numbers and its own named suppliers, and because it is the part of the release that touches the chip thread: Broadcom and Marvell as the only reliable 1.6T DSP suppliers, lead times beyond a year with some customers at two years, about 10% price increases in 2026, and MaxLinear arriving in 2027 without relief on price. Macro card with no symbols, since the subject is the supply chain rather than one issuer, though the three suppliers are named. No prior DSP shortage row in the archive; the existing Marvell and Lumentum items are the merger review, insider sales and rating actions. Fresh same-day item, so push stays on. The mSAP PCB leg of the same release is left out and can be a separate card if wanted.",
+  "תאריך": "2026-12-31",
+  "הועלה": "2026-12-31 21:06",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "ffe1a4eff873ffe194f42f28b427a33db9dafb74e7db493549b9b4d2f8b407e2"
+   }
+  }
  }
 ]
