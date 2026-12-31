@@ -76605,5 +76605,45 @@
     "source_hash": "aaea1198489c834c187fa64a0db34eeaa57c408498b92f10a7db526d6be63362"
    }
   }
+ },
+ {
+  "מזהה": "n-17013",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "סיגייט (STX): רוב כושר הייצור של כונני Nearline ל-2028 כבר הוקצה, וחלק מההסכמים נמשכים עד 2030",
+  "כותרת_en": "Seagate (STX): most nearline drive capacity for 2028 is already allocated, with some agreements running to 2030",
+  "summary": "סיגייט (STX): רוב כושר הייצור של כונני Nearline ל-2028 כבר הוקצה, וחלק מההסכמים נמשכים עד 2030",
+  "summary_en": "Seagate (STX): most nearline drive capacity for 2028 is already allocated, with some agreements running to 2030",
+  "טקסט": "**Not verified against a primary source**\n\nסיגייט מסרה בשיחת הרווחים לרבעון הראשון של שנת הכספים 2027, ב-27 באוקטובר, כי רוב מכריע של אספקת האקסה-בייט שלה בכונני Nearline כבר מוקצה במסגרת הסכמי אספקה ארוכי טווח עד סוף 2028, וכי חלק מההסכמים עם לקוחות ענן נמשכים עד 2030. לפי הדיווחים על השיחה, החברה הקצתה את מלוא כושר הייצור של כונני Nearline לשנת 2028, וחלק מהחוזות הוארכו עד סוף 2030.\n\nהמנכ\"ל דייב מוזלי אמר בשיחה כי \"כל מה שאנחנו יכולים לייצר מעבר לתוכניות שלנו כבר תפוס\", והסביר שהביקוש לטווח ארוך נובע בין היתר ממעבר עומסי הבינה המלאכותית מאימון להסקה ולסוכנים, שמגדילים את הצורך באחסון מתמשך. סמנכ\"ל הכספים ג'אנלוקה רומאנו אמר שהביקוש לאחסון בענן גדל מהר מהתחזיות הפנימיות של החברה, ושהיצע וביקוש הולכים ומתרחקים זה מזה.\n\nלפי הדיווחים, סיגייט מתמקדת במעבר לטכנולוגיית HAMR: עד סוף השנה הקלנדרית היא מצפה שכ-50% מכושר האקסה-בייט של כונני Nearline שישלחו יהיה ב-HAMR, כאשר כונני Mozaic 4 בקיבולת 4 טרה-בייט לדיסקה יהיו כמחצית ממשלוחי ה-HAMR, וכונני Mozaic 5 אמורים להתחיל במשלוחי הסמכה ללקוחות בסוף 2027. הכנסות הרבעון עמדו על 4.2 מיליארד דולר, עלייה של 61% לעומת השנה הקודמת.",
+  "טקסט_en": "**Not verified against a primary source**\n\nSeagate said on its first-quarter fiscal 2027 earnings call on October 27 that the vast majority of its nearline exabyte supply is already allocated under long-term supply agreements through calendar 2028, and that some cloud customer agreements run through 2030. According to coverage of the call, the company has fully allocated its nearline drive capacity for calendar 2028, with some contracts extended to the end of 2030.\n\nChief executive Dave Mosley said on the call that \"absolutely everything we can make above and beyond our plans is being spoken for\", and attributed part of the long-term demand to AI workloads moving from training into inference and agents, which raises the need for persistent storage. Chief financial officer Gianluca Romano said cloud storage demand is growing faster than the company's internal projections and that the supply-demand gap is widening.\n\nAccording to the coverage, Seagate is shifting toward HAMR: by the end of the calendar year it expects about 50% of the nearline exabyte capacity it ships to be HAMR, with Mozaic 4 drives at 4 terabytes per platter making up about half of HAMR shipments, and Mozaic 5 expected to begin customer qualification shipments at the end of 2027. First-quarter revenue was $4.2 billion, up 61% from a year earlier.",
+  "קישור": "https://www.benzinga.com/markets/earnings/26/10/62644384/seagate-warns-storage-crunch-worsening-billions-ai-agents-data-boom",
+  "מקורות": [
+   {
+    "url": "https://www.benzinga.com/markets/earnings/26/10/62644384/seagate-warns-storage-crunch-worsening-billions-ai-agents-data-boom",
+    "label": "Benzinga, 28 באוקטובר 2026",
+    "label_en": "Benzinga, October 28 2026"
+   },
+   {
+    "url": "https://pccentral.net/seagate-fully-allocates-2028-nearline-hard-drive-capacity-extends-contracts-to-2030/",
+    "label": "PC Central, 29 באוקטובר 2026",
+    "label_en": "PC Central, October 29 2026"
+   }
+  ],
+  "source_published_date": "2026-10-27",
+  "source_date_basis": "Read from Benzinga's account of the call of October 28, 2026 and from PC Central's write-up of October 29, which between them carry the allocation language, the Mosley quote, the finance chief's comments and the HAMR and Mozaic detail. The transcript itself was not read, so the unverified marker leads. Dated at the call, October 27, rather than at today's contributor piece, because the fact is two months old and the contributor's upgrade is an opinion rather than a broker action. This is a missed item, not a new one: the archive has no Seagate row from that week at all and nothing on the 2028 allocation, so it goes in at its source date with no push. The contributor's rating is not carded, only the company's own statements.",
+  "תאריך": "2026-10-27",
+  "הועלה": "2026-12-31 21:09",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "STX"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "544e8e466d75a26e9552fac94bb1609db9d4837476ff00eb4ddf550fad5911a0"
+   }
+  }
  }
 ]
