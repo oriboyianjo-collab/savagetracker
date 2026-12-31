@@ -546,5 +546,109 @@ for (const withState of [false, true]) {
     JSON.stringify({ type: de.type, score: de.score }));
 }
 
+
+// --- 4.9 contract without a disclosed amount (Ori, 31.12.2026): UPGRADE ONLY. A no-amount contract that names a
+// major counterparty and states a defined term lifts a pr card into contract_major. Every other class keeps today's
+// exact type and score, so the rule can only add pushes and never reclassify or lower a card.
+{
+  const item = (id, over = {}) => ({ 'מזהה': id, category: 'company', 'תאריך': '2026-12-01', 'הועלה': '2026-12-01 12:00', 'מקורות': [{ label: 'Reuters' }], ...over });
+  const S = (a) => ps.score(ps.toScorerArticle(a), { rank: RANK });
+  const NIGHT = new Date('2026-11-30T21:00:00Z');    // 23:00 Israel, weekday, night
+  const MORNING = new Date('2026-11-30T05:05:00Z');  // 07:05 Israel
+
+  // (1) the card that started it: SLB awarded a three-year program, Shell as a Hebrew של, GuruFocus-only
+  const slb = item('cm1', { symbols: ['SLB'], 'כותרת': 'SLB: של זכתה בתוכנית תלת-שנתית לטיפול בבארות ולתמיכה בהפקה בוונצואלה', 'מקורות': [{ label: 'GuruFocus, 30 בדצמבר 2026' }] });
+  const slbSc = S(slb);
+  ok('4.9: SLB three-year award with Shell is contract_major and not class-ineligible',
+    slbSc.type === 'contract_major' && slbSc.ineligible === false, JSON.stringify({ type: slbSc.type, score: slbSc.score, why: slbSc.why }));
+  ok('4.9: contract_major clears the weekday day floor and stays under the weekday night bar',
+    slbSc.score >= ps.FLOOR_WEEKDAY && slbSc.score < ps.NIGHT_BAR_WEEKDAY, JSON.stringify({ score: slbSc.score }));
+  const nightState = st('2026-11-30');
+  const nightRun = pn.scoreNewsForPush([slb], { rank: RANK, now: NIGHT, state: nightState, warn: () => {} });
+  ok('4.9: a contract_major at night is HELD for 07:00, not sent',
+    nightRun.held === 1 && !nightRun.news.some((x) => x['מזהה'] === 'cm1') && nightState.holds.length === 1,
+    JSON.stringify({ held: nightRun.held, omitted: nightRun.omitted, news: nightRun.news.map((x) => x['מזהה']) }));
+  const morningRun = pn.scoreNewsForPush([], { rank: RANK, now: MORNING, state: nightState, warn: () => {} });
+  ok('4.9: the held contract_major is released once at 07:00',
+    morningRun.released === 1 && morningRun.news.some((x) => x['מזהה'] === 'cm1') && nightState.holds.length === 0,
+    JSON.stringify({ released: morningRun.released, ids: nightState.ids }));
+  const dayRun = pn.scoreNewsForPush([slb], { rank: RANK, now: MON, state: st('2026-11-30'), warn: () => {} });
+  ok('4.9: a contract_major sends during the day', dayRun.news.some((x) => x['מזהה'] === 'cm1'));
+
+  // (2) upgrade control: a pr-shaped no-amount contract with a major counterparty and a term becomes contract_major
+  const upgrade = item('cm-up', { symbols: ['MSFT'], 'כותרת': 'מיקרוסופט (MSFT) הודיעה: זכתה בחוזה לשלוש שנים עם משרד ההגנה' });
+  const upgradeSc = S(upgrade);
+  ok('4.9: a pr card that qualifies is upgraded to contract_major',
+    upgradeSc.type === 'contract_major' && upgradeSc.score >= ps.FLOOR_WEEKDAY, JSON.stringify({ type: upgradeSc.type, score: upgradeSc.score }));
+
+  // (3) "multi-year" counts as a defined term (Ori, 31.12.2026), in all three spellings, inside a pr-shaped headline
+  const multi = [
+    ['4.9: a multi-year agreement (הסכם רב-שנתי) with a major counterparty is contract_major', 'UnitedHealth (UNH) הודיעה: הגיעה להסכם רב-שנתי עם Jefferson Health', 'UNH'],
+    ['4.9: a multi-year agreement spelled רב שנתי is contract_major', 'Chevron (CVX) הודיעה על הסכם אספקה רב שנתי', 'CVX'],
+    ['4.9: the English multi-year term is recognized', 'מיקרוסופט (MSFT) הודיעה על הסכם multi-year עם אמזון', 'MSFT'],
+  ];
+  for (const [name, title, sym] of multi) {
+    const sc = S(item('cm-multi', { symbols: [sym], 'כותרת': title }));
+    ok(name, sc.type === 'contract_major' && sc.score >= ps.FLOOR_WEEKDAY, JSON.stringify({ type: sc.type, score: sc.score }));
+  }
+
+  // (4) an MoU or partnership is never contract_major, and a pr-shaped one does not push
+  const mou = item('cm-mou', { symbols: ['MSFT'], 'כותרת': 'מיקרוסופט (MSFT) הודיעה על מזכר הבנות עם אמזון (AMZN) בתוכנית לחמש שנים' });
+  const mouSc = S(mou);
+  ok('4.9: an MoU with a mega counterparty is not contract_major and does not push',
+    mouSc.type !== 'contract_major' && ps.pushable(mouSc, mou, MON) === false,
+    JSON.stringify({ type: mouSc.type, score: mouSc.score, ineligible: mouSc.ineligible }));
+  const partner = item('cm-partner', { symbols: ['AAPL'], 'כותרת': 'אפל (AAPL) הודיעה על שותפות עם גוגל (GOOGL) לשלוש שנים' });
+  const partnerSc = S(partner);
+  ok('4.9: a partnership with a mega counterparty is not contract_major and does not push',
+    partnerSc.type !== 'contract_major' && ps.pushable(partnerSc, partner, MON) === false,
+    JSON.stringify({ type: partnerSc.type, score: partnerSc.score }));
+  const rawMou = item('cm-mou2', { symbols: ['MSFT'], 'כותרת': 'Microsoft (MSFT) signed an MoU for a 5-year collaboration' });
+  const rawSc = S(rawMou);
+  ok('4.9: add-only: a non-qualifying MoU keeps today\'s type and score (other 28)',
+    rawSc.type === 'other' && rawSc.score === 28, JSON.stringify({ type: rawSc.type, score: rawSc.score }));
+
+  // (5) UPGRADE ONLY: a headline the existing path already types as other or big_contract is never lowered
+  const otherKeeps = [
+    ['4.9: upgrade-only: the Entergy/Meta 20-year power agreement stays other 28', 'Entergy (ETR): הסכם החשמל לפרויקט Meta (META) בלואיזיאנה כולל חיוב מינימלי ל-20 שנה', ['ETR', 'META'], 'other', 28],
+    ['4.9: upgrade-only: the Chevron/Microsoft 20-year power agreement stays other 28', 'Chevron (CVX) חתמה עם Microsoft (MSFT) על הסכם חשמל ל-20 שנה במערב טקסס', ['CVX', 'MSFT'], 'other', 28],
+    ['4.9: upgrade-only: the UnitedHealth multi-year card stays other 19', 'UnitedHealth Group (UNH): UnitedHealthcare ו-Jefferson Health הגיעו להסכם רב-שנתי', 'UNH', 'other', 19],
+    ['4.9: upgrade-only: an unknown counterparty keeps other 14', 'Acme Widgets (ACME) זכתה בחוזה לאספקת חלקים לשלוש שנים', 'ACME', 'other', 14],
+    ['4.9: upgrade-only: a contract without a defined term keeps other 28', 'מיקרוסופט (MSFT) זכתה בחוזה לאספקת שירותי ענן לממשלה', 'MSFT', 'other', 28],
+    ['4.9: upgrade-only: a licensing agreement keeps other 23', 'AbbVie (ABBV) חתמה על הסכם רישוי בלעדי עם Guangdong Raynovent Biotech', 'ABBV', 'other', 23],
+  ];
+  for (const [name, title, sym, type, score] of otherKeeps) {
+    const sc = S(item('cm-keep', { symbols: Array.isArray(sym) ? sym : [sym], 'כותרת': title }));
+    ok(name, sc.type === type && sc.score === score, JSON.stringify({ type: sc.type, score: sc.score }));
+  }
+  const withAmount = item('cm-amt', { symbols: ['LMT'], 'כותרת': 'לוקהיד מרטין (LMT) זכתה בחוזה של 1.2 מיליארד דולר לשלוש שנים' });
+  const amtSc = S(withAmount);
+  ok('4.9: upgrade-only: a contract with a disclosed amount stays big_contract, never contract_major',
+    amtSc.type === 'big_contract', JSON.stringify({ type: amtSc.type, score: amtSc.score }));
+  const prAmount = item('cm-pramt', { symbols: ['LMT'], 'כותרת': 'לוקהיד מרטין (LMT) הודיעה על חוזה של 1.2 מיליארד דולר לשלוש שנים' });
+  const prAmtSc = S(prAmount);
+  ok('4.9: upgrade-only: the pr base>=28 exception for a disclosed amount still holds and is never upgraded',
+    prAmtSc.type === 'pr' && prAmtSc.ineligible === false, JSON.stringify({ type: prAmtSc.type, score: prAmtSc.score, ineligible: prAmtSc.ineligible }));
+
+  // (6) an English-only major counterparty named in the headline is recognized, and a lowercase one is not
+  const english = item('cm-en', { symbols: ['ESLT'], 'כותרת': 'אלביט (ESLT) הודיעה: זכתה בחוזה לשלוש שנים מול Chevron' });
+  ok('4.9: an English major counterparty named only in the headline is recognized',
+    S(english).type === 'contract_major', JSON.stringify({ type: S(english).type, score: S(english).score }));
+  const lower = item('cm-lower', { symbols: ['ACME'], 'כותרת': 'Acme (ACME) הודיעה: זכתה בחוזה לשלוש שנים מול shell company' });
+  ok('4.9: a lowercase "shell company" is not read as Shell', S(lower).type !== 'contract_major',
+    JSON.stringify({ type: S(lower).type, score: S(lower).score }));
+
+  // (7) three of the cards that pushed before the rule keep exactly their type and score
+  const keep = [
+    ['4.9: add-only: the J&J licensing card keeps other 23', 'Johnson & Johnson (JNJ): ‏Janssen Biotech חתמה על הסכם פיתוח עם VERAXA Biotech', 'JNJ', 'other', 23],
+    ['4.9: add-only: the Merck research card keeps other 19', 'Merck & Co. (MRK): ‏MSD חתמה על הסכם מחקר שני עם Evaxion', 'MRK', 'other', 19],
+    ['4.9: add-only: the AbbVie licensing card keeps other 23', 'AbbVie (ABBV) חתמה על הסכם רישוי בלעדי עם Guangdong Raynovent Biotech', 'ABBV', 'other', 23],
+  ];
+  for (const [name, title, sym, type, score] of keep) {
+    const sc = S(item('cm-keep2', { symbols: [sym], 'כותרת': title }));
+    ok(name, sc.type === type && sc.score === score, JSON.stringify({ type: sc.type, score: sc.score }));
+  }
+}
+
 console.log(failed ? failed + ' FAILURES' : 'ALL PASS');
 process.exit(failed ? 1 : 0);

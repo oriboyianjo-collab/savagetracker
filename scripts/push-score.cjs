@@ -90,6 +90,43 @@ function staleDays(t, pd) { // pd = 'YYYY-MM-DD' (push date)
   }
   return best;
 }
+// ---- contract headlines with no disclosed amount (Ori, 31.12.2026) ----
+// ADD-ONLY. A contract headline without a dollar figure becomes contract_major when a signed or awarded contract
+// names a major company on one side of it, carries no memorandum / collaboration / partnership / intent / pilot /
+// talks language, and states a defined term in years or months. Every headline that does not meet all of those
+// falls through to the existing classification untouched, so the rule can only add pushes, never remove one. A
+// headline with a disclosed amount never reaches this branch: big_contract and the pr base >= 28 exception for a
+// disclosed large amount are exactly as before.
+const CONTRACT_VERB = /(?:^|[\s"'(:־-])(?:[והבלמשכ]{0,2})(?:חוזה|הסכם|נבחרה|נבחר|זכתה|זכה)(?![א-ת])|\bawarded\b|\bsigned\b/i;
+const CONTRACT_SOFT = /מזכר|שיתוף פעולה|שותפות|כוונות|פיילוט|במגעים|משא ומתן|\bMoU\b|\bLOI\b|collaboration|partnership|\bpilot\b|\bintent\b|in talks/i;
+const HE_COUNT = 'אחת|שתיים|שתי|שני|שלוש|שלושה|ארבע|ארבעה|חמש|חמישה|שש|שישה|שבע|שבעה|שמונה|תשע|עשר';
+const CONTRACT_TERM = new RegExp(
+  `(?:\\d+|${HE_COUNT})\\s*[- ]?\\s*(?:שנים|שנה|חודשים|חודש)(?![א-ת])`   // שלוש שנים / 3 שנים / 18 חודשים
+  + `|(?:חד|דו|תלת|ארבע|חמש)[- ]?שנתי[תם]?(?![א-ת])`                          // תלת-שנתית / דו-שנתי
+  + `|\\b\\d+[- ]?(?:year|month)s?\\b`                                        // 3-year
+  + `|רב[- ]?שנתי(?![א-ת])`                                                   // רב-שנתי / רב שנתי (multi-year)
+  + `|\\bmulti[- ]?year\\b`                                                   // multi-year
+  + `|עד\\s+(?:סוף\\s+)?(?:20\\d\\d)`                                         // עד 2029
+  + `|through\\s+20\\d\\d`, 'i');
+// Major companies as the Hebrew corpus writes them. A long alias is read as a name wherever it appears; the
+// two-letter של (Shell) is read as a name only when it sits directly before the award verb, because bare של is
+// the possessive preposition and would otherwise match a large share of the feed.
+const HE_MAJOR_LONG = /(?:^|[^א-ת])(?:אקסון|שברון|מיקרוסופט|גוגל|אמזון|אפל|אנבידיה|מטא|טסלה|אינטל|אורקל|סיילספורס|אדובי|נטפליקס|וולמארט|בוינג|לוקהיד|ג'נרל מוטורס|פורד|פייזר|ג'ונסון אנד ג'ונסון|קוקה.?קולה|פפסי|דיסני|בי.?פי|בריטיש פטרוליאום|טבע|אלביט|צ'ק פוינט|נייס|וויקס)(?![א-ת])/;
+const HE_MAJOR_SHELL = /(?:^|[^א-ת])של\s+(?:[והבלמשכ]{0,2})(?:זכתה|זכה|נבחרה|נבחר|חתמה|חתם|הוענק|הוענקה)(?![א-ת])/;
+// English names of major counterparties, whole words and case-sensitive so a lowercase "shell company" or "bp"
+// (basis points) cannot read as a company. Covers the names Ori listed plus every MEGA constituent.
+const EN_MAJOR = /\b(?:Shell|ExxonMobil|Exxon|Chevron|BP|TotalEnergies|Microsoft|Google|Alphabet|Amazon|Apple|Nvidia|NVIDIA|Meta|Tesla|Broadcom|Oracle|Boeing|Lockheed(?: Martin)?|Walmart|Pfizer)\b/;
+const CONTRACT_MAJOR_BASE = 15, CONTRACT_MAJOR_MAX = 16;
+// The existing pr keyword test, named so the contract upgrade uses exactly the same test the pr line uses.
+const PR_RE = /משיק|משיקה|מציגה|מציג|מכריז|הכריז|הודיעה|נבחרה|פרס|הוכרה|תורמת|תרומה|מענק|Giving|מקצה|השקעה|משקיעה|תוכנית|פוסט|בלוג|גרסה|מוצר|AI\b/;
+// rank is the article's best market-cap rank (a number, 9999 when unknown), the same value detect() already holds.
+function isContractMajor(t, tk, rank, maxAmt) {
+  if (maxAmt > 0) return false;                                             // a disclosed amount stays big_contract / pr
+  if (!CONTRACT_VERB.test(t) || CONTRACT_SOFT.test(t)) return false;
+  if (!CONTRACT_TERM.test(t)) return false;
+  if (tk.some((s) => MEGA.has(s)) || (rank && rank <= 100)) return true;    // major counterparty: top-100 or MEGA
+  return HE_MAJOR_LONG.test(t) || HE_MAJOR_SHELL.test(t) || EN_MAJOR.test(t); // a name the ticker list does not carry
+}
 function detect(t, a, rank) {
   const tk = (a.tickers || '').split(' ').filter(Boolean);
   const mega = tk.some((s) => MEGA.has(s));
@@ -209,7 +246,11 @@ function detect(t, a, rank) {
     let b = maxPct >= 15 ? 64 : maxPct >= 10 ? 58 : maxPct >= 6 ? 46 : 30; if (/במסחר המוקדם|טרום|Pre-?market|אחרי השעות|בשעות המסחר המורחבות|לאחר הדוח/.test(t)) b += 4; return { type: 'move', base: b, pct: maxPct };
   }
   if (/שפל 52 שבועות|שיא 52 שבועות|ממוצע נע/.test(t)) return { type: 'technical', base: 8 };
-  if (/משיק|משיקה|מציגה|מציג|מכריז|הכריז|הודיעה|נבחרה|פרס|הוכרה|תורמת|תרומה|מענק|Giving|מקצה|השקעה|משקיעה|תוכנית|פוסט|בלוג|גרסה|מוצר|AI\b/.test(t)) return { type: 'pr', base: maxAmt >= 1 ? 30 : 16 };
+  // UPGRADE ONLY (Ori, 31.12.2026): contract_major replaces the pr class and nothing else. A no-amount contract that
+  // meets every condition but would already be typed anything other than pr keeps today's exact type and score, so
+  // this can only ever lift a pr card into eligibility, never lower or reclassify another class.
+  if (PR_RE.test(t) && isContractMajor(t, tk, rank, maxAmt)) return { type: 'contract_major', base: CONTRACT_MAJOR_BASE };
+  if (PR_RE.test(t)) return { type: 'pr', base: maxAmt >= 1 ? 30 : 16 };
   return { type: 'other', base: 14 };
 }
 
@@ -229,17 +270,20 @@ function score(a, ctx = {}) {
   let fame = 0; if (tk.some((x) => MEGA.has(x))) fame = 14; else if (rank <= 30) fame = 9; else if (rank <= 100) fame = 5; else if (rank <= 500) fame = 2;
   if (!tk.length && FAMOUS_RE.test(t)) fame = Math.max(fame, 6);
   if (tk.some((x) => IL.has(x)) || /טבע\b|אלביט|צ'ק פוינט|וויקס|בנק ישראל|שקל/.test(t)) fame += 6;
-  if (!['analyst', 'law_firm', 'pr', 'earnings_headline', 'dividend', 'technical', 'macro_statement', 'geo_statement'].includes(d.type)) { s += fame; if (fame) why.push('fame+' + fame); }
+  if (!['analyst', 'law_firm', 'pr', 'earnings_headline', 'dividend', 'technical', 'macro_statement', 'geo_statement', 'contract_major'].includes(d.type)) { s += fame; if (fame) why.push('fame+' + fame); }
   else if (fame >= 9) { s += 3; why.push('fame+3'); }
   // specificity
-  if (/[\d]/.test(t) && /(\$|%|מיליארד|מיליון)/.test(t) && !['analyst', 'law_firm', 'pr', 'geo_statement'].includes(d.type)) { s += 3; why.push('numbers+3'); }
+  if (/[\d]/.test(t) && /(\$|%|מיליארד|מיליון)/.test(t) && !['analyst', 'law_firm', 'pr', 'geo_statement', 'contract_major'].includes(d.type)) { s += 3; why.push('numbers+3'); }
   // freshness / provenance penalties
   const late = a.late === 'True'; const stale = staleDays(t, a.date);
   if (late || stale > 2) { s = Math.min(s * 0.55, 45); why.push('stale×0.55,cap45'); }
   if (/קריאה שניונית|קריאה משנית/.test(t)) { s -= 8; why.push('secondary-8'); }
   if (/טרם אומת|לא אומת|ללא אימות|\(דיווח, לא/.test(t) && !['ma'].includes(d.type)) { s -= 10; why.push('unverified-10'); }
   if (isStatement(t) && !['geo_statement', 'macro_statement', 'analyst'].includes(d.type)) { s -= 8; why.push('statement-8'); }
-  if (/לפי (StockTwits|Kalkine|Longbridge|TIKR|MarketBeat|StockAnalysis|GuruFocus|Gokhshtein|Tickerreport|TokenPost|Quiver)/.test(t) || /^(MarketBeat|StockAnalysis|GuruFocus|TIKR|TipRanks)/.test(a.source || '')) { s -= 8; why.push('aggregator-8'); }
+  // The aggregator discount does not apply to contract_major: the class already requires a major counterparty, a
+  // signed or awarded contract and a defined term, and the discount would silently switch the class off whenever an
+  // aggregator is the only carrier of an award (n-16889 itself is GuruFocus-only). Every other type is unchanged.
+  if (d.type !== 'contract_major' && (/לפי (StockTwits|Kalkine|Longbridge|TIKR|MarketBeat|StockAnalysis|GuruFocus|Gokhshtein|Tickerreport|TokenPost|Quiver)/.test(t) || /^(MarketBeat|StockAnalysis|GuruFocus|TIKR|TipRanks)/.test(a.source || ''))) { s -= 8; why.push('aggregator-8'); }
   if (a.dup_of) { s = Math.min(s, 30); why.push('dup:cap30'); }
   // Hard-out classes never notify, day or night. The cap keeps their score low for display, but eligibility is
   // decided by isIneligible() below rather than by the score happening to sit under a dynamic floor that can drop
@@ -251,6 +295,9 @@ function score(a, ctx = {}) {
   if (OUT_CAP[d.type] != null) {
     if (s > OUT_CAP[d.type]) { why.push('outcap' + OUT_CAP[d.type]); s = OUT_CAP[d.type]; }
   }
+  // A major contract gets a ceiling instead of a hard-out: it must clear the day floor and stay under the weekday
+  // night bar (17), so at night it is held for 07:00 rather than sent overnight (Ori, 31.12.2026).
+  if (d.type === 'contract_major' && s > CONTRACT_MAJOR_MAX) { why.push('cap' + CONTRACT_MAJOR_MAX); s = CONTRACT_MAJOR_MAX; }
   s = Math.max(0, Math.min(100, Math.round(s)));
   return { score: s, type: d.type, why: why.join(' ') + (out ? ' ineligible' : ''), d, rank, ineligible: out };
 }
@@ -300,7 +347,7 @@ function build(a, r) {
     case 'halt': return fit(EMOJI.halt, P, first(c));
     case 'move': return fit(/עלתה|זינק|עלה/.test(c) ? EMOJI.move_up : EMOJI.move_down, P, first(c));
     case 'split': return fit(EMOJI.split, P, first(c)); case 'index_add': return fit(EMOJI.index, P, first(c)); case 'short_report': return fit(EMOJI.short, P, first(c));
-    case 'big_contract': return fit(EMOJI.contract, P, first(c)); case 'recall': return fit(EMOJI.recall, P, first(c)); case 'incident': return fit(EMOJI.incident, P, first(c));
+    case 'big_contract': case 'contract_major': return fit(EMOJI.contract, P, first(c)); case 'recall': return fit(EMOJI.recall, P, first(c)); case 'incident': return fit(EMOJI.incident, P, first(c));
     case 'layoffs': return fit(EMOJI.layoffs, P, first(c)); case 'buyback': return fit(EMOJI.buyback, P, first(c)); case 'dividend_cut': case 'dividend_hike': return fit(EMOJI.dividend, P, first(c));
     default: return fit(EMOJI.default, P, first(c));
   }
@@ -319,7 +366,7 @@ const DAY_START_MIN = 7 * 60, DAY_END_MIN = 23 * 60;         // publishing day, 
 const NIGHT_BUMP = 4;                                        // night bar = max(T, T0 + 4)
 const NIGHT_RELEASE_MAX = 12;                                 // held items released from 07:00, one by one
 const STORY_WINDOW_MS = 6 * 3600e3;                          // one push per (primary ticker + tight type) per 6h
-const TIGHT_TYPES = new Set(['earnings', 'guidance', 'preannounce', 'ma', 'fda_approve', 'fda_reject', 'trial', 'mgmt', 'halt', 'bankruptcy', 'recall', 'incident', 'short_report', 'move', 'cb', 'legal', 'tariff', 'opec', 'geo_hard', 'buyback', 'dividend_cut', 'dividend_hike', 'layoffs', 'big_contract', 'split', 'index_add', 'ipo']);
+const TIGHT_TYPES = new Set(['earnings', 'guidance', 'preannounce', 'ma', 'fda_approve', 'fda_reject', 'trial', 'mgmt', 'halt', 'bankruptcy', 'recall', 'incident', 'short_report', 'move', 'cb', 'legal', 'tariff', 'opec', 'geo_hard', 'buyback', 'dividend_cut', 'dividend_hike', 'layoffs', 'big_contract', 'contract_major', 'split', 'index_add', 'ipo']);
 
 function ilParts(now) {
   const d = now || new Date();
@@ -373,6 +420,7 @@ module.exports = {
   pushable, floorFor, isWeekendIL,
   ilParts, isNightIL, targetsFor, expectedByNow, dynamicFloor,
   FLOOR_WEEKDAY, FLOOR_WEEKEND, DUP_BYPASS, MAXLEN,
+  isContractMajor, CONTRACT_VERB, CONTRACT_SOFT, CONTRACT_TERM, PR_RE, EN_MAJOR, HE_MAJOR_LONG, CONTRACT_MAJOR_BASE, CONTRACT_MAJOR_MAX,
   NIGHT_BAR_WEEKDAY, NIGHT_BAR_WEEKEND, TMAX_WEEKDAY, TMAX_WEEKEND, FLOOR_MIN_WEEKDAY, FLOOR_MIN_WEEKEND,
   TARGET_WEEKDAY, TARGET_WEEKEND, CAP_WEEKDAY, CAP_WEEKEND,
   PACE_K, DAY_START_MIN, DAY_END_MIN, NIGHT_BUMP, NIGHT_RELEASE_MAX, STORY_WINDOW_MS, TIGHT_TYPES,
