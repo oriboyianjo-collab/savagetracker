@@ -81220,5 +81220,40 @@
     "source_hash": "bb6a078d93b0fc77ad701286d2bc30a45cb48c6b8227b7566f9838df20ab7da1"
    }
   }
+ },
+ {
+  "מזהה": "n-16941",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "IQVIA (IQV): נשיא חטיבת הפתרונות המסחריים מכר 13,000 מניות ב-3.54 מיליון דולר, 54 אחוזים מאחזקתו הישירה",
+  "כותרת_en": "IQVIA (IQV): president of the commercial solutions business sold 13,000 shares for $3.54 million, 54 percent of his direct holding",
+  "summary": "IQVIA (IQV): נשיא חטיבת הפתרונות המסחריים מכר 13,000 מניות ב-3.54 מיליון דולר, 54 אחוזים מאחזקתו הישירה",
+  "summary_en": "IQVIA (IQV): president of the commercial solutions business sold 13,000 shares for $3.54 million, 54 percent of his direct holding",
+  "טקסט": "אליסטייר גרנפל, נשיא חטיבת הפתרונות המסחריים של IQVIA, מכר ב-21 בדצמבר 13,000 מניות רגילות בשתי עסקאות, לפי טופס 4 שהחברה הגישה לרשות ניירות הערך האמריקנית ב-23 בדצמבר. 10,000 מניות נמכרו במחיר ממוצע משוקלל של 272.23 דולר, בטווח של 271.80 עד 272.76 דולר, ו-3,000 מניות במחיר ממוצע משוקלל של 273.04 דולר, בטווח של 272.88 עד 273.50 דולר.\n\nלפי הטופס, גרנפל החזיק 24,124 מניות במישרין לפני המכירה ו-11,124 מניות אחריה, כלומר המכירה צמצמה את אחזקתו הישירה ב-53.9 אחוזים. לפי החישוב מהמחירים בטופס, התמורה ברוטו עמדה על כ-3.54 מיליון דולר. המניות היו בבעלותו הישירה, ולא אופציות או יחידות מוגבלות. בטופס הוא חתום באמצעות עורכת דין מכוח ייפוי כוח.",
+  "טקסט_en": "Alistair Grenfell, president of IQVIA's commercial solutions business, sold 13,000 common shares on December 21 in two transactions, according to a Form 4 the company filed with the SEC on December 23. Of those, 10,000 shares were sold at a weighted average of $272.23, in a range of $271.80 to $272.76, and 3,000 shares at a weighted average of $273.04, in a range of $272.88 to $273.50.\n\nAccording to the filing, Grenfell held 24,124 shares directly before the sale and 11,124 after it, so the sale cut his direct holding by 53.9 percent. On the filing's prices the gross proceeds came to about $3.54 million. The shares were held directly, not as options or restricted units. The filing is signed for him by an attorney-in-fact.",
+  "קישור": "https://www.sec.gov/Archives/edgar/data/1478242/000162828026081177/wk-form4_1798063345.xml",
+  "מקורות": [
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/1478242/000162828026081177/wk-form4_1798063345.xml",
+    "label": "טופס 4, רשות ניירות הערך האמריקנית, 23 בדצמבר 2026",
+    "label_en": "Form 4, US SEC, December 23 2026"
+   }
+  ],
+  "source_published_date": "2026-12-23",
+  "source_date_basis": "The Form 4 was filed on December 23, 2026 for transactions on December 21, and it was read directly, so no marker. More than 18 hours old, so it goes in at its filing date without a push.",
+  "תאריך": "2026-12-23",
+  "הועלה": "2026-12-31 11:27",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "IQV"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "2fa27103d7da06ffa5edc5f5a8e154e39197402404e3c522559144a579a294fb"
+   }
+  }
  }
 ]
