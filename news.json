@@ -76869,14 +76869,24 @@
   "כותרת_en": "Tyson (TSN): Producer Owned Beef pauses its Amarillo plant, and up to 3,000 head of cattle a day move to Tyson",
   "summary": "טייסון (TSN): מפעל הבקר של פרודוסר אואנד ביף באמרילו הושהה, ועד 3,000 ראש בקר ביום יעברו לטייסון",
   "summary_en": "Tyson (TSN): Producer Owned Beef pauses its Amarillo plant, and up to 3,000 head of cattle a day move to Tyson",
-  "טקסט": "**Not verified against a primary source**\n\nפרודוסר אואנד ביף השעתה ללא הגבלת זמן את פיתוח מפעל הבקר שלה במזרח אמרילו, טקסס, לאחר שלא הצליחה להשלים את ההון העצמי שנדרש לפרויקט. לפי הודעת החברה, כ-700 אלף ראש בקר, עד 3,000 ראש ביום, יגיעו במקום זאת לטייסון, שתשיק מחדש את המשמרת השנייה במפעל שלה באמרילו.\n\nלפי הדיווח, כמעט 50 מיליון דולר במענקים לפיתוח כלכלי שהוכרזו בשלב מוקדם של הפרויקט לא התקבלו מעולם ולא נוצלו.\n\nהמשך לידיעה n-16825",
-  "טקסט_en": "**Not verified against a primary source**\n\nProducer Owned Beef has paused development of its beef plant in east Amarillo, Texas, indefinitely after falling short of the equity needed to complete the project, as reported on December 31. According to the company, about 700,000 head of cattle, up to 3,000 head a day, will go to Tyson instead, which will restart the second shift at its Amarillo facility.\n\nAccording to the report, almost $50 million in economic development grants announced early in the project were never received or spent.\n\nFollow-up to n-16825",
+  "טקסט": "**Not verified against a primary source**\n\nפרודוסר אואנד ביף השעתה ללא הגבלת זמן את פיתוח מפעל הבקר שלה במזרח אמרילו, טקסס, לאחר שלא הצליחה להשלים את ההון העצמי שנדרש לפרויקט. לפי הודעת החברה, כ-700 אלף ראש בקר, עד 3,000 ראש ביום, יגיעו במקום זאת לטייסון, שתשיק מחדש את המשמרת השנייה במפעל שלה באמרילו.\n\nלפי הדיווח, כמעט 50 מיליון דולר במענקים לפיתוח כלכלי שהוכרזו בשלב מוקדם של הפרויקט לא התקבלו מעולם ולא נוצלו.\n\nלפי DTN, ההסכם עם Allied Beef נחתם לפני חג המולד, והתפעול אמור להתחיל ולהתרחב באביב 2027. Allied Beef היא התאגדות של יותר מ-100 חוואים, חקלאים ומפטמי בקר מכל ארה\"ב, והבקר של חבריה יוערך לפי איכות הפגר ויתומחר מול בקר בדירוג USDA Choice. לפי הדיווח, ביטול המשמרת השנייה בתחילת 2026 קיצץ קרוב ל-700 אלף ראש בשנה מכושר העיבוד, ולפני הקיצוץ יכול היה המפעל באמרילו לשחוט כ-5,800 ראש ביום. פרויקט פרודוסר אואנד ביף תוכנן לעלות כ-670 מיליון דולר ולהסתיים ב-2028.\n\nהמשך לידיעה n-16825",
+  "טקסט_en": "**Not verified against a primary source**\n\nProducer Owned Beef has paused development of its beef plant in east Amarillo, Texas, indefinitely after falling short of the equity needed to complete the project. According to the company, about 700,000 head of cattle, up to 3,000 head a day, will go to Tyson instead, which will restart the second shift at its Amarillo facility.\n\nAccording to the report, almost $50 million in economic development grants announced early in the project were never received or spent.\n\nAccording to DTN, the agreement with Allied Beef was finalised before Christmas and operations are scheduled to begin ramping up in spring 2027. Allied Beef is a consortium of more than 100 American ranchers, farmers and cattle feeders, and its members' cattle will be valued on carcass merit and priced against USDA Choice beef. According to the report, eliminating the second shift in early 2026 cut nearly 700,000 head of annual processing capacity, and before the cut the Amarillo plant could slaughter about 5,800 head a day. The Producer Owned Beef plant had been projected to cost about $670 million and to be completed in 2028.\n\nFollow-up to n-16825",
   "קישור": "https://www.newschannel10.com/2026/12/31/amarillo-beef-plant-project-paused-cattle-producers-partner-with-tyson-foods/",
   "מקורות": [
    {
     "url": "https://www.newschannel10.com/2026/12/31/amarillo-beef-plant-project-paused-cattle-producers-partner-with-tyson-foods/",
     "label": "KFDA / News Channel 10, 31 בדצמבר 2026",
     "label_en": "KFDA / News Channel 10, December 31 2026"
+   },
+   {
+    "url": "https://www.dtnpf.com/agriculture/web/ag/columns/washington-insider/article/2026/12/31/tyson-deal-allied-beef-revives-shift",
+    "label": "DTN, 31 בדצמבר 2026",
+    "label_en": "DTN, December 31 2026"
+   },
+   {
+    "url": "https://meatingplace.com/win-for-cattle-producers-allied-beef-completes-deal-to-supply-tysons-amarillo-plant/",
+    "label": "Meatingplace, 29 בדצמבר 2026",
+    "label_en": "Meatingplace, December 29 2026"
    }
   ],
   "source_published_date": "2026-12-31",
@@ -76884,14 +76894,14 @@
   "תאריך": "2026-12-31",
   "הועלה": "2026-12-31 22:15",
   "history_insert": false,
-  "suppress_push": false,
+  "suppress_push": true,
   "symbols": [
    "TSN"
   ],
   "_translation": {
    "en": {
     "schema_version": 1,
-    "source_hash": "b31d0f2a5d05b19d8026476f7d360f6c8b35c6a21807ff94288da50c5cc1f278"
+    "source_hash": "cbad6408a48068d9406b35d7774d75a84233110e8669425c4ded329c1c7b76b2"
    }
   }
  }
