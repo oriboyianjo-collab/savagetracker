@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T10:59:38Z",
+  "updated": "2026-12-31T11:57:40Z",
   "items": [
     {
       "id": "mu-2026-12-17-he",
@@ -7741,7 +7741,7 @@
       "category": "COMPANY REVIEW",
       "author": "Muse",
       "readMinutes": 5,
-      "featured": true,
+      "featured": false,
       "audio": {
         "summary": {
           "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026123100/fcx-2026-12-31-1300-en-0f5b6838115026e46216c14a7718a1ff912639a8b2534343981a56635ebe45f5-summary.mp3",
@@ -7752,6 +7752,34 @@
           "durationSeconds": 269.936
         }
       }
+    },
+    {
+      "id": "nvda-2026-12-31-1400-he",
+      "title": "גוגל תייצר כמעט כמו אנבידיה, ומטא כבר שכרה את רוב הקיבולת (NVDA)",
+      "date": "2026-12-31",
+      "time": "14:00",
+      "summary": "אנבידיה מוכרת מעבדי בינה מלאכותית שהפכו לתשתית של מרכזי הנתונים, וגוגל בונה חלופה משלה באותו סדר גודל של ייצור. מטא הסכימה לפי דיווח לשכור כ־75% מיעד הקיבולת של מיזם גוגל ובלאקסטון ל־2027, כך שהלקוח הגדול מחזיק הצעה שנייה בלי לעזוב את אנבידיה. דוחות אלפאבית ב־3 בפברואר 2027 ודוחות אנבידיה בהמשך החודש יראו אם הנפח הופך להכנסה חיצונית.",
+      "body": "רויטרס דיווחה ב־29 בדצמבר כי גוגל מצפה שייצור שבבי הבינה המלאכותית שלה אצל יצרניות חוזיות, ובהן טי־אס־אם־סי, ישתווה בערך ב־2027 לייצור של אנבידיה. השבב של גוגל נקרא יחידת עיבוד טנסור, מעבד שהיא מתכננת בעצמה לאימון ולהרצה של מודלי בינה מלאכותית, במקום לקנות את כל כוח החישוב מאנבידיה.\n\nמטא, מלקוחותיה הגדולים של אנבידיה, הסכימה לפי הדיווח לשכור את רוב קיבולת 2027 שמחזיקה קרוקס איי־איי, המיזם של גוגל ובלאקסטון שמשכיר כוח חישוב של גוגל לחברות אחרות.\n\nהמספרים שמאחורי הכותרת אינם מדידה אחת. ג׳יי־פי מורגן צופה שמשלוחי גוגל יעלו מ־**4.6 מיליון** שבבים ב־2026 ל־**9.5 מיליון** ב־2027, מול עלייה של אנבידיה מ־8.9 מיליון ל־**10.3 מיליון**, כך שהפער יצטמצם ל־800 אלף שבבים. יו־בי־אס סופרת אחרת, אריזת שבבים מול מעבדים שיוצרו, ומגיעה ל־9 מיליון מול 8.8 מיליון.\n\n## שבב חלש יותר, מערכת גדולה יותר\n\nלפי נתוני החברות, מאיץ רובין אחד של אנבידיה מגיע ל־**35** פטה־פלופס באימון, מול **12.6** פטה־פלופס לשבב האימון של גוגל בפורמט החישוב שלה. התשובה של גוגל היא חיבור של עד **9,600** שבבים למערכת אחת, כך שעומס מתפזר על הרבה מעבדים חלשים יותר בנפרד.\n\nשוויון במספר השבבים אינו שוויון בהכנסות, ברווח או בכוח חישוב.\n\nמי שמשלם הוא הקונה של הקיבולת, ובראשו מטא. בלומברג דיווחה בתחילת דצמבר על שיחות לשכירת כ־**375 מגה־ואט** לחמש שנים, כ־**75%** מיעד 500 המגה־ואט של קרוקס ל־2027, בעסקה של עשרות מיליארדי דולרים. המחיר, משך החוזה הסופי וחלוקת הסיכון בין גוגל, בלאקסטון ומטא לא אושרו בידי החברות.\n\n## החשבון של אנבידיה עדיין גדול בהרבה\n\nאנבידיה דיווחה על הכנסות של **115.8 מיליארד דולר** ברבעון שהסתיים באוקטובר, עלייה של **103%** בשנה. היא מכוונת ל־**130 מיליארד דולר** ברבעון הנוכחי ולצמיחה של כ־**75%** בשנת הכספים הבאה, קצב שמשמעו הכנסות שנתיות של יותר מ־700 מיליארד דולר.\n\nהרווחיות הגולמית צפויה לרדת ל־71% עד 72% ברבעון הנוכחי, מ־74.8% ברבעון הקודם, בעיקר בגלל עלויות זיכרון.\n\nהצד השני חזק לא פחות. אנבידיה אומרת שהביקוש עדיין עולה על ההיצע, ורויטרס דיווחה שקונים חששו בעבר שעסקה עם מתחרה תסכן את הגישה שלהם לשבבי אנבידיה. גם גוגל וגם אנבידיה תלויות באותה קיבולת ייצור מתקדמת וזיכרון, כך שהתחרות עלולה להעלות את מחיר התשומות לשתיהן במקום להוריד את מחיר החישוב ללקוח.\n\nלא ידוע כמה משבבי גוגל יישארו בתוך גוגל וכמה יימכרו או יושכרו החוצה. לא ידוע גם המחיר ליחידת חישוב שמטא תשלם, והאם החוזה מחייב תשלום גם אם לא תשתמש בכל הקיבולת.\n\nהראיה הבאה מגיעה בשני מועדים קרובים. אלפאבית צפויה לדווח ב־3 בפברואר 2027, ואנבידיה בהמשך פברואר, מול תחזית 130 מיליארד הדולר והרווחיות הגולמית. שם יתברר אם נפח השבבים של גוגל מתחיל להפוך להכנסה חיצונית, ואם אנבידיה שומרת על קצב הצמיחה כשהלקוח הגדול שלה מחזיק הצעה שנייה ביד.",
+      "readMinutes": 2,
+      "author": "Muse",
+      "lang": "he",
+      "ticker": "NVDA",
+      "category": "COMPANY REVIEW",
+      "featured": false
+    },
+    {
+      "id": "nvda-2026-12-31-1400-en",
+      "title": "Google will build almost as many AI chips as Nvidia, and Meta has leased most of the capacity (NVDA)",
+      "date": "2026-12-31",
+      "time": "14:00",
+      "summary": "Nvidia sells the artificial-intelligence processors that became data-center infrastructure, and Google is building its own alternative at a similar production scale. Meta has reportedly agreed to lease about 75% of the Google and Blackstone venture's 2027 capacity target, giving a large customer a second quote without leaving Nvidia. Alphabet results on February 3, 2027 and Nvidia results later that month will show whether volume becomes external revenue.",
+      "body": "Reuters reported on December 29 that Google expects production of its artificial-intelligence chips at contract manufacturers, including TSMC, to roughly match Nvidia's in 2027. Google's chip is a tensor processing unit, a processor it designs to train and run AI models instead of buying that power from Nvidia. Meta, one of Nvidia's largest customers, has agreed according to the report to lease most of the 2027 capacity held by Crux AI, the Google-Blackstone venture renting Google computing power to others.\n\nThe numbers behind the headline are not one measurement. JPMorgan expects Google shipments to rise from **4.6 million** chips in 2026 to **9.5 million** in 2027, against Nvidia rising from 8.9 million to **10.3 million**, narrowing the gap to 800,000 chips.\n\nUBS counts differently, packaged chips against produced processors, and reaches 9 million against 8.8 million.\n\n## A weaker chip, a larger system\n\nBy the companies' own figures, one Nvidia Rubin accelerator reaches **35** petaflops in training, against **12.6** petaflops for Google's training chip in its own computing format. Google's answer is connecting as many as **9,600** chips into one system, spreading a workload across many individually weaker processors. Matching chip counts is not matching revenue, profit or computing power.\n\nThe payer is the buyer of capacity, led by Meta. Bloomberg reported in early December on talks to lease about **375 megawatts** over five years, about **75%** of Crux AI's 500-megawatt target for 2027, in a deal worth tens of billions of dollars.\n\nThe price, final contract length and split of risk among Google, Blackstone and Meta have not been confirmed by the companies.\n\n## Nvidia's account is still far larger\n\nNvidia reported revenue of **$115.8 billion** in the quarter ended in October, up **103%** from a year earlier. It guides to **$130 billion** this quarter and growth of about **75%** next fiscal year, a pace implying annual revenue above $700 billion. Gross margin is expected to fall to 71% to 72% this quarter, from 74.8% in the prior quarter, mainly on memory costs.\n\nThe other side is no weaker. Nvidia says demand still exceeds supply, and Reuters reported buyers previously feared dealing with a rival could jeopardize their access to Nvidia chips.\n\nBoth Google and Nvidia depend on the same advanced manufacturing and memory capacity, so competition could raise input prices for both instead of lowering the customer's computing price. How many Google chips stay inside Google and how many are sold or leased outside is unknown. The price per unit of computing Meta will pay is also unknown, as is whether the contract requires payment even if it does not use all the capacity.\n\nThe next evidence arrives on two near dates. Alphabet is expected to report on February 3, 2027, and Nvidia later in February, against the $130 billion guide and gross margin. That is where it becomes clear whether Google's chip volume is turning into external revenue, and whether Nvidia keeps its growth pace while a large customer holds a second quote.",
+      "readMinutes": 3,
+      "author": "Muse",
+      "lang": "en",
+      "ticker": "NVDA",
+      "category": "COMPANY REVIEW",
+      "featured": true
     }
   ]
 }
