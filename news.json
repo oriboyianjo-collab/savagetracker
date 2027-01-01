@@ -75482,5 +75482,85 @@
     "source_hash": "1c34bf5123d7dfc003bbe977b2a33472d18dcc4f3459c6a0d655dc036c16d3a3"
    }
   }
+ },
+ {
+  "מזהה": "n-17099",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "GE Vernova ‏(GEV): הווטאי הורידה את הדירוג ל-Sell מ-Overweight וקצצה את מחיר היעד ל-498 דולר מ-975 דולר",
+  "כותרת_en": "GE Vernova (GEV): Huatai downgraded it to Sell from Overweight and cut its price target to $498 from $975",
+  "summary": "GE Vernova ‏(GEV): הווטאי הורידה את הדירוג ל-Sell מ-Overweight וקצצה את מחיר היעד ל-498 דולר מ-975 דולר",
+  "summary_en": "GE Vernova (GEV): Huatai downgraded it to Sell from Overweight and cut its price target to $498 from $975",
+  "טקסט": "**Not verified against a primary source**\n\nהווטאי סקיוריטיז הורידה את הדירוג של GE Vernova (GEV) ל-Sell מ-Overweight, וקצצה את מחיר היעד ל-498 דולר מ-975 דולר. לפי סיכום שיחות האנליסטים של The Fly, החברה נשארת חיובית לגבי הביקוש החשמלי בארה\"ב המונע על ידי בינה מלאכותית בטווח הארוך, אך סבורה שהרגולציה המחמירה יותר לאחר הניצחון הדמוקרטי בבחירות לקונגרס, יחד עם אילוצי מימון, מלמדת ש\"שלב הבנייה האגרסיבי של קיבולת מרכזי הנתונים של הבינה המלאכותית מתקרב לסיומו\".\n\nלפי The Fly, הורדת הדירוג פורסמה ב-30 בדצמבר 2026. מחיר היעד של 498 דולר נמצא נמוך משמעותית ממחיר המניה: לפי MarketBeat, הוא נמוך ב-38.4 אחוזים ממחיר השוק באותו יום, והמניה ירדה 1.6 אחוזים במסחר של 31 בדצמבר לאחר ההודעה.\n\nבסיס ההשוואה בתוך הארכיון: ב-7 בדצמבר הוריד ג'יי.פי מורגן את הדירוג ל-Neutral מ-Overweight והוריד את מחיר היעד ל-950 דולר מ-1,000 דולר, וב-14 בדצמבר העלה סיטי את הדירוג ל-Buy אך הוריד את מחיר היעד ל-988 דולר. לפי MarketBeat, הקונצנזוס בקרב האנליסטים נותר Moderate Buy עם מחיר יעד ממוצע של 1,103 דולר.",
+  "טקסט_en": "**Not verified against a primary source**\n\nHuatai Securities downgraded GE Vernova (GEV) to Sell from Overweight and cut its price target to $498 from $975. According to The Fly's roundup of analyst calls, the firm remains positive on long-term AI-driven US power demand but argues that tighter permitting following the Democrats' sweep of Congress, along with financing constraints, suggests that \"the aggressive capacity buildout phase of the AI data center is coming to an end.\"\n\nAccording to The Fly, the downgrade was published on December 30, 2026. The $498 target sits well below the share price: according to MarketBeat the implied downside was 38.4 percent from the market price that day, and the stock fell 1.6 percent in December 31 trading after the call.\n\nFor comparison inside the archive: on December 7 JPMorgan downgraded the stock to Neutral from Overweight and cut its target to $950 from $1,000, and on December 14 Citi upgraded it to Buy while cutting its target to $988. According to MarketBeat, the analyst consensus remains Moderate Buy with an average target of $1,103.",
+  "קישור": "https://finance.yahoo.com/markets/stocks/articles/spacex-initiated-lululemon-downgraded-wall-133354953.html",
+  "מקורות": [
+   {
+    "url": "https://finance.yahoo.com/markets/stocks/articles/spacex-initiated-lululemon-downgraded-wall-133354953.html",
+    "label": "The Fly, 30 בדצמבר 2026",
+    "label_en": "The Fly, December 30 2026"
+   },
+   {
+    "url": "https://www.marketbeat.com/instant-alerts/analyst-ge-vernova-nyse-gev-shares-down-16-on-analyst-downgrade-2026-12-31/",
+    "label": "MarketBeat, 31 בדצמבר 2026",
+    "label_en": "MarketBeat, December 31 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "Built from The Fly's December 30 roundup, which gives the rating change, the target cut from $975 to $498 and the firm's reasoning, with MarketBeat for the implied downside, the day's share move and the consensus. Huatai's note itself was not read, so the card carries the marker, the same as the other analyst cards. One dating point worth recording: MarketBeat also ran an alert dated December 22 with the same firm and the same $498 target but described the prior rating as \"add\" rather than Overweight, so it looks like the same call reported twice; the card uses December 30, the date The Fly lists the call under. Dedup over GE Vernova returns the December analyst items, JPMorgan on the 7th, Rothschild Redburn on the 4th, Citi on the 14th and Baird, and nothing from Huatai. Analyst card, so push is off by the standing rule, and it is more than 18 hours old, so it goes in at its source date.",
+  "תאריך": "2026-12-30",
+  "הועלה": "2027-01-01 15:50",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "GEV"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "6f81cf2bec3907bacd6770eb0bd46c03aba93e9b62a3ef6100fc4b8e303c7214"
+   }
+  }
+ },
+ {
+  "מזהה": "n-17100",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "Hewlett Packard Enterprise ‏(HPE): העלתה את הדיבידנד הרבעתי ל-0.17 דולר, עלייה של 19.3 אחוזים",
+  "כותרת_en": "Hewlett Packard Enterprise (HPE): raised its quarterly dividend to $0.17, an increase of 19.3 percent",
+  "summary": "Hewlett Packard Enterprise ‏(HPE): העלתה את הדיבידנד הרבעתי ל-0.17 דולר, עלייה של 19.3 אחוזים",
+  "summary_en": "Hewlett Packard Enterprise (HPE): raised its quarterly dividend to $0.17, an increase of 19.3 percent",
+  "טקסט": "בהודעה על תוצאות הרבעון הרביעי של שנת הכספים 2026, שפורסמה ב-23 בנובמבר 2026, הודיעה Hewlett Packard Enterprise (HPE) כי הדירקטוריון הכריז על דיבידנד מזומן רגיל של 0.17 דולר למניה, לתשלום ב-8 בינואר 2027 או בסמוך לכך, לבעלי מניות שיהיו רשומים ב-9 בדצמבר 2026.\n\nלפי היסטוריית הדיבידנדים באתר החברה, מדובר בהעלאה של 19.3 אחוזים לעומת 0.1425 דולר שחולק בכל אחד מארבעת הרבעונים הקודמים, מדצמבר 2025 ועד ספטמבר 2026. במונחים שנתיים, הדיבידנד עולה מ-0.57 דולר ל-0.68 דולר למניה.\n\nבאותה הודעה אישר הדירקטוריון תוספת של 5 מיליארד דולר להרשאת רכישה עצמית של מניות, כך שסך ההרשאה הגיע לכ-7.3 מיליארד דולר נכון ל-23 בנובמבר 2026. לפי הדוח השנתי המצורף להודעה, הדיבידנדים המזומנים שהוכרזו למניה בשנת הכספים 2026 הסתכמו ב-0.57 דולר, לעומת 0.52 דולר בשנה הקודמת. החברה מסרה כי בכוונתה להחזיר לבעלי המניות לפחות 75 אחוזים מתזרים המזומנים החופשי בשנת הכספים 2027, באמצעות דיבידנדים ורכישות עצמיות.",
+  "טקסט_en": "In its fiscal 2026 fourth-quarter results release, published on November 23, 2026, Hewlett Packard Enterprise (HPE) said its board declared a regular cash dividend of $0.17 per share, payable on or about January 8, 2027, to stockholders of record as of December 9, 2026.\n\nAccording to the company's dividend history, that is an increase of 19.3 percent over the $0.1425 it paid in each of the previous four quarters, from December 2025 through September 2026. On an annualized basis the dividend rises from $0.57 to $0.68 per share.\n\nIn the same release the board authorized an additional $5 billion for share repurchases, bringing the total authorization to approximately $7.3 billion as of November 23, 2026. According to the financial statements attached to the release, cash dividends declared per share in fiscal 2026 totalled $0.57, against $0.52 the year before. The company said it targets returning at least 75 percent of free cash flow to shareholders in fiscal 2027 through dividends and buybacks.",
+  "קישור": "https://app.boardroomalpha.com/sec_feed/2026/QTR4/0001645590-26-000097/ex-991x11232026x8k.htm",
+  "מקורות": [
+   {
+    "url": "https://app.boardroomalpha.com/sec_feed/2026/QTR4/0001645590-26-000097/ex-991x11232026x8k.htm",
+    "label": "הודעת HPE, 23 בנובמבר 2026",
+    "label_en": "HPE release, November 23 2026"
+   },
+   {
+    "url": "https://investors.hpe.com/stock/dividend-history",
+    "label": "היסטוריית הדיבידנדים של HPE",
+    "label_en": "HPE dividend history"
+   }
+  ],
+  "source_published_date": "2026-11-23",
+  "source_date_basis": "Read in full from HPE's own release of November 23, 2026 and the company's dividend history page, so the card carries no marker: the declaration of $0.17 per share, the January 8, 2027 payment date and the December 9 record date, the four prior quarters at $0.1425 that make the increase 19.3 percent, the annualized $0.57 to $0.68, the additional $5 billion of repurchase authorization and the $0.57 against $0.52 of declared dividends for the fiscal year. A dividend raise is in class under the publisher's rule, from the company's own release. The buyback increase in the same filing is already carded at n-16243, so this card is only the dividend. Dedup over Hewlett Packard Enterprise returns the buyback, the fiscal 2027 guidance raise, the December 30 insider sale and the analyst items, and nothing on the dividend. Backfill, so it goes in at its source date with no push.",
+  "תאריך": "2026-11-23",
+  "הועלה": "2027-01-01 15:50",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "HPE"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "785dc134d5fe32b345e14163d8967af3873f673371784cb6300099547b217a79"
+   }
+  }
  }
 ]
