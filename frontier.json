@@ -8881,7 +8881,17 @@
       "summary": "Seyond, a lidar maker, will debut Hummingbird M1 at CES, a palm-sized sensor with no rotating parts that maps obstacles in three dimensions starting just 10 centimetres away. The buyer is the automaker or robot maker that needs eyes at the corner of the machine, yet Seyond has published no field of view, range, price or customer for this model. The deciding evidence lands at CES in Las Vegas on January 6, 2027, when the missing specifications either appear or stay missing.",
       "ticker": "2665.HK",
       "time": "10:00",
-      "title": "Seyond (2665.HK) shrinks solid-state lidar to the car's blind corner, but Hummingbird M1 arrives without its field of view"
+      "title": "Seyond (2665.HK) shrinks solid-state lidar to the car's blind corner, but Hummingbird M1 arrives without its field of view",
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio-2026123100/seyond-hummingbird-m1-2027-01-01-en-a79b87c970aac8e8ceb3fe18d20fa0e93c0de3a817731c598d13a61b408b5112-summary.mp3",
+          "durationSeconds": 32.337
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio-2026123100/seyond-hummingbird-m1-2027-01-01-en-a79b87c970aac8e8ceb3fe18d20fa0e93c0de3a817731c598d13a61b408b5112-full.mp3",
+          "durationSeconds": 248.483
+        }
+      }
     }
   ]
 }
