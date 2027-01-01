@@ -14,6 +14,9 @@
   const CSS_ID = 'export-pdf-css';
   const ROOT_ID = 'export-root';
   const FALLBACK_KEY = 'portfolioTracker.exportPdfFallback';
+  const TWA_KEY = 'portfolioTracker.exportPdfTwa';     // the installed app cannot open a print sheet itself
+  const MEMO_TTL = 5 * 60e3;                            // reuse a document built moments ago
+  const BUSY_MS = 10000;                                // a tap is never busy longer than this
   const GAP_BASE_DEFAULT = 'https://oriboyianjo-collab.github.io/savagetracker-ideas/';
   const PRINT_PROBE_MS = 2200;      // how long we wait for any sign that the print sheet opened
   const PRINT_SAFETY_MS = 60000;    // never leave the app in print state longer than this
@@ -64,11 +67,30 @@
     return words.join('-').slice(0, 48) || 'article';
   }
 
+  const memo = new Map();                 // url -> { at, value } for data already fetched
+  function memoGet(key) {
+    const hit = memo.get(key);
+    if (hit && Date.now() - hit.at < MEMO_TTL) return hit.value;
+    if (hit) memo.delete(key);
+    return null;
+  }
+  function memoPut(key, value) { memo.set(key, { at: Date.now(), value }); return value; }
+
   function fetchJSON(url) {
-    return fetch(url, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+    const hit = memoGet('json ' + url);
+    if (hit) return hit;
+    const p = fetch(url, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+    memoPut('json ' + url, p);
+    p.catch(() => memo.delete('json ' + url));
+    return p;
   }
   function fetchText(url) {
-    return fetch(url, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); });
+    const hit = memoGet('text ' + url);
+    if (hit) return hit;
+    const p = fetch(url, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); });
+    memoPut('text ' + url, p);
+    p.catch(() => memo.delete('text ' + url));
+    return p;
   }
 
   /* ------------------------------------------------------------------ markdown */
@@ -188,8 +210,17 @@
 
   function build(spec) {
     if (!spec || !spec.id) return Promise.reject(new Error('nothing to export'));
-    return spec.kind === 'gap' ? loadGap(spec.id) : loadJournal(spec.kind, spec.id);
+    const key = 'doc ' + spec.kind + ':' + spec.id;
+    const hit = memoGet(key);
+    if (hit) return hit;
+    const p = spec.kind === 'gap' ? loadGap(spec.id) : loadJournal(spec.kind, spec.id);
+    memoPut(key, p);
+    p.catch(() => memo.delete(key));
+    return p;
   }
+
+  /* warm the document as soon as a review or an article is opened, so an export does not wait */
+  function prefetch(spec) { try { build(spec).catch(() => {}); } catch (_) {} }
 
   /* ------------------------------------------------------------------ styles */
   function ensureCss() {
@@ -277,6 +308,40 @@ html.export-page #${ROOT_ID}{display:block;max-width:794px;margin:0 auto;padding
     return function restore() {
       state.forEach(({ el, open }) => { if (open) el.setAttribute('open', ''); else el.removeAttribute('open'); });
     };
+  }
+
+  /* ------------------------------------------------------------------ installed app */
+  /* A Trusted Web Activity has no print sheet of its own, so there the export opens the print-ready
+     page instead. The referrer only says so on the first document of the session, hence the flag. */
+  function isInstalledApp() {
+    try {
+      if (/^android-app:\/\//i.test(document.referrer || '')) {
+        try { sessionStorage.setItem(TWA_KEY, '1'); } catch (_) {}
+        return true;
+      }
+      if (sessionStorage.getItem(TWA_KEY) === '1') return true;
+    } catch (_) {}
+    try {
+      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches &&
+          /Android/i.test(navigator.userAgent || '')) return true;
+    } catch (_) {}
+    return false;
+  }
+  try { isInstalledApp(); } catch (_) {}
+
+  /* ------------------------------------------------------------------ busy state */
+  const BUSY_CSS = '.gp-export[aria-busy="true"],.fn-export[aria-busy="true"]{opacity:.45;pointer-events:none;cursor:progress}';
+  function busyCss() {
+    if (document.getElementById('export-pdf-busy-css')) return;
+    const st = document.createElement('style');
+    st.id = 'export-pdf-busy-css';
+    st.textContent = BUSY_CSS;
+    document.head.appendChild(st);
+  }
+  function setBusy(btn, on) {
+    if (!btn) return;
+    busyCss();
+    if (on) btn.setAttribute('aria-busy', 'true'); else btn.removeAttribute('aria-busy');
   }
 
   /* ------------------------------------------------------------------ print */
@@ -367,7 +432,8 @@ html.export-page #${ROOT_ID}{display:block;max-width:794px;margin:0 auto;padding
     }, PRINT_PROBE_MS);
   }
 
-  function run(spec) {
+  function run(spec, opts) {
+    const done = opts && typeof opts.onDone === 'function' ? opts.onDone : function () {};
     return build(spec).then(doc => {
       ensureCss();
       const host = root();
@@ -381,6 +447,7 @@ html.export-page #${ROOT_ID}{display:block;max-width:794px;margin:0 auto;padding
         document.title = prevTitle;
         restoreDetails();
         host.innerHTML = '';
+        try { done(); } catch (_) {}
       };
       printWithFallback(spec, cleanup);
       return doc.fileName;
@@ -411,22 +478,53 @@ html.export-page #${ROOT_ID}{display:block;max-width:794px;margin:0 auto;padding
   }
 
   /* ------------------------------------------------------------------ wiring */
+  function specFromButton(btn) {
+    const kind = btn.getAttribute('data-export-pdf');
+    if (kind === 'gap') return { kind: 'gap', id: btn.getAttribute('data-export-id') || '' };
+    const reader = btn.closest('.fn-reader');
+    const article = reader && reader.querySelector('[data-article-id]');
+    const tab = btn.closest('#tab-frontier') ? 'frontier' : 'footnote';
+    return { kind: tab, id: article ? article.getAttribute('data-article-id') : '' };
+  }
+
   document.addEventListener('click', function (ev) {
     const btn = ev.target && ev.target.closest ? ev.target.closest('[data-export-pdf]') : null;
     if (!btn) return;
     ev.preventDefault();
-    const kind = btn.getAttribute('data-export-pdf');
-    let spec = null;
-    if (kind === 'gap') {
-      spec = { kind: 'gap', id: btn.getAttribute('data-export-id') || '' };
-    } else {
-      const reader = btn.closest('.fn-reader');
-      const article = reader && reader.querySelector('[data-article-id]');
-      const tab = btn.closest('#tab-frontier') ? 'frontier' : 'footnote';
-      spec = { kind: tab, id: article ? article.getAttribute('data-article-id') : '' };
+    if (btn.getAttribute('aria-busy') === 'true') return;      // one export per tap, never a queue of them
+    const spec = specFromButton(btn);
+    if (!spec || !spec.id) { notify('Export PDF is not available right now.'); return; }
+
+    if (isInstalledApp()) {
+      /* The app cannot open a print sheet, so this opens the print-ready page. It must stay inside the
+         click: window.open needs the user activation, and any await would spend it. */
+      setBusy(btn, true);
+      openFallback(spec);
+      setTimeout(function () { setBusy(btn, false); }, 1200);   // a second tap in the same breath is ignored
+      return;
     }
-    if (!spec || !spec.id) { try { if (typeof g.toast === 'function') g.toast('Export PDF is not available right now.'); } catch (_) {} return; }
-    run(spec).catch(err => { console.warn('export-pdf', err); });
+
+    setBusy(btn, true);
+    const clear = () => setBusy(btn, false);
+    const cap = setTimeout(clear, BUSY_MS);
+    run(spec, { onDone: function () { clearTimeout(cap); clear(); } }).catch(function (err) {
+      clearTimeout(cap);
+      clear();
+      console.warn('export-pdf', err);
+    });
+  }, true);
+
+  /* Warm the document when a review or an article is opened, not when the button is tapped. */
+  document.addEventListener('click', function (ev) {
+    const t = ev.target;
+    if (!t || !t.closest) return;
+    const card = t.closest('[data-gap-review]');
+    if (card) { prefetch({ kind: 'gap', id: card.getAttribute('data-gap-review') }); return; }
+    const art = t.closest('[data-fn-id]');
+    if (art) {
+      const tab = art.closest('#tab-frontier') ? 'frontier' : 'footnote';
+      prefetch({ kind: tab, id: art.getAttribute('data-fn-id') });
+    }
   }, true);
 
   g.ExportPdf = {
@@ -434,6 +532,8 @@ html.export-page #${ROOT_ID}{display:block;max-width:794px;margin:0 auto;padding
     pageFromHash,
     fileNameFor: spec => build(spec).then(d => d.fileName),
     setFallback: on => { try { localStorage.setItem(FALLBACK_KEY, on ? '1' : '0'); } catch (_) {} },
+    get installedApp() { return isInstalledApp(); },
+    prefetch,
     get fallbackForced() { return forceFallback(); }
   };
 
