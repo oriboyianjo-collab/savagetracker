@@ -1,36 +1,8 @@
 {
  "version": 2,
  "hash_version": 2,
- "updated": "2027-01-01T17:22:22.075Z",
+ "updated": "2027-01-01T17:25:23.509Z",
  "reviews": {
-  "2026-12-30-INMD": {
-   "status": "active",
-   "hash": "b3456e8e26c587deab2933a0664e3e17",
-   "hv": 2,
-   "ticker": "INMD",
-   "at": "2027-01-01T17:22:22.075Z"
-  },
-  "2027-01-01-COO": {
-   "status": "active",
-   "hash": "9330de67af2846db7b3cff80af6bd760",
-   "hv": 2,
-   "ticker": "COO",
-   "at": "2027-01-01T17:22:22.075Z"
-  },
-  "2027-01-01-NOW": {
-   "status": "active",
-   "hash": "3fd3a1ab03edbdef5dc1cfa1648941de",
-   "hv": 2,
-   "ticker": "NOW",
-   "at": "2027-01-01T17:22:22.075Z"
-  },
-  "2027-01-01-RDDT": {
-   "status": "active",
-   "hash": "deb9419cf8d54c1d6a9ca154c763d0f0",
-   "hv": 2,
-   "ticker": "RDDT",
-   "at": "2027-01-01T17:22:22.075Z"
-  },
   "2026-12-31-ADBE": {
    "status": "active",
    "hash": "506c04f87232f11530c1ccb89d9c867b",
@@ -47,31 +19,31 @@
   },
   "2027-01-01-IT": {
    "status": "active",
-   "hash": "01f84b6ec81b9ce4d1cd1ec102f1acbb",
+   "hash": "769c8091ed7a5184a19a3b0717d7dedb",
    "hv": 2,
    "ticker": "IT",
-   "at": "2027-01-01T16:52:22.689Z"
+   "at": "2027-01-01T17:25:23.509Z"
   },
   "2026-12-30-NICE": {
    "status": "active",
-   "hash": "d566e426d3a25ea7b6a5c41fca001929",
+   "hash": "c682e77625eb15441afec5c3f60a8a2a",
    "hv": 2,
    "ticker": "NICE",
-   "at": "2027-01-01T16:54:25.879Z"
+   "at": "2027-01-01T17:25:23.509Z"
   },
   "2026-12-31-MNDY": {
    "status": "active",
-   "hash": "1dae85fa969aba7d58956eb5060771b3",
+   "hash": "6e373049398ae00aa8593a5be3849b61",
    "hv": 2,
    "ticker": "MNDY",
-   "at": "2027-01-01T16:54:25.879Z"
+   "at": "2027-01-01T17:25:23.509Z"
   },
   "2026-12-31-PATH": {
    "status": "active",
-   "hash": "f86b842abe5680db4db4974314c6da48",
+   "hash": "e877f8e7c5893e4219cdc1157f8cf8ae",
    "hv": 2,
    "ticker": "PATH",
-   "at": "2027-01-01T16:54:25.879Z"
+   "at": "2027-01-01T17:25:23.509Z"
   },
   "2027-01-01-BKNG": {
    "status": "active",
@@ -163,6 +135,34 @@
    "hv": 2,
    "ticker": "TBBK",
    "at": "2027-01-01T17:19:24.787Z"
+  },
+  "2026-12-30-INMD": {
+   "status": "active",
+   "hash": "b3456e8e26c587deab2933a0664e3e17",
+   "hv": 2,
+   "ticker": "INMD",
+   "at": "2027-01-01T17:22:22.075Z"
+  },
+  "2027-01-01-COO": {
+   "status": "active",
+   "hash": "9330de67af2846db7b3cff80af6bd760",
+   "hv": 2,
+   "ticker": "COO",
+   "at": "2027-01-01T17:22:22.075Z"
+  },
+  "2027-01-01-NOW": {
+   "status": "active",
+   "hash": "3fd3a1ab03edbdef5dc1cfa1648941de",
+   "hv": 2,
+   "ticker": "NOW",
+   "at": "2027-01-01T17:22:22.075Z"
+  },
+  "2027-01-01-RDDT": {
+   "status": "active",
+   "hash": "deb9419cf8d54c1d6a9ca154c763d0f0",
+   "hv": 2,
+   "ticker": "RDDT",
+   "at": "2027-01-01T17:22:22.075Z"
   }
  }
 }
