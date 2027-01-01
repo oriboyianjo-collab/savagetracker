@@ -75640,5 +75640,43 @@
     "source_hash": "6eb10bb11effd0c1bba152085f69832af930e2d5d516064dc0a2036d230f3cae"
    }
   }
+ },
+ {
+  "מזהה": "n-17103",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "קובה: טראמפ אומר שהוא מצפה שמשפחת קסטרו תעזוב את האי, וראול קסטרו קורא לאחדות במסר הפומבי הראשון מאז התקיפה",
+  "כותרת_en": "Cuba: Trump says he expects the Castro family to leave the island, and Raul Castro calls for unity in his first public message since the strike",
+  "summary": "קובה: טראמפ אומר שהוא מצפה שמשפחת קסטרו תעזוב את האי, וראול קסטרו קורא לאחדות במסר הפומבי הראשון מאז התקיפה",
+  "summary_en": "Cuba: Trump says he expects the Castro family to leave the island, and Raul Castro calls for unity in his first public message since the strike",
+  "טקסט": "נשיא ארה\"ב דונלד טראמפ אמר לעיתונאים במסיבת ראש השנה שלו בפלורידה בערב 31 בדצמבר 2026, כי הוא מצפה שמשפחת קסטרו תעזוב את קובה: \"הייתי חושב שהם יעזבו\". לפי AFP, האמירה מחזקת את המסר של הבית הלבן שלפיו רק שינוי שלטון מלא יספק את דרישות ארה\"ב.\n\nקודם לכן אמר טראמפ ל-NBC News כי ממשלו פועל להוציא מקובה אמריקאים שנתקעו בה, וחזר על טענתו שהמחסנים שהותקפו בתקיפה החזיקו מלאי ציוד שיכול היה לתקוף את ארה\"ב. ממשלת קובה הכחישה את הטענה שוב ושוב.\n\nראול קסטרו, בן 95, שכיהן כנשיא עד 2018, פרסם את הצהרתו הפומבית הראשונה מאז התקיפה: מסר ראש השנה שפורסם בכלי התקשורת הממלכתיים ביום חמישי והוקרא בטלוויזיה הממלכתית. במסר אמר כי יש לו \"אמונה ש-2027 טובה יותר אפשרית\", ובלי להזכיר את התקיפה הוסיף כי הוא \"בטוח שמאוחדים על ידי חובה ועקרונות נתקדם ונתגבר על כל המכשולים\".",
+  "טקסט_en": "US President Donald Trump told reporters at his New Year's party in Florida on the evening of December 31, 2026 that he expected the Castro family to leave Cuba: \"I would think they would be leaving.\" According to AFP, the remark reinforces the White House message that only a complete change of government will satisfy US demands.\n\nEarlier, Trump told NBC News that his administration is working to get stranded Americans out of Cuba, and repeated his claim that the warehouses targeted in the strike held stockpiles of equipment capable of attacking the United States. The Cuban government has repeatedly denied the claim.\n\nRaul Castro, 95, who stepped down as president in 2018, issued his first public statement since the strike: a New Year message published by state media on Thursday and read out on state television. In it he said he had the \"conviction that a better 2027 is possible,\" and, without mentioning the attack, added that he was \"confident that, united by duty and principles, we will move forward and overcome all obstacles.\"",
+  "קישור": "https://www.afp.com/en/castro-urges-cuban-unity-first-message-after-us-strike",
+  "מקורות": [
+   {
+    "url": "https://www.afp.com/en/castro-urges-cuban-unity-first-message-after-us-strike",
+    "label": "AFP, 1 בינואר 2027",
+    "label_en": "AFP, January 1 2027"
+   },
+   {
+    "url": "https://www.independent.co.uk/news/world/americas/cuba-trump-strikes-havana-live-updates-b3110941.html",
+    "label": "The Independent, 1 בינואר 2027",
+    "label_en": "The Independent, January 1 2027"
+   }
+  ],
+  "source_published_date": "2027-01-01",
+  "source_date_basis": "Read in full from AFP's report and The Independent's live coverage, both of January 1, 2027, which carry the two statements and the earlier NBC interview. The remarks were made on the evening of December 31 at Trump's New Year's party and Castro's message was published by state media the same day; the card is dated January 1 because that is when both were reported and it is a stage of the confrontation rather than a repetition of the strike coverage, and the basis says so rather than leaving the date to be inferred. Dedup over Cuba returns the December 31 cards on the military presence in Havana, the Pentagon's contingency planning, the shipyard footage, the intelligence finding, the deputy foreign minister's remarks and the Communist Control Act memo, and nothing on Trump's expectation that the Castros leave or on Raul Castro's message, so both are new. No marker: the quotes come from wire and pool reporting of spoken statements rather than from a document that went unread. Fresh, so it pushes.",
+  "תאריך": "2027-01-01",
+  "הועלה": "2027-01-01 17:00",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "cb8d544d68ebfab3cb0b5f0d94aeb3eb3b3b67a7f0caaa84b511a9592e4b92c2"
+   }
+  }
  }
 ]
