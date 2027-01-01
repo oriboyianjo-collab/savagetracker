@@ -8349,7 +8349,17 @@
       "ticker": "UNH",
       "category": "COMPANY REVIEW",
       "readMinutes": 4,
-      "featured": true
+      "featured": true,
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026123100/unh-2027-01-01-1500-en-2cea1fd2acf1de89cd021298424f80499a1d9fff09cce631424c2f465f439b55-summary.mp3",
+          "durationSeconds": 27.908
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026123100/unh-2027-01-01-1500-en-2cea1fd2acf1de89cd021298424f80499a1d9fff09cce631424c2f465f439b55-full.mp3",
+          "durationSeconds": 214.466
+        }
+      }
     }
   ]
 }
