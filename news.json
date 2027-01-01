@@ -75965,5 +75965,75 @@
     "source_hash": "a22ed8081149944d721dce095f25f90216131434fb725581f9c1b298f189977c"
    }
   }
+ },
+ {
+  "מזהה": "n-17111",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "PG&E (PCG): תעריפי החשמל והגז למגורים יורדים בינואר 2027",
+  "כותרת_en": "PG&E (PCG): residential electricity and gas rates fall in January 2027",
+  "summary": "PG&E (PCG): תעריפי החשמל והגז למגורים יורדים בינואר 2027",
+  "summary_en": "PG&E (PCG): residential electricity and gas rates fall in January 2027",
+  "טקסט": "חברת PG&E הודיעה ב-31 בדצמבר 2026 כי תעריפי האנרגיה למגורים יירדו בינואר 2027. החל מ-1 בינואר ישלמו לקוחות מגורים שמקבלים מהחברה גם חשמל וגם גז כשישה דולרים פחות בחודש בחשבון משולב אופייני, וזאת בעקבות ירידה של 0.6% בתעריפי החשמל וירידה של 2.0% בתעריפי הגז לעומת המחירים הנוכחיים. הנתונים חלים על לקוחות מגורים שרוכשים מהחברה גם את אספקת האנרגיה וגם את ההובלה.\n\nלפי ההודעה, חשבון החשמל החודשי האופייני ללקוח מגורים יירד ב-2.18 דולר, ולקוחות הזכאים להנחת CARE ישלמו 3.79 דולר פחות בחודש. לקוחות הגז ישלמו 3.79 דולר פחות בחודש, ולקוחות CARE בגז 3.19 דולר פחות, לפי צריכה אופיינית של 31 תרמים בחודש, ו-26 תרמים ללקוחות CARE. חשבונות החשמל ללקוחות מגורים שרוכשים אספקה והובלה מהחברה נמוכים בכ-27 דולר בחודש לעומת ינואר 2024, וחשבונות הלקוחות המוחלשים ביותר נמוכים בכ-34 דולר בשלוש השנים האחרונות.\n\nנשיאת PG&E Corporation, קרלה פיטרמן, מסרה: \"אנחנו גאים בהתקדמות שלנו לייצוב מחירי האנרגיה, ואנחנו רוצים שהלקוחות ידעו שעוד לא סיימנו\". בהודעה נאמר כי תעריפי החשמל והגז למגורים מתעדכנים בראשית כל שנה כדי לשקף עלויות שפגות ויוצאות מהתעריף וכן העלאות שאושרו בהחלטות רגולטוריות, וכי משרד האנרגיה האמריקאי צופה עלייה של יותר מ-13% במחירי החשמל למגורים בארה\"ב מ-2024 עד 2027.",
+  "טקסט_en": "PG&E said on December 31, 2026 that residential energy rates will decrease in January 2027. Starting January 1, residential customers who receive both electricity and gas from the company will pay about $6 less on a typical combined monthly bill, reflecting a 0.6% decrease in electric rates and a 2.0% drop in natural gas rates compared with current prices. The figures apply to residential customers who buy both energy supply and delivery from PG&E.\n\nAccording to the release, a typical residential electric bill will fall by $2.18 a month, and customers eligible for the CARE discount will pay $3.79 less. Natural gas customers will pay $3.79 less a month, and CARE gas customers $3.19 less, based on typical use of 31 therms a month, or 26 therms for CARE customers. Residential bundled electric bills are about $27 lower per month than in January 2024, and bills for the company's most vulnerable customers are down about $34 over the past three years.\n\nCarla Peterman, president of PG&E Corporation, said: \"We are proud of our progress to stabilize energy prices and we want customers to know we're not done yet.\" The release says residential gas and electric rates are updated at the start of every year to reflect costs expiring and coming out of rates as well as approved increases from regulatory decisions, and it notes that the US Energy Information Administration forecasts residential electricity prices nationally will rise by more than 13% from 2024 through 2027.",
+  "קישור": "https://www.pge.com/en/newsroom/currents/energy-savings/pg-e-electric-and-natural-gas-prices-decreasing-in-january-2027-.html",
+  "מקורות": [
+   {
+    "url": "https://www.pge.com/en/newsroom/currents/energy-savings/pg-e-electric-and-natural-gas-prices-decreasing-in-january-2027-.html",
+    "label": "PG&E, 31 בדצמבר 2026",
+    "label_en": "PG&E, December 31 2026"
+   }
+  ],
+  "source_published_date": "2026-12-31",
+  "source_date_basis": "Built from PG&E's own December 31, 2026 release on pge.com, read in full, which is also carried on the company's investor site. The referral came from an EveryTicker page whose summary is machine-written and garbles the $27 figure, presenting it as the size of the new cut; the release itself uses $27 for the cumulative gap against January 2024 and puts the January 2027 change at 0.6% for electricity and 2.0% for gas, about $6 on a combined bill, so the card follows the release. On class: the archive already cards PG&E rate decisions, the $456 million interim increase in November as n-3749 and n-9562, and this is the company's own announcement of the January reset with the per-bill numbers. Dedup over PG&E returns no card on the January 2027 rate change. The release is dated December 31 and is more than 18 hours old, so it goes in at its source date with no push.",
+  "תאריך": "2026-12-31",
+  "הועלה": "2027-01-01 20:17",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "PCG"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "731c22846280ee348965f38fdb212b9d927adcdb7f4da8193e3a7fb4cc1d2b4b"
+   }
+  }
+ },
+ {
+  "מזהה": "n-17112",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "PG&E (PCG): פיץ' שינתה את תחזית הדירוג לשלילית והשאירה את דירוג המנפיקים על BBB-",
+  "כותרת_en": "PG&E (PCG): Fitch revised the outlook to negative and kept the issuer default ratings at BBB-",
+  "summary": "PG&E (PCG): פיץ' שינתה את תחזית הדירוג לשלילית והשאירה את דירוג המנפיקים על BBB-",
+  "summary_en": "PG&E (PCG): Fitch revised the outlook to negative and kept the issuer default ratings at BBB-",
+  "טקסט": "פיץ' הודיעה ב-16 בספטמבר 2026 כי שינתה את תחזית הדירוג של PG&E Corporation (PCG) ושל חברת Pacific Gas and Electric מיציבה לשלילית, והשאירה את דירוג המנפיקים על BBB-. בנימוק המרכזי ציינה הסוכנות כי מושב בית המחוקקים של קליפורניה הסתיים בלי התקדמות ממשית לעבר פתרון בר-קיימא לשיתוף נטל חבויות השריפות, כי בית המחוקקים בחר שלא לבנות על חוק SB 254, וכי הצעת החוק SB 492, שהציעה תיקונים קטנים יחסית למסגרת הקיימת, לא עברה.\n\nפיץ' הוסיפה כי קיימים חששות נוספים מבחינה אשראית: איסורים על תשואה על ההון העצמי, ירידה בתשואה המותרת על ההון בהליכי עלות ההון ומאמצים מתמשכים להפחית אותה עוד; בדיקות סבירות (prudence) שמתנהלות מול הרשות לקליפורניה בנוגע לשריפות Dixie ו-Kincade, כשהסוכנות מניחה שלא ייקבעו בהן השבות או החזרים; וסיכון בלתי מוגבל להשבתות סבירות עם סגירת הקרן. עוד ציינה פיץ' כי חוק SB 254 הוציא 6 מיליארד דולר של השקעות במיטיגציית שריפות מבסיס התעריף, וחלקה של PG&E מהם כ-2.9 מיליארד דולר. מסקנת הסוכנות: בלי התקדמות בשיתוף נטל עלויות השריפות צפויים בעתיד גם הורדות דירוג.\n\nלפי פיץ', יחס המינוף FFO של PCG מוערך ב-5.0x ב-2026 וב-5.3x ב-2027, ולשם השוואה חברת האם של חברת החשמל הדרומית של קליפורניה מדורגת BBB בתחזית שלילית, וסמפרה ו-Xcel מדורגות BBB+ בתחזית יציבה. הסוכנות מציינת גם את סקירת האסטרטגיה שהחברה הודיעה עליה ב-2 בספטמבר 2026, ובמסגרתה קיצוץ של 2 מיליארד דולר בהשקעות ההון ל-2027, ל-11.4 מיליארד דולר.",
+  "טקסט_en": "Fitch said on September 16, 2026 that it revised the Rating Outlooks for PG&E Corporation (PCG) and Pacific Gas and Electric Company to Negative from Stable, and affirmed their Issuer Default Ratings at BBB-. As its main reason the agency cited the California legislative session ending without meaningful progress toward a more durable solution to socialize wildfire liabilities, the legislature's choice not to build on Senate Bill 254, and the failure of SB 492, which proposed relatively minor adjustments to the current framework.\n\nFitch listed further credit concerns: prohibitions on equity returns, a lower return on equity in cost-of-capital proceedings and ongoing efforts to reduce it further; prudence reviews before the California Public Utilities Commission for the Dixie and Kincade fires, with the agency assuming no disallowances or refunds; and unlimited prudence disallowance risk as the fund winds down. Fitch also noted that SB 254 excluded $6 billion of wildfire mitigation investment from the equity rate base, of which PG&E's share is about $2.9 billion. The agency concluded that absent progress in socializing wildfire costs, future rating downgrades are likely.\n\nAccording to Fitch, PCG's estimated FFO leverage is 5.0x in 2026 and 5.3x in 2027; for comparison it rates Southern California Edison's parent at BBB with a Negative Outlook, and Sempra and Xcel at BBB+ with Stable Outlooks. The agency also cites the strategic review PCG announced on September 2, 2026, which included a $2 billion cut in 2027 capital spending, to $11.4 billion.",
+  "קישור": "https://www.fitchratings.com/research/corporate-finance/fitch-revises-pg-e-corporation-pacific-gas-electric-co-outlooks-to-negative-16-09-2026",
+  "מקורות": [
+   {
+    "url": "https://www.fitchratings.com/research/corporate-finance/fitch-revises-pg-e-corporation-pacific-gas-electric-co-outlooks-to-negative-16-09-2026",
+    "label": "פיץ', 16 בספטמבר 2026",
+    "label_en": "Fitch, September 16 2026"
+   }
+  ],
+  "source_published_date": "2026-09-16",
+  "source_date_basis": "Built from Fitch's own release of September 16, 2026, read in full. The referral presented this as a reaction to the legislature ending its session without changing the wildfire liability framework, which is right about the substance but wrong about the timing: that session ended in September and Fitch acted on September 16, and the December 5 research page the referral drew on was describing the September adjournment, not a new action this week. The archive has no card on the Fitch action, dedup over PG&E and Fitch returning the rating actions on other names and no PG&E outlook card, so it goes in at its source date with no push. Two things worth the publisher's attention: it is three and a half months old, so if a credit card this stale does not belong in the feed, this is the one to drop; and it sits behind the December cards on the postponed CPUC vote, n-13043 and n-16913, and on the September 2 strategic review, n-13907, without contradicting any of them.",
+  "תאריך": "2026-09-16",
+  "הועלה": "2027-01-01 20:17",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "PCG"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "ef9fb12bcedf8b6b17e1e7a8e4e43c73566d3f7e46cf660bd430e18c78c93325"
+   }
+  }
  }
 ]
