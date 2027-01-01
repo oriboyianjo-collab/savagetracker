@@ -78182,5 +78182,78 @@
     "source_hash": "064825b9fade567fec81b17012eaa43923aee079aa5ee4549ed6115bf3bf16df"
    }
   }
+ },
+ {
+  "מזהה": "n-17057",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "אקספדיה (EXPE): ג'פריז הורידה את מחיר היעד ל-265 דולר מ-280 דולר",
+  "כותרת_en": "Expedia (EXPE): Jefferies cuts the price target to $265 from $280",
+  "summary": "אקספדיה (EXPE): ג'פריז הורידה את מחיר היעד ל-265 דולר מ-280 דולר",
+  "summary_en": "Expedia (EXPE): Jefferies cuts the price target to $265 from $280",
+  "טקסט": "**Not verified against a primary source**\n\nג'פריז הורידה את מחיר היעד של אקספדיה ל-265 דולר מ-280 דולר, לפי דיווח של רויטרס מ-22 בדצמבר. ההורדה מגיעה שבוע לאחר שהבית הוריד את הדירוג של המניה ל-Hold וקיצץ את מחיר היעד ל-280 דולר מ-325 דולר ב-14 בדצמבר.\n\nהדיווח של רויטרס אינו מוסר את הדירוג הנוכחי של הבית ואת הנימוק להורדה.\n\nהמשך לידיעה n-12302",
+  "טקסט_en": "**Not verified against a primary source**\n\nJefferies cut its price target on Expedia to $265 from $280, according to a Reuters report on December 22. The cut comes a week after the firm downgraded the shares to Hold and cut the target to $280 from $325 on December 14.\n\nThe Reuters report does not give the firm's current rating or its reasoning for the cut.\n\nFollow-up to n-12302",
+  "קישור": "https://www.webull.com.my/ms/news-detail/16135747151905792",
+  "מקורות": [
+   {
+    "url": "https://www.webull.com.my/ms/news-detail/16135747151905792",
+    "label": "רויטרס (באמצעות Webull), 22 בדצמבר 2026",
+    "label_en": "Reuters via Webull, December 22 2026"
+   }
+  ],
+  "source_published_date": "2026-12-22",
+  "source_date_basis": "Read from the Reuters flash carried by Webull dated December 22, 2026 at 05:58, which gives the target change and nothing else; the Jefferies note itself was not read, so the unverified marker leads. The prior step is the archive card n-12302 of December 14, which carries the downgrade to Hold and the cut from $325 to $280, and it is the closing reference because this is the same firm's second move on the name in eight days. The archive also has Citi at $265 from $330 on December 23 and Rosenblatt at $280 from $320 on December 30, which are separate houses and not part of this card. Dated December 22, it goes in at its source date with no push, and analyst cards carry no push in any case.",
+  "תאריך": "2026-12-22",
+  "הועלה": "2027-01-01 10:08",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "EXPE"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "22fdbdc656d2480c1aef942a45ce34135ac3916e89164301c9842e67eee5ca41"
+   }
+  }
+ },
+ {
+  "מזהה": "n-17058",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "איראן: תסנים אומרת שהמדען עליאסגר אבהרי חוסל על ידי ישראל בפיצוץ משאית ממערב לטהראן",
+  "כותרת_en": "Iran: Tasnim says the scientist Aliasghar Abhari was assassinated by Israel in a truck explosion west of Tehran",
+  "summary": "איראן: תסנים אומרת שהמדען עליאסגר אבהרי חוסל על ידי ישראל בפיצוץ משאית ממערב לטהראן",
+  "summary_en": "Iran: Tasnim says the scientist Aliasghar Abhari was assassinated by Israel in a truck explosion west of Tehran",
+  "טקסט": "**Not verified against a primary source**\n\nסוכנות הידיעות הסמי-רשמית תסנים דיווחה ב-30 בדצמבר כי מדען איראני שנהרג בפיצוץ משאית ב-20 בדצמבר חוסל על ידי ישראל, וכי שמו עליאסגר אבהרי. לפי תסנים, שני בני אדם נהרגו כאשר הטנדר התפוצץ בספדשת, ממערב לטהראן.\n\nישראל לא נטלה אחריות לפיצוץ. לפי אל-ג'זירה, אם יאושר מעורבות ישראלית יהיה זה החיסול הממוקד הראשון על אדמת איראן מאז הפסקת האש השבירה שנכנסה לתוקף באפריל. לפי אותו דיווח, המקרה מגיע שבועות לאחר ששר הביטחון דאז, ישראל כ\"ץ, האשים את איראן בפיתוח נשק כימי והתחייב למנוע ממנה להשיגו.",
+  "טקסט_en": "**Not verified against a primary source**\n\nIran's semi-official Tasnim news agency reported on December 30 that an Iranian scientist killed in a truck explosion on December 20 was assassinated by Israel, and identified him as Aliasghar Abhari. According to Tasnim, two people died when the pickup truck exploded in Safadasht, west of Tehran.\n\nIsrael has not claimed responsibility for the blast. According to Al Jazeera, if Israeli involvement is confirmed it would be the first targeted killing on Iranian soil since the fragile ceasefire took hold in April. According to the same report, the deaths came weeks after then defence minister Israel Katz accused Iran of developing chemical weapons and vowed to stop it from obtaining them.",
+  "קישור": "https://www.reuters.com/3fec1b0a85a0/world/middle-east/iranian-scientist-was-assassinated-by-israel-tasnim-news-agency-reports-2026-12-30/",
+  "מקורות": [
+   {
+    "url": "https://www.reuters.com/3fec1b0a85a0/world/middle-east/iranian-scientist-was-assassinated-by-israel-tasnim-news-agency-reports-2026-12-30/",
+    "label": "רויטרס, 30 בדצמבר 2026",
+    "label_en": "Reuters, December 30 2026"
+   },
+   {
+    "url": "https://www.aljazeera.com/news/2026/12/31/iran-says-scientists-assassinated-how-israel-carried-out-killings-in-iran",
+    "label": "אל-ג'זירה, 31 בדצמבר 2026",
+    "label_en": "Al Jazeera, December 31 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "Read from the Reuters report of December 30, 2026 on the Tasnim attribution and from Al Jazeera's report of December 31; Tasnim's own item was not read, so the unverified marker leads. Reuters carries the attribution, the December 20 date, the name Aliasghar Abhari, the two deaths and the location in Safadasht west of Tehran. Al Jazeera carries the absence of an Israeli claim, the point that confirmation would make it the first targeted killing on Iranian soil since the April ceasefire, and the earlier remarks by Israel Katz. The archive has no card on this explosion or on the attribution; the nearest rows are the December 21 reporting on an Iranian expert killed in a targeted assassination, which the search does not show as carded, and the tanker-fire claims. Dated to the attribution of December 30, it goes in at its source date with no push.",
+  "תאריך": "2026-12-30",
+  "הועלה": "2027-01-01 10:08",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "ec0cf25900940afe908b5dc09de6c60281d371aabc69abd260dd8bbfc8b2b029"
+   }
+  }
  }
 ]
