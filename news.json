@@ -77906,5 +77906,40 @@
     "source_hash": "6815f340e3ef44909f84b231e92d3b8c549bc6a3b5843caba778b49300be3b22"
    }
   }
+ },
+ {
+  "מזהה": "n-17049",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "טסלה (TSLA): בכיר בקוריאה חזר בו מהקריאה לעכב את אישור FSD ואמר שיש לאשר אותו בכפוף לבדיקת בטיחות",
+  "כותרת_en": "Tesla (TSLA): senior Korean official walks back his call to delay FSD approval and says it should be allowed after a safety review",
+  "summary": "טסלה (TSLA): בכיר בקוריאה חזר בו מהקריאה לעכב את אישור FSD ואמר שיש לאשר אותו בכפוף לבדיקת בטיחות",
+  "summary_en": "Tesla (TSLA): senior Korean official walks back his call to delay FSD approval and says it should be allowed after a safety review",
+  "טקסט": "**Not verified against a primary source**\n\nפארק יונג-ג'ין, סגן יו\"ר הוועדה הנשיאותית לרפורמה ברגולציה בקוריאה, אמר ב-31 בדצמבר בראיון לרדיו KBS כי הרגולטורים צריכים לבדוק את מערכת הנהיגה העצמית המפוקחת של טסלה ולהסיר את ההגבלות עליה, בתנאי שהיא בטוחה, ולא לחסום אותה כדי להגן על יצרניות הרכב המקומיות. לדבריו, החששות שלו בנוגע להגנה על התעשייה המקומית, שעלו לנוכח הקשיים של יצרניות גרמניות מול התחרות הסינית, הם עניין נפרד שעורבב עם סוגיית FSD, והוא לא התכוון לתמוך בחסימת המערכת לטובת יצרניות מסוימות.\n\nהדברים באים לאחר ביקורת על כך שב-21 בדצמבר, בהופעה בערוץ היוטיוב של אוהמי ניוז TV, אמר פארק כי על סיאול לעכב את השקת FSD כדי לתת לתעשייה המקומית זמן לפתח טכנולוגיה עצמאית, בציינו את היעד של יונדאי ל-2030 ואמר כי \"צריך לתת לזה זמן\". המבקרים אמרו כי פקיד שאמון על הסרת חסמים רגולטוריים סיפק לארצות הברית תחמושת בטענות על חסמים לא-תעריפיים, על רקע המתיחות סביב העודף המסחרי של קוריאה מול ארה\"ב.\n\nהמשך לידיעה n-12805\nהמשך לידיעה n-15148",
+  "טקסט_en": "**Not verified against a primary source**\n\nPark Yong-jin, vice chair of Korea's presidential Regulatory Reform Committee, said in a KBS radio interview on December 31 that regulators should review Tesla's supervised Full Self-Driving system and lift the restrictions on it on the premise that it is safe, rather than block it to protect domestic automakers. He said his concerns about protecting the domestic auto industry, prompted by the difficulties German carmakers face against Chinese competition, were a separate matter that had been conflated with the FSD issue, and that he did not intend to support blocking the system for the sake of certain automakers.\n\nThe remarks follow criticism of his appearance on the Ohmynews TV YouTube channel on December 21, when he said Seoul should delay the FSD rollout to give the domestic industry time to develop its own technology, citing Hyundai's 2030 goal and saying \"we have to give it time\". Critics said an official charged with removing regulatory barriers had handed the United States fresh ammunition to challenge Korea over nontariff barriers, amid tension over Korea's trade surplus with the United States.\n\nFollow-up to n-12805\nFollow-up to n-15148",
+  "קישור": "https://www.koreajoongangdaily.com/business/after-backlash-senior-regulatory-official-says-tesla-fsd-should-be-allowed-after-safety-review/13048770",
+  "מקורות": [
+   {
+    "url": "https://www.koreajoongangdaily.com/business/after-backlash-senior-regulatory-official-says-tesla-fsd-should-be-allowed-after-safety-review/13048770",
+    "label": "קוריאה ג'ונגאנג דיילי, 31 בדצמבר 2026",
+    "label_en": "Korea JoongAng Daily, December 31 2026"
+   }
+  ],
+  "source_published_date": "2026-12-31",
+  "source_date_basis": "Read from the Korea JoongAng Daily report of December 31, 2026, which covers Park Yong-jin's KBS radio interview and quotes his December 21 remarks; neither the radio interview nor the YouTube appearance was heard or watched, so the unverified marker leads. The report carries the reversal, the safety-review condition, his statement that the industrial-policy concern was separate, the December 21 delay call and the criticism that followed. The archive has the transport ministry's review of Tesla's exemption request for FSD on China-built cars (n-12805) and the first technical review meeting (n-15148), but no card on the political stance, so the references close the card. Published December 31 and now more than 18 hours old, so it goes in at its source date with no push.",
+  "תאריך": "2026-12-31",
+  "הועלה": "2027-01-01 09:24",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "TSLA"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "f979af663552ad6f389b7fb9994f743f507dcb1255061239b7934213e77895a8"
+   }
+  }
  }
 ]
