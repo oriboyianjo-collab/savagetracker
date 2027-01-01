@@ -12,6 +12,11 @@
   const DEFAULT_BASE = 'https://oriboyianjo-collab.github.io/savagetracker-ideas/';
   const CONFIDENCE = ['low', 'medium', 'medium-high', 'high'];
   const CONF_DOTS = { low: 1, medium: 2, 'medium-high': 3, high: 4 };
+  /* v518: the sort menu. Rating order is the index.json confidence enum, high first; an unknown value sorts last. */
+  const SORT_RANK = { high: 4, 'medium-high': 3, medium: 2, low: 1 };
+  const SORTS = ['new', 'gap', 'rating'];
+  const SORT_STORE = 'portfolioTracker.gapSort.v1';
+  const rankOf = c => SORT_RANK[String(c || '').trim().toLowerCase()] || 0;
   const STATUS = ['active', 'invalidated', 'closed'];
   const HOLDINGS = ['held', 'not_held', 'unverified'];
   const ID_RE = /^[A-Za-z0-9._-]{1,64}$/;
@@ -112,6 +117,7 @@
   function sortEntries(list, sort) {
     const out = list.slice();
     if (sort === 'gap') out.sort((a, b) => (b.gap_pct - a.gap_pct) || (b.ts - a.ts));
+    else if (sort === 'rating') out.sort((a, b) => (rankOf(b.confidence) - rankOf(a.confidence)) || (b.ts - a.ts) || (b.gap_pct - a.gap_pct));
     else out.sort((a, b) => (b.ts - a.ts) || (b.gap_pct - a.gap_pct));
     return out;
   }
@@ -200,7 +206,7 @@
   const S = {
     mounted: false, deps: null, root: null,
     data: null, loadedAt: 0, loading: null, error: '',
-    filter: 'all', sort: 'new', view: 'list', openId: '',
+    filter: 'all', sort: 'new', sortOpen: false, view: 'list', openId: '',
     review: null, reviewAt: 0, reviewLoading: false, reviewError: ''
   };
   let seq = 0;
@@ -328,12 +334,16 @@
     const shown = sortEntries(filterEntries(all, S.filter), S.sort);
     const chips = [['all', T('gap-11', 'הכל')], ['active', T('gap-12', 'פעילות')], ['invalidated', T('gap-13', 'הופרכו')]]
       .map(([k, label]) => '<button type="button" data-gap-filter="' + k + '" class="' + (S.filter === k ? 'on' : '') + '">' + esc(label) + '</button>').join('');
-    const sorts = [['new', T('gap-14', 'החדשות ביותר')], ['gap', T('gap-15', 'הפער הגדול')]]
-      .map(([k, label]) => '<button type="button" data-gap-sort="' + k + '" class="' + (S.sort === k ? 'on' : '') + '">' + esc(label) + '</button>').join('');
+    const sortLabels = { new: T('gap-14', 'הכי חדש'), gap: T('gap-15', 'הפער הגדול'), rating: T('gap-53', 'דירוג גבוה') };
+    const sortItems = SORTS.map(k => '<button type="button" role="option" aria-selected="' + (S.sort === k ? 'true' : 'false') + '" data-gap-sort="' + k + '">' +
+      '<span>' + esc(sortLabels[k]) + '</span><i class="gp-check" aria-hidden="true">' + (S.sort === k ? '✓' : '') + '</i></button>').join('');
+    const sortCtl = '<div class="gp-sortwrap"><button type="button" class="gp-sortbtn" data-gap-sortbtn="1" aria-haspopup="listbox" aria-expanded="' + (S.sortOpen ? 'true' : 'false') + '" aria-label="' + esc(T('gap-18', 'מיון סקירות')) + '">' +
+      '<span>' + esc(sortLabels[S.sort] || sortLabels.new) + '</span><i class="gp-chev" aria-hidden="true"></i></button>' +
+      (S.sortOpen ? '<div class="gp-menu" role="listbox" aria-label="' + esc(T('gap-18', 'מיון סקירות')) + '">' + sortItems + '</div>' : '') + '</div>';
     const head = '<div class="gp-nav"><h1>The Gap</h1><span class="cnt">' + esc(reviewCount(all.length)) + '</span>' +
       '<button type="button" class="gp-pill" data-gap-track="1">' + esc(T('gap-16', 'מאזן הסקירות')) + '</button></div>' +
       '<div class="gp-tools"><div class="cfil gp-chips" role="group" aria-label="' + esc(T('gap-17', 'סינון סקירות')) + '">' + chips + '</div>' +
-      '<div class="gp-sort" role="group" aria-label="' + esc(T('gap-18', 'מיון סקירות')) + '">' + sorts + '</div></div>';
+      sortCtl + '</div>';
     let body;
     if (S.error && !all.length) body = emptyHtml(T('gap-19', 'לא ניתן לטעון את הסקירות'), S.error);
     else if (!S.data) body = '<div class="card"><div class="muted">' + esc(T('gap-20', 'טוען…')) + '</div></div>';
@@ -447,13 +457,35 @@
     }).catch(() => { if (S.openId === e.id) { S.reviewError = 'load'; paint(); } });
   }
 
+  /* v518: the sort menu. The choice is kept on the device like the other view prefs, and the menu closes on a pick,
+     on a tap outside it, or on Back/Escape without changing anything. */
+  function setSort(k) {
+    if (SORTS.indexOf(k) < 0) return;
+    S.sort = k; S.sortOpen = false; menuWatch(false);
+    try { localStorage.setItem(SORT_STORE, k); } catch (_) {}
+    paint();
+  }
+  function readSort() {
+    try { const v = localStorage.getItem(SORT_STORE); if (SORTS.indexOf(v) >= 0) return v; } catch (_) {}
+    return 'new';
+  }
+  let menuDocBound = false;
+  const onDocDown = ev => { if (S.sortOpen && !(ev.target && ev.target.closest && ev.target.closest('.gp-sortwrap'))) { S.sortOpen = false; menuWatch(false); paint(); } };
+  const onDocKey = ev => { if (S.sortOpen && (ev.key === 'Escape' || ev.key === 'Esc')) { S.sortOpen = false; menuWatch(false); paint(); } };
+  function menuWatch(on) {
+    if (on && !menuDocBound) { document.addEventListener('pointerdown', onDocDown, true); document.addEventListener('keydown', onDocKey, true); menuDocBound = true; }
+    else if (!on && menuDocBound) { document.removeEventListener('pointerdown', onDocDown, true); document.removeEventListener('keydown', onDocKey, true); menuDocBound = false; }
+  }
+
   function onClick(ev) {
     const t = ev.target;
     if (!t || !t.closest) return;
     const filter = t.closest('[data-gap-filter]');
     if (filter) { S.filter = filter.dataset.gapFilter; paint(); return; }
+    const sortBtn = t.closest('[data-gap-sortbtn]');
+    if (sortBtn) { S.sortOpen = !S.sortOpen; paint(); if (S.sortOpen) menuWatch(true); return; }
     const sort = t.closest('[data-gap-sort]');
-    if (sort) { S.sort = sort.dataset.gapSort; paint(); return; }
+    if (sort) { setSort(sort.dataset.gapSort); return; }
     if (t.closest('[data-gap-track]')) { S.view = 'track'; S.openId = ''; paint(); syncLayers(); return; }
     if (t.closest('[data-gap-retry]')) { load(true); return; }
     if (t.closest('[data-gap-back]')) { S.view = 'list'; S.openId = ''; S.review = null; paint(); syncLayers(); return; }
@@ -462,7 +494,7 @@
   }
 
   // ---------------------------------------------------------------- public API
-  g.GapCore = { cleanEntry, parseIndex, barState, headline, filterEntries, sortEntries, counts, confDots, mdToSections, blocksOf };
+  g.GapCore = { cleanEntry, parseIndex, barState, headline, filterEntries, sortEntries, counts, confDots, mdToSections, blocksOf, SORT_RANK, SORTS, rankOf };
 
   g.GapScreen = {
     mount(deps) {
@@ -471,6 +503,7 @@
       S.root = document.getElementById('gapRoot');
       if (!S.root) return;
       S.mounted = true;
+      S.sort = readSort();
       S.root.addEventListener('click', onClick);
       S.root.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { const el = ev.target.closest('[data-gap-review]'); if (el) { ev.preventDefault(); openReview(el.dataset.gapReview); } } });
     },
@@ -479,7 +512,12 @@
     refresh() { return load(true); },
     /* the back button closes an open review or track-record view before it leaves the tab */
     layer() {
-      if (!S.mounted || S.view === 'list') return null;
+      if (!S.mounted) return null;
+      if (S.sortOpen) {
+        const w = S.root && S.root.querySelector('.gp-sortwrap');
+        return w ? { el: w, close: () => { S.sortOpen = false; menuWatch(false); paint(); } } : null;
+      }
+      if (S.view === 'list') return null;
       const el = S.root && S.root.querySelector('.gp-nav');
       return el ? { el, close: () => { S.view = 'list'; S.openId = ''; S.review = null; paint(); syncLayers(); } } : null;
     }

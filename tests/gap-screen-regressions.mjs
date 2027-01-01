@@ -131,6 +131,21 @@ const good = () => ({
   console.log('PASS filter / sort / counts are pure and keep the index untouched');
 }
 
+// 6a. sort by rating (v518): the confidence enum high > medium-high > medium > low, ties newest first, unknown last
+{
+  const mk = (id, ts, conf, gap) => ({ id, ts, confidence: conf, gap_pct: gap });
+  const list = [mk('low1', 100, 'low', 50), mk('hi1', 100, 'high', 10), mk('mh1', 300, 'medium-high', 20),
+    mk('md1', 200, 'medium', 30), mk('unk1', 400, 'excellent', 60), mk('hi2', 200, 'high', 5), mk('none1', 500, '', 70)];
+  assert.deepEqual(J(C.sortEntries(list, 'rating').map(e => e.id)), ['hi2', 'hi1', 'mh1', 'md1', 'low1', 'none1', 'unk1'],
+    'high first, ties newest first, an unknown or missing confidence last');
+  assert.deepEqual(J(C.sortEntries(list, 'new').map(e => e.id)), ['none1', 'unk1', 'mh1', 'md1', 'hi2', 'low1', 'hi1'], 'the other sorts are unchanged');
+  assert.equal(C.rankOf('HIGH'), 4, 'the enum is read case-insensitively');
+  assert.equal(C.rankOf('nonsense'), 0);
+  assert.deepEqual(J(C.SORTS), ['new', 'gap', 'rating']);
+  assert.deepEqual(J(list.map(e => e.id)), ['low1', 'hi1', 'mh1', 'md1', 'unk1', 'hi2', 'none1'], 'sorting by rating never mutates the list');
+  console.log('PASS sort by rating: confidence order, newest breaks ties, unknown last');
+}
+
 // 6b. list-card headline: the published gap while active, the change since publication once it is not
 {
   const active = C.cleanEntry(good()).entry;

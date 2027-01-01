@@ -2303,9 +2303,15 @@ body:has(#sheet.open[data-approved-size]) header.top .val-partial,body:has(.ib-b
 .gp-tools{display:flex;align-items:center;gap:8px;margin:0 2px 11px}
 .gp-chips{flex:1;min-width:0;margin:0}
 .gp-chips button{padding:5px 10px;font-size:.74rem}
-.gp-sort{flex:none;display:flex;border:1px solid var(--border);background:var(--bg-f1f5f9);border-radius:999px;padding:2px}
-.gp-sort button{border:0;background:none;color:var(--muted);font:inherit;font-size:.7rem;font-weight:700;padding:5px 8px;border-radius:999px;white-space:nowrap;line-height:1.2;cursor:pointer}
-.gp-sort button.on{background:var(--primary);color:#fff}
+.gp-sortwrap{position:relative;flex:none}
+.gp-sortbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--bg-fff);color:var(--muted);border-radius:999px;padding:5px 11px;min-height:32px;font:inherit;font-size:.76rem;font-weight:600;white-space:nowrap;cursor:pointer}
+.gp-sortbtn[aria-expanded="true"]{border-color:var(--primary);color:var(--primary)}
+.gp-chev{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid currentColor;display:inline-block;flex:none;transform:translateY(1px)}
+.gp-menu{position:absolute;inset-inline-end:0;top:calc(100% + 4px);z-index:40;min-width:max(100%,168px);background:var(--bg-fff);border:1px solid var(--border);border-radius:12px;box-shadow:0 10px 26px rgba(0,0,0,.18);padding:4px;display:flex;flex-direction:column}
+.gp-menu button{display:flex;align-items:center;justify-content:space-between;gap:10px;border:0;background:none;color:inherit;font:inherit;font-size:.8rem;font-weight:600;text-align:start;padding:9px 10px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.gp-menu button:hover,.gp-menu button:focus-visible{background:var(--bg-f1f5f9)}
+.gp-menu button[aria-selected="true"]{color:var(--primary)}
+.gp-check{font-style:normal;font-size:.85rem;line-height:1;min-width:1em;text-align:center}
 .gp-logo{flex:none;width:34px;height:34px;border-radius:50%;overflow:hidden;background:var(--bg-f1f5f9);display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--border)}
 .gp-logo img{width:100%;height:100%;display:block;object-fit:contain;background:#fff}
 .gp-logo.mono b{font-size:.55rem;font-weight:800;color:var(--muted);letter-spacing:.02em}
@@ -13898,7 +13904,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 517;
+const APP_VER = 518;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{
