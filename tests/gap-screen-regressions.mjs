@@ -55,7 +55,11 @@ const good = () => ({
   assert.equal(bad({ gap_pct: null }), 'gap_pct');
   assert.equal(bad({ confidence: 'high-ish' }), 'confidence');
   assert.equal(bad({ status: 'pending' }), 'status');
-  assert.equal(bad({ holdings_disclosure: 'maybe' }), 'holdings_disclosure');
+  /* v521: an unknown holdings value never hides a review; it reads as not_disclosed */
+  assert.equal(bad({ holdings_disclosure: 'maybe' }), undefined, 'an unknown holdings value must not reject the review');
+  assert.equal(C.cleanEntry(Object.assign(good(), { holdings_disclosure: 'maybe' })).entry.holdings_disclosure, 'not_disclosed');
+  assert.equal(C.cleanEntry(Object.assign(good(), { holdings_disclosure: undefined })).entry.holdings_disclosure, 'not_disclosed', 'a missing value reads as not_disclosed');
+  assert.equal(C.cleanEntry(Object.assign(good(), { holdings_disclosure: 'not_disclosed' })).entry.holdings_disclosure, 'not_disclosed');
   assert.equal(bad({ published_at: 'yesterday' }), 'published_at');
   assert.equal(bad({ files: { en: 'https://evil.example/x.md' } }), 'files.en', 'absolute URLs are refused');
   assert.equal(bad({ files: { en: 'reviews/../../x.md' } }), 'files.en', 'path traversal is refused');

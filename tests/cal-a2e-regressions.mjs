@@ -325,8 +325,11 @@ Total Private Construction             1,700,000     1,680,000     1,690,000    
   const shell = (text) => Number(text.match(/const CACHE = 'portfolio-shell-v(\d+)';/)?.[1]);
   const baseSw = execSync(`git show ${mb}:sw.js`, { cwd: ROOT, encoding: 'utf8' });
   const htmlChanged = execSync(`git diff --name-only ${mb} -- index.html`, { cwd: ROOT, encoding: 'utf8' }).trim() !== '';
-  ok('G: service worker has a valid shell version and bumps once for an unmerged index.html change',
-    shell(read('sw.js')) >= 361 && (!htmlChanged || shell(read('sw.js')) === shell(baseSw) + 1));
+  const appVer = Number((read('index.html').match(/const APP_VER = (\d+);/) || [])[1]);
+  /* v521: the release number is the product version, not a counter, so a branch can move it forward by
+     more than one (v520 is a separate approved change). The guard is: it moved, and it matches APP_VER. */
+  ok('G: service worker has a valid shell version, moves forward for an unmerged index.html change, and matches APP_VER',
+    shell(read('sw.js')) >= 361 && (!htmlChanged || shell(read('sw.js')) > shell(baseSw)) && shell(read('sw.js')) === appVer);
   ok('H: no package.json added (node built-ins only)', !fs.existsSync(path.join(ROOT, 'package.json')));
 }
 

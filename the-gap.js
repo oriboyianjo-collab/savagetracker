@@ -18,7 +18,13 @@
   const SORT_STORE = 'portfolioTracker.gapSort.v1';
   const rankOf = c => SORT_RANK[String(c || '').trim().toLowerCase()] || 0;
   const STATUS = ['active', 'invalidated', 'closed'];
-  const HOLDINGS = ['held', 'not_held', 'unverified'];
+  /* v521: not_disclosed is the value every review carries now; the per-stock wording is gone. */
+  const HOLDINGS = ['held', 'not_held', 'unverified', 'not_disclosed'];
+  /* One identical, generic disclosure for every review: the Hebrew UI shows the Hebrew sentence, the English
+     UI shows the English one, and the PDF (English-only) always shows the English one. */
+  const DISCLOSURE = 'Auto-generated research, for information only. The author and the publisher may hold positions in securities discussed and may trade them at any time. This is not investment advice and not a recommendation regarding any security.';
+  const DISCLOSURE_HE = 'מחקר אוטומטי, למידע בלבד. ייתכן שלכותב ולמפרסם יש פוזיציות בניירות הערך הנדונים, והם עשויים לסחור בהם בכל עת. אין לראות בכך ייעוץ השקעות או המלצה לגבי נייר ערך כלשהו.';
+  const disclosureFor = l => (l === 'en' ? DISCLOSURE : DISCLOSURE_HE);
   const ID_RE = /^[A-Za-z0-9._-]{1,64}$/;
   const FILE_RE = /^reviews\/[A-Za-z0-9._-]{1,80}\.md$/;
   const MAX_KEY_NUMBERS = 6;
@@ -41,7 +47,9 @@
     if (!isNum(o.gap_pct)) return { error: 'gap_pct' };
     if (CONFIDENCE.indexOf(str(o.confidence)) < 0) return { error: 'confidence' };
     if (STATUS.indexOf(str(o.status)) < 0) return { error: 'status' };
-    if (HOLDINGS.indexOf(str(o.holdings_disclosure)) < 0) return { error: 'holdings_disclosure' };
+    /* an unknown or missing holdings value must never hide a review: it reads as not_disclosed */
+    const holdRaw = str(o.holdings_disclosure);
+    const holdings_disclosure = HOLDINGS.indexOf(holdRaw) >= 0 ? holdRaw : 'not_disclosed';
     const ts = Date.parse(str(o.published_at));
     if (!isFinite(ts)) return { error: 'published_at' };
     const files = o.files && typeof o.files === 'object' ? { en: str(o.files.en) } : { en: '' };
@@ -68,7 +76,7 @@
         status_note: str(o.status_note),
         status_date: str(o.status_date),
         key_numbers,
-        holdings_disclosure: str(o.holdings_disclosure),
+        holdings_disclosure,
         files
       }
     };
@@ -287,7 +295,12 @@
   }
   const HOLD_ID = { held: 'gap-45', not_held: 'gap-46', unverified: 'gap-47' };
   const HOLD_HE = { held: 'הכותב מחזיק במניה', not_held: 'הכותב אינו מחזיק במניה', unverified: 'החזקה: לא אומתה' };
-  const holdingsLabel = v => (HOLD_ID[v] ? T(HOLD_ID[v], HOLD_HE[v]) : T('gap-47', 'החזקה: לא אומתה'));
+  /* v521: every review now shows the same generic sentence, once. The legacy three keep their old wording. */
+  const holdingsLine = v => (HOLD_ID[v] ? T(HOLD_ID[v], HOLD_HE[v]) : disclosureFor(lang()));
+  /* the disclosure footer is its own text-direction block, so an English sentence in the Hebrew UI keeps its
+     punctuation at the end (the v519 lesson) and a Hebrew one in the English UI does the same. */
+  const disclosureFooter = l => '<footer class="gp-disc gp-discl" dir="' + (l === 'en' ? 'ltr" lang="en' : 'rtl" lang="he') +
+    '"><div>' + esc(disclosureFor(l)) + '</div></footer>';
   const dateOf = e => { try { return new Date(e.ts).toLocaleDateString(lang() === 'en' ? 'en-GB' : 'he-IL', { day: '2-digit', month: 'short', year: 'numeric' }); } catch (_) { return e.published_at.slice(0, 10); } };
 
   function bar(e, big) {
@@ -316,9 +329,9 @@
         '<span class="gp-gapsub">' + tfHtml('gap-34', 'פער %g בפרסום', pctBdi(e.gap_pct)) + '</span>';
     const closed = st.closedPct == null ? esc(T('gap-09', 'אין מחיר חי'))
       : tfHtml('gap-10', 'נסגרו %g מהפער', '<bdi dir="ltr">' + Math.round(st.closedPct) + '%</bdi>');
+    /* v521: the per-card holdings line is gone; the disclosure lives once, on the review screen. */
     const foot = '<div class="gp-foot">' + closed
-      + (e.method ? '<span class="sep">·</span><span><bdi dir="ltr">' + esc(e.method) + '</bdi></span>' : '') + '</div>'
-      + '<div class="gp-hold">' + esc(holdingsLabel(e.holdings_disclosure)) + '</div>';
+      + (e.method ? '<span class="sep">·</span><span><bdi dir="ltr">' + esc(e.method) + '</bdi></span>' : '') + '</div>';
     return '<article class="card gp-card" data-gap-review="' + esc(e.id) + '" role="button" tabindex="0">' +
       '<div class="gp-row1">' + logo(e) +
       '<div class="gp-id"><div class="gp-tk"><bdi dir="ltr">' + esc(e.ticker) + '<span class="gp-nm"> ' + esc(e.name) + '</span></bdi></div>' +
@@ -391,8 +404,12 @@
         sectionsHtml(S.review.doc, true) + '</div>';
     }
     const note = S.review && S.review.note ? '<div class="gp-langnote">' + esc(S.review.note) + '</div>' : '';
-    const foot = '<footer class="gp-disc"><div>' + esc(T('gap-08', 'נוצר אוטומטית על ידי Savage Tracker · מחירים בהשהיה · מחקר, לא ייעוץ השקעות')) + '</div>' +
-      '<div>' + esc(holdingsLabel(e.holdings_disclosure)) + '</div></footer>';
+    /* v521: one generic disclosure, once. not_disclosed reviews show only the sentence (it already covers
+       auto-generated, positions and not-advice), so the short line is not repeated next to it. */
+    const foot = e.holdings_disclosure === 'not_disclosed'
+      ? disclosureFooter(lang())
+      : '<footer class="gp-disc"><div>' + esc(T('gap-08', 'נוצר אוטומטית על ידי Savage Tracker · מחירים בהשהיה · מחקר, לא ייעוץ השקעות')) + '</div>' +
+        '<div>' + esc(holdingsLine(e.holdings_disclosure)) + '</div></footer>';
     return back + head + gapCard + kv + note + body + foot;
   }
 
@@ -494,7 +511,7 @@
   }
 
   // ---------------------------------------------------------------- public API
-  g.GapCore = { cleanEntry, parseIndex, barState, headline, filterEntries, sortEntries, counts, confDots, mdToSections, blocksOf, SORT_RANK, SORTS, rankOf };
+  g.GapCore = { cleanEntry, parseIndex, barState, headline, filterEntries, sortEntries, counts, confDots, mdToSections, blocksOf, SORT_RANK, SORTS, rankOf, holdingsLine, disclosureFor, disclosureFooter, DISCLOSURE, DISCLOSURE_HE };
 
   g.GapScreen = {
     mount(deps) {
