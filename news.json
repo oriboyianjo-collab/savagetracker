@@ -74385,5 +74385,45 @@
     "source_hash": "7749ec319aa3b84271b073afb60a8e5821e39ee59011e356907407b41f97c672"
    }
   }
+ },
+ {
+  "מזהה": "n-17069",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "אולסטייט (ALL): יותר מ-400 פוטרו מיחידת הטכנולוגיה והמוצר שבוע לפני מתקפות הסייבר, לפי Business Insider",
+  "כותרת_en": "Allstate (ALL): more than 400 cut from its technology and product group a week before the cyberattacks, per Business Insider",
+  "summary": "אולסטייט (ALL): יותר מ-400 פוטרו מיחידת הטכנולוגיה והמוצר שבוע לפני מתקפות הסייבר, לפי Business Insider",
+  "summary_en": "Allstate (ALL): more than 400 cut from its technology and product group a week before the cyberattacks, per Business Insider",
+  "טקסט": "**Not verified against a primary source**\n\nלפי Business Insider, אולסטייט פיטרה עובדים, ובהם יותר מ-400 ביחידת הטכנולוגיה והמוצר הפנימית שלה, Allstate Technology Solutions, כשבוע לפני שהחברה זיהתה לראשונה פעילות חשודה במערכותיה ב-18 בנובמבר. לפי הדיווח, היחידה אחראית לעבודה \"מבינה מלאכותית ומדעי הנתונים ועד לאבטחת סייבר\". הדיווח מתבסס על רשימת התפקידים שנפגעו שהשיג העיתון, והחברה לא השיבה לבקשת תגובה.\n\nלפי הדיווח, מערכות החברה היו נתונות כמעט ברציפות לניסיונות חדירה בכלים של בינה מלאכותית, וההשבתות מנעו מלקוחות להגיע לחשבונותיהם באתר ובאפליקציה. המנכ\"ל טום וילסון אמר בשבוע שלפני כן כי החברה \"הגנה על עצמה באגרסיביות\". לפי הדיווח, החברה מסרה כי שכרה מומחי פורנזיקה חיצוניים, ביטלה חיובי איחור על תשלומים שהוחמצו והודיעה שתפצה לקוחות שנפגעו.\n\nבשיחת הרווחים בשבוע שלפני הפיטורים אמר וילסון כי החברה תמשיך לצמצם הוצאות טכנולוגיה, ושהיא מעסיקה 25% פחות עובדים בטכנולוגיה מאשר לפני ארבע שנים. \"זה לא רק שימוש בבינה מלאכותית\", אמר. \"רוב זה קרה הרבה לפני שהתחלנו להשתמש בבינה מלאכותית לכתיבת קוד\". לפי הדיווח, לא ידוע אם הפיטורים השפיעו על התגובה למתקפה, והחברה לא קשרה ביניהם.\n\nמומחים שצוטטו בדיווח הזהירו שקיצוץ בתפקידי טכנולוגיה שאינו מלווה בצמצום מקביל בסיכון מחליש את היכולת להתמודד עם פגיעויות ולהתאושש ממתקפה. לפי סופוס, בקרב לקוחות שירות האיתור המנוהל שלה לא דווחו מתקפות בסיוע בינה מלאכותית בשני הרבעונים הראשונים של 2026, 35 ברבעון השלישי, ויותר מ-50 ברבעון הרביעי עד כה.\n\nהמשך לידיעה n-3921\nהמשך לידיעה n-12844",
+  "טקסט_en": "**Not verified against a primary source**\n\nAccording to Business Insider, Allstate laid off employees, including more than 400 in its internal technology and product group, Allstate Technology Solutions, about a week before the company first spotted suspicious activity in its systems on November 18. According to the report, the group is responsible for work \"from AI and data science to cybersecurity.\" The report rests on a list of affected roles the outlet obtained, and the company did not respond to a request for comment.\n\nAccording to the report, the company's systems came under almost constant attempts to break in using AI tools, and the outages kept customers from reaching their accounts on the website and in the app. CEO Tom Wilson said the week before that the company had \"aggressively defended\" itself. According to the report, the company said it hired outside forensic experts, reversed late fees on missed payments and would compensate customers who were affected.\n\nOn the earnings call the week before the layoffs, Wilson said the company would keep reducing technology expenses, and that it had 25% fewer people working in technology than four years earlier. \"That's not just using AI,\" he said. \"Most of that happened long before we started using AI to code.\" According to the report, it is not known whether the layoffs affected the response to the attack, and the company has not linked the two.\n\nExperts quoted in the report warned that cutting technology roles without a matching reduction in risk weakens the ability to address vulnerabilities and recover from an attack. According to Sophos, among customers of its managed detection service no AI-assisted attacks were reported in the first two quarters of 2026, 35 in the third quarter, and more than 50 in the fourth so far.\n\nFollow-up to n-3921\nFollow-up to n-12844",
+  "קישור": "https://www.businessinsider.com/allstate-laid-off-tech-it-team-before-outage-ai-cyberattack-2026-12",
+  "מקורות": [
+   {
+    "url": "https://www.businessinsider.com/allstate-laid-off-tech-it-team-before-outage-ai-cyberattack-2026-12",
+    "label": "Business Insider, 23 בדצמבר 2026",
+    "label_en": "Business Insider, December 23 2026"
+   },
+   {
+    "url": "https://finance.yahoo.com/technology/ai/articles/allstate-cut-400-tech-workers-180301575.html",
+    "label": "תפוצת Yahoo Finance של אותו דיווח, 23 בדצמבר 2026",
+    "label_en": "Yahoo Finance syndication of the same report, December 23 2026"
+   }
+  ],
+  "source_published_date": "2026-12-23",
+  "source_date_basis": "Read directly: the Business Insider report of December 23, 2026 by Henry Chandonnet and Madeline Berg, and the Yahoo Finance syndication of the same piece the same day. The archive carries the reported plan for a layoff round of up to 10% in n-3921 and the SEC filing on the attack in n-12844; this report is the first to put an executed number on the technology and product group and to date the cuts against the November 18 detection. Marker on, because the company has not confirmed the layoffs and did not respond to the outlet. The card carries only the more-than-400 figure and not the report's itemised roles, because that list (17 IT, 36 service, five systems-testing roles and a security engineer) does not reconcile with 400 and the outlet does not explain the gap. Dated December 23, so it goes in at the report date with no push.",
+  "תאריך": "2026-12-23",
+  "הועלה": "2027-01-01 13:22",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "ALL"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "03df471c863accf0a4607091f28270a37bb8361a3acbcaae88602f09e936d558"
+   }
+  }
  }
 ]
