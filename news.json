@@ -74217,5 +74217,40 @@
     "source_hash": "6c86ed285375bd07714e47696ea7f154aa10494c8147783e2bac2d86165f5097"
    }
   }
+ },
+ {
+  "מזהה": "n-17065",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "אנבידיה (NVDA): דרישות ציות מחייבות לספקיות ענן לאימות לקוחות קצה ולדיווח על הפרות בקרות ייצוא",
+  "כותרת_en": "Nvidia (NVDA): mandatory compliance rules require AI cloud providers to verify end customers and report export-control breaches",
+  "summary": "אנבידיה (NVDA): דרישות ציות מחייבות לספקיות ענן לאימות לקוחות קצה ולדיווח על הפרות בקרות ייצוא",
+  "summary_en": "Nvidia (NVDA): mandatory compliance rules require AI cloud providers to verify end customers and report export-control breaches",
+  "טקסט": "**Not verified against a primary source**\n\nאנבידיה הטילה דרישות ציות מחייבות על ספקיות שירותי ענן לבינה מלאכותית: אימות זהותם של לקוחות הקצה של כושר החישוב הגרפי שלהן, דיווח לאנבידיה על הפרות ממשיות ופוטנציאליות של בקרות הייצוא האמריקאיות, ושמירת תיעוד שיוצג לאנבידיה לפי דרישה. כך לפי דיווח של טום'ס הארדוור מ-19 בדצמבר, כפי שסוכם ב-AI Lookout. לפי הדיווח, הבדיקה הנדרשת אינה מוגבלת ללקוחות הישירים אלא גם לגופים שרוכשים כושר חישוב דרך אותם לקוחות, וספקיות שלא יצליחו ליישם את הנהלים במהירות עלולות להיתקל בעיכובים במשלוחים.\n\nלפי הדיווח, הדרישות מכוונות לגופים בסין שניגשים מרחוק למאיצי בינה מלאכותית אמריקאיים מתקדמים דרך עננים של צד שלישי, והן הופצו לאחר שהממשל האמריקאי הטיל ב-19 בנובמבר הגבלות על גישה מרחוק. בהודעה של אנבידיה עצמה מ-30 בנובמבר נאמר כי החברה תיישם את כללי הגישה מרחוק של משרד המסחר ברחבי העולם ותחייב ספקיות ענן שאינן אמריקאיות להשתמש בכלי Fleet Intelligence לאימות זהות ומיקום המוצר.\n\nהמשך לידיעה n-7596\n\nהמשך לידיעה n-17061",
+  "טקסט_en": "**Not verified against a primary source**\n\nNvidia has imposed mandatory compliance requirements on AI cloud providers: verifying the identity of the end customers of their GPU compute capacity, reporting actual and potential breaches of US export controls to Nvidia, and keeping documentation that must be produced to Nvidia on request. That is according to reporting by Tom's Hardware on December 19, as summarised by AI Lookout. According to the report, the due diligence is not limited to direct customers but extends to entities that procure compute capacity through them, and providers that cannot implement the procedures quickly enough may face shipment delays.\n\nAccording to the report, the requirements target China-based entities that access advanced American AI accelerators remotely through third-party clouds, and they were distributed after the US government imposed restrictions on remote access on November 19. Nvidia's own release of November 30 said the company would implement the Commerce Department's remote-access rules worldwide and would require non-US cloud providers to use Fleet Intelligence to verify product identity and location.\n\nFollow-up to n-7596\n\nFollow-up to n-17061",
+  "קישור": "https://ailookout.news/blog/nvidia-gpu-cloud-tracking-rules/",
+  "מקורות": [
+   {
+    "url": "https://ailookout.news/blog/nvidia-gpu-cloud-tracking-rules/",
+    "label": "AI Lookout, 1 בינואר 2027",
+    "label_en": "AI Lookout, January 1 2027"
+   }
+  ],
+  "source_published_date": "2026-12-19",
+  "source_date_basis": "Read from the AI Lookout summary of January 1, 2027, which reports Tom's Hardware's December 19 story; neither Tom's Hardware nor Nvidia's document was read, so the unverified marker leads and the card attributes the requirements to that reporting. The summary carries the identity verification, the breach reporting, the documentation and disclosure, the extension of due diligence to downstream procurers, the targeting of China-based remote access, the expected shipment delays and the November 19 remote-access restrictions as the trigger. The archive has Nvidia's own November 30 release in n-7596, which covers Fleet Intelligence, worldwide implementation of the remote-access rules and the compliance roles, so the card closes with it, and n-17061, the Export Controls Modernization Act card, which the card closes with as well because this is the private-side mechanism behind the statute. Dated to December 19, it goes in at its source date with no push.",
+  "תאריך": "2026-12-19",
+  "הועלה": "2027-01-01 12:33",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "NVDA"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "b157f9b860c4e5edae8ad263db3263f897c962fcdc68bfa4ee33facea42a942b"
+   }
+  }
  }
 ]
