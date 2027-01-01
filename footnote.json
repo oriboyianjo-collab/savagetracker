@@ -8425,7 +8425,17 @@
       "lang": "en",
       "ticker": "GE",
       "category": "COMPANY REVIEW",
-      "featured": true
+      "featured": true,
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026123100/ge-2027-01-01-1900-en-2f4365f8c1b275674b306ce35ba83029fe77b0c9a794220751931e4d48cde2f8-summary.mp3",
+          "durationSeconds": 34.762
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026123100/ge-2027-01-01-1900-en-2f4365f8c1b275674b306ce35ba83029fe77b0c9a794220751931e4d48cde2f8-full.mp3",
+          "durationSeconds": 241.57
+        }
+      }
     }
   ]
 }
