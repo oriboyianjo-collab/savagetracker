@@ -75442,5 +75442,45 @@
     "source_hash": "ef263dac512b6489639821ef7759133f08eae0b8555ced1b590b6fdcbfaa2c3a"
    }
   }
+ },
+ {
+  "מזהה": "n-17098",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "אינווסקו (IVZ): טריאן צמצמה את אחזקתה ב-82.8 אחוזים ברבעון השלישי, והתיק שלה התכווץ ב-38.6 אחוזים",
+  "כותרת_en": "Invesco (IVZ): Trian cut its stake by 82.8 percent in the third quarter, and its book shrank 38.6 percent",
+  "summary": "אינווסקו (IVZ): טריאן צמצמה את אחזקתה ב-82.8 אחוזים ברבעון השלישי, והתיק שלה התכווץ ב-38.6 אחוזים",
+  "summary_en": "Invesco (IVZ): Trian cut its stake by 82.8 percent in the third quarter, and its book shrank 38.6 percent",
+  "טקסט": "בדוח 13F שהגישה טריאן פאנד לרבעון השלישי של 2026, לתקופה שהסתיימה ב-30 בספטמבר, צמצמה הקרן את אחזקתה באינווסקו (IVZ) מ-1,625,472 מניות ל-280,000 מניות, קיטון של 1,345,472 מניות או 82.8 אחוזים. לפי הדוח, שווי האחזקה ירד מ-42.9 מיליון דולר ל-8.44 מיליון דולר, והיא היוותה 0.3 אחוזים מתיק ההחזקות המדווח.\n\nלפי שני הדוחות הרבעוניים, התיק הכולל של טריאן ירד מ-4.23 מיליארד דולר בסוף הרבעון השני ל-2.60 מיליארד דולר בסוף הרבעון השלישי, ירידה של 38.6 אחוזים. השינוי הגדול ביותר היה היציאה מהאחזקה בג'אנוס הנדרסון, שעמדה על 25,654,382 מניות בשווי 1.33 מיליארד דולר בסוף הרבעון השני ולא הופיעה בדוח הרבעון השלישי.\n\nרוב האחזקות האחרות נותרו ללא שינוי במספר המניות: GE Aerospace עם 4,030,765 מניות בשווי 1.26 מיליארד דולר, סולבנטום עם 8,236,753 מניות בשווי 726 מיליון דולר, שני רישומי וונדי'ס עם 30,468,434 מניות בסך הכול בשווי 194.4 מיליון דולר, GE HealthCare עם 3,085,344 מניות ומגנום אייס קרים עם 241,042 מניות. טריאן הוסיפה אחזקה חדשה ב-Rentokil Initial בדמות 596,811 כתבי פיקדון בשווי 11.8 מיליון דולר, וצמצמה את פרגוסון מ-1,086,357 מניות ל-855,015 מניות, כאשר הרישום ברבעון השלישי הוא של Ferguson Enterprises ולא Ferguson Plc.",
+  "טקסט_en": "In the 13F that Trian Fund Management filed for the third quarter of 2026, for the period ended September 30, the fund cut its Invesco (IVZ) holding from 1,625,472 shares to 280,000 shares, a reduction of 1,345,472 shares or 82.8 percent. According to the filing, the value of the position fell from $42.9 million to $8.44 million, and it accounted for 0.3 percent of the reported portfolio.\n\nAccording to the two quarterly filings, Trian's total book fell from $4.23 billion at the end of the second quarter to $2.60 billion at the end of the third, a decline of 38.6 percent. The largest single change was the exit from Janus Henderson, a holding of 25,654,382 shares worth $1.33 billion at the end of the second quarter that does not appear in the third-quarter filing.\n\nMost of the other holdings were unchanged in share count: GE Aerospace at 4,030,765 shares worth $1.26 billion, Solventum at 8,236,753 shares worth $726 million, two Wendy's lines totalling 30,468,434 shares worth $194.4 million, GE HealthCare at 3,085,344 shares and Magnum Ice Cream at 241,042 shares. Trian added a new holding of 596,811 Rentokil Initial depositary receipts worth $11.8 million, and reduced Ferguson from 1,086,357 shares to 855,015, with the third-quarter entry listed as Ferguson Enterprises rather than Ferguson Plc.",
+  "קישור": "https://www.sec.gov/Archives/edgar/data/1345471/000134547126000051/0001345471-26-000051-index.htm",
+  "מקורות": [
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/1345471/000134547126000051/0001345471-26-000051-index.htm",
+    "label": "דוח 13F של טריאן, 16 בנובמבר 2026",
+    "label_en": "Trian Form 13F, November 16 2026"
+   },
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/1345471/000134547126000035/0001345471-26-000035-index.htm",
+    "label": "דוח 13F של טריאן לרבעון השני, 12 באוגוסט 2026",
+    "label_en": "Trian Form 13F for the second quarter, August 12 2026"
+   }
+  ],
+  "source_published_date": "2026-11-16",
+  "source_date_basis": "Read directly from EDGAR: the third-quarter information table and summary page for the period ended September 30, filed November 16, 2026, accession 0001345471-26-000051, and the second-quarter equivalents filed August 12, 2026, accession 0001345471-26-000035. Both were opened, so the card carries no marker. A 13F reports only the period-end position, so the sold share count and the 82.8 percent are the difference between the two filings, and the card says so. One figure differs from the referral on purpose: the sold shares are worth about $40.6 million at the third-quarter price of $30.16, but the card uses the values as filed, $42.9 million at the end of the second quarter against $8.44 million at the end of the third, because those are the reported numbers. The book decline is 38.6 percent on the same basis, and the Janus Henderson exit accounts for $1.33 billion of it. One item to read carefully: Ferguson appears as Ferguson Plc in the second quarter and as Ferguson Enterprises in the third, which is the corporate redomiciliation rather than a new position. Dedup over Trian returns the Wendy's bid and the Solventum reporting and nothing on this filing, and the Invesco pass returns the price-target and AUM items and nothing on the stake. Backfill, so it goes in at its filing date with no push.",
+  "תאריך": "2026-11-16",
+  "הועלה": "2027-01-01 15:39",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "IVZ"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "1c34bf5123d7dfc003bbe977b2a33472d18dcc4f3459c6a0d655dc036c16d3a3"
+   }
+  }
  }
 ]
