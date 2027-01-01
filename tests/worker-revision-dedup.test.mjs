@@ -167,26 +167,46 @@ check('revision whose content is not public stays pending', () => {
   });
 }
 
-// 11. the Gap route on the deployed code: fixed texts only, key required, no devices touched
+// 11. the Gap route on the deployed code: fixed shapes, tickers only, key required, no devices touched
 {
   const gap = (body, key = 'test-key') => queue.fetch(new Request('https://worker.example/push/v2/gap', {
     method: 'POST',
     headers: key ? { 'X-Push-Key': key, 'Content-Type': 'application/json' } : { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
   }));
-  const good = { at: '2027-01-01T12:00:00Z', body: 'New research in The Gap', counts: { new: 1 }, key: 'gap|2027-01-01|1', kind: 'gap', title: 'The Gap' };
-  const r1 = await gap(good);
-  check('gap: the fixed text is accepted (200)', () => assert.equal(r1.status, 200));
-  const r2 = await gap({ ...good, body: 'New research in The Gap, AAPL +12%' });
-  check('gap: an edited text is refused (400)', () => assert.equal(r2.status, 400));
-  const r3 = await gap({ ...good, extra: 'x' });
+  const good = (body) => ({ at: '2027-01-01T12:00:00Z', body, counts: { new: 1 }, key: 'gap|2027-01-01-ADSK|0123456789ab', kind: 'gap', title: 'The Gap' });
+  const ok = async (text, label) => { const r = await gap(good(text)); check('gap: ' + label + ' is accepted (200)', () => assert.equal(r.status, 200)); };
+  const no = async (text, label) => { const r = await gap(good(text)); check('gap: ' + label + ' is refused (400)', () => assert.equal(r.status, 400)); };
+  await ok('New research in The Gap: ADSK', 'one ticker');
+  await ok('New research in The Gap: TRU, GDDY, ADSK', 'three tickers');
+  await ok('New research in The Gap: A, BB, CCC, DDDD', 'four tickers');
+  await ok('A review in The Gap was updated: GDDY', 'one updated review');
+  await ok('Reviews in The Gap were updated: GDDY, TRU', 'two updated reviews');
+  await ok('Reviews in The Gap were updated: A, BB, CCC, DDDD', 'four updated reviews');
+  await ok('1 new review in The Gap', 'the singular new count');
+  await ok('4 new reviews in The Gap', 'the plural new count');
+  await ok('1 review in The Gap was updated', 'the singular updated count');
+  await ok('7 reviews in The Gap were updated', 'the plural updated count');
+  await no('New research in The Gap: ADSK, TRU, GDDY, DECK, NVO', 'five tickers in the list form');
+  await no('A review in The Gap was updated: AAA, BBB', 'a partial list under the single sentence');
+  await no('Reviews in The Gap were updated: AAA', 'one ticker under the plural sentence');
+  await no('New research in The Gap: ADSK +12%', 'a figure');
+  await no('New research in The Gap: Uber Technologies', 'a company name');
+  await no('New research in The Gap: ADSK BUY', 'an action word');
+  await no('New research in The Gap', 'the old bare sentence');
+  await no('0 new reviews in The Gap', 'a zero count');
+  await no('New research in The Gap: adsk', 'a lower-case ticker');
+  const r3 = await gap({ ...good('New research in The Gap: ADSK'), extra: 'x' });
   check('gap: an extra field is refused (400)', () => assert.equal(r3.status, 400));
-  const r4 = await gap(good, '');
+  const r4 = await gap(good('New research in The Gap: ADSK'), '');
   check('gap: no key is refused (401)', () => assert.equal(r4.status, 401));
-  const r5 = await gap(good, 'wrong-key');
+  const r5 = await gap(good('New research in The Gap: ADSK'), 'wrong-key');
   check('gap: a wrong key is refused (401)', () => assert.equal(r5.status, 401));
-  const r6 = await gap({ ...good, body: 'A review in The Gap was updated', key: 'gap|2027-01-01|2' });
-  check('gap: the status text is accepted (200)', () => assert.equal(r6.status, 200));
+  const r6 = await gap({ ...good('New research in The Gap: ADSK'), title: 'The Gap: ADSK' });
+  check('gap: a title carrying a ticker is refused (400)', () => assert.equal(r6.status, 400));
+  // the route keeps no key registry: the same key twice is two sends, so the committed baseline is the only dedup
+  const again = await gap(good('New research in The Gap: ADSK'));
+  check('gap: a repeated key is accepted again (200): no server-side dedup', () => assert.equal(again.status, 200));
 }
 
 for (const [s, n] of results) console.log(s + '  ' + n);

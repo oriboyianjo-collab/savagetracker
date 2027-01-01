@@ -50,11 +50,25 @@
   };
   // v511: The Gap push text. Two fixed sentences, English, identical for every opted-in device: never a company
   // name, ticker, price, gap %, fair value or action word. The Worker and the sender script must use these.
+  // v517: one alert per Gap review. Every text is a fixed sentence plus a validated ticker list, or a count, and
+  // nothing else: the Worker enforces the same shapes, so no company name, price, figure or action word can reach a
+  // device even if the sender is edited. The Gap is macro research, and a ticker is the only identifier that goes out.
   const GAP_PUSH = Object.freeze({
-    new: Object.freeze({ title: 'The Gap', body: 'New research in The Gap' }),
-    status: Object.freeze({ title: 'The Gap', body: 'A review in The Gap was updated' })
+    title: 'The Gap',
+    newPrefix: 'New research in The Gap: ',
+    updatedPrefix: 'A review in The Gap was updated: ',
+    updatedManyPrefix: 'Reviews in The Gap were updated: ',
+    maxTickers: 4
   });
-  function gapNotification(reason){ return reason==='status' ? GAP_PUSH.status : GAP_PUSH.new; }
+  function gapBody(kind, tickers, count){
+    const n = Number(count) || 0;
+    if(kind==='newCount') return n===1 ? '1 new review in The Gap' : n + ' new reviews in The Gap';
+    if(kind==='statusCount') return n===1 ? '1 review in The Gap was updated' : n + ' reviews in The Gap were updated';
+    const list = (Array.isArray(tickers)?tickers:[]).slice(0, GAP_PUSH.maxTickers).join(', ');
+    if(kind==='status') return GAP_PUSH.updatedPrefix + list;
+    if(kind==='statusMany') return GAP_PUSH.updatedManyPrefix + list;
+    return GAP_PUSH.newPrefix + list;
+  }
   function newsNotificationTitle(item){
     if(item?.kind==='frontier')return 'Frontier';
     if(item?.kind==='footnote')return 'The Footnote';
@@ -160,5 +174,5 @@
     if(s.charAt(0)===RLM || s.charAt(0)===RLE) return s;
     return RLM+RLE+s+PDF;
   }
-  g.AlertsCore = {SECTORS,newsSelection,taggedSymbols,newsSectors,matchNews,newsCategory,newsNotificationTitle,notificationTitle,footnotePairs,footnoteAlerts,frontierPairs,frontierAlerts,detect, newsSyms, ilDate, H, newestNews, notifyText, GAP_PUSH, gapNotification};
+  g.AlertsCore = {SECTORS,newsSelection,taggedSymbols,newsSectors,matchNews,newsCategory,newsNotificationTitle,notificationTitle,footnotePairs,footnoteAlerts,frontierPairs,frontierAlerts,detect, newsSyms, ilDate, H, newestNews, notifyText, GAP_PUSH, gapBody};
 })(typeof self!=='undefined' ? self : globalThis);

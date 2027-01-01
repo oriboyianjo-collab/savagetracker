@@ -1,12 +1,17 @@
 name: push-gap
-# The Gap push: one generic notification when the ideas index gains a review or a review changes status.
-# The script polls the public ideas index, compares with the committed gap-seen.json, and posts one generic
-# intent to the alerts Worker. It sends no company name, ticker, price or figure. Night hold 23:00-07:00 Israel,
-# one push per Israel day (the rest folds into the next day), first run seeds and sends nothing.
+# The Gap push: one alert per review - a new review, or a review whose content changed (v517).
+# The script polls the public ideas index, compares with the committed gap-seen.json, and posts to the alerts Worker.
+# The text carries the ticker and nothing else about the research. Night hold 23:00-07:00 Israel (one combined push
+# at 07:00), at most 3 pushes per run, first run seeds and sends nothing.
 on:
   schedule:
-    - cron: '25 * * * *'   # hourly; the script itself decides about night and the daily cap
+    - cron: '25 * * * *'   # hourly; the script itself decides about night and the hold
   workflow_dispatch:
+    inputs:
+      combine_once:
+        description: 'Send this run as one combined alert (used once to clear reviews the old one-a-day cap folded)'
+        required: false
+        default: 'false'
 permissions:
   contents: write          # to commit the seen-state file back
 concurrency:
@@ -28,7 +33,9 @@ jobs:
       - name: poll The Gap and push
         env:
           PUSH_NEWS_KEY: ${{ secrets.PUSH_NEWS_KEY }}
-        run: node scripts/push-gap.cjs
+          COMBINE_ONCE: ${{ github.event.inputs.combine_once }}
+        run: |
+          if [ "$COMBINE_ONCE" = "true" ]; then node scripts/push-gap.cjs --combine-once; else node scripts/push-gap.cjs; fi
       - name: commit the seen-state
         run: |
           if [ -n "$(git status --porcelain gap-seen.json)" ]; then
