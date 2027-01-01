@@ -9489,7 +9489,17 @@
       "summary": "Nanoplume, a Cambridge maker of bio-based aerogel insulation, is moving from a demonstrated 160-litre process toward a 2-tonne trial in early 2027. Its account rests on replacing high-pressure drying with modified freeze-drying, so cold-chain and building buyers pay for thinner panels only if cost falls without losing insulation. Published thermal conductivity, drying energy and panel price from that trial by 30 June 2027 decide whether the route beats silica aerogel.",
       "ticker": "Private",
       "time": "18:00",
-      "title": "Nanoplume (Private) freeze-dries a bio-aerogel panel toward a 2-tonne trial, but its insulation number is still unpublished"
+      "title": "Nanoplume (Private) freeze-dries a bio-aerogel panel toward a 2-tonne trial, but its insulation number is still unpublished",
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio-2026123100/nanoplume-bio-aerogel-2027-01-01-en-53023a9e606bd3a55144d810f7fc84f2e771a7e4395fe8ab0aef7121189710ea-summary.mp3",
+          "durationSeconds": 32.678
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio-2026123100/nanoplume-bio-aerogel-2027-01-01-en-53023a9e606bd3a55144d810f7fc84f2e771a7e4395fe8ab0aef7121189710ea-full.mp3",
+          "durationSeconds": 255.042
+        }
+      }
     }
   ]
 }
