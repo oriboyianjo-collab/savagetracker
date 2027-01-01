@@ -1,7 +1,7 @@
 {
  "version": 2,
  "hash_version": 2,
- "updated": "2027-01-01T17:45:22.749Z",
+ "updated": "2027-01-01T17:53:23.068Z",
  "reviews": {
   "2027-01-01-ADSK": {
    "status": "active",
@@ -30,13 +30,6 @@
    "hv": 2,
    "ticker": "ANAB",
    "at": "2027-01-01T17:19:24.787Z"
-  },
-  "2026-12-30-IESC": {
-   "status": "active",
-   "hash": "d3c1e29bf159c74a58653aa0e5fb71b9",
-   "hv": 2,
-   "ticker": "IESC",
-   "at": "2027-01-01T17:45:22.749Z"
   },
   "2026-12-30-SNEX": {
    "status": "active",
@@ -101,27 +94,6 @@
    "ticker": "NVO",
    "at": "2027-01-01T17:30:23.234Z"
   },
-  "2027-01-01-ZTS": {
-   "status": "active",
-   "hash": "a6ebdc0fe49b9075eef364c21d5df4da",
-   "hv": 2,
-   "ticker": "ZTS",
-   "at": "2027-01-01T17:45:22.749Z"
-  },
-  "2027-01-01-CRM": {
-   "status": "active",
-   "hash": "2dc9ca9d858f62ae1a45865c06d49707",
-   "hv": 2,
-   "ticker": "CRM",
-   "at": "2027-01-01T17:45:22.749Z"
-  },
-  "2027-01-01-DECK": {
-   "status": "active",
-   "hash": "8f0b8a1edd2b690ba4e03c8c8c315107",
-   "hv": 2,
-   "ticker": "DECK",
-   "at": "2027-01-01T17:45:22.749Z"
-  },
   "2027-01-01-UBER": {
    "status": "active",
    "hash": "8af13f9bfec50c22a12210f94d319720",
@@ -163,6 +135,41 @@
    "hv": 2,
    "ticker": "BKNG",
    "at": "2027-01-01T17:43:22.300Z"
+  },
+  "2026-12-30-IESC": {
+   "status": "active",
+   "hash": "d3c1e29bf159c74a58653aa0e5fb71b9",
+   "hv": 2,
+   "ticker": "IESC",
+   "at": "2027-01-01T17:45:22.749Z"
+  },
+  "2027-01-01-ZTS": {
+   "status": "active",
+   "hash": "a6ebdc0fe49b9075eef364c21d5df4da",
+   "hv": 2,
+   "ticker": "ZTS",
+   "at": "2027-01-01T17:45:22.749Z"
+  },
+  "2027-01-01-CRM": {
+   "status": "active",
+   "hash": "2dc9ca9d858f62ae1a45865c06d49707",
+   "hv": 2,
+   "ticker": "CRM",
+   "at": "2027-01-01T17:45:22.749Z"
+  },
+  "2027-01-01-DECK": {
+   "status": "active",
+   "hash": "8f0b8a1edd2b690ba4e03c8c8c315107",
+   "hv": 2,
+   "ticker": "DECK",
+   "at": "2027-01-01T17:45:22.749Z"
+  },
+  "2027-01-01-PODD": {
+   "status": "active",
+   "hash": "695d195142c0b05a479cf86f041822f2",
+   "hv": 2,
+   "ticker": "PODD",
+   "at": "2027-01-01T17:53:23.068Z"
   }
  }
 }
