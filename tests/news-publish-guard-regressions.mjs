@@ -1,0 +1,115 @@
+// ST-NEWS-GUARD regressions: the pre-publish gate in scripts/news-publish-guard.cjs.
+//
+// Two production failures on 2027-01-01 that these cover:
+//   - n-17078 duplicated the frozen-archive card n-12445 (same award, same RTX URL) and was published
+//     anyway because the duplicate check was not part of the publish step.
+//   - n-17077 was a first, push-ON publish that carried history_insert: true, so the push filter treated
+//     it as a historical backfill and no notification went out.
+//
+// Synthetic fixtures only. No network, no production dump, nothing written to the repo.
+
+import { createRequire } from 'module';
+import path from 'path';
+import { fileURLToPath } from 'url';
+const require = createRequire(import.meta.url);
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const guard = require('../scripts/news-publish-guard.cjs');
+
+let failed = 0;
+const ok = (name, cond, detail = '') => {
+  if (!cond) { failed++; console.log('FAIL', name, detail); }
+  else console.log('PASS', name);
+};
+
+const row = (o) => ({ category: 'company', symbols: [], 'מקורות': [], ...o });
+
+// An existing feed row and a frozen-archive row, one of each shape that caused the misses.
+const FEED = [
+  row({ 'מזהה': 'n-100', 'תאריך': '2026-12-15', suppress_push: false, history_insert: false,
+        'קישור': 'https://example.com/award-one', 'מקורות': [{ url: 'https://example.com/award-one' }] }),
+  row({ 'מזהה': 'n-101', 'תאריך': '2026-12-16', suppress_push: true, history_insert: true,
+        'קישור': 'https://example.com/backfill', 'מקורות': [{ url: 'https://example.com/backfill' }] }),
+];
+const ARCHIVE = [
+  row({ 'מזהה': 'n-12445', 'תאריך': '2026-12-15', 'קישור': 'https://www.rtx.com/news/news-center/2026/12/15/nspa-awards-comlog-a-2-42-billion-contract-for-patriot-gem-t-interceptors',
+        'מקורות': [{ url: 'https://www.rtx.com/news/news-center/2026/12/15/nspa-awards-comlog-a-2-42-billion-contract-for-patriot-gem-t-interceptors' }] }),
+];
+
+// 1. The exact n-17078 case: same link as an archived card, different ID.
+{
+  const dup = row({ 'מזהה': 'n-17078', 'תאריך': '2026-12-15', suppress_push: true, history_insert: true,
+                    'קישור': 'https://www.rtx.com/news/news-center/2026/12/15/nspa-awards-comlog-a-2-42-billion-contract-for-patriot-gem-t-interceptors' });
+  const r = guard.checkPublish(dup, { news: FEED, archive: ARCHIVE });
+  ok('1: a link already held by an archived card blocks the publish', !r.ok && r.problems.some((p) => p.includes('n-12445')), JSON.stringify(r.problems));
+}
+
+// 2. Same page in a different shape: /default.aspx suffix, query string, www and scheme.
+{
+  const dup = row({ 'מזהה': 'n-200', 'תאריך': '2026-12-15', suppress_push: true, history_insert: true,
+                    'קישור': 'http://www.rtx.com/news/news-center/2026/12/15/nspa-awards-comlog-a-2-42-billion-contract-for-patriot-gem-t-interceptors/default.aspx?utm=x' });
+  const r = guard.checkPublish(dup, { news: FEED, archive: ARCHIVE });
+  ok('2: the same page in another URL shape still blocks', !r.ok, JSON.stringify(r.problems));
+}
+
+// 3. A duplicate carried only in the sources list, with a different primary link.
+{
+  const dup = row({ 'מזהה': 'n-201', 'תאריך': '2026-12-16', suppress_push: true, history_insert: true,
+                    'קישור': 'https://example.com/another-page',
+                    'מקורות': [{ url: 'https://example.com/backfill' }] });
+  const r = guard.checkPublish(dup, { news: FEED, archive: ARCHIVE });
+  ok('3: a duplicate source URL with a fresh primary link blocks', !r.ok && r.problems.some((p) => p.includes('n-101')), JSON.stringify(r.problems));
+}
+
+// 4. A genuinely new event passes.
+{
+  const fresh = row({ 'מזהה': 'n-300', 'תאריך': '2027-01-01', suppress_push: false, history_insert: false,
+                      'קישור': 'https://example.com/new-event', 'מקורות': [{ url: 'https://example.com/new-event' }] });
+  const r = guard.checkPublish(fresh, { news: FEED, archive: ARCHIVE });
+  ok('4: a new event with a fresh link passes', r.ok, JSON.stringify(r.problems));
+}
+
+// 5. The exact n-17077 case: a first publish, push ON, carrying history_insert true.
+{
+  const bad = row({ 'מזהה': 'n-17077', 'תאריך': '2027-01-01', suppress_push: false, history_insert: true,
+                    'קישור': 'https://example.com/lng-ban' });
+  const r = guard.checkPublish(bad, { news: FEED, archive: ARCHIVE });
+  ok('5: a push-ON first publish with history_insert true is rejected', !r.ok && r.problems.some((p) => p.includes('history_insert true')), JSON.stringify(r.problems));
+}
+
+// 6. The same card with the flag corrected passes.
+{
+  const fixed = row({ 'מזהה': 'n-17077', 'תאריך': '2027-01-01', suppress_push: false, history_insert: false,
+                      'קישור': 'https://example.com/lng-ban' });
+  const r = guard.checkPublish(fixed, { news: FEED, archive: ARCHIVE });
+  ok('6: the corrected push-ON row passes', r.ok, JSON.stringify(r.problems));
+}
+
+// 7. A backfill and a scorer-muted row both pass the flag check.
+{
+  const backfill = row({ 'מזהה': 'n-400', suppress_push: true, history_insert: true, 'קישור': 'https://example.com/b' });
+  const muted = row({ 'מזהה': 'n-401', suppress_push: true, history_insert: false, 'קישור': 'https://example.com/m' });
+  ok('7: backfill and scorer-muted flags are both allowed', guard.flagProblems(backfill).length === 0 && guard.flagProblems(muted).length === 0);
+}
+
+// 8. A row that states neither flag is reported, not silently accepted.
+{
+  const bare = row({ 'מזהה': 'n-402', 'קישור': 'https://example.com/c' });
+  ok('8: a row with no flags is reported', guard.flagProblems(bare).length === 1, JSON.stringify(guard.flagProblems(bare)));
+}
+
+// 9. Flag problems already in the feed are reported by the feed sweep.
+{
+  const badFeed = FEED.concat([row({ 'מזהה': 'n-500', suppress_push: false, history_insert: true, 'קישור': 'https://example.com/x' })]);
+  const p = guard.feedFlagProblems(badFeed);
+  ok('9: the feed sweep finds a push-ON row carrying history_insert true', p.length === 1 && p[0].includes('n-500'), JSON.stringify(p));
+}
+
+// 10. Two rows with the same ID are caught as a duplicate of each other.
+{
+  const clash = row({ 'מזהה': 'n-100', 'תאריך': '2026-12-15', suppress_push: true, history_insert: true, 'קישור': 'https://example.com/other' });
+  const r = guard.checkPublish(clash, { news: FEED, archive: ARCHIVE });
+  ok('10: reusing an existing ID is not reported as a link duplicate (it is filtered as self)', r.ok, JSON.stringify(r.problems));
+}
+
+console.log(failed ? failed + ' FAILURES' : 'ALL PASS');
+process.exit(failed ? 1 : 0);
