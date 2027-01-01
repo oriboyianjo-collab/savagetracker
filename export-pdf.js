@@ -7,7 +7,10 @@
    document actually contains Hebrew; RTL is handled by jsPDF's own bidi (isOutputVisual:false).
 
    The document is built from the same data the screens read (ideas index.json + reviews/<id>.md,
-   footnote.json, frontier.json), so nothing is recomputed here. */
+   footnote.json, frontier.json), so nothing is recomputed here.
+
+   v515: the file is built as soon as a review or article opens, so a single tap can hand it to the
+   share sheet while the tap's user gesture is still alive. No second "Save PDF" step. */
 (function (g) {
   'use strict';
 
@@ -224,7 +227,19 @@
     p.catch(() => memo.delete(key));
     return p;
   }
-  function prefetch(spec) { try { model(spec).catch(() => {}); loadEngine().catch(() => {}); } catch (_) {} }
+  /* Build the file while the reader opens, off the critical path, so the tap has it ready.
+     Opening an article again re-reads the source and drops the previous copy, so a changed
+     body is never served from the cache. */
+  function prefetch(spec) {
+    if (!spec || !spec.id) return;
+    const key = spec.kind + ':' + spec.id;
+    try { ready.delete(key); } catch (_) {}
+    memo.delete('model ' + key);
+    const idle = window.requestIdleCallback
+      ? function (fn) { window.requestIdleCallback(fn, { timeout: 2000 }); }
+      : function (fn) { setTimeout(fn, 250); };
+    idle(function () { ensurePdf(spec).catch(function () {}); });
+  }
 
   /* ------------------------------------------------------------------ engine */
   let engine = null;
@@ -617,26 +632,26 @@
       return (needFont ? loadFont() : Promise.resolve(null)).then(fontB64 => {
         const pdf = buildPdf(jsPDF, doc, fontB64);
         const blob = pdf.output('blob');
-        return { blob, fileName: doc.fileName };
+        const file = new File([blob], doc.fileName, { type: 'application/pdf' });
+        return { blob, file, fileName: doc.fileName };
       });
     });
   }
 
   /* ------------------------------------------------------------------ delivery */
-  function download(blob, fileName) {
-    const url = URL.createObjectURL(blob);
+  function download(entry) {
+    const url = URL.createObjectURL(entry.blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = fileName;
+    a.download = entry.fileName;
     a.rel = 'noopener';
     document.body.appendChild(a);
     a.click();
     setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 8000);
   }
-  function share(blob, fileName) {
-    const file = new File([blob], fileName, { type: 'application/pdf' });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      return navigator.share({ files: [file], title: fileName }).then(() => 'shared');
+  function shareEntry(entry) {
+    if (navigator.share && navigator.canShare && navigator.canShare({ files: [entry.file] })) {
+      return navigator.share({ files: [entry.file], title: entry.fileName }).then(function () { return 'shared'; });
     }
     return Promise.resolve('unavailable');
   }
@@ -683,7 +698,14 @@
   }
 
   /* ------------------------------------------------------------------ export flow */
-  const ready = new Map();     // kind:id -> { blob, fileName }
+  /* One tap: the file is built when the reader opens, so the tap itself calls share() while the
+     user gesture is still alive. If the file is not ready yet, the build finishes and share() runs
+     inside the gesture window; past that window, or if the share sheet refuses, the file downloads.
+     There is no second "Save PDF" step. */
+  const ready = new Map();       // kind:id -> { blob, file, fileName }
+  const building = new Map();    // kind:id -> promise
+  const ACTIVATION_MS = 4000;    // how long a tap still counts as a gesture for share()
+
   function specFromButton(btn) {
     const kind = btn.getAttribute('data-export-pdf');
     if (kind === 'gap') return { kind: 'gap', id: btn.getAttribute('data-export-id') || '' };
@@ -693,44 +715,34 @@
     return { kind: tab, id: article ? article.getAttribute('data-article-id') : '' };
   }
 
-  function deliver(btn, spec) {
+  function ensurePdf(spec) {
     const key = spec.kind + ':' + spec.id;
-    const done = result => {
-      setBusy(btn, false);
-      if (result === 'unavailable') {
-        /* no share sheet: the download already happened in the fallback below */
-      }
-    };
     const have = ready.get(key);
-    if (!have) return false;
-    setBusy(btn, true);
-    share(have.blob, have.fileName).then(res => {
-      if (res === 'unavailable') download(have.blob, have.fileName);
-      done(res);
-    }).catch(err => {
-      setBusy(btn, false);
-      if (err && err.name === 'AbortError') return;              // the user closed the share sheet
-      download(have.blob, have.fileName);
+    if (have) return Promise.resolve(have);
+    const inflight = building.get(key);
+    if (inflight) return inflight;
+    const p = generate(spec).then(function (res) {
+      ready.set(key, res);
+      building.delete(key);
+      return res;
+    }, function (err) {
+      building.delete(key);
+      throw err;
     });
-    return true;
+    building.set(key, p);
+    return p;
   }
 
-  function startExport(btn, spec) {
-    const key = spec.kind + ':' + spec.id;
-    setBusy(btn, true);
-    const cap = setTimeout(() => setBusy(btn, false), BUSY_MS);
-    generate(spec).then(res => {
-      clearTimeout(cap);
-      ready.set(key, res);
-      setBusy(btn, false);
-      /* one more tap now saves the file, so share() runs inside a fresh user gesture */
-      notify('PDF ready: tap again to save ' + res.fileName);
-      btn.setAttribute('aria-label', 'Save PDF');
-    }).catch(err => {
-      clearTimeout(cap);
-      setBusy(btn, false);
-      console.warn('export-pdf', err);
-      notify('Could not create the PDF: ' + (err && err.message ? err.message : 'unknown error'));
+  function hand(btn, entry, useShare) {
+    const finish = function () { setBusy(btn, false); };
+    if (!useShare) { download(entry); finish(); return; }
+    shareEntry(entry).then(function (res) {
+      if (res === 'unavailable') download(entry);
+      finish();
+    }).catch(function (err) {
+      if (err && err.name === 'AbortError') { finish(); return; }   // the user closed the share sheet
+      download(entry);
+      finish();
     });
   }
 
@@ -738,26 +750,36 @@
     const btn = ev.target && ev.target.closest ? ev.target.closest('[data-export-pdf]') : null;
     if (!btn) return;
     ev.preventDefault();
-    if (btn.getAttribute('aria-busy') === 'true') return;
+    if (btn.getAttribute('aria-busy') === 'true') return;     // one export per tap
     const spec = specFromButton(btn);
     if (!spec || !spec.id) { notify('Export PDF is not available right now.'); return; }
-    if (deliver(btn, spec)) return;
-    startExport(btn, spec);
+
+    const key = spec.kind + ':' + spec.id;
+    const have = ready.get(key);
+    setBusy(btn, true);
+    const cap = setTimeout(function () { setBusy(btn, false); }, BUSY_MS);
+
+    if (have) {
+      clearTimeout(cap);
+      hand(btn, have, true);        // share() is called inside the click, synchronously
+      return;
+    }
+    const t0 = Date.now();
+    ensurePdf(spec).then(function (entry) {
+      clearTimeout(cap);
+      hand(btn, entry, Date.now() - t0 <= ACTIVATION_MS);
+    }).catch(function (err) {
+      clearTimeout(cap);
+      setBusy(btn, false);
+      console.warn('export-pdf', err);
+      notify('Could not create the PDF: ' + (err && err.message ? err.message : 'unknown error'));
+    });
   }, true);
 
   /* warm the data and the engine when a review or an article is opened */
-  function resetLabels() {
-    [].forEach.call(document.querySelectorAll('[data-export-pdf]'), function (b) {
-      if (b.getAttribute('aria-busy') === 'true') return;
-      b.setAttribute('aria-label', 'Export PDF');
-      b.setAttribute('title', 'Export PDF');
-    });
-  }
-
   document.addEventListener('click', function (ev) {
     const t = ev.target;
     if (!t || !t.closest) return;
-    if (t.closest('[data-gap-review],[data-fn-id]')) resetLabels();
     const card = t.closest('[data-gap-review]');
     if (card) { prefetch({ kind: 'gap', id: card.getAttribute('data-gap-review') }); return; }
     const art = t.closest('[data-fn-id]');
@@ -771,8 +793,10 @@
     generate,
     prefetch,
     /* test helpers: they do the work without a tap */
-    prepare: spec => generate(spec).then(res => { ready.set(spec.kind + ':' + spec.id, res); return res; }),
-    blobFor: spec => generate(spec).then(r => r.blob),
+    prepare: spec => ensurePdf(spec),
+    blobFor: spec => ensurePdf(spec).then(r => r.blob),
+    fileFor: spec => ensurePdf(spec).then(r => r.file),
+    isReady: spec => ready.has(spec.kind + ':' + spec.id),
     fileNameFor: spec => model(spec).then(m => m.fileName),
     get engineLoaded() { return !!engine; }
   };
