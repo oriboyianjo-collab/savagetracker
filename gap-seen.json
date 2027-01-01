@@ -1,63 +1,35 @@
 {
  "version": 2,
  "hash_version": 2,
- "updated": "2027-01-01T17:19:24.787Z",
+ "updated": "2027-01-01T17:22:22.075Z",
  "reviews": {
-  "2026-12-30-ANAB": {
-   "status": "active",
-   "hash": "6df10690ebb0ab2dd1ca5e9dd368f8ce",
-   "hv": 2,
-   "ticker": "ANAB",
-   "at": "2027-01-01T17:19:24.787Z"
-  },
-  "2026-12-30-IESC": {
-   "status": "active",
-   "hash": "7ecef500be46eeb59a1e61cd9bde5c6c",
-   "hv": 2,
-   "ticker": "IESC",
-   "at": "2027-01-01T17:19:24.787Z"
-  },
   "2026-12-30-INMD": {
    "status": "active",
-   "hash": "02942770c019ae0be16e40d4870e8319",
+   "hash": "b3456e8e26c587deab2933a0664e3e17",
    "hv": 2,
    "ticker": "INMD",
-   "at": "2027-01-01T16:35:10.288Z"
-  },
-  "2026-12-30-SNEX": {
-   "status": "active",
-   "hash": "24e26d53f8fdb2e1767cc79c24a486cb",
-   "hv": 2,
-   "ticker": "SNEX",
-   "at": "2027-01-01T17:19:24.787Z"
-  },
-  "2026-12-30-TBBK": {
-   "status": "active",
-   "hash": "471119be70f63a9f9eb471bc5b955d6c",
-   "hv": 2,
-   "ticker": "TBBK",
-   "at": "2027-01-01T17:19:24.787Z"
+   "at": "2027-01-01T17:22:22.075Z"
   },
   "2027-01-01-COO": {
    "status": "active",
-   "hash": "4bef75be9eb91e0d02fe7d4bab47c8a2",
+   "hash": "9330de67af2846db7b3cff80af6bd760",
    "hv": 2,
    "ticker": "COO",
-   "at": "2027-01-01T16:35:10.288Z"
+   "at": "2027-01-01T17:22:22.075Z"
   },
   "2027-01-01-NOW": {
    "status": "active",
-   "hash": "9990f2df729f95abad1650ec9197c692",
+   "hash": "3fd3a1ab03edbdef5dc1cfa1648941de",
    "hv": 2,
    "ticker": "NOW",
-   "at": "2027-01-01T16:35:10.288Z"
+   "at": "2027-01-01T17:22:22.075Z"
   },
   "2027-01-01-RDDT": {
    "status": "active",
-   "hash": "cfa6bfc9c5e1cc705de9e3f4a5cedaea",
+   "hash": "deb9419cf8d54c1d6a9ca154c763d0f0",
    "hv": 2,
    "ticker": "RDDT",
-   "at": "2027-01-01T16:35:10.288Z"
+   "at": "2027-01-01T17:22:22.075Z"
   },
   "2026-12-31-ADBE": {
    "status": "active",
@@ -163,6 +135,34 @@
    "hv": 2,
    "ticker": "UBER",
    "at": "2027-01-01T17:00:35.672Z"
+  },
+  "2026-12-30-ANAB": {
+   "status": "active",
+   "hash": "6df10690ebb0ab2dd1ca5e9dd368f8ce",
+   "hv": 2,
+   "ticker": "ANAB",
+   "at": "2027-01-01T17:19:24.787Z"
+  },
+  "2026-12-30-IESC": {
+   "status": "active",
+   "hash": "7ecef500be46eeb59a1e61cd9bde5c6c",
+   "hv": 2,
+   "ticker": "IESC",
+   "at": "2027-01-01T17:19:24.787Z"
+  },
+  "2026-12-30-SNEX": {
+   "status": "active",
+   "hash": "24e26d53f8fdb2e1767cc79c24a486cb",
+   "hv": 2,
+   "ticker": "SNEX",
+   "at": "2027-01-01T17:19:24.787Z"
+  },
+  "2026-12-30-TBBK": {
+   "status": "active",
+   "hash": "471119be70f63a9f9eb471bc5b955d6c",
+   "hv": 2,
+   "ticker": "TBBK",
+   "at": "2027-01-01T17:19:24.787Z"
   }
  }
 }
