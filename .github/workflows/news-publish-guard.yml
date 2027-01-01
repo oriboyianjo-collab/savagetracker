@@ -8,7 +8,9 @@ on:
       - 'news-archive-frozen/**'
       - 'scripts/news-publish-guard.cjs'
       - 'scripts/news-append.cjs'
+      - 'scripts/news-edit.cjs'
       - 'tests/news-append-regressions.mjs'
+      - 'tests/news-edit-regressions.mjs'
       - '.github/workflows/news-publish-guard.yml'
   pull_request:
     paths:
@@ -16,7 +18,9 @@ on:
       - 'news-archive-frozen/**'
       - 'scripts/news-publish-guard.cjs'
       - 'scripts/news-append.cjs'
+      - 'scripts/news-edit.cjs'
       - 'tests/news-append-regressions.mjs'
+      - 'tests/news-edit-regressions.mjs'
 
 permissions:
   contents: read
@@ -36,5 +40,6 @@ jobs:
         run: |
           node tests/news-publish-guard-regressions.mjs
           node tests/news-append-regressions.mjs
+          node tests/news-edit-regressions.mjs
       - name: Guard the published feed and the newest row
         run: node scripts/news-publish-guard.cjs
