@@ -75802,5 +75802,85 @@
     "source_hash": "d0e9f40fdd3d7eb7f285962b83060747e67ea69783ce971984a1c460032bd4af"
    }
   }
+ },
+ {
+  "מזהה": "n-17107",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "ויליס טאוורס ווטסון (WTW): UBS העלה את מחיר היעד ל-415 דולר מ-395 דולר ושמר על דירוג Buy",
+  "כותרת_en": "Willis Towers Watson (WTW): UBS raised its price target to $415 from $395 and kept Buy",
+  "summary": "ויליס טאוורס ווטסון (WTW): UBS העלה את מחיר היעד ל-415 דולר מ-395 דולר ושמר על דירוג Buy",
+  "summary_en": "Willis Towers Watson (WTW): UBS raised its price target to $415 from $395 and kept Buy",
+  "טקסט": "**Not verified against a primary source**\n\nUBS שמר על דירוג Buy למניות ויליס טאוורס ווטסון (WTW) והעלה את מחיר היעד ל-415 דולר מ-395 דולר, עלייה של 5.1%. לפי TradingView, מחיר היעד החדש משקף פוטנציאל עלייה של 19.8% לעומת מחיר הסגירה ב-10 בדצמבר, 346.54 דולר. לפי GuruFocus, ברגע פרסום ההערה נסחרה המניה ב-351.33 דולר, והאנליסט הוא בריאן מרדית'.\n\nהרקע מהארכיון: פייפר סנדלר העלה את מחיר היעד ל-413 דולר מ-360 דולר ב-9 בדצמבר; אחרי מועד ההערה העלה TD Cowen את היעד ל-459 דולר ב-15 בדצמבר, וסיטי העלה אותו ל-365 דולר מ-345 דולר ב-21 בדצמבר. לפי GuruFocus, גם KBW העלתה את מחיר היעד ל-397 דולר מ-360 דולר ב-5 בנובמבר, ומורגן סטנלי שמרה על דירוג Equal-Weight עם מחיר יעד של 350 דולר.",
+  "טקסט_en": "**Not verified against a primary source**\n\nUBS kept its Buy rating on Willis Towers Watson (WTW) and raised its price target to $415 from $395, an increase of 5.1%. According to TradingView, the new target implies 19.8% upside from the December 10 close of $346.54. According to GuruFocus, the shares traded at $351.33 when the note was published, and the analyst is Brian Meredith.\n\nBackground from the archive: Piper Sandler raised its target to $413 from $360 on December 9; after the note, TD Cowen raised its target to $459 on December 15, and Citi raised its to $365 from $345 on December 21. According to GuruFocus, KBW also raised its target to $397 from $360 on November 5, and Morgan Stanley kept an Equal-Weight rating with a $350 target.",
+  "קישור": "https://www.tradingview.com/news/tradingview:e3a94b9eeb84a:0-ubs-maintains-willis-towers-watson-at-buy-raises-price-target-to-415-from-395/",
+  "מקורות": [
+   {
+    "url": "https://www.tradingview.com/news/tradingview:e3a94b9eeb84a:0-ubs-maintains-willis-towers-watson-at-buy-raises-price-target-to-415-from-395/",
+    "label": "TradingView, 11 בדצמבר 2026",
+    "label_en": "TradingView, December 11 2026"
+   },
+   {
+    "url": "https://www.gurufocus.com/news/9253124/wtw-maintained-by-ubs-buy-rating-price-target-raised-to-415",
+    "label": "GuruFocus, 11 בדצמבר 2026",
+    "label_en": "GuruFocus, December 11 2026"
+   }
+  ],
+  "source_published_date": "2026-12-11",
+  "source_date_basis": "Built from TradingView's December 11 report on the UBS note and GuruFocus's report of the same day, which give the move from $395 to $415, the Buy rating kept, the 5.1% size of the raise and analyst Brian Meredith. UBS's note itself was not read, so the card carries the marker, as the other analyst cards do. The date is the reason this is a late card rather than a fresh one: the call is December 11, 2026, three weeks old, and it arrived on January 1 through a scanner that carried it without a date. UBS's own published target history, which shows the $415 target dated December 10, and GuruFocus and Ticker Report carrying it on December 11 agree. Dedup over Willis Towers Watson returns Citi at $365 on December 21, TD Cowen at $459, Piper Sandler at $413 on December 9 and Wells Fargo at $390 in November, and nothing from UBS, so this fills a gap rather than repeating a card. The move is 5.1%, well above the one percent noise floor, and the rating was maintained rather than changed. Analyst card, so push is off, and it is far more than 18 hours old, so it goes in at its source date.",
+  "תאריך": "2026-12-11",
+  "הועלה": "2027-01-01 19:12",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "WTW"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "96361bb6078171c33ae96dcc14151fbe760fbf7129a2a703bde5cbdb0e24c612"
+   }
+  }
+ },
+ {
+  "מזהה": "n-17108",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "יונייטדהלת' (UNH): יונייטדקרפ ו-AdventHealth הגיעו להסכמה עקרונית על חוזה רב-שנתי והאריכו את הרשת עד 31 בינואר",
+  "כותרת_en": "UnitedHealth (UNH): UnitedHealthcare and AdventHealth reached an agreement in principle on a multi-year contract and extended network access through January 31",
+  "summary": "יונייטדהלת' (UNH): יונייטדקרפ ו-AdventHealth הגיעו להסכמה עקרונית על חוזה רב-שנתי והאריכו את הרשת עד 31 בינואר",
+  "summary_en": "UnitedHealth (UNH): UnitedHealthcare and AdventHealth reached an agreement in principle on a multi-year contract and extended network access through January 31",
+  "טקסט": "יונייטדקרפ מסרה ב-1 בינואר 2027, בעמוד הרשת שלה בנושא AdventHealth, כי החברה ו-AdventHealth הגיעו להסכמה עקרונית על חוזה רב-שנתי, וכי השתיים האריכו את ההסכם הקיים עד 31 בינואר בזמן השלמת התנאים. לפי ההודעה, ההסכמה הושגה לפני פקיעת ההסכם, ולכן לא נפגעה הגישה לרשת עבור מבוטחים בתוכניות המעסיקים המסחריות ובהן Neighborhood Health Partnership, ב-Medicare Advantage ובהן Group Retiree ו-DSNP, ב-Community Plan (מדיקייד) וב-Individual Family Plan.\n\nבריאן פאלמר, מנכ\"ל יונייטדקרפ בפלורידה, מסר בהודעה: \"אנו שמחים שחידשנו את הקשר עם AdventHealth תוך שמירה על גישה מתמשכת לטיפול איכותי ובר-השגה עבור האנשים והמעסיקים שאנו משרתים\". לפי WESH, גם AdventHealth אישרה בנפרד את ההסכמה ואת הארכת החוזה, ומסרה כי שני הצדדים פועלים להשלמת הסכם רב-שנתי. יצוין כי עמוד הסטטוס של AdventHealth עדיין הציג ב-1 בינואר את ההודעה מ-17 בדצמבר, שלפיה החברה תצא מהרשת ב-1 בינואר אם ההסכם לא ישוחזר.",
+  "טקסט_en": "UnitedHealthcare said on January 1, 2027, on its network page for AdventHealth, that it and AdventHealth had reached an agreement in principle on a multi-year contract, and that the two sides extended the existing contract through January 31 while they finalize its terms. According to the announcement, the resolution came before the contract expired, so network access was not disrupted for members in employer-sponsored commercial plans including Neighborhood Health Partnership, Medicare Advantage plans including Group Retiree and DSNP, the Community Plan (Medicaid) and Individual Family Plans.\n\nBryan Palmer, UnitedHealthcare's Florida CEO, said in the announcement: \"We're pleased to have renewed our relationship with AdventHealth while providing the people and employers we serve continued access to quality, affordable care.\" According to WESH, AdventHealth separately confirmed the agreement and the contract extension, saying both parties are working to finalize a multi-year agreement. AdventHealth's own status page still carried its December 17 notice on January 1, which said the system would go out of network on January 1 if the contract was not restored.",
+  "קישור": "https://www.uhc.com/adventhealthfl",
+  "מקורות": [
+   {
+    "url": "https://www.uhc.com/adventhealthfl",
+    "label": "יונייטדקרפ, 1 בינואר 2027",
+    "label_en": "UnitedHealthcare, January 1 2027"
+   },
+   {
+    "url": "https://www.wesh.com/article/unitedhealthcare-multiyear-adventhealth-deal-preserves-network-access-florida/74826989",
+    "label": "WESH, 1 בינואר 2027",
+    "label_en": "WESH, January 1 2027"
+   }
+  ],
+  "source_published_date": "2027-01-01",
+  "source_date_basis": "Built from UnitedHealthcare's own AdventHealth network page, which carries an update dated January 1, 2027 and was read in full, and from WESH's January 1 report, which carries AdventHealth's separate confirmation and its statement. The referral came in as a local television report with no company release; that is not right, the announcement is on the insurer's own site, and the card uses that page as its link. Two points I checked: AdventHealth's own network status page had not been updated when I read it on January 1 and still carried the December 17 out-of-network notice, so the card records both the insurer's announcement and that gap rather than presenting the deal as fully closed; and no prior card exists on this contract, dedup over AdventHealth returning only the December 10 Cigna suit. The class follows the archive's own practice, the November 20 card on UnitedHealthcare's multi-year Medicare Advantage agreement with Sarasota Memorial, n-3874. Fresh, so it pushes.",
+  "תאריך": "2027-01-01",
+  "הועלה": "2027-01-01 19:12",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "UNH"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "108cb312e3b2bcfed3d1990e32eab96191d802457c7ae05fd183c6763ce4aa6d"
+   }
+  }
  }
 ]
