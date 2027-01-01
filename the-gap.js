@@ -52,6 +52,13 @@
     const holdings_disclosure = HOLDINGS.indexOf(holdRaw) >= 0 ? holdRaw : 'not_disclosed';
     const ts = Date.parse(str(o.published_at));
     if (!isFinite(ts)) return { error: 'published_at' };
+    /* v523: optional fields. A bad optional value is dropped, never a reason to hide the review. */
+    const optNum = v => (isNum(v) && v > 0 ? v : null);
+    let fairLow = optNum(o.fair_value_low), fairHigh = optNum(o.fair_value_high);
+    if (!(fairLow && fairHigh) || !(fairLow < fairHigh)) { fairLow = null; fairHigh = null; }
+    const optText = (v, max) => { const t = str(v); return t ? t.slice(0, max || 240) : ''; };
+    const catDate = str(o.catalyst_date);
+    const catalystDate = catDate && isFinite(Date.parse(catDate)) ? catDate : '';
     const files = o.files && typeof o.files === 'object' ? { en: str(o.files.en) } : { en: '' };
     if (files.en && !FILE_RE.test(files.en)) return { error: 'files.en' };
     if (!files.en) return { error: 'files' };
@@ -77,6 +84,10 @@
         status_date: str(o.status_date),
         key_numbers,
         holdings_disclosure,
+        fair_low: fairLow, fair_high: fairHigh,
+        thesis: optText(o.thesis, 240),
+        catalyst: optText(o.catalyst, 120),
+        catalyst_date: catalystDate,
         files
       }
     };
@@ -178,6 +189,10 @@
     flush();
     return { intro: blocksOf(intro), sections };
   }
+  /* v523: a markdown table is a run of "| a | b |" lines whose second line is the |---| separator. */
+  const isTableRow = l => /^\|.*\|$/.test(l.trim());
+  const isTableSep = l => /^\|[\s:|-]+\|$/.test(l.trim()) && l.indexOf('-') >= 0;
+  const tableCells = l => l.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
   function blocksOf(lines) {
     const blocks = [];
     let para = [], list = [], quote = [];
@@ -185,9 +200,20 @@
     const pushList = () => { if (list.length) { blocks.push({ t: 'ul', items: list.map(inline) }); list = []; } };
     const pushQuote = () => { if (quote.length) { blocks.push({ t: 'quote', html: inline(quote.join(' ')) }); quote = []; } };
     const all = () => { pushPara(); pushList(); pushQuote(); };
-    for (const raw of lines) {
+    for (let i = 0; i < lines.length; i++) {
+      const raw = lines[i];
       const line = raw.trim();
       if (!line) { all(); continue; }
+      if (isTableRow(line) && i + 1 < lines.length && isTableSep(lines[i + 1])) {
+        all();
+        const head = tableCells(line);
+        const rows = [];
+        i += 2;
+        while (i < lines.length && isTableRow(lines[i])) { rows.push(tableCells(lines[i])); i++; }
+        i--;
+        blocks.push({ t: 'table', head: head.map(inline), rows: rows.map(r => r.map(inline)), numeric: head.map((_, ci) => rows.length > 0 && rows.every(r => isNumericCell(r[ci]))) });
+        continue;
+      }
       if (/^[-*]\s+/.test(line)) { pushPara(); pushQuote(); list.push(line.replace(/^[-*]\s+/, '')); continue; }
       if (/^>\s?/.test(line)) { pushPara(); pushList(); quote.push(line.replace(/^>\s?/, '')); continue; }
       pushList(); pushQuote(); para.push(line);
@@ -204,7 +230,25 @@
         '<div class="body">' + (body || '<p>&nbsp;</p>') + '</div></details>';
     }).join('');
   }
+  /* a cell counts as a number when nothing in it is a letter: a sign, a currency, a percent, a range
+     and a bracketed amount all pass, so "+2.0% ($28.50)" lands in the numeric column */
+  const isNumericCell = v => {
+    const t = String(v == null ? '' : v).trim();
+    if (!t || t === '—' || t === '–' || t === '-') return true;
+    return /\d/.test(t) && !/[^\d\s,.%+$€£₪()\-–—]/.test(t);
+  };
+  function tableHtml(b) {
+    /* a numeric column is right-aligned in its header too, so each heading sits over its numbers.
+       the class is gp-num, not num: the app has a global .num{display:inline-block} that would
+       pull the cell out of the table layout and break the columns. */
+    const cell = (tag, html, ci) => '<' + tag + (b.numeric && b.numeric[ci] ? ' class="gp-num"' : '') + '>' + html + '</' + tag + '>';
+    return '<div class="gp-tblwrap"><table class="gp-tbl"><thead><tr>' +
+      b.head.map((h, ci) => cell('th', h, ci)).join('') + '</tr></thead><tbody>' +
+      b.rows.map(r => '<tr>' + b.head.map((_, ci) => cell('td', r[ci] == null ? '' : r[ci], ci)).join('') + '</tr>').join('') +
+      '</tbody></table></div>';
+  }
   function blockHtml(b) {
+    if (b.t === 'table') return tableHtml(b);
     if (b.t === 'ul') return '<ul>' + b.items.map(i => '<li>' + i + '</li>').join('') + '</ul>';
     if (b.t === 'quote') return '<blockquote>' + b.html + '</blockquote>';
     return '<p>' + b.html + '</p>';
@@ -229,6 +273,19 @@
   const tfHtml = (id, he, val) => T(id, he).split('%g').map(esc).join(val);
   const pctBdi = v => '<bdi dir="ltr">' + esc(pct1(v)) + '</bdi>';
   const num2 = v => (isNum(v) ? v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '—');
+  /* v523: optional fair-value range. The bar and the track record keep using fair_value (the midpoint);
+     only the card ends and the review header show the range. */
+  const SYM = { USD: '$', EUR: '€', GBP: '£', ILS: '₪' };
+  const money = (v, cur) => (SYM[cur] ? SYM[cur] : '') + num2(v);
+  const hasRange = e => !!(e && e.fair_low && e.fair_high && e.fair_low < e.fair_high);
+  const fairText = e => hasRange(e) ? money(e.fair_low, e.currency) + '-' + num2(e.fair_high) : num2(e.fair);
+  const fairTextHtml = e => '<bdi dir="ltr">' + esc(fairText(e)) + '</bdi>';
+  /* the gap at the two ends of the range, shown small next to the headline gap */
+  const gapRangeHtml = e => {
+    if (!hasRange(e) || !(e.price > 0)) return '';
+    const lo = (e.fair_low / e.price - 1) * 100, hi = (e.fair_high / e.price - 1) * 100;
+    return '<span class="gp-gapr"><bdi dir="ltr">(' + esc(pct1(lo)) + ' - ' + esc(pct1(hi)) + ')</bdi></span>';
+  };
   const pct1 = v => (isNum(v) ? (v > 0 ? '+' : '') + v.toFixed(1) + '%' : '—');
 
   function fetchJSON(url) {
@@ -312,8 +369,8 @@
       '<div class="gp-mk" style="left:' + pos.toFixed(2) + '%"><span class="gp-mkv" style="left:0;transform:' + tf + '">' + num2(st.live) + '</span></div>';
     const ends = big
       ? '<div class="gp-ends cap"><span><b>' + num2(e.price) + '</b><i>' + esc(T('gap-06', 'מחיר בפרסום')) + '</i></span>' +
-        '<span><b>' + num2(e.fair) + '</b><i>' + esc(T('gap-07', 'שווי הוגן')) + '</i></span></div>'
-      : '<div class="gp-ends"><span>' + num2(e.price) + '</span><span>' + num2(e.fair) + '</span></div>';
+        '<span><b>' + fairTextHtml(e) + '</b><i>' + esc(T('gap-07', 'שווי הוגן')) + '</i></span></div>'
+      : '<div class="gp-ends"><span>' + num2(e.price) + '</span><span>' + fairTextHtml(e) + '</span></div>';
     return '<div class="gp-bar' + (big ? ' big' : '') + '"><div class="gp-bar-in"><div class="gp-track"></div>' + fill + marker + '</div>' + ends + '</div>';
   }
 
@@ -323,7 +380,7 @@
     const st = barState(e, live(e));
     const head = headline(e, live(e));
     const headHtml = head.kind === 'gap'
-      ? '<span class="gp-gapv">' + pctBdi(head.value) + '</span><span class="gp-hlabel">' + esc(T('gap-52', 'פער בפרסום')) + '</span>'
+      ? '<span class="gp-gapv">' + pctBdi(head.value) + '</span>' + gapRangeHtml(e) + '<span class="gp-hlabel">' + esc(T('gap-52', 'פער בפרסום')) + '</span>'
       : '<span class="gp-gapv ' + (head.value == null ? '' : head.value >= 0 ? 'up' : 'dn') + '">' + (head.value == null ? '—' : pctBdi(head.value)) + '</span>' +
         '<span class="gp-hlabel">' + esc(T('gap-30', 'מאז הפרסום')) + '</span>' +
         '<span class="gp-gapsub">' + tfHtml('gap-34', 'פער %g בפרסום', pctBdi(e.gap_pct)) + '</span>';
@@ -382,12 +439,17 @@
     const head = '<div class="card gp-card"><div class="gp-row1">' + logo(e, 'lg') +
       '<div class="gp-id"><div class="gp-kick">' + esc(T('gap-27', 'סקירת שווי')) + '</div>' +
       '<h2 class="gp-h1"><bdi dir="ltr">' + esc(e.name) + '</bdi></h2>' +
+      /* v519/v523: the thesis is an English sentence inside an RTL header, so it is its own LTR block;
+         otherwise its closing period jumps to the start of the line (".cash endure"). */
+      (e.thesis ? '<div class="gp-thesis" dir="ltr" lang="en">' + esc(e.thesis) + '</div>' : '') +
       '<div class="gp-sub"><bdi dir="ltr">' + esc(e.ticker) + (e.exchange ? ' · ' + esc(e.exchange) : '') + '</bdi> · ' + esc(T('gap-28', 'פורסם')) + ' ' + esc(dateOf(e)) + '</div></div></div>' +
-      '<div class="gp-tags">' + badge(e) + conf(e) + (e.horizon ? '<span class="gp-hz"><bdi dir="ltr">' + esc(e.horizon) + '</bdi></span>' : '') + '</div></div>';
+      '<div class="gp-tags">' + badge(e) + conf(e) + (e.horizon ? '<span class="gp-hz"><bdi dir="ltr">' + esc(e.horizon) + '</bdi></span>' : '') + '</div>' +
+      /* one isolated LTR run for the value and its date, so the separator and the colon stay put */
+      (e.catalyst ? '<div class="gp-cat" dir="ltr"><span class="gp-catk">' + esc(T('gap-53', 'קטליזטור')) + ':</span> <bdi dir="ltr">' + esc(e.catalyst) + (e.catalyst_date ? ' · ' + esc(String(e.catalyst_date).slice(0, 10)) : '') + '</bdi></div>' : '') + '</div>';
     const gapCls = e.gap_pct >= 0 ? 'up' : 'dn';
     const closedTxt = st.closedPct == null ? '<span>' + esc(T('gap-09', 'אין מחיר חי')) + '</span>'
       : '<span>' + tfHtml('gap-10', 'נסגרו %g מהפער', '<bdi dir="ltr">' + Math.round(st.closedPct) + '%</bdi>') + '</span>';
-    const summary = '<div class="gp-sum"><div class="r1"><b class="' + gapCls + '">' + tfHtml('gap-29', 'פער %g', pctBdi(e.gap_pct)) + '</b><span class="sep">·</span>' + closedTxt + '</div>' +
+    const summary = '<div class="gp-sum"><div class="r1"><b class="' + gapCls + '">' + tfHtml('gap-29', 'פער %g', pctBdi(e.gap_pct)) + '</b>' + gapRangeHtml(e) + '<span class="sep">·</span>' + closedTxt + '</div>' +
       (st.changePct == null ? '' : '<div class="r2">' + esc(T('gap-30', 'מאז הפרסום')) + ' <b class="' + (st.changePct >= 0 ? 'up' : 'dn') + '">' + pctBdi(st.changePct) + '</b></div>') + '</div>';
     const gapCard = '<div class="card gp-gapcard">' + bar(e, true) + summary + (e.method ? '<div class="gp-method"><bdi dir="ltr">' + esc(e.method) + '</bdi></div>' : '') + '</div>';
     const kv = e.key_numbers.length
@@ -511,7 +573,7 @@
   }
 
   // ---------------------------------------------------------------- public API
-  g.GapCore = { cleanEntry, parseIndex, barState, headline, filterEntries, sortEntries, counts, confDots, mdToSections, blocksOf, SORT_RANK, SORTS, rankOf, holdingsLine, disclosureFor, disclosureFooter, DISCLOSURE, DISCLOSURE_HE };
+  g.GapCore = { cleanEntry, parseIndex, barState, headline, filterEntries, sortEntries, counts, confDots, mdToSections, blocksOf, SORT_RANK, SORTS, rankOf, holdingsLine, disclosureFor, disclosureFooter, DISCLOSURE, DISCLOSURE_HE, hasRange, fairText, gapRangeHtml, tableHtml, isNumericCell };
 
   g.GapScreen = {
     mount(deps) {

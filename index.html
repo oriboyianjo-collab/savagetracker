@@ -2423,6 +2423,21 @@ html.dark .gp-sec.amber .body{color:#cbb489}
 html.dark .gp-track{background:#2f3d53}
 html.dark .gp-mk{background:#eef2f8}
 html.dark .gp-disc{background:#0d1626;color:#7d8899}
+/* v523: review tables, thesis line and catalyst line */
+.gp-tblwrap{margin:10px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:8px}
+.gp-tbl{border-collapse:collapse;width:max-content;min-width:100%;font-size:.8rem;line-height:1.45}
+.gp-tbl th,.gp-tbl td{padding:7px 10px;border-bottom:1px solid var(--border);text-align:start;vertical-align:top}
+.gp-tbl tr:last-child td{border-bottom:0}
+.gp-tbl th{font-weight:700;background:var(--bg-eef2ff,#eef2ff)}
+.gp-tbl th.gp-num,.gp-tbl td.gp-num{text-align:right;font-variant-numeric:tabular-nums}
+.gp-tbl th:first-child,.gp-tbl td:first-child{position:sticky;inset-inline-start:0;background:var(--card);z-index:1}
+.gp-tbl th:first-child{background:var(--bg-eef2ff,#eef2ff)}
+html.dark .gp-tbl th{background:#1b2740}
+html.dark .gp-tbl th:first-child{background:#1b2740}
+.gp-thesis{margin-top:4px;font-size:.86rem;line-height:1.4;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gp-cat{margin-top:7px;font-size:.74rem;color:var(--muted)}
+.gp-catk{font-weight:700}
+.gp-gapr{margin-inline-start:6px;font-size:.74rem;color:var(--muted)}
 
 .cmp-logo.ok>span{display:none}
 .cmp-rn{min-width:0}
@@ -13904,7 +13919,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 522;
+const APP_VER = 523;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{

@@ -82,8 +82,12 @@ check('the vendored pdf.js is byte-identical to the release', () => {
 check('release trio v522 is in sync', () => {
   const cache = Number(sw.match(/const CACHE = 'portfolio-shell-v(\d+)';/)[1]);
   const ver = Number(html.match(/const APP_VER = (\d+);/)[1]);
-  assert.equal(cache, 522); assert.equal(ver, 522);
-  assert.deepEqual(whats.v522.he, ['לחיצה על ההתראה פותחת את ה-PDF']);
+  /* the trio must agree with each other and with the newest whatsnew entry; the number itself moves on with
+     every release, so it is not pinned here */
+  assert.equal(cache, ver, 'sw CACHE and APP_VER agree');
+  const newest = Object.keys(whats).find(k => /^v\d+$/.test(k));
+  assert.equal(newest, 'v' + ver, 'whatsnew carries the version that is being served');
+  assert.deepEqual(whats.v522.he, ['לחיצה על ההתראה פותחת את ה-PDF'], 'the v522 entry is still there');
   assert.deepEqual(whats.v522.en, ['Tap the PDF alert to open the file']);
   assert.ok(whats.v522.en[0].length <= 45 && whats.v522.he[0].length <= 45, 'whatsnew strings stay short');
 });

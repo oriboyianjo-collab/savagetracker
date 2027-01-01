@@ -26,6 +26,24 @@
     unverified: 'Holdings: unverified'
   };
   /* v521: the one generic disclosure, identical to the app's, printed once for not_disclosed reviews. */
+  /* v523: the exported header shows the fair-value range when the review carries one; the bar and the
+     track record keep the midpoint. Symbol only for currencies we know. */
+  const SYM = { USD: '$', EUR: '\u20ac', GBP: '\u00a3', ILS: '\u20aa' };
+  /* the two ends of the range, as the small parenthetical the screen shows next to the gap */
+  function gapRangeSuffix(e) {
+    const lo = Number(e && e.fair_low), hi = Number(e && e.fair_high), p = Number(e && e.price);
+    if (!(isFinite(lo) && isFinite(hi) && lo > 0 && hi > lo && p > 0)) return '';
+    const f = v => (v > 0 ? '+' : '') + v.toFixed(1) + '%';
+    return '  (' + f((lo / p - 1) * 100) + ' - ' + f((hi / p - 1) * 100) + ')';
+  }
+  function fairRange(e) {
+    const lo = Number(e && e.fair_low), hi = Number(e && e.fair_high);
+    if (isFinite(lo) && isFinite(hi) && lo > 0 && hi > lo) {
+      const sym = SYM[String(e.currency || '').toUpperCase()] || '';
+      return sym + lo.toFixed(2) + '-' + hi.toFixed(2);
+    }
+    return Number(e && e.fair).toFixed(2);
+  }
   const HOLD_DISCLOSURE = 'Auto-generated research, for information only. The author and the publisher may hold positions in securities discussed and may trade them at any time. This is not investment advice and not a recommendation regarding any security.';
 
   /* A4 in points */
@@ -132,7 +150,8 @@
     const ops = [];
     (blocks || []).forEach(b => {
       if (!b) return;
-      if (b.t === 'ul') ops.push({ t: 'ul', items: (b.items || []).map(runs) });
+      if (b.t === 'table') ops.push({ t: 'table', head: (b.head || []).map(runs), rows: (b.rows || []).map(r => r.map(runs)), numeric: b.numeric || [] });
+      else if (b.t === 'ul') ops.push({ t: 'ul', items: (b.items || []).map(runs) });
       else if (b.t === 'quote') ops.push({ t: 'p', runs: runs(b.html), quote: true });
       else ops.push({ t: 'p', runs: runs(b.html) });
     });
@@ -150,16 +169,21 @@
       { t: 'brand', text: 'Savage Tracker \u00b7 The Gap' },
       { t: 'kicker', text: EN('gap-27', 'Valuation review') },
       { t: 'h1', text: e.ticker + ' \u00b7 ' + e.name },
-      { t: 'meta', runs: [{ text: e.ticker, chip: true }, { text: [e.exchange, e.currency, EN('gap-28', 'Published') + ' ' + niceDate(e.published_at), 'Status ' + status].filter(Boolean).join(' \u00b7 ') }] },
+      { t: 'meta', runs: [{ text: e.ticker, chip: true }, { text: [e.exchange, e.currency, EN('gap-28', 'Published') + ' ' + niceDate(e.published_at), 'Status ' + status].filter(Boolean).join(' \u00b7 ') }] }
+    ];
+    /* v523: the thesis and the catalyst line sit under the header, above the key numbers */
+    if (e.thesis) ops.push({ t: 'note', text: e.thesis });
+    if (e.catalyst) ops.push({ t: 'note', text: 'Catalyst: ' + e.catalyst + (e.catalyst_date ? ' \u00b7 ' + String(e.catalyst_date).slice(0, 10) : '') });
+    ops.push(
       { t: 'kv', rows: [
         { label: EN('gap-06', 'Price at publication'), value: Number(e.price).toFixed(2) },
-        { label: EN('gap-07', 'Fair value'), value: Number(e.fair).toFixed(2), sub: e.method || '' },
-        { label: 'Gap', value: (e.gap_pct > 0 ? '+' : '') + Number(e.gap_pct).toFixed(1) + '%', up: true },
+        { label: EN('gap-07', 'Fair value'), value: fairRange(e), sub: e.method || '' },
+        { label: 'Gap', value: (e.gap_pct > 0 ? '+' : '') + Number(e.gap_pct).toFixed(1) + '%' + gapRangeSuffix(e), up: true },
         { label: 'Confidence', value: conf }
       ].concat(e.horizon ? [{ label: 'Horizon', value: e.horizon }] : []) },
       { t: 'knum', text: EN('gap-31', 'Key numbers at publication') },
       { t: 'nums', items: (e.key_numbers || []).map(k => ({ label: k.label, value: k.value })) }
-    ];
+    );
     blocksToOps(doc.intro).forEach(op => { if (op.t === 'p') op.lead = true; ops.push(op); });
     (doc.sections || []).forEach(s => {
       ops.push({ t: 'h2', text: s.title, amber: !!s.amber });
@@ -599,6 +623,57 @@
           y += 16;
           break;
         }
+        case 'note': {
+          /* one muted line: the thesis, or the catalyst line */
+          const size = 9.2;
+          const st = setFont(size, false, hasHebrew(op.text));
+          const lines = pdf.splitTextToSize(String(op.text), CONTENT_W);
+          lines.slice(0, 2).forEach(ln => {
+            ensure(size * 1.4);
+            color([102, 102, 102]);
+            pdf.text(ln, st.rtl ? right : M, y + size, textOpts(st));
+            y += size * 1.4;
+          });
+          y += 3;
+          break;
+        }
+        case 'table': {
+          /* a compact grid: header bold, numeric columns right-aligned, the first column kept narrow so
+             the table reads on a phone-sized page. Cell text wraps; rows never split across pages. */
+          const head = op.head || [], rows = op.rows || [], numeric = op.numeric || [];
+          const cols = head.length;
+          if (!cols) break;
+          const first = Math.min(CONTENT_W * 0.42, 150);
+          const rest = (CONTENT_W - first) / Math.max(1, cols - 1);
+          const widths = head.map((_, i) => (i === 0 ? first : rest));
+          const pad = 4, size = 8.6, lh = size * 1.28;
+          const drawRow = (cells, bold, fill) => {
+            /* a cell is a run list (the same inline renderer the screen uses): join its text */
+            const textOf = c => Array.isArray(c) ? c.map(r => (r && r.text != null ? r.text : '')).join('') : String(c == null ? '' : c);
+            const wrapped = cells.map((c, i) => pdf.splitTextToSize(textOf(c), widths[i] - pad * 2));
+            const h = Math.max.apply(null, wrapped.map(w => w.length)) * lh + pad * 1.6;
+            ensure(h + 4);
+            let x = M;
+            if (fill) { pdf.setFillColor(fill[0], fill[1], fill[2]); pdf.rect(M, y, CONTENT_W, h, 'F'); }
+            wrapped.forEach((linesArr, i) => {
+              const st = setFont(size, bold, false);
+              color(bold ? [34, 34, 34] : [51, 51, 51]);
+              linesArr.forEach((ln, li) => {
+                /* the header shares its column's alignment: headings sit over their numbers */
+                const tx = numeric[i] ? x + widths[i] - pad : x + pad;
+                pdf.text(ln, tx, y + size + li * lh, Object.assign({}, textOpts(st), numeric[i] ? { align: 'right' } : {}));
+              });
+              x += widths[i];
+            });
+            y += h;
+            pdf.setDrawColor(228, 228, 228); pdf.setLineWidth(0.4);
+            pdf.line(M, y, right, y);
+          };
+          drawRow(head, true, [244, 246, 250]);
+          rows.forEach(r => drawRow(r, false, null));
+          y += 18;
+          break;
+        }
         case 'disc': {
           const size = 8.8;
           const st = setFont(size, false, hasHebrew(op.text));
@@ -944,6 +1019,8 @@
     fileNameFor: spec => model(spec).then(m => m.fileName),
     get engineLoaded() { return !!engine; },
     disclosureText: HOLD_DISCLOSURE,
+    fairRange: fairRange,
+    gapRangeSuffix: gapRangeSuffix,
     diag: diagRead,
     diagLine: diagLine,
     toggleDebug: toggleDebug,
