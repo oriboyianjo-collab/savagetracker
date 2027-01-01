@@ -74235,10 +74235,15 @@
     "url": "https://ailookout.news/blog/nvidia-gpu-cloud-tracking-rules/",
     "label": "AI Lookout, 1 בינואר 2027",
     "label_en": "AI Lookout, January 1 2027"
+   },
+   {
+    "url": "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs",
+    "label": "NVIDIA, הודעת החברה, 30 בנובמבר 2026",
+    "label_en": "NVIDIA company release, November 30 2026"
    }
   ],
   "source_published_date": "2026-12-19",
-  "source_date_basis": "Read from the AI Lookout summary of January 1, 2027, which reports Tom's Hardware's December 19 story; neither Tom's Hardware nor Nvidia's document was read, so the unverified marker leads and the card attributes the requirements to that reporting. The summary carries the identity verification, the breach reporting, the documentation and disclosure, the extension of due diligence to downstream procurers, the targeting of China-based remote access, the expected shipment delays and the November 19 remote-access restrictions as the trigger. The archive has Nvidia's own November 30 release in n-7596, which covers Fleet Intelligence, worldwide implementation of the remote-access rules and the compliance roles, so the card closes with it, and n-17061, the Export Controls Modernization Act card, which the card closes with as well because this is the private-side mechanism behind the statute. Dated to December 19, it goes in at its source date with no push.",
+  "source_date_basis": "Read from the AI Lookout summary of January 1, 2027, which reports Tom's Hardware's December 19 story; neither Tom's Hardware nor Nvidia's document was read, so the unverified marker leads and the card attributes the requirements to that reporting. The summary carries the identity verification, the breach reporting, the documentation and disclosure, the extension of due diligence to downstream procurers, the targeting of China-based remote access, the expected shipment delays and the November 19 remote-access restrictions as the trigger. The archive has Nvidia's own November 30 release in n-7596, which covers Fleet Intelligence, worldwide implementation of the remote-access rules and the compliance roles, so the card closes with it, and n-17061, the Export Controls Modernization Act card, which the card closes with as well because this is the private-side mechanism behind the statute. Dated to December 19, it goes in at its source date with no push. The NVIDIA release of November 30, 2026 is the second source, for the company's own statement that it would apply the Commerce Department remote-access rules worldwide and require non-US cloud providers to use Fleet Intelligence; it is the same document carded as n-7596.",
   "תאריך": "2026-12-19",
   "הועלה": "2027-01-01 12:33",
   "history_insert": true,
@@ -74249,7 +74254,7 @@
   "_translation": {
    "en": {
     "schema_version": 1,
-    "source_hash": "0f4cc8e4a21b41c5d13cc81059dd52cb9f810dd25c4b5d52ca581902a24d9d66"
+    "source_hash": "156bc6cbce919e350957832a8e95c5c916d5841c204b3e5e06d7c98caf35dbb9"
    }
   }
  }
