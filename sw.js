@@ -1,7 +1,7 @@
 // Simple service worker: caches the app shell for offline use. Price APIs are never cached.
 // Company logos (Parqet / FMP image URLs – only a ticker in the URL) go to their own runtime cache, cache-first, capped at
 // LOGO_MAX entries (oldest dropped). It survives app updates (not tied to the shell version).
-const CACHE = 'portfolio-shell-v509';
+const CACHE = 'portfolio-shell-v510';
 const LOGO_CACHE = 'portfolio-logos-v1', LOGO_MAX = 120;
 const NEWS_ARCH_CACHE = 'savage-news-archive-v1', NEWS_ARCH_MAX = 96; // verified versioned pages; bounded across generations
 const AL_CACHE = 'savage-alerts-v1', AL_CFG = './__alerts/cfg', AL_FOOTNOTE = './__alerts/footnote';   // v187: alerts state shared with the page (prefs, ticker lists, seen keys, pending items) – on this device only
@@ -11,8 +11,19 @@ const SHELL = ['./portfolio-currency.js?v=partial-value-1','./portfolio-fx.js','
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(SHELL.map(u => c.add(new Request(u, {cache: 'reload'})).catch(() => null)))).then(() => self.skipWaiting()));
 });
+// v510: The Gap content is served from …/savagetracker-ideas/ on this same origin but is written outside the app.
+// v509 treated it as shell (cache-first) and froze index.json and reviews/*.md at the first copy ever fetched.
+const GAP_IDEAS_PATH = '/savagetracker-ideas/';
+const isGapIdeas = url => { try { const u = new URL(url, self.location.origin); return u.origin === self.location.origin && u.pathname.startsWith(GAP_IDEAS_PATH); } catch (_) { return false; } };
+async function purgeGapIdeasCopies(){   // drop what the old cache-first rule left behind in any cache
+  for (const name of await caches.keys().catch(() => [])) {
+    const c = await caches.open(name).catch(() => null); if (!c) continue;
+    const keys = await c.keys().catch(() => []);
+    await Promise.all(keys.filter(r => isGapIdeas(r.url)).map(r => c.delete(r).catch(() => null)));
+  }
+}
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== LOGO_CACHE && k !== AL_CACHE && k !== NEWS_ARCH_CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== LOGO_CACHE && k !== AL_CACHE && k !== NEWS_ARCH_CACHE).map(k => caches.delete(k)))).then(() => purgeGapIdeasCopies()).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const req = e.request;
@@ -34,6 +45,12 @@ self.addEventListener('fetch', e => {
   }
   const isShell = url.origin === self.location.origin || url.href.startsWith('https://cdn.jsdelivr.net/') || url.href.startsWith('https://cdn.sheetjs.com/');
   if (!isShell) return; // live data (prices/FX): straight to network
+  // v510: The Gap's index.json and reviews/*.md change outside the app, so they are network-first with the cached
+  // copy only as an offline fallback (same pattern as /news-images/). Never cache-first: that showed stale reviews.
+  if (isGapIdeas(url.href)) {
+    e.respondWith(fetch(req, {cache: 'no-cache'}).then(r => { if (r.ok) { const cp = r.clone(); caches.open(CACHE).then(c => c.put(req, cp)).catch(() => null); } return r; }).catch(() => caches.match(req)));
+    return;
+  }
   if (/\/whatsnew\.json$/.test(url.pathname)) return; // Release notes always come from the network.
   if (/\/report-links-live\.json$/.test(url.pathname)) return; // v349: never cache; a future write-mode overlay must be fresh
   const shardSha=req.headers.get('X-Savage-News-SHA256')||'';
