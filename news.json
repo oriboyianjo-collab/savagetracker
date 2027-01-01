@@ -78077,5 +78077,40 @@
     "source_hash": "e79d658bbe5c5bb8b28e71335d995199f6a1c594f9d7b822dc5c6b926e860acd"
    }
   }
+ },
+ {
+  "מזהה": "n-17054",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "אקסון (AXON): מועצת מאונט ורנון אישרה חוזה לחמש שנים ב-1.7 מיליון דולר לרחפנים ולמצלמות",
+  "כותרת_en": "Axon (AXON): Mount Vernon council approves a five-year $1.7 million contract for drones and cameras",
+  "summary": "אקסון (AXON): מועצת מאונט ורנון אישרה חוזה לחמש שנים ב-1.7 מיליון דולר לרחפנים ולמצלמות",
+  "summary_en": "Axon (AXON): Mount Vernon council approves a five-year $1.7 million contract for drones and cameras",
+  "טקסט": "**Not verified against a primary source**\n\nמועצת העיר מאונט ורנון אישרה ב-28 בדצמבר חוזה לחמש שנים עם אקסון בשווי 1.7 מיליון דולר, הכולל תוכנית רחפנים לתגובת חירום ושדרוגים במצלמות גוף ובמצלמות ברכבי הסיור. לפי הדיווח, הרחפנים אמורים להגיע לרוב זירות האירוע בתוך שתיים עד שלוש דקות, והם מחוברים ישירות למוקד 911 של העיר ומספקים למשטרה, לכבאות ולשירותי החירום מידע בזמן אמת עוד לפני הגעתם.\n\nלפי הדיווח, התוכנית אמורה להתחיל ב-1 במאי, וההסכם מרחיב את השימוש של אקסון ברחפנים ובמצלמות שלה ברשות מקומית נוספת בארה\"ב.",
+  "טקסט_en": "**Not verified against a primary source**\n\nThe Mount Vernon city council approved a five-year contract with Axon worth $1.7 million on December 28, covering an emergency-response drone program and upgrades to body cameras and vehicle cameras. According to the report, the drones are meant to reach most incident scenes within two to three minutes, are connected directly to the city's 911 dispatch centre and give police, fire and emergency medical services live information before they arrive.\n\nAccording to the report, the program is due to start on May 1, and the agreement extends Axon's use of its drones and cameras at another US local authority.",
+  "קישור": "https://www.ad-hoc-news.de/boerse/news/corporate-news/axon-enterprise-aktie-mount-vernon-genehmigt-1-7-millionen-vertrag/70707709",
+  "מקורות": [
+   {
+    "url": "https://www.ad-hoc-news.de/boerse/news/corporate-news/axon-enterprise-aktie-mount-vernon-genehmigt-1-7-millionen-vertrag/70707709",
+    "label": "אד-הוק ניוז, 28 בדצמבר 2026",
+    "label_en": "ad-hoc-news.de, December 28 2026"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "Read from ad-hoc-news.de's report of December 28, 2026, which cites Withers Broadcasting News and gives the council approval, the value, the term, the drone response times, the 911 integration, the camera upgrades, the May 1 start and the Lang & Schwarz quote; neither the council record nor Axon confirmed anything directly, so the unverified marker leads. The archive cards municipal Axon contracts at similar size, including Erie, Colorado at $1.65 million in n-11675 and Grand Rapids at up to $5.56 million in n-16380, alongside the much larger Laredo consolidation at about $39 million in n-13098. Dated December 28 and more than 18 hours old, so it goes in at its source date with no push.",
+  "תאריך": "2026-12-28",
+  "הועלה": "2027-01-01 09:35",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "AXON"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "e79d66e0c0cf554d36e3aae40fc9d36aec4d252524ddd15eb9b0304d4305c2ed"
+   }
+  }
  }
 ]
