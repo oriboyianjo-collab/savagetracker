@@ -75180,5 +75180,115 @@
     "source_hash": "68b99ecd61f70873184be67de2e7a164904579ea7d2ad8adfd6adf9903d8df8d"
    }
   }
+ },
+ {
+  "מזהה": "n-17091",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "אמזון (AMZN): הערכאה הפדרלית של המחוז התשיעי ביטלה את הצו שאסר על סוכן הקניות Comet של Perplexity לפעול באתר אמזון",
+  "כותרת_en": "Amazon (AMZN): the Ninth Circuit vacates the injunction that barred Perplexity's Comet shopping agent from operating on Amazon's site",
+  "summary": "אמזון (AMZN): הערכאה הפדרלית של המחוז התשיעי ביטלה את הצו שאסר על סוכן הקניות Comet של Perplexity לפעול באתר אמזון",
+  "summary_en": "Amazon (AMZN): the Ninth Circuit vacates the injunction that barred Perplexity's Comet shopping agent from operating on Amazon's site",
+  "טקסט": "ב-4 באוגוסט 2026 ביטל בית המשפט הפדרלי לערעורים של המחוז התשיעי את צו המניעה הראשוני שאסר על Perplexity להפעיל את סוכן הקניות Comet באתר אמזון, והחזיר את התיק לבית המשפט המחוזי להמשך דיון. התיק, מספר 26-1444, נדון בערעור על החלטת בית המשפט המחוזי של צפון קליפורניה (3:25-cv-09514), שבו ישבה השופטת מקסין צ'סני. ההרכב כלל את השופטים מילן ד. סמית' הבן, אריק סי. טונג וג'ון צ'ארלס הינדרייקר, וחוות הדעת נכתבה בידי סמית'.\n\nההרכב קבע כי אמזון אינה צפויה להצליח בהוכחת יסוד \"הגישה\" בחוק האמריקאי למניעת הונאה ושימוש לרעה במחשבים (CFAA) ובחוק המקביל בקליפורניה (CDAFA). לדבריו, החוק מדבר על גישה בידי אדם, ו\"הסוכן, ככל שיהיה מתקדם כיום, הוא כלי ולא אדם\" לצורכי החוק. כיוון שהסוכן פועל על מכשיר המשתמש, \"Perplexity עצמה אינה מתקשרת ישירות עם השרתים של אמזון\", והמשתמש הוא זה שגולש באתר בסיוע הסוכן.\n\nההרכב הוסיף כי גם שאר השיקולים של סעד הוגן נוטים לזכות Perplexity, וביטל את הצו. עם זאת צוין כי הפסיקה אינה פוגעת ביכולתה של אמזון להסדיר את הגישה לאתר שלה באמצעות תנאי שימוש פרטיים, כי בית המשפט אינו קובע \"משטר משפטי חדש\" לבינה מלאכותית סוכנית, וכי אינו מכריע בשאלות אחרות, ובהן אחריות נזיקית.",
+  "טקסט_en": "On August 4, 2026, the US Court of Appeals for the Ninth Circuit vacated the preliminary injunction that barred Perplexity from operating its Comet shopping agent on Amazon's website, and remanded the case to the district court for further proceedings. The case, No. 26-1444, was an appeal from the Northern District of California (3:25-cv-09514), where Judge Maxine Chesney presided. The panel was made up of Judges Milan D. Smith, Jr., Eric C. Tung and John Charles Hinderaker, and the opinion was written by Judge Smith.\n\nThe panel held that Amazon was unlikely to succeed on the \"access\" element of the federal Computer Fraud and Abuse Act and of California's Comprehensive Computer Data Access and Fraud Act. It said the statute contemplates access by a person, and that \"however advanced the Assistant currently is, it is a tool, not a person\" for statutory purposes. Because the Assistant runs on the user's own device, \"Perplexity itself does not directly communicate with Amazon's servers,\" and it is the user who accesses the site, with the agent's help.\n\nThe panel added that the remaining equitable factors also favoured Perplexity, and vacated the injunction. It noted that the outcome does not impair Amazon's ability to regulate access to its site through private terms of service, that the court does not establish \"a new legal regime governing agentic AI,\" and that it does not decide other questions, including tort liability.",
+  "קישור": "https://storage.courtlistener.com/pdf/2026/08/04/amazon.com_services_llc_v._perplexity_ai_inc..pdf",
+  "מקורות": [
+   {
+    "url": "https://storage.courtlistener.com/pdf/2026/08/04/amazon.com_services_llc_v._perplexity_ai_inc..pdf",
+    "label": "פסק הדין, המחוז התשיעי, 4 באוגוסט 2026",
+    "label_en": "Ninth Circuit opinion, August 4 2026"
+   }
+  ],
+  "source_published_date": "2026-08-04",
+  "source_date_basis": "Read in full from the Ninth Circuit's published opinion, so every sentence traces to the opinion and the card carries no marker: the case number, the district court and judge, the panel, the August 4 date, the access holding under the CFAA and CDAFA, the tool-not-a-person reasoning, the equitable factors, the terms-of-service caveat and the express limits on the holding. Dedup over Perplexity and Comet returns the November 21 discovery-stay card, the December 1 card on the ruling that let the suit proceed, and the December 17 card on the iOS appeal; all three are later events on the same litigation, so this earlier ruling carries no follow-up line rather than pointing forward to cards already in the archive. In-era backfill at the decision date, so it goes in with no push.",
+  "תאריך": "2026-08-04",
+  "הועלה": "2027-01-01 15:09",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "AMZN"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "ea1375bbae86396328c864d7e0f28513fbe7bd6814676464f645a80e278358b6"
+   }
+  }
+ },
+ {
+  "מזהה": "n-17092",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "מאסטרקארד (MA) השלימה את רכישת BVNK תמורת 1.4 מיליארד דולר במזומן, ועד 300 מיליון דולר תמורה מותנית",
+  "כותרת_en": "Mastercard (MA) completes the BVNK acquisition for $1.4 billion in cash, with up to $300 million contingent",
+  "summary": "מאסטרקארד (MA) השלימה את רכישת BVNK תמורת 1.4 מיליארד דולר במזומן, ועד 300 מיליון דולר תמורה מותנית",
+  "summary_en": "Mastercard (MA) completes the BVNK acquisition for $1.4 billion in cash, with up to $300 million contingent",
+  "טקסט": "ב-3 באוגוסט 2026 השלימה מאסטרקארד את רכישת BVNK, ספקית תשתית לתשלומים בסטייבלקוין. לפי הדיווח הרבעוני של החברה לרבעון השלישי, מאסטרקארד רכשה 100 אחוזים מהמניות של BVNK Holdings Limited תמורת 1.4 מיליארד דולר במזומן, ולמוכרים פוטנציאל לתמורה מותנית נוספת של עד 300 מיליון דולר אם יעמדו ביעדי ביצוע.\n\nלפי אותו דיווח, הנכסים הנקיים שנרכשו הסתכמו ב-1,556 מיליון דולר, ובהם מוניטין של 1.3 מיליארד דולר וזכויות בלתי מוחשיות של 363 מיליון דולר, ובהן טכנולוגיות מפותחות ב-238 מיליון דולר עם אורך חיים של תשע שנים וקשרי לקוחות ב-125 מיליון דולר עם אורך חיים של 14 שנה. החברה לא כללה מידע פרופורמה משום שההשפעה על תוצאות הפעילות אינה מהותית.\n\nבהודעת השלמה מסרה מאסטרקארד כי הרכישה נועדה לחבר בין נכסים דיגיטליים למסילות תשלום מסורתיות. ג'ורן למברט, סמנכ\"ל המוצרים, אמר כי מטבעות דיגיטליים ובמיוחד סטייבלקוין עונים על צרכים ממשיים בתשלומים חוצי גבולות בין עסקים, בהעברות כספים, בתשלומים יוצאים, בסליקה ובניהול מזומנים.",
+  "טקסט_en": "On August 3, 2026, Mastercard completed its acquisition of BVNK, a provider of stablecoin payments infrastructure. According to the company's quarterly report for the third quarter, Mastercard acquired 100 percent of BVNK Holdings Limited for total cash consideration of $1.4 billion, and the sellers have the potential to earn up to $300 million of additional contingent consideration if certain performance targets are met.\n\nAccording to the same filing, net assets acquired came to $1,556 million, including goodwill of $1.3 billion and other intangible assets of $363 million, among them developed technologies at $238 million with a nine-year life and customer relationships at $125 million with a 14-year life. The company did not include pro forma information because the impact on its results of operations was not considered material.\n\nIn its completion announcement, Mastercard said the acquisition is meant to connect digital assets to traditional payment rails. Jorn Lambert, its chief product officer, said digital currencies and particularly stablecoins are addressing real needs in cross-border business payments, remittances, payouts, settlement and treasury flows.",
+  "קישור": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000124/R9.htm",
+  "מקורות": [
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000124/R9.htm",
+    "label": "הדוח הרבעוני של מאסטרקארד, הרבעון השלישי 2026",
+    "label_en": "Mastercard quarterly report, third quarter 2026"
+   },
+   {
+    "url": "https://www.bvnk.com/press/mastercard-completes-acquisition-of-bvnk-to-advance-global-stablecoin-capabilities",
+    "label": "הודעת השלמה, 3 באוגוסט 2026",
+    "label_en": "Completion announcement, August 3 2026"
+   }
+  ],
+  "source_published_date": "2026-08-03",
+  "source_date_basis": "Read from Mastercard's own quarterly report, the acquisitions note, which gives the August 3 completion date, the $1.4 billion of cash consideration, the $300 million contingent consideration, the goodwill and intangible figures and the pro forma note, and from the completion announcement carried by BVNK, which gives the date and the chief product officer's statement. No marker. The referral's premise needs correcting: the agreement was announced on March 17, 2026 at up to $1.8 billion including $300 million contingent, the deal closed on August 3, and the December items that describe Mastercard as agreeing to the purchase, or as disclosing $1.4 billion in cash on December 26, are re-reads of the March announcement and the October filing. The card is therefore dated at the completion. Dedup over Mastercard and BVNK returns only the October 15 partnership card, so neither the announcement nor the closing was carded. In-era backfill, so it goes in with no push.",
+  "תאריך": "2026-08-03",
+  "הועלה": "2027-01-01 15:09",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "MA"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "ccde62548fc89f702cfc189dd16d059ec1dd78143b169a0ba5a0c19dd9f14305"
+   }
+  }
+ },
+ {
+  "מזהה": "n-17093",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "נטפליקס (NFLX): משחק חג המולד בין הבילס לברונקוס הגיע לממוצע של 36 מיליון צופים בארה\"ב, שיא לכל משחק חג מולד ב-NFL",
+  "כותרת_en": "Netflix (NFLX): the Christmas Day Bills-Broncos game averaged 36 million US viewers, a record for any NFL Christmas game",
+  "summary": "נטפליקס (NFLX): משחק חג המולד בין הבילס לברונקוס הגיע לממוצע של 36 מיליון צופים בארה\"ב, שיא לכל משחק חג מולד ב-NFL",
+  "summary_en": "Netflix (NFLX): the Christmas Day Bills-Broncos game averaged 36 million US viewers, a record for any NFL Christmas game",
+  "טקסט": "לפי הודעת נטפליקס מ-30 בדצמבר 2026, המשחק בין באפלו בילס לדנבר ברונקוס ביום חג המולד, שבו ניצחו הבילס 24-20 אחרי מהפך ברבע האחרון, היה המשחק הנצפה ביותר בתולדות משחקי חג המולד ב-NFL, עם ממוצע של 36 מיליון צופים בארצות הברית. בכך נשבר שיא בן 37 שנה שנקבע ב-1989, במשחק בין סינסינטי בנגלס למינסוטה ויקינגס, שעמד על 33.1 מיליון צופים.\n\nלפי ההודעה, זה גם המשחק הנצפה ביותר של ה-NFL בשידור סטרימינג אי פעם, לאחר שעקף את משחק הפלייאוף של גרין ביי פקרס ושיקגו ברס בינואר 2026, עם 31.6 מיליון צופים בארצות הברית. הצפייה בשידור הגיעה לשיא של כמעט 42 מיליון ברבע הרביעי, והמשחק היה הגדול ביותר של עונת 2026 מחוץ לחג ההודיה.\n\nהמשחק בין שיקגו ברס לגרין ביי פקרס עמד על ממוצע של 30.3 מיליון צופים בארצות הברית, עם שיא של כמעט 39 מיליון ברבע הרביעי. לפי נטפליקס, שני המשחקים רשמו עלייה דו-ספרתית לעומת הממוצעים של משחקי חג המולד ב-2025: עלייה של 52 אחוזים במשחק הראשון ו-30 אחוזים בשני. בעולם, המשחק בין הבילס לברונקוס עמד על כמעט 40 מיליון צופים, והמשחק בין הברס לפקרס על 33.3 מיליון, ביותר מ-200 מדינות.",
+  "טקסט_en": "According to Netflix's announcement of December 30, 2026, the Buffalo Bills' 24-20 fourth-quarter comeback win over the Denver Broncos on Christmas Day was the most-watched Christmas Day NFL game ever, averaging 36 million US viewers. That broke a 37-year record set in 1989 by the Cincinnati Bengals and Minnesota Vikings, at 33.1 million viewers.\n\nAccording to the announcement, it is also the most-streamed NFL game of all time, passing the January 2026 Packers-Bears overtime Wild Card game at 31.6 million US viewers. Viewing peaked at nearly 42 million in the fourth quarter, and the game was the biggest of the 2026 NFL season outside Thanksgiving.\n\nThe Chicago Bears' win over the Green Bay Packers averaged 30.3 million US viewers, peaking at nearly 39 million in the fourth quarter. According to Netflix, both games posted double-digit growth over the 2025 Christmas Day doubleheader averages, up 52 percent for the first game and 30 percent for the second. Globally, Bills-Broncos averaged nearly 40 million viewers and Packers-Bears 33.3 million, with more than 200 countries watching.",
+  "קישור": "https://about.netflix.com/en/news/netflix-christmas-gameday-2026-viewers",
+  "מקורות": [
+   {
+    "url": "https://about.netflix.com/en/news/netflix-christmas-gameday-2026-viewers",
+    "label": "הודעת נטפליקס, 30 בדצמבר 2026",
+    "label_en": "Netflix release, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "Read in full from Netflix's own release, so the card carries no marker: the 36 million US average, the 1989 record it broke at 33.1 million, the streaming record it passed at 31.6 million, the nearly 42 million peak, the second game's 30.3 million and 39 million peak, the year-over-year increases, the global figures and the 200-country reach. This is a company-issued statement with numbers on an index member, which is the class the publisher asked to keep carding. Dedup over Netflix and the Christmas games returns nothing on this release. Dated at the release, more than 18 hours ago, so it goes in at its source date with no push.",
+  "תאריך": "2026-12-30",
+  "הועלה": "2027-01-01 15:09",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "NFLX"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "a4c99e9980d909639ff84008504f28e252f7ef8bf76cffb2e47940679076395e"
+   }
+  }
  }
 ]
