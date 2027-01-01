@@ -48,6 +48,13 @@
     const sym=typeof value==='string'?value.trim().toUpperCase():'';
     return /^[A-Z][A-Z0-9.\-]{0,14}$/.test(sym)?sym:'';
   };
+  // v511: The Gap push text. Two fixed sentences, English, identical for every opted-in device: never a company
+  // name, ticker, price, gap %, fair value or action word. The Worker and the sender script must use these.
+  const GAP_PUSH = Object.freeze({
+    new: Object.freeze({ title: 'The Gap', body: 'New research in The Gap' }),
+    status: Object.freeze({ title: 'The Gap', body: 'A review in The Gap was updated' })
+  });
+  function gapNotification(reason){ return reason==='status' ? GAP_PUSH.status : GAP_PUSH.new; }
   function newsNotificationTitle(item){
     if(item?.kind==='frontier')return 'Frontier';
     if(item?.kind==='footnote')return 'The Footnote';
@@ -57,6 +64,7 @@
     return ticker?ticker+' News':'News';
   }
   function notificationTitle(item,fallback=''){
+    if(item.kind==='gap')return 'The Gap';   // v511: generic by design, the title carries no company
     if(item.kind==='frontier')return 'Frontier';
     if(item.kind==='footnote')return 'The Footnote';
     if(item.kind!=='news'||String(item.key||'').startsWith('more|'))return fallback;
@@ -149,5 +157,5 @@
     if(s.charAt(0)===RLM || s.charAt(0)===RLE) return s;
     return RLM+RLE+s+PDF;
   }
-  g.AlertsCore = {SECTORS,newsSelection,taggedSymbols,newsSectors,matchNews,newsCategory,newsNotificationTitle,notificationTitle,footnotePairs,footnoteAlerts,frontierPairs,frontierAlerts,detect, newsSyms, ilDate, H, newestNews, notifyText};
+  g.AlertsCore = {SECTORS,newsSelection,taggedSymbols,newsSectors,matchNews,newsCategory,newsNotificationTitle,notificationTitle,footnotePairs,footnoteAlerts,frontierPairs,frontierAlerts,detect, newsSyms, ilDate, H, newestNews, notifyText, GAP_PUSH, gapNotification};
 })(typeof self!=='undefined' ? self : globalThis);
