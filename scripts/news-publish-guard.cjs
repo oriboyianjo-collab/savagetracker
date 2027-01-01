@@ -16,6 +16,9 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
+if (typeof globalThis.self === 'undefined') globalThis.self = globalThis;
+require(path.join(ROOT, 'content-language.js'));
+const CL = globalThis.ContentLanguage;
 
 // Compare links loosely enough to catch the same page in two shapes, but never so loosely that two
 // different articles collide. Scheme, www, trailing slash, fragment, a /default.aspx or /index.htm
@@ -100,6 +103,39 @@ function duplicateProblems(row, others) {
   return problems;
 }
 
+// The app shows English only when content-language.js says the row is ready: every display field has
+// an English value, every Hebrew source label has a label_en, and _translation.en.source_hash still
+// matches the row. A stale hash or a missing label_en silently drops the card back to Hebrew.
+function hasEnglish(row) {
+  if (!row) return false;
+  if (row._translation && row._translation.en && row._translation.en.schema_version === 1) return true;
+  return Object.keys(row).some((k) => /_en$/.test(k) && String(row[k] || '').trim() !== '');
+}
+
+async function englishProblems(rows) {
+  const problems = [];
+  for (const row of rows || []) {
+    if (!hasEnglish(row)) continue;
+    const res = await CL.readiness('news', row);
+    if (res.ready) continue;
+    const why = [];
+    if (!res.fresh) why.push('stale source_hash');
+    if (res.missing.length) why.push('missing ' + res.missing.join(', '));
+    problems.push((row['מזהה'] || '?') + ': English not ready (' + why.join('; ') + ')');
+  }
+  return problems;
+}
+
+// The full pre-publish gate including the English readiness check. Returns { ok, problems }.
+async function checkPublishAsync(newRow, opts = {}) {
+  const news = opts.news || [];
+  const archive = opts.archive || [];
+  const others = news.concat(archive).filter((r) => r && r['מזהה'] !== (newRow && newRow['מזהה']));
+  const problems = flagProblems(newRow).concat(duplicateProblems(newRow, others))
+    .concat(await englishProblems([newRow]));
+  return { ok: problems.length === 0, problems };
+}
+
 function loadRows(newsPath) {
   const rows = JSON.parse(fs.readFileSync(newsPath, 'utf8'));
   if (!Array.isArray(rows)) throw new Error(newsPath + ' is not an array');
@@ -131,7 +167,7 @@ function checkPublish(newRow, opts = {}) {
   return { ok: problems.length === 0, problems };
 }
 
-function main(argv) {
+async function main(argv) {
   const arg = (name, fallback) => {
     const i = argv.indexOf('--' + name);
     return i >= 0 && argv[i + 1] ? argv[i + 1] : fallback;
@@ -145,6 +181,11 @@ function main(argv) {
   const row = rowId ? news.find((r) => r['מזהה'] === rowId) : news[news.length - 1];
   if (rowId && !row) problems.push(rowId + ': not found in ' + newsPath);
   if (row) problems.push(...duplicateProblems(row, news.concat(archive)));
+  if (row) problems.push(...await englishProblems([row]));
+  // Feed-wide English readiness is reported, not failed: rows published before this check existed
+  // are listed for repair, while a row under check (--row) or a new row must be ready.
+  const warnings = await englishProblems(news);
+  for (const w of warnings) console.log('WARN ' + w);
   for (const p of problems) console.log('FAIL ' + p);
   const legacy = news.filter((r) => LEGACY_FLAG_ALLOWLIST.has(r['מזהה']) && r.suppress_push === false && r.history_insert === true).length;
   if (legacy) console.log('allowlisted legacy rows: ' + legacy + ' (' + [...LEGACY_FLAG_ALLOWLIST].join(', ') + ')');
@@ -152,6 +193,6 @@ function main(argv) {
   return problems.length ? 1 : 0;
 }
 
-module.exports = { normUrl, urlsOf, flagProblems, feedFlagProblems, duplicateProblems, loadRows, loadArchive, checkPublish, LEGACY_FLAG_ALLOWLIST };
+module.exports = { normUrl, urlsOf, flagProblems, feedFlagProblems, duplicateProblems, loadRows, loadArchive, checkPublish, checkPublishAsync, englishProblems, hasEnglish, LEGACY_FLAG_ALLOWLIST };
 
-if (require.main === module) process.exit(main(process.argv.slice(2)));
+if (require.main === module) main(process.argv.slice(2)).then((code) => process.exit(code));

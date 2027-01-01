@@ -94,6 +94,8 @@ async function main() {
     row['מזהה'] = ids.make();
     row['הועלה'] = uploaded;
     delete row._proofread_fixes;
+    // Flags and duplicates only here: the English seal does not exist yet, so the readiness check
+    // runs after the seal below, on the row exactly as it will be written.
     const check = guard.checkPublish(row, { news: rows.concat(accepted), archive });
     if (!check.ok) { problems.push(...check.problems.map((p) => label + ' -> ' + p)); continue; }
     accepted.push(row);
@@ -114,6 +116,12 @@ async function main() {
       sealed.push(row['מזהה'] + ' hash ' + hash.slice(0, 12));
     }
   }
+
+  // The app only shows English when content-language.js says the row is ready. The seal above is
+  // computed after the ID and the הועלה stamp, so a hash that does not cover the final row shows up
+  // here as stale and stops the publish instead of silently dropping the card back to Hebrew.
+  const notReady = await guard.englishProblems(accepted);
+  if (notReady.length) fail(notReady.map((p) => 'english after seal: ' + p));
 
   const next = JSON.stringify(after, null, 1);
   if (JSON.stringify(JSON.parse(next)) !== JSON.stringify(after)) fail('the written form does not round-trip; refusing');

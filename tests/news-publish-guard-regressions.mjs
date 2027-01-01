@@ -14,6 +14,9 @@ import { fileURLToPath } from 'url';
 const require = createRequire(import.meta.url);
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const guard = require('../scripts/news-publish-guard.cjs');
+if (typeof globalThis.self === 'undefined') globalThis.self = globalThis;
+require('../content-language.js');
+const CL = globalThis.ContentLanguage;
 
 let failed = 0;
 const ok = (name, cond, detail = '') => {
@@ -152,6 +155,25 @@ const ARCHIVE = [
   ok('14: only the named legacy rows are allowlisted', p.length === 1 && p[0].includes('n-99999'), JSON.stringify(p));
   ok('14b: with the allowlist off, all three are reported', guard.feedFlagProblems(legacyFeed, { allowLegacy: false }).length === 3);
   ok('14c: the allowlist is exactly the two rows', [...guard.LEGACY_FLAG_ALLOWLIST].sort().join(',') === 'n-16649,n-16728');
+}
+
+// 15. English readiness: the app drops a card back to Hebrew when the seal is stale or a label_en is
+//     missing. A row under check must fail; the feed sweep only reports.
+{
+  const sealed = row({ 'מזהה': 'n-700', 'כותרת': 'עברית', 'כותרת_en': 'English', 'טקסט': 'גוף', 'טקסט_en': 'Body',
+    'מקורות': [{ url: 'https://example.com/e1', label: 'מקור', label_en: 'Source' }] });
+  sealed._translation = { en: { schema_version: 1, source_hash: await CL.sourceHash('news', sealed) } };
+  ok('15: a sealed English row passes', (await guard.englishProblems([sealed])).length === 0);
+  const stale = { ...sealed, _translation: { en: { schema_version: 1, source_hash: 'deadbeef' } } };
+  const p1 = await guard.englishProblems([stale]);
+  ok('15b: a stale seal is reported', p1.length === 1 && /stale source_hash/.test(p1[0]), JSON.stringify(p1));
+  const noLabel = { ...sealed, 'מזהה': 'n-701', 'מקורות': [{ url: 'https://example.com/e2', label: 'עברית' }] };
+  noLabel._translation = { en: { schema_version: 1, source_hash: await CL.sourceHash('news', noLabel) } };
+  const p2 = await guard.englishProblems([noLabel]);
+  ok('15c: a missing label_en is reported', p2.length === 1 && /sources\.0\.label/.test(p2[0]), JSON.stringify(p2));
+  ok('15d: a row with no English is not reported', (await guard.englishProblems([row({ 'מזהה': 'n-702', 'כותרת': 'עברית' })])).length === 0);
+  const check = await guard.checkPublishAsync(noLabel, { news: [], archive: [] });
+  ok('15e: the publish gate fails a not-ready row', check.ok === false && check.problems.some((x) => /English not ready/.test(x)), JSON.stringify(check.problems));
 }
 
 console.log(failed ? failed + ' FAILURES' : 'ALL PASS');
