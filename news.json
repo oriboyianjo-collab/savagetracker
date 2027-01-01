@@ -75147,5 +75147,38 @@
     "source_hash": "705ffc97e5603da9042a2085fd31d4157509ac9fc79e3555d3acafb81a3fbd85"
    }
   }
+ },
+ {
+  "מזהה": "n-17090",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "ארה\"ב: חוק RAISE של ניו יורק נכנס לתוקף, עם חובת דיווח על תקלות בטיחות בבינה מלאכותית בתוך 72 שעות",
+  "כותרת_en": "US: New York's RAISE Act takes effect, with a 72-hour reporting duty for AI safety incidents",
+  "summary": "ארה\"ב: חוק RAISE של ניו יורק נכנס לתוקף, עם חובת דיווח על תקלות בטיחות בבינה מלאכותית בתוך 72 שעות",
+  "summary_en": "US: New York's RAISE Act takes effect, with a 72-hour reporting duty for AI safety incidents",
+  "טקסט": "**Not verified against a primary source**\n\nב-1 בינואר 2027 נכנס לתוקף חוק הבינה המלאכותית של מדינת ניו יורק, RAISE (‏Responsible AI Safety and Education), שאושר ב-2025. החוק מטיל חובות דיווח על תקלות בטיחות על מפתחות המודלים הגדולות: דיווח על תקלת בטיחות קריטית למשרד החדשנות, הממשל, היושרה והאמון הדיגיטליים (DIGIT) של המדינה, שהוא חלק ממשרד השירותים הפיננסיים של ניו יורק, בתוך 72 שעות מגילוי התקלה. לפי CNBC, זהו לוח זמנים קצר בהרבה מזה של קליפורניה, שעומד על 15 יום.\n\nלפי DIGIT, שש חברות נרשמו כמפתחות גדולות בחזית הטכנולוגיה וכפופות לחוק: אנתרופיק, גוגל, מטא, מיקרוסופט, OpenAI ו-SpaceX Super Intelligence, המוכרת בעבר כ-xAI.\n\nחוק דומה באילינוי נכנס לתוקף באותו יום, והוא כולל גם ביקורת חיצונית חובה ותוכניות להפחתת סיכונים שיפורסמו עד 2028. לפי CNBC, ניו יורק, אילינוי וקליפורניה מחייבות הודעה בת 24 שעות לרשויות בטיחות הציבור כאשר תקלה יוצרת סכנה מיידית לפגיעה פיזית.\n\nמושלת ניו יורק, קתי הוקול, מסרה כי \"אם אתם בונים את הטכנולוגיה החזקה ביותר בעולם, באחריותכם לשמור על בטיחות הציבור ולדווח כשמשהו משתבש בצורה מסוכנת\". לפי CNBC, גם OpenAI וגם אנתרופיק תמכו בחקיקה מדינתית כפתרון ביניים ובמקביל קראו לתקנים פדרליים.",
+  "טקסט_en": "**Not verified against a primary source**\n\nOn January 1, 2027, New York State's Responsible AI Safety and Education (RAISE) Act, passed in 2025, took effect. The law places safety incident reporting duties on major AI model developers: a critical safety incident must be reported to the state's Office of Digital Innovation, Governance, Integrity and Trust (DIGIT), part of New York's Department of Financial Services, within 72 hours of discovery. According to CNBC, that is a much shorter timeline than California's 15-day deadline.\n\nAccording to DIGIT, six companies have registered as large frontier developers and are subject to the law: Anthropic, Google, Meta, Microsoft, OpenAI and SpaceX Super Intelligence, formerly known as xAI.\n\nA similar law in Illinois took effect the same day, and it also includes mandatory third-party audits and published risk-mitigation plans by 2028. According to CNBC, New York, Illinois and California require 24 hours' notice to public safety authorities when an incident poses an imminent threat of physical danger.\n\nNew York's governor, Kathy Hochul, said that \"if you build the most powerful technology on the planet, you have the responsibility to keep people safe, and report out when something goes dangerously wrong.\" According to CNBC, both OpenAI and Anthropic backed state legislation as a stopgap while calling for federal standards.",
+  "קישור": "https://www.cnbc.com/2027/01/01/new-york-raise-act-ai-safety-incident-reporting.html",
+  "מקורות": [
+   {
+    "url": "https://www.cnbc.com/2027/01/01/new-york-raise-act-ai-safety-incident-reporting.html",
+    "label": "CNBC, 1 בינואר 2027",
+    "label_en": "CNBC, January 1 2027"
+   }
+  ],
+  "source_published_date": "2027-01-01",
+  "source_date_basis": "Read from CNBC's report of the commencement, which gives the 72-hour deadline and the DIGIT office, the comparison with California's 15 days, the list of six registered companies from DIGIT, the Illinois law with its audits and risk-mitigation plans by 2028, the 24-hour public-safety notice in the three states, and the governor's statement. The statute and the DIGIT register were not read, so the card carries the marker. One name to note: CNBC calls the sixth registrant SpaceX Super Intelligence, formerly xAI, and the card follows the report rather than assuming which entity that is. Dedup over the act's name, safety incident reporting and frontier developers returns the federal reporting bill and the December 12 cyber memorandum, and nothing on this commencement, so it is uncarded. Effective today, so it is fresh and pushes.",
+  "תאריך": "2027-01-01",
+  "הועלה": "2027-01-01 14:45",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "68b99ecd61f70873184be67de2e7a164904579ea7d2ad8adfd6adf9903d8df8d"
+   }
+  }
  }
 ]
