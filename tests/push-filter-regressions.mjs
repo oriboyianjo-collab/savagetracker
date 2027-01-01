@@ -264,12 +264,18 @@ for (const withState of [false, true]) {
     { ...old, 'מזהה': 'new-but-old' }, { ...quiet, 'טקסט_en': 'Quiet edit', suppress_push: true }, revised];
   const snapshot = JSON.stringify(after);
   const { items, updates } = pn.newsCandidates(before, after);
+  // The ordinary newest-80 lane only carries ids first published in this commit range, so the payload is the two
+  // selected revisions - not the 80 recent rows as well. That rule was tightened after this expectation was written;
+  // 'new-but-old' is a new id but sits outside the newest 80 by upload stamp, so it is not in the payload either.
   ok('same-ID: include English-body-only edits beyond 80, excluding unchanged, metadata-only and new archive rows',
-    items.length === 82 && updates.size === 2 && updates.has('old') && updates.has('quiet')
+    items.length === 2 && items.map(x => x['מזהה']).sort().join(',') === 'old,quiet'
+    && updates.size === 2 && updates.has('old') && updates.has('quiet')
     && !items.some(x => ['untouched', 'source-only', 'new-but-old'].includes(x['מזהה'])));
+  // With no previous news.json there is no verified commit range, so nothing is fresh and no revision can be
+  // selected: the payload is empty (never a replay of the archive), which is the safe answer the code documents.
   ok('same-ID: a revision already within the 80 appears once, and missing baseline never treats the archive as revised',
     pn.newsCandidates(before, [...before, { ...revised, 'הועלה': '2026-12-02' }].filter(x => x !== old)).items.filter(x => x['מזהה'] === 'old').length === 1
-    && pn.newsCandidates(null, after).items.length === 80);
+    && pn.newsCandidates(null, after).items.length === 0);
   const state = st('2026-11-30', { ids: ['old', ...recent.map(x => x['מזהה'])] });
   const opts = { rank: RANK, now: MON, state, updates, _score: () => ({ score: 50, type: 'other' }) };
   const first = pn.scoreNewsForPush(items, opts);
