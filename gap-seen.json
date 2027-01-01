@@ -1,7 +1,7 @@
 {
  "version": 2,
  "hash_version": 2,
- "updated": "2027-01-01T16:57:21.405Z",
+ "updated": "2027-01-01T16:58:23.099Z",
  "reviews": {
   "2026-12-30-ANAB": {
    "status": "active",
@@ -68,10 +68,10 @@
   },
   "2027-01-01-NVO": {
    "status": "active",
-   "hash": "b485a070eecc962034e18228b89989a7",
+   "hash": "969375751be8b51a4f90ca13bea9418c",
    "hv": 2,
    "ticker": "NVO",
-   "at": "2027-01-01T16:35:10.288Z"
+   "at": "2027-01-01T16:58:23.099Z"
   },
   "2027-01-01-RDDT": {
    "status": "active",
@@ -89,38 +89,17 @@
   },
   "2027-01-01-ZTS": {
    "status": "active",
-   "hash": "290ece349cb49316251e723f17de1a74",
+   "hash": "35d6fd7eb9fe95ad6637a4f8c9d7d65f",
    "hv": 2,
    "ticker": "ZTS",
-   "at": "2027-01-01T16:35:10.288Z"
-  },
-  "2027-01-01-BKNG": {
-   "status": "active",
-   "hash": "67fe0e6c7b0acff8aa8646b9a9916691",
-   "hv": 2,
-   "ticker": "BKNG",
-   "at": "2027-01-01T16:57:21.405Z"
-  },
-  "2027-01-01-ADSK": {
-   "status": "active",
-   "hash": "92842cb947cd7bdb7ce7490ae44002b8",
-   "hv": 2,
-   "ticker": "ADSK",
-   "at": "2027-01-01T16:57:21.405Z"
-  },
-  "2027-01-01-GDDY": {
-   "status": "active",
-   "hash": "1081a4460a55b0a33050e009eca909b9",
-   "hv": 2,
-   "ticker": "GDDY",
-   "at": "2027-01-01T16:57:21.405Z"
+   "at": "2027-01-01T16:58:23.099Z"
   },
   "2027-01-01-TRU": {
    "status": "active",
-   "hash": "3668a6fc21ba8fc6c58631fc5b92b7fb",
+   "hash": "9133c52049c80645e8247a26f0d46b09",
    "hv": 2,
    "ticker": "TRU",
-   "at": "2027-01-01T16:35:10.288Z"
+   "at": "2027-01-01T16:58:23.099Z"
   },
   "2026-12-31-ADBE": {
    "status": "active",
@@ -163,6 +142,27 @@
    "hv": 2,
    "ticker": "PATH",
    "at": "2027-01-01T16:54:25.879Z"
+  },
+  "2027-01-01-BKNG": {
+   "status": "active",
+   "hash": "67fe0e6c7b0acff8aa8646b9a9916691",
+   "hv": 2,
+   "ticker": "BKNG",
+   "at": "2027-01-01T16:57:21.405Z"
+  },
+  "2027-01-01-ADSK": {
+   "status": "active",
+   "hash": "92842cb947cd7bdb7ce7490ae44002b8",
+   "hv": 2,
+   "ticker": "ADSK",
+   "at": "2027-01-01T16:57:21.405Z"
+  },
+  "2027-01-01-GDDY": {
+   "status": "active",
+   "hash": "1081a4460a55b0a33050e009eca909b9",
+   "hv": 2,
+   "ticker": "GDDY",
+   "at": "2027-01-01T16:57:21.405Z"
   }
  }
 }
