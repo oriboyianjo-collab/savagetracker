@@ -11,6 +11,9 @@ on:
       - 'scripts/news-edit.cjs'
       - 'tests/news-append-regressions.mjs'
       - 'tests/news-edit-regressions.mjs'
+      - 'tests/commit-msg-check-regressions.mjs'
+      - 'scripts/commit-msg-check.cjs'
+      - '.githooks/**'
       - '.github/workflows/news-publish-guard.yml'
   pull_request:
     paths:
@@ -21,6 +24,9 @@ on:
       - 'scripts/news-edit.cjs'
       - 'tests/news-append-regressions.mjs'
       - 'tests/news-edit-regressions.mjs'
+      - 'tests/commit-msg-check-regressions.mjs'
+      - 'scripts/commit-msg-check.cjs'
+      - '.githooks/**'
 
 permissions:
   contents: read
@@ -32,14 +38,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Commit message of every commit in this push
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            echo "no comparable base for this event, skipping the range check"
+          else
+            node scripts/commit-msg-check.cjs --range "$BEFORE..$AFTER"
+          fi
       - name: Regression tests
         run: |
           node tests/news-publish-guard-regressions.mjs
           node tests/news-append-regressions.mjs
           node tests/news-edit-regressions.mjs
+          node tests/commit-msg-check-regressions.mjs
       - name: Guard the published feed and the newest row
         run: node scripts/news-publish-guard.cjs
