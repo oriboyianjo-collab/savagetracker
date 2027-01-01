@@ -1,7 +1,7 @@
 {
  "version": 2,
  "hash_version": 2,
- "updated": "2027-01-01T16:54:25.879Z",
+ "updated": "2027-01-01T16:57:21.405Z",
  "reviews": {
   "2026-12-30-ANAB": {
    "status": "active",
@@ -24,13 +24,6 @@
    "ticker": "INMD",
    "at": "2027-01-01T16:35:10.288Z"
   },
-  "2026-12-30-NICE": {
-   "status": "active",
-   "hash": "d566e426d3a25ea7b6a5c41fca001929",
-   "hv": 2,
-   "ticker": "NICE",
-   "at": "2027-01-01T16:54:25.879Z"
-  },
   "2026-12-30-SNEX": {
    "status": "active",
    "hash": "38f6c302f6314bfbf015609485760050",
@@ -44,20 +37,6 @@
    "hv": 2,
    "ticker": "TBBK",
    "at": "2027-01-01T16:35:10.288Z"
-  },
-  "2026-12-31-MNDY": {
-   "status": "active",
-   "hash": "1dae85fa969aba7d58956eb5060771b3",
-   "hv": 2,
-   "ticker": "MNDY",
-   "at": "2027-01-01T16:54:25.879Z"
-  },
-  "2026-12-31-PATH": {
-   "status": "active",
-   "hash": "f86b842abe5680db4db4974314c6da48",
-   "hv": 2,
-   "ticker": "PATH",
-   "at": "2027-01-01T16:54:25.879Z"
   },
   "2027-01-01-COO": {
    "status": "active",
@@ -117,24 +96,24 @@
   },
   "2027-01-01-BKNG": {
    "status": "active",
-   "hash": "7195b58a048c651e56189e57ba0404a4",
+   "hash": "67fe0e6c7b0acff8aa8646b9a9916691",
    "hv": 2,
    "ticker": "BKNG",
-   "at": "2027-01-01T16:35:10.288Z"
+   "at": "2027-01-01T16:57:21.405Z"
   },
   "2027-01-01-ADSK": {
    "status": "active",
-   "hash": "81e24468d4a431f523eb457adeeec105",
+   "hash": "92842cb947cd7bdb7ce7490ae44002b8",
    "hv": 2,
    "ticker": "ADSK",
-   "at": "2027-01-01T16:35:10.288Z"
+   "at": "2027-01-01T16:57:21.405Z"
   },
   "2027-01-01-GDDY": {
    "status": "active",
-   "hash": "46eec5f1727cd846f28ab200382d51fa",
+   "hash": "1081a4460a55b0a33050e009eca909b9",
    "hv": 2,
    "ticker": "GDDY",
-   "at": "2027-01-01T16:35:10.288Z"
+   "at": "2027-01-01T16:57:21.405Z"
   },
   "2027-01-01-TRU": {
    "status": "active",
@@ -163,6 +142,27 @@
    "hv": 2,
    "ticker": "IT",
    "at": "2027-01-01T16:52:22.689Z"
+  },
+  "2026-12-30-NICE": {
+   "status": "active",
+   "hash": "d566e426d3a25ea7b6a5c41fca001929",
+   "hv": 2,
+   "ticker": "NICE",
+   "at": "2027-01-01T16:54:25.879Z"
+  },
+  "2026-12-31-MNDY": {
+   "status": "active",
+   "hash": "1dae85fa969aba7d58956eb5060771b3",
+   "hv": 2,
+   "ticker": "MNDY",
+   "at": "2027-01-01T16:54:25.879Z"
+  },
+  "2026-12-31-PATH": {
+   "status": "active",
+   "hash": "f86b842abe5680db4db4974314c6da48",
+   "hv": 2,
+   "ticker": "PATH",
+   "at": "2027-01-01T16:54:25.879Z"
   }
  }
 }
