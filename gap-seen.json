@@ -1,35 +1,28 @@
 {
  "version": 2,
  "hash_version": 2,
- "updated": "2027-01-01T18:03:23.919Z",
+ "updated": "2027-01-01T18:07:47.367Z",
  "reviews": {
-  "2027-01-01-ADSK": {
-   "status": "active",
-   "hash": "86340644a7730f97d74a23708f19f880",
-   "hv": 2,
-   "ticker": "ADSK",
-   "at": "2027-01-01T18:03:23.919Z"
-  },
   "2026-12-30-ANAB": {
    "status": "active",
-   "hash": "6df10690ebb0ab2dd1ca5e9dd368f8ce",
+   "hash": "c437dcfee697d6028965f28a8f05ab09",
    "hv": 2,
    "ticker": "ANAB",
-   "at": "2027-01-01T17:19:24.787Z"
+   "at": "2027-01-01T18:07:47.367Z"
   },
   "2026-12-30-SNEX": {
    "status": "active",
-   "hash": "24e26d53f8fdb2e1767cc79c24a486cb",
+   "hash": "8ec204fc94b2974c5bc97b3493a8d6a0",
    "hv": 2,
    "ticker": "SNEX",
-   "at": "2027-01-01T17:19:24.787Z"
+   "at": "2027-01-01T18:07:47.367Z"
   },
   "2026-12-30-TBBK": {
    "status": "active",
-   "hash": "471119be70f63a9f9eb471bc5b955d6c",
+   "hash": "449a47ed5219b308b152c1a99efd878d",
    "hv": 2,
    "ticker": "TBBK",
-   "at": "2027-01-01T17:19:24.787Z"
+   "at": "2027-01-01T18:07:47.367Z"
   },
   "2026-12-30-INMD": {
    "status": "active",
@@ -54,24 +47,17 @@
   },
   "2026-12-30-NICE": {
    "status": "active",
-   "hash": "c682e77625eb15441afec5c3f60a8a2a",
+   "hash": "02a014ca6da0f5206a683b031f2b4c94",
    "hv": 2,
    "ticker": "NICE",
-   "at": "2027-01-01T17:25:23.509Z"
+   "at": "2027-01-01T18:07:47.367Z"
   },
   "2026-12-31-MNDY": {
    "status": "active",
-   "hash": "6e373049398ae00aa8593a5be3849b61",
+   "hash": "906ff7848416ef6b6adb2ed936a05377",
    "hv": 2,
    "ticker": "MNDY",
-   "at": "2027-01-01T17:25:23.509Z"
-  },
-  "2026-12-31-PATH": {
-   "status": "active",
-   "hash": "7748641d17a81c97f1238227c2712354",
-   "hv": 2,
-   "ticker": "PATH",
-   "at": "2027-01-01T18:03:23.919Z"
+   "at": "2027-01-01T18:07:47.367Z"
   },
   "2027-01-01-NOW": {
    "status": "active",
@@ -79,34 +65,6 @@
    "hv": 2,
    "ticker": "NOW",
    "at": "2027-01-01T17:43:22.300Z"
-  },
-  "2027-01-01-IT": {
-   "status": "active",
-   "hash": "a6e761be4c9376cda6d4815e2f81405f",
-   "hv": 2,
-   "ticker": "IT",
-   "at": "2027-01-01T18:03:23.919Z"
-  },
-  "2026-12-31-ADBE": {
-   "status": "active",
-   "hash": "da3af7f1ed1013a14f4ec850ec0a07e3",
-   "hv": 2,
-   "ticker": "ADBE",
-   "at": "2027-01-01T18:03:23.919Z"
-  },
-  "2026-12-31-INTU": {
-   "status": "active",
-   "hash": "a5c085aed78ab85761f6a652c0d2cff2",
-   "hv": 2,
-   "ticker": "INTU",
-   "at": "2027-01-01T18:03:23.919Z"
-  },
-  "2027-01-01-BKNG": {
-   "status": "active",
-   "hash": "b12fc14f0be0f8e51db591e0899de2df",
-   "hv": 2,
-   "ticker": "BKNG",
-   "at": "2027-01-01T18:03:23.919Z"
   },
   "2026-12-30-IESC": {
    "status": "active",
@@ -117,10 +75,10 @@
   },
   "2027-01-01-CRM": {
    "status": "active",
-   "hash": "2dc9ca9d858f62ae1a45865c06d49707",
+   "hash": "4c47ee51a680f29d17c2248b8d593dc2",
    "hv": 2,
    "ticker": "CRM",
-   "at": "2027-01-01T17:45:22.749Z"
+   "at": "2027-01-01T18:07:47.367Z"
   },
   "2027-01-01-PODD": {
    "status": "active",
@@ -170,6 +128,48 @@
    "hv": 2,
    "ticker": "DECK",
    "at": "2027-01-01T18:01:24.764Z"
+  },
+  "2027-01-01-ADSK": {
+   "status": "active",
+   "hash": "86340644a7730f97d74a23708f19f880",
+   "hv": 2,
+   "ticker": "ADSK",
+   "at": "2027-01-01T18:03:23.919Z"
+  },
+  "2026-12-31-PATH": {
+   "status": "active",
+   "hash": "7748641d17a81c97f1238227c2712354",
+   "hv": 2,
+   "ticker": "PATH",
+   "at": "2027-01-01T18:03:23.919Z"
+  },
+  "2027-01-01-IT": {
+   "status": "active",
+   "hash": "a6e761be4c9376cda6d4815e2f81405f",
+   "hv": 2,
+   "ticker": "IT",
+   "at": "2027-01-01T18:03:23.919Z"
+  },
+  "2026-12-31-ADBE": {
+   "status": "active",
+   "hash": "da3af7f1ed1013a14f4ec850ec0a07e3",
+   "hv": 2,
+   "ticker": "ADBE",
+   "at": "2027-01-01T18:03:23.919Z"
+  },
+  "2026-12-31-INTU": {
+   "status": "active",
+   "hash": "a5c085aed78ab85761f6a652c0d2cff2",
+   "hv": 2,
+   "ticker": "INTU",
+   "at": "2027-01-01T18:03:23.919Z"
+  },
+  "2027-01-01-BKNG": {
+   "status": "active",
+   "hash": "b12fc14f0be0f8e51db591e0899de2df",
+   "hv": 2,
+   "ticker": "BKNG",
+   "at": "2027-01-01T18:03:23.919Z"
   }
  }
 }
