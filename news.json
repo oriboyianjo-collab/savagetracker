@@ -75882,5 +75882,50 @@
     "source_hash": "108cb312e3b2bcfed3d1990e32eab96191d802457c7ae05fd183c6763ce4aa6d"
    }
   }
+ },
+ {
+  "מזהה": "n-17109",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "דורדאש (DASH): שתי תביעות ייצוגיות הוגשו על פרצת הנתונים מנובמבר 2026",
+  "כותרת_en": "DoorDash (DASH): two class actions filed over the November 2026 data breach",
+  "summary": "דורדאש (DASH): שתי תביעות ייצוגיות הוגשו על פרצת הנתונים מנובמבר 2026",
+  "summary_en": "DoorDash (DASH): two class actions filed over the November 2026 data breach",
+  "טקסט": "ב-8 בדצמבר 2026 הגיש ברנרד אקים תביעה ייצוגית נגד דורדאש בבית המשפט המחוזי הפדרלי במחוז הצפוני של קליפורניה, מחלקת סן פרנסיסקו. התביעה כוללת עילת רשלנות אחת, ולפיה דורדאש לא איתרה ולא תיקנה בזמן את החולשה שדרכה חדרו התוקפים, לא הגבילה את מספר רשומות הלקוחות הלא קשורות שמערכתה מחזירה, ולא זיהתה ולא עצרה שליפה בהיקף חריג ביחס לפעילות הזמנות רגילה. לפי כתב התביעה, שירות Have I Been Pwned הודיע לאקים ב-7 בדצמבר 2026 שכתובת הדואר האלקטרוני שלו נכללה בפרצה. הדיון המקדמי בתיק נקבע ל-11 במרץ 2027.\n\nב-11 בדצמבר 2026 הגיש קרלוס אוואלוס תביעה ייצוגית בבית המשפט המחוזי הפדרלי במחוז המזרחי של ניו יורק, מחלקת סנטרל אייזליפ, בשם לקוחות שהזמינו דרך אתרי המסעדות עצמן והמשלוח בוצע על ידי דורדאש. לפי כתב התביעה, המידע האישי שנחשף לא היה מוצפן, והוא כולל בין היתר עילה של הפרת חוזה מכללא.\n\nהרקע: דורדאש דיווחה ב-3 בדצמבר 2026 כי תוקפים השתמשו בכלים אוטומטיים מבוססי בינה מלאכותית כדי לגשת למידע על לקוחות. קבוצה בשם The Cabal פרסמה דגימה של כ-6.9 מיליון רשומות, ושירות Have I Been Pwned רשם 273.9 מיליון כתובות דואר ייחודיות באירוע. עד כה לא אושרה קבוצה ייצוגית ולא הושג הסדר.",
+  "טקסט_en": "On December 8, 2026, Bernard Akem filed a class action against DoorDash in the US District Court for the Northern District of California, San Francisco Division (Case 3:26-cv-15589). The complaint brings a single negligence claim, alleging that DoorDash did not find and fix the weakness the intruders used in time, did not limit how many unrelated customer records its systems would return, and did not detect and stop retrieval at a scale far outside normal ordering activity. According to the complaint, Have I Been Pwned notified Akem on December 7, 2026 that his email address appeared in the DoorDash data. An initial case management conference is set for March 11, 2027.\n\nOn December 11, 2026, Carlos Avalos filed a class action in the US District Court for the Eastern District of New York, Central Islip Division (Case 1:26-cv-08006), on behalf of consumers who ordered through restaurants' own sites and had their deliveries handled by DoorDash. According to the complaint, the personal information exposed was not encrypted, and the suit pleads breach of implied contract among its claims.\n\nBackground: DoorDash disclosed on December 3, 2026 that intruders used automated AI tools to access customer information. A group calling itself The Cabal published a sample of about 6.9 million rows, and Have I Been Pwned listed 273.9 million unique email addresses for the incident. No class has been certified and there is no settlement.",
+  "קישור": "https://www.hallattorneys.com/dockets/doordash/01-complaint.pdf",
+  "מקורות": [
+   {
+    "url": "https://www.hallattorneys.com/dockets/doordash/01-complaint.pdf",
+    "label": "כתב התביעה (Hall Attorneys), 8 בדצמבר 2026",
+    "label_en": "Complaint (Hall Attorneys), December 8 2026"
+   },
+   {
+    "url": "https://storage.courtlistener.com/recap/gov.uscourts.nyed.555400/gov.uscourts.nyed.555400.1.0_2.pdf",
+    "label": "כתב התביעה (CourtListener), 11 בדצמבר 2026",
+    "label_en": "Complaint (CourtListener), December 11 2026"
+   },
+   {
+    "url": "https://www.courtlistener.com/docket/75466361/akem-v-doordash-inc/",
+    "label": "רישום התיק (CourtListener, ECF 4), 9 בדצמבר 2026",
+    "label_en": "Docket (CourtListener, ECF 4), December 9 2026"
+   }
+  ],
+  "source_published_date": "2026-12-08",
+  "source_date_basis": "Built from the two complaints themselves, Akem v. DoorDash in the Northern District of California filed December 8, 2026 and Avalos v. DoorDash in the Eastern District of New York filed December 11, 2026, both read directly, plus the CourtListener docket, whose ECF No. 4 of December 9, 2026 sets the initial case management conference for March 11, 2027. The January 1 referral that raised this came from Simply Wall St, which describes two new class actions but gives no case names, courts or dates, and the two suits it is describing are these December filings rather than anything filed this week, which is why the card goes in at the December 8 source date with no push. On the allegations: the referral's mention of inadequate encryption is pleaded in the Avalos complaint, while the Akem complaint rests on negligence alone and does not turn on encryption, so the card keeps the two separate. No prior card covers the litigation; dedup over DoorDash returns the December 3 disclosure, n-8861, and the December 7 Have I Been Pwned count, n-11771, and nothing on a suit. No damages figure is stated because neither complaint puts a number on the class claims. Far more than 18 hours old, so it is a history insert.",
+  "תאריך": "2026-12-08",
+  "הועלה": "2027-01-01 19:27",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "DASH"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "0a4cc5aedebb4606e26c1e4bb00eae5c2a0a4cd3fa43a7b82b9a6ab61f503c84"
+   }
+  }
  }
 ]
