@@ -8311,7 +8311,17 @@
       "author": "Muse",
       "lang": "en",
       "readMinutes": 4,
-      "featured": true
+      "featured": true,
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026123100/googl-2027-01-01-1300-en-be741db833a11fe2a49053f6ccdea65bd4e9868ee2769edbcaefb0fa15f04f1b-summary.mp3",
+          "durationSeconds": 27.674
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026123100/googl-2027-01-01-1300-en-be741db833a11fe2a49053f6ccdea65bd4e9868ee2769edbcaefb0fa15f04f1b-full.mp3",
+          "durationSeconds": 234.242
+        }
+      }
     }
   ]
 }
