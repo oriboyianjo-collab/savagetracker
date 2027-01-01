@@ -9717,7 +9717,17 @@
       "summary": "Clone Robotics says Torso 4, a legless upper body pulled by fluid-driven artificial muscles, is hardware ready after a redesign of its muscles, valves, joints and sensors. Enterprise buyers would pay for stationary two-handed work, yet the company names no customer, task, payload or price, and its video leans on a human operator. A named production task with repeatability, force and endurance figures by June 30, 2027 would separate a manufacturable platform from a better instrumented demonstration.",
       "ticker": "Private",
       "time": "21:00",
-      "title": "Clone Robotics (Private) makes its muscle-driven Torso 4 measurable, but no customer or price is named yet"
+      "title": "Clone Robotics (Private) makes its muscle-driven Torso 4 measurable, but no customer or price is named yet",
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio-2026123100/clone-robotics-torso-4-2027-01-01-en-3f599b3aea126e2bfda369cafa03ce1c43868c9fe9e3aadaf7969fbe91a75f42-summary.mp3",
+          "durationSeconds": 32.526
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio-2026123100/clone-robotics-torso-4-2027-01-01-en-3f599b3aea126e2bfda369cafa03ce1c43868c9fe9e3aadaf7969fbe91a75f42-full.mp3",
+          "durationSeconds": 292.58
+        }
+      }
     }
   ]
 }
