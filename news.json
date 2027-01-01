@@ -76184,5 +76184,48 @@
     "source_hash": "1b569281590f36534452e517431b01e2c8c11a5295a212d5a406bba4f1189b82"
    }
   }
+ },
+ {
+  "מזהה": "n-17117",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "אוקראינה ורוסיה: הפסקת האש של ראש השנה פגה בלי הארכה, ורוסיה דחתה את הקריאות להאריכה",
+  "כותרת_en": "Ukraine and Russia: the New Year truce expired without an extension, and Russia rejected calls to extend it",
+  "summary": "אוקראינה ורוסיה: הפסקת האש של ראש השנה פגה בלי הארכה, ורוסיה דחתה את הקריאות להאריכה",
+  "summary_en": "Ukraine and Russia: the New Year truce expired without an extension, and Russia rejected calls to extend it",
+  "טקסט": "הפסקת האש השנייה מבין שלוש הפסקות אש דו-יומיות בתיווך ארה\"ב בין רוסיה לאוקראינה פגה ב-1 בינואר 2027 בשעה 21:01 לפי שעון גריניץ' (00:01 בשבת לפי שעון מוסקבה), אחרי שתי יממות, לאחר שנכנסה לתוקף ב-30 בדצמבר בשעה 21:00, ולא הוארכה. לפי BBC, אוקראינה ושותפותיה המרכזיות באירופה קראו להאריך את הפסקות האש של תקופת החגים, ורוסיה דחתה עד כה את הרעיון. הפסקת האש השלישית אמורה להיכנס לתוקף ב-6 בינואר לקראת חג המולד האורתודוקסי, ולפי הגרדיאן היא תימשך בין 6 ל-8 בינואר.\n\nלפי הצבא האוקראיני, שישה אזרחים נהרגו ו-15 נפצעו במהלך הפסקת האש, ורוסיה הפרה אותה 5,276 פעמים בתקיפות כטב\"מים ובהפגזות. משרד ההגנה הרוסי האשים בתגובה את קייב ב-420 הפרות. לפי BBC, אוקראינה דיווחה על יותר מ-4,600 תקיפות כטב\"מים ועל 990 מקרי הפגזה, ושני הצדדים טענו כי עמדו בהפסקת האש. לא דווח על תקיפות אוויריות משמעותיות: לפי הגרדיאן, פיקוד אירופה של צבא ארה\"ב אישר פעילות לאורך קו המגע אך לא רשם תקיפות ארוכות טווח, ובקייב עברו שני לילות בלי אזעקות.",
+  "טקסט_en": "The second of three US-brokered two-day truces between Russia and Ukraine expired at 21:01 GMT on January 1, 2027 (00:01 on Saturday in Moscow), two days after it took effect at 21:00 GMT on December 30, and was not extended. According to the BBC, Ukraine and key European partners called for the holiday ceasefires to be extended, and Russia has so far rejected the idea. The third truce is due on January 6 for Orthodox Christmas, and according to the Guardian it will run from January 6 to 8.\n\nAccording to Ukraine's military, six civilians were killed and 15 wounded during the truce, and Russia violated it 5,276 times with drone strikes and shelling. Russia's defence ministry accused Kyiv of 420 breaches in response. According to the BBC, Ukraine reported more than 4,600 drone attacks and 990 cases of shelling, and both sides said they had observed the truce. No major air strikes were reported: according to the Guardian, US European Command confirmed activity along the contact line but recorded no long-range strikes, and Kyiv had two nights without air raid sirens.",
+  "קישור": "https://www.bbc.co.uk/news/articles/ckq6692g1yg4o",
+  "מקורות": [
+   {
+    "url": "https://www.bbc.co.uk/news/articles/ckq6692g1yg4o",
+    "label": "BBC, 1 בינואר 2027",
+    "label_en": "BBC, January 1 2027"
+   },
+   {
+    "url": "https://www.theguardian.com/world/2027/jan/01/russia-violated-new-year-ceasefire-killing-six-people-says-ukraine",
+    "label": "הגרדיאן, 1 בינואר 2027",
+    "label_en": "The Guardian, January 1 2027"
+   },
+   {
+    "url": "https://www.politico.eu/article/russia-is-breaking-ceasefire-ukraine-says/",
+    "label": "פוליטיקו, 1 בינואר 2027",
+    "label_en": "Politico, January 1 2027"
+   }
+  ],
+  "source_published_date": "2027-01-01",
+  "source_date_basis": "Built from the BBC's January 1 report, the Guardian's January 1 report and the Politico report of the same day, all read directly. AP is not cited: the AP article on this truce is already a source on n-17081, published earlier today, and the guard rejects a second card on the same URL, so the AP paragraph on the Moscow-time window was dropped rather than the card held; the window it described is already in the first paragraph from the BBC and the Guardian (21:00 GMT Wednesday start, 21:01 GMT Friday end, 00:01 Saturday in Moscow). The lapse is the new stage: the archive already has the second truce taking effect as n-16882, the mutual accusations and the prisoner exchange as n-16994, Sybiha's call for an extension as n-17027 and the casualty and violation counts as n-17081, and the first truce lapsing as n-16553, but nothing on this one expiring. The casualty figures and the violation counts are repeated only as context for the lapse. One thing worth knowing about the numbers: the Ukrainian violation count varies between the BBC's account of more than 4,600 drone attacks plus 990 shelling cases and the Guardian's 5,276 total, and the card uses the Guardian's total with the BBC's breakdown because they come from the same Ukrainian military statement. Fresh, so it pushes.",
+  "תאריך": "2027-01-01",
+  "הועלה": "2027-01-01 23:24",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "222c03e8af0107aff92a56f8300876142eb398550310ed4cc92949a691a0677e"
+   }
+  }
  }
 ]
