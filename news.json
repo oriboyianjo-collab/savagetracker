@@ -75759,5 +75759,48 @@
     "source_hash": "eb743627550db0d37453f364697acb50109cb0206459af8b7fdb6301a72e3121"
    }
   }
+ },
+ {
+  "מזהה": "n-17106",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "ארה\"ב: CENTCOM אומר שכוחותיו הסיטו 323 כלי שיט והשביתו 17 במהלך 2026 באכיפת המצור על איראן",
+  "כותרת_en": "US: CENTCOM says its forces redirected 323 vessels and disabled 17 in 2026 while enforcing the blockade on Iran",
+  "summary": "ארה\"ב: CENTCOM אומר שכוחותיו הסיטו 323 כלי שיט והשביתו 17 במהלך 2026 באכיפת המצור על איראן",
+  "summary_en": "US: CENTCOM says its forces redirected 323 vessels and disabled 17 in 2026 while enforcing the blockade on Iran",
+  "טקסט": "**Not verified against a primary source**\n\nפיקוד המרכז של צבא ארה\"ב (CENTCOM) מסר ב-1 בינואר 2027, בציוץ בחשבון X, כי במהלך 2026 כוחותיו הסיטו 323 כלי שיט מסחריים והשביתו 17 כלי שיט בעת שאכפו את המצור הימי על איראן, והוסיף כי \"האכיפה הבלתי מתפשרת של הצבא האמריקאי נמשכת\". לפי ההודעה, יותר מ-20 ספינות מלחמה של הצי האמריקאי תומכות במשימות הפיקוד באזור, ובהן המצור.\n\nלפי CENTCOM, נושאת המטוסים תיאודור רוזוולט (CVN 71) והמשחתת החמושה בטילים מונחים דונלד קוק (DDG 75) פועלות בים הערבי. לפי Iran International, ארה\"ב הטילה את המצור ב-13 באפריל 2026, הסירה אותו ביוני לאחר הסכם ביניים עם טהראן, והחזירה אותו ב-14 ביולי לאחר שההסכם קרס.\n\nמדובר בנתונים שמסר הפיקוד על פעילותו שלו, ולא באימות עצמאי של מספר כלי השיט שהוסתו או הושבתו.",
+  "טקסט_en": "**Not verified against a primary source**\n\nUS Central Command (CENTCOM) said on January 1, 2027, in a post on X, that during 2026 its forces redirected 323 commercial vessels and disabled 17 while enforcing the naval blockade on Iran, adding that \"the US military's ironclad enforcement continues.\" According to the statement, more than 20 US Navy warships are supporting the command's missions in the region, including the blockade.\n\nAccording to CENTCOM, the aircraft carrier USS Theodore Roosevelt (CVN 71) and the guided-missile destroyer USS Donald Cook (DDG 75) are operating in the Arabian Sea. According to Iran International, the United States imposed the blockade on April 13, 2026, lifted it in June after an interim deal with Tehran, and reinstated it on July 14 after the deal collapsed.\n\nThese are figures the command published about its own operations, not an independent verification of how many vessels were redirected or disabled.",
+  "קישור": "https://www.kurdistan24.net/en/story/964331/centcom-reports-redirecting-323-vessels-in-iran-blockade",
+  "מקורות": [
+   {
+    "url": "https://www.kurdistan24.net/en/story/964331/centcom-reports-redirecting-323-vessels-in-iran-blockade",
+    "label": "Kurdistan24, 1 בינואר 2027",
+    "label_en": "Kurdistan24, January 1 2027"
+   },
+   {
+    "url": "https://www.jpost.com/middle-east/article-920054",
+    "label": "ג'רוזלם פוסט, 1 בינואר 2027",
+    "label_en": "The Jerusalem Post, January 1 2027"
+   },
+   {
+    "url": "https://www.iranintl.com/en/202701018417",
+    "label": "Iran International, 1 בינואר 2027",
+    "label_en": "Iran International, January 1 2027"
+   }
+  ],
+  "source_published_date": "2027-01-01",
+  "source_date_basis": "Built from CENTCOM's post on X as carried by Kurdistan24, The Jerusalem Post and Iran International, all of January 1, 2027. The post itself is on X, which I cannot open, so the card carries the marker and attributes the figures to the command. Two things I checked before carding: the numbers are a full-year 2026 total rather than an incident count, and the December 22 card on the Ken G disabling, n-16094, already carried a running figure of 175 vessels redirected since July, so the new number is a year-end tally from the same source and not a contradiction; the card does not try to reconcile the two, since only one of them is scoped to the full year. The blockade timeline, April 13, lifted in June, reinstated July 14, comes from Iran International rather than from CENTCOM. Trump's remarks that no strike is imminent are already on the Iran talks card, n-17045, so this card stays on the military accounting. Dedup over CENTCOM returns the December 9 shipping statistics and the December 22 Ken G release, and nothing on a year-end enforcement statement, so it is new. Fresh, so it pushes.",
+  "תאריך": "2027-01-01",
+  "הועלה": "2027-01-01 18:38",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "d0e9f40fdd3d7eb7f285962b83060747e67ea69783ce971984a1c460032bd4af"
+   }
+  }
  }
 ]
