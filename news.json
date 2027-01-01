@@ -75114,5 +75114,38 @@
     "source_hash": "c44fe94856fc3db82028d48c40ae6dd4b52dce31fc9d847c6f7df4245e6b2938"
    }
   }
+ },
+ {
+  "מזהה": "n-17089",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "ארה\"ב: רוביו אומר שהתקשורת עם אריתריאה התרחבה ומגן על הסרת הסנקציות, על רקע המתיחות עם אתיופיה",
+  "כותרת_en": "US: Rubio says communication with Eritrea has widened and defends the sanctions relief, amid tension with Ethiopia",
+  "summary": "ארה\"ב: רוביו אומר שהתקשורת עם אריתריאה התרחבה ומגן על הסרת הסנקציות, על רקע המתיחות עם אתיופיה",
+  "summary_en": "US: Rubio says communication with Eritrea has widened and defends the sanctions relief, amid tension with Ethiopia",
+  "טקסט": "**Not verified against a primary source**\n\nב-17 באוקטובר 2026 אמר מזכיר המדינה של ארצות הברית, מרקו רוביו, כי התקשורת בין וושינגטון לאסמרה הפכה תכופה יותר בחודשים שקדמו לדבריו, והגן על הסרת סנקציות מסוימות מעל אריתריאה. את הדברים אמר לעיתונאים בבסיס ג'וינט בייס אנדרוז שבמרילנד, כך לפי דיווח בקרטום וייר.\n\nרוביו דחה את הטענה שהסרת הסנקציות היא שאפשרה את ההסלמה, והציג את הקשר המתגבר עם אריתריאה כמרכיב בניסיון האמריקאי למנוע התרחבות של עימות אזורי. לדבריו, שמירה על ערוצי דיאלוג עם ממשלות יריבות חשובה לכל מי שמבקש לתווך או להפחית מתיחות, והוא הודה שארצות הברית מעורבת עדיין הרבה יותר באתיופיה מאשר באריתריאה.\n\nהדברים נאמרו על רקע מתיחות גוברת בין אתיופיה לאריתריאה, לאחר חידוש הלחימה בצפון אתיופיה והאשמות על תנועות צבאיות לאורך הגבול המשותף. ב-18 בספטמבר 2026 הודיע משרד האוצר האמריקאי, דרך הרשות לפיקוח על נכסים זרים, על סיום מצב החירום הלאומי שהוכרז לפי צו נשיאותי 14046, ועל הסרת הסנקציות מכוחות ההגנה של אריתריאה ומגופים נוספים.\n\nהמשך לידיעה n-17088",
+  "טקסט_en": "**Not verified against a primary source**\n\nOn October 17, 2026, US Secretary of State Marco Rubio said that communication between Washington and Asmara had become more frequent over the preceding months, and defended the removal of certain sanctions on Eritrea. He spoke to journalists at Joint Base Andrews in Maryland, according to a report by Khartoum Wire.\n\nRubio rejected the suggestion that removing the sanctions was responsible for the escalation, and presented the widening contact with Eritrea as one component of the American effort to prevent a wider regional conflict. He said keeping channels open with rival governments matters for anyone seeking to mediate or reduce tension, and acknowledged that the United States remains considerably more engaged with Ethiopia than with Eritrea.\n\nThe remarks came against mounting tension between Ethiopia and Eritrea after renewed fighting in northern Ethiopia and accusations of military movements along their shared border. On September 18, 2026, the US Treasury Department's Office of Foreign Assets Control announced the termination of the national emergency declared under Executive Order 14046 and the lifting of sanctions on Eritrea's Defense Forces and other entities.\n\nFollow-up to n-17088",
+  "קישור": "https://khartoumwire.com/2026/10/rubio-reveals-increased-us-contacts-with-eritrea-as-washington-defends/",
+  "מקורות": [
+   {
+    "url": "https://khartoumwire.com/2026/10/rubio-reveals-increased-us-contacts-with-eritrea-as-washington-defends/",
+    "label": "קרטום וייר, 18 באוקטובר 2026",
+    "label_en": "Khartoum Wire, October 18 2026"
+   }
+  ],
+  "source_published_date": "2026-10-17",
+  "source_date_basis": "Read from Khartoum Wire's report of the secretary of state's remarks at Joint Base Andrews, which gives the venue, the date, the substance on increased contacts, the rejection of the claim that sanctions relief caused the escalation, and the September 18 OFAC action under Executive Order 14046. No transcript of the remarks was read, so the card carries the marker. This is the October follow-up the publisher asked for, in the arc that began with the April Cairo talks; the September card in the same arc is p2167-13395, and the closing line to it is missing because its archive ID does not exist yet. Dedup over Eritrea, Asmara and Afwerki was empty before this arc, so this is a backfill at its source date with no push.",
+  "תאריך": "2026-10-17",
+  "הועלה": "2027-01-01 14:41",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "705ffc97e5603da9042a2085fd31d4157509ac9fc79e3555d3acafb81a3fbd85"
+   }
+  }
  }
 ]
