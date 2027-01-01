@@ -76111,5 +76111,78 @@
     "source_hash": "5f0a858730ddeacf747990acd26bca38fc5cad4b923284a68a1492f0a05ecc5f"
    }
   }
+ },
+ {
+  "מזהה": "n-17115",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "הורמוז: UKMTO מדווח שמטען לא מזוהה פגע במכלית במיצר, מצב הצוות לא אושר",
+  "כותרת_en": "Hormuz: UKMTO reports an unidentified projectile struck a tanker in the strait, crew status unconfirmed",
+  "summary": "הורמוז: UKMTO מדווח שמטען לא מזוהה פגע במכלית במיצר, מצב הצוות לא אושר",
+  "summary_en": "Hormuz: UKMTO reports an unidentified projectile struck a tanker in the strait, crew status unconfirmed",
+  "טקסט": "**Not verified against a primary source**\n\nמרכז המסחר הימי הבריטי (UKMTO) מסר ב-1 בינואר 2027 כי קיבל דיווח מאוחר ממקור מאומת שלפיו טיל או מטען לא מזוהה פגע במכלית שהייתה בדרכה במיצר הורמוז. לפי Iran International, האירוע התרחש ביום חמישי, 31 בדצמבר 2026, ומצב הצוות והיקף הנזק למכלית טרם אושרו. המרכז הימי המליץ לכלי שיט באזור להפליג בזהירות ולדווח על פעילות חשודה.\n\nההודעה אינה נוקבת בשם המכלית, בדגלה או בגורם שירה. מסיבה זו לא ניתן עדיין לקבוע אם מדובר בכלי שיט נפרד מהמכלית MT AL FAYA, שעליה דיווחה הודו כי נפגעה מפגיעת טיל ב-31 בדצמבר בדרכה לפוג'יירה לפני מעבר בהורמוז, ואשר שלושה מאנשי צוותה, ובהם שני ימאים הודים, מוגדרים נעדרים. כמו כן לא ניתן לקבוע אם מדובר באירוע שאליו מתייחסת הודעת UKMTO על פיצוץ בצד השמאלי של מכלית כתשעה מיילים ימיים מצפון לצוהר שבעומאן, בשעה 22:56 לפי שעון גריניץ' ב-31 בדצמבר.\n\nמאז פרוץ המלחמה בין ארה\"ב וישראל לאיראן ב-28 בפברואר 2026 נפגעו כלי שיט רבים באזור. ב-16 בדצמבר פגעו כטב\"מים בשלוש מכליות ליד פוג'יירה שבאיחוד האמירויות, ולפי המרכז המשותף למידע ימי נפגעו 22 כלי שיט בהורמוז במהלך דצמבר.",
+  "טקסט_en": "**Not verified against a primary source**\n\nThe UK Maritime Trade Operations centre said on January 1, 2027 that it had received a delayed report from a verified source that an unidentified projectile struck a tanker transiting the Strait of Hormuz. According to Iran International, the incident took place on Thursday, December 31, 2026, and the condition of the crew and the extent of any damage to the vessel remain unconfirmed. UKMTO advised vessels in the area to exercise caution and report suspicious activity.\n\nThe advisory does not name the tanker, its flag or the party that fired. For that reason it cannot yet be established whether this is a vessel separate from the MT AL FAYA, which India said was struck by a projectile on December 31 while heading for Fujairah ahead of a transit of the Strait of Hormuz and whose three missing crew members include two Indian seafarers. Nor can it be established whether this is the incident behind UKMTO's earlier report of an explosion on the port side of a tanker about nine nautical miles north of Sohar, Oman, at 2256 GMT on December 31.\n\nSince the war between the United States and Israel and Iran began on February 28, 2026, numerous vessels have been hit in the area. Drones hit three tankers off Fujairah in the United Arab Emirates on December 16, and the Joint Maritime Information Center counted 22 vessels hit in Hormuz during December.",
+  "קישור": "https://www.iranintl.com/en/202701013037",
+  "מקורות": [
+   {
+    "url": "https://www.iranintl.com/en/202701013037",
+    "label": "Iran International, 1 בינואר 2027",
+    "label_en": "Iran International, January 1 2027"
+   }
+  ],
+  "source_published_date": "2027-01-01",
+  "source_date_basis": "Built from Iran International's January 1 report, which relays the UKMTO advisory; I could not open the UKMTO notice itself, which is why the card carries the marker and attributes every fact to the agency through that report. The reason the card exists at all is that this is a third distinct advisory: UKMTO's notice on the Sohar explosion is already carded as n-17082, the MT AL FAYA strike with the three missing seafarers is carded as n-17044, and this one is a delayed report of a vessel struck while transiting the Strait of Hormuz, which is a different location from either. The reason for the caveat is that UKMTO names no vessel, so I cannot rule out that it is the same ship as AL FAYA, and the card says so plainly rather than implying a third ship is confirmed. If a vessel name or a flag emerges I will correct the card through the edit path.",
+  "תאריך": "2027-01-01",
+  "הועלה": "2027-01-01 23:14",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "a4621bb6dc240de6f8536465bcde512a8e425544e63a2f44f5b8535efb156213"
+   }
+  }
+ },
+ {
+  "מזהה": "n-17116",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "ריפבליק סרביסס (RSG): הדירקטוריון אישר תוכנית רכישה עצמית של 5 מיליארד דולר שתיכנס לתוקף ב-1 בינואר 2027",
+  "כותרת_en": "Republic Services (RSG): board authorized a $5 billion buyback effective January 1, 2027",
+  "summary": "ריפבליק סרביסס (RSG): הדירקטוריון אישר תוכנית רכישה עצמית של 5 מיליארד דולר שתיכנס לתוקף ב-1 בינואר 2027",
+  "summary_en": "Republic Services (RSG): board authorized a $5 billion buyback effective January 1, 2027",
+  "טקסט": "חברת ריפבליק סרביסס מסרה בדוח התוצאות לרבעון השלישי של 2026, שפורסם ב-29 באוקטובר 2026, כי הדירקטוריון אישר ב-28 באוקטובר תוכנית לרכישה עצמית של מניות בהיקף של 5 מיליארד דולר, שתיכנס לתוקף ב-1 בינואר 2027 ותימשך עד 31 בדצמבר 2029. לפי הדוח, נכון ל-30 בספטמבר 2026 נותרו 0.8 מיליארד דולר מסמכות הרכישה הקודמת, והם עומדים בתוקף עד 31 בדצמבר 2026.\n\nלפי הדוח, מתחילת 2026 החזירה החברה לבעלי המניות 1.43 מיליארד דולר, ובהם 848 מיליון דולר ברכישות עצמיות ו-577 מיליון דולר בדיבידנדים. ברבעון השלישי רכשה החברה 0.9 מיליון מניות תמורת 197 מיליון דולר במחיר ממוצע משוקלל של 215.18 דולר למניה, ובתשעת החודשים הראשונים של השנה 4.0 מיליון מניות תמורת 848 מיליון דולר במחיר ממוצע של 212.84 דולר.",
+  "טקסט_en": "Republic Services said in its third-quarter 2026 results release, published on October 29, 2026, that its board approved on October 28 a $5 billion share repurchase authorization effective January 1, 2027 and running through December 31, 2029. According to the release, $0.8 billion remained under the prior repurchase authorization as of September 30, 2026, and that capacity continues through December 31, 2026.\n\nAccording to the release, the company returned $1.43 billion to shareholders in the first nine months of 2026, including $848 million of share repurchases and $577 million of dividends. In the third quarter it repurchased 0.9 million shares for $197 million at a weighted average price of $215.18, and in the nine months 4.0 million shares for $848 million at an average of $212.84.",
+  "קישור": "https://investor.republicservices.com/news-releases/news-release-details/republic-services-inc-reports-third-quarter-2026-results",
+  "מקורות": [
+   {
+    "url": "https://investor.republicservices.com/news-releases/news-release-details/republic-services-inc-reports-third-quarter-2026-results",
+    "label": "ריפבליק סרביסס, 29 באוקטובר 2026",
+    "label_en": "Republic Services, October 29 2026"
+   },
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/1060391/000106039126000327/R54.htm",
+    "label": "ריפבליק סרביסס, דוח 10-Q לרבעון השלישי (SEC EDGAR), 30 באוקטובר 2026",
+    "label_en": "Republic Services, Form 10-Q for Q3 (SEC EDGAR), October 30 2026"
+   }
+  ],
+  "source_published_date": "2026-10-29",
+  "source_date_basis": "Built from Republic Services' own third-quarter release of October 29, 2026, read in full, which states that the board approved the $5 billion authorization on October 28, effective January 1, 2027 through December 31, 2029, with $0.8 billion of the prior authorization still available through the end of 2026. The referral framed this as the programme being activated on January 1, and that is a calendar consequence of the October decision rather than a new act, so the card is dated October 29, the disclosure date, and goes in as a history insert with no push. It is a genuine gap: dedup over Republic Services returns the analyst moves, the Ohio tax ruling and the city contracts, and no card on the buyback authorization or on the third-quarter results. The nine-month share count of 4.0 million and the $212.84 weighted average come from the 10-Q share repurchase table, not from the results release, so the 10-Q is cited as a second source. The dividend declared in the same release is not repeated here because it is already covered separately. If the publisher wants the third-quarter results as their own card, that is a separate build and I can do it.",
+  "תאריך": "2026-10-29",
+  "הועלה": "2027-01-01 23:14",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "RSG"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "1b569281590f36534452e517431b01e2c8c11a5295a212d5a406bba4f1189b82"
+   }
+  }
  }
 ]
