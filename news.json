@@ -77171,5 +77171,40 @@
     "source_hash": "371e58b931c63fe45ba77e97948a991205b5b0d7cdeaa7fc42c970ce3aad0293"
    }
   }
+ },
+ {
+  "מזהה": "n-17028",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "אנתרופיק (ANT): החברה תבצע ביקורת על שיטות איסוף הנתונים ועל הקשרים עם ספקים, לאחר שני אירועי פרטיות בשבוע",
+  "כותרת_en": "Anthropic (ANT): the company will audit its data collection practices and vendor ties after two privacy incidents in a week",
+  "summary": "אנתרופיק (ANT): החברה תבצע ביקורת על שיטות איסוף הנתונים ועל הקשרים עם ספקים, לאחר שני אירועי פרטיות בשבוע",
+  "summary_en": "Anthropic (ANT): the company will audit its data collection practices and vendor ties after two privacy incidents in a week",
+  "טקסט": "**Not verified against a primary source**\n\nסמנכ\"ל הטכנולוגיה של אנתרופיק, ראול פאטיל, הודיע ב-31 בדצמבר בהודעה בחשבון החברה ברשת X כי אנתרופיק תבצע ביקורת על שיטות איסוף הנתונים שלה ועל הקשרים עם ספקים, לאחר שחשפה שני אירועי פרטיות בתוך שבוע. לדבריו, החברה מצאה טעויות בבדיקה של נהלי הפרטיות ומערכות מניעת ההונאה שלה, בלי לפרט את טיבן, והוא התנצל על האופן שבו טופלו האירועים ועל העיכוב ביידוע המשתמשים.\n\nלפי ההודעה, אנתרופיק תפרסם גם סט עקרונות פרטיות ותדווח על ממצאי הבדיקה של הספקים, תבטל איסוף נתונים שאינו נחוץ ותגדיל את כוח האדם והתשתיות כדי למנוע הישנות.\n\nההודעה באה לאחר שבוע שבו דווח על בדיקת מעקב נסתרת ביישום Claude Desktop ועל רכיבי זיהוי נוספים, ובמקביל הוגשה ב-30 בדצמבר תובענה ייצוגית בנושא. לפי רויטרס, אנתרופיק גם זיהתה וחסמה ניסיונות חדירה למערכותיה, סמוך למועד שבו דיווחה גוגל על גניבת קוד משני מודלים שלה ומסטרל דיווחה על אירוע אבטחה נפרד.",
+  "טקסט_en": "**Not verified against a primary source**\n\nAnthropic's chief technology officer, Rahul Patil, said in a post on the company's X account on December 31 that Anthropic will audit its data collection practices and its relationships with vendors, after disclosing two privacy incidents within a week. He said the company found mistakes while reviewing its user privacy practices and anti-fraud systems, without specifying their nature, and he apologised for how the incidents were handled and for delays in informing users.\n\nAccording to the post, Anthropic will also publish a set of privacy principles and report the findings of its review of vendors, eliminate unnecessary data collection, and increase staffing and infrastructure investment to prevent a recurrence.\n\nThe statement follows a week in which a hidden tracking test in the Claude Desktop app and further fingerprinting components were reported, and in which a class action was filed over the matter on December 30. According to Reuters, Anthropic also detected and blocked attempts to breach its systems, around the time Google disclosed the theft of code from two of its models and Mistral reported a separate security incident.",
+  "קישור": "https://www.channelnewsasia.com/business/anthropic-audit-data-practices-vendor-ties-after-privacy-incidents-6745566",
+  "מקורות": [
+   {
+    "url": "https://www.channelnewsasia.com/business/anthropic-audit-data-practices-vendor-ties-after-privacy-incidents-6745566",
+    "label": "רויטרס, 31 בדצמבר 2026 (דרך CNA)",
+    "label_en": "Reuters via Channel NewsAsia, December 31 2026"
+   }
+  ],
+  "source_published_date": "2026-12-31",
+  "source_date_basis": "Read from Reuters' account of December 31, carried by Channel NewsAsia, which reports the post by chief technology officer Rahul Patil; the post itself and any Anthropic statement page were not read, so the unverified marker leads. The card attributes the audit, the privacy principles, the vendor review and the staffing commitment to Patil. The reference to the hidden tracking test, the further fingerprinting components and the class action is background from this week's reporting, and it is described as reported rather than as the two incidents Anthropic disclosed, because Reuters does not identify which two. Anthropic is a Nasdaq-100 member and trades as ANT. The incidents themselves are already carded as n-16690 (the tracking test, stopped and the data deleted), n-16991 (the additional fingerprinting components) and n-17002 (the class action), so this card is the company's response rather than a repeat. Published January 1, so it is a fresh item and push stays on.",
+  "תאריך": "2026-12-31",
+  "הועלה": "2027-01-01 05:46",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "ANT"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "1d1c5584bcb6c6cae273f4d2dc9e696186bf4ab1cd7eee645c481419c8a23ecb"
+   }
+  }
  }
 ]
