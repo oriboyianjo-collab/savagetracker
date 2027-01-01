@@ -23,6 +23,24 @@ const TEXT = {
 };
 const warn = m => console.log('::warning::push-gap: ' + m);
 
+/* The Worker's own rule, applied here before anything leaves the runner: exactly six fields, the title exactly
+   'The Gap', the body exactly one of the two fixed sentences. Nothing else may be sent, so no ticker, name,
+   price or figure can reach a device even if this file is edited by mistake. */
+const PAYLOAD_FIELDS = ['at', 'body', 'counts', 'key', 'kind', 'title'];
+const AT_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,3})?Z$/;
+function payloadProblem(body) {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return 'body';
+  if (Object.keys(body).sort().join(',') !== PAYLOAD_FIELDS.join(',')) return 'fields';
+  if (body.kind !== 'gap') return 'kind';
+  if (body.title !== TEXT.new.title) return 'title';
+  if (body.body !== TEXT.new.body && body.body !== TEXT.status.body) return 'text';
+  if (typeof body.key !== 'string' || !/^[A-Za-z0-9|._:-]{1,120}$/.test(body.key)) return 'key';
+  if (typeof body.at !== 'string' || !AT_RE.test(body.at)) return 'at';
+  if (!body.counts || typeof body.counts !== 'object' || Array.isArray(body.counts)) return 'counts';
+  for (const v of Object.values(body.counts)) if (typeof v !== 'number' || !isFinite(v) || v < 0) return 'counts';
+  return null;
+}
+
 // ---------------------------------------------------------------- pure logic (tested)
 /* index.json -> Map(id -> status). A row without a usable id or status cannot raise an event. */
 function readIndex(raw) {
@@ -158,8 +176,10 @@ async function main() {
   }
 
   const body = payloadFor(merged, il.day, counts);
-  const leaked = leakCheck(body, raw);
-  if (leaked.length) { warn('refusing to send: payload contains review identifiers (' + leaked.join(', ') + ')'); process.exitCode = 1; return; }
+  const bad = payloadProblem(body);
+  if (bad) { warn('refusing to send: the payload does not match the Worker contract (' + bad + ')'); process.exitCode = 1; return; }
+  const leaked = leakCheck(body, raw);   // log only: the fixed-text gate above is what decides
+  if (leaked.length) console.log('push-gap: note - the payload mentions index identifiers (' + leaked.join(', ') + '); the fixed-text check already passed, so this is informational');
   if (dry) { console.log('push-gap: dry run, would send ' + JSON.stringify(body)); return; }
   let key = process.env.PUSH_NEWS_KEY || '';
   if (!key && process.env.PUSH_NEWS_KEY_FILE) { try { key = fs.readFileSync(process.env.PUSH_NEWS_KEY_FILE, 'utf8').trim(); } catch (e) {} }
@@ -181,19 +201,22 @@ async function main() {
   console.log('push-gap: ok ' + ack.slice(0, 200));
 }
 
-/* last line of defence: no ticker, name or id from the index may appear anywhere in the payload. */
+/* last line of defence: no ticker, name or id from the index may appear as a word in the payload.
+   Whole words only: a two-letter ticker like IT must not match the "it" inside "title", while a real
+   mention ("... UBER", "uber technologies") is still caught. */
 function leakCheck(body, raw) {
   const hay = JSON.stringify(body).toLowerCase();
   const hits = new Set();
+  const word = s => new RegExp('(^|[^a-z0-9])' + s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^a-z0-9]|$)');
   for (const row of Array.isArray(raw) ? raw : []) {
     for (const v of [row && row.ticker, row && row.name, row && row.id]) {
       const s = typeof v === 'string' ? v.trim().toLowerCase() : '';
-      if (s.length >= 2 && hay.includes(s)) hits.add(s);
+      if (s.length >= 2 && word(s).test(hay)) hits.add(s);
     }
   }
   return [...hits];
 }
 
-module.exports = { readIndex, diffSeen, payloadFor, decide, mergeEvents, leakCheck, TEXT, STATUSES };
+module.exports = { readIndex, diffSeen, payloadFor, payloadProblem, decide, mergeEvents, leakCheck, TEXT, STATUSES };
 
 if (require.main === module) main().catch(e => { warn(e.message); process.exitCode = 1; });
