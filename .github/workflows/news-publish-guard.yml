@@ -1,0 +1,34 @@
+name: News publish guard
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'news.json'
+      - 'news-archive-frozen/**'
+      - 'scripts/news-publish-guard.cjs'
+      - '.github/workflows/news-publish-guard.yml'
+  pull_request:
+    paths:
+      - 'news.json'
+      - 'news-archive-frozen/**'
+      - 'scripts/news-publish-guard.cjs'
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Regression tests
+        run: node tests/news-publish-guard-regressions.mjs
+      - name: Guard the published feed and the newest row
+        run: node scripts/news-publish-guard.cjs

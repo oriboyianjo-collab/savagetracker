@@ -6,6 +6,7 @@ const { FOLDER, MANIFEST, LINKS, PAGE_SIZE, sha, rowId, numericId, json, pageId,
   linksBytes, readFrozen, validateFrozen, unionInOriginalOrder } = require('./news-frozen.cjs');
 
 const KEEP = 2000, LIMIT = 6000000, NEWS = 'news.json';
+const guard = require('./news-publish-guard.cjs');
 const formats = {
   compact: json,
   default: rows => json(rows).replace(/"(?:\\.|[^"\\])*"|[,:]/gs, s => s.length === 1 ? s + ' ' : s),
@@ -91,6 +92,13 @@ function planSplit(bytes, frozen, initial = false) {
   const prior = new Map((frozen?.pages || []).map(p => [p.file, p.raw]));
   const plannedFrozen = validateFrozen(changes.get(MANIFEST), f => changes.get(f) ?? prior.get(f));
   const plannedNews = readNews(changes.get(NEWS));
+  // Every path that rewrites news.json runs the publish guard first. A rollover never adds or edits a
+  // card, so the flag sweep is the relevant check, over the whole live feed (the rows it keeps and the
+  // rows it moves). Missing flags on a row that predates the convention are not a rollover's business
+  // (requireFlags false); a push-ON row carrying history_insert true is, because the split would carry
+  // that row into the archive still muted.
+  const guardProblems = guard.feedFlagProblems(news.items, { requireFlags: false });
+  check(guardProblems.length === 0, 'news.json fails the publish guard; refusing to roll over:\n  ' + guardProblems.join('\n  '));
   const proof = verifyPlan(before, plannedNews, plannedFrozen, maxId);
   return { changes, before, maxId, proof, beforeItems: news.items.length, afterItems: kept.length,
     format: news.format, frozenPages: pages.length, frozenItems: plannedFrozen.items.length };

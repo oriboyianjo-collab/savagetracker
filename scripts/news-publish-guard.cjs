@@ -17,16 +17,36 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 
-// Compare links loosely enough to catch the same page in two shapes:
-// protocol, www, trailing slash, query string and a /default.aspx suffix are not a different page.
+// Compare links loosely enough to catch the same page in two shapes, but never so loosely that two
+// different articles collide. Scheme, www, trailing slash, fragment, a /default.aspx or /index.htm
+// suffix and tracking parameters are not a different page. Every other query parameter is kept,
+// because plenty of sites name the article in the query (?id=, ?p=, ?articleId=, ?story=).
+// 'utm' on its own is not a standard name but does appear in the wild and never identifies a page.
+const TRACKING_PARAMS = new Set(['fbclid', 'gclid', 'dclid', 'gclsrc', 'msclkid', 'mc_cid', 'mc_eid',
+  'yclid', 'igshid', 'mkt_tok', '_hsenc', '_hsmi', 'cmpid', 'ncid', 'sref', 'ref', 'src', 'utm']);
+const isTracking = (k) => k.startsWith('utm_') || TRACKING_PARAMS.has(k);
+
 function normUrl(u) {
   if (!u) return '';
-  let s = String(u).trim().toLowerCase();
-  s = s.replace(/^https?:\/\//, '').replace(/^www\./, '');
-  s = s.split('#')[0].split('?')[0];
-  s = s.replace(/\/default\.aspx$/, '').replace(/\/index\.htm(l)?$/, '');
-  s = s.replace(/\/+$/, '');
-  return s;
+  let s = String(u).trim();
+  s = s.replace(/^https?:\/\//i, '').replace(/^www\./i, '');
+  const hash = s.indexOf('#');
+  if (hash >= 0) s = s.slice(0, hash);
+  let query = '';
+  const q = s.indexOf('?');
+  if (q >= 0) { query = s.slice(q + 1); s = s.slice(0, q); }
+  s = s.replace(/\/default\.aspx$/i, '').replace(/\/index\.htm(l)?$/i, '').replace(/\/+$/, '');
+  const kept = [];
+  for (const pair of query.split('&')) {
+    if (!pair) continue;
+    const rawKey = pair.split('=')[0] || '';
+    let key = rawKey;
+    try { key = decodeURIComponent(rawKey); } catch (e) { /* keep the raw key */ }
+    if (!key || isTracking(key.toLowerCase())) continue;
+    kept.push(pair);
+  }
+  kept.sort();
+  return (s.toLowerCase() + (kept.length ? '?' + kept.join('&') : '')).toLowerCase();
 }
 
 function urlsOf(row) {
@@ -36,25 +56,31 @@ function urlsOf(row) {
   return out.map(normUrl).filter(Boolean);
 }
 
-// A push-ON row (suppress_push false) is by definition not a historical insert.
-// A backfill or a scorer-muted row (suppress_push true) may be either.
-function flagProblems(row) {
+// Rows published before the guard existed that carry suppress_push false with history_insert true and
+// that provably never pushed (checked against their own push-news runs: n-16649 on 52506663994 and
+// 52707085020, n-16728 on 52702803757, all "nothing to send"). Listed here so the sweep is green today;
+// the list is closed, and a new row with the same pair is still a failure.
+const LEGACY_FLAG_ALLOWLIST = new Set(['n-16649', 'n-16728']);
+
+function flagProblems(row, opts = {}) {
   const problems = [];
   const id = (row && row['מזהה']) || '?';
   const suppress = row ? row.suppress_push : undefined;
   const history = row ? row.history_insert : undefined;
-  if (suppress === false && history === true) {
+  if (suppress === false && history === true && !(opts.allowLegacy && LEGACY_FLAG_ALLOWLIST.has(id))) {
     problems.push(id + ': push-ON row (suppress_push false) carries history_insert true; the push filter suppresses it and no notification goes out');
   }
-  if (suppress === undefined || history === undefined) {
+  if (opts.requireFlags !== false && (suppress === undefined || history === undefined)) {
     problems.push(id + ': missing suppress_push or history_insert; every published row must state both');
   }
   return problems;
 }
 
-function feedFlagProblems(rows) {
+function feedFlagProblems(rows, opts = {}) {
   const problems = [];
-  for (const row of rows || []) problems.push(...flagProblems(row));
+  for (const row of rows || []) {
+    problems.push(...flagProblems(row, { allowLegacy: opts.allowLegacy !== false, requireFlags: opts.requireFlags !== false }));
+  }
   return problems;
 }
 
@@ -120,10 +146,12 @@ function main(argv) {
   if (rowId && !row) problems.push(rowId + ': not found in ' + newsPath);
   if (row) problems.push(...duplicateProblems(row, news.concat(archive)));
   for (const p of problems) console.log('FAIL ' + p);
+  const legacy = news.filter((r) => LEGACY_FLAG_ALLOWLIST.has(r['מזהה']) && r.suppress_push === false && r.history_insert === true).length;
+  if (legacy) console.log('allowlisted legacy rows: ' + legacy + ' (' + [...LEGACY_FLAG_ALLOWLIST].join(', ') + ')');
   console.log(problems.length ? problems.length + ' PROBLEMS' : 'GUARD OK (' + news.length + ' feed rows, ' + archive.length + ' archive rows)');
   return problems.length ? 1 : 0;
 }
 
-module.exports = { normUrl, urlsOf, flagProblems, feedFlagProblems, duplicateProblems, loadRows, loadArchive, checkPublish };
+module.exports = { normUrl, urlsOf, flagProblems, feedFlagProblems, duplicateProblems, loadRows, loadArchive, checkPublish, LEGACY_FLAG_ALLOWLIST };
 
 if (require.main === module) process.exit(main(process.argv.slice(2)));

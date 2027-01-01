@@ -111,5 +111,48 @@ const ARCHIVE = [
   ok('10: reusing an existing ID is not reported as a link duplicate (it is filtered as self)', r.ok, JSON.stringify(r.problems));
 }
 
+// 11. Query parameters that identify the article are part of the identity: ?id=1 and ?id=2 are two
+//     different pages and must not be reported as duplicates.
+{
+  const a = row({ 'מזהה': 'n-600', 'תאריך': '2027-01-01', suppress_push: false, history_insert: false,
+                  'קישור': 'https://example.com/story?id=1' });
+  const b = row({ 'מזהה': 'n-601', 'תאריך': '2027-01-01', suppress_push: false, history_insert: false,
+                  'קישור': 'https://example.com/story?id=2' });
+  const r = guard.checkPublish(b, { news: [a], archive: [] });
+  ok('11: two articles differing only by ?id= are not duplicates', r.ok, JSON.stringify(r.problems));
+}
+
+// 12. The same article with and without tracking parameters is one page.
+{
+  const plain = row({ 'מזהה': 'n-602', 'תאריך': '2027-01-01', suppress_push: false, history_insert: false,
+                      'קישור': 'https://example.com/story?id=7' });
+  const tracked = row({ 'מזהה': 'n-603', 'תאריך': '2027-01-01', suppress_push: true, history_insert: true,
+                        'קישור': 'https://www.example.com/story?utm_source=x&id=7&fbclid=abc&ref=feed#top' });
+  const r = guard.checkPublish(tracked, { news: [plain], archive: [] });
+  ok('12: tracking parameters are stripped and the same article is a duplicate', !r.ok, JSON.stringify(r.problems));
+}
+
+// 13. A non-tracking parameter is not stripped: ?p=1 and ?p=2 stay distinct.
+{
+  const a = row({ 'מזהה': 'n-604', 'תאריך': '2027-01-01', suppress_push: false, history_insert: false,
+                  'קישור': 'https://example.com/news?p=1&utm_campaign=y' });
+  const b = row({ 'מזהה': 'n-605', 'תאריך': '2027-01-01', suppress_push: false, history_insert: false,
+                  'קישור': 'https://example.com/news?p=2' });
+  ok('13: ?p=1 and ?p=2 are not duplicates', guard.checkPublish(b, { news: [a], archive: [] }).ok);
+}
+
+// 14. The two known legacy rows are allowlisted in the sweep, a third one is not.
+{
+  const legacyFeed = [
+    row({ 'מזהה': 'n-16649', suppress_push: false, history_insert: true, 'קישור': 'https://example.com/l1' }),
+    row({ 'מזהה': 'n-16728', suppress_push: false, history_insert: true, 'קישור': 'https://example.com/l2' }),
+    row({ 'מזהה': 'n-99999', suppress_push: false, history_insert: true, 'קישור': 'https://example.com/l3' }),
+  ];
+  const p = guard.feedFlagProblems(legacyFeed);
+  ok('14: only the named legacy rows are allowlisted', p.length === 1 && p[0].includes('n-99999'), JSON.stringify(p));
+  ok('14b: with the allowlist off, all three are reported', guard.feedFlagProblems(legacyFeed, { allowLegacy: false }).length === 3);
+  ok('14c: the allowlist is exactly the two rows', [...guard.LEGACY_FLAG_ALLOWLIST].sort().join(',') === 'n-16649,n-16728');
+}
+
 console.log(failed ? failed + ' FAILURES' : 'ALL PASS');
 process.exit(failed ? 1 : 0);

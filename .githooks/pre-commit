@@ -1,0 +1,12 @@
+#!/bin/sh
+# Run the news publish guard whenever a commit touches news.json.
+# Enable once per clone: git config core.hooksPath .githooks
+# The guard is the same one the GitHub Action runs, so a bad row cannot reach main from a laptop either.
+if git diff --cached --name-only | grep -qx 'news.json'; then
+  echo 'news-publish-guard: checking staged news.json'
+  if ! node scripts/news-publish-guard.cjs; then
+    echo 'news-publish-guard: refusing the commit. Fix the row or, for a real false positive, report it.' >&2
+    exit 1
+  fi
+fi
+exit 0
