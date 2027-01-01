@@ -1,7 +1,7 @@
 {
  "version": 2,
  "hash_version": 2,
- "updated": "2027-01-01T17:30:23.234Z",
+ "updated": "2027-01-01T17:33:21.583Z",
  "reviews": {
   "2027-01-01-ADSK": {
    "status": "active",
@@ -17,20 +17,6 @@
    "ticker": "GDDY",
    "at": "2027-01-01T16:57:21.405Z"
   },
-  "2027-01-01-NVO": {
-   "status": "active",
-   "hash": "ec7c6679ed0f83eca2b68a8beaffe330",
-   "hv": 2,
-   "ticker": "NVO",
-   "at": "2027-01-01T17:30:23.234Z"
-  },
-  "2027-01-01-ZTS": {
-   "status": "active",
-   "hash": "f8a3c48ce5f2ae43603acbd59bbb1c63",
-   "hv": 2,
-   "ticker": "ZTS",
-   "at": "2027-01-01T17:30:23.234Z"
-  },
   "2027-01-01-TRU": {
    "status": "active",
    "hash": "9133c52049c80645e8247a26f0d46b09",
@@ -40,24 +26,24 @@
   },
   "2027-01-01-CRM": {
    "status": "active",
-   "hash": "f65521bd35bcdd109c427274204909f9",
+   "hash": "48b80097218d76f8c2915b2e3394cb62",
    "hv": 2,
    "ticker": "CRM",
-   "at": "2027-01-01T17:00:35.672Z"
+   "at": "2027-01-01T17:33:21.583Z"
   },
   "2027-01-01-DECK": {
    "status": "active",
-   "hash": "72ebac4b3d393bbcaeb8de0f92154870",
+   "hash": "529d16d32c299a940cdb15f08100ec03",
    "hv": 2,
    "ticker": "DECK",
-   "at": "2027-01-01T17:00:35.672Z"
+   "at": "2027-01-01T17:33:21.583Z"
   },
   "2027-01-01-UBER": {
    "status": "active",
-   "hash": "54680df2bee3c33ea861646764bc200f",
+   "hash": "8af13f9bfec50c22a12210f94d319720",
    "hv": 2,
    "ticker": "UBER",
-   "at": "2027-01-01T17:00:35.672Z"
+   "at": "2027-01-01T17:33:21.583Z"
   },
   "2026-12-30-ANAB": {
    "status": "active",
@@ -163,6 +149,20 @@
    "hv": 2,
    "ticker": "BKNG",
    "at": "2027-01-01T17:27:22.696Z"
+  },
+  "2027-01-01-NVO": {
+   "status": "active",
+   "hash": "ec7c6679ed0f83eca2b68a8beaffe330",
+   "hv": 2,
+   "ticker": "NVO",
+   "at": "2027-01-01T17:30:23.234Z"
+  },
+  "2027-01-01-ZTS": {
+   "status": "active",
+   "hash": "f8a3c48ce5f2ae43603acbd59bbb1c63",
+   "hv": 2,
+   "ticker": "ZTS",
+   "at": "2027-01-01T17:30:23.234Z"
   }
  }
 }
