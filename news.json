@@ -77382,5 +77382,150 @@
     "source_hash": "a8b661e9c2423db260c497271b64ef415ef3e0de7f2092e5ff30745a3b9df2fa"
    }
   }
+ },
+ {
+  "מזהה": "n-17034",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "שניר (LNG): החלטת השקעה סופית בשלב הראשון של הרחבת סאבין פאס, 6.5 עד 7 מיליון טונות בשנה",
+  "כותרת_en": "Cheniere (LNG): final investment decision on Sabine Pass Phase 1, 6.5 to 7 million tonnes a year",
+  "summary": "שניר (LNG): החלטת השקעה סופית בשלב הראשון של הרחבת סאבין פאס, 6.5 עד 7 מיליון טונות בשנה",
+  "summary_en": "Cheniere (LNG): final investment decision on Sabine Pass Phase 1, 6.5 to 7 million tonnes a year",
+  "טקסט": "שניר הודיעה ב-30 בנובמבר על החלטת השקעה סופית (FID) בשלב הראשון של הרחבת מפעל סאבין פאס (SPL) במחוז קמרון, לואיזיאנה. השלב הראשון כולל את הרכבת השביעית (Train 7), יחידת נזילות מחדש של גז אידוי ותשתיות תומכות, והוא צפוי להוסיף כ-6.5 עד 7 מיליון טונות LNG בשנה עד תחילת שנות ה-30, כולל הזדמנויות להסרת צווארי בקבוק.\n\nלפי ההודעה, הפרויקט תוכנן ואושר להוספה של עד כ-20 מיליון טונות בשנה של כושר נזילות בסאבין פאס. ההחלטה אפשרה לחברה להעלות את כושר הייצור הכולל הצפוי ביותר מ-10% לכ-66 עד 70 מיליון טונות בשנה.\n\nמנכ\"ל שניר, ג'ק פוסקו, מסר כי ההחלטה מהווה אבן דרך ומעידה על היכולת לפתח פרויקטי צמיחה תוך שימוש בתשתיות ובפורטפוליו החוזים ארוכי הטווח של החברה, והודה לשותפת ה-EPC בקטל ולספקים ולגורמים הפיננסיים.",
+  "טקסט_en": "Cheniere announced a positive final investment decision on November 30 for the first phase of the Sabine Pass Liquefaction expansion project in Cameron Parish, Louisiana. Phase 1 includes Train 7, a boil-off gas reliquefaction unit and supporting infrastructure, and is expected to add approximately 6.5 to 7 million tonnes per annum of LNG production capacity by the early 2030s, including debottlenecking opportunities.\n\nAccording to the announcement, the project is designed and permitted to add up to approximately 20 million tonnes per annum of liquefaction capacity at Sabine Pass. The decision allows the company to increase its expected total LNG production capacity by more than 10% to approximately 66 to 70 million tonnes per annum.\n\nCheniere's chief executive, Jack Fusco, said the decision is an important milestone and a testament to the company's ability to develop accretive growth projects using its infrastructure platform and long-term contract portfolio, and thanked its EPC partner Bechtel along with its long-term customers and financial partners.",
+  "קישור": "https://www.cheniere.com/newsroom/detail/36180/cheniere-fids-phase-1-of-spl-expansion",
+  "מקורות": [
+   {
+    "url": "https://www.cheniere.com/newsroom/detail/36180/cheniere-fids-phase-1-of-spl-expansion",
+    "label": "שניר, הודעת חברה, 30 בנובמבר 2026",
+    "label_en": "Cheniere newsroom, November 30 2026"
+   }
+  ],
+  "source_published_date": "2026-11-30",
+  "source_date_basis": "Read from Cheniere's newsroom statement of November 30, 2026, which was updated December 11, so no unverified marker. The statement carries the FID, the Phase 1 contents, the 6.5 to 7 MTPA figure by the early 2030s, the 20 MTPA permitted ceiling for the wider project and the increase in total capacity to 66 to 70 MTPA. No contract, cost estimate or financing terms are in the part of the release read, so the card does not give a project cost. The archive has a Corpus Christi notice-of-violation card but no Sabine Pass FID, and no card covers this decision. Dated November 30, so it goes in at its source date with no push.",
+  "תאריך": "2026-11-30",
+  "הועלה": "2027-01-01 09:10",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "LNG"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "fb02810a0feb035a61efa5d216eec6dc650186d1d22b1d2e0c39748f052c8f46"
+   }
+  }
+ },
+ {
+  "מזהה": "n-17035",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "PPL: חברות קנטקי ביקשו העלאת תעריפים, 107 מיליון דולר בחשמל ב-LG&E ו-210 מיליון דולר ב-KU",
+  "כותרת_en": "PPL: Kentucky utilities seek rate increases, $107 million for LG&E electricity and $210 million for KU",
+  "summary": "PPL: חברות קנטקי ביקשו העלאת תעריפים, 107 מיליון דולר בחשמל ב-LG&E ו-210 מיליון דולר ב-KU",
+  "summary_en": "PPL: Kentucky utilities seek rate increases, $107 million for LG&E electricity and $210 million for KU",
+  "טקסט": "חברות החשמל והגז של PPL בקנטקי, LG&E ו-KU, הגישו ב-30 בדצמבר בקשה לוועדת השירותים הציבוריים של קנטקי להעלאת תעריפים. לפי דוח 8-K שהגישה PPL, הבקשה מבקשת תוספת של כ-107 מיליון דולר בהכנסות החשמל השנתיות ב-LG&E וכ-210 מיליון דולר ב-KU, ותוספת של כ-40 מיליון דולר בהכנסות הגז ב-LG&E. בשיעורים: עלייה של 7.2% בהכנסות החשמל ב-LG&E, 9.4% ב-KU ו-8.2% בהכנסות הגז ב-LG&E.\n\nהבקשה מבוססת על שנת מבחן חזויה המסתיימת ב-31 ביולי 2028, ומבקשת תשואה מאושרת על ההון של 10.5% לתעריפי הבסיס ולמנגנוני ההתאמה. בכפוף לאישור הוועדה, התעריפים המבוקשים ייכנסו לתוקף ב-1 באוגוסט 2027. הבקשה כוללת גם בקשה להפוך לקבוע את מנגנון ההתאמה הקיים לגביית עלויות ייצור, הנוגע בעיקר להחזר עלויות של נכסי ייצור חדשים מתוכננים.\n\nלפי הדוח, העלאות התעריף נובעות בעיקר מהמשך ההשקעות בתשתיות ובמערכות מידע, מעלייה בהוצאות הפחת ומעלויות הון גבוהות יותר. ההליכים נרשמו תחת המספר 2026-00337. בדוח נמסר גם כי המיזוג התאגידי הנפרד של החברות מתוכנן ל-1 בינואר 2027.",
+  "טקסט_en": "PPL's Kentucky utilities, LG&E and KU, filed applications with the Kentucky Public Service Commission on December 30 seeking rate increases. According to the Form 8-K PPL filed, the applications request an increase in annual electricity revenues of approximately $107 million at LG&E and $210 million at KU, and an increase in annual gas revenues of approximately $40 million at LG&E. In percentage terms, that is a 7.2% increase in electricity revenues at LG&E, 9.4% at KU and 8.2% in gas revenues at LG&E.\n\nThe application is based on a forecasted test year ending July 31, 2028, and requests an authorised return on equity of 10.5% for base rates and relevant adjustment mechanisms. Subject to the commission's approval, the requested rates would take effect on August 1, 2027. The application also asks to make permanent the existing Pilot Generation Recovery Adjustment Clause, which relates mainly to recovering costs of planned new generation assets.\n\nAccording to the filing, the requested increases reflect continued investment in infrastructure and information technology systems, higher depreciation expense and higher costs of capital. The proceedings were designated Case No. 2026-00337. The filing also notes that the companies' separate corporate legal entity merger is planned for January 1, 2027.",
+  "קישור": "https://www.sec.gov/Archives/edgar/data/922224/000092222426000056/ppl-20261230.htm",
+  "מקורות": [
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/922224/000092222426000056/ppl-20261230.htm",
+    "label": "PPL, דוח 8-K, 30 בדצמבר 2026",
+    "label_en": "PPL Form 8-K, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "Read from PPL's Form 8-K dated December 30, 2026, filed for PPL Corporation, Louisville Gas and Electric and Kentucky Utilities, so no unverified marker. The dollar amounts, the percentages, the test year, the requested 10.5% return on equity, the August 1, 2027 effective date and the case number all come from the filing. The filing does not state the revenue requirement the utilities currently collect, so the card gives the requested increases as filed rather than as a share of the existing base. Dated December 30, so it goes in at its source date with no push.",
+  "תאריך": "2026-12-30",
+  "הועלה": "2027-01-01 09:10",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "PPL"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "b8699dfeb1cd8f76d142bd7a93ac9bf2362d87a0d74b4855aba6a4b00323b923"
+   }
+  }
+ },
+ {
+  "מזהה": "n-17036",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "יאם! ברנדס (YUM): תסכים לרכוש בעקיפין נתח שליטה בפוד קונספטס, מפעילת צ'יקן רפובליק ופאי-אקספרס",
+  "כותרת_en": "Yum! Brands (YUM): to acquire indirectly a controlling stake in Food Concepts, operator of Chicken Republic and PieXpress",
+  "summary": "יאם! ברנדס (YUM): תסכים לרכוש בעקיפין נתח שליטה בפוד קונספטס, מפעילת צ'יקן רפובליק ופאי-אקספרס",
+  "summary_en": "Yum! Brands (YUM): to acquire indirectly a controlling stake in Food Concepts, operator of Chicken Republic and PieXpress",
+  "טקסט": "פוד קונספטס, מפעילת הרשתות צ'יקן רפובליק ופאי-אקספרס בניגריה, הודיעה ב-30 בדצמבר כי יאם! ברנדס הסכימה לרכוש בעקיפין נתח שליטה בחברה, בכפוף לאישורים רגולטוריים ולתנאי סגירה מקובלים. לפי ההודעה, החברה תמשיך לפעול באופן עצמאי וכרגיל עד להשלמת העסקה.\n\nבהודעה נמסר כי העסקה משקפת את ההזדמנות להמשיך ולפתח את צ'יקן רפובליק ופאי-אקספרס, ואת האמון בפוטנציאל ארוך הטווח של שווקי הצריכה במערב אפריקה. סכום העסקה לא נמסר בהודעה.",
+  "טקסט_en": "Food Concepts, which operates the Chicken Republic and PieXpress chains in Nigeria, announced on December 30 that Yum! Brands has agreed to acquire, indirectly, a controlling interest in the company, subject to regulatory approvals and customary closing conditions. According to the announcement, Food Concepts will continue to operate independently and as usual until the transaction closes.\n\nThe announcement said the transaction reflects the opportunity to build on the success of Chicken Republic and PieXpress and confidence in the long-term potential of West African consumer markets. No transaction value was disclosed in the announcement.",
+  "קישור": "https://guardian.ng/business-services/food-concepts-announces-proposed-acquisition-by-global-restaurant-company-yum-brands/",
+  "מקורות": [
+   {
+    "url": "https://guardian.ng/business-services/food-concepts-announces-proposed-acquisition-by-global-restaurant-company-yum-brands/",
+    "label": "פוד קונספטס, הודעה, 30 בדצמבר 2026 (גרדיאן ניגריה)",
+    "label_en": "Food Concepts announcement, December 30 2026, via Guardian Nigeria"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "Read from Food Concepts' announcement of December 30, 2026, as published by the Guardian in Nigeria, so no unverified marker for the agreement itself. The announcement carries the proposed indirect acquisition of a controlling interest, the regulatory condition and the statement that Food Concepts keeps operating independently in the meantime, and it discloses no price, so the card does not give one. The buyer side was not read: no Yum statement on the transaction was reviewed, which is why the card attributes the terms to Food Concepts. Dated December 30, so it goes in at its source date with no push.",
+  "תאריך": "2026-12-30",
+  "הועלה": "2027-01-01 09:10",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "YUM"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "fd23cfaceff4ae6edd8c84b7219e28f45f299d2f77755e029a0276e7c84527bf"
+   }
+  }
+ },
+ {
+  "מזהה": "n-17037",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "מטא (META): תשלם לטקסס 150 מיליון דולר ליישוב טענות קיימברידג' אנליטיקה",
+  "כותרת_en": "Meta (META): to pay Texas $150 million to settle the Cambridge Analytica claims",
+  "summary": "מטא (META): תשלם לטקסס 150 מיליון דולר ליישוב טענות קיימברידג' אנליטיקה",
+  "summary_en": "Meta (META): to pay Texas $150 million to settle the Cambridge Analytica claims",
+  "טקסט": "**Not verified against a primary source**\n\nמטא הסכימה ב-31 בדצמבר לשלם לטקסס 150 מיליון דולר כדי ליישב את הטענות בפרשת קיימברידג' אנליטיקה, לפי מסמך בית משפט שסוכנות AFP עיינה בו. הסכום הוא כשליש מההסדר שנחתם באוגוסט עם 48 מדינות וטריטוריות, ובכך מגיעה ההתחייבות הכוללת של מטא בתיק ל-609 מיליון דולר.\n\nלפי הדיווח, הכסף ישולם על פני שמונה שנים לאחר שההסדר יאושר בבית משפט בטקסס, וההסכם אינו כולל דרישה לשנות את האופן שבו מטא מטפלת בנתוני משתמשים. מטא מכחישה כל עבירה.\n\nטקסס טענה כי מטא הטעתה את תושביה בנוגע להגנת הנתונים שלהם, בכך שלא מסרה שאפליקציות צד שלישי יכולות לאסוף מידע עליהם ועל חבריהם. לפי הדיווח, באוגוסט הסתכמו 46 מדינות ושתי טריטוריות ב-459 מיליון דולר, במסגרת הסדר רחב יותר בנושא התמכרות בני נוער לרשתות חברתיות, ורק ניו מקסיקו ניהלה הליך נפרד, שבו הורה שופט באוקטובר על תשלום של 25 מיליארד דולר שמטא מערערת עליו.",
+  "טקסט_en": "**Not verified against a primary source**\n\nMeta agreed on December 31 to pay Texas $150 million to settle claims related to the Cambridge Analytica scandal, according to a court document reviewed by AFP. The amount is one-third of the settlement reached in August with 48 other states and territories, bringing Meta's total obligation in the case to $609 million.\n\nAccording to the report, the money will be paid over eight years once the agreement is approved by a Texas court, and the agreement does not require Meta to change how it handles user data. Meta denies any wrongdoing.\n\nTexas accused Meta of misleading its residents about the protection of their data by failing to tell them that third-party apps could harvest their information and that of their friends. According to the report, 46 states and two territories settled in August for a combined $459 million as part of a broader settlement over teenage social media addiction, and only New Mexico litigated separately, where a judge ordered $25 billion in October, which Meta is appealing.",
+  "קישור": "https://www.abs-cbn.com/news/technology/2027/1/1/meta-to-pay-texas-150m-over-cambridge-analytica-scandal-0958",
+  "מקורות": [
+   {
+    "url": "https://www.abs-cbn.com/news/technology/2027/1/1/meta-to-pay-texas-150m-over-cambridge-analytica-scandal-0958",
+    "label": "AFP, 31 בדצמבר 2026 (דרך ABS-CBN)",
+    "label_en": "AFP, December 31 2026, via ABS-CBN"
+   },
+   {
+    "url": "https://www.thehindu.com/sci-tech/technology/meta-to-pay-texas-150-million-over-cambridge-analytica-scandal/article71878905.ece",
+    "label": "AFP, 1 בינואר 2027 (דה הינדו)",
+    "label_en": "AFP via The Hindu, January 1 2027"
+   }
+  ],
+  "source_published_date": "2026-12-31",
+  "source_date_basis": "Read from AFP's report of December 31, 2026, carried by ABS-CBN and The Hindu, which describes a court document the agency reviewed; the document itself was not read, so the unverified marker leads. The card carries the $150 million, the $609 million total, the eight-year payment schedule and the absence of data-practice requirements, the Texas allegation, the August multi-state settlement of $459 million, and the New Mexico judgment, all as reported. The archive's nearest Meta items are the teen-safety settlement and the Cottonwood power cases, both different matters. Published December 31, so it is a fresh item and push stays on.",
+  "תאריך": "2026-12-31",
+  "הועלה": "2027-01-01 09:10",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "META"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "bb4ca1a4a4a4491d68c28a9dbc077c627ebc5ea04a1d422fb17874255375e855"
+   }
+  }
  }
 ]
