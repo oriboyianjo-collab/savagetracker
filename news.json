@@ -78255,5 +78255,40 @@
     "source_hash": "ec0cf25900940afe908b5dc09de6c60281d371aabc69abd260dd8bbfc8b2b029"
    }
   }
+ },
+ {
+  "מזהה": "n-17059",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "אנבידיה (NVDA): דיווח על השקעה של כ-6.8 מיליארד דולר בהרחבת כושר מצעי האריזה של סמסונג אלקטרו-מכניקס",
+  "כותרת_en": "Nvidia (NVDA): reported plan to invest about $6.8 billion in Samsung Electro-Mechanics' packaging substrate capacity",
+  "summary": "אנבידיה (NVDA): דיווח על השקעה של כ-6.8 מיליארד דולר בהרחבת כושר מצעי האריזה של סמסונג אלקטרו-מכניקס",
+  "summary_en": "Nvidia (NVDA): reported plan to invest about $6.8 billion in Samsung Electro-Mechanics' packaging substrate capacity",
+  "טקסט": "**Not verified against a primary source**\n\nקוריאה אקונומיק דיילי דיווחה ב-31 בדצמבר כי אנבידיה עומדת להשקיע כ-9 טריליון וון, כ-6.8 מיליארד דולר, בהרחבת כושר הייצור של סמסונג אלקטרו-מכניקס למצעי אריזה מתקדמים. לפי הדיווח, ההשקעה נועדה לתמוך בהקמת מפעלים חדשים בסיונג ובבוסאן, במטרה להבטיח אספקה יציבה של רכיבים קריטיים לעסקי הבינה המלאכותית של אנבידיה.\n\nהדיווח מבוסס על מקור יחיד, וגוף הכתבה חסום למנויים, כך שהפרטים הידועים הם הסכום, הצד השני, המטרה ומיקומי המפעלים. לא אנבידיה ולא סמסונג אלקטרו-מכניקס אישרו את ההשקעה.\n\nהמשך לידיעה n-15545",
+  "טקסט_en": "**Not verified against a primary source**\n\nThe Korea Economic Daily reported on December 31 that Nvidia is set to invest about 9 trillion won, or roughly $6.8 billion, in expanding Samsung Electro-Mechanics' production capacity for advanced semiconductor packaging substrates. According to the report, the money would support new factories in the Korean cities of Sejong and Busan, aimed at securing a stable supply of components critical to Nvidia's artificial intelligence business.\n\nThe report rests on a single source and the body of the article is behind a paywall, so what is known is the amount, the counterparty, the purpose and the plant locations. Neither Nvidia nor Samsung Electro-Mechanics has confirmed the investment.\n\nFollow-up to n-15545",
+  "קישור": "https://www.kedglobal.com/corporate-investment/newsView/ked202612310010",
+  "מקורות": [
+   {
+    "url": "https://www.kedglobal.com/corporate-investment/newsView/ked202612310010",
+    "label": "קוריאה אקונומיק דיילי, 31 בדצמבר 2026",
+    "label_en": "Korea Economic Daily, December 31 2026"
+   }
+  ],
+  "source_published_date": "2026-12-31",
+  "source_date_basis": "Read from the Korea Economic Daily report of December 31, 2026, published and updated at 15:54; the rest of the article is behind a paywall and no company disclosure was read, so the unverified marker leads. The lede carries the roughly 9 trillion won or $6.8 billion figure, Samsung Electro-Mechanics as the counterparty, advanced packaging substrates as the object, the Sejong and Busan factories and the supply-security purpose. The card states the single-source basis and the absence of confirmation rather than presenting the investment as settled. The archive has n-15545 on Samsung Electro-Mechanics starting substrate qualification for Nvidia's Rubin chips, which is the closing reference, and n-16212 on the glass-core substrate passing a Broadcom reliability test. Dated December 31 and more than 18 hours old, so it goes in at its source date with no push.",
+  "תאריך": "2026-12-31",
+  "הועלה": "2027-01-01 10:13",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "NVDA"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "f974ecc326f63e5ed0f22e18c266174833efdf97bc3a53cd10a0b58806287fba"
+   }
+  }
  }
 ]
