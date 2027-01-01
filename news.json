@@ -77873,5 +77873,38 @@
     "source_hash": "33c222caf2ad0135980635035ec87d412c64838a16b6f309f7205d65783394ea"
    }
   }
+ },
+ {
+  "מזהה": "n-17048",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "טאיוואן: הנשיא לאי אומר שהפעילות של סין ב\"אזור האפור\" התרחבה אל מתחת למים ואל מים רחוקים יותר",
+  "כותרת_en": "Taiwan: President Lai says China's gray-zone activity has spread underwater and into more distant waters",
+  "summary": "טאיוואן: הנשיא לאי אומר שהפעילות של סין ב\"אזור האפור\" התרחבה אל מתחת למים ואל מים רחוקים יותר",
+  "summary_en": "Taiwan: President Lai says China's gray-zone activity has spread underwater and into more distant waters",
+  "טקסט": "**Not verified against a primary source**\n\nנשיא טאיוואן ויליאם לאי אמר ב-1 בינואר, בתשובה לשאלות לאחר נאום השנה החדשה שלו, כי הנוכחות הסינית במים סביב טאיוואן התרחבה בהיקף ובתדירות, והיא נמתחת כעת גם מתחת לפני המים ולמרחקים גדולים יותר. לדבריו, בייג'ינג מבקשת לקבוע \"נורמה חדשה\" לאורך שרשרת האי הראשון ובמערב האוקיינוס השקט, תוך שימוש באכיפת חוק כתירוץ להתרחבות.\n\nהשאלות התייחסו להגברת הפעילות של משמר החופים הסיני במזרח טאיוואן, ולאיתור רחפן תת-ימי בחשד לייצור סיני על חוף במחוז פנגהו ביום ראשון שעבר. לאי אמר כי הפעולות מפרות את הסדר הבינלאומי המבוסס על כללים ופוגעות בחופש השיט, ולשאלה על אפשרות של תקיפה סינית השנה השיב כי תפקידו כמפקד הכוחות הוא לשמור על שלום באמצעות עוצמה.\n\nלדבריו, טאיוואן שיפרה בשנה האחרונה את שילוב המודיעין בין התחומים ואת יכולת ההתראה המוקדמת בזמן אמת, מחזקת יכולות אסימטריות ואת אכיפת החוק הימית, ומאיצה פריסה של אמצעי מעקב וסיור מתקדמים.",
+  "טקסט_en": "**Not verified against a primary source**\n\nTaiwan's president, William Lai, said on January 1, answering questions after his New Year's Day address, that China's presence in the waters around Taiwan has expanded in scope and frequency and now extends underwater and to more distant maritime areas. He said Beijing is seeking to establish a \"new norm\" along the First Island Chain and in the Western Pacific, using law enforcement as a pretext for expansion.\n\nThe questions concerned increased China Coast Guard activity in waters east of Taiwan and the discovery of a suspected Chinese-made underwater drone on a shore in Penghu County the previous Sunday. Lai said the actions disrupt the rules-based international order and affect freedom of navigation, and asked about the possibility of a Chinese attack this year, he said his duty as commander of the armed forces is to maintain peace through strength.\n\nHe said Taiwan has improved cross-domain intelligence integration and real-time early warning over the past year, is strengthening asymmetric capabilities and maritime law enforcement, and is accelerating the deployment of advanced surveillance and reconnaissance equipment.",
+  "קישור": "https://www.taipeitimes.com/News/taiwan/archives/2027/01/01/2003870464",
+  "מקורות": [
+   {
+    "url": "https://www.taipeitimes.com/News/taiwan/archives/2027/01/01/2003870464",
+    "label": "טאיפיי טיימס, 1 בינואר 2027",
+    "label_en": "Taipei Times, January 1 2027"
+   }
+  ],
+  "source_published_date": "2027-01-01",
+  "source_date_basis": "Read from the Taipei Times report of January 1, 2027, a staff report with CNA; the text of the New Year address and the full question and answer session were not read, so the unverified marker leads. The report carries Lai's assessment that Chinese activity has expanded into underwater and distant maritime areas, the new norm and First Island Chain language, the law enforcement pretext quote, the two developments he was asked about, the freedom of navigation point and the capability measures he listed. The archive has the December 26 card n-16504 on China's maritime enforcement operation east of Taiwan and n-7493 on the November 30 coast guard patrol, but nothing on this assessment or on the Penghu drone. Fresh, so it pushes.",
+  "תאריך": "2027-01-01",
+  "הועלה": "2027-01-01 09:20",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "6815f340e3ef44909f84b231e92d3b8c549bc6a3b5843caba778b49300be3b22"
+   }
+  }
  }
 ]
