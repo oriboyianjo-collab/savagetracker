@@ -1,7 +1,7 @@
 {
  "version": 2,
  "hash_version": 2,
- "updated": "2027-01-01T16:52:22.689Z",
+ "updated": "2027-01-01T16:54:25.879Z",
  "reviews": {
   "2026-12-30-ANAB": {
    "status": "active",
@@ -26,10 +26,10 @@
   },
   "2026-12-30-NICE": {
    "status": "active",
-   "hash": "304c4798161a8de95d070c843ecbc9de",
+   "hash": "d566e426d3a25ea7b6a5c41fca001929",
    "hv": 2,
    "ticker": "NICE",
-   "at": "2027-01-01T16:35:10.288Z"
+   "at": "2027-01-01T16:54:25.879Z"
   },
   "2026-12-30-SNEX": {
    "status": "active",
@@ -45,33 +45,19 @@
    "ticker": "TBBK",
    "at": "2027-01-01T16:35:10.288Z"
   },
-  "2026-12-31-ADBE": {
-   "status": "active",
-   "hash": "506c04f87232f11530c1ccb89d9c867b",
-   "hv": 2,
-   "ticker": "ADBE",
-   "at": "2027-01-01T16:52:22.689Z"
-  },
-  "2026-12-31-INTU": {
-   "status": "active",
-   "hash": "5d7d77b9d0a1cefc390334d4a63655ff",
-   "hv": 2,
-   "ticker": "INTU",
-   "at": "2027-01-01T16:52:22.689Z"
-  },
   "2026-12-31-MNDY": {
    "status": "active",
-   "hash": "3f621b52b3c00a771b1c3e4ea1c5a784",
+   "hash": "1dae85fa969aba7d58956eb5060771b3",
    "hv": 2,
    "ticker": "MNDY",
-   "at": "2027-01-01T16:35:10.288Z"
+   "at": "2027-01-01T16:54:25.879Z"
   },
   "2026-12-31-PATH": {
    "status": "active",
-   "hash": "954e3eb390d755e2cb593313440cd535",
+   "hash": "f86b842abe5680db4db4974314c6da48",
    "hv": 2,
    "ticker": "PATH",
-   "at": "2027-01-01T16:35:10.288Z"
+   "at": "2027-01-01T16:54:25.879Z"
   },
   "2027-01-01-COO": {
    "status": "active",
@@ -93,13 +79,6 @@
    "hv": 2,
    "ticker": "DECK",
    "at": "2027-01-01T16:35:10.288Z"
-  },
-  "2027-01-01-IT": {
-   "status": "active",
-   "hash": "01f84b6ec81b9ce4d1cd1ec102f1acbb",
-   "hv": 2,
-   "ticker": "IT",
-   "at": "2027-01-01T16:52:22.689Z"
   },
   "2027-01-01-NOW": {
    "status": "active",
@@ -163,6 +142,27 @@
    "hv": 2,
    "ticker": "TRU",
    "at": "2027-01-01T16:35:10.288Z"
+  },
+  "2026-12-31-ADBE": {
+   "status": "active",
+   "hash": "506c04f87232f11530c1ccb89d9c867b",
+   "hv": 2,
+   "ticker": "ADBE",
+   "at": "2027-01-01T16:52:22.689Z"
+  },
+  "2026-12-31-INTU": {
+   "status": "active",
+   "hash": "5d7d77b9d0a1cefc390334d4a63655ff",
+   "hv": 2,
+   "ticker": "INTU",
+   "at": "2027-01-01T16:52:22.689Z"
+  },
+  "2027-01-01-IT": {
+   "status": "active",
+   "hash": "01f84b6ec81b9ce4d1cd1ec102f1acbb",
+   "hv": 2,
+   "ticker": "IT",
+   "at": "2027-01-01T16:52:22.689Z"
   }
  }
 }
