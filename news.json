@@ -76035,5 +76035,40 @@
     "source_hash": "ef9fb12bcedf8b6b17e1e7a8e4e43c73566d3f7e46cf660bd430e18c78c93325"
    }
   }
+ },
+ {
+  "מזהה": "n-17113",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "אינטל (INTC): וישנו גנגסוואמי ונקטש מונה לחשב הראשי החל מ-1 בפברואר 2027",
+  "כותרת_en": "Intel (INTC): Vishnu Gangaswamy Venkatesh named chief accounting officer effective February 1",
+  "summary": "אינטל (INTC): וישנו גנגסוואמי ונקטש מונה לחשב הראשי החל מ-1 בפברואר 2027",
+  "summary_en": "Intel (INTC): Vishnu Gangaswamy Venkatesh named chief accounting officer effective February 1",
+  "טקסט": "אינטל מסרה בדוח 8-K שהגישה ב-31 בדצמבר 2026, על אירוע מ-24 בדצמבר, כי מינתה את וישנו גנגסוואמי ונקטש לסמנכ\"ל תאגידי ולחשב ראשי (Chief Accounting Officer) החל מ-1 בפברואר 2027, וכי עם כניסתו לתפקיד ישמש כחשב הראשי של החברה. ונקטש, בן 47, מגיע מחברת סנמינה, שבה כיהן כסמנכ\"ל בכיר, קונטרולר גלובלי וחשב ראשי, מינואר 2025 ועד דצמבר 2026, ולפני כן כסמנכ\"ל בכיר לטרנספורמציה פיננסית ממרס 2024 ועד ינואר 2025. לפני סנמינה כיהן כעוזר החשב הראשי של HP מנובמבר 2021 ועד מרס 2024, ומ-מאי 2017 עד אוקטובר 2021 שימש בתפקידי ניהול בכירים ב-HP בדיווח כספי חיצוני, חשבונאות טכנית וחשבות.\n\nלפי מכתב ההעסקה המתואר בדוח, שכרו השנתי הבסיסי יהיה 575 אלף דולר, והוא יהיה זכאי לבונוס שנתי ביעד של 90% מהשכר הבסיסי. יעד המענק השנתי שלו במניות חסומות (RSU) לשנת 2027 מוערך בכ-1.6 מיליון דולר. עוד נקבע מענק הצטרפות במזומן של מיליון דולר, לתשלום בתוך 30 יום ממועד הכניסה לתפקיד, עם חובת החזר יחסית אם העסקתו תיפסק לפני יום השנה השני. בנוסף יקבל מענק מניות חסומות בפיצוי על זכויות שאיבד במעזיבתו את מקום עבודתו הקודם, ביעד של כ-5 מיליון דולר. ונקטש יחתום גם על הסכם השיפוי הסטנדרטי של נושאי משרה בחברה.",
+  "טקסט_en": "Intel said in an 8-K filed on December 31, 2026, for an event on December 24, that it appointed Vishnu Gangaswamy Venkatesh as Corporate Vice President and Chief Accounting Officer effective February 1, 2027, and that he will serve as the company's principal accounting officer when he takes the role. Venkatesh, 47, joins from Sanmina, where he was Senior Vice President, Global Controller and Chief Accounting Officer from January 2025 to December 2026, and before that Senior Vice President, Finance Transformation from March 2024 to January 2025. Before Sanmina he was Assistant Controller of HP from November 2021 to March 2024, and from May 2017 to October 2021 he held senior leadership roles at HP covering external financial reporting, technical accounting and controllership.\n\nAccording to the offer letter described in the filing, his annual base salary will be $575,000 and he will be eligible for an annual bonus with a target of 90% of base salary. His target 2027 annual long-term incentive equity award is about $1.6 million in restricted stock units. The letter also provides a $1 million cash sign-on bonus, payable within 30 days of the effective date and subject to prorated repayment if his employment ends before the second anniversary, and a make-whole restricted stock unit award with a target value of about $5 million to replace compensation forfeited on leaving his prior employer. He will also sign the company's standard officers' indemnification agreement.",
+  "קישור": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000199/intc-20261224.htm",
+  "מקורות": [
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000199/intc-20261224.htm",
+    "label": "אינטל, דוח 8-K, 31 בדצמבר 2026",
+    "label_en": "Intel, Form 8-K, December 31 2026"
+   }
+  ],
+  "source_published_date": "2026-12-31",
+  "source_date_basis": "Built from the 8-K itself, accession 0000050863-26-000199, Item 5.02, filed December 31, 2026 for an event of December 24, read in full on EDGAR. One correction to the referral: the $5 million is the make-whole equity award replacing what he forfeited at Sanmina, and it sits alongside a separate 2027 long-term incentive target of about $1.6 million, so the equity total is not $5 million. The card is dated December 31, the date of disclosure, rather than December 24, the date of the appointment decision, because nothing was public until the filing; the appointment itself takes effect February 1, 2027. On class, the archive already cards Intel officer appointments, Aparna Bawa as chief legal and people officer as n-16055, and officer changes at other index names, and dedup returns nothing on Venkatesh or on a chief accounting officer appointment. More than 18 hours old, so it goes in at its source date with no push.",
+  "תאריך": "2026-12-31",
+  "הועלה": "2027-01-01 21:14",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "INTC"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "566e93fad053d9156563bc4d160da53d145e20e59e3ea1d2628eaff6f83a2659"
+   }
+  }
  }
 ]
