@@ -1,29 +1,8 @@
 {
  "version": 2,
  "hash_version": 2,
- "updated": "2027-01-01T17:27:22.696Z",
+ "updated": "2027-01-01T17:30:23.234Z",
  "reviews": {
-  "2026-12-31-ADBE": {
-   "status": "active",
-   "hash": "220c6e1b1882b528fc72bc64bab6ea51",
-   "hv": 2,
-   "ticker": "ADBE",
-   "at": "2027-01-01T17:27:22.696Z"
-  },
-  "2026-12-31-INTU": {
-   "status": "active",
-   "hash": "577e516a6545e39a234bdd506c6fa1a2",
-   "hv": 2,
-   "ticker": "INTU",
-   "at": "2027-01-01T17:27:22.696Z"
-  },
-  "2027-01-01-BKNG": {
-   "status": "active",
-   "hash": "e88ce0c089022ee0f9cab907867e84ca",
-   "hv": 2,
-   "ticker": "BKNG",
-   "at": "2027-01-01T17:27:22.696Z"
-  },
   "2027-01-01-ADSK": {
    "status": "active",
    "hash": "92842cb947cd7bdb7ce7490ae44002b8",
@@ -40,17 +19,17 @@
   },
   "2027-01-01-NVO": {
    "status": "active",
-   "hash": "969375751be8b51a4f90ca13bea9418c",
+   "hash": "ec7c6679ed0f83eca2b68a8beaffe330",
    "hv": 2,
    "ticker": "NVO",
-   "at": "2027-01-01T16:58:23.099Z"
+   "at": "2027-01-01T17:30:23.234Z"
   },
   "2027-01-01-ZTS": {
    "status": "active",
-   "hash": "35d6fd7eb9fe95ad6637a4f8c9d7d65f",
+   "hash": "f8a3c48ce5f2ae43603acbd59bbb1c63",
    "hv": 2,
    "ticker": "ZTS",
-   "at": "2027-01-01T16:58:23.099Z"
+   "at": "2027-01-01T17:30:23.234Z"
   },
   "2027-01-01-TRU": {
    "status": "active",
@@ -163,6 +142,27 @@
    "hv": 2,
    "ticker": "PATH",
    "at": "2027-01-01T17:25:23.509Z"
+  },
+  "2026-12-31-ADBE": {
+   "status": "active",
+   "hash": "220c6e1b1882b528fc72bc64bab6ea51",
+   "hv": 2,
+   "ticker": "ADBE",
+   "at": "2027-01-01T17:27:22.696Z"
+  },
+  "2026-12-31-INTU": {
+   "status": "active",
+   "hash": "577e516a6545e39a234bdd506c6fa1a2",
+   "hv": 2,
+   "ticker": "INTU",
+   "at": "2027-01-01T17:27:22.696Z"
+  },
+  "2027-01-01-BKNG": {
+   "status": "active",
+   "hash": "e88ce0c089022ee0f9cab907867e84ca",
+   "hv": 2,
+   "ticker": "BKNG",
+   "at": "2027-01-01T17:27:22.696Z"
   }
  }
 }
