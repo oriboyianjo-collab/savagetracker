@@ -74182,5 +74182,40 @@
     "source_hash": "1caf2b869d63fc0708b0c173f7505a0c26962c636ecc32e5ce23e4ce65b4ed6f"
    }
   }
+ },
+ {
+  "מזהה": "n-17064",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "אי-ביי (EBAY): רוזנבלט הורידה את מחיר היעד ל-125 דולר מ-137 דולר ומשאירה Buy",
+  "כותרת_en": "eBay (EBAY): Rosenblatt cuts the price target to $125 from $137 and keeps Buy",
+  "summary": "אי-ביי (EBAY): רוזנבלט הורידה את מחיר היעד ל-125 דולר מ-137 דולר ומשאירה Buy",
+  "summary_en": "eBay (EBAY): Rosenblatt cuts the price target to $125 from $137 and keeps Buy",
+  "טקסט": "**Not verified against a primary source**\n\nרוזנבלט הורידה את מחיר היעד של אי-ביי ל-125 דולר מ-137 דולר והשאירה המלצת Buy, במסגרת עדכון התחזית לשנת 2027 לקבוצת האינטרנט והצריכה הטכנולוגית. לפי הדיווח, האנליסט סקוט דוויט אומר כי הקבוצה נכנסת ל-2027 עם יסודות עסקיים שלמים, \"גם כאשר חששות משיבוש הכבידו על הסנטימנט\" ב-2026, וכי הדיון בקרב המשקיעים צפוי לעבור לשאלה כיצד ממונטים תנועת סוכנים ואוטומציה ומדוע שולט בקשר עם הלקוח.\n\nלפי הדיווח, הבית ממשיך להעריך שהסיכונים האלה מוגזמים עבור רוב הקבוצה, והבחירות המובילות שלו ל-2027 הן אמזון, Xometry, Airbnb ווייפור, משום שלדבריו כל אחת מהן מחזיקה בשרשרת אספקה, בהגשמה או בקשר עם הלקוח. לפי הדיווח, רוזנבלט הורידה מחירי יעד בשמונה שמות, בנימוק של האטה בהתרחבות השולית לטווח ארוך בגלל השקעות חוזרות ורקע מאקרו לא ודאי.\n\nהמשך לידיעה n-16862",
+  "טקסט_en": "**Not verified against a primary source**\n\nRosenblatt lowered its price target on eBay to $125 from $137 and kept a Buy rating, as part of its 2027 outlook for the internet and consumer technology group. According to the report, analyst Scott Devitt says the group enters 2027 with fundamentals intact, \"even as disruption fears have weighed on sentiment\" in 2026, and that the investor debate in 2027 is expected to shift toward how agent traffic gets monetised and who controls the customer relationship.\n\nAccording to the report, the firm continues to believe those risks are overblown for most of the group, and its top picks for 2027 are Amazon, Xometry, Airbnb and Wayfair, because in its view each owns supply, fulfilment or the customer relationship. According to the report, Rosenblatt cut targets on eight names, citing slower longer-term margin expansion due to reinvestments and an uncertain macro backdrop.\n\nFollow-up to n-16862",
+  "קישור": "https://www.tipranks.com/news/the-fly/ebay-price-target-lowered-to-125-from-137-at-rosenblatt-thefly-news",
+  "מקורות": [
+   {
+    "url": "https://www.tipranks.com/news/the-fly/ebay-price-target-lowered-to-125-from-137-at-rosenblatt-thefly-news",
+    "label": "דה פליי (באמצעות TipRanks), 30 בדצמבר 2026",
+    "label_en": "TheFly via TipRanks, December 30 2026"
+   }
+  ],
+  "source_published_date": "2026-12-30",
+  "source_date_basis": "Read from The Fly report of December 30, 2026 carried by TipRanks; the Rosenblatt note itself was not read, so the unverified marker leads. The report carries the target cut, the maintained Buy, the framing of the 2027 outlook, the analyst's remarks on fundamentals and disruption fears, the agent-traffic debate, the four top picks and the fact that eight names had targets cut. The archive has the Erste downgrade in n-16463 and no Rosenblatt action on eBay; the Booking target cut in n-16862 is the same note family, so it is the closing reference. Dated December 30, it goes in at its source date with no push, and analyst cards carry no push in any case.",
+  "תאריך": "2026-12-30",
+  "הועלה": "2027-01-01 12:22",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "EBAY"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "6c86ed285375bd07714e47696ea7f154aa10494c8147783e2bac2d86165f5097"
+   }
+  }
  }
 ]
