@@ -1,50 +1,8 @@
 {
  "version": 2,
  "hash_version": 2,
- "updated": "2027-01-01T18:08:24.807Z",
+ "updated": "2027-01-01T19:18:24.916Z",
  "reviews": {
-  "2026-12-30-INMD": {
-   "status": "active",
-   "hash": "1f16381b45370ab1bd2950fde822f1a8",
-   "hv": 2,
-   "ticker": "INMD",
-   "at": "2027-01-01T18:08:24.807Z"
-  },
-  "2027-01-01-COO": {
-   "status": "active",
-   "hash": "8475d5b2ea68307907a8aa8f09b554da",
-   "hv": 2,
-   "ticker": "COO",
-   "at": "2027-01-01T18:08:24.807Z"
-  },
-  "2027-01-01-RDDT": {
-   "status": "active",
-   "hash": "77db26d62ce06c13ea3e327ac8a5ca3f",
-   "hv": 2,
-   "ticker": "RDDT",
-   "at": "2027-01-01T18:08:24.807Z"
-  },
-  "2027-01-01-NOW": {
-   "status": "active",
-   "hash": "5b758b544315bb1174d0369aaf74b229",
-   "hv": 2,
-   "ticker": "NOW",
-   "at": "2027-01-01T18:08:24.807Z"
-  },
-  "2026-12-30-IESC": {
-   "status": "active",
-   "hash": "689989f676b5dbc4ff246d9edf354f15",
-   "hv": 2,
-   "ticker": "IESC",
-   "at": "2027-01-01T18:08:24.807Z"
-  },
-  "2027-01-01-PODD": {
-   "status": "active",
-   "hash": "cb5241b88965fd8413a00520ae2d1477",
-   "hv": 2,
-   "ticker": "PODD",
-   "at": "2027-01-01T18:08:24.807Z"
-  },
   "2027-01-01-GDDY": {
    "status": "active",
    "hash": "db12b8ce62fefce0afcffcd588d271af",
@@ -170,6 +128,55 @@
    "hv": 2,
    "ticker": "CRM",
    "at": "2027-01-01T18:07:47.367Z"
+  },
+  "2026-12-30-INMD": {
+   "status": "active",
+   "hash": "1f16381b45370ab1bd2950fde822f1a8",
+   "hv": 2,
+   "ticker": "INMD",
+   "at": "2027-01-01T18:08:24.807Z"
+  },
+  "2027-01-01-COO": {
+   "status": "active",
+   "hash": "8475d5b2ea68307907a8aa8f09b554da",
+   "hv": 2,
+   "ticker": "COO",
+   "at": "2027-01-01T18:08:24.807Z"
+  },
+  "2027-01-01-RDDT": {
+   "status": "active",
+   "hash": "77db26d62ce06c13ea3e327ac8a5ca3f",
+   "hv": 2,
+   "ticker": "RDDT",
+   "at": "2027-01-01T18:08:24.807Z"
+  },
+  "2027-01-01-NOW": {
+   "status": "active",
+   "hash": "5b758b544315bb1174d0369aaf74b229",
+   "hv": 2,
+   "ticker": "NOW",
+   "at": "2027-01-01T18:08:24.807Z"
+  },
+  "2026-12-30-IESC": {
+   "status": "active",
+   "hash": "689989f676b5dbc4ff246d9edf354f15",
+   "hv": 2,
+   "ticker": "IESC",
+   "at": "2027-01-01T18:08:24.807Z"
+  },
+  "2027-01-01-PODD": {
+   "status": "active",
+   "hash": "cb5241b88965fd8413a00520ae2d1477",
+   "hv": 2,
+   "ticker": "PODD",
+   "at": "2027-01-01T18:08:24.807Z"
+  },
+  "2027-01-01-ONON": {
+   "status": "active",
+   "hash": "9959dcb4ac938fa90392088b74190e02",
+   "hv": 2,
+   "ticker": "ONON",
+   "at": "2027-01-01T19:18:24.916Z"
   }
  }
 }
