@@ -1,44 +1,43 @@
-/* Export PDF (v512) — print-ready A4 documents for The Gap, The Footnote and Frontier.
-   Primary path: build the document into #export-root, set document.title to the suggested file name,
-   call window.print(), then restore the title and the review's section state.
-   Fallback: if the print sheet does not open (no beforeprint/afterprint, no print media match and no
-   visibility change within PRINT_PROBE_MS), open the same document as a print-ready URL
-   (#export=<kind>:<id>) in a new window. Inside a Trusted Web Activity that hands off to Chrome, which
-   prints the same document and calls print() on load.
-   Force the fallback: localStorage 'portfolioTracker.exportPdfFallback' = '1' (or ExportPdf.setFallback(true)).
-   No dependencies, no data of its own: the review text comes from the ideas repo, the journal text from
-   footnote.json / frontier.json, and the legal strings from the app's own English dictionary. */
+/* Export PDF (v514) — the PDF is generated on the device, with no print dialog.
+   Why: inside the installed app (TWA) window.print() never opens a sheet and window.open is swallowed,
+   so the only route that works everywhere is a real file handed to the share sheet (or a download).
+
+   Engine: jsPDF 2.5.2 (MIT), bundled locally in vendor/jspdf.umd.min.js and lazy-loaded on the first
+   export. Hebrew uses Heebo (SIL OFL 1.1, vendor/Heebo.ttf, vendor/OFL-Heebo.txt), loaded only when the
+   document actually contains Hebrew; RTL is handled by jsPDF's own bidi (isOutputVisual:false).
+
+   The document is built from the same data the screens read (ideas index.json + reviews/<id>.md,
+   footnote.json, frontier.json), so nothing is recomputed here. */
 (function (g) {
   'use strict';
 
-  const CSS_ID = 'export-pdf-css';
-  const ROOT_ID = 'export-root';
-  const FALLBACK_KEY = 'portfolioTracker.exportPdfFallback';
-  const TWA_KEY = 'portfolioTracker.exportPdfTwa';     // the installed app cannot open a print sheet itself
-  const MEMO_TTL = 5 * 60e3;                            // reuse a document built moments ago
-  const BUSY_MS = 10000;                                // a tap is never busy longer than this
-  const GAP_BASE_DEFAULT = 'https://oriboyianjo-collab.github.io/savagetracker-ideas/';
-  const PRINT_PROBE_MS = 2200;      // how long we wait for any sign that the print sheet opened
-  const PRINT_SAFETY_MS = 60000;    // never leave the app in print state longer than this
+  const JSPDF_URL = 'vendor/jspdf.umd.min.js';
+  const FONT_URL = 'vendor/Heebo.ttf';
+  const MEMO_TTL = 5 * 60e3;
+  const BUSY_MS = 10000;
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const GAP_BASE_DEFAULT = 'https://oriboyianjo-collab.github.io/savagetracker-ideas/';
   const HOLD_FALLBACK = {
     held: 'The author holds this stock',
     not_held: 'The author does not hold this stock',
     unverified: 'Holdings: unverified'
   };
 
+  /* A4 in points */
+  const PAGE_W = 595.28, PAGE_H = 841.89;
+  const M = 48;                     // side margin
+  const TOP = 46, BOTTOM = 62;      // content box
+  const CONTENT_W = PAGE_W - M * 2;
+  const FOOTER_TEXT = 'Figures are as of publication, not live';
+
+  const HEBREW_RE = /[\u0590-\u05FF]/;
+  const hasHebrew = s => HEBREW_RE.test(String(s || ''));
+
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  /* English string for an app translation id, whatever the app language is right now */
   const EN = (id, fallback) => {
-    try {
-      if (g.I18n && typeof g.I18n.en === 'function') {
-        const v = g.I18n.en(id);
-        if (v) return v;
-      }
-    } catch (_) {}
+    try { if (g.I18n && typeof g.I18n.en === 'function') { const v = g.I18n.en(id); if (v) return v; } } catch (_) {}
     return fallback || '';
   };
-
   const pad2 = n => (n < 10 ? '0' : '') + n;
   const exportDate = d => d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear();
   const isoDate = v => {
@@ -53,21 +52,18 @@
     const d = new Date(t);
     return pad2(d.getUTCDate()) + ' ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
   };
-  /* short slug for the journal file names: the first three words, letters and digits only */
   function slug(title) {
-    const words = String(title || '')
-      .replace(/\([^)]*\)/g, ' ')          // drop parentheticals such as a ticker in brackets
-      .replace(/[^A-Za-z0-9.\s]+/g, ' ')     // keep dots inside a token, so "Z.ai" stays one word
+    return String(title || '')
+      .replace(/\([^)]*\)/g, ' ')
+      .replace(/[^A-Za-z0-9.\s]+/g, ' ')
       .trim()
-      .split(/\s+/)
-      .filter(Boolean)
-      .slice(0, 3)
+      .split(/\s+/).filter(Boolean).slice(0, 3)
       .map(w => w.replace(/\./g, '').toLowerCase())
-      .filter(Boolean);
-    return words.join('-').slice(0, 48) || 'article';
+      .filter(Boolean).join('-').slice(0, 48) || 'article';
   }
 
-  const memo = new Map();                 // url -> { at, value } for data already fetched
+  /* ------------------------------------------------------------------ data */
+  const memo = new Map();
   function memoGet(key) {
     const hit = memo.get(key);
     if (hit && Date.now() - hit.at < MEMO_TTL) return hit.value;
@@ -75,7 +71,6 @@
     return null;
   }
   function memoPut(key, value) { memo.set(key, { at: Date.now(), value }); return value; }
-
   function fetchJSON(url) {
     const hit = memoGet('json ' + url);
     if (hit) return hit;
@@ -93,124 +88,135 @@
     return p;
   }
 
-  /* ------------------------------------------------------------------ markdown */
-  /* The Gap parses its Markdown in the-gap.js (GapCore.mdToSections); reuse it so the PDF shows
-     exactly what the app shows. The journal bodies use the same subset. */
+  /* ------------------------------------------------------------------ markdown -> ops */
+  function decode(s) {
+    return String(s || '')
+      .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+      .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
+  }
+  /* one block of app HTML -> runs of {text, bold, href} */
+  function runs(html) {
+    const out = [];
+    const src = String(html || '').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    const re = /<strong>([\s\S]*?)<\/strong>|<a\s+href="([^"]*)"[^>]*>([\s\S]*?)<\/a>|<[^>]+>/g;
+    let last = 0, m;
+    const push = (text, bold, href) => {
+      const t = decode(text);
+      if (!t) return;
+      const prev = out[out.length - 1];
+      if (prev && !href && prev.bold === bold && !prev.href) prev.text += t;
+      else out.push({ text: t, bold: !!bold, href: href || '' });
+    };
+    while ((m = re.exec(src))) {
+      if (m.index > last) push(src.slice(last, m.index), false, '');
+      if (m[1] !== undefined) push(m[1], true, '');
+      else if (m[2] !== undefined) push(m[3], false, m[2]);
+      last = re.lastIndex;
+    }
+    if (last < src.length) push(src.slice(last), false, '');
+    return out.length ? out : [{ text: '', bold: false, href: '' }];
+  }
+  const plain = html => runs(html).map(r => r.text).join('');
+
   function docOf(markdown) {
     const core = g.GapCore;
     if (core && typeof core.mdToSections === 'function') return core.mdToSections(String(markdown || ''));
-    const blocks = [{ t: 'p', html: esc(String(markdown || '').trim()) }];
-    return { intro: blocks, sections: [] };
+    return { intro: [{ t: 'p', html: esc(String(markdown || '').trim()) }], sections: [] };
   }
-  /* GapCore's Markdown parser handles links but not emphasis; the journal bodies use **bold**. */
-  const emphasis = html => String(html || '').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-  function blockHtml(b) {
-    if (!b) return '';
-    if (b.t === 'ul') return '<ul>' + (b.items || []).map(i => '<li>' + emphasis(i) + '</li>').join('') + '</ul>';
-    if (b.t === 'quote') return '<blockquote>' + emphasis(b.html) + '</blockquote>';
-    return '<p>' + emphasis(b.html) + '</p>';
-  }
-  const blocksHtml = list => (list || []).map(blockHtml).join('');
-  function sectionsHtml(doc) {
-    return (doc.sections || []).map(s =>
-      '<section class="exp-sec' + (s.amber ? ' amber' : '') + '"><h2>' + esc(s.title) + '</h2>' +
-      (blocksHtml(s.blocks) || '<p>&nbsp;</p>') + '</section>').join('');
+  function blocksToOps(blocks) {
+    const ops = [];
+    (blocks || []).forEach(b => {
+      if (!b) return;
+      if (b.t === 'ul') ops.push({ t: 'ul', items: (b.items || []).map(runs) });
+      else if (b.t === 'quote') ops.push({ t: 'p', runs: runs(b.html), quote: true });
+      else ops.push({ t: 'p', runs: runs(b.html) });
+    });
+    return ops;
   }
 
   /* ------------------------------------------------------------------ documents */
-  function brand(what) {
-    return '<div class="exp-brand">Savage Tracker &middot; <b>' + esc(what) + '</b></div>';
-  }
-
-  function gapDocument(e, doc) {
+  function gapOps(e, doc) {
     const status = EN('gap-' + ({ active: '01', invalidated: '02', closed: '03' }[e.status] || '01'), e.status);
     const conf = EN('gap-' + ({ low: '40', medium: '41', 'medium-high': '42', high: '43' }[e.confidence] || '44'), e.confidence);
     const hold = EN('gap-' + ({ held: '45', not_held: '46', unverified: '47' }[e.holdings_disclosure] || '47'), HOLD_FALLBACK[e.holdings_disclosure] || HOLD_FALLBACK.unverified);
-    const disclaimer = EN('gap-08', 'Auto-generated by Savage Tracker \u00b7 prices delayed \u00b7 research, not investment advice');
-    const gapTxt = (e.gap_pct > 0 ? '+' : '') + Number(e.gap_pct).toFixed(1) + '%';
-    const nums = (e.key_numbers || []).map(k => '<div><span class="lab">' + esc(k.label) + '</span><span class="val">' + esc(k.value) + '</span></div>').join('');
-    const meta = [e.ticker, e.exchange, e.currency, (EN('gap-28', 'Published') + ' ' + niceDate(e.published_at)), ('Status ' + status)]
-      .filter(Boolean).map(esc).join(' &middot; ');
-    return '<div class="exp-page">' +
-      brand('The Gap') +
-      '<p class="exp-kicker">' + esc(EN('gap-27', 'Valuation review')) + '</p>' +
-      '<h1 class="exp-h1">' + esc(e.ticker) + ' &middot; ' + esc(e.name) + '</h1>' +
-      '<p class="exp-meta"><span class="exp-tick">' + esc(e.ticker) + '</span>' + meta + '</p>' +
-      '<div class="exp-kv"><table>' +
-        '<tr><td class="l">' + esc(EN('gap-06', 'Price at publication')) + '</td><td class="v">' + Number(e.price).toFixed(2) + '</td></tr>' +
-        '<tr><td class="l">' + esc(EN('gap-07', 'Fair value')) + '</td><td class="v">' + Number(e.fair).toFixed(2) +
-          (e.method ? '<span class="sub">' + esc(e.method) + '</span>' : '') + '</td></tr>' +
-        '<tr><td class="l">Gap</td><td class="v exp-up">' + esc(gapTxt) + '</td></tr>' +
-        '<tr><td class="l">Confidence</td><td class="v">' + esc(conf) + '</td></tr>' +
-        (e.horizon ? '<tr><td class="l">Horizon</td><td class="v">' + esc(e.horizon) + '</td></tr>' : '') +
-      '</table></div>' +
-      (nums ? '<h2 class="exp-knum">' + esc(EN('gap-31', 'Key numbers at publication')) + '</h2><div class="exp-nums">' + nums + '</div>' : '') +
-      (doc.intro && doc.intro.length ? '<div class="exp-lead">' + blocksHtml(doc.intro) + '</div>' : '') +
-      '<div class="exp-body">' + sectionsHtml(doc) + '</div>' +
-      '<div class="exp-rule"></div>' +
-      '<p class="exp-hold">' + esc(hold) + '</p>' +
-      '<p class="exp-disc">' + esc(disclaimer) + '</p>' +
-      '</div>';
+    const disc = EN('gap-08', 'Auto-generated by Savage Tracker \u00b7 prices delayed \u00b7 research, not investment advice');
+    const ops = [
+      { t: 'brand', text: 'Savage Tracker \u00b7 The Gap' },
+      { t: 'kicker', text: EN('gap-27', 'Valuation review') },
+      { t: 'h1', text: e.ticker + ' \u00b7 ' + e.name },
+      { t: 'meta', runs: [{ text: e.ticker, chip: true }, { text: [e.exchange, e.currency, EN('gap-28', 'Published') + ' ' + niceDate(e.published_at), 'Status ' + status].filter(Boolean).join(' \u00b7 ') }] },
+      { t: 'kv', rows: [
+        { label: EN('gap-06', 'Price at publication'), value: Number(e.price).toFixed(2) },
+        { label: EN('gap-07', 'Fair value'), value: Number(e.fair).toFixed(2), sub: e.method || '' },
+        { label: 'Gap', value: (e.gap_pct > 0 ? '+' : '') + Number(e.gap_pct).toFixed(1) + '%', up: true },
+        { label: 'Confidence', value: conf }
+      ].concat(e.horizon ? [{ label: 'Horizon', value: e.horizon }] : []) },
+      { t: 'knum', text: EN('gap-31', 'Key numbers at publication') },
+      { t: 'nums', items: (e.key_numbers || []).map(k => ({ label: k.label, value: k.value })) }
+    ];
+    blocksToOps(doc.intro).forEach(op => { if (op.t === 'p') op.lead = true; ops.push(op); });
+    (doc.sections || []).forEach(s => {
+      ops.push({ t: 'h2', text: s.title, amber: !!s.amber });
+      blocksToOps(s.blocks).forEach(op => { if (s.amber) op.amber = true; ops.push(op); });
+    });
+    ops.push({ t: 'rule' });
+    ops.push({ t: 'hold', text: hold });
+    ops.push({ t: 'disc', text: disc });
+    return ops;
   }
 
-  function journalDocument(kind, item) {
+  function journalOps(kind, item) {
     const title = kind === 'frontier' ? 'Frontier' : 'The Footnote';
-    const disc = g.JOURNAL_DISCLOSURE && g.JOURNAL_DISCLOSURE[kind] && g.JOURNAL_DISCLOSURE[kind].en;
-    const discText = (disc && disc.full) || '';
+    const d = g.JOURNAL_DISCLOSURE && g.JOURNAL_DISCLOSURE[kind] && g.JOURNAL_DISCLOSURE[kind][item.lang || 'en'];
+    const disc = (d && d.full) || '';
     const doc = docOf(item.body);
-    const meta = [item.ticker, niceDate(item.date), item.time, (item.readMinutes ? item.readMinutes + ' min read' : ''), item.author]
-      .filter(Boolean).map(esc).join(' &middot; ');
-    return '<div class="exp-page">' +
-      brand(title) +
-      (item.category ? '<p class="exp-kicker">' + esc(item.category) + '</p>' : '') +
-      '<h1 class="exp-h1">' + esc(item.title) + '</h1>' +
-      '<p class="exp-meta">' + (item.ticker ? '<span class="exp-tick">' + esc(item.ticker) + '</span>' : '') + meta + '</p>' +
-      (item.summary ? '<div class="exp-lead"><p>' + esc(item.summary) + '</p></div>' : '') +
-      '<div class="exp-body">' + blocksHtml(doc.intro) + sectionsHtml(doc) + '</div>' +
-      '<div class="exp-rule"></div>' +
-      (discText ? '<p class="exp-disc">' + esc(discText) + '</p>' : '') +
-      '</div>';
+    const ops = [
+      { t: 'brand', text: 'Savage Tracker \u00b7 ' + title },
+      { t: 'kicker', text: item.category || '' },
+      { t: 'h1', text: item.title },
+      { t: 'meta', runs: [{ text: item.ticker || '', chip: !!item.ticker }, { text: [niceDate(item.date), item.time, item.readMinutes ? item.readMinutes + ' min read' : '', item.author].filter(Boolean).join(' \u00b7 ') }] }
+    ];
+    if (item.summary) ops.push({ t: 'p', runs: runs(esc(item.summary)), lead: true });
+    blocksToOps(doc.intro).forEach(op => ops.push(op));
+    (doc.sections || []).forEach(s => {
+      ops.push({ t: 'h2', text: s.title, amber: !!s.amber });
+      blocksToOps(s.blocks).forEach(op => ops.push(op));
+    });
+    ops.push({ t: 'rule' });
+    if (disc) ops.push({ t: 'disc', text: disc });
+    return ops;
   }
-
-  /* ------------------------------------------------------------------ data */
-  function gapBase() { return g.GAP_IDEAS_BASE || GAP_BASE_DEFAULT; }
 
   function loadGap(id) {
-    return fetchJSON(gapBase() + 'index.json').then(raw => {
-      const list = Array.isArray(raw) ? raw : [];
-      const found = list.filter(o => o && String(o.id) === String(id))[0];
-      if (!found) throw new Error('review not found: ' + id);
+    const base = g.GAP_IDEAS_BASE || GAP_BASE_DEFAULT;
+    return fetchJSON(base + 'index.json').then(raw => {
+      const found = (Array.isArray(raw) ? raw : []).filter(o => o && String(o.id) === String(id))[0];
+      if (!found) throw new Error('review not found');
       const cleaned = g.GapCore && g.GapCore.cleanEntry ? g.GapCore.cleanEntry(found) : { entry: found };
       const e = cleaned.entry;
-      if (!e) throw new Error('review is not displayable: ' + id);
+      if (!e) throw new Error('review is not displayable');
       const path = (e.files && e.files.en) || ('reviews/' + id + '.md');
-      return fetchText(gapBase() + path).then(md => ({
-        kind: 'gap',
-        entry: e,
-        html: gapDocument(e, docOf(md)),
+      return fetchText(base + path).then(md => ({
+        kind: 'gap', lang: 'en', ops: gapOps(e, docOf(md)),
         fileName: 'TheGap_' + e.ticker + '_' + isoDate(e.published_at) + '.pdf'
       }));
     });
   }
-
   function loadJournal(kind, id) {
     const file = kind === 'frontier' ? 'frontier.json' : 'footnote.json';
     return fetchJSON(file).then(data => {
       const items = (data && Array.isArray(data.items)) ? data.items : [];
       const item = items.filter(it => it && String(it.id) === String(id))[0];
-      if (!item) throw new Error('article not found: ' + id);
+      if (!item) throw new Error('article not found');
       return {
-        kind,
-        item,
-        html: journalDocument(kind, item),
+        kind, lang: item.lang || 'en', ops: journalOps(kind, item),
         fileName: (kind === 'frontier' ? 'Frontier_' : 'TheFootnote_') + isoDate(item.date) + '_' + slug(item.title) + '.pdf'
       };
     });
   }
-
-  function build(spec) {
+  function model(spec) {
     if (!spec || !spec.id) return Promise.reject(new Error('nothing to export'));
-    const key = 'doc ' + spec.kind + ':' + spec.id;
+    const key = 'model ' + spec.kind + ':' + spec.id;
     const hit = memoGet(key);
     if (hit) return hit;
     const p = spec.kind === 'gap' ? loadGap(spec.id) : loadJournal(spec.kind, spec.id);
@@ -218,140 +224,421 @@
     p.catch(() => memo.delete(key));
     return p;
   }
+  function prefetch(spec) { try { model(spec).catch(() => {}); loadEngine().catch(() => {}); } catch (_) {} }
 
-  /* warm the document as soon as a review or an article is opened, so an export does not wait */
-  function prefetch(spec) { try { build(spec).catch(() => {}); } catch (_) {} }
-
-  /* ------------------------------------------------------------------ styles */
-  function ensureCss() {
-    const old = document.getElementById(CSS_ID);
-    if (old) old.remove();
-    const date = exportDate(new Date());
-    const css = `
-@page{size:A4;margin:17mm 15mm 21mm;
-  @bottom-left{content:"Exported on ${date} · Figures are as of publication, not live";font:8pt/1.3 Arial,Helvetica,sans-serif;color:#777;vertical-align:top;padding-top:3mm;border-top:.5pt solid #d8d8d8}
-  @bottom-right{content:"Page " counter(page) " of " counter(pages);font:8pt/1.3 Arial,Helvetica,sans-serif;color:#777;vertical-align:top;padding-top:3mm;border-top:.5pt solid #d8d8d8}
-}
-#${ROOT_ID}{display:none;background:#fff;color:#111;print-color-adjust:exact;-webkit-print-color-adjust:exact;
-  font:10.2pt/1.52 "Helvetica Neue",Helvetica,Arial,sans-serif;text-align:left;direction:ltr}
-html.export-page #${ROOT_ID}{display:block;max-width:794px;margin:0 auto;padding:22px 20px 40px}
-#${ROOT_ID} .exp-brand{font-size:8.6pt;letter-spacing:.14em;text-transform:uppercase;color:#555;border-bottom:1px solid #111;padding-bottom:5px;margin-bottom:14px}
-#${ROOT_ID} .exp-brand b{color:#111}
-#${ROOT_ID} .exp-kicker{font-size:8.4pt;letter-spacing:.12em;text-transform:uppercase;color:#7a4a00;font-weight:700;margin:0 0 6px}
-#${ROOT_ID} h1.exp-h1{font-size:21pt;line-height:1.15;margin:2px 0 6px;letter-spacing:-.01em;color:#111}
-#${ROOT_ID} .exp-meta{font-size:9pt;color:#555;margin:0 0 14px}
-#${ROOT_ID} .exp-tick{display:inline-block;border:1px solid #bbb;border-radius:3px;padding:1px 5px;font-weight:700;color:#111;margin-right:6px}
-#${ROOT_ID} .exp-kv{border-top:1px solid #111;border-bottom:1px solid #111;margin:4px 0 16px}
-#${ROOT_ID} .exp-kv table{width:100%;border-collapse:collapse}
-#${ROOT_ID} .exp-kv td{padding:7px 0;vertical-align:top;font-size:9.6pt}
-#${ROOT_ID} .exp-kv td.l{color:#666;width:34%}
-#${ROOT_ID} .exp-kv td.v{font-weight:700}
-#${ROOT_ID} .exp-kv tr+tr td{border-top:1px solid #e2e2e2}
-#${ROOT_ID} .exp-kv .sub{display:block;font-weight:400;color:#555;font-size:8.8pt;margin-top:2px}
-#${ROOT_ID} .exp-up{color:#0a7d3f}
-#${ROOT_ID} .exp-knum{font-size:8.6pt;letter-spacing:.12em;text-transform:uppercase;color:#666;margin:0 0 6px;font-weight:700}
-#${ROOT_ID} .exp-nums{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid #e2e2e2;border-left:1px solid #e2e2e2;margin-bottom:18px}
-#${ROOT_ID} .exp-nums div{border-right:1px solid #e2e2e2;border-bottom:1px solid #e2e2e2;padding:7px 9px}
-#${ROOT_ID} .exp-nums .lab{display:block;font-size:8pt;color:#666;margin-bottom:2px}
-#${ROOT_ID} .exp-nums .val{font-size:10.4pt;font-weight:700}
-#${ROOT_ID} .exp-lead{border-left:2px solid #d4d4d4;padding-left:10px;margin:0 0 16px}
-#${ROOT_ID} .exp-lead p{margin:0 0 6px;font-size:10.4pt;color:#222}
-#${ROOT_ID} .exp-body section{margin:0 0 12px;break-inside:auto}
-#${ROOT_ID} .exp-body h2{font-size:12.4pt;margin:14px 0 6px;break-after:avoid;break-inside:avoid}
-#${ROOT_ID} .exp-sec.amber{border-left:3px solid #c47f00;padding-left:11px;background:#fffdf7}
-#${ROOT_ID} .exp-sec.amber h2{color:#8a5600}
-#${ROOT_ID} .exp-body p{margin:0 0 8px;orphans:2;widows:2}
-#${ROOT_ID} .exp-body ul{margin:0 0 9px;padding-left:16px}
-#${ROOT_ID} .exp-body li{margin-bottom:5px}
-#${ROOT_ID} .exp-body blockquote{margin:0 0 9px;padding-left:10px;border-left:2px solid #ddd;color:#444}
-#${ROOT_ID} a{color:#111;text-decoration:underline;text-decoration-color:#bbb}
-#${ROOT_ID} .exp-rule{border-top:1px solid #111;margin:16px 0 10px}
-#${ROOT_ID} .exp-hold{font-size:9.4pt;font-weight:700;margin:10px 0 4px}
-#${ROOT_ID} .exp-disc{font-size:8.8pt;color:#444;margin:0 0 4px}
-#${ROOT_ID} .exp-hint{position:fixed;left:0;right:0;bottom:0;background:#0b1a3a;color:#cfe0ff;font:11px/1.35 system-ui,sans-serif;padding:8px 12px;text-align:center}
-#${ROOT_ID} .exp-hint b{color:#fff}
-@media print{
-  html,body{background:#fff!important}
-  html.export-print #${ROOT_ID},html.export-page #${ROOT_ID}{display:block!important;max-width:none;margin:0;padding:0}
-  html.export-print body>*:not(#${ROOT_ID}),html.export-page body>*:not(#${ROOT_ID}){display:none!important}
-  #${ROOT_ID} .exp-hint{display:none!important}
-  /* printing the app itself from the browser menu: keep the text, drop the chrome */
-  nav.bottom,.toast,header.top,#sheet,.sheet,.sheet-bg,.sov,.srchOv,.fn-reader-bar,.gp-nav,.gp-tools,.fn-audio,.fn-audio-bar{display:none!important}
-  body{background:#fff!important;color:#000!important}
-}`;
-    const style = document.createElement('style');
-    style.id = CSS_ID;
-    style.textContent = css;
-    document.head.appendChild(style);
+  /* ------------------------------------------------------------------ engine */
+  let engine = null;
+  function loadEngine() {
+    if (engine) return engine;
+    engine = new Promise((resolve, reject) => {
+      if (g.jspdf && g.jspdf.jsPDF) return resolve(g.jspdf.jsPDF);
+      const s = document.createElement('script');
+      s.src = JSPDF_URL;
+      s.async = true;
+      s.onload = () => (g.jspdf && g.jspdf.jsPDF) ? resolve(g.jspdf.jsPDF) : reject(new Error('jsPDF did not load'));
+      s.onerror = () => reject(new Error('jsPDF could not be loaded'));
+      document.head.appendChild(s);
+    });
+    engine.catch(() => { engine = null; });
+    return engine;
+  }
+  let fontData = null;
+  function loadFont() {
+    if (fontData) return fontData;
+    fontData = fetch(FONT_URL, { cache: 'force-cache' }).then(r => {
+      if (!r.ok) throw new Error('font could not be loaded');
+      return r.arrayBuffer();
+    }).then(buf => {
+      const bytes = new Uint8Array(buf);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+      return btoa(bin);
+    });
+    fontData.catch(() => { fontData = null; });
+    return fontData;
   }
 
-  function root() {
-    let el = document.getElementById(ROOT_ID);
-    if (!el) {
-      el = document.createElement('div');
-      el.id = ROOT_ID;
-      el.setAttribute('dir', 'ltr');
-      el.setAttribute('lang', 'en');
-      document.body.appendChild(el);
+  /* ------------------------------------------------------------------ layout */
+  const COLORS = {
+    ink: [17, 17, 17], muted: [102, 102, 102], soft: [85, 85, 85],
+    rule: [17, 17, 17], hair: [226, 226, 226], amber: [196, 127, 0],
+    amberBg: [255, 253, 247], up: [10, 125, 63]
+  };
+  const F = { latin: 'helvetica', hebrew: 'Heebo' };
+
+  function buildPdf(jsPDF, doc, fontB64) {
+    const pdf = new jsPDF({ unit: 'pt', format: 'a4', compress: true });
+    const useHebrew = hasHebrew(JSON.stringify(doc.ops.map(o => [o.text, o.label, o.value, o.sub, (o.runs || []).map(r => r.text).join(' '), (o.items || []).map(i => Array.isArray(i) ? i.map(r => r.text).join('') : (i.label + ' ' + i.value)).join(' ')])));
+    if (useHebrew && fontB64) {
+      pdf.addFileToVFS('Heebo.ttf', fontB64);
+      pdf.addFont('Heebo.ttf', 'Heebo', 'normal');
     }
-    return el;
-  }
+    let y = TOP;
+    let page = 1;
+    const right = PAGE_W - M;
 
-  /* ------------------------------------------------------------------ details state */
-  /* The print document is built fresh, so its sections are expanded by construction. The on-screen
-     review's <details> are expanded too and restored afterwards, so a print started any other way
-     (browser menu) also shows every section. */
-  function expandDetails() {
-    const nodes = [].slice.call(document.querySelectorAll('#gapRoot .gp-secs details'));
-    const state = nodes.map(el => ({ el, open: el.hasAttribute('open') }));
-    nodes.forEach(el => el.setAttribute('open', ''));
-    return function restore() {
-      state.forEach(({ el, open }) => { if (open) el.setAttribute('open', ''); else el.removeAttribute('open'); });
+    const setFont = (size, bold, rtl) => {
+      const family = rtl && useHebrew && fontB64 ? F.hebrew : F.latin;
+      pdf.setFont(family, bold && family === F.latin ? 'bold' : 'normal');
+      pdf.setFontSize(size);
+      return { family, bold: !!bold && family === F.latin, rtl: rtl && family === F.hebrew };
     };
-  }
+    const textOpts = st => st.rtl ? { align: 'right', isInputVisual: false, isOutputVisual: false } : { align: 'left' };
+    const color = c => pdf.setTextColor(c[0], c[1], c[2]);
 
-  /* ------------------------------------------------------------------ installed app */
-  /* A Trusted Web Activity has no print sheet of its own, so there the export opens the print-ready
-     page instead. The referrer only says so on the first document of the session, hence the flag. */
-  function isInstalledApp() {
-    try {
-      if (/^android-app:\/\//i.test(document.referrer || '')) {
-        try { sessionStorage.setItem(TWA_KEY, '1'); } catch (_) {}
-        return true;
+    function ensure(h) {
+      if (y + h > PAGE_H - BOTTOM) { pdf.addPage(); page++; y = TOP; }
+    }
+    function wrap(text, size, bold, width) {
+      const st = setFont(size, bold, hasHebrew(text));
+      const lines = pdf.splitTextToSize(String(text), width);
+      return { lines: Array.isArray(lines) ? lines : [lines], st };
+    }
+    /* draw one paragraph of runs, wrapping word by word so bold and links survive.
+       LTR is drawn left to right; RTL is drawn word by word from the right edge, which keeps each
+       word's own bidi correct and lets bold apply per word (Heebo ships one weight, so bold there is
+       a hairline double draw). */
+    function paragraph(runsArr, size, opts) {
+      opts = opts || {};
+      const indent = opts.indent || 0;
+      const width = (opts.width || CONTENT_W) - indent;
+      const lh = size * 1.42;
+      const tokens = [];
+      runsArr.forEach(r => {
+        String(r.text || '').split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { if (tokens.length) tokens[tokens.length - 1].space = true; return; }
+          tokens.push({ text: part, bold: !!r.bold, href: r.href || '', space: false });
+        });
+      });
+      if (!tokens.length) return;
+      const rtl = hasHebrew(tokens.map(t => t.text).join(' '));
+      let line = [], lineW = 0;
+      const flush = () => {
+        if (!line.length) return;
+        ensure(lh + 2);
+        color(opts.color || COLORS.ink);
+        if (rtl && !line.some(t => t.bold)) {
+          /* one call in logical order: jsPDF's bidi does the reordering, and the text stays
+             selectable and copyable in reading order */
+          const st = setFont(size, false, true);
+          pdf.text(line.map(t => t.text).join(' '), right - indent, y, { align: 'right', isInputVisual: false, isOutputVisual: false });
+          line.forEach(t => { if (t.href) pdf.link(right - indent - pdf.getTextWidth(t.text), y - size * 0.8, pdf.getTextWidth(t.text), size * 1.1, { url: t.href }); });
+        } else if (rtl) {
+          let x = right - indent;
+          line.slice().reverse().forEach((t, i, arr) => {
+            const st = setFont(size, false, true);
+            const w = pdf.getTextWidth(t.text);
+            x -= w;
+            pdf.text(t.text, x, y, { isInputVisual: false, isOutputVisual: false });
+            if (t.bold) pdf.text(t.text, x - 0.3, y, { isInputVisual: false, isOutputVisual: false });
+            if (t.href) pdf.link(x, y - size * 0.8, w, size * 1.1, { url: t.href });
+            if (i < arr.length - 1) x -= pdf.getTextWidth(' ');
+          });
+        } else {
+          let x = M + indent;
+          line.forEach(t => {
+            setFont(size, t.bold, false);
+            if (t.href) pdf.textWithLink(t.text, x, y, { url: t.href });
+            else pdf.text(t.text, x, y);
+            x += pdf.getTextWidth(t.text) + (t.space ? pdf.getTextWidth(' ') : 0);
+          });
+        }
+        y += lh;
+        line = []; lineW = 0;
+      };
+      tokens.forEach(t => {
+        setFont(size, t.bold, rtl);
+        const w = pdf.getTextWidth(t.text);
+        const sp = line.length ? pdf.getTextWidth(' ') : 0;
+        if (line.length && lineW + sp + w > width) flush();
+        if (line.length) lineW += sp;
+        line.push(t); lineW += w;
+      });
+      flush();
+    }
+
+    doc.ops.forEach(op => {
+      switch (op.t) {
+        case 'brand': {
+          const size = 8.6, text = String(op.text || '').toUpperCase();
+          ensure(26);
+          const st = setFont(size, true, false);
+          color(COLORS.soft);
+          pdf.setCharSpace(1.1);
+          pdf.text(text, M, y);
+          pdf.setCharSpace(0);
+          y += 7;
+          pdf.setDrawColor(COLORS.rule[0], COLORS.rule[1], COLORS.rule[2]);
+          pdf.setLineWidth(0.9);
+          pdf.line(M, y, right, y);
+          y += 14;
+          break;
+        }
+        case 'kicker': {
+          if (!op.text) break;
+          const size = 8.4;
+          ensure(20);
+          const st = setFont(size, true, hasHebrew(op.text));
+          color([122, 74, 0]);
+          pdf.setCharSpace(0.8);
+          pdf.text(String(op.text).toUpperCase(), hasHebrew(op.text) ? right : M, y, textOpts(st));
+          pdf.setCharSpace(0);
+          y += 14;
+          break;
+        }
+        case 'h1': {
+          const size = 21;
+          const { lines, st } = wrap(op.text, size, true, CONTENT_W);
+          lines.forEach(ln => {
+            ensure(size * 1.2);
+            color(COLORS.ink);
+            pdf.text(ln, st.rtl ? right : M, y + size * 0.82, textOpts(st));
+            y += size * 1.16;
+          });
+          y += 3;
+          break;
+        }
+        case 'meta': {
+          const size = 9;
+          const chips = (op.runs || []).filter(r => r.chip);
+          let x = M;
+          chips.forEach(c => {
+            const st = setFont(size, true, false);
+            const w = pdf.getTextWidth(c.text) + 10;
+            pdf.setDrawColor(187, 187, 187);
+            pdf.setLineWidth(0.7);
+            pdf.roundedRect(x, y - size + 1, w, size + 6, 2.5, 2.5);
+            color(COLORS.ink);
+            pdf.text(c.text, x + 5, y + 2);
+            x += w + 6;
+          });
+          const rest = (op.runs || []).filter(r => !r.chip).map(r => r.text).join(' ');
+          if (rest) {
+            const st = setFont(size, false, hasHebrew(rest));
+            color(COLORS.soft);
+            pdf.text(rest, hasHebrew(rest) ? right : x, y + 2, textOpts(st));
+          }
+          y += 18;
+          break;
+        }
+        case 'kv': {
+          ensure(20);
+          pdf.setDrawColor(COLORS.rule[0], COLORS.rule[1], COLORS.rule[2]);
+          pdf.setLineWidth(0.9);
+          pdf.line(M, y, right, y);
+          y += 6;
+          (op.rows || []).forEach((row, i) => {
+            const labelSize = 9.6, valSize = 9.6;
+            const stL = setFont(labelSize, false, hasHebrew(row.label));
+            const labelH = pdf.splitTextToSize(String(row.label), CONTENT_W * 0.34 - 8).length * labelSize * 1.35;
+            const valLines = pdf.splitTextToSize(String(row.value), CONTENT_W * 0.66 - 8);
+            const subLines = row.sub ? pdf.splitTextToSize(String(row.sub), CONTENT_W * 0.66 - 8) : [];
+            const rowH = Math.max(labelH, valLines.length * valSize * 1.35 + subLines.length * 8.6 * 1.35) + 10;
+            ensure(rowH);
+            if (i) { pdf.setDrawColor(COLORS.hair[0], COLORS.hair[1], COLORS.hair[2]); pdf.setLineWidth(0.6); pdf.line(M, y, right, y); }
+            y += 8;
+            color(COLORS.muted);
+            const lSt = setFont(labelSize, false, hasHebrew(row.label));
+            pdf.text(String(row.label), hasHebrew(row.label) ? M + CONTENT_W * 0.34 : M, y + 7, hasHebrew(row.label) ? { align: 'right', isInputVisual: false, isOutputVisual: false } : {});
+            const vx = M + CONTENT_W * 0.34;
+            const vSt = setFont(valSize, true, hasHebrew(row.value));
+            color(row.up ? COLORS.up : COLORS.ink);
+            pdf.text(valLines, hasHebrew(row.value) ? right : vx, y + 7, hasHebrew(row.value) ? { align: 'right', isInputVisual: false, isOutputVisual: false } : {});
+            if (row.sub) {
+              color(COLORS.soft);
+              const sSt = setFont(8.8, false, hasHebrew(row.sub));
+              pdf.text(subLines, hasHebrew(row.sub) ? right : vx, y + 7 + valLines.length * valSize * 1.35 + 1, hasHebrew(row.sub) ? { align: 'right', isInputVisual: false, isOutputVisual: false } : {});
+            }
+            y += rowH - 8;
+          });
+          pdf.setDrawColor(COLORS.rule[0], COLORS.rule[1], COLORS.rule[2]);
+          pdf.setLineWidth(0.9);
+          pdf.line(M, y, right, y);
+          y += 16;
+          break;
+        }
+        case 'knum': {
+          if (!op.text) break;
+          ensure(18);
+          const st = setFont(8.6, true, hasHebrew(op.text));
+          color(COLORS.muted);
+          pdf.setCharSpace(0.8);
+          pdf.text(String(op.text).toUpperCase(), hasHebrew(op.text) ? right : M, y, textOpts(st));
+          pdf.setCharSpace(0);
+          y += 12;
+          break;
+        }
+        case 'nums': {
+          const items = op.items || [];
+          if (!items.length) break;
+          const cols = 3, gap = 0, cw = CONTENT_W / cols;
+          const rows = Math.ceil(items.length / cols);
+          const rowH = 34;
+          ensure(rows * rowH + 8);
+          pdf.setDrawColor(COLORS.hair[0], COLORS.hair[1], COLORS.hair[2]);
+          pdf.setLineWidth(0.6);
+          for (let r = 0; r < rows; r++) {
+            const y0 = y + r * rowH;
+            pdf.line(M, y0, right, y0);
+            for (let c = 0; c <= cols; c++) pdf.line(M + c * cw, y0, M + c * cw, y0 + rowH);
+          }
+          pdf.line(M, y + rows * rowH, right, y + rows * rowH);
+          items.forEach((it, i) => {
+            const r = Math.floor(i / cols), c = i % cols;
+            const x0 = M + c * cw + 7, y0 = y + r * rowH + 12;
+            const stL = setFont(8, false, hasHebrew(it.label));
+            color(COLORS.muted);
+            pdf.text(String(it.label), x0, y0);
+            const stV = setFont(10.4, true, hasHebrew(it.value));
+            color(COLORS.ink);
+            pdf.text(String(it.value), x0, y0 + 13);
+          });
+          y += rows * rowH + 18;
+          break;
+        }
+        case 'h2': {
+          const size = 12.4;
+          /* The source headings carry the warning marker themselves ("## \u26a0 Key Risks ...").
+             The standard PDF fonts have no U+26A0, so the marker is drawn: a small amber triangle
+             with a white exclamation mark, then the title without the character. */
+          const raw = String(op.text || '');
+          const warned = op.amber || /^[\u26A0\uFE0F]/.test(raw);
+          const title = raw.replace(/^[\u26A0\uFE0F\s]+/, '');
+          ensure(46);
+          if (warned) {
+            pdf.setFillColor(COLORS.amberBg[0], COLORS.amberBg[1], COLORS.amberBg[2]);
+            pdf.rect(M, y - 4, CONTENT_W, 22, 'F');
+            pdf.setFillColor(COLORS.amber[0], COLORS.amber[1], COLORS.amber[2]);
+            pdf.rect(M, y - 4, 3, 22, 'F');
+            color(COLORS.amber);
+          } else color(COLORS.ink);
+          let tx = M;
+          if (warned) {
+            const cx = M + 12, cy = y + 7;
+            pdf.setFillColor(COLORS.amber[0], COLORS.amber[1], COLORS.amber[2]);
+            pdf.triangle(cx, cy - 7.2, cx - 7, cy + 5.6, cx + 7, cy + 5.6, 'F');
+            pdf.setTextColor(255, 255, 255);
+            pdf.setFont(F.latin, 'bold');
+            pdf.setFontSize(7.6);
+            pdf.text('!', cx, cy + 3.4, { align: 'center' });
+            tx = M + 24;
+          }
+          const st = setFont(size, true, hasHebrew(title));
+          color(warned ? COLORS.amber : COLORS.ink);
+          pdf.text(title, hasHebrew(title) ? right : tx, y + 12, textOpts(st));
+          y += 27;
+          break;
+        }
+        case 'p': {
+          const size = op.lead ? 10.4 : 10.2;
+          if (op.lead) {
+            const before = y;
+            paragraph(op.runs, size, { indent: 10, color: [34, 34, 34] });
+            const h = y - before;
+            pdf.setDrawColor(212, 212, 212);
+            pdf.setLineWidth(1.6);
+            pdf.line(M, before - size + 1, M, before - size + 1 + h - 4);
+            y += 6;
+          } else {
+            paragraph(op.runs, size, {});
+            y += 7;
+          }
+          break;
+        }
+        case 'ul': {
+          const size = 10.2;
+          (op.items || []).forEach(item => {
+            const before = y;
+            ensure(size * 1.5);
+            pdf.setFillColor(COLORS.ink[0], COLORS.ink[1], COLORS.ink[2]);
+            pdf.circle(M + 5, y - size * 0.34, 1.5, 'F');
+            paragraph(item, size, { indent: 16 });
+            y += 4;
+          });
+          y += 3;
+          break;
+        }
+        case 'rule': {
+          ensure(20);
+          y += 8;
+          pdf.setDrawColor(COLORS.rule[0], COLORS.rule[1], COLORS.rule[2]);
+          pdf.setLineWidth(0.9);
+          pdf.line(M, y, right, y);
+          y += 14;
+          break;
+        }
+        case 'hold': {
+          ensure(20);
+          const st = setFont(9.4, true, hasHebrew(op.text));
+          color(COLORS.ink);
+          pdf.text(String(op.text), hasHebrew(op.text) ? right : M, y + 6, textOpts(st));
+          y += 16;
+          break;
+        }
+        case 'disc': {
+          const size = 8.8;
+          const st = setFont(size, false, hasHebrew(op.text));
+          const lines = pdf.splitTextToSize(String(op.text), CONTENT_W);
+          lines.forEach(ln => {
+            ensure(size * 1.35);
+            color([68, 68, 68]);
+            pdf.text(ln, st.rtl ? right : M, y + size, textOpts(st));
+            y += size * 1.35;
+          });
+          y += 4;
+          break;
+        }
+        default: break;
       }
-      if (sessionStorage.getItem(TWA_KEY) === '1') return true;
-    } catch (_) {}
-    try {
-      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches &&
-          /Android/i.test(navigator.userAgent || '')) return true;
-    } catch (_) {}
-    return false;
-  }
-  try { isInstalledApp(); } catch (_) {}
+    });
 
-  /* ------------------------------------------------------------------ busy state */
-  const BUSY_CSS = '.gp-export[aria-busy="true"],.fn-export[aria-busy="true"]{opacity:.45;pointer-events:none;cursor:progress}';
-  function busyCss() {
-    if (document.getElementById('export-pdf-busy-css')) return;
-    const st = document.createElement('style');
-    st.id = 'export-pdf-busy-css';
-    st.textContent = BUSY_CSS;
-    document.head.appendChild(st);
-  }
-  function setBusy(btn, on) {
-    if (!btn) return;
-    busyCss();
-    if (on) btn.setAttribute('aria-busy', 'true'); else btn.removeAttribute('aria-busy');
+    /* footers last, so every page carries the export date and the page count */
+    const total = pdf.getNumberOfPages();
+    const today = exportDate(new Date());
+    for (let p = 1; p <= total; p++) {
+      pdf.setPage(p);
+      const fy = PAGE_H - 34;
+      pdf.setDrawColor(216, 216, 216);
+      pdf.setLineWidth(0.5);
+      pdf.line(M, fy - 10, right, fy - 10);
+      pdf.setFont(F.latin, 'normal');
+      pdf.setFontSize(7.8);
+      pdf.setTextColor(119, 119, 119);
+      pdf.text('Exported on ' + today + ' \u00b7 ' + FOOTER_TEXT, M, fy);
+      pdf.text('Page ' + p + ' of ' + total, right, fy, { align: 'right' });
+    }
+    return pdf;
   }
 
-  /* ------------------------------------------------------------------ print */
-  function forceFallback() {
-    try { return localStorage.getItem(FALLBACK_KEY) === '1'; } catch (_) { return false; }
+  function generate(spec) {
+    return Promise.all([model(spec), loadEngine()]).then(([doc, jsPDF]) => {
+      const needFont = hasHebrew(JSON.stringify(doc.ops));
+      return (needFont ? loadFont() : Promise.resolve(null)).then(fontB64 => {
+        const pdf = buildPdf(jsPDF, doc, fontB64);
+        const blob = pdf.output('blob');
+        return { blob, fileName: doc.fileName };
+      });
+    });
   }
 
-  function exportUrl(spec) {
-    /* the colon stays literal: the print-ready page reads it back with the same shape */
-    return location.origin + location.pathname + location.search + '#export=' + spec.kind + ':' + spec.id;
+  /* ------------------------------------------------------------------ delivery */
+  function download(blob, fileName) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fileName;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 8000);
+  }
+  function share(blob, fileName) {
+    const file = new File([blob], fileName, { type: 'application/pdf' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      return navigator.share({ files: [file], title: fileName }).then(() => 'shared');
+    }
+    return Promise.resolve('unavailable');
   }
 
   function notify(text) {
@@ -368,116 +655,35 @@ html.export-page #${ROOT_ID}{display:block;max-width:794px;margin:0 auto;padding
     el.textContent = text;
     el.hidden = false;
     clearTimeout(el.__t);
-    el.__t = setTimeout(function () { el.hidden = true; }, 3500);
+    el.__t = setTimeout(function () { el.hidden = true; }, 4000);
   }
 
-  /* Opens the print-ready page in a new window. If the browser blocks the popup we say so in the app:
-     the app itself has no listener for the export hash, so navigating to it here would do nothing. */
-  function openFallback(spec) {
-    const url = exportUrl(spec);
-    let win = null;
-    try { win = window.open(url, '_blank'); } catch (_) { win = null; }
-    if (!win) notify('Could not open the print page. Try again.');
-    return !!win;
+  /* ------------------------------------------------------------------ busy state */
+  const BUSY_CSS = '.gp-export[aria-busy="true"],.fn-export[aria-busy="true"]{opacity:.45;pointer-events:none;cursor:progress}' +
+    /* the icon keeps the size the mockups approved; the tap target grows to 44px around it */
+    '.gp-export,.fn-export{position:relative}' +
+    '.gp-export::after,.fn-export::after{content:"";position:absolute;inset:-5px;min-width:44px;min-height:44px;margin:auto}';
+  function busyCss() {
+    if (document.getElementById('export-pdf-busy-css')) return;
+    const st = document.createElement('style');
+    st.id = 'export-pdf-busy-css';
+    st.textContent = BUSY_CSS;
+    document.head.appendChild(st);
   }
-
-  /* One rule: the document is torn down only when the print sheet is really gone, and the fallback
-     opens only when nothing at all suggested that the sheet appeared. Android re-renders pages while
-     the sheet is open (paper size changes), so a fixed timer must never clear the document. */
-  function printWithFallback(spec, cleanup) {
-    if (forceFallback()) { cleanup(); openFallback(spec); return; }
-    let signalled = false;      // any sign that the print sheet opened
-    let cleaned = false;        // cleanup already ran
-    let fellBack = false;
-    let safety = null;
-    let probe = null;
-    const mq = window.matchMedia ? window.matchMedia('print') : null;
-
-    function detach() {
-      window.removeEventListener('beforeprint', onBefore);
-      window.removeEventListener('afterprint', onAfter);
-      document.removeEventListener('visibilitychange', onVis);
-      if (mq && mq.removeEventListener) mq.removeEventListener('change', onMq);
-      if (safety) clearTimeout(safety);
-      if (probe) clearTimeout(probe);
-      safety = probe = null;
+  function setBusy(btn, on, label) {
+    if (!btn) return;
+    busyCss();
+    if (on) {
+      btn.setAttribute('aria-busy', 'true');
+      if (label) { btn.dataset.prevLabel = btn.getAttribute('aria-label') || ''; btn.setAttribute('aria-label', label); }
+    } else {
+      btn.removeAttribute('aria-busy');
+      if (btn.dataset.prevLabel) { btn.setAttribute('aria-label', btn.dataset.prevLabel); delete btn.dataset.prevLabel; }
     }
-    function finish() {                 // the sheet is closed (or we gave up): restore the app
-      if (cleaned) return;
-      cleaned = true;
-      detach();
-      cleanup();
-    }
-    function onBefore() { signalled = true; }
-    function onAfter() { signalled = true; finish(); }
-    function onVis() {
-      if (document.visibilityState === 'hidden') signalled = true;   // Android backgrounds the page behind the sheet
-      else finish();                                                 // back in the app, so the sheet is gone
-    }
-    function onMq(ev) { if (ev.matches) signalled = true; }
-
-    window.addEventListener('beforeprint', onBefore);
-    window.addEventListener('afterprint', onAfter);
-    document.addEventListener('visibilitychange', onVis);
-    if (mq && mq.addEventListener) mq.addEventListener('change', onMq);
-    safety = setTimeout(finish, PRINT_SAFETY_MS);
-
-    try { window.print(); } catch (_) {}
-
-    probe = setTimeout(function () {
-      probe = null;
-      if (signalled) return;            // the sheet opened: wait for afterprint / visible / safety
-      finish();
-      if (!fellBack) { fellBack = true; openFallback(spec); }
-    }, PRINT_PROBE_MS);
   }
 
-  function run(spec, opts) {
-    const done = opts && typeof opts.onDone === 'function' ? opts.onDone : function () {};
-    return build(spec).then(doc => {
-      ensureCss();
-      const host = root();
-      host.innerHTML = doc.html;
-      const restoreDetails = expandDetails();
-      const prevTitle = document.title;
-      document.title = doc.fileName;
-      document.documentElement.classList.add('export-print');
-      const cleanup = () => {
-        document.documentElement.classList.remove('export-print');
-        document.title = prevTitle;
-        restoreDetails();
-        host.innerHTML = '';
-        try { done(); } catch (_) {}
-      };
-      printWithFallback(spec, cleanup);
-      return doc.fileName;
-    });
-  }
-
-  /* ------------------------------------------------------------------ print-ready page */
-  function pageFromHash() {
-    let hash = '';
-    try { hash = decodeURIComponent(location.hash || ''); } catch (_) { hash = location.hash || ''; }
-    const m = /^#export=([a-z]+):([A-Za-z0-9._-]{1,80})$/.exec(hash);
-    if (!m) return false;
-    const spec = { kind: m[1], id: m[2] };
-    document.documentElement.classList.add('export-page');
-    ensureCss();
-    const host = root();
-    host.innerHTML = '<div class="exp-page"><p class="exp-meta">Preparing the PDF&hellip;</p></div>';
-    build(spec).then(doc => {
-      host.innerHTML = doc.html +
-        '<div class="exp-hint">Save as PDF: <b>' + esc(doc.fileName) + '</b> &middot; if the print dialog did not open, use the browser menu &rarr; Print</div>';
-      document.title = doc.fileName;
-      setTimeout(function () { try { window.print(); } catch (_) {} }, 400);
-    }).catch(err => {
-      host.innerHTML = '<div class="exp-page"><p class="exp-meta">This document could not be prepared. Close this window and try again from the app.</p></div>';
-      console.warn('export-pdf', err);
-    });
-    return true;
-  }
-
-  /* ------------------------------------------------------------------ wiring */
+  /* ------------------------------------------------------------------ export flow */
+  const ready = new Map();     // kind:id -> { blob, fileName }
   function specFromButton(btn) {
     const kind = btn.getAttribute('data-export-pdf');
     if (kind === 'gap') return { kind: 'gap', id: btn.getAttribute('data-export-id') || '' };
@@ -487,37 +693,71 @@ html.export-page #${ROOT_ID}{display:block;max-width:794px;margin:0 auto;padding
     return { kind: tab, id: article ? article.getAttribute('data-article-id') : '' };
   }
 
+  function deliver(btn, spec) {
+    const key = spec.kind + ':' + spec.id;
+    const done = result => {
+      setBusy(btn, false);
+      if (result === 'unavailable') {
+        /* no share sheet: the download already happened in the fallback below */
+      }
+    };
+    const have = ready.get(key);
+    if (!have) return false;
+    setBusy(btn, true);
+    share(have.blob, have.fileName).then(res => {
+      if (res === 'unavailable') download(have.blob, have.fileName);
+      done(res);
+    }).catch(err => {
+      setBusy(btn, false);
+      if (err && err.name === 'AbortError') return;              // the user closed the share sheet
+      download(have.blob, have.fileName);
+    });
+    return true;
+  }
+
+  function startExport(btn, spec) {
+    const key = spec.kind + ':' + spec.id;
+    setBusy(btn, true);
+    const cap = setTimeout(() => setBusy(btn, false), BUSY_MS);
+    generate(spec).then(res => {
+      clearTimeout(cap);
+      ready.set(key, res);
+      setBusy(btn, false);
+      /* one more tap now saves the file, so share() runs inside a fresh user gesture */
+      notify('PDF ready: tap again to save ' + res.fileName);
+      btn.setAttribute('aria-label', 'Save PDF');
+    }).catch(err => {
+      clearTimeout(cap);
+      setBusy(btn, false);
+      console.warn('export-pdf', err);
+      notify('Could not create the PDF: ' + (err && err.message ? err.message : 'unknown error'));
+    });
+  }
+
   document.addEventListener('click', function (ev) {
     const btn = ev.target && ev.target.closest ? ev.target.closest('[data-export-pdf]') : null;
     if (!btn) return;
     ev.preventDefault();
-    if (btn.getAttribute('aria-busy') === 'true') return;      // one export per tap, never a queue of them
+    if (btn.getAttribute('aria-busy') === 'true') return;
     const spec = specFromButton(btn);
     if (!spec || !spec.id) { notify('Export PDF is not available right now.'); return; }
-
-    if (isInstalledApp()) {
-      /* The app cannot open a print sheet, so this opens the print-ready page. It must stay inside the
-         click: window.open needs the user activation, and any await would spend it. */
-      setBusy(btn, true);
-      openFallback(spec);
-      setTimeout(function () { setBusy(btn, false); }, 1200);   // a second tap in the same breath is ignored
-      return;
-    }
-
-    setBusy(btn, true);
-    const clear = () => setBusy(btn, false);
-    const cap = setTimeout(clear, BUSY_MS);
-    run(spec, { onDone: function () { clearTimeout(cap); clear(); } }).catch(function (err) {
-      clearTimeout(cap);
-      clear();
-      console.warn('export-pdf', err);
-    });
+    if (deliver(btn, spec)) return;
+    startExport(btn, spec);
   }, true);
 
-  /* Warm the document when a review or an article is opened, not when the button is tapped. */
+  /* warm the data and the engine when a review or an article is opened */
+  function resetLabels() {
+    [].forEach.call(document.querySelectorAll('[data-export-pdf]'), function (b) {
+      if (b.getAttribute('aria-busy') === 'true') return;
+      b.setAttribute('aria-label', 'Export PDF');
+      b.setAttribute('title', 'Export PDF');
+    });
+  }
+
   document.addEventListener('click', function (ev) {
     const t = ev.target;
     if (!t || !t.closest) return;
+    if (t.closest('[data-gap-review],[data-fn-id]')) resetLabels();
     const card = t.closest('[data-gap-review]');
     if (card) { prefetch({ kind: 'gap', id: card.getAttribute('data-gap-review') }); return; }
     const art = t.closest('[data-fn-id]');
@@ -528,15 +768,12 @@ html.export-page #${ROOT_ID}{display:block;max-width:794px;margin:0 auto;padding
   }, true);
 
   g.ExportPdf = {
-    run,
-    pageFromHash,
-    fileNameFor: spec => build(spec).then(d => d.fileName),
-    setFallback: on => { try { localStorage.setItem(FALLBACK_KEY, on ? '1' : '0'); } catch (_) {} },
-    get installedApp() { return isInstalledApp(); },
+    generate,
     prefetch,
-    get fallbackForced() { return forceFallback(); }
+    /* test helpers: they do the work without a tap */
+    prepare: spec => generate(spec).then(res => { ready.set(spec.kind + ':' + spec.id, res); return res; }),
+    blobFor: spec => generate(spec).then(r => r.blob),
+    fileNameFor: spec => model(spec).then(m => m.fileName),
+    get engineLoaded() { return !!engine; }
   };
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pageFromHash);
-  else pageFromHash();
 })(window);
