@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-<script src="./i18n-runtime.js"></script><script src="./i18n-en.js"></script><script src="./chart-prefs.js"></script><script src="./compare.js"></script><link rel="stylesheet" href="./chart-prefs.css"><script src="./content-language.js"></script><script src="./mini-ema.js"></script><script src="./mini-sma.js"></script><script src="./portfolio-currency.js?v=partial-value-1"></script><script src="./portfolio-fx.js"></script><script src="./portfolio-tax-fx.js"></script><link rel="stylesheet" href="./mini-ema.css"><link rel="stylesheet" href="./mini-sma.css">
+<script src="./i18n-runtime.js"></script><script src="./i18n-en.js"></script><script src="./chart-prefs.js"></script><script src="./compare.js"></script><script src="./the-gap.js"></script><link rel="stylesheet" href="./chart-prefs.css"><script src="./content-language.js"></script><script src="./mini-ema.js"></script><script src="./mini-sma.js"></script><script src="./portfolio-currency.js?v=partial-value-1"></script><script src="./portfolio-fx.js"></script><script src="./portfolio-tax-fx.js"></script><link rel="stylesheet" href="./mini-ema.css"><link rel="stylesheet" href="./mini-sma.css">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#1e3a8a">
@@ -2288,6 +2288,131 @@ body:has(#sheet.open[data-approved-size]) header.top .val-partial,body:has(.ib-b
 .cmp-logo img{position:absolute;inset:0;margin:auto;width:18px;height:18px;object-fit:contain;opacity:0}
 .cmp-logo.ok{background:#fff}
 .cmp-logo.ok img{opacity:1}
+/* The Gap (v509): valuation-gap reviews. Content comes from the public savagetracker-ideas repo; this is display only. */
+.gp-nav{display:flex;align-items:center;gap:9px;margin:2px 2px 11px;min-height:34px}
+.gp-nav h1{font-size:1.04rem;margin:0;font-weight:700;letter-spacing:-.1px}
+.gp-nav .cnt{flex:1 1 auto;min-width:0;font-size:.74rem;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gp-pill{flex:none;display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--border);border-radius:99px;background:var(--bg-f8fafc);color:var(--text);font:700 .72rem system-ui,Roboto,sans-serif;white-space:nowrap;cursor:pointer}
+.gp-back{width:34px;height:34px;flex:none;display:grid;place-items:center;border:1px solid var(--border);border-radius:10px;background:var(--bg-fff);color:var(--text);padding:0;margin:0;cursor:pointer}
+.gp-back svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.gp-tools{display:flex;align-items:center;gap:8px;margin:0 2px 11px}
+.gp-chips{flex:1;min-width:0;margin:0}
+.gp-chips button{padding:5px 10px;font-size:.74rem}
+.gp-sort{flex:none;display:flex;border:1px solid var(--border);background:var(--bg-f1f5f9);border-radius:999px;padding:2px}
+.gp-sort button{border:0;background:none;color:var(--muted);font:inherit;font-size:.7rem;font-weight:700;padding:5px 8px;border-radius:999px;white-space:nowrap;line-height:1.2;cursor:pointer}
+.gp-sort button.on{background:var(--primary);color:#fff}
+.gp-logo{flex:none;width:34px;height:34px;border-radius:50%;overflow:hidden;background:var(--bg-f1f5f9);display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--border)}
+.gp-logo img{width:100%;height:100%;display:block;object-fit:contain;background:#fff}
+.gp-logo.mono b{font-size:.55rem;font-weight:800;color:var(--muted);letter-spacing:.02em}
+.gp-logo.sm{width:24px;height:24px}
+.gp-logo.lg{width:44px;height:44px}
+.gp-tk{font-size:.95rem;font-weight:700;letter-spacing:.2px}
+.gp-tk .gp-nm{font-weight:500;color:var(--muted);font-size:.85rem;margin-inline-start:6px;letter-spacing:0}
+.gp-badge{display:inline-block;font-size:.6rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;line-height:1.35;white-space:nowrap}
+.b-active{background:rgba(52,211,153,.14);color:#059669;box-shadow:inset 0 0 0 1px rgba(52,211,153,.35)}
+.b-inval{background:rgba(248,113,113,.14);color:#dc2626;box-shadow:inset 0 0 0 1px rgba(248,113,113,.32)}
+.b-closed{background:rgba(139,151,168,.14);color:#64748b;box-shadow:inset 0 0 0 1px rgba(139,151,168,.3)}
+html.dark .b-active{color:#34d399}
+html.dark .b-inval{color:#f87171}
+html.dark .b-closed{color:#a3aebd}
+.gp-dots{display:inline-flex;align-items:center;gap:3px}
+.gp-dots i{width:5px;height:5px;border-radius:50%;background:var(--border);display:block}
+.gp-dots i.f{background:var(--muted)}
+html.dark .gp-dots i{background:#2f3d53}
+html.dark .gp-dots i.f{background:#cbd5e1}
+.gp-bar{position:relative;margin-top:23px;direction:ltr}
+.gp-bar-in{position:relative;height:12px}
+.gp-track{position:absolute;left:0;right:0;top:5px;height:2px;border-radius:2px;background:var(--border)}
+.gp-fill{position:absolute;left:0;top:5px;height:2px;border-radius:2px;background:var(--green)}
+.gp-mk{position:absolute;top:0;width:2px;height:12px;border-radius:1px;background:var(--text);transform:translateX(-1px)}
+.gp-mkv{position:absolute;bottom:calc(100% + 3px);font-size:11px;font-weight:700;color:var(--text);white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1}
+.gp-ends{display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;direction:ltr}
+.gp-foot{display:flex;align-items:center;gap:6px;margin-top:11px;font-size:.71rem;color:var(--muted);flex-wrap:wrap}
+.gp-hold{margin-top:5px;font-size:.68rem;color:var(--muted);opacity:.85}
+.gp-foot .sep,.gp-meta .sep,.gp-tmeta .sep,.gp-sum .sep{opacity:.45}
+.gp-card{padding:12px 12px 11px;cursor:pointer}
+.gp-row1{display:flex;align-items:flex-start;gap:9px}
+.gp-id{flex:1;min-width:0}
+.gp-meta{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:.71rem;color:var(--muted);white-space:nowrap;overflow:hidden}
+.gp-right{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.gp-gapv{font-size:1.02rem;font-weight:800;letter-spacing:-.2px;font-variant-numeric:tabular-nums;line-height:1}
+.gp-hlabel{font-size:.6rem;color:var(--muted);line-height:1.2;text-align:end}
+.gp-gapsub{font-size:.62rem;color:var(--muted);opacity:.9;line-height:1.2;text-align:end}
+.up{color:var(--green)}.dn{color:var(--red)}
+.gp-blist{padding:0}
+.gp-brow{padding:11px 12px 12px;border-top:1px solid var(--border)}
+.gp-brow:first-child{border-top:0}
+.gp-kick{font-size:.6rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--primary-d);margin-bottom:3px}
+.gp-h1{font-size:1.52rem;font-weight:800;letter-spacing:-.5px;margin:0 0 3px;line-height:1.14}
+.gp-sub{font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.gp-tags{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.gp-conf{display:inline-flex;align-items:center;gap:6px;font-size:.73rem;color:var(--muted)}
+.gp-hz{font-size:.73rem;color:var(--muted)}
+.gp-gapcard{padding:16px 14px 13px}
+.gp-bar.big{margin-top:21px}
+.gp-bar.big .gp-bar-in{height:16px}
+.gp-bar.big .gp-track,.gp-bar.big .gp-fill{top:7px;height:3px}
+.gp-bar.big .gp-mk{height:16px;width:3px;top:0}
+.gp-bar.big .gp-mkv{font-size:12px}
+.gp-ends.cap{margin-top:9px}
+.gp-ends.cap b{display:block;color:var(--text);font-size:.88rem;font-weight:700}
+.gp-ends.cap i{display:block;font-style:normal;font-size:.64rem;color:var(--muted);margin-top:2px}
+.gp-ends.cap>span:last-child{text-align:end}
+.gp-sum{margin-top:13px;padding-top:11px;border-top:1px solid var(--border);font-size:.77rem;color:var(--muted)}
+.gp-sum .r1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gp-sum .r2{margin-top:5px;font-size:.74rem}
+.gp-sum b{font-size:.92rem;font-weight:800;font-variant-numeric:tabular-nums}
+.gp-sum .r2 b{font-size:.78rem}
+.gp-method{margin-top:7px;font-size:.7rem;color:var(--muted)}
+.gp-ktitle{font-size:.64rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 9px}
+.gp-kv{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.gp-kv>div{display:flex;flex-direction:column;gap:3px;padding:9px 10px}
+.gp-kv span{font-size:.63rem;font-weight:600;color:var(--muted);line-height:1.2}
+.gp-kv b{font-size:.93rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.gp-secs{padding:0 12px}
+.gp-intro{padding:12px 0;font-size:.82rem;line-height:1.58}
+.gp-intro p{margin:0 0 8px}
+.gp-sec{border-top:1px solid var(--border)}
+.gp-sec:first-child{border-top:0}
+.gp-sec>summary{display:flex;align-items:center;gap:9px;padding:12px 0;font-size:.85rem;font-weight:700;cursor:pointer;list-style:none;color:var(--text)}
+.gp-sec>summary::-webkit-details-marker{display:none}
+.gp-sec>summary .chev{width:7px;height:7px;flex:none;margin-inline-start:auto;border-right:1.7px solid var(--muted);border-bottom:1.7px solid var(--muted);transform:rotate(-45deg)}
+.gp-sec[open]>summary .chev{transform:rotate(45deg);border-color:var(--text)}
+.gp-sec .body{padding:0 0 13px;font-size:.82rem;line-height:1.58;color:color-mix(in srgb,var(--text) 80%,var(--bg))}
+.gp-sec .body p{margin:0}
+.gp-sec .body p+p{margin-top:8px}
+.gp-sec .body ul{margin:0;padding-inline-start:18px}
+.gp-sec .body li+li{margin-top:5px}
+.gp-sec .body blockquote{margin:0;padding-inline-start:10px;border-inline-start:2px solid var(--border);color:var(--muted)}
+.gp-sec .body a{color:var(--primary-d);text-decoration:underline;word-break:break-word}
+.gp-sec.amber{background:linear-gradient(90deg,rgba(251,191,36,.09),rgba(251,191,36,0) 78%);margin:0 -12px;padding:0 12px}
+.gp-sec.amber>summary{color:var(--amber)}
+.gp-sec.amber>summary .chev{border-color:var(--amber)}
+html.dark .gp-sec .body{color:#aab4c3}
+html.dark .gp-sec.amber .body{color:#cbb489}
+.gp-langnote{margin:0 4px 8px;font-size:.68rem;color:var(--muted)}
+.gp-disc{margin:8px -4px 0;padding:9px 8px 10px;border-top:1px solid var(--border);color:var(--muted);font-size:.64rem;line-height:1.5}
+.gp-disc div+div{margin-top:3px}
+.gp-empty{padding:16px 14px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.gp-empty b{font-size:.9rem}
+.gp-empty span{font-size:.75rem;color:var(--muted);word-break:break-word}
+.gp-tsum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:13px 12px 11px}
+.gp-tsum>div{display:flex;flex-direction:column;gap:2px;align-items:center}
+.gp-tsum span{font-size:.62rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.gp-tsum b{font-size:1.25rem;font-weight:800;font-variant-numeric:tabular-nums}
+.gp-tcap{margin:2px 4px 0;font-size:.66rem;color:var(--muted);text-align:center;line-height:1.4}
+.gp-trow{padding:11px 12px;border-top:1px solid var(--border);cursor:pointer}
+.gp-trow:first-child{border-top:0}
+.gp-t1{display:flex;align-items:center;gap:9px}
+.gp-tid{flex:1 1 auto;min-width:0}
+.gp-tmeta{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:.69rem;color:var(--muted);flex-wrap:wrap}
+.gp-tchg{flex:none;text-align:end}
+.gp-tchg b{display:block;font-size:.92rem;font-weight:800;font-variant-numeric:tabular-nums}
+.gp-tchg i{display:block;font-style:normal;font-size:.6rem;color:var(--muted);margin-top:2px}
+html.dark .gp-track{background:#2f3d53}
+html.dark .gp-mk{background:#eef2f8}
+html.dark .gp-disc{background:#0d1626;color:#7d8899}
+
 .cmp-logo.ok>span{display:none}
 .cmp-rn{min-width:0}
 .cmp-rn b{display:block;font-size:.9rem;font-weight:700;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -2496,6 +2621,7 @@ body:has(#sheet.open[data-approved-size]) header.top .val-partial,body:has(.ib-b
   <section class="tab" id="tab-fin"><div id="finWrap"><div class="card"><div class="h2row"><h2>פיננסים</h2><div class="fin-tools"><button type="button" class="wl-pick fin-search-btn" id="finSearchBtn" aria-label="חיפוש" aria-expanded="false" aria-controls="finSearchRow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button><div class="pos-sort fin-sort"><span class="wl-to"><button type="button" class="wl-pick" id="finSortBtn" aria-haspopup="listbox" aria-expanded="false"><span>מיון: <b id="finSortName">שווי שוק</b> <i class="num">↓</i></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="wl-pm" role="listbox" id="finSortMenu" hidden><button type="button" role="option" data-fsort="cap" class="on" aria-selected="true"><span>שווי שוק</span><small>↓ ✓</small></button><button type="button" role="option" data-fsort="az" aria-selected="false"><span>א-ב</span><small></small></button></div></span></div></div></div><div id="ftFin"><div class="news-sr fin-sr" id="finSearchRow" hidden><input type="search" id="finSearchQ" placeholder="חיפוש סימול / חברה" autocomplete="off" enterkeyhint="search" aria-label="חיפוש סימול / חברה"><button id="finSearchQx" aria-label="ניקוי" hidden>✕</button></div><div class="fin-h"><span></span><span>נייר</span><span class="pcol">שווי שוק</span><span class="pcol">מחיר</span><span class="pcol">יומי</span></div><div class="pos-list" id="finList"><div class="muted">טוען…</div></div><button type="button" class="btn btn-light fin-more" id="finMore" hidden>הצג עוד</button></div></div></div><div id="finDetail" hidden><div class="set-bar"><h2 id="finDTitle"></h2><button class="btn set-back" id="finBack" aria-label="חזרה">חזרה ←</button></div><div class="card fin-dhead" id="finDHead"></div><div class="card fin-tpl" id="finDTpl"></div></div></section>
   <section class="tab" id="tab-rep"><div class="card"><h2>דוחות</h2><div id="ntRep"><div class="rbar"><button class="rsi" id="repSi" aria-label="חיפוש דוחות">🔍</button><div class="rqw" id="repQw" hidden><input id="repQ" type="text" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="חיפוש סימול / חברה" aria-label="חיפוש דוחות"><button id="repQx" aria-label="סגירת חיפוש">✕</button></div><div class="rpills" id="repPills" role="toolbar" aria-label="סינון ומיון דוחות"></div></div><div class="rpop" id="repPop" hidden role="menu"></div><div class="rfil" id="repFil"></div><div id="repList"><div class="muted">טוען…</div></div></div></div></section>
   <section class="tab" id="tab-cal"><div class="card"><h2>יומן כלכלי</h2><div id="ntCal"><div class="cfil" id="calFil"></div><div id="calList"><div class="muted">טוען…</div></div><p class="econ-cal-src" id="calSrc" style="font-size:.68rem;color:var(--muted);margin:12px 4px 4px;line-height:1.45"><span>מקורות רשמיים: הלשכה לסטטיסטיקת עבודה (BLS), הלשכה לניתוח כלכלי (BEA), הלשכה לסטטיסטיקה (Census), הפדרל ריזרב, EIA, משרד העבודה ומשרד האוצר האמריקאיים ו-Eurostat. הנתונים מתעדכנים אוטומטית מהמקור הרשמי.</span><br><span dir="ltr" lang="en" style="display:block;text-align:left">BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov. This product uses the Bureau of Economic Analysis (BEA) Data API but is not endorsed or certified by BEA. This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau.</span></p></div></div></section>
+  <section class="tab" id="tab-gap" aria-label="The Gap"><div id="gapRoot"><div class="card"><div class="muted">טוען…</div></div></div></section>
   <section class="tab" id="tab-footnote" aria-label="The Footnote">
     <div id="fnFeed">
       <header class="fn-mast">
@@ -12182,6 +12308,7 @@ navOrderApply(navOrderRead());
 const MORE_PAGES = [
   {key:'frontier', icon:'🧭', label:'Frontier', open:e=>{setTab('frontier');if(e.detail===0)$('frontierTitle').focus({preventScroll:true});}},
   {key:'footnote', icon:'✒️', label:'The Footnote', open:e=>{setTab('footnote');if(e.detail===0)$('fnTitle').focus({preventScroll:true});}},
+  {key:'gap', icon:'📐', label:'The Gap', open:()=>setTab('gap')},
   {key:'market', icon:'🌐', label:'שווקים', open:()=>setTab('market')},
   {key:'ov', icon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2" stroke="rgba(139,151,168,.6)" stroke-width="2.6" pathLength="100" stroke-dasharray="66.7 100" transform="rotate(-120 12 12)"/><circle cx="12" cy="12" r="5.2" stroke="#34d399" stroke-width="2.6" pathLength="100" stroke-dasharray="66.7 100" transform="rotate(60 12 12)"/></svg>', label:'אוברלאפ', open:()=>setTab('ov')},
   {key:'fin', icon:'🏦', label:'פיננסים', open:()=>setTab('fin')},
@@ -12256,6 +12383,7 @@ function setTab(tab,{pushHistory=true,reportScroll=null}={}){if(tab==='tx')tab='
   document.body.classList.toggle('overlap-route', tab==='ov');
   ui.tab = tab; document.body.classList.toggle('watch-near-full',tab!=='portfolio');
   try{ if(tab==='compare') CompareScreen.open(); else CompareScreen.close(); }catch(e){ console.warn('compare', e); }
+  try{ if(tab==='gap') GapScreen.open(); else GapScreen.close(); }catch(e){ console.warn('gap', e); }
   if(tab!=='watch' && typeof wlSwapCancel==='function') wlSwapCancel();   // v114: never let a staged watchlist swap scroll or rewrite after leaving watch
   document.querySelectorAll('section.tab').forEach(s=>s.classList.toggle('on', s.id==='tab-'+tab));
   navActive();
@@ -13745,6 +13873,16 @@ function initCompare(){
   }catch(e){ console.warn('compare init failed', e); }
 }
 initCompare();
+try{
+  GapScreen.mount({
+    esc, I18n, fetchJSON, toast,
+    logoUrl: sym=>{ try{ const fx = logoFix(sym); if(fx==='') return null; if(typeof fx==='string') return fx || null;
+      const i = fx===1 ? 1 : logoStart(sym); return LOGO_SRC[i] ? LOGO_SRC[i](sym) : null; }catch(e){ return null; } },
+    live: sym=>{ const q = mq[String(sym).toUpperCase()]; return q && q.price>0 ? q.price : null; },
+    syncLayers: backLayerSync,
+    quotes: syms=>instQuotes(syms.map(sym=>secInst({sym, type:'stock'})))
+  });
+}catch(e){ console.warn('gap init failed', e); }
 setTimeout(()=>spkRun().catch(()=>{}), 1500);
 if($('heatTgl')) $('heatTgl').addEventListener('click', e=>{ e.stopPropagation(); try{ localStorage.setItem(HEAT_KEY, heatOpen() ? '0' : '1'); }catch(_){} heatKey = ''; renderHeat(computeAll()); });
 if($('heatHead')) $('heatHead').addEventListener('click', e=>{ if(!heatOpen() && !e.target.closest('#heatTgl')) $('heatTgl').click(); });
@@ -13752,7 +13890,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 508;
+const APP_VER = 509;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{
@@ -14175,6 +14313,7 @@ for(const event of ['focusin','input','change','click'])document.addEventListene
 function backLayerSync(){const found=new Map(),add=(key,el,close)=>{if(backLayerVisible(el))found.set(key,{el,close})};
  add('footnote-reader',$('fnReader'),()=>footnoteJournal.closeReader());
  add('frontier-reader',$('frontierReader'),()=>frontierJournal.closeReader());
+ {const g=window.GapScreen&&GapScreen.layer();if(g)add('gap-view',g.el,g.close);}
  add('charts-settings',$('chartsSettingsPage'),closeChartsSettings);
  // Register parent edit surfaces before their nested menus/autocomplete.
  if(idxEditing)add('index-edit',$('idxEditBar'),()=>{idxEditing=false;$('idxAc').classList.remove('open');$('idxSearch').blur();renderIdx()});
@@ -14214,7 +14353,7 @@ document.addEventListener('close',e=>{if(e.target.matches('dialog'))backDrafts.d
 (function initBugReport(){
   const dialog=$('bugReport'), open=$('bugReportOpen'), close=$('bugReportClose'), cancel=$('bugReportCancel');
   const form=$('bugReportForm'), text=$('bugReportText'), send=$('bugReportSend'), status=$('bugReportStatus');
-  const tabs=new Set(['portfolio','watch','news','perf','market','fin','rep','cal','ov','settings','footnote','frontier']);
+  const tabs=new Set(['portfolio','watch','news','perf','market','fin','rep','cal','ov','settings','footnote','frontier','gap']);
   let pending=null;
   function update(){
     $('bugReportCount').textContent=`${text.value.length.toLocaleString('en-US')} / 2,000`;
@@ -14316,6 +14455,7 @@ new MutationObserver(()=>backLayerSync()).observe(document.body,{subtree:true,ch
       else if(ui.tab==='cal') jobs.push(Promise.resolve().then(()=>loadNt('cal')));
       else if(ui.tab==='footnote') jobs.push(footnoteJournal.load());
       else if(ui.tab==='frontier') jobs.push(frontierJournal.load());
+      else if(ui.tab==='gap') jobs.push(window.GapScreen?GapScreen.refresh():Promise.resolve());
       else if(ui.tab==='market' || ui.tab==='watch') jobs.push(Promise.resolve().then(()=>mktTick()));
       await Promise.race([Promise.allSettled(jobs), new Promise(r=>setTimeout(r, 15000))]);
     }catch(e){ console.warn('pull refresh', e); }
