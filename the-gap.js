@@ -317,11 +317,11 @@
     const closed = st.closedPct == null ? esc(T('gap-09', 'אין מחיר חי'))
       : tfHtml('gap-10', 'נסגרו %g מהפער', '<bdi dir="ltr">' + Math.round(st.closedPct) + '%</bdi>');
     const foot = '<div class="gp-foot">' + closed
-      + (e.method ? '<span class="sep">·</span><span>' + esc(e.method) + '</span>' : '') + '</div>'
+      + (e.method ? '<span class="sep">·</span><span><bdi dir="ltr">' + esc(e.method) + '</bdi></span>' : '') + '</div>'
       + '<div class="gp-hold">' + esc(holdingsLabel(e.holdings_disclosure)) + '</div>';
     return '<article class="card gp-card" data-gap-review="' + esc(e.id) + '" role="button" tabindex="0">' +
       '<div class="gp-row1">' + logo(e) +
-      '<div class="gp-id"><div class="gp-tk">' + esc(e.ticker) + '<span class="gp-nm"> ' + esc(e.name) + '</span></div>' +
+      '<div class="gp-id"><div class="gp-tk"><bdi dir="ltr">' + esc(e.ticker) + '<span class="gp-nm"> ' + esc(e.name) + '</span></bdi></div>' +
       '<div class="gp-meta"><span class="gp-conf" aria-label="' + esc(confLabel(e.confidence)) + '"><span class="gp-dots" aria-hidden="true">' +
       confDots(e.confidence).split('').map(f => '<i class="' + f + '"></i>').join('') + '</span><span aria-hidden="true">' + esc(confShort(e.confidence)) + '</span></span>' +
       '<span class="sep">·</span><span class="gp-date"><bdi>' + esc(dateOf(e)) + '</bdi></span></div></div>' +
@@ -368,18 +368,18 @@
     const st = barState(e, live(e));
     const head = '<div class="card gp-card"><div class="gp-row1">' + logo(e, 'lg') +
       '<div class="gp-id"><div class="gp-kick">' + esc(T('gap-27', 'סקירת שווי')) + '</div>' +
-      '<h2 class="gp-h1">' + esc(e.name) + '</h2>' +
-      '<div class="gp-sub">' + esc(e.ticker) + (e.exchange ? ' · ' + esc(e.exchange) : '') + ' · ' + esc(T('gap-28', 'פורסם')) + ' ' + esc(dateOf(e)) + '</div></div></div>' +
-      '<div class="gp-tags">' + badge(e) + conf(e) + (e.horizon ? '<span class="gp-hz">' + esc(e.horizon) + '</span>' : '') + '</div></div>';
+      '<h2 class="gp-h1"><bdi dir="ltr">' + esc(e.name) + '</bdi></h2>' +
+      '<div class="gp-sub"><bdi dir="ltr">' + esc(e.ticker) + (e.exchange ? ' · ' + esc(e.exchange) : '') + '</bdi> · ' + esc(T('gap-28', 'פורסם')) + ' ' + esc(dateOf(e)) + '</div></div></div>' +
+      '<div class="gp-tags">' + badge(e) + conf(e) + (e.horizon ? '<span class="gp-hz"><bdi dir="ltr">' + esc(e.horizon) + '</bdi></span>' : '') + '</div></div>';
     const gapCls = e.gap_pct >= 0 ? 'up' : 'dn';
     const closedTxt = st.closedPct == null ? '<span>' + esc(T('gap-09', 'אין מחיר חי')) + '</span>'
       : '<span>' + tfHtml('gap-10', 'נסגרו %g מהפער', '<bdi dir="ltr">' + Math.round(st.closedPct) + '%</bdi>') + '</span>';
     const summary = '<div class="gp-sum"><div class="r1"><b class="' + gapCls + '">' + tfHtml('gap-29', 'פער %g', pctBdi(e.gap_pct)) + '</b><span class="sep">·</span>' + closedTxt + '</div>' +
       (st.changePct == null ? '' : '<div class="r2">' + esc(T('gap-30', 'מאז הפרסום')) + ' <b class="' + (st.changePct >= 0 ? 'up' : 'dn') + '">' + pctBdi(st.changePct) + '</b></div>') + '</div>';
-    const gapCard = '<div class="card gp-gapcard">' + bar(e, true) + summary + (e.method ? '<div class="gp-method">' + esc(e.method) + '</div>' : '') + '</div>';
+    const gapCard = '<div class="card gp-gapcard">' + bar(e, true) + summary + (e.method ? '<div class="gp-method"><bdi dir="ltr">' + esc(e.method) + '</bdi></div>' : '') + '</div>';
     const kv = e.key_numbers.length
       ? '<div class="card"><div class="gp-ktitle">' + esc(T('gap-31', 'נתונים בעת הפרסום')) + '</div><div class="kv gp-kv">' +
-        e.key_numbers.map(k => '<div><span>' + esc(k.label) + '</span><b dir="auto">' + esc(k.value) + '</b></div>').join('') + '</div></div>'
+        e.key_numbers.map(k => '<div><span><bdi dir="ltr">' + esc(k.label) + '</bdi></span><b dir="auto">' + esc(k.value) + '</b></div>').join('') + '</div></div>'
       : '';
     let body;
     if (S.reviewError) body = '<div class="card"><div class="muted">' + esc(T('gap-32', 'לא ניתן לטעון את נוסח הסקירה')) + '</div></div>';
@@ -408,7 +408,7 @@
       const chg = st.changePct;
       return '<div class="gp-trow" data-gap-review="' + esc(e.id) + '" role="button" tabindex="0">' +
         '<div class="gp-t1">' + logo(e) +
-        '<div class="gp-tid"><div class="gp-tk">' + esc(e.ticker) + '<span class="gp-nm"> ' + esc(e.name) + '</span></div>' +
+        '<div class="gp-tid"><div class="gp-tk"><bdi dir="ltr">' + esc(e.ticker) + '<span class="gp-nm"> ' + esc(e.name) + '</span></bdi></div>' +
         '<div class="gp-tmeta">' + badge(e) + '<span class="sep">·</span><span class="gp-date"><bdi>' + esc(dateOf(e)) + '</bdi></span>' +
         '<span class="sep">·</span><span>' + tfHtml('gap-34', 'פער %g בפרסום', pctBdi(e.gap_pct)) + '</span></div></div>' +
         '<div class="gp-tchg"><b class="' + (chg == null ? '' : chg >= 0 ? 'up' : 'dn') + '">' + (chg == null ? '—' : pctBdi(chg)) + '</b><i>' + esc(T('gap-30', 'מאז הפרסום')) + '</i></div></div></div>';

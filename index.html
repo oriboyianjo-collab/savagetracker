@@ -6220,7 +6220,7 @@ function patchPosTableRows(S,table,redraw=false){
     if(!tr.firstElementChild||tr.dataset.name!==r.name){
       const focused=tr.contains(document.activeElement);
       const sym=document.createElement('th');sym.scope='row';sym.className='pt-symbol';
-      sym.innerHTML=`<button type="button" class="pt-open">${logoHtml(r.sym)}<span><strong><bdi dir="ltr">${esc(r.sym)}</bdi></strong>${r.name?`<small title="${esc(r.name)}">${esc(r.name)}</small>`:''}</span></button>`;
+      sym.innerHTML=`<button type="button" class="pt-open">${logoHtml(r.sym)}<span><strong><bdi dir="ltr">${esc(r.sym)}</bdi></strong>${r.name?`<small title="${esc(r.name)}"><bdi dir="auto">${esc(r.name)}</bdi></small>`:''}</span></button>`;
       if(tr.firstElementChild)tr.firstElementChild.replaceWith(sym);else tr.append(sym);
       if(focused&&document.activeElement===document.body)sym.firstElementChild.focus({preventScroll:true});
       tr.dataset.name=r.name;
@@ -9097,7 +9097,7 @@ function wlTablePaint(L){
   rows.forEach(({it,cells,price,priceText,day,ext,bp},i)=>{
     let row=old.get(it.sym);old.delete(it.sym);
     if(!row){row=document.createElement('tr');row.dataset.wlTableRow=it.sym;}
-    const html=`<th scope="row" class="pt-symbol"><button type="button" class="pt-open" data-wl-details="${esc(it.sym)}">${it.fx?`<span class="fxfl" aria-hidden="true">${it.fl}</span>`:logoHtml(it.sym)}<span><strong><bdi dir="ltr">${esc(it.sym)}</bdi></strong>${it.n?`<small title="${esc(instName(it.n))}">${esc(instName(it.n))}</small>`:''}</span></button></th>`+cols.map(k=>{
+    const html=`<th scope="row" class="pt-symbol"><button type="button" class="pt-open" data-wl-details="${esc(it.sym)}">${it.fx?`<span class="fxfl" aria-hidden="true">${it.fl}</span>`:logoHtml(it.sym)}<span><strong><bdi dir="ltr">${esc(it.sym)}</bdi></strong>${it.n?`<small title="${esc(instName(it.n))}"><bdi dir="auto">${esc(instName(it.n))}</bdi></small>`:''}</span></button></th>`+cols.map(k=>{
       const content=k==='spark'?`<div class="pcol pc-s" data-wl-spark="${esc(it.sym)}">${watchSparkHtml(it)}</div>`:k==='dayPct'?`<div class="pcol pc-d"><b class="num ${day==null?'':cls(day)}" data-f="hd">${day==null?'':fmtPct(day)}</b>${bp?`<small class="ybp ${cls(day)}" data-f="hb">${bp}</small>`:''}${ext?extLineHtml(ext).replace('<span class=', '<span data-f="he" class='):''}<span class="num" data-f="hp" data-wl-price="${price??''}">${esc(priceText)}</span></div>`:`<bdi dir="ltr">${esc(cells[k].text)}</bdi>`;
       return `<td class="${ptClass(k)}"${k==='price'&&!cols.includes('dayPct')?` data-wl-price="${price??''}"`:''}>${content}</td>`;
     }).join('');
@@ -13904,7 +13904,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 518;
+const APP_VER = 519;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{
