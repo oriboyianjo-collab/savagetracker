@@ -13904,7 +13904,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 521;
+const APP_VER = 522;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{
@@ -14387,6 +14387,14 @@ document.addEventListener('close',e=>{if(e.target.matches('dialog'))backDrafts.d
     moreClose();
     dialog.showModal();
     backLayerSync();
+    /* v522: pre-fill the description with the last PDF export's route, so a report about the export
+       carries the branch and the error without a Worker change. Ori can edit or delete the line. */
+    try{
+      if(!text.value.trim()&&window.ExportPdf&&typeof ExportPdf.diagLine==='function'){
+        const line=ExportPdf.diagLine();
+        if(line){text.value=line;update();}
+      }
+    }catch(_){}
   });
   function dismiss(){if(backMayClose(dialog))dialog.close();}
   close.addEventListener('click',dismiss);

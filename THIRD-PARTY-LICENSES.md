@@ -1,7 +1,7 @@
 # Third-party licenses
 
-The PDF export in this app bundles two third-party assets. Both are served from this
-repository; nothing is loaded from a CDN or any external service.
+The PDF export in this app bundles three third-party assets. All of them are served from
+this repository; nothing is loaded from a CDN or any external service.
 
 ## jsPDF 2.5.2
 
@@ -40,3 +40,18 @@ THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 The font is redistributed under the OFL: it may be used, studied, modified and
 redistributed freely, including bundled with this application, as long as it is not
 sold on its own and any derivative keeps the same license.
+
+## pdf.js 6.5.438 (Mozilla)
+
+`pdf.mjs` and `pdf.worker.mjs` — rendering of an exported PDF inside the in-app viewer
+(`pdf-view.html`). The app shell does not load them; the viewer page fetches them on demand.
+
+- Upstream: https://github.com/mozilla/pdf.js, release `v6.5.438`, archive `pdfjs-6.5.438-legacy-dist.zip`
+  (GitHub release). The GitHub release is the source of record: the npm package's `pdf.mjs` differs from
+  it by one build UUID, so the vendored copies follow the release archive.
+- Byte-identical to the release, no edits:
+  - `pdf.mjs` — from `pdfjs-6.5.438-legacy-dist.zip` (GitHub release), `build/pdf.mjs`; sha256 `49f16195d418122d8f91a41da3361667fc7d34405d186860e1bb8af4683d6006`
+  - `pdf.worker.mjs` — from `pdfjs-6.5.438-legacy-dist.zip` (GitHub release), `build/pdf.worker.mjs`; sha256 `8336aabf764cb08c818555a2fd2545e4fed10837146de927564875c93b3c4f83`
+- License: Apache License 2.0. The full license text is in `pdfjs-LICENSE.txt`, copied
+  unmodified from the release archive.
+- Copyright 2012 Mozilla Foundation and contributors.

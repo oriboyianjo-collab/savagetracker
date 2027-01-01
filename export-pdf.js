@@ -208,7 +208,7 @@
       if (!e) throw new Error('review is not displayable');
       const path = (e.files && e.files.en) || ('reviews/' + id + '.md');
       return fetchText(base + path).then(md => ({
-        kind: 'gap', lang: 'en', ops: gapOps(e, docOf(md)),
+        kind: 'gap', lang: 'en', ops: gapOps(e, docOf(md)), label: e.ticker,
         fileName: 'TheGap_' + e.ticker + '_' + isoDate(e.published_at) + '.pdf'
       }));
     });
@@ -220,7 +220,7 @@
       const item = items.filter(it => it && String(it.id) === String(id))[0];
       if (!item) throw new Error('article not found');
       return {
-        kind, lang: item.lang || 'en', ops: journalOps(kind, item),
+        kind, lang: item.lang || 'en', ops: journalOps(kind, item), label: item.title || (kind === 'frontier' ? 'Frontier' : 'The Footnote'),
         fileName: (kind === 'frontier' ? 'Frontier_' : 'TheFootnote_') + isoDate(item.date) + '_' + slug(item.title) + '.pdf'
       };
     });
@@ -641,7 +641,7 @@
         const pdf = buildPdf(jsPDF, doc, fontB64);
         const blob = pdf.output('blob');
         const file = new File([blob], doc.fileName, { type: 'application/pdf' });
-        return { blob, file, fileName: doc.fileName };
+        return { blob, file, fileName: doc.fileName, kind: doc.kind, label: doc.label || '' };
       });
     });
   }
@@ -662,6 +662,89 @@
       return navigator.share({ files: [entry.file], title: entry.fileName }).then(function () { return 'shared'; });
     }
     return Promise.resolve('unavailable');
+  }
+
+  /* ------------------------------------------------------------------ v522: diagnostics */
+  /* Every export records the branch it took. This is what answers "why did the share sheet not open on my
+     phone": the record names the branch and the error, instead of us inferring it from the symptom.
+     Kept in localStorage (last 20), printed to the console, and shown by the bug-report sheet. */
+  const DIAG_KEY = 'portfolioTracker.pdfDiag.v1', DIAG_MAX = 5;
+  /* The local debug flag. The installed app has no URL bar and no console, so it is reachable on the phone
+     by a long press (0.9s) on any export button; a toast confirms the state. ?pdfdebug=1 and the
+     localStorage key still work on the web. The ring is written either way; ExportPdf.diag() returns it. */
+  const DEBUG_KEY = 'portfolioTracker.pdfDebug', HOLD_MS = 900;
+  const diagDebug = () => {
+    try { return localStorage.getItem(DEBUG_KEY) === '1' || /[?&]pdfdebug=1/.test(location.search); }
+    catch (_) { return false; }
+  };
+  function toggleDebug() {
+    let next = true;
+    try { next = localStorage.getItem(DEBUG_KEY) !== '1'; localStorage.setItem(DEBUG_KEY, next ? '1' : '0'); } catch (_) {}
+    notify(next ? 'PDF diagnostics on' : 'PDF diagnostics off');
+    return next;
+  }
+  function diagRead() {
+    try { const v = JSON.parse(localStorage.getItem(DIAG_KEY) || '[]'); return Array.isArray(v) ? v : []; } catch (_) { return []; }
+  }
+  /* One short line for the bug-report form: time, section, route, and the error if there was one.
+     No portfolio data. */
+  function diagLine() {
+    const list = diagRead();
+    const last = list[list.length - 1];
+    if (!last) return '';
+    const t = (function () {
+      try {
+        const d = new Date(last.at);
+        if (!isFinite(d.getTime())) return '';
+        return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+      } catch (_) { return ''; }
+    })();
+    return ['PDF:', t, last.kind || '', last.route || last.branch || '', last.error || ''].filter(Boolean).join(' ').trim();
+  }
+  function diagAdd(rec) {
+    if (!rec.at) rec.at = new Date().toISOString();
+    try {
+      const list = diagRead(); list.push(rec);
+      while (list.length > DIAG_MAX) list.shift();
+      localStorage.setItem(DIAG_KEY, JSON.stringify(list));
+    } catch (_) {}
+    try { console.info('export-pdf diag', rec); } catch (_) {}
+    if (diagDebug()) { try { notify('PDF: ' + (rec.branch || 'start') + (rec.error ? ' (' + rec.error + ')' : '') + (rec.buildMs != null ? ' · ' + rec.buildMs + 'ms' : '')); } catch (_) {} }
+  }
+
+  /* ------------------------------------------------------------------ v522: the cached file */
+  /* The PDF is stored in Cache Storage under a same-origin URL, so the viewer page can open it later without
+     a server. At most PDF_KEEP files are kept; the oldest is dropped first. */
+  const PDF_CACHE = 'savage-pdf-v1', PDF_DIR = '__pdf/', PDF_KEEP = 5;
+  const pdfUrl = name => new URL('./' + PDF_DIR + encodeURIComponent(name), location.href).href;
+  function cachePdf(entry) {
+    if (!(g.caches && g.caches.open)) return Promise.resolve(null);
+    const url = pdfUrl(entry.fileName);
+    return g.caches.open(PDF_CACHE).then(cache =>
+      cache.put(new Request(url), new Response(entry.blob, { headers: { 'Content-Type': 'application/pdf' } }))
+        .then(() => cache.keys())
+        .then(keys => {
+          const mine = keys.filter(r => String(r.url).indexOf('/' + PDF_DIR) >= 0);
+          const drop = mine.slice(0, Math.max(0, mine.length - PDF_KEEP));
+          return Promise.all(drop.map(r => cache.delete(r)));
+        })
+        .then(() => url)
+    ).catch(() => null);
+  }
+
+  /* ------------------------------------------------------------------ v522: the local notification */
+  /* Only shown when the permission is already granted: the export never triggers a permission prompt.
+     The tag prefix keeps these apart from push notifications, and data.type routes the click. */
+  function notifyReady(entry, url) {
+    if (!g.Notification || g.Notification.permission !== 'granted') return Promise.resolve('no-permission');
+    if (!navigator.serviceWorker || !navigator.serviceWorker.ready) return Promise.resolve('no-sw');
+    const body = (entry.kind === 'gap' ? entry.label + ' - The Gap review. Tap to open.'
+      : entry.label + ' - Tap to open.');
+    return navigator.serviceWorker.ready.then(reg => reg.showNotification('PDF ready', {
+      body, tag: 'pdf:' + entry.fileName, renotify: false,
+      icon: 'icon-192.png?v=33', badge: 'badge-mono-96.png',
+      data: { type: 'pdf', file: entry.fileName, url: './pdf-view.html?f=' + encodeURIComponent(entry.fileName) }
+    }).then(() => 'shown')).catch(() => 'failed');
   }
 
   function notify(text) {
@@ -706,13 +789,11 @@
   }
 
   /* ------------------------------------------------------------------ export flow */
-  /* One tap: the file is built when the reader opens, so the tap itself calls share() while the
-     user gesture is still alive. If the file is not ready yet, the build finishes and share() runs
-     inside the gesture window; past that window, or if the share sheet refuses, the file downloads.
-     There is no second "Save PDF" step. */
-  const ready = new Map();       // kind:id -> { blob, file, fileName }
+  /* One tap (v522): if the file is already built, the tap shares it synchronously. If it is not, the tap
+     builds it, stores it in Cache Storage, shows the "PDF ready" notification, and the file is opened from
+     there - share() is never called after an await. */
+  const ready = new Map();       // kind:id -> { blob, file, fileName, kind, label }
   const building = new Map();    // kind:id -> promise
-  const ACTIVATION_MS = 4000;    // how long a tap still counts as a gesture for share()
 
   function specFromButton(btn) {
     const kind = btn.getAttribute('data-export-pdf');
@@ -741,22 +822,67 @@
     return p;
   }
 
-  function hand(btn, entry, useShare) {
-    const finish = function () { setBusy(btn, false); };
-    if (!useShare) { download(entry); finish(); return; }
-    shareEntry(entry).then(function (res) {
-      if (res === 'unavailable') download(entry);
-      finish();
-    }).catch(function (err) {
-      if (err && err.name === 'AbortError') { finish(); return; }   // the user closed the share sheet
+  /* v522: share() is only ever called synchronously inside the tap, with a file that already exists. If the
+     file is not ready at tap time the tap goes to the save + notification path; it never waits for the build
+     and then calls share() after an await, which is what Android rejects (the v515 failure). */
+  function saveAndTell(entry, diag) {
+    return cachePdf(entry).then(url => {
+      diag.url = url;
+      return notifyReady(entry, url);
+    }).then(branch => {
+      diag.route = branch === 'shown' ? 'save+notify' : 'fallback';
+      diag.branch = branch === 'shown' ? 'saved+notified' : 'saved+download';
+      diagAdd(diag);
+      if (branch !== 'shown') { download(entry); notify('Saved to Downloads'); }
+    }).catch(err => {
+      diag.route = 'fallback';
+      diag.branch = 'save-failed';
+      diag.error = String(err && err.name || err);
+      diagAdd(diag);
       download(entry);
-      finish();
+      notify('Saved to Downloads');
     });
   }
+  function hand(btn, entry, shareNow, diag) {
+    const finish = function () { setBusy(btn, false); };
+    if (!shareNow) {
+      diag.shareAttempted = false;
+      saveAndTell(entry, diag).then(finish, finish);
+      return;
+    }
+    diag.shareAttempted = true;
+    diag.canShare = (typeof navigator.canShare === 'function') ? !!navigator.canShare({ files: [entry.file] }) : null;
+    shareEntry(entry).then(function (res) {
+      if (res === 'shared') { diag.route = 'share'; diag.branch = 'shared'; diagAdd(diag); finish(); return; }
+      /* the share sheet is not available: the same record continues into the save + notify route */
+      diag.branch = 'share-unavailable';
+      saveAndTell(entry, diag).then(finish, finish);
+    }).catch(function (err) {
+      if (err && err.name === 'AbortError') {   // the user closed the share sheet: nothing else to do
+        diag.route = 'share'; diag.branch = 'share-cancelled'; diagAdd(diag); finish(); return;
+      }
+      diag.branch = 'share-error';
+      diag.error = (err && err.name ? err.name : 'Error') + (err && err.message ? ': ' + err.message : '');
+      saveAndTell(entry, diag).then(finish, finish);
+    });
+  }
+
+  /* a long press on an export button toggles the diagnostics instead of exporting */
+  let holdTimer = null, suppressClick = false;
+  document.addEventListener('pointerdown', function (ev) {
+    const btn = ev.target && ev.target.closest ? ev.target.closest('[data-export-pdf]') : null;
+    if (!btn) return;
+    clearTimeout(holdTimer);
+    holdTimer = setTimeout(function () { suppressClick = true; toggleDebug(); }, HOLD_MS);
+  }, true);
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (t) {
+    document.addEventListener(t, function () { clearTimeout(holdTimer); }, true);
+  });
 
   document.addEventListener('click', function (ev) {
     const btn = ev.target && ev.target.closest ? ev.target.closest('[data-export-pdf]') : null;
     if (!btn) return;
+    if (suppressClick) { suppressClick = false; ev.preventDefault(); return; }   // the long press already acted
     ev.preventDefault();
     if (btn.getAttribute('aria-busy') === 'true') return;     // one export per tap
     const spec = specFromButton(btn);
@@ -766,17 +892,27 @@
     const have = ready.get(key);
     setBusy(btn, true);
     const cap = setTimeout(function () { setBusy(btn, false); }, BUSY_MS);
+    const diag = {
+      at: new Date().toISOString(), kind: spec.kind, id: spec.id, hadReady: !!have,
+      shareApi: typeof navigator.share, canShareApi: typeof navigator.canShare,
+      permission: (g.Notification && g.Notification.permission) || 'none'
+    };
 
     if (have) {
       clearTimeout(cap);
-      hand(btn, have, true);        // share() is called inside the click, synchronously
+      diag.buildMs = 0;
+      hand(btn, have, true, diag);        // share() is called inside the click, synchronously
       return;
     }
     const t0 = Date.now();
     ensurePdf(spec).then(function (entry) {
       clearTimeout(cap);
-      hand(btn, entry, Date.now() - t0 <= ACTIVATION_MS);
+      diag.buildMs = Date.now() - t0;
+      hand(btn, entry, false, diag);      // built after the tap: save + notify, never share after an await
     }).catch(function (err) {
+      diag.route = 'fallback'; diag.branch = 'build-failed';
+      diag.error = (err && err.name ? err.name : 'Error') + (err && err.message ? ': ' + err.message : '');
+      diagAdd(diag);
       clearTimeout(cap);
       setBusy(btn, false);
       console.warn('export-pdf', err);
@@ -807,6 +943,12 @@
     isReady: spec => ready.has(spec.kind + ':' + spec.id),
     fileNameFor: spec => model(spec).then(m => m.fileName),
     get engineLoaded() { return !!engine; },
-    disclosureText: HOLD_DISCLOSURE
+    disclosureText: HOLD_DISCLOSURE,
+    diag: diagRead,
+    diagLine: diagLine,
+    toggleDebug: toggleDebug,
+    debugOn: diagDebug,
+    diagClear: () => { try { localStorage.removeItem(DIAG_KEY); } catch (_) {} return true; },
+    cacheName: PDF_CACHE, pdfUrl: pdfUrl
   };
 })(window);
