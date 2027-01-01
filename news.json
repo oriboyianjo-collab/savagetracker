@@ -74962,5 +74962,46 @@
     "source_hash": "a1b65270618fda78606b6803029cf11a8b563ea68961915ab9a1085b32963104"
    }
   }
+ },
+ {
+  "מזהה": "n-17085",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "אנתרופיק (ANT): דיווח זיהה אותה כשוכרת ישירה של קמפוס Barber Lake של Cipher Digital, בחוזה של 10 שנים בכ-5.2 מיליארד דולר שיתחיל אחרי 2037",
+  "כותרת_en": "Anthropic (ANT): a report identifies it as the direct tenant of Cipher Digital's Barber Lake campus, on a 10-year lease worth about $5.2 billion that starts after 2037",
+  "summary": "אנתרופיק (ANT): דיווח זיהה אותה כשוכרת ישירה של קמפוס Barber Lake של Cipher Digital, בחוזה של 10 שנים בכ-5.2 מיליארד דולר שיתחיל אחרי 2037",
+  "summary_en": "Anthropic (ANT): a report identifies it as the direct tenant of Cipher Digital's Barber Lake campus, on a 10-year lease worth about $5.2 billion that starts after 2037",
+  "טקסט": "**Not verified against a primary source**\n\nב-28 בדצמבר 2026 דיווח The Information כי אנתרופיק היא מעבדת הבינה המלאכותית שאיתה התחייבה Cipher Digital להשכיר את מרכז הנתונים Barber Lake בקולורדו סיטי שבטקסס לתקופה נוספת של 10 שנים, לאחר שיסתיים החוזה הנוכחי עם Fluidstack. בהודעות של Cipher Digital ובהגשותיה לרשות ניירות הערך נזכרת רק \"מעבדת בינה מלאכותית מובילה\", והחברה לא אישרה את הזהות. הדיווח הובא בכלי תקשורת נוספים, אך אישור כזה לא הגיע משתי החברות.\n\nהתנאים כפי שפרסמה Cipher Digital ב-25 בספטמבר 2026: תיקון לחוזה השכירות עם Fluidstack האריך את תקופת השכירות בקמפוס מ-10 ל-20 שנה, והעלה את ההכנסה החוזית הכוללת באתר מ-3.8 מיליארד דולר ליותר מ-9 מיליארד. ההתחייבות הנוספת של המעבדה ל-10 שנים צפויה להניב הכנסה חוזית מצטברת של כ-5.2 מיליארד דולר. האספקה תיפרס בשלבים מהרבעון הרביעי של 2026 ועד הרבעון הראשון של 2027, והשכר יתחיל להיגבות עבור כל אולם נתונים עם מסירתו, כשהראשון צפוי ברבעון הרביעי של 2026.\n\nהתיקון קבע גם מסגרת לכיסוי חריגות: החברה תישא בעלויות הראשונות של 359.3 מיליון דולר מעל התקציב המקורי, והשוכר יחזיר לה מחצית מכל סכום מעבר לכך לאורך 20 השנים, כתוספת לשכר הדירה.\n\nלפי The Inference, מדובר בקמפוס בהספק של 300 מגה-וואט, וכיוון שהתקופה החדשה מתחילה רק לאחר שיסתיים החוזה עם Fluidstack, השכר יתחיל להיגבות בסביבות 2037.\n\nהמשך לידיעה n-0211",
+  "טקסט_en": "**Not verified against a primary source**\n\nOn December 28, 2026, The Information reported that Anthropic is the AI lab that committed to lease Cipher Digital's Barber Lake data center in Colorado City, Texas, for a further 10 years once the current lease with Fluidstack ends. Cipher Digital's announcements and its filings name only \"a leading AI lab,\" and the company has not confirmed the identity. Other outlets carried the report, but no confirmation has come from either company.\n\nThe terms as Cipher Digital announced them on September 25, 2026: an amendment to the lease with Fluidstack extended the campus's lease from 10 to 20 years and raised total contracted revenue at the site from $3.8 billion to more than $9 billion. The lab's additional 10-year commitment is expected to generate about $5.2 billion of incremental contracted revenue. Delivery is phased from the fourth quarter of 2026 through the first quarter of 2027, with rent commencing for each data hall as it is delivered, the first expected in the fourth quarter of 2026.\n\nThe amendment also set a cost framework: the company bears the first $359.3 million of costs above the original budget, and the tenant reimburses half of anything above that over the 20 years as additional rent.\n\nAccording to The Inference, the campus is 300 megawatts, and because the new term begins only after the Fluidstack lease ends, rent under it starts around 2037.\n\nFollow-up to n-0211",
+  "קישור": "https://theinference.org/article/cipher-takes-the-first-359-million-of-barber-lake-overruns-in-anthropic-s-5-2-billion-lease-deal",
+  "מקורות": [
+   {
+    "url": "https://theinference.org/article/cipher-takes-the-first-359-million-of-barber-lake-overruns-in-anthropic-s-5-2-billion-lease-deal",
+    "label": "The Inference, 31 בדצמבר 2026",
+    "label_en": "The Inference, December 31 2026"
+   },
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/1819989/000181998926000043/barberlakeleaseamendmentpr.htm",
+    "label": "הודעת Cipher Digital, 25 בספטמבר 2026",
+    "label_en": "Cipher Digital release, September 25 2026"
+   }
+  ],
+  "source_published_date": "2026-12-28",
+  "source_date_basis": "The lease terms are read from Cipher Digital's September 25, 2026 release as filed with the SEC, in full, which gives the 10-to-20-year extension, the move from $3.8 billion to more than $9 billion of contracted revenue, the approximately $5.2 billion increment, the phased delivery and the $359.3 million cost framework. That release names only a leading AI lab, and so do the filings. The identification of Anthropic rests on The Information's December 28 report, which is not readable here and is used through The Inference and the other outlets that carried it, so the card carries the marker; the 300 megawatt figure and the 2037 start of rent are The Inference's. The referral's premise is right on the lease and the timing, but the lease itself was signed and announced in September and the December news is only the name, which the card says. Dedup over Cipher, Barber Lake and Fluidstack returns the November overrun-exposure card, the December 1 Google payments estimate and the December 17 base-load card, and nothing on the September extension, so this is not a re-serve. Dated at the December 28 report, so it goes in at its source date with no push.",
+  "תאריך": "2026-12-28",
+  "הועלה": "2027-01-01 14:28",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "ANT",
+   "CIFR"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "826650a1db1ed01671978af960ca440a3d91a69bb8092bff6520d18cf75c6986"
+   }
+  }
  }
 ]
