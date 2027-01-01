@@ -134,7 +134,10 @@
       const syms=personal?personal.symbols:broad?all.filter(s=>!muted.has(s)):all.filter(s=>!muted.has(s)&&((P.newsHold&&hold.has(s))||(P.newsWatch&&watch.has(s))));
       if(!personal&&!syms.length&&!broad)return;
       const t = String(x['כותרת']||'').trim(); if(!t) return;
-      const key='n|'+H(t+'|'+(x['הועלה']||x['תאריך']||'')); if(NEWS_REPAIR_BASELINE.has(key))return;
+      // v512: a revision carries __rev (the content version the sender computed); it is a distinct notification for
+      // the same article. A first publish has no __rev and keeps the key it has always had.
+      const rv=typeof x.__rev==='string'&&/^[a-f0-9]{8,64}$/.test(x.__rev)?x.__rev:'';
+      const key=rv&&x['מזהה']?'n|'+x['מזהה']+'|v:'+rv:'n|'+H(t+'|'+(x['הועלה']||x['תאריך']||'')); if(NEWS_REPAIR_BASELINE.has(key))return;
       out.push({key, kind:'news', sym:syms[0]||'', notificationTitle:newsNotificationTitle(x), title:syms.length ? (en?'📰 News about ':'📰 חדשות על ')+syms.join(', ') : (en?'📰 News':'📰 חדשות'), body:displayNews(x).slice(0,180), base:true});
     });
     const today = ilDate(0), tmr = ilDate(1), old = ilDate(-3), hr = ilHour();

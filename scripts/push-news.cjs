@@ -62,15 +62,20 @@ function newsCandidates(before, after, log = console.log) {
   const selected = newestNews(revised, REVISION_CAP);
   const skipped = revised.length - selected.length;
   if (skipped) log(skipped + ' revisions skipped (cap)');
+  // Content version = hash of the public text in both languages. It is the only thing that separates two versions of
+  // the same card: the Worker keys a revision as id + version, so one edit pushes once and a replay of the same edit
+  // is dropped. versions is the transport half of that (attached to the posted copy as __rev); a first publish has none.
+  const versions = new Map();
   const updates = new Map(selected.map(item => {
     const id = newsId(item);
     const hash = createHash('sha256').update(JSON.stringify(publicText(item))).digest('hex');
+    versions.set(id, hash.slice(0, 16));
     return [id, 'revision:' + id + ':' + hash];
   }));
   // Keep explicit revisions separate. The ordinary newest-80 lane may only alert on IDs
   // first published in this verified commit range; a lower score floor must not replay older IDs.
   const freshIds = freshNewsIds(before, after);
-  return { items: [...selected, ...newestNews(after).filter(item => freshIds.has(newsId(item)))], updates };
+  return { items: [...selected, ...newestNews(after).filter(item => freshIds.has(newsId(item)))], updates, versions };
 }
 
 function freshNewsIds(before, after) {
@@ -129,6 +134,7 @@ function scoreNewsForPush(items, opts = {}) {
   const il = pushScore.ilParts(now);
   const st = opts.state === undefined ? undefined : opts.state;
   const updates = opts.updates || new Map();
+  const versions = opts.versions || new Map();   // revision id -> content version (becomes __rev on the posted copy)
   if (st) {
     // Drop an obsolete overnight payload rather than send both versions or release a now-quiet edit.
     st.holds = st.holds.filter(h => {
@@ -169,8 +175,11 @@ function scoreNewsForPush(items, opts = {}) {
       continue;
     }
     if (r.ineligible) { ineligible++; continue; }   // class hard-out (analyst, macro_statement, pr under $28, ...): never notifies, day or night
-    const payload = () => ({ ...item, score: r.score, score_type: r.type, push_title: title });
     const baseId = newsId(item), id = updates.get(baseId) || baseId;
+    const rev = versions.get(baseId);
+    // __rev travels only in the POST body, never in news.json: the Worker uses it for the intent key and the
+    // per-device key, and strips it from every digest and readiness comparison.
+    const payload = () => ({ ...item, ...(rev ? { __rev: rev } : {}), score: r.score, score_type: r.type, push_title: title });
     if (!st) {   // no usable state: fixed 13/15 floor only
       if (!pushMuted(item) && pushScore.pushable(r, item, now)) out.push(payload()); else omitted++;
       continue;
@@ -233,7 +242,7 @@ function publicationPayload(commit,commitTime,news,reports,footnotes=[],frontier
 if (require.main === module) (async () => {
   if (!key)throw new Error('PUSH_NEWS_KEY missing; nothing queued');
   const after = arg('after') || 'HEAD', before = arg('before');
-  let news = [], reports = [], footnotes = [], frontiers = [], updates, mutedHoldIds, scoreNews = false;
+  let news = [], reports = [], footnotes = [], frontiers = [], updates, versions, mutedHoldIds, scoreNews = false;
   if(arg('test'))throw new Error('Test sends disabled; use local queue tests');
   const changed=before&&git('diff','--name-only',before,after,'--','news.json','reports.json','footnote.json','frontier.json');
   const journalOnly=typeof changed==='string'&&changed.trim()!==''&&changed.trim().split('\n').every(f=>f==='footnote.json'||f==='frontier.json');
@@ -245,7 +254,7 @@ if (require.main === module) (async () => {
     // Full original records preserve IDs, clocks, versions and verified translations for public readiness checks.
     const previousNews = show(before, 'news.json');
     if (!Array.isArray(previousNews) && before && !/^0+$/.test(before)) warn('Previous news version unavailable; no same-ID revisions selected');
-    ({ items: news, updates } = newsCandidates(previousNews, n));
+    ({ items: news, updates, versions } = newsCandidates(previousNews, n));
     // A flag-only edit need not produce a news candidate, but must still mute an existing hold.
     mutedHoldIds = new Set(n.filter(pushMuted).map(newsId));
     const r1 = show(after, 'reports.json'), r0 = show(before, 'reports.json');
@@ -260,7 +269,7 @@ if (require.main === module) (async () => {
     try {
       st = loadPushState(new Date(commitTime));
       const now = new Date(commitTime), il = pushScore.ilParts(now);
-      const s = scoreNewsForPush(news, { now, state: st, updates, mutedHoldIds });
+      const s = scoreNewsForPush(news, { now, state: st, updates, versions, mutedHoldIds });
       const weekendPace = il.weekend && pushScore.isNightIL(il.minutes);
       const pace = pushScore.targetsFor(weekendPace);
       const dynamic = pushScore.dynamicFloor(s.openingCount ?? 0, now);
