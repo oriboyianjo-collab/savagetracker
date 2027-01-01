@@ -1,0 +1,53 @@
+name: push-gap
+# The Gap push: one generic notification when the ideas index gains a review or a review changes status.
+# The script polls the public ideas index, compares with the committed gap-seen.json, and posts one generic
+# intent to the alerts Worker. It sends no company name, ticker, price or figure. Night hold 23:00-07:00 Israel,
+# one push per Israel day (the rest folds into the next day), first run seeds and sends nothing.
+on:
+  schedule:
+    - cron: '25 * * * *'   # hourly; the script itself decides about night and the daily cap
+  workflow_dispatch:
+permissions:
+  contents: write          # to commit the seen-state file back
+concurrency:
+  group: push-gap
+  cancel-in-progress: false
+jobs:
+  gap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: restore gap push state
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/push-gap/state.json
+          key: push-gap-state-${{ github.run_id }}
+          restore-keys: |
+            push-gap-state-
+      - name: poll The Gap and push
+        env:
+          PUSH_NEWS_KEY: ${{ secrets.PUSH_NEWS_KEY }}
+        run: node scripts/push-gap.cjs
+      - name: commit the seen-state
+        run: |
+          if [ -n "$(git status --porcelain gap-seen.json)" ]; then
+            git config user.name 'savage-tracker-bot'
+            git config user.email 'savage-tracker-bot@users.noreply.github.com'
+            git add gap-seen.json
+            git commit -m "gap: seen-state $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          else
+            echo "gap-seen.json unchanged"
+          fi
+      - name: note gap push state
+        if: always()
+        id: gap_state
+        run: |
+          if [ -f /tmp/push-gap/state.json ]; then echo "present=true" >> "$GITHUB_OUTPUT"; else echo "present=false" >> "$GITHUB_OUTPUT"; fi
+      - name: save gap push state
+        if: always() && steps.gap_state.outputs.present == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: /tmp/push-gap/state.json
+          key: push-gap-state-${{ github.run_id }}
