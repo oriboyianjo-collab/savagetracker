@@ -8729,7 +8729,17 @@
       "summary": "CATL has built a laboratory rig that blows storm-strength cold air over a whole electric-vehicle battery pack, reaching -50°C in what it calls Antarctic mode. The rig is meant to predict winter range before a car ever reaches a frozen road, and CATL pays for it while automakers and drivers carry the cost when lab and road numbers still diverge. A published correlation against real road driving, with the accuracy measure defined, by June 30, 2027 would show whether the colder test changes the number a driver can trust.",
       "ticker": "300750.SZ",
       "time": "08:00",
-      "title": "CATL (300750.SZ) puts battery packs through -50°C and storm wind, but its 67% accuracy claim still has no yardstick"
+      "title": "CATL (300750.SZ) puts battery packs through -50°C and storm wind, but its 67% accuracy claim still has no yardstick",
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio-2026123100/catl-antarctic-battery-test-2027-01-01-en-90639eb0b5a5036310cd4ba5a0b2609738e5afd9c40f59a1e33d5ce0f885f520-summary.mp3",
+          "durationSeconds": 34.793
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio-2026123100/catl-antarctic-battery-test-2027-01-01-en-90639eb0b5a5036310cd4ba5a0b2609738e5afd9c40f59a1e33d5ce0f885f520-full.mp3",
+          "durationSeconds": 196.139
+        }
+      }
     }
   ]
 }
