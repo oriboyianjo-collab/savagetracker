@@ -78290,5 +78290,48 @@
     "source_hash": "6b73ceacc1fe9a3a04baa3ac0cb5590581b031559f991900f4c05978b029626d"
    }
   }
+ },
+ {
+  "מזהה": "n-17060",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "סין: טיוטת חוק הבינה המלאכותית פורסמה להערות הציבור, וסעיף 71 מתיר צעדי תגמול נגד הגבלות זרות מפלות",
+  "כותרת_en": "China: draft AI law opens for public comment, with Article 71 allowing countermeasures against discriminatory foreign restrictions",
+  "summary": "סין: טיוטת חוק הבינה המלאכותית פורסמה להערות הציבור, וסעיף 71 מתיר צעדי תגמול נגד הגבלות זרות מפלות",
+  "summary_en": "China: draft AI law opens for public comment, with Article 71 allowing countermeasures against discriminatory foreign restrictions",
+  "טקסט": "**Not verified against a primary source**\n\nועדת הקבע של הקונגרס הלאומי העממי של סין פרסמה ב-31 בדצמבר את טיוטת חוק הבינה המלאכותית להערות הציבור, והמועד האחרון להגשת הערות הוא 29 בינואר 2027, לפי NPC Observer.\n\nסעיף 71 לטיוטה קובע כי אם מדינה, אזור או ארגון בינלאומי מפרים את המשפט הבינלאומי ואת כללי היסוד של יחסי המדינות ומפעילים נגד סין בתחום הבינה המלאכותית איסורים, הגבלות או צעדים דומים מפלים, באופן שפוגע בריבונותה, בביטחונה או באינטרסים של התפתחותה, או בזכויותיהם החוקיות של אזרחיה וארגוניה, רשאים משרדי המדינה הרלוונטיים לנקוט בצעדים של חסימה, תגמול והגבלה על פי החוק. הסעיף קובע גם כי אם ארגונים או יחידים מחוץ לסין מספקים שירותי בינה מלאכותית לתוך סין שלא בהתאם להוראות החוק, רשאים המשרדים לנקוט בצעדים מתאימים.\n\nהטיוטה קובעת מנגנון תיאום לאומי ומחייבת מסגרת ממשל מדורגת ומסווגת. היא אינה נוקבת במדינה או בהגבלה זרה שסעיף 71 נועד להשיב נגדן.\n\nהמשך לידיעה n-16539",
+  "טקסט_en": "**Not verified against a primary source**\n\nChina's National People's Congress Standing Committee released the draft Artificial Intelligence Law for public comment on December 31, with submissions due by January 29, 2027, according to NPC Observer.\n\nArticle 71 of the draft provides that where a country, region or international organisation violates international law and the basic norms of international relations by adopting discriminatory prohibitions, restrictions or similar measures against China in the field of artificial intelligence, harming its sovereignty, security or development interests, or the lawful rights and interests of Chinese citizens and organisations, the relevant state departments may take blocking, countermeasure and restriction measures in accordance with law. The article also provides that where organisations or individuals outside China provide artificial intelligence into the territory in a way that does not comply with the law, the relevant departments may take corresponding measures.\n\nThe draft establishes a national coordination mechanism and requires a tiered and categorised governance framework. It does not name the country or the foreign restriction Article 71 is meant to answer.\n\nFollow-up to n-16539",
+  "קישור": "https://npcobserver.com/2026/12/31/china-ai-law-draft-npc/",
+  "מקורות": [
+   {
+    "url": "https://npcobserver.com/2026/12/31/china-ai-law-draft-npc/",
+    "label": "NPC Observer, 31 בדצמבר 2026",
+    "label_en": "NPC Observer, December 31 2026"
+   },
+   {
+    "url": "https://zh.wikisource.org/wiki/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E6%B3%95%EF%BC%88%E8%8D%89%E6%A1%88%EF%BC%89",
+    "label": "ויקיטקסט, נוסח הטיוטה",
+    "label_en": "Wikisource, draft text"
+   },
+   {
+    "url": "https://www.chinadaily.com.cn/a/202612/29/WS6b331ed7e4b03ebf851a4f4f.html",
+    "label": "צ'יינה דיילי, 28 בדצמבר 2026",
+    "label_en": "China Daily, December 28 2026"
+   }
+  ],
+  "source_published_date": "2026-12-31",
+  "source_date_basis": "Duplicate finding: the December 28 first reading is already carded as n-16539, live, from Xinhua and Global Times, which carries the 81 articles, the six chapters and the development-governance-cooperation framing; this card therefore leads on what that card does not — the December 31 release for public comment, the January 29 2027 deadline, the substance of Article 71, the national coordination mechanism and the tiered governance framework — and closes with the follow-up reference. Article 71 was read in the draft text itself on Wikisource, not only through secondary reports; NPC Observer of December 31, 2026 carries the release for comment and the deadline, and China Daily of December 28 carries the first reading. The NPC's own PDF was not opened, so the unverified marker leads. The card does not say which foreign measure the article targets, because the draft does not name one. Backfill at the release date, no push.",
+  "תאריך": "2026-12-31",
+  "הועלה": "2027-01-01 10:21",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "58003f0c694ffb2baedf596847a8b1ae92faffa68ff60af68e6aab0c2adacc08"
+   }
+  }
  }
 ]
