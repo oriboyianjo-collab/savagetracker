@@ -76403,14 +76403,18 @@
   "כותרת_en": "Datadog (DDOG): report says an unauthorized party reached a company system and exposed partner data",
   "summary": "דאטהדוג (DDOG): דיווח על גישה לא מורשית למערכת החברה ועל חשיפת מידע של שותף",
   "summary_en": "Datadog (DDOG): report says an unauthorized party reached a company system and exposed partner data",
-  "טקסט": "**Not verified against a primary source**\n\nדאטהדוג הודיעה לחברה ברשת השותפים שלה כי גורם לא מורשה השיג גישה למערכת של החברה מוקדם יותר השבוע והשיג מידע רגיש, כך דיווח The Information ב-31 בדצמבר, לפי רויטרס. לפי הדיווח, התקרית פגעה בחברה בתוך מערך המשווקים והאינטגרציה של דאטהדוג, וחשפה נתונים ובהם שמות וכתובות דוא\"ל, לפי הודעה שנשלחה ביום רביעי.\n\nלפי הדיווח, הגורם הלא מורשה השתמש במפתח אפליקציה ששמור במערכת כדי להגיע למפתחות ה-API של אפליקציה של שותף של דאטהדוג, להגדרות הארגון ולפרטי הקשר של המשתמשים.\n\nרויטרס מסרה כי דאטהדוג לא הגיבה מיד לבקשתה לתגובה, וכי מניית החברה ירדה ביותר מ-3%.",
-  "טקסט_en": "**Not verified against a primary source**\n\nDatadog told a company in its partner network that an unauthorized party gained access to a Datadog system earlier this week and was able to obtain sensitive information, The Information reported on December 31, according to Reuters. The reported breach affected a firm within Datadog's reseller and integration ecosystem and exposed data including names and email addresses, according to a notice sent on Wednesday.\n\nAccording to the report, the unauthorized party used a stored application key to reach a Datadog partner's API keys, organization settings and user contact information.\n\nReuters said Datadog did not immediately respond to its request for comment, and that the company's shares fell more than 3%.",
+  "טקסט": "**Not verified against a primary source**\n\nדאטהדוג הודיעה לחברה ברשת השותפים שלה כי גורם לא מורשה השיג גישה למערכת של החברה מוקדם יותר השבוע והשיג מידע רגיש, כך דיווח The Information ב-31 בדצמבר, לפי רויטרס. לפי הדיווח, התקרית פגעה בחברה בתוך מערך המשווקים והאינטגרציה של דאטהדוג, וחשפה נתונים ובהם שמות וכתובות דוא\"ל, לפי הודעה שנשלחה ביום רביעי.\n\nלפי הדיווח, הגורם הלא מורשה השתמש במפתח אפליקציה ששמור במערכת כדי להגיע למפתחות ה-API של אפליקציה של שותף של דאטהדוג, להגדרות הארגון ולפרטי הקשר של המשתמשים.\n\nדוברת דאטאדוג מסרה לרויטרס ב-31 בדצמבר כי החברה הודיעה למספר קטן של שותפים על תקלה שהשפיעה על כמה חשבונות ברשת השותפים שלה, שנבעה מדליפת פרטי עובד, כי הבעיה זוהתה וטופלה, וכי מערכות אחרות ולקוחות אחרים לא נפגעו. לפי דיווחים שהתבססו על ההודעה שנשלחה לשותפים, החברה הסירה את הגישה של הגורם הלא מורשה, ביטלה את מפתחות האפליקציה שנפגעו וחסמה את כתובות ה-IP שאיתן פעל.\n\nרויטרס מסרה כי מניית החברה ירדה ביותר מ-3%.",
+  "טקסט_en": "**Not verified against a primary source**\n\nDatadog told a company in its partner network that an unauthorized party gained access to a Datadog system earlier this week and was able to obtain sensitive information, The Information reported on December 31, according to Reuters. The reported breach affected a firm within Datadog's reseller and integration ecosystem and exposed data including names and email addresses, according to a notice sent on Wednesday.\n\nAccording to the report, the unauthorized party used a stored application key to reach a Datadog partner's API keys, organization settings and user contact information.\n\nA Datadog spokesperson told Reuters on December 31 that the company notified a small number of partners of an issue affecting some Datadog Partner Network accounts that resulted from the leak of an employee's credentials, that the issue had been identified and remediated, and that other systems and customers were unaffected. According to reports based on the notice sent to partners, Datadog removed the unauthorized access, revoked the affected application keys and blocked the IP addresses involved.\n\nReuters said the company's shares fell more than 3%.",
   "קישור": "https://www.streetinsider.com/Reuters/Hackers+breached+Datadog+system+and+accessed+partner+data%2C+The+Information+reports/27530396.html",
   "מקורות": [
    {
     "url": "https://www.streetinsider.com/Reuters/Hackers+breached+Datadog+system+and+accessed+partner+data%2C+The+Information+reports/27530396.html",
     "label": "רויטרס, 31 בדצמבר 2026",
     "label_en": "Reuters, December 31 2026"
+   },
+   {
+    "label": "Chip Dispatch, 31 בדצמבר 2026",
+    "url": "https://chipdispatch.com/articles/datadog-says-stolen-keys-read-data-from-partner-organizations"
    }
   ],
   "source_published_date": "2026-12-31",
@@ -76418,14 +76422,14 @@
   "תאריך": "2026-12-31",
   "הועלה": "2026-12-31 20:22",
   "history_insert": false,
-  "suppress_push": false,
+  "suppress_push": true,
   "symbols": [
    "DDOG"
   ],
   "_translation": {
    "en": {
     "schema_version": 1,
-    "source_hash": "fe25a34e5132efa4dfe283c4e2fc1d8bee87883d48c765ae80d00477d37fb630"
+    "source_hash": "be2cae69c3031e149bd99c90ce277f95c07a1602c0e85324f0f756c1fd089c60"
    }
   }
  },
@@ -76985,8 +76989,8 @@
   "כותרת_en": "US: 35% tariff on Canadian passenger vehicles and core auto parts, up from 25%",
   "summary": "ארה״ב: מכס של 35% על כלי רכב וחלקי רכב מקנדה, במקום 25%",
   "summary_en": "US: 35% tariff on Canadian passenger vehicles and core auto parts, up from 25%",
-  "טקסט": "טראמפ חתם ב-31 בדצמבר על צו שלפיו המכס על כלי רכב נוסעים המיובאים מקנדה יעלה מ-25% ל-35%, וחלקי רכב מרכזיים מקנדה ימוכסו ב-35%. לפי הודעת הבית הלבן, הצעד בא בתגובה ל\"פעולות של קנדה שפוגעות בביטחון הלאומי של תעשיית הרכב האמריקנית\", כלומר למכסי התגמול שהטילה קנדה.\n\nלפי הבית הלבן, כלי רכב וחלקים מרכזיים הזכאים להעדפה במסגרת הסכם הסחר בין ארה״ב, מקסיקו וקנדה ימוכסו רק על שווי התוכן שאינו אמריקני שבהם. המכס ייכנס לתוקף בתוך שבוע מפרסום הודעה של משרד המסחר ברשומות הפדרליות.\n\nהשיעור החדש נמוך מהמכס של 50% שאיים טראמפ להטיל עד 1 בינואר אם לא יושג הסכם רחב, איום שלא מומש. לפי רויטרס, השיחות בין הצדדים קרסו בין השאר על השאלה אם ההקלה תוחל גם על משאיות בינוניות וכבדות. לפי רויטרס, החברות החשופות ביותר הן טויוטה והונדה, שמייצאות רכבי שטח ממפעלים בקנדה, ויצרנים אמריקניים מייבאים מקנדה חלקים בשווי מיליארדי דולרים, ובהם מנועים.\n\nהבית הלבן פרסם תחילה את השיעור החדש, מחק אותו ופרסם אותו שוב, ולפי רויטרס מדובר כנראה בטעות תקשורתית. ההכרזה באה שעות אחרי שסין האריכה את הפטור ממכס על פירות ים ומוצרים חקלאיים מסוימים מקנדה. לשכתו של ראש הממשלה מארק קרני ושרת הסחר לא הגיבו לפני הפרסום.\n\nהמשך לידיעה n-17021",
-  "טקסט_en": "Trump signed a proclamation on December 31 raising the tariff on passenger vehicles imported from Canada to 35% from 25%, with Canadian core automobile parts to be tariffed at 35%. According to the White House, the move came in response to \"actions taken by Canada that undermine the national security of the American automotive industry,\" meaning the retaliatory tariffs Canada imposed.\n\nAccording to the White House, Canadian passenger vehicles and core parts that qualify for preferential treatment under the U.S.-Mexico-Canada Agreement will be tariffed only on the value of the non-U.S. content in them. The tariffs take effect within one week of the Commerce Department publishing a notice in the Federal Register.\n\nThe new rate is below the 50% duty Trump threatened to impose by January 1 absent a broader agreement, a threat he did not carry out. According to Reuters, talks between the two sides collapsed partly over whether tariff relief would extend to medium- and heavy-duty trucks. Reuters reports that the most exposed companies are Toyota and Honda, which export SUVs from Canadian factories, and that U.S. automakers import billions of dollars of parts from Canada, including engines.\n\nThe White House first posted the new rate, deleted it and posted it again, which Reuters reported was likely a communications error. The announcement came hours after China extended duty-free treatment to Canadian seafood and some agricultural products. The prime minister's office and Canada's trade minister did not respond before publication.\n\nFollow-up to n-17021",
+  "טקסט": "טראמפ חתם ב-31 בדצמבר על צו שלפיו המכס על כלי רכב נוסעים המיובאים מקנדה יעלה מ-25% ל-35%, וחלקי רכב מרכזיים מקנדה ימוכסו ב-35%. לפי הודעת הבית הלבן, הצעד בא בתגובה ל\"פעולות של קנדה שפוגעות בביטחון הלאומי של תעשיית הרכב האמריקנית\", כלומר למכסי התגמול שהטילה קנדה.\n\nלפי הבית הלבן, כלי רכב וחלקים מרכזיים הזכאים להעדפה במסגרת הסכם הסחר בין ארה״ב, מקסיקו וקנדה ימוכסו רק על שווי התוכן שאינו אמריקני שבהם. לפי הצו, השינוי ייכנס לתוקף לגבי טובין שייובאו החל מ-12:01 לפנות בוקר לפי שעון החוף המזרחי בתאריך שנקבע בהודעת משרד המסחר ברשומות הפדרליות, ולא יאוחר משבוע מפרסום ההודעה.\n\nהשיעור החדש נמוך מהמכס של 50% שאיים טראמפ להטיל עד 1 בינואר אם לא יושג הסכם רחב, איום שלא מומש. לפי רויטרס, השיחות בין הצדדים קרסו בין השאר על השאלה אם ההקלה תוחל גם על משאיות בינוניות וכבדות. לפי רויטרס, החברות החשופות ביותר הן טויוטה והונדה, שמייצאות רכבי שטח ממפעלים בקנדה, ויצרנים אמריקניים מייבאים מקנדה חלקים בשווי מיליארדי דולרים, ובהם מנועים.\n\nראש הממשלה מארק קרני כתב ב-31 בדצמבר ברשת X כי המכסים \"בלתי מוצדקים לחלוטין ומהווים הפרה ישירה של התחייבויות ארה״ב\" במסגרת הסכם הסחר בין ארה״ב, מקסיקו וקנדה, כי קנדה בוחנת אותם ביסודיות, וכי \"אם ייושמו\" היא לא תהסס לנקוט צעדים מתאימים כדי להגן על עובדיה ועסקיה.\n\nלפי רויטרס, הסנאטור רון ויידן, העומד לקבל את ראשות ועדת הכספים של הסנאט, אמר כי ההעלאה תגביר את האינפלציה בארה״ב ותדרבן \"מלחמת סחר טיפשית עם קנדה\", והוא יפעל לצמצם את סמכותו של הנשיא בתחום המכסים ולהשיב אותה לקונגרס.\n\nהבית הלבן פרסם תחילה את השיעור החדש, מחק אותו ופרסם אותו שוב, ולפי רויטרס מדובר כנראה בטעות תקשורתית. ההכרזה באה שעות אחרי שסין האריכה את הפטור ממכס על פירות ים ומוצרים חקלאיים מסוימים מקנדה. לשכתו של ראש הממשלה מארק קרני ושרת הסחר לא הגיבו לפני הפרסום.\n\nהמשך לידיעה n-17021",
+  "טקסט_en": "Trump signed a proclamation on December 31 raising the tariff on passenger vehicles imported from Canada to 35% from 25%, with Canadian core automobile parts to be tariffed at 35%. According to the White House, the move came in response to \"actions taken by Canada that undermine the national security of the American automotive industry,\" meaning the retaliatory tariffs Canada imposed.\n\nAccording to the White House, Canadian passenger vehicles and core parts that qualify for preferential treatment under the U.S.-Mexico-Canada Agreement will be tariffed only on the value of the non-U.S. content in them. Under the proclamation, the modification applies to goods entered on or after 12:01 a.m. Eastern on the date specified in the Commerce Department's Federal Register notice, and no later than one week after that notice is published.\n\nThe new rate is below the 50% duty Trump threatened to impose by January 1 absent a broader agreement, a threat he did not carry out. According to Reuters, talks between the two sides collapsed partly over whether tariff relief would extend to medium- and heavy-duty trucks. Reuters reports that the most exposed companies are Toyota and Honda, which export SUVs from Canadian factories, and that U.S. automakers import billions of dollars of parts from Canada, including engines.\n\nPrime Minister Mark Carney wrote on X on December 31 that the tariffs are \"entirely unjustified and directly violate U.S. obligations\" under the U.S.-Mexico-Canada Agreement, that Canada is carefully reviewing them, and that \"if they are implemented, we will not hesitate to take appropriate actions\" to protect Canadian workers and businesses.\n\nAccording to Reuters, Senator Ron Wyden, the incoming Democratic chair of the Senate Finance Committee, said the increase would raise U.S. inflation and fuel \"a foolish trade war with Canada,\" and that he would work to rein in the president's tariff authority and restore power over trade to Congress.\n\nThe White House first posted the new rate, deleted it and posted it again, which Reuters reported was likely a communications error. The announcement came hours after China extended duty-free treatment to Canadian seafood and some agricultural products. The prime minister's office and Canada's trade minister did not respond before publication.\n\nFollow-up to n-17021",
   "קישור": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-takes-action-to-bolster-the-american-automobile-sector-by-increasing-tariffs-on-canadian-passenger-vehicles-and-core-automobile-parts/",
   "מקורות": [
    {
@@ -77005,12 +77009,45 @@
   "תאריך": "2026-12-31",
   "הועלה": "2027-01-01 01:11",
   "history_insert": false,
+  "suppress_push": true,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "99dbdb0e36994bcdf4a0469360b99aec9ced4d57390932b49eb6866ea8806cd9"
+   }
+  }
+ },
+ {
+  "מזהה": "n-17024",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "ארה״ב: מזכר של טראמפ מורה למשרד המשפטים לבדוק אכיפת חוק הבקרה הקומוניסטית נגד גורמים הקשורים למשטר בקובה",
+  "כותרת_en": "US: Trump memo directs the Justice Department to weigh enforcing the Communist Control Act against people and groups tied to Cuba's regime",
+  "summary": "ארה״ב: מזכר של טראמפ מורה למשרד המשפטים לבדוק אכיפת חוק הבקרה הקומוניסטית נגד גורמים הקשורים למשטר בקובה",
+  "summary_en": "US: Trump memo directs the Justice Department to weigh enforcing the Communist Control Act against people and groups tied to Cuba's regime",
+  "טקסט": "טראמפ חתם ב-31 בדצמבר על מזכר נשיאותי המנחה את התובע הכללי לקבוע, לאחר התייעצות עם היועץ לביטחון לאומי ועם ראשי הגופים הרלוונטיים, אם קיימת אחריות לפי חוק הבקרה הקומוניסטית משנת 1954 נגד \"אנשים וארגונים הקשורים למשטר הקובני הקומוניסטי\", ולהעדיף אכיפה נגדם, בכפוף לחוק ולערבויות החוקתיות.\n\nהחוק הפדרלי משנת 1954 מגביל את זכויותיה של המפלגה הקומוניסטית של ארה״ב ושל יורשותיה שתכליתן הפלת השלטון בכוח, ומחיל על מי שחבר בארגון כזה את הוראות חוק הביטחון הפנימי משנת 1950, ובכללן עונשים. במזכר נכתב כי משטר קובה מנהל \"מסע חתרנות מתמשך\" נגד ארה״ב, ובכלל זה ניסיונות חדירה לממשל האמריקני, תמיכה בטרור ופעולות מודיעין.\n\nהמזכר ממוען לשר החוץ, לראש המודיעין הלאומי, ליועץ לביטחון לאומי ולראש סוכנות הביון המרכזית, והוא מורה לתובע הכללי לתעדף את האכיפה ולא מורה על צעד אכיפה נקודתי נגד אדם או ארגון מסוים.",
+  "טקסט_en": "Trump signed a presidential memorandum on December 31 directing the attorney general to determine, after consulting the national security adviser and the heads of relevant agencies, whether liability exists under the 1954 Communist Control Act against \"persons and organizations involved with the Communist Cuban regime,\" and to prioritize enforcement against them, consistent with the law and constitutional guarantees.\n\nThe act, 50 U.S.C. 841 et seq., limits the rights of the Communist Party of the United States and any successors whose object is the overthrow of the government by force, and applies the provisions and penalties of the Internal Security Act of 1950 to anyone who becomes or remains a member of such an organization. The memorandum says the Cuban regime has waged a sustained campaign of subversion against the United States, including attempts to infiltrate the U.S. government, support for terrorism and intelligence operations.\n\nThe memorandum is addressed to the secretary of state, the director of national intelligence, the national security adviser and the director of the Central Intelligence Agency. It directs the attorney general to prioritize enforcement; it does not order a specific action against any named person or organization.",
+  "קישור": "https://www.whitehouse.gov/presidential-actions/2026/12/investigation-and-enforcement-of-the-communist-control-act-against-persons-and-organizations-involved-with-the-communist-cuban-regime/",
+  "מקורות": [
+   {
+    "url": "https://www.whitehouse.gov/presidential-actions/2026/12/investigation-and-enforcement-of-the-communist-control-act-against-persons-and-organizations-involved-with-the-communist-cuban-regime/",
+    "label": "הבית הלבן, מזכר נשיאותי, 31 בדצמבר 2026",
+    "label_en": "The White House, presidential memorandum, December 31 2026"
+   }
+  ],
+  "source_published_date": "2026-12-31",
+  "source_date_basis": "Read from the memorandum itself on the White House site, dated December 31, 2026, so no unverified marker. The text is quoted for the directive, the statutory scope and the addressees; the background section's description of Cuban subversion is reported as what the memorandum asserts. No Justice Department action, attorney general statement or court filing was read, and the memorandum sets no deadline for the attorney general's determination. This is a separate instrument from the War Powers notification on the strike (n-16892), the Pentagon direction to Southern Command on contingency planning (n-16985) and the Reuters report that U.S. intelligence found no missile program (n-16936), so the card stands on its own rather than as a follow-up. Signed December 31, so it is a fresh item and push stays on.",
+  "תאריך": "2026-12-31",
+  "הועלה": "2027-01-01 02:21",
+  "history_insert": false,
   "suppress_push": false,
   "symbols": [],
   "_translation": {
    "en": {
     "schema_version": 1,
-    "source_hash": "faad3c6f6dfbebc0f95d9c0a6fe37e74092386f25a62eb8ff9c9eedd7a499421"
+    "source_hash": "6db5e66dc234f17f4a2c6370b3b94c005c92f36aebfcfa064180147b8650fa1f"
    }
   }
  }
