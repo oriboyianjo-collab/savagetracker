@@ -8463,7 +8463,17 @@
       "lang": "en",
       "ticker": "DIS",
       "category": "COMPANY REVIEW",
-      "featured": true
+      "featured": true,
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026123100/dis-2027-01-01-2100-en-51989831931e874eb716534f131887a28786ac12e3313db2f213278a263fd92b-summary.mp3",
+          "durationSeconds": 32.221
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026123100/dis-2027-01-01-2100-en-51989831931e874eb716534f131887a28786ac12e3313db2f213278a263fd92b-full.mp3",
+          "durationSeconds": 204.141
+        }
+      }
     }
   ]
 }
