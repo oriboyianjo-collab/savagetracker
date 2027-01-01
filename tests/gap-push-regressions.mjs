@@ -103,6 +103,20 @@ const DAY = '2027-01-01';
   const tampered = { ...body, body: body.body + ' UBER' };
   assert.ok(![A.GAP_PUSH.new.body, A.GAP_PUSH.status.body].includes(tampered.body), 'a personalised body fails the same check the Worker applies');
   assert.ok(G.leakCheck(tampered, index(row('2027-01-01-UBER', 'active', { ticker: 'UBER', name: 'Uber Technologies' }))).length > 0, 'the last-line-of-defence guard catches a ticker appended to the text');
+  // The gate is the Worker's rule, never a scan of the index: KEY (KeyCorp), AT, GAP (Gap Inc., whose name is in
+  // every title and body) and IT (inside the word "title") must all leave a normal push untouched.
+  const tricky = index(
+    row('2027-01-01-IT', 'active', { ticker: 'IT', name: 'Gartner' }),
+    row('2027-01-01-KEY', 'active', { ticker: 'KEY', name: 'KeyCorp' }),
+    row('2027-01-01-AT', 'active', { ticker: 'AT', name: 'Atlantic Power' }),
+    row('2027-01-01-GAP', 'active', { ticker: 'GAP', name: 'Gap Inc.' })
+  );
+  assert.equal(G.payloadProblem(body), null, 'the fixed text passes whatever tickers the index holds');
+  assert.equal(G.payloadProblem({ ...body, body: body.body + ' UBER' }), 'text', 'a body outside the two fixed sentences is refused');
+  assert.equal(G.payloadProblem({ ...body, title: 'The Gap: UBER' }), 'title', 'a title outside the fixed one is refused');
+  assert.equal(G.payloadProblem({ ...body, reason: 'new' }), 'fields', 'a seventh field is refused');
+  assert.equal(G.payloadProblem({ ...body, counts: { new: -1 } }), 'counts', 'a negative count is refused');
+  assert.equal(G.leakCheck(body, tricky).includes('uber'), false, 'the log-only scan never blocks a clean payload');
   console.log('PASS off by default, no per-device payload, one fixed text for everyone');
 }
 
