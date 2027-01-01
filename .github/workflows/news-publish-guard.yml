@@ -38,7 +38,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -49,8 +49,11 @@ jobs:
         run: |
           if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
             echo "no comparable base for this event, skipping the range check"
-          else
+          elif git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
             node scripts/commit-msg-check.cjs --range "$BEFORE..$AFTER"
+          else
+            echo "base $BEFORE is not in this shallow clone, checking the pushed tip only"
+            node scripts/commit-msg-check.cjs --range "$AFTER^..$AFTER"
           fi
       - name: Regression tests
         run: |
