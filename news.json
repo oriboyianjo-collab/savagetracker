@@ -78376,5 +78376,40 @@
     "source_hash": "62c919e80e4ede94473e57f6fdeba3f0fe2de98f0d7ca51d1115255e13ee1464"
    }
   }
+ },
+ {
+  "מזהה": "n-17062",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "פרולוגיס (PLD): מכרה ששה נכסים תעשייתיים בטמפה ל-EQT תמורת 88 מיליון דולר",
+  "כותרת_en": "Prologis (PLD): sold six Tempe industrial properties to EQT for $88 million",
+  "summary": "פרולוגיס (PLD): מכרה ששה נכסים תעשייתיים בטמפה ל-EQT תמורת 88 מיליון דולר",
+  "summary_en": "Prologis (PLD): sold six Tempe industrial properties to EQT for $88 million",
+  "טקסט": "**Not verified against a primary source**\n\nEQT, לשעבר EQT Exeter, רכשה מפרולוגיס ששה נכסים תעשייתיים בתוך העיר טמפה באריזונה בעסקה של 88 מיליון דולר, לפי דיווח של KTAR ו-Phoenix Business Journal. לפי הדיווח, העסקה נסגרה ב-21 בדצמבר לפי רישומי הנכסים של מחוז מריקופה.\n\nהנכסים משתרעים על כ-483 אלף רגל רבועה, והם מושכרים ב-92% לשמונה שוכרים עם מועדי פקיעה מדורגים, לפי חומר שיווקי שהדיווח מסתמך עליו. לפי אותו דיווח, מדובר בנכסים בתוך העיר המתאימים לחברות לוגיסטיקה ולשירותי הפצה מקומיים ואזוריים, וקושמן ווייקפילד ייצגה את המוכרת בעסקה. הדיווח אינו מוסר את שיעור התשואה או את ההכנסה התפעולית הנקייה של הנכסים.",
+  "טקסט_en": "**Not verified against a primary source**\n\nEQT, formerly EQT Exeter, acquired six infill industrial properties in Tempe, Arizona from Prologis in an $88 million deal, according to a report by KTAR and the Phoenix Business Journal. According to the report, the deal closed on December 21 according to Maricopa County property records.\n\nThe buildings total about 483,000 square feet and are 92% leased to eight tenants with staggered lease expirations, according to a marketing brochure the report relies on. According to the same report, the properties are infill sites suited to third-party logistics and local and regional distribution, and Cushman and Wakefield represented the seller. The report does not give a cap rate or the net operating income of the portfolio.",
+  "קישור": "https://ktar.com/arizona-business/eqt-buys-six-tempe-industrial-properties-from-prologis-in-88m-deal",
+  "מקורות": [
+   {
+    "url": "https://ktar.com/arizona-business/eqt-buys-six-tempe-industrial-properties-from-prologis-in-88m-deal",
+    "label": "KTAR, 31 בדצמבר 2026",
+    "label_en": "KTAR, December 31 2026"
+   }
+  ],
+  "source_published_date": "2026-12-21",
+  "source_date_basis": "Read from the KTAR report of December 31, 2026, by Hailey Mensik of the Phoenix Business Journal; the county records and the marketing brochure were not read, so the unverified marker leads. The report carries the buyer and its former name, the seller, the price, the December 21 closing date and its source in county records, the square footage, the occupancy and tenant count, the buyer's broker and the absence of a cap rate. The archive cards comparable Prologis disposals, including the Pennsylvania sale to Fluidstack for $162.9 million in n-6310, and has no card on this portfolio. Dated to the December 21 closing, it goes in at its source date with no push.",
+  "תאריך": "2026-12-21",
+  "הועלה": "2027-01-01 11:19",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "PLD"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "bdb5d7e5fdd8f7d144a920aebcb7357d80c05c2bafb4c9ce67f8f271383a97d7"
+   }
+  }
  }
 ]
