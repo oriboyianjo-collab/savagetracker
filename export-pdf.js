@@ -2,8 +2,8 @@
    Why: inside the installed app (TWA) window.print() never opens a sheet and window.open is swallowed,
    so the only route that works everywhere is a real file handed to the share sheet (or a download).
 
-   Engine: jsPDF 2.5.2 (MIT), bundled locally in vendor/jspdf.umd.min.js and lazy-loaded on the first
-   export. Hebrew uses Heebo (SIL OFL 1.1, vendor/Heebo.ttf, vendor/OFL-Heebo.txt), loaded only when the
+   Engine: jsPDF 2.5.2 (MIT), bundled locally as jspdf.umd.min.js and lazy-loaded on the first
+   export. Hebrew uses Heebo (SIL OFL 1.1, Heebo.ttf, OFL-Heebo.txt), loaded only when the
    document actually contains Hebrew; RTL is handled by jsPDF's own bidi (isOutputVisual:false).
 
    The document is built from the same data the screens read (ideas index.json + reviews/<id>.md,
@@ -11,8 +11,8 @@
 (function (g) {
   'use strict';
 
-  const JSPDF_URL = 'vendor/jspdf.umd.min.js';
-  const FONT_URL = 'vendor/Heebo.ttf';
+  const JSPDF_URL = 'jspdf.umd.min.js';
+  const FONT_URL = 'Heebo.ttf';
   const MEMO_TTL = 5 * 60e3;
   const BUSY_MS = 10000;
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];

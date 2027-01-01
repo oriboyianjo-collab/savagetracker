@@ -6,7 +6,7 @@ const LOGO_CACHE = 'portfolio-logos-v1', LOGO_MAX = 120;
 const NEWS_ARCH_CACHE = 'savage-news-archive-v1', NEWS_ARCH_MAX = 96; // verified versioned pages; bounded across generations
 const AL_CACHE = 'savage-alerts-v1', AL_CFG = './__alerts/cfg', AL_FOOTNOTE = './__alerts/footnote';   // v187: alerts state shared with the page (prefs, ticker lists, seen keys, pending items) – on this device only
 const SHELL = ['./portfolio-currency.js?v=partial-value-1','./portfolio-fx.js','./portfolio-tax-fx.js','./mini-ema.js','./mini-ema.css','./mini-sma.js','./mini-sma.css','./chart-tools.css?v=267','./', './index.html', './logos/spdr.png', './logos/ishares.png', './manifest.json', './icon-192.png?v=33', './icon-512.png?v=33', './icon-maskable-512.png?v=33', './apple-touch-icon.png?v=33', './logo.svg?v=33', './favicon-32.png?v=33', './tax-data.json?v=33', './alerts-core.js?v=499', './badge-mono-96.png','./i18n-runtime.js','./i18n-en.js','./content-language.js',
-  './sc-charts.js', './chart-prefs.js', './chart-prefs.css', './compare.js', './the-gap.js', './export-pdf.js', './vendor/jspdf.umd.min.js', './vendor/Heebo.ttf',
+  './sc-charts.js', './chart-prefs.js', './chart-prefs.css', './compare.js', './the-gap.js', './export-pdf.js', './jspdf.umd.min.js', './Heebo.ttf',
   'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js'];   // Excel reader for the bank-file import (code only; files are parsed on the device)
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(SHELL.map(u => c.add(new Request(u, {cache: 'reload'})).catch(() => null)))).then(() => self.skipWaiting()));
