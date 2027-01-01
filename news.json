@@ -78112,5 +78112,40 @@
     "source_hash": "e79d66e0c0cf554d36e3aae40fc9d36aec4d252524ddd15eb9b0304d4305c2ed"
    }
   }
+ },
+ {
+  "מזהה": "n-17055",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "אלי לילי (LLY): סין אישרה את האינסולין השבועי אפיטורה אלפא לסוכרת סוג 2",
+  "כותרת_en": "Eli Lilly (LLY): China approves the once-weekly insulin efsitora alfa for type 2 diabetes",
+  "summary": "אלי לילי (LLY): סין אישרה את האינסולין השבועי אפיטורה אלפא לסוכרת סוג 2",
+  "summary_en": "Eli Lilly (LLY): China approves the once-weekly insulin efsitora alfa for type 2 diabetes",
+  "טקסט": "**Not verified against a primary source**\n\nרשות התרופות הלאומית של סין (NMPA) אישרה את האינסולין אפיטורה אלפא של אלי לילי, בשם המותג 优易周, לטיפול במבוגרים עם סוכרת סוג 2. לפי ההודעה שפורסמה ב-31 בדצמבר, מדובר באישור רישום שהגישה חברת אלי לילי, והוא מוסיף אפשרות טיפול חדשה לחולים אלה.\n\nאפיטורה אלפא הוא אינסולין בהזרקה פעם בשבוע. ההודעה הסינית אינה מפרטת מחיר, מועד השקה או תנאים מסחריים.\n\nהמשך לידיעה n-16652",
+  "טקסט_en": "**Not verified against a primary source**\n\nChina's National Medical Products Administration approved Eli Lilly's insulin efsitora alfa, sold there under the brand name 优易周, for the treatment of adults with type 2 diabetes. According to the announcement published on December 31, the approval covers the registration filed by Eli Lilly and gives those patients a new treatment option.\n\nEfsitora alfa is a once-weekly injected insulin. The Chinese announcement does not give a price, a launch date or commercial terms.\n\nFollow-up to n-16652",
+  "קישור": "https://www.cqn.com.cn/zj/content/2026-12/31/content_9187042.htm",
+  "מקורות": [
+   {
+    "url": "https://www.cqn.com.cn/zj/content/2026-12/31/content_9187042.htm",
+    "label": "צ'יינה קווליטי ניוז, 31 בדצמבר 2026",
+    "label_en": "China Quality News, December 31 2026"
+   }
+  ],
+  "source_published_date": "2026-12-31",
+  "source_date_basis": "Read from the National Medical Products Administration announcement as republished by cqn.com.cn on December 31, 2026 at 16:51, which credits the regulator's own website; the notice on the regulator's site was not opened, so the unverified marker leads. The page carries the approval, the applicant, the brand name, the indication of adults with type 2 diabetes and the statement that it adds a treatment option, and it carries no price, launch date or commercial terms, which the card says rather than filling in. The once-weekly dosing comes from the earlier card on Brazil's Anvisa approval of the same product, n-16652 of December 28, which is the closing reference. Published December 31 and more than 18 hours old, so it goes in at its source date with no push.",
+  "תאריך": "2026-12-31",
+  "הועלה": "2027-01-01 10:02",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "LLY"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "069dc64a421b75e8bd251d4d2683ef724ab4abd045dfd3de6a6d9b8f9c4644bc"
+   }
+  }
  }
 ]
