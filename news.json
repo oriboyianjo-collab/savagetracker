@@ -76070,5 +76070,46 @@
     "source_hash": "566e93fad053d9156563bc4d160da53d145e20e59e3ea1d2628eaff6f83a2659"
    }
   }
+ },
+ {
+  "מזהה": "n-17114",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "מקאו: הכנסות הגיימינג ירדו 4.2% בדצמבר, הירידה החודשית השביעית ברציפות",
+  "כותרת_en": "Macau: gaming revenue fell 4.2% in December, the seventh straight monthly decline",
+  "summary": "מקאו: הכנסות הגיימינג ירדו 4.2% בדצמבר, הירידה החודשית השביעית ברציפות",
+  "summary_en": "Macau: gaming revenue fell 4.2% in December, the seventh straight monthly decline",
+  "טקסט": "רשות המשחקים של מקאו (DICJ) פרסמה ב-1 בינואר 2027 כי ההכנסות הגולמיות ממשחקי מזל בדצמבר 2026 הסתכמו ב-20.01 מיליארד פטקות, ירידה של 4.2% לעומת 20.888 מיליארד פטקות בדצמבר 2025. זהו החודש השביעי ברציפות של ירידה לעומת החודש המקביל בשנה הקודמת, אחרי ירידות של 12.1% ביוני, 8.4% ביולי, 1.2% באוגוסט, 1.2% בספטמבר, 10.0% באוקטובר ו-11.0% בנובמבר. לעומת נובמבר, שבו הסתכמו ההכנסות ב-18.774 מיליארד פטקות, עלו ההכנסות בדצמבר ב-6.6%.\n\nבכל שנת 2026 הסתכמו ההכנסות ב-247.58 מיליארד פטקות, עלייה של 0.1% לעומת 247.404 מיליארד פטקות ב-2025. לפי Macau Business, התוצאה עברה ב-11.6 מיליארד פטקות, כ-1.44 מיליארד דולר, את התחזית בתקציב הממשלה, והגיעה ל-84.7% מרמת 2019. התקציב ל-2027 מניח הכנסות של 240 מיליארד פטקות, מתחת לתוצאה של 2026.\n\nהשנה נפתחה בעליות חדות של 24.0% בינואר ו-15.0% במרס, והמגמה התהפכה ביוני. בין החברות במדדים עם פעילות קזינו במקאו נמצאות לאס וגאס סנדס (LVS) ו-Wynn Resorts (WYNN), והיחידות שלהן במקאו מדווחות בנפרד.",
+  "טקסט_en": "Macau's Gaming Inspection and Coordination Bureau (DICJ) said on January 1, 2027 that gross revenue from games of fortune in December 2026 came to MOP20.01 billion, down 4.2% from MOP20.888 billion in December 2025. That is the seventh consecutive month of year-on-year decline, after drops of 12.1% in June, 8.4% in July, 1.2% in August, 1.2% in September, 10.0% in October and 11.0% in November. Against November, when revenue was MOP18.774 billion, December was up 6.6%.\n\nFor all of 2026, revenue came to MOP247.58 billion, up 0.1% from MOP247.404 billion in 2025. According to Macau Business, the result beat the government's budget forecast by MOP11.6 billion, about US$1.44 billion, and reached 84.7% of the 2019 level. The 2027 budget assumes revenue of MOP240 billion, below the 2026 outcome.\n\nThe year opened with sharp gains of 24.0% in January and 15.0% in March, and the trend reversed in June. Among the index companies with casino operations in Macau are Las Vegas Sands (LVS) and Wynn Resorts (WYNN), whose Macau units report separately.",
+  "קישור": "https://www.dicj.gov.mo/en/statistics_monthly_revenue.html",
+  "מקורות": [
+   {
+    "url": "https://www.dicj.gov.mo/en/statistics_monthly_revenue.html",
+    "label": "DICJ, 1 בינואר 2027",
+    "label_en": "DICJ, January 1 2027"
+   },
+   {
+    "url": "https://macaubusiness.com/macaus-total-2026-gaming-revenue-reaches-mop247-6-billion-up-0-1-per-cent/",
+    "label": "Macau Business, 1 בינואר 2027",
+    "label_en": "Macau Business, January 1 2027"
+   }
+  ],
+  "source_published_date": "2027-01-01",
+  "source_date_basis": "Built from the DICJ's own monthly gross revenue table, read directly on the regulator's site, which carries every month of 2026 and 2025 with the year-on-year variances; the referral's numbers match it. The December figure is MOP20,010 million against MOP20,888 million a year earlier, and the full year is MOP247,580 million against MOP247,404 million, so the 4.2% decline and the 0.1% annual gain are both from the table, as is the run of seven consecutive negative months that I counted across June to December. Macau Business rounds December to MOP20 billion and supplies the budget comparison and the 84.7% of 2019, and those are attributed to it. One structural choice worth confirming: this is a single regulator release covering the whole market, so it is built as one macro card carrying both LVS and WYNN rather than as two near-identical company cards, which matches how the archive handles market-level data releases. Dedup over Macau returns no prior card on monthly gaming revenue, only company items, the December 16 Citi target cut on LVS as n-13755 among them. Fresh, so it pushes.",
+  "תאריך": "2027-01-01",
+  "הועלה": "2027-01-01 22:06",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [
+   "LVS",
+   "WYNN"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "5f0a858730ddeacf747990acd26bca38fc5cad4b923284a68a1492f0a05ecc5f"
+   }
+  }
  }
 ]
