@@ -77941,5 +77941,75 @@
     "source_hash": "f979af663552ad6f389b7fb9994f743f507dcb1255061239b7934213e77895a8"
    }
   }
+ },
+ {
+  "מזהה": "n-17050",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "ג'ייקובס (J): וול סטריט זן הורידה את דירוג המודל ל-Hold מ-Buy, שמונה ימים אחרי ההעלאה",
+  "כותרת_en": "Jacobs Solutions (J): Wall Street Zen cuts its model rating to Hold from Buy, eight days after the upgrade",
+  "summary": "ג'ייקובס (J): וול סטריט זן הורידה את דירוג המודל ל-Hold מ-Buy, שמונה ימים אחרי ההעלאה",
+  "summary_en": "Jacobs Solutions (J): Wall Street Zen cuts its model rating to Hold from Buy, eight days after the upgrade",
+  "טקסט": "**Not verified against a primary source**\n\nוול סטריט זן הורידה את דירוג המודל של ג'ייקובס סולושנס ל-Hold מ-Buy, בהערכה שפורסמה ביום שלישי בבוקר, 29 בדצמבר, שמונה ימים בלבד לאחר שהעלתה את הדירוג ל-Buy מ-Hold ב-21 בדצמבר. לפי הדיווח, מדובר בדירוג מודל כמותי ולא בהערת אנליסט, וללא מחיר יעד.\n\nהדירוג הממוצע בקרב האנליסטים שעקבו אחרי החברה הוא Moderate Buy, עם חמישה דירוגי Buy וארבעה דירוגי Hold ומחיר יעד ממוצע של 172.56 דולר. בין העדכונים האחרונים: UBS העלתה את מחיר היעד ל-182 דולר מ-167 דולר בהמלצת Buy, סיטי ל-188 דולר מ-181 דולר, רוברט וו. בירד ל-175 דולר מ-154 דולר בהמלצת ניטרלית וארגוס ל-180 דולר מ-170 דולר.\n\nהמניה נסחרה ב-142.59 דולר, מול טווח שנתי של 105.68 עד 162 דולר, ושווי השוק עמד על כ-16.54 מיליארד דולר.",
+  "טקסט_en": "**Not verified against a primary source**\n\nWall Street Zen cut its model rating on Jacobs Solutions to Hold from Buy in an assessment published on Tuesday morning, December 29, only eight days after it raised the rating to Buy from Hold on December 21. According to the report, this is a quantitative model grade rather than an analyst note, and no price target accompanies it.\n\nThe analyst consensus is Moderate Buy, with five Buy ratings and four Hold ratings and a mean target of $172.56. Recent changes include UBS lifting its target to $182 from $167 with a Buy rating, Citigroup to $188 from $181, Robert W. Baird to $175 from $154 with a neutral rating, and Argus to $180 from $170.\n\nThe shares were trading at $142.59 against a 52-week range of $105.68 to $162.00, giving a market value of about $16.54 billion.",
+  "קישור": "https://www.themarketsdaily.com/2027/01/01/jacobs-solutions-nysej-cut-to-hold-at-wall-street-zen.html",
+  "מקורות": [
+   {
+    "url": "https://www.themarketsdaily.com/2027/01/01/jacobs-solutions-nysej-cut-to-hold-at-wall-street-zen.html",
+    "label": "מרקטס דיילי, 1 בינואר 2027",
+    "label_en": "Markets Daily, January 1 2027"
+   }
+  ],
+  "source_published_date": "2026-12-29",
+  "source_date_basis": "Read from the Markets Daily report posted January 1, 2027, which says the Wall Street Zen note was published on Tuesday morning; the note itself was not read, so the unverified marker leads. The report gives the cut, the surrounding analyst targets and ratings, the consensus and the share price and market value. The archive card n-16518 of December 21 carries the upgrade this reverses, so the card names that reversal in the text rather than in a closing line, since the two notes are the same model grade eight days apart. Dated December 29, it goes in at its source date with no push, and analyst cards carry no push in any case.",
+  "תאריך": "2026-12-29",
+  "הועלה": "2027-01-01 09:26",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "J"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "b096a2e5d132be78e0654a43fb0363e076c3fcb8c71ed630df99fe098db31bb6"
+   }
+  }
+ },
+ {
+  "מזהה": "n-17051",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "פלנטיר (PLTR): ראש ממשלת ליטא עדיין מהסס לגבי רכישה של עד 200 מיליון אירו, וההחלטה תיפול אחרי הצעה מסחרית",
+  "כותרת_en": "Palantir (PLTR): Lithuania's prime minister remains unconvinced over a purchase of up to €200 million, with a decision after a formal offer",
+  "summary": "פלנטיר (PLTR): ראש ממשלת ליטא עדיין מהסס לגבי רכישה של עד 200 מיליון אירו, וההחלטה תיפול אחרי הצעה מסחרית",
+  "summary_en": "Palantir (PLTR): Lithuania's prime minister remains unconvinced over a purchase of up to €200 million, with a decision after a formal offer",
+  "טקסט": "**Not verified against a primary source**\n\nראש ממשלת ליטא, מינדאוגאס סינקביצ'יוס, אמר ב-31 בדצמבר כי הוא עדיין אינו משוכנע שהמדינה צריכה לרכוש מערכת בינה מלאכותית מחברת פלנטיר האמריקאית, בנימוק של מחיר והיעדר תחרות בשוק. לדבריו, החלטה סופית תתקבל לאחר שמשרד ההגנה יקבל הצעה מסחרית רשמית. \"איש לא הפיג את הספקות שלי, ויש לי בהחלט הסתייגויות רציניות\", אמר לעיתונאים, והוסיף כי כשמדובר בסכום של עד 200 מיליון אירו מדובר בסכום משמעותי מאוד.\n\nלפי הדיווח, שר ההגנה רוברטס קאונס אמר כי האומדן המקדמי למערכת לתקופה של חמש עד שבע שנים הוא כ-200 מיליון אירו, וכי האומדן מבוסס על ערכי חוזים ממוצעים במדינות אחרות ולא על הצעה רשמית לליטא. משרד ההגנה ונציגי הצבא מסרו לוועדת הביקורת הפרלמנטרית באמצע דצמבר כי אין כיום בשוק מערכת אחרת מתאימה מבחינה טכנולוגית עם הסמכת אבטחה של נאט\"ו, וכי חלופות אירופיות שמפתחות צרפת וגרמניה טרם הגיעו לרמת מוכנות נדרשת.\n\nלטביה ואסטוניה מנהלות אף הן משא ומתן לרכישת המערכת, וכלים של פלנטיר כבר משמשים בליטא את המרכז לניהול משברים, את שירותי המודיעין ואת המשטרה. ההחלטה הסופית תתקבל על ידי מועצת ההגנה הממלכתית.",
+  "טקסט_en": "**Not verified against a primary source**\n\nLithuania's prime minister, Mindaugas Sinkevičius, said on December 31 that he remains unconvinced the country should buy an artificial intelligence system from the US company Palantir, citing the price and the lack of competition in the market. He said a final decision would come after the Defence Ministry receives a formal commercial offer. \"No one has dispelled my doubts, and I certainly have serious reservations,\" he told journalists, adding that when the sum involved is up to 200 million euros it is a very significant amount.\n\nAccording to the report, Defence Minister Robertas Kaunas has said the preliminary estimate for the system over a five-to-seven-year period is about 200 million euros, and that the estimate is based on average contract values in other countries rather than a formal offer to Lithuania. The Defence Ministry and military representatives told the parliamentary Audit Committee in mid-December that no other technologically suitable system with NATO security accreditation is currently available, and that European alternatives being developed by France and Germany have not yet reached the required level of readiness.\n\nLatvia and Estonia are also negotiating to acquire the system, and Palantir's tools are already used in Lithuania by the National Crisis Management Centre, the intelligence services and the police. The State Defence Council will make the final decision.",
+  "קישור": "https://www.lrt.lt/en/news-in-english/19/3161167/lithuanian-pm-remains-hesitant-over-proposed-eur200-million-palantir-ai-purchase",
+  "מקורות": [
+   {
+    "url": "https://www.lrt.lt/en/news-in-english/19/3161167/lithuanian-pm-remains-hesitant-over-proposed-eur200-million-palantir-ai-purchase",
+    "label": "LRT, 31 בדצמבר 2026",
+    "label_en": "LRT, December 31 2026"
+   }
+  ],
+  "source_published_date": "2026-12-31",
+  "source_date_basis": "Read from the LRT report of December 31, 2026, which carries BNS reporting on the prime minister's remarks to journalists; the press conference and the ministry's documents were not read, so the unverified marker leads. The report gives the prime minister's reservations, the price and competition grounds, the requirement for a formal commercial offer, the defence minister's estimate of about 200 million euros over five to seven years and its basis in other countries' contract values, the absence of a NATO-accredited alternative, the Latvian and Estonian negotiations, the current users in Lithuania and the State Defence Council as the decision-maker. Nothing in the archive covers this procurement. Published December 31 and more than 18 hours old, so it goes in at its source date with no push.",
+  "תאריך": "2026-12-31",
+  "הועלה": "2027-01-01 09:26",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "PLTR"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "18f4c571777d9c718821adb0e80aa390ee1ee9501d1cde3de62a9311bd66a56f"
+   }
+  }
  }
 ]
