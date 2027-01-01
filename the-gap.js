@@ -349,8 +349,11 @@
 
   function reviewHtml() {
     const e = (S.data || []).find(x => x.id === S.openId);
+    /* v512: the export button closes the header row, in the same place as in the journal readers */
+    const exportBtn = e ? '<button type="button" class="gp-export" data-export-pdf="gap" data-export-id="' + esc(e.id) + '" aria-label="Export PDF" title="Export PDF">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2v10.6"/><path d="M8.2 10.4 12 14.2l3.8-3.8"/><path d="M4.5 16.8v2.2A1.5 1.5 0 0 0 6 20.5h12a1.5 1.5 0 0 0 1.5-1.5v-2.2"/></svg></button>' : '';
     const back = '<div class="gp-nav"><button type="button" class="gp-back" data-gap-back="1" aria-label="' + esc(T('gap-25', 'חזרה')) + '">' +
-      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>The Gap</h1></div>';
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>The Gap</h1>' + exportBtn + '</div>';
     if (!e) return back + '<div class="card"><div class="muted">' + esc(T('gap-26', 'הסקירה לא נמצאה')) + '</div></div>' + discHtml();
     const st = barState(e, live(e));
     const head = '<div class="card gp-card"><div class="gp-row1">' + logo(e, 'lg') +

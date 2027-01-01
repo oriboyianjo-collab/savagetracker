@@ -1689,6 +1689,7 @@ html.dark :is(#tab-footnote,#tab-frontier) mark { background:#facc15; color:#111
 .fn-bookmark{position:relative;box-sizing:border-box;display:grid;place-items:center;flex:none;inline-size:32px;block-size:32px;
   padding:0;border:1px solid transparent;border-radius:9px;background:none;color:var(--fn-muted);cursor:pointer;touch-action:manipulation}
 .fn-bookmark svg{inline-size:16px;block-size:16px;fill:none}
+.fn-export svg{stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .fn-bookmark[aria-pressed="true"]{color:var(--fn-gold)}
 .fn-bookmark[aria-pressed="true"] svg{fill:currentColor}
 .fn-bookmark:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
@@ -2295,6 +2296,10 @@ body:has(#sheet.open[data-approved-size]) header.top .val-partial,body:has(.ib-b
 .gp-pill{flex:none;display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--border);border-radius:99px;background:var(--bg-f8fafc);color:var(--text);font:700 .72rem system-ui,Roboto,sans-serif;white-space:nowrap;cursor:pointer}
 .gp-back{width:34px;height:34px;flex:none;display:grid;place-items:center;border:1px solid var(--border);border-radius:10px;background:var(--bg-fff);color:var(--text);padding:0;margin:0;cursor:pointer}
 .gp-back svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+/* v512: Export PDF sits at the right end of the review header row, same 34px box as the back button */
+.gp-export{margin-inline-start:auto;width:34px;height:34px;flex:none;display:grid;place-items:center;border:1px solid var(--border);border-radius:10px;background:var(--bg-fff);color:var(--text);padding:0;cursor:pointer}
+.gp-export svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gp-export:active{opacity:.8}
 .gp-tools{display:flex;align-items:center;gap:8px;margin:0 2px 11px}
 .gp-chips{flex:1;min-width:0;margin:0}
 .gp-chips button{padding:5px 10px;font-size:.74rem}
@@ -2651,6 +2656,7 @@ html.dark .gp-disc{background:#0d1626;color:#7d8899}
           <div class="nlang" id="fnLangSegReader" role="group" dir="ltr" aria-label="Article language"><button type="button" data-fnl="he" aria-pressed="false">עב</button><button type="button" data-fnl="en" aria-pressed="false">EN</button></div>
           <button type="button" class="fn-bookmark fn-bookmark-box" id="fnReaderBookmark" aria-pressed="false" aria-label="Bookmark article"></button>
           <button type="button" class="fn-bookmark fn-bookmark-box fn-share" id="fnReaderShare" aria-label="Share article"></button>
+          <button type="button" class="fn-bookmark fn-bookmark-box fn-export" data-export-pdf="journal" aria-label="Export PDF" title="Export PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2v10.6"/><path d="M8.2 10.4 12 14.2l3.8-3.8"/><path d="M4.5 16.8v2.2A1.5 1.5 0 0 0 6 20.5h12a1.5 1.5 0 0 0 1.5-1.5v-2.2"/></svg></button>
         </div>
       </div>
       <article id="fnArticle"></article>
@@ -11654,6 +11660,8 @@ const FRONTIER_DISCLOSURE = {
     full: "Frontier content is general information and analysis only, not medical, professional or personal advice. It may contain errors and is not a substitute for independent verification."
   }
 };
+// v512: the PDF export prints the same disclosure text the reader shows.
+window.JOURNAL_DISCLOSURE=Object.freeze({footnote:FN_DISCLOSURE,frontier:FRONTIER_DISCLOSURE});
 function fnTermsHtml(){
   const appLang=I18n.language==='en'?'en':'he',other=appLang==='en'?'he':'en';
   return `<details class="set-sec fn-terms" id="fnTerms">
@@ -12107,7 +12115,7 @@ function createJournal({tab,title,langKey,readLanguage,subtitleText,onLanguageCh
     journalEl('fnBackLabel').textContent=fnText('Back','חזרה');fnLangCtl();fnRenderReaderBookmark(item);journalEl('fnReaderShare').setAttribute('aria-label',fnShareLabel(item));
     if(fnAudioPlayer?.item!==item)fnStopAudio();
     const article=journalEl('fnArticle');
-    article.lang=item.lang;article.dir=item.dir;
+    article.lang=item.lang;article.dir=item.dir;article.dataset.articleId=item.id;   // v512: Export PDF reads the open article id
     article.innerHTML=`<header class="fn-reader-head">
       <p class="fn-kicker" dir="auto">${fnHl(item.category,query)}</p>
       <h1 class="fn-title" id="${journalId('fnReaderTitle')}" tabindex="-1">${fnHl(item.title,query)}</h1>
@@ -13890,7 +13898,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 511;
+const APP_VER = 512;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{
@@ -14902,5 +14910,6 @@ html.dark .al-tg{background:#334155}.al-tg::after{content:"";position:absolute;t
  },true);
 })();
 })();
-</script></body>
+</script>
+<script src="export-pdf.js" defer></script></body>
 </html>
