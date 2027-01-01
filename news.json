@@ -78147,5 +78147,40 @@
     "source_hash": "069dc64a421b75e8bd251d4d2683ef724ab4abd045dfd3de6a6d9b8f9c4644bc"
    }
   }
+ },
+ {
+  "מזהה": "n-17056",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "WEC אנרג'י (WEC): ההעלאות שאושרו בפועל — We Energies 3.9% ב-2027 ו-3.5% ב-2028, WPS 0.3% ו-2.9%; התשואה על ההון ירדה ל-9.5%",
+  "כותרת_en": "WEC Energy (WEC): the increases actually approved — We Energies 3.9% in 2027 and 3.5% in 2028, WPS 0.3% and 2.9%; return on equity cut to 9.5%",
+  "summary": "WEC אנרג'י (WEC): ההעלאות שאושרו בפועל — We Energies 3.9% ב-2027 ו-3.5% ב-2028, WPS 0.3% ו-2.9%; התשואה על ההון ירדה ל-9.5%",
+  "summary_en": "WEC Energy (WEC): the increases actually approved — We Energies 3.9% in 2027 and 3.5% in 2028, WPS 0.3% and 2.9%; return on equity cut to 9.5%",
+  "טקסט": "**Not verified against a primary source**\n\nועדת השירותים הציבוריים של ויסקונסין אישרה בהחלטתה מ-5 בנובמבר העלאות תעריף מתונות בהרבה מאלה שהתבקשו: ל-We Energies 3.9% ב-2027 ו-3.5% ב-2028, ול-Wisconsin Public Service 0.3% ב-2027 ו-2.9% ב-2028, לפי דיווח GCN מ-1 בדצמבר. שתי החברות חברות בנות של WEC Energy Group.\n\nלפי הדיווח, עבור לקוח ביתי טיפוסי של We Energies מדובר בעלייה של כ-7 עד 8 דולר בחודש ב-2027 וכ-6 עד 7 דולר ב-2028, ועבור לקוח טיפוסי של WPS בעלייה של כדולר או פחות ב-2027 וכ-5 עד 6 דולר ב-2028. הוועדה הורידה את שיעור התשואה על ההון של שתי החברות מ-9.8% ל-9.5%, ולפי הדיווח נימקה את ההחלטה בקיצוץ בהוצאות שאינן מועילות ללקוח ובאישור משאבים לצמצום הפסקות חשמל ולשיפור תוכניות הסיוע ללקוחות.\n\nהמשך לידיעה n-1069",
+  "טקסט_en": "**Not verified against a primary source**\n\nThe Public Service Commission of Wisconsin approved far smaller rate increases than requested in its November 5 decision: 3.9% for We Energies in 2027 and 3.5% in 2028, and 0.3% for Wisconsin Public Service in 2027 and 2.9% in 2028, according to a GCN report of December 1. Both utilities are subsidiaries of WEC Energy Group.\n\nAccording to the report, a typical We Energies residential customer's monthly bill rises by about $7 to $8 in 2027 and $6 to $7 in 2028, while a typical WPS customer sees an increase of about a dollar or less in 2027 and $5 to $6 in 2028. The commission lowered the authorised return on equity for both utilities from 9.8% to 9.5%, and the report says it cited cutting spending that provides no customer benefit and authorising resources to reduce outages and improve customer assistance programs.\n\nFollow-up to n-1069",
+  "קישור": "https://gcn.com/wisconsin-regulators-slash-energies-wps-rate/23668/",
+  "מקורות": [
+   {
+    "url": "https://gcn.com/wisconsin-regulators-slash-energies-wps-rate/23668/",
+    "label": "GCN, 1 בדצמבר 2026",
+    "label_en": "GCN, December 1 2026"
+   }
+  ],
+  "source_published_date": "2026-11-05",
+  "source_date_basis": "Duplicate finding: the same November 5 decision is already carded as n-1069, published November 9 from the Public Service Commission's own press release of November 6; that card is in the frozen archive, so per the archive rule this card carries only what n-1069 does not — the approved percentages, the typical bill effects and the explicit 9.8% to 9.5% return-on-equity line — and closes with the follow-up reference. Read from the GCN report of December 1, 2026 by Hugo Rojas; the commission's order itself was not read, so the unverified marker leads. GCN attributes the We Energies bill arithmetic to Wisconsin Public Radio and the WPS figures to WEC Energy Group's own estimates. Backfill at the vote date, no push.",
+  "תאריך": "2026-11-05",
+  "הועלה": "2027-01-01 10:05",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "WEC"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "b3d597e785f563113aba18e5bdd91711a564833a0f5191f7630d4462a4fe8ffa"
+   }
+  }
  }
 ]
