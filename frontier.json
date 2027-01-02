@@ -10135,7 +10135,17 @@
       "summary": "HyperAccel, a Seoul startup, will show Bertha 500 in Las Vegas with memory bandwidth of 546 gigabytes a second against 3.35 terabytes a second on Nvidia's H100, yet claims roughly double the token speed. Data-centre and enterprise buyers would pay for cheaper inference, but no card price or paying customer is named, and the comparison behind the claim names no model. A named, repeatable benchmark at CES by 9 January 2027 and volume shipments with a named customer by 30 September 2027 decide whether the arithmetic holds.",
       "ticker": "Private",
       "time": "02:30",
-      "title": "HyperAccel (Private) takes Bertha 500 to CES claiming twice an H100's token speed on a sixth of its memory bandwidth"
+      "title": "HyperAccel (Private) takes Bertha 500 to CES claiming twice an H100's token speed on a sixth of its memory bandwidth",
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio-2026123100/hyperaccel-bertha-500-2027-01-02-en-ee541479cbcda5e13938b5f35f8f418f2a293c2e9f11cbfc72df8f300584a240-summary.mp3",
+          "durationSeconds": 36.927
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio-2026123100/hyperaccel-bertha-500-2027-01-02-en-ee541479cbcda5e13938b5f35f8f418f2a293c2e9f11cbfc72df8f300584a240-full.mp3",
+          "durationSeconds": 264.376
+        }
+      }
     }
   ]
 }
