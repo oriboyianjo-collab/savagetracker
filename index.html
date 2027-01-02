@@ -2791,7 +2791,7 @@ const XI_CAT=[
 function macd(a){let f=ema(a,12),s=ema(a,26),m=a.map((_,i)=>f[i]!=null&&s[i]!=null?f[i]-s[i]:null),start=m.findIndex(x=>x!=null),sig=Array(a.length).fill(null);if(start>=0)ema(m.slice(start),9).forEach((v,i)=>sig[i+start]=v);return {m,s:sig,h:m.map((v,i)=>v!=null&&sig[i]!=null?v-sig[i]:null)}}
 function profile(rows,n=24){let bars=rows.filter(d=>valid(d.volume)&&d.volume>=0),total=bars.reduce((s,d)=>s+d.volume,0);if(!total)return null;let lo=Math.min(...bars.map(d=>d.low??val(d))),hi=Math.max(...bars.map(d=>d.high??val(d)));if(!(hi>lo))return null;let step=(hi-lo)/n,bins=Array(n).fill(0);bars.forEach(d=>{let a=d.low??val(d),b=d.high??val(d);if(b<=a){bins[Math.min(n-1,Math.max(0,Math.floor((a-lo)/step)))]+=d.volume;return}for(let i=0;i<n;i++){let overlap=Math.max(0,Math.min(b,lo+(i+1)*step)-Math.max(a,lo+i*step));bins[i]+=d.volume*overlap/(b-a)}});return {lo,hi,step,bins,total}}
 function title(el){if(el.id==='miniChart')return I18n.p("ui-0001","תשואת התיק");if(el.id==='perfChart')return I18n.p("ui-0002","ביצועים והשוואות");if(el.id==='isChart')return typeof instSheet!=='undefined'&&instSheet?instName(instSheet.it.n)+' · '+(instSheet.it.sym||instSheet.it.q):I18n.p("ui-0003","גרף נייר");if(el.id==='posChartEl')return typeof sheetSym!=='undefined'?sheetSym:I18n.p("ui-0004","גרף פוזיציה");let p=el.closest('[data-rch]');return p?p.dataset.rch:I18n.p("ui-0005","גרף")}
-function snap(el){let X=el.__xh;if(!X||X.dead)return null;let items=(X.ctSeries||[]).filter(s=>s.options().priceScaleId!=='vol');let series=items.map((s,i)=>{try{let data=s.data().filter(d=>valid(val(d)));return {type:s.seriesType(),data,name:s.__ctName||'',markers:typeof s.markers==='function'?s.markers():[],color:s.options().color||s.options().lineColor||colors[i%colors.length]}}catch(e){return null}}).filter(s=>s&&s.data.length);if(!series.length)return null;return {title:title(el),series,volume:X.ctVolume||[],source:X.ctSource||'',portfolioMini:el.id==='miniChart',context:X.ctContext||null,coverage:el.dataset.coverage||'',pct:el.id==='miniChart'||el.id==='perfChart'||el.id==='cmpChart',mask:!!X.mask}}
+function snap(el){let X=el.__xh;if(!X||X.dead)return null;let items=(X.ctSeries||[]).filter(s=>s.options().priceScaleId!=='vol');let series=items.map((s,i)=>{try{let data=s.data().filter(d=>valid(val(d)));return {type:s.seriesType(),data,name:s.__ctName||'',markers:typeof s.markers==='function'?s.markers():[],color:s.options().color||s.options().lineColor||colors[i%colors.length]}}catch(e){return null}}).filter(s=>s&&s.data.length);if(!series.length)return null;return {title:title(el),series,volume:X.ctVolume||[],source:X.ctSource||'',portfolioMini:el.id==='miniChart',context:X.ctContext||null,pct:el.id==='miniChart'||el.id==='perfChart'||el.id==='cmpChart',mask:!!X.mask}}
 async function expandChart(el){
  const model=snap(el),ctx=model?.context;
  if(!model){toast(I18n.p("ui-0008","אין עדיין נתוני גרף להגדלה"));return;}
@@ -2882,9 +2882,8 @@ async function workspaceInstrument(it,range,iv,style,prefs=null){
  if(raw.length<2)throw Error(I18n.p("ui-0009","אין מספיק נתונים בטווח הזה"));
  const candle=style==='candle'&&!it.y,off=ivIntra(iv)?-new Date().getTimezoneOffset()*60:0;
  const ext=await extendedRows(it,range,raw,prefs), pts=mergeSessions(candle?raw:withLive(it,range,raw),ext);
- const data=plotRows(pts,candle,off), dummy=document.createElement('div'),pre=warmRows(it,range,iv,off);
- historyCoverage(dummy,null,range,raw,it);
- return {title:instName(it.n)+' · '+(it.sym||it.q),series:[{type:candle?'Candlestick':'Line',color:colors[0],data}],volume:barRows(mergeSessions(raw,ext),'intraday',off),source:'CNBC',coverage:dummy.dataset.coverage||'',context:{it,range,iv,style,prefs},warmup:{values:pre.map(p=>p.close),rows:pre}};
+ const data=plotRows(pts,candle,off),pre=warmRows(it,range,iv,off);
+ return {title:instName(it.n)+' · '+(it.sym||it.q),series:[{type:candle?'Candlestick':'Line',color:colors[0],data}],volume:barRows(mergeSessions(raw,ext),'intraday',off),source:'CNBC',context:{it,range,iv,style,prefs},warmup:{values:pre.map(p=>p.close),rows:pre}};
 }
 function volume(el,rows,source){
  const X=el?.__xh;if(!X)return;
@@ -3401,7 +3400,7 @@ function open(model,keep){if(active&&!keep)close();if(keep){keep.dead=true;keep.
  root.addEventListener('keydown',e=>{if(e.key==='Escape'&&choicePanel){e.preventDefault();e.stopImmediatePropagation();closeChoices();}},true);
 
  root.querySelector('.ct-studies .ct-vol')?.remove();
- const hint=root.querySelector('.ct-hint');A.hint=hint;const baseHint=(model.coverage?model.coverage+' · ':'')+I18n.p("ui-0027","צביטה לזום · גרירה להזזה · לחיצה ממושכת למחיר ותאריך. ")+(!hasVolume?I18n.p("ui-0028","אין נפח מסחר מדווח בנתונים האלה; Volume ופרופיל אינם זמינים."):I18n.p("ui-0029","נפח: רק נרות עם נתון מדווח. פרופיל הוא אומדן מהנרות, לא עסקאות לפי מחיר."));hint.textContent=baseHint;
+ const hint=root.querySelector('.ct-hint');A.hint=hint;const baseHint=I18n.p("ui-0027","צביטה לזום · גרירה להזזה · לחיצה ממושכת למחיר ותאריך. ")+(!hasVolume?I18n.p("ui-0028","אין נפח מסחר מדווח בנתונים האלה; Volume ופרופיל אינם זמינים."):I18n.p("ui-0029","נפח: רק נרות עם נתון מדווח. פרופיל הוא אומדן מהנרות, לא עסקאות לפי מחיר."));hint.textContent=baseHint;
  let rsiEl=root.querySelector('.ct-rsi'),macdEl=root.querySelector('.ct-macd');let rc=chart(rsiEl),mc=chart(macdEl);
  let rs=rc.addLineSeries({color:'#c084fc',lineWidth:2,priceLineVisible:false,lastValueVisible:false});rs.setData(toData(rsi(a,14)));[30,70].forEach(p=>rs.createPriceLine({price:p,color:'#64748b',lineStyle:2,lineWidth:1,axisLabelVisible:false,title:''}));
  let M=macd(a),ml=mc.addLineSeries({color:'#60a5fa',lineWidth:2,priceLineVisible:false,lastValueVisible:false}),ms=mc.addLineSeries({color:'#fb923c',lineWidth:1,priceLineVisible:false,lastValueVisible:false}),mh=mc.addHistogramSeries({priceLineVisible:false});ml.setData(toData(M.m));ms.setData(toData(M.s));mh.setData(toData(M.h).map(d=>({...d,color:d.value>=0?'#34d39988':'#f8717188'})));
@@ -6837,14 +6836,14 @@ async function drawRowChart(box){ const sym = box.dataset.rch, a = assetOf(sym) 
   const seq = (box.__seq = (box.__seq||0) + 1), cnd = (rowStyle[sym] || prefs?.style || 'candle')==='candle';
   box.querySelectorAll('[data-rcr] button').forEach(b=>b.classList.toggle('on', b.dataset.v===R)); box.querySelectorAll('[data-rcs] button').forEach(b=>b.classList.toggle('on', b.dataset.v===(cnd?'candle':'line')));
   const old = rowCharts.get(el); if(old){ try{ old.remove(); }catch(e){} rowCharts.delete(el); } el.querySelectorAll('.tv-lightweight-charts, table').forEach(x=>x.remove());
-  historyCoverage(el,box.querySelector('[data-rccoverage]'),'',[]); const msg = el.querySelector('.chart-msg'); msg.style.display = 'flex'; msg.textContent = I18n.p("ui-0262","טוען גרף…");
+  const msg = el.querySelector('.chart-msg'); msg.style.display = 'flex'; msg.textContent = I18n.p("ui-0262","טוען גרף…");
   const iv=R==='MTD'?await instChartInterval(it,R,{warm:true}):ivOf(R); if(seq!==box.__seq || !el.isConnected)return;
   box.querySelector('[data-rci]').innerHTML = IV_OPT[R].map(v=>`<button data-v="${v}" class="${v===iv?'on':''}">${IV_LBL[v]}</button>`).join(''); MiniEMA.mountControls(box.querySelector('[data-rci]')); MiniSMA.mountControls(box.querySelector('[data-rci]')); ChartTools.mountExpand(box.querySelector('[data-rci]'));
   if(!iqLive(it)) await instQuotes([it]);
   const raw=await instBars(it,R,iv,0,{warm:true,tools:ChartTools.prefLookback(prefs)}),pts=withLive(it,R,raw);
   const extended=await ChartTools.extendedRows(it,R,raw,prefs);if(seq!==box.__seq||!el.isConnected)return;
   paintRowRchg(box, it, R, pts);
-  historyCoverage(el,box.querySelector('[data-rccoverage]'),R,instCache[instKey(it,R,iv)]?.pts||[],it); if(pts.length < 2 || !lwOk()){ msg.textContent = I18n.p("ui-0263","אין נתונים לטווח הזה"); return; } msg.style.display = 'none';
+  if(pts.length < 2 || !lwOk()){ msg.textContent = I18n.p("ui-0263","אין נתונים לטווח הזה"); return; } msg.style.display = 'none';
   const intr = ivIntra(iv), off = -new Date().getTimezoneOffset()*60, c = makeChart(el, false, false, prefs); rowCharts.set(el, c); setMiniPrefix(el, prefixCloses(it,R,iv));
   c.applyOptions({timeScale:{timeVisible:intr, secondsVisible:false}, localization:{locale:I18n.locale, priceFormatter:v=>Math.abs(v)>=10000 ? v.toLocaleString('en-US',{maximumFractionDigits:0}) : v.toFixed(Math.abs(v)<10 ? 3 : 2)}});
   const q=iq(it), up=pts.at(-1)[1]>=(R==='1D'?q?.prev||pts[0][1]:pts[0][1]),T=chartTheme(),offset=intr?off:0;
@@ -8108,11 +8107,6 @@ function rangeBasisPending(it,range,pts){
  if(range==='1D'||!pts?.length)return false;
  const cutoff={IBM:'2021-11-04',GE:'2024-04-02',F:'2023-02-10'}[it?.q];
  return !!cutoff&&new Date(pts[0][0]).toISOString().slice(0,10)<cutoff;
-}
-function historyCoverage(el,note,range,pts,it){
- const verified=historyReturnVerified(it,pts);
- const cr=customRange(range); const ct=cr&&pts.length?I18n.p("ui-0379","טווח שנבחר: ")+cr.from+I18n.p("ui-0380"," עד ")+cr.to+I18n.p("ui-0381"," · נתונים בפועל: ")+new Date(pts[0][0]).toLocaleDateString(I18n.locale,{timeZone:'America/New_York'})+I18n.p("ui-0382"," עד ")+new Date(pts[pts.length-1][0]).toLocaleDateString(I18n.locale,{timeZone:'America/New_York'})+I18n.p("ui-0383"," · CNBC · שינוי מהסגירה הראשונה לאחרונה בטווח; תשואת מחיר בקירוב, מותאמת לספליטים, ללא הוספת דיבידנדים; לא כל מחיר היסטורי אומת וייתכנו חוסרים במקור. "):'';const text=cr&&pts.length<2?I18n.p("ui-0384","אין מספיק ימי מסחר בטווח שנבחר לחישוב שינוי."):ct+(rangeBasisPending(it,range,pts)||(cr&&!customReturnOk(it,pts))?I18n.p("ui-0385","תשואה מוסתרת בטווח שנבחר: בסיס התאמות המחיר טרם אומת או כולל אירועי חברה שאינם ספליטים."):range==='MAX'&&pts.length ? I18n.p("ui-0386","היסטוריה זמינה במקור: ")+new Date(pts[0][0]).toLocaleDateString(I18n.locale,{timeZone:'America/New_York'})+I18n.p("ui-0387"," עד ")+new Date(pts[pts.length-1][0]).toLocaleDateString(I18n.locale,{timeZone:'America/New_York'})+' · CNBC · '+(verified?I18n.p("ui-0388","תשואת מחיר בקירוב, מותאמת לספליטים ישירים והפוכים, ללא השקעת דיבידנדים מחדש; בסיס הספליטים ונקודות הקצה נבדקו, לא כל מחיר היסטורי."):I18n.p("ui-0389","תשואה מוסתרת: בסיס ההתאמות טרם אומת לנייר זה."))+I18n.p("ui-0390"," · לא בהכרח מתחילת המסחר; ייתכנו חוסרים. בנרות שבועיים/חודשיים התאריך הוא תחילת התקופה.") : '');
- const indexHistory=israelIndexMeta(it?.sym)&&pts.length&&!ivIntra(instSheet?.iv)&&!customRange(range)?(I18n.language==='en'?' · Source daily candles through ':' · נרות יומיים במקור עד ')+new Date(pts[pts.length-1][0]).toLocaleDateString(I18n.locale,{timeZone:'Asia/Jerusalem'})+(I18n.language==='en'?'; latest quote shown separately above.':'; הציטוט האחרון מוצג בנפרד למעלה.') : '';el.dataset.coverage=text+indexHistory;if(note){note.textContent=text+indexHistory;note.hidden=!(text+indexHistory)}
 }
 function mtdBasePrice(pts){ const p=pts?.[0], t=Date.parse(mtdStart()); return p?.[0]<t && p[0]>=Date.parse(mtdPreviousStart()) ? p[1] : null; }
 function mtdLastPrice(pts){ const p=pts?.at(-1); return p?.[0]>=Date.parse(mtdStart()) ? p[1] : null; }
@@ -9610,7 +9604,7 @@ function instSheetHtml(it){ const held = it.sec && computeAll().positions.some(p
   return `<h3><span>${it.sec ? logoHtml(it.sym, true) : it.fl ? `<span class="fxfl">${it.fl}</span>` : ''}<span>${esc(instTitle(it))}${I18n.p("ui-0622","</span></span><button class=\"x\" data-close aria-label=\"סגירה\">✕</button></h3>\n    <div class=\"muted\" style=\"margin:-8px 0 8px;font-size:.85rem\">")}<div style="position:relative">${esc(it.sec ? instName(it.n) : it.fileSrc ? I18n.p("ui-0618","Yahoo Finance · ללא גרף") : it.s)}${it.sec&&!israelIndexMeta(it.sym) ? '' : '<span id="isAsof"></span>'}${companyCapHtml(it,iq(it))}</div></div>
     <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><div class="ishd"><b id="isV" class="num" style="font-size:1.5rem"></b><b id="isC" class="num"></b><span id="isXP" class="isx"></span><span id="isXC" class="isx"></span></div>${it.y ? '' : styleSegHtml('isStyle', 'candle')}</div>
     ${it.sec&&!israelIndexMeta(it.sym) ? I18n.p("ui-0619","<div class=\"is-trade\"><button class=\"btn btn-primary\" data-istx=\"buy\">🛒 קנייה</button><button class=\"btn btn-light\" data-istx=\"sell\">💰 מכירה</button></div>") : ''}
-    <div class="seg sm" id="isRange" style="margin-top:10px">${INST_RANGES.map(([v,l])=>`<button data-v="${v}">${l}</button>`).join('')}</div>${instReturnChoiceHtml(it)}${I18n.p("ui-0623","\n    <details style=\"margin-top:10px\" id=\"isCustom\"><summary style=\"cursor:pointer\">טווח תאריכים לבחירה</summary><div style=\"display:flex;gap:6px;flex-wrap:wrap;margin-top:8px\"><label style=\"flex:1;min-width:140px\">מתאריך<input id=\"isFrom\" type=\"date\" max=\"")}${today()}" value="${addDays(today(),-366)}${I18n.p("ui-0624","\" style=\"width:100%\"></label><label style=\"flex:1;min-width:140px\">עד תאריך<input id=\"isTo\" type=\"date\" max=\"")}${today()}" value="${today()}${I18n.p("ui-0625","\" style=\"width:100%\"></label><button class=\"btn btn-primary btn-sm\" id=\"isApplyDates\" style=\"width:100%;min-height:44px\">הצגת הטווח</button></div><div class=\"note\" id=\"isDateErr\" role=\"status\"></div></details>\n    <div class=\"seg sm ivseg\" id=\"isIv\" aria-label=\"אינטרוול\"></div><div class=\"chart\" id=\"isChart\" style=\"height:280px;margin-top:6px\"><div class=\"chart-msg\" id=\"isMsg\">טוען גרף…</div></div>\n    <div id=\"isCoverage\" class=\"note\" hidden></div><div class=\"inst-stats\" id=\"isStats\"></div>")}${it.sec && it.type!=='crypto'&&!israelIndexMeta(it.sym) ? obHtml(it.sym) : ''}
+    <div class="seg sm" id="isRange" style="margin-top:10px">${INST_RANGES.map(([v,l])=>`<button data-v="${v}">${l}</button>`).join('')}</div>${instReturnChoiceHtml(it)}${I18n.p("ui-0623","\n    <details style=\"margin-top:10px\" id=\"isCustom\"><summary style=\"cursor:pointer\">טווח תאריכים לבחירה</summary><div style=\"display:flex;gap:6px;flex-wrap:wrap;margin-top:8px\"><label style=\"flex:1;min-width:140px\">מתאריך<input id=\"isFrom\" type=\"date\" max=\"")}${today()}" value="${addDays(today(),-366)}${I18n.p("ui-0624","\" style=\"width:100%\"></label><label style=\"flex:1;min-width:140px\">עד תאריך<input id=\"isTo\" type=\"date\" max=\"")}${today()}" value="${today()}${I18n.p("ui-0625","\" style=\"width:100%\"></label><button class=\"btn btn-primary btn-sm\" id=\"isApplyDates\" style=\"width:100%;min-height:44px\">הצגת הטווח</button></div><div class=\"note\" id=\"isDateErr\" role=\"status\"></div></details>\n    <div class=\"seg sm ivseg\" id=\"isIv\" aria-label=\"אינטרוול\"></div><div class=\"chart\" id=\"isChart\" style=\"height:280px;margin-top:6px\"><div class=\"chart-msg\" id=\"isMsg\">טוען גרף…</div></div>\n    <div class=\"inst-stats\" id=\"isStats\"></div>")}${it.sec && it.type!=='crypto'&&!israelIndexMeta(it.sym) ? obHtml(it.sym) : ''}
     ${it.sec && it.type!=='crypto'&&!israelIndexMeta(it.sym) ? detHtml() : ''}
     ${it.sec && it.type!=='crypto'&&!israelIndexMeta(it.sym) ? aboutCardHtml() : ''}
     ${it.sec ? wlAddHtml(it.sym, it.n, it.type, it.cur) : it.fx ? wlAddHtml(it.sym, it.n, 'fx', '') : ''}
@@ -9826,13 +9820,13 @@ async function drawInstChart(){ const S = instSheet; if(!S) return; const it = S
   $('isRange').querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.v===S.range));
   const cnd = !it.y && (S.style || 'candle')==='candle'; if($('isStyle')) $('isStyle').querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.v===(cnd?'candle':'line')));
   if(posChart){ posChart.remove(); posChart = null; } S.series = null; S.bar = null;S.avgLine=null; el.querySelectorAll('.tv-lightweight-charts, table').forEach(x=>x.remove());
-  historyCoverage(el,$('isCoverage'),'',[]); const msg = $('isMsg'); msg.style.display = 'flex'; msg.textContent = I18n.p("ui-0672","טוען גרף…");
+  const msg = $('isMsg'); msg.style.display = 'flex'; msg.textContent = I18n.p("ui-0672","טוען גרף…");
   if(!iqLive(it)) await instQuotes([it]);
   const range=S.range, iv=range==='MTD'?await instChartInterval(it,range,{warm:true}):ivOf(range); if(seq!==S.seq || instSheet!==S)return;
   S.iv=iv; drawIvSeg();
   const prefs=S.chartPrefs, raw=await instBars(it,range,iv,0,{warm:true,tools:ChartTools.prefLookback(prefs)}),pts=withLive(it,range,raw);
   const extended=await ChartTools.extendedRows(it,range,raw,prefs);if(seq!==S.seq||instSheet!==S)return;
-  historyCoverage(el,$('isCoverage'),S.range,instCache[instKey(it,S.range,S.iv)]?.pts||[],it); instSheetLive(); if(pts.length < 2 || !lwOk()){ msg.textContent = I18n.p("ui-0673","אין נתונים לטווח הזה"); return; } msg.style.display = 'none';
+  instSheetLive(); if(pts.length < 2 || !lwOk()){ msg.textContent = I18n.p("ui-0673","אין נתונים לטווח הזה"); return; } msg.style.display = 'none';
   const intr = ivIntra(S.iv), off = -new Date().getTimezoneOffset()*60;   // show Israel wall-clock times on the axis
   posChart = makeChart(el, false, false, prefs); setMiniPrefix(el, prefixCloses(it,S.range,S.iv)); posChart.applyOptions({timeScale:{timeVisible:intr, secondsVisible:false}, localization:{locale:I18n.locale, priceFormatter:v=>it.y ? v.toFixed(3)+'%' : Math.abs(v)>=10000 ? v.toLocaleString('en-US',{maximumFractionDigits:0}) : v.toFixed(Math.abs(v)<10 ? 3 : 2)}});
   const up = pts[pts.length-1][1] >= (S.range==='1D' ? ((iq(it)||{}).prev || pts[0][1]) : pts[0][1]), T = chartTheme(), col = up ? T.up : T.down;
@@ -14071,7 +14065,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 529;
+const APP_VER = 530;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{
