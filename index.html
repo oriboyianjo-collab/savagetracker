@@ -12534,8 +12534,18 @@ const TAB_KEY = 'portfolioTracker.tab';   // v57: current tab per session – a 
 function openSettings(){ if(ui.tab==='settings') return; prevTab = ui.tab; try{ sessionStorage.setItem(TAB_KEY+'.prev', prevTab); }catch(e){} setTab('settings'); }
 function closeChartsSettings(){ if(!$('chartsSettingsPage'))return; $('chartIndicatorPicker')?.close(); renderSettings(); backLayerSync(); $('chartsSettingsOpen')?.focus(); }
 function closeSettings(){if($('chartsSettingsPage')){closeChartsSettings();return;}if(navOrderDraft){navOrderClose();return;} const e = NAV[NAV.length-1]; if(e && e.t==='tab'){ navBack(); return; } if(ui.tab==='settings') setTab(prevTab||'portfolio'); }
+// v528: a navigation from the More menu or the bottom nav starts from the page, not from whatever card is open on top of it. Each overlay is closed
+// through its OWN close path (closeSheet / ChartTools.close / closeChartsSettings) so the chart and tools state, the history stack (NAV) and Android
+// Back behave exactly as they do when the user closes it by hand. navRestoring is left alone: a back/forward restore rebuilds the screen it returns to.
+function closeNavOverlays(){
+  if(typeof navRestoring!=='undefined' && navRestoring) return;
+  try{ if(typeof instSheet!=='undefined' && (instSheet || ($('sheet') && $('sheet').classList.contains('open')))) closeSheet(); }catch(e){ console.warn('close sheet', e && e.message); }
+  try{ if(window.ChartTools && typeof ChartTools.isOpen==='function' && ChartTools.isOpen()) ChartTools.close(); }catch(e){}
+  try{ const cp = $('chartsSettingsPage'); if(cp && !cp.hidden && typeof closeChartsSettings==='function') closeChartsSettings(); }catch(e){}
+}
 function setTab(tab,{pushHistory=true,reportScroll=null}={}){if(tab==='tx')tab='ov';   // legacy transactions id remains an alias for Overlap
   moreClose();
+  closeNavOverlays();   // v528: the More menu and the bottom nav both land here - close the stock card and the other overlays first
   if(navOrderDraft&&tab!=='settings'){navDragStop();navOrderDraft=null;navVisibleDraft=null;moreOrderDraft=null;navDrop('navOrder')} try{ repPopClose(); }catch(_){}
   if(!$('srchOv').hidden) srchClose();   // v66: a tab tap closes the search overlay
   try{ sessionStorage.setItem(TAB_KEY, tab); }catch(e){}
@@ -14057,7 +14067,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 527;
+const APP_VER = 528;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{
