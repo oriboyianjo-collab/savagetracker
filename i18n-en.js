@@ -60,3 +60,13 @@ I18n.registerIds({"gap-01": "Active", "gap-02": "Invalidated", "gap-03": "Closed
 I18n.registerIds({"gap-10": "%g of the gap closed", "gap-29": "gap %g", "gap-34": "gap %g at publication", "gap-48": "Low", "gap-49": "Medium", "gap-50": "Medium-high", "gap-51": "High"});
 I18n.registerIds({"gap-52": "gap at publication"});
 I18n.registerIds({"gap-53": "Highest rating"});
+
+/* v526: the Delete-entire-portfolio sheet (deleteAllSheetHtml in index.html). {n} = transaction count, {w} = the confirm word for the current language. */
+I18n.registerIds({
+"ui-1656":"<h3>🗑️ Delete entire portfolio<button class=\"x\" data-close aria-label=\"Close\">✕</button></h3>",
+"ui-1657":"\n    <div class=\"warn red\" style=\"font-size:.92rem\">This will delete from this device <b>all {n} transactions</b>, positions, closed/hidden/removed positions and saved prices. <b>This cannot be undone.</b></div>",
+"ui-1658":"\n    <div class=\"set-sec\" style=\"border-top:0;padding-top:0;margin-top:12px\"><h4>Step 1 · Backup (strongly recommended)</h4>\n      <button class=\"btn btn-light btn-block\" id=\"delBackup\">⬇️ Download backup before deleting</button>\n      <div class=\"note\" id=\"delBackupNote\">You can restore the portfolio from the file via \"Import backup\".</div></div>",
+"ui-1659":"\n    <div class=\"set-sec\"><h4>Step 2 · Confirm</h4>\n      <label style=\"display:flex;gap:10px;align-items:center;font-size:.9rem;min-height:44px\"><input type=\"checkbox\" id=\"delSettings\" style=\"width:22px;min-height:22px;height:22px\">Also delete settings (fees, tax, indices, update frequency, hidden amounts)</label>",
+"ui-1660":"\n      <label class=\"f\" style=\"margin-top:6px\"><span>To confirm, type the word: {w}</span><input id=\"delWord\" autocomplete=\"off\" placeholder=\"{w}\"></label>",
+"ui-1661":"\n      <div class=\"btn-row\" style=\"margin-top:12px\"><button class=\"btn btn-danger\" id=\"delGo\" disabled style=\"opacity:.5\">🗑️ Delete portfolio</button><button class=\"btn btn-light\" id=\"delCancel\">Cancel</button></div></div>"
+});

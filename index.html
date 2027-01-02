@@ -10475,23 +10475,29 @@ function renderFeeInfer(){ const sec = $('feeInferSec'); if(!sec) return; const 
   sec.hidden = false; sec.innerHTML =
     (allSame ? `${I18n.p("ui-1048","<div class=\"note\">✓ ההגדרות למטה כבר תואמות.</div>")}` : `${I18n.p("ui-1049","<button class=\"btn btn-light btn-block\" id=\"btnFeeApply\" style=\"margin-top:8px\">החלת מבנה העמלות מקובץ הבנק</button>")}`);
   const b = $('btnFeeApply'); if(b) b.onclick = ()=>{ curs.forEach(cur=>{ state.settings.commission[cur] = Object.assign({}, I[cur].sched); }); save(); renderSettings(); toast(I18n.p("ui-1050","מבנה העמלות עודכן")); }; }
-// ---- delete the whole portfolio: backup offer → type 'מחק' → wipe (settings kept unless checked) ----
+// v526: the whole sheet is translated through I18n. {n} is the transaction count; {w} is the confirm word for the
+// current language, and either word is accepted in both languages, so switching language can never block a deletion.
+function deleteConfirmWord(){ return I18n.language==='en' ? 'DELETE' : 'מחק'; }
+function deleteConfirmOk(value){ const v = String(value==null ? '' : value).trim(); return v === 'מחק' || v.toUpperCase() === 'DELETE'; }
+function deleteAllSheetHtml(n){
+  const w = deleteConfirmWord();
+  return I18n.p("ui-1656","<h3>🗑️ מחיקת כל התיק<button class=\"x\" data-close aria-label=\"סגירה\">✕</button></h3>")
+    + I18n.p("ui-1657","\n    <div class=\"warn red\" style=\"font-size:.92rem\">פעולה זו תמחק מהמכשיר את <b>כל {n} העסקאות</b>, הפוזיציות, הפוזיציות הסגורות/המוסתרות/שהוסרו והמחירים השמורים. <b>אי אפשר לבטל אותה.</b></div>").replace('{n}', String(n))
+    + I18n.p("ui-1658","\n    <div class=\"set-sec\" style=\"border-top:0;padding-top:0;margin-top:12px\"><h4>שלב 1 · גיבוי (מומלץ מאוד)</h4>\n      <button class=\"btn btn-light btn-block\" id=\"delBackup\">⬇️ הורדת גיבוי לפני מחיקה</button>\n      <div class=\"note\" id=\"delBackupNote\">אפשר לשחזר את התיק מהקובץ דרך \"ייבוא גיבוי\".</div></div>")
+    + I18n.p("ui-1659","\n    <div class=\"set-sec\"><h4>שלב 2 · אישור</h4>\n      <label style=\"display:flex;gap:10px;align-items:center;font-size:.9rem;min-height:44px\"><input type=\"checkbox\" id=\"delSettings\" style=\"width:22px;min-height:22px;height:22px\">מחק גם הגדרות (עמלות, מס, מדדים, תדירות עדכון, הסתרת סכומים)</label>")
+    + I18n.p("ui-1660","\n      <label class=\"f\" style=\"margin-top:6px\"><span>כדי לאשר, הקלידו את המילה: {w}</span><input id=\"delWord\" autocomplete=\"off\" placeholder=\"{w}\"></label>").replace(/\{w\}/g, w)
+    + I18n.p("ui-1661","\n      <div class=\"btn-row\" style=\"margin-top:12px\"><button class=\"btn btn-danger\" id=\"delGo\" disabled style=\"opacity:.5\">🗑️ מחק את כל התיק</button><button class=\"btn btn-light\" id=\"delCancel\">ביטול</button></div></div>");
+}
 function openDeleteAll(){
   const n = state.txs.length;
-  openSheet(`${I18n.p("ui-1051","<h3>🗑️ מחיקת כל התיק<button class=\"x\" data-close aria-label=\"סגירה\">✕</button></h3>\n    <div class=\"warn red\" style=\"font-size:.92rem\">פעולה זו תמחק מהמכשיר את <b>כל ")}${n} העסקאות</b>, הפוזיציות, הפוזיציות הסגורות/המוסתרות/שהוסרו והמחירים השמורים. <b>אי אפשר לבטל אותה.</b></div>
-    <div class="set-sec" style="border-top:0;padding-top:0;margin-top:12px"><h4>שלב 1 · גיבוי (מומלץ מאוד)</h4>
-      <button class="btn btn-light btn-block" id="delBackup">⬇️ הורדת גיבוי לפני מחיקה</button>
-      <div class="note" id="delBackupNote">אפשר לשחזר את התיק מהקובץ דרך "ייבוא גיבוי".</div></div>
-    <div class="set-sec"><h4>שלב 2 · אישור</h4>
-      <label style="display:flex;gap:10px;align-items:center;font-size:.9rem;min-height:44px"><input type="checkbox" id="delSettings" style="width:22px;min-height:22px;height:22px">מחק גם הגדרות (עמלות, מס, מדדים, תדירות עדכון, הסתרת סכומים)</label>
-      <label class="f" style="margin-top:6px"><span>כדי לאשר, הקלידו את המילה: מחק</span><input id="delWord" autocomplete="off" placeholder="מחק"></label>
-      <div class="btn-row" style="margin-top:12px"><button class="btn btn-danger" id="delGo" disabled style="opacity:.5">🗑️ מחק את כל התיק</button><button class="btn btn-light" id="delCancel">ביטול</button></div></div>`);
+  openSheet(deleteAllSheetHtml(n));
   $('delBackup').onclick = ()=>{ exportData(); $('delBackupNote').textContent = I18n.p("ui-1053","✓ קובץ הגיבוי ירד למכשיר. אפשר להמשיך לשלב 2."); };
   const word = $('delWord'), go = $('delGo');
-  word.addEventListener('input', ()=>{ const okW = word.value.trim()==='מחק'; go.disabled = !okW; go.style.opacity = okW ? '' : '.5'; });
+  const syncConfirm = ()=>{ const okW = deleteConfirmOk(word.value); go.disabled = !okW; go.style.opacity = okW ? '' : '.5'; };
+  word.addEventListener('input', syncConfirm);
   $('delCancel').onclick = closeSheet;
   go.onclick = ()=>{
-    if(word.value.trim()!=='מחק') return;
+    if(!deleteConfirmOk(word.value)) return;
     const keep = !$('delSettings').checked ? state.settings : null, fx = state.fx;
     [KEY, HIST_KEY, OLD_KEY, PORTS_KEY].forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} });   // OLD_KEY too, so v1 data can't be re-migrated
     state = defaultState(); if(keep) state.settings = keep; if(fx && fx.rate) state.fx = fx;     // FX rate isn't portfolio data
@@ -10501,6 +10507,7 @@ function openDeleteAll(){
     toast(keep ? I18n.p("ui-1056","התיק נמחק · ההגדרות נשמרו") : I18n.p("ui-1057","התיק וההגדרות נמחקו"));
   };
 }
+
 function exportData(){
   const data = exportPayload();
   const blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
@@ -13919,7 +13926,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 525;
+const APP_VER = 526;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{
