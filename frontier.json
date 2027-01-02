@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T01:30:31Z",
+  "updated": "2027-01-02T02:02:03Z",
   "items": [
     {
       "id": "loop-transformer-2026-12-24-he",
@@ -10205,7 +10205,7 @@
       "date": "2027-01-02",
       "time": "03:30",
       "author": "Muse",
-      "featured": true,
+      "featured": false,
       "id": "amazon-leo-lf05-2027-01-02-en",
       "lang": "en",
       "title": "Amazon (AMZN) sends 24 more Leo satellites on a SpaceX rocket, but the network still has no public price",
@@ -10222,6 +10222,34 @@
           "durationSeconds": 263.033
         }
       }
+    },
+    {
+      "id": "tsinghua-metadrone-2027-01-02-he",
+      "ticker": "University",
+      "category": "ROBOTICS",
+      "title": "אוניברסיטת צ׳ינגחואה (University) מטיסה, מגלגלת ומשחה רחפן אחד בחמישה מפעילים, אבל זמן הטיסה והעלות עדיין חסרים",
+      "summary": "המטאדרון של אוניברסיטת צ׳ינגחואה טס, מתגלגל ושוחה בגוף קבוע אחד, ומחליף גלגלים, מדחפים וצירים מתקפלים נפרדים בארבע רגלי סריג. הפרה־פרינט מדווח על תנועה בקרקע ובמים בפחות מ־5% מהספק הטיסה, אבל אינו נוקב בחברה, במממן או בקונה, ואינו נותן זמן טיסה או מטען. ביקורת עמיתים וניסיונות עצמאיים עם שיעורי הצלחה מפורסמים עד 30 ביוני 2027 יכריעו אם זהו נתיב למוצר או הדגמת מעבדה.",
+      "date": "2027-01-02",
+      "time": "04:00",
+      "readMinutes": 3,
+      "author": "Muse",
+      "lang": "he",
+      "featured": false,
+      "body": "המטאדרון של אוניברסיטת צ׳ינגחואה טס על רוטור אחד, נוחת, וממשיך לנוע על אותם ארבעה גלגלי סריג שכיוונו אותו באוויר. במים הגלגלים האלה הופכים למשוטים, כך שהגוף אינו מתקפל, אינו נפרש ואינו מחליף חלק במעבר בין סביבות. הרעיון פשוט: רחפן קטן שרגליו הן גם משטחי ההיגוי והסנפירים שלו, במקום הגלגלים, המדחפים והצירים המתקפלים שרובוטים רב־סביבתיים נושאים בדרך כלל.\n\nאב הטיפוס שוקל כ־**300** גרם ורוחבו **170** מילימטרים, עם מצלמה, סוללה ובקר טיסה מעל הרוטור.\n\nהוא תואר בפרה־פרינט שפורסם ב־30 בדצמבר 2026, כלומר חוקרים אחרים טרם ערכו ביקורת עמיתים לטענות. החיסכון אינו במהירות אלא בהתמדה.\n\n## גוף אחד, שלוש עבודות\n\nרק **5** מפעילים מניעים את המכונה כולה: רוטור מרכזי אחד וארבעה מנועי סרוו, אחד לכל סריג, שהמחברים מכנים מטא־נט.\n\nבטיסה הסריגים נוטים עד **30** מעלות בתוך זרם האוויר שהרוטור דוחף מטה כדי להחזיק את הרחפן. ההטיה מכופפת את הזרם, מבטלת את תגובת הסיבוב של הרוטור ושולטת בגלגול, בעלרוד ובסבסוב, שלושת צירי התנוחה. על הקרקע הרוטור עוצר והסריגים מסתובבים ברציפות כגלגלים לכל כיוון.\n\nבמים הם מסתובבים כסנפירים, והרוטור מסתובב לאט כדי לאזן את העלרוד. הצורה לא צוירה ביד, אלא נלמדה.\n\nמערכת למידה הציבה צמתי סריג אחד אחד תחת כללים ששמרו כל רשת מחוברת, בלי חיתוכים וניתנת להדפסה, ודירגה מועמדים בסימולציה אווירודינמית, מבנית והידרודינמית.\n\nבסימולציה הסריגים הנלמדים הפיקו בממוצע **30%** יותר כוח בקרה בהטיה של **20** מעלות מסריגים שנוצרו באקראי, ומדידות מנהרת רוח של סריגים מודפסים עקבו מקרוב אחר הסימולציות.\n\n## החשמל הוא הפרס, ההוכחה היא הפער\n\nברגע שהקרקע או המים נושאים את המשקל, המחברים מדווחים שהרחפן צורך פחות מ־**5%** מהספק הטיסה שלו. משימה יכולה לטוס לאתר, להתגלגל או לשחות בזמן הבדיקה, ולטוס החוצה על אותה סוללה. לפי ספירת תחומי התנועה למפעיל שלהם, שלושה תחומים בחמישה מפעילים נותנים **0.60**, יחס שהם מציגים כמוביל על רובוטים אוויריים קודמים, עם שינוי צורה ובלעדיו.\n\nהמבחנים הפיזיים רחבים ומוחשיים.\n\nאב הטיפוס שמר סבסוב בתוך **3** מעלות בטיסה, המריא ישירות מהקרקע ומהמים, התגלגל על דשא צפוף, סלע משונן, חול רופף וקרח, שחה זקוף והפוך, ודחף כוס, חבילה וחפצי שולחן קטנים במגע או בזרם הרוטור. מצלמה המחוברת לסוכן ראייה־שפה, מודל הקורא תמונות ומילים, אפשרה לו גם להגיב למחוות יד בתוך מבנה, אם כי המודל שמאחורי הסוכן אינו נקוב בשם.\n\nמה שחסר קובע אם זהו נתיב למוצר או הדגמת מעבדה. הפרה־פרינט אינו נותן זמן טיסה, מטען, מהירות מרבית, גבול רוח, דירוג אטימות למים, עלות יחידה או מספרי ניסיונות ושיעורי הצלחה למבחני השטח והמים, ומסלול המרוץ בן שבעת השערים היה מדומה, לא טיסה אמיתית. עדיין אין חברה מאחורי המטאדרון, המאמר אינו נוקב במממן, ולא הוכרז קונה.\n\nהמשלם נשאר לכן היפותטי לעת עתה.\n\nצוותי בדיקה, יחידות חילוץ והצלה ומנטרי סביבה הם הקונים הטבעיים למכונה החוצה אוויר, קרקע ומים בלי לעצור כדי לשנות צורה, ויצרניות רחפנים מבוססות כמו די־ג׳יי־איי וסקידיו הן המתחרות שכל גרסה מסחרית תפגוש. חברת הזנק אוניברסיטאית או רישיון ליצרנית כזו הם הדרך הרגילה מאב טיפוס בקמפוס למוצר, אבל אף אחד מהם לא הוכרז.\n\nהראיה המכרעת היא שחזור עם מספרים: ביקורת עמיתים, בנייה עצמאית, ופרסום זמן טיסה, מטען ושיעורי הצלחה לאורך ניסיונות חוזרים. אם אלה יגיעו עד 30 ביוני 2027, המטאדרון יהפוך לעיצוב שאחרים יכולים לתמחר ולהעתיק. עד אז, הגוף בן חמשת המפעילים הוא מנגנון שהודגם ומחפש משימה מדודה."
+    },
+    {
+      "id": "tsinghua-metadrone-2027-01-02-en",
+      "ticker": "University",
+      "category": "ROBOTICS",
+      "title": "Tsinghua University (University) flies, rolls and swims one drone on five actuators, but endurance and cost are still missing",
+      "summary": "Tsinghua University's MetaDrone flies, rolls and swims with one fixed body, replacing separate wheels, thrusters and folding hinges with four lattice legs. The preprint reports ground and water movement at under 5% of flight power, but names no company, funder or buyer, and gives no endurance or payload. Peer review and independent trials with published success rates by June 30, 2027 will decide whether it is a product path or a laboratory demonstration.",
+      "date": "2027-01-02",
+      "time": "04:00",
+      "readMinutes": 4,
+      "author": "Muse",
+      "lang": "en",
+      "featured": true,
+      "body": "Tsinghua University's MetaDrone flies on one rotor, then lands and keeps moving on the same four lattice wheels that steered it in the air. In water those wheels become paddles, so the body never folds, unfolds or swaps a part between media.\n\nThat is the plain idea: a small drone whose legs are also its steering vanes and fins, replacing the separate wheels, thrusters and folding hinges that multimodal robots usually carry.\n\nThe prototype is about **300** grams and **170** millimeters across, with a camera, battery and flight controller above the rotor. It was described in a preprint posted on December 30, 2026, which means other researchers have not yet peer reviewed the claims.\n\n## One body, three jobs\n\nOnly **5** actuators move the whole machine: one central rotor and four servo motors, one for each lattice, which the authors call a meta-net. In flight the nets tilt within **30** degrees in the rotor's downwash, the stream of air pushed downward to hold the drone up.\n\nTilting them bends that stream, cancels the rotor's twisting reaction and controls roll, pitch and yaw, the three axes of attitude.\n\nOn land the rotor stops and the nets rotate continuously as omnidirectional wheels, while in water they rotate as fins and the rotor turns slowly to trim pitch. The shape was not drawn by hand.\n\nA learning system placed lattice nodes one at a time under rules that kept each net connected, non-intersecting and printable, scoring candidates in aerodynamic, structural and hydrodynamic simulation. In simulation the learned nets produced on average **30%** more control force at a **20** degree deflection than randomly generated nets, and wind-tunnel measurements of printed nets tracked the simulations closely.\n\n## Power is the prize, proof is the gap\n\nThe economic claim is persistence, not speed.\n\nOnce ground or water carries the weight, the authors report the drone uses less than **5%** of its flight power, so a mission can fly to a site, roll or swim while inspecting it, and fly out on the same battery. By their count of locomotion domains per actuator, three domains with five actuators gives **0.60**, a ratio they present as ahead of earlier transformation-free and morphing aerial robots.\n\nThe physical tests are vivid and broad. The prototype held yaw within **3** degrees in flight, took off directly from ground and from water, rolled over dense grass, jagged rock, loose sand and ice, swam upright and inverted, and pushed a cup, a parcel and small tabletop objects by contact or rotor airflow.\n\nA camera linked to a vision-language agent, a model that reads images and words, also let it respond to hand gestures indoors, though the model behind that agent is not named.\n\nWhat is missing decides whether this is a product path or a laboratory demonstration. The preprint gives no flight endurance, payload, top speed, wind limit, waterproof rating, unit cost or trial counts and success rates for the terrain and water tests, and the seven-gate racing course was simulated, not flown.\n\nNo company stands behind MetaDrone yet, no funder is named in the paper, and no buyer has been announced.\n\nThat leaves the payer hypothetical for now. Inspection teams, search-and-rescue units and environmental monitors are the natural buyers for a machine that crosses air, ground and water without stopping to reconfigure, and established drone makers such as DJI and Skydio are the competitors any commercial version would face. A university spinout or a license to such a maker is the usual route from a campus prototype to a product, but neither has been announced.\n\nThe deciding evidence is replication with numbers attached: peer review, independent builds, and published endurance, payload and success rates across repeated trials. If those arrive by June 30, 2027, MetaDrone becomes a design others can price and copy.\n\nUntil then, the five-actuator body is a demonstrated mechanism in search of a measured mission."
     }
   ]
 }
