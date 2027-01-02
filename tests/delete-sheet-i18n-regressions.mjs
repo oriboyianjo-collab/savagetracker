@@ -128,11 +128,20 @@ check('the backup, import and delete toasts have English values', () => {
   }
 });
 
-check('the release trio is v526', () => {
-  assert.match(html, /const APP_VER = 526;/, 'APP_VER');
-  assert.ok(sw.includes("const CACHE = 'portfolio-shell-v526';"), 'sw cache');
+// v529: the trio is no longer pinned to one release - the suite checks that the three numbers agree and that the v526 delete-sheet
+// entry this suite is about is still in the file, so a later version bump cannot break a delete-sheet test.
+check('the release trio agrees (APP_VER / sw cache / whatsnew)', () => {
+  const v = /const APP_VER = (\d+);/.exec(html);
+  assert.ok(v, 'APP_VER is in index.html');
+  const n = v[1];
+  assert.ok(sw.includes("const CACHE = 'portfolio-shell-v" + n + "';"), 'sw cache matches APP_VER ' + n);
+  const entry = whats['v' + n];
+  assert.ok(entry && Array.isArray(entry.he) && Array.isArray(entry.en) && entry.he.length && entry.en.length, 'whatsnew has a v' + n + ' entry in both languages');
+  for (const line of [...entry.he, ...entry.en]) assert.ok(line.length <= 45, 'whatsnew line over 45 chars: ' + line);
+});
+
+check('the v526 delete-sheet note is still in whatsnew', () => {
   assert.deepEqual(whats.v526, { he: ['חלון המחיקה מתורגם לאנגלית'], en: ['Delete sheet now in English'] }, 'whatsnew v526');
-  for (const line of [...whats.v526.he, ...whats.v526.en]) assert.ok(line.length <= 45, 'whatsnew line over 45 chars: ' + line);
 });
 
 for (const [status, name] of results) console.log(status + ' ' + name);

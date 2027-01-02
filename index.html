@@ -4386,7 +4386,7 @@ function holdingMarketQuote(sym){
  const cur=q.cur||euCur(sym)||assetOf(sym).currency;
  const sq=sessionQuote(sym,q);                       // v526 (item 1): the one session + base rule
  if(!sq.us)return q.price!=null?{price:q.price,currency:cur,prev:q.prev,date:q.date}:null;
- if(sq.dailyPrice==null)return null;
+ if(sq.dailyPrice==null)return q.price!=null&&q.price>0?{price:q.price,currency:cur,prev:null,date:q.date,stale:true,upd:true}:null;   // v529: never drop a real price - a row with no usable pair keeps the quote's own price, muted, instead of falling back to the last trade price
  return {price:sq.dailyPrice,currency:cur,prev:sq.dailyPrev,date:sq.pairDate||sq.baseDate,stale:sq.stale,upd:sq.updating};
 }
 function nativeQuote(sym){
@@ -4894,9 +4894,9 @@ function computeAll(){
   let preILS = 0, preUSD = 0, preN = 0;
   positions.forEach(r=>{ if(r.manual || marketOf(r.sym)!=='us' || isCrypto(r.sym)) return;
     const sq = sessionQuote(r.sym, sqRec(r.sym)); r.upd = sq.updating; r.sqState = sq.state;   // v526 (items 1-3): the row's session price comes from the same function as every other surface
-    const pr = sq.shownKind && sq.shownKind!=='reg' && sq.shownPrice!=null && sq.dailyPrice>0 ? {kind:sq.shownKind, price:sq.shownPrice, chg:sq.extChg, pct:sq.extPct, live:sq.shownLive} : null;
+    const pr = sq.shownKind && sq.shownKind!=='reg' && sq.shownPrice!=null ? {kind:sq.shownKind, price:sq.shownPrice, chg:sq.dailyPrice>0?sq.extChg:null, pct:sq.dailyPrice>0?sq.extPct:null, live:sq.dailyPrice>0&&sq.shownLive} : null;   // v529: the shown price never waits for the pair; only the extended move needs it
     if(!pr) return;
-    r.pre = pr.kind; r.prePrice = pr.price; r.ext = {kind:pr.kind, price:pr.price, chg:pr.chg, pct:pr.pct}; /* v65: day/dayPct stay regular-session (pill); extended move -> its own line */ if(pr.live){ preUSD += r.qty*pr.chg; preILS += (toILS(r.qty*pr.chg, r.cur)||0); preN++; } /* v374: a held pre print (regHoldOf, after 09:30) feeds the position's Value only, never the header pre strip */ });
+    r.pre = pr.kind; r.prePrice = pr.price; r.ext = pr.chg!=null ? {kind:pr.kind, price:pr.price, chg:pr.chg, pct:pr.pct} : null; /* v529: no known pair -> the shown price without an extended line, never a made-up 0.00 */ /* v65: day/dayPct stay regular-session (pill); extended move -> its own line */ if(pr.live){ preUSD += r.qty*pr.chg; preILS += (toILS(r.qty*pr.chg, r.cur)||0); preN++; } /* v374: a held pre print (regHoldOf, after 09:30) feeds the position's Value only, never the header pre strip */ });
   const preMiss = positions.filter(r=>!r.manual && marketOf(r.sym)==='us' && !isCrypto(r.sym) && sqRec(r.sym)?.dayStale).map(r=>r.sym);   // v339: holdings without a trustworthy pre/after baseline are left out of this total and counted
   const preInfo = preN ? {miss:preMiss, ils:preILS, usd:preUSD, pct: equity > 0 ? preILS/equity*100 : null, pctUSD: equity > 0 && fxNow() ? preUSD/(equity/fxNow())*100 : null, n:preN, kind:extKind()} : null;
   positions.sort((a,b)=>Math.abs(b.mvILS||0)-Math.abs(a.mvILS||0));
@@ -5273,7 +5273,7 @@ function fpHoldRegPrev(out, oldOf){ if(usSession()!=='reg') return; const E = fp
 // Item 1 - one session + base rule: sessionQuote() owns the session, the base date, the locked regular pair of that base date, the shown price and the
 // extended move. No surface computes a price, a prev or a daily % itself.
 const SQ_UPD_TXT = ()=>I18n.language==='en' ? 'Updating…' : 'מתעדכן…';
-const SQ_CLOCK = {k:null, session:'', baseDate:''};
+const SQ_CLOCK = {k:null, session:'', baseDate:'', day:''};
 let sqSwitch = null;
 function sqUp(s){ return String(s==null?'':s).toUpperCase(); }
 function sqApp(sym){ const u = sqUp(sym); return /\.CM=$/.test(u) ? u.slice(0,-4) : u; }
@@ -5295,14 +5295,14 @@ function sqUnify(){ if(!state.quotes) return 0; let n = 0; for(const s of Object
 function sqPct(q){ return q ? (Number.isFinite(q.pct) ? q.pct : (q.prev>0 && q.price>0 ? (q.price/q.prev-1)*100 : null)) : null; }   // the daily % of a sessionQuote-fed quote, else the plain pair
 function sqClock(now){ const t = now ? +new Date(now) : Date.now(), k = Math.floor(t/1000);
   if(SQ_CLOCK.k===k) return SQ_CLOCK;
-  const d = new Date(k*1000), session = usSession(d), baseDate = session==='reg' ? zoned('America/New_York', d).date : usExpectedBar(d).d;
-  SQ_CLOCK.k = k; SQ_CLOCK.session = session; SQ_CLOCK.baseDate = baseDate; return SQ_CLOCK; }
+  const d = new Date(k*1000), nyDay = zoned('America/New_York', d).date, session = usSession(d), baseDate = session==='reg' ? nyDay : usExpectedBar(d).d;
+  SQ_CLOCK.k = k; SQ_CLOCK.session = session; SQ_CLOCK.baseDate = baseDate; SQ_CLOCK.day = nyDay; return SQ_CLOCK; }
 function sqSwitchActive(){ if(!sqSwitch) return false; if(Date.now()-sqSwitch.at > 90000){ sqSwitch = null; return false; } return true; }
 function sqBeginSwitch(){ const c = sqClock(); sqSwitch = {session:c.session, baseDate:c.baseDate, at:Date.now()}; return sqSwitch; }
 function sqEndSwitch(){ sqSwitch = null; }
 // The regular pair of the base date, in the same priority order the quote pipeline already locks: the record's own same-session pair, the verified bar pair,
 // the locked pair of this session (off hours) / the locked prior close (regular session), then - only as a snapshot to keep on screen - the last consistent pair.
-function sqPairFor(u, rec, session, baseDate){
+function sqPairFor(u, rec, session, baseDate, day){
   if(!rec) return null;
   const price = num(rec.price), prev = num(rec.prev), rd = sqValidDate(rec.date) ? rec.date : null;
   if(price>0 && prev>0 && rd===baseDate) return {price, prev, date:baseDate, live:session==='reg', snap:!!rec.dayStale};   // same base: the row may still be waiting for the lock, but nothing is mixed
@@ -5316,7 +5316,11 @@ function sqPairFor(u, rec, session, baseDate){
     if(num(p)>0) return {price, prev:num(p), date:baseDate, live:true, snap:false};
   }
   if(bar && num(bar.price)>0 && num(bar.prev)>0 && sqValidDate(bar.date) && bar.date<baseDate) return {price:num(bar.price), prev:num(bar.prev), date:bar.date, live:false, snap:true};
-  if(price>0 && prev>0 && rd && rd<=baseDate) return {price, prev, date:rd, live:false, snap:true};   // last consistent pair: kept on screen, marked updating/stale
+  // v529: the last consistent pair is kept on screen, marked updating/stale. In a non-regular session a record stamped with the session day counts too:
+  // the pre-market quote carries today's date for the last completed session's pair, and dropping it left the row with no price at all (it fell back to
+  // the last trade price for a frame). The regular session keeps the v527 rule: an old day's price never meets today's prior close.
+  const lastDay = session==='reg' ? baseDate : (day || baseDate);
+  if(price>0 && prev>0 && rd && rd<=lastDay) return {price, prev, date:rd, live:false, snap:true};
   return null;
 }
 function sessionQuote(sym, q, now){
@@ -5335,7 +5339,7 @@ function sessionQuote(sym, q, now){
     out.dailyPct = out.dailyPrice>0 && out.dailyPrev>0 ? (out.dailyPrice/out.dailyPrev-1)*100 : null;
     out.basePrice = out.dailyPrice; out.basePrev = out.dailyPrev;
     out.state = out.shownPrice==null ? 'none' : 'ok'; return out; }
-  const pair = sqPairFor(u, rec, session, baseDate);
+  const pair = sqPairFor(u, rec, session, baseDate, c.day);
   if(pair){ out.basePrice = pair.price; out.dailyPrice = pair.price; out.dailyPrev = pair.prev; out.pairDate = pair.date;
     out.dailyPct = pair.prev>0 ? (pair.price/pair.prev-1)*100 : null; }
   let ext = null;   // the print of the session we are in: preOf's window/carry rules, or the pre print held after 09:30
@@ -14067,7 +14071,7 @@ $('heatMap').addEventListener('click', e=>{ const t = e.target.closest('[data-hs
 window.addEventListener('resize', ()=>{ if(posView()==='heat' && ui.tab==='portfolio'){ heatKey = ''; renderHeat(computeAll()); } });
 
 // Keep APP_VER, the SW cache number, and its bilingual whatsnew.json entry in sync.
-const APP_VER = 528;
+const APP_VER = 529;
 const SEEN_VER_KEY = 'portfolioTracker.seenVer.v1';
 function seenAppVersion(){
   try{

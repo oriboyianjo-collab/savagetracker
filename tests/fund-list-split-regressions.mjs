@@ -210,7 +210,7 @@ async function runCase(vp, lang, sess) {
   await sleep(800); await ev(FONT_CSS);
   // open Markets > Funds, force the List map, inject synthetic quotes
   const kind = KIND[sess];
-  await ev(`(()=>{ const T=window.__flTest; document.querySelector('[data-tab=market]').click(); T.etfUi.mode='etf'; T.etfMap.t='list'; T.saveEtfMap(); T.saveEtfUi(); T.applyMktMode();
+  await ev(`(()=>{ const T=window.__flTest; document.getElementById('mx-more').click(); document.querySelector('[data-mx-key=market]').click();   /* v529: Markets is a row in the More menu now, not a bottom-nav tab */ T.etfUi.mode='etf'; T.etfMap.t='list'; T.saveEtfMap(); T.saveEtfUi(); T.applyMktMode();
     const now=Date.now(), D=${JSON.stringify(DAILY)}, S=${JSON.stringify(SESS_PCT)};
     T.ETFS.forEach(t=>{ const prev=100, price=100*(1+D[t]/100), o={price,prev,date:null}; const sp=S[t];
       ${kind ? `if(sp!==undefined) o.pre={ts:now-60000,price:price*(1+sp/100),chg:price*sp/100,pct:sp,kind:'${kind}'};` : ''}
