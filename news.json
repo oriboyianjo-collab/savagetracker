@@ -76885,5 +76885,43 @@
     "source_hash": "716bf7957ee1a7791f28b9a8bc1e67888b08206fd0fd377f00b63c8c710b881a"
    }
   }
+ },
+ {
+  "מזהה": "n-17134",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "הסהר האדום האיראני: יותר מ-27 מ-31 המחוזות באיראן נפגעו בתקיפות",
+  "כותרת_en": "Iran's Red Crescent says more than 27 of Iran's 31 provinces have been hit",
+  "summary": "הסהר האדום האיראני: יותר מ-27 מ-31 המחוזות באיראן נפגעו בתקיפות",
+  "summary_en": "Iran's Red Crescent says more than 27 of Iran's 31 provinces have been hit",
+  "טקסט": "**Not verified against a primary source**\n\nראש הסהר האדום האיראני, פיר-חוסיין כוליונד, מסר כי יותר מ-27 מ-31 המחוזות של איראן נפגעו בתקיפות המשותפות של ארה\"ב וישראל, וכי נפגעו גם אזורי מגורים, לפי איראן אינטרנשיונל. לדבריו, צוותי הסהר האדום הוזעקו מיד עם תחילת התקיפות ופעולות הסיוע נמשכות, והוא לא מסר מספרים של הרוגים ופצועים ואמר כי דוחות נוספים יפורסמו בהמשך.\n\nסוכנות RIA מסרה את אותה נתונה וניסחה אותה כלא פחות מ-27 מ-31 המחוזות, בצטטה את ערוץ הטלגרם הרשמי של הסהר האדום.\n\nלא פורסמו מספרי נפגעים או פצועים, לא פורסם פירוט לפי מחוזות, ולא קיימת אימות עצמאי להיקף הגאוגרפי. הנתון הוא של גוף הסיוע האיראני עצמו.",
+  "טקסט_en": "**Not verified against a primary source**\n\nThe head of Iran's Red Crescent, Pir-Hossein Kolivand, said more than 27 of Iran's 31 provinces had been targeted in the joint US-Israeli attacks, and that residential areas had been hit as well, according to Iran International. He said Red Crescent teams were called out immediately after the attacks began and that relief operations were continuing, and he gave no figure for the dead and wounded, saying further reports would be published later.\n\nThe Russian state news agency RIA carried the same figure, putting it as no fewer than 27 of the 31 provinces and citing the Red Crescent's official Telegram channel.\n\nNo casualty or injury figures were published, there was no breakdown by province, and there is no independent confirmation of the geographic scope. The figure is the Iranian relief body's own.",
+  "קישור": "https://www.iranintl.com/202701020747",
+  "מקורות": [
+   {
+    "url": "https://www.iranintl.com/202701020747",
+    "label": "איראן אינטרנשיונל, 2 בינואר 2027",
+    "label_en": "Iran International, January 2 2027"
+   },
+   {
+    "url": "https://ria.ru/20270102/iran-2142891277.html",
+    "label": "RIA נובוסטי, 2 בינואר 2027",
+    "label_en": "RIA Novosti, January 2 2027"
+   }
+  ],
+  "source_published_date": "2027-01-02",
+  "source_date_basis": "Built from Iran International's Persian report and from RIA, both read. The marker is on because I read the Red Crescent head's remarks as those two outlets report them, not from the organisation itself. The card attributes the figure to the Iranian relief body and says plainly that it is not independently confirmed, because a geographic scope claim from one side of a war is exactly the kind of number that needs that label. The card also records what he did not give: no dead and wounded figures, no per-province breakdown. Fresh, so it pushes.",
+  "תאריך": "2027-01-02",
+  "הועלה": "2027-01-02 05:45",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "890a18d7c6d584e76ccf9f650604cdf474e7d0c91e7c506b0b18c1954b0bddb6"
+   }
+  }
  }
 ]
