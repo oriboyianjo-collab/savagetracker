@@ -77315,5 +77315,48 @@
     "source_hash": "37ed730a41d3e4c763fd630dff05f477377f7795bd7093cb199f1536c63c00d2"
    }
   }
+ },
+ {
+  "מזהה": "n-17144",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "משמרות המהפכה אסרו על מכליות לעגון בנמלי הנפט במפרץ ובמפרץ עומאן מ-17:00 לפי שעון טהראן, והגדירו נמלים מפרים כמטרות",
+  "כותרת_en": "IRGC bans tankers from docking at Gulf and Gulf of Oman oil terminals from 5 p.m. Tehran time, calling defying ports legitimate targets",
+  "summary": "משמרות המהפכה אסרו על מכליות לעגון בנמלי הנפט במפרץ ובמפרץ עומאן מ-17:00 לפי שעון טהראן, והגדירו נמלים מפרים כמטרות",
+  "summary_en": "IRGC bans tankers from docking at Gulf and Gulf of Oman oil terminals from 5 p.m. Tehran time, calling defying ports legitimate targets",
+  "טקסט": "**Not verified against a primary source**\n\nמשמרות המהפכה מסרו בהצהרה ששודרה בטלוויזיה הממלכתית של איראן כי מהשעה 17:00 לפי שעון טהראן (13:30 לפי שעון גריניץ') ביום שבת אסור למכליות נפט לעגון בנמלי נפט במפרץ הפרסי ובמפרץ עומאן, וכי כל נמל נפט שיפר את ההוראה ייחשב למטרה לגיטימית. כך דיווחה רויטרס.\n\nבאותה הצהרה אמרו המשמרות כי \"האויב הפחדן\" תקף בלילה \"מספר דמויות אזרחיות, ובהן אנשי מדע ופוליטיקה, ותשתיות אזרחיות, ובהן גשרים ותחנות טרנספורמציה\", וכי \"זכותנו הבלתי מעורערת היא להגיב בפגיעה בתשתיות\". עוד נמסר כי אם יימשכו התקיפות נגד תשתיות אזרחיות ואזרחים, התגובה הבאה תכוון לתשתיות.\n\nנכון לכתיבת הידיעה לא נמסר מנגנון אכיפה, לא הוגדר מה נחשב עגינה, ואף רשות ספנות, מפעיל נמל, מבטח או כוח ימי לא דיווח על מכלית שנדחתה או שהופנתה. מה שיכריע את השאלה הוא הודעה של רשות נמל או של מפעיל על השעיית הטעינה, דיווח של מכלית על סירוב, או אישור של רשות ימית על השתלטות או הסטה.",
+  "טקסט_en": "**Not verified against a primary source**\n\nThe Revolutionary Guards said in a statement carried by Iranian state television that, from 5 p.m. Tehran time (13:30 GMT) on Saturday, oil tankers are prohibited from docking at oil terminals in the Persian Gulf and the Gulf of Oman, and that any oil terminal that violates the directive will be considered a legitimate target. Reuters reported the statement.\n\nIn the same statement, the Guards said the \"cowardly enemy\" had attacked overnight \"a number of civilian figures, including individuals from the fields of science and politics, and civilian infrastructure, such as bridges and electrical substations\", and that its \"inalienable right is to respond by striking infrastructure\". It added that if attacks on civilian infrastructure and civilians continue, its next response will target infrastructure.\n\nAs of this writing, no enforcement mechanism had been described, no definition of docking had been given, and no shipping authority, port operator, insurer or naval force had reported a vessel refused berth or turned away. What would settle the question is a port authority or terminal operator suspending loadings, a tanker reporting a refusal, or a naval authority confirming a boarding or diversion.",
+  "קישור": "https://www.omanobserver.om/article/1201947/world/region/iran-ban-oil-tankers-from-docking-at-gulf-terminals",
+  "מקורות": [
+   {
+    "url": "https://www.omanobserver.om/article/1201947/world/region/iran-ban-oil-tankers-from-docking-at-gulf-terminals",
+    "label": "רויטרס ב'אומן אובזרבר', 2 בינואר 2027",
+    "label_en": "Reuters via Oman Observer, January 2 2027"
+   },
+   {
+    "url": "https://www.ynetnews.com/article/rnnag5vng",
+    "label": "ynet, 2 בינואר 2027",
+    "label_en": "Ynet, January 2 2027"
+   },
+   {
+    "url": "https://en.apa.az/asia/irgc-bans-tankers-from-docking-at-oil-terminals-in-persian-gulf-and-gulf-of-oman-545768",
+    "label": "APA, 2 בינואר 2027",
+    "label_en": "APA, January 2 2027"
+   }
+  ],
+  "source_published_date": "2027-01-02",
+  "source_date_basis": "Built from Reuters' report as carried by the Oman Observer, Ynet's account of the Guards statement and APA's Tehran bureau report, all read. The marker is on because the Guards statement was read as those outlets carry it, not from Iranian state television itself. The card gives the start time the statement gives, 5 p.m. Tehran time, and attributes the framing to the Guards: the ban, the threat against terminals that defy it, and the warning that the next response will target infrastructure. It states plainly what is missing, no enforcement mechanism, no definition of docking, and no report from any shipping or naval authority of a vessel refused or turned away, and names what would settle it. It does not say traffic has stopped, because nothing read shows that. Fresh, so it pushes.",
+  "תאריך": "2027-01-02",
+  "הועלה": "2027-01-02 07:47",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "b66c03401e4601b4f60ecffbc532f9ff27ebcb3ee3045395507b58d3493d60e1"
+   }
+  }
  }
 ]
