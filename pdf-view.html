@@ -37,9 +37,18 @@ const $ = id => document.getElementById(id);
 const msg = t => { const m = $('msg'); if (m) { m.textContent = t; m.hidden = false; } };
 
 async function fetchPdf() {
-  const res = await fetch(url, { cache: 'force-cache' });
-  if (!res.ok) throw new Error('HTTP ' + res.status);
-  return res.arrayBuffer();
+  try {
+    const res = await fetch(url, { cache: 'force-cache' });
+    if (res && res.ok) return res.arrayBuffer();
+  } catch (_) {}
+  /* v524: inside the app wrapper the service worker is not always controlling this page yet, so read the
+     same cache the exporter wrote to directly. */
+  if (window.caches && caches.open) {
+    const cache = await caches.open('savage-pdf-v1');
+    const hit = await cache.match(url);
+    if (hit) return hit.arrayBuffer();
+  }
+  throw new Error('missing');
 }
 
 async function render(buf) {
@@ -62,6 +71,10 @@ async function render(buf) {
   }
   return doc;
 }
+
+/* v524: the app wrapper has no navigator.share, where the Share button could only ever fall back to a
+   download. Hide it there instead of leaving a button that does not do what it says. */
+if (!(navigator.share && navigator.canShare)) { const sb = $('shareBtn'); if (sb) sb.remove(); }
 
 let bytes = null;
 try {

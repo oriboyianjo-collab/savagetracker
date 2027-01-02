@@ -774,7 +774,11 @@
         return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
       } catch (_) { return ''; }
     })();
-    return ['PDF:', t, last.kind || '', last.route || last.branch || '', last.error || ''].filter(Boolean).join(' ').trim();
+    const parts = ['PDF:', t, last.kind || '', last.route || last.branch || '', last.error || ''];
+    /* v524: the app wrapper has no web permission at all, so the line has to name the native one */
+    if (last.native) parts.push('native-perm=' + (last.nativePermission || 'unknown'));
+    else if (last.permission && last.permission !== 'granted') parts.push('web-perm=' + last.permission);
+    return parts.filter(Boolean).join(' ').trim();
   }
   function diagAdd(rec) {
     if (!rec.at) rec.at = new Date().toISOString();
@@ -810,13 +814,78 @@
   /* ------------------------------------------------------------------ v522: the local notification */
   /* Only shown when the permission is already granted: the export never triggers a permission prompt.
      The tag prefix keeps these apart from push notifications, and data.type routes the click. */
+  /* v524: inside the Android wrapper there is no Notification API and no service worker, so the same alert
+     has to go through the bridge the app already uses for its own alerts: window.SavageNative. The rule is
+     unchanged - never prompt on an export, only use a permission that is already granted. */
+  const nativeBridge = () => {
+    const sn = g.SavageNative;
+    return sn && typeof sn.notify === 'function' ? sn : null;
+  };
+  const nativePerm = sn => {
+    try { return String(sn && typeof sn.permission === 'function' ? sn.permission() : 'unknown'); }
+    catch (_) { return 'error'; }
+  };
+  /* the app's own base URL, the one its alert links are built from */
+  const appScope = () => {
+    try { return new URL('./', location.href).href; } catch (_) { return String(location.href || '').split('?')[0]; }
+  };
+  const readyBody = entry => (entry.kind === 'gap' ? entry.label + ' - The Gap review. Tap to open.'
+    : entry.label + ' - Tap to open.');
+  /* Where to turn them on, on the phone that is running the app. Wording is a proposal for Ori. */
+  const isHe = () => { try { return !!(g.I18n && g.I18n.language === 'he'); } catch (_) { return false; } };
+  const permissionHint = () => (isHe()
+    ? 'הקובץ נשמר. ההתראות כבויות: הפעל אותן בהגדרות > אפליקציות > Savage Tracker > התראות.'
+    : 'Saved. Notifications are off: turn them on in Settings > Apps > Savage Tracker > Notifications.');
+  const failedHint = () => (isHe()
+    ? 'הקובץ נשמר. לא הצלחתי להציג התראה.'
+    : 'Saved. The alert could not be shown.');
+  const settingsLabel = () => (isHe() ? 'הגדרות' : 'Settings');
+  /* v524: the plain toast cannot carry a button, and the app wrapper can open the system notification
+     settings itself, so this is a one-line toast with a single action. */
+  function notifyAction(text, label, onTap) {
+    try {
+      let el = document.getElementById('export-pdf-act');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'export-pdf-act';
+        el.setAttribute('role', 'status');
+        el.style.cssText = 'position:fixed;left:12px;right:12px;bottom:16px;z-index:2147483000;background:#111827;color:#f9fafb;' +
+          'font:13px/1.45 system-ui,sans-serif;padding:12px 14px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.35);' +
+          'display:flex;gap:10px;align-items:center;justify-content:space-between';
+        document.body.appendChild(el);
+      }
+      el.textContent = '';
+      const span = document.createElement('span');
+      span.textContent = text;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = label;
+      btn.style.cssText = 'flex:0 0 auto;border:0;border-radius:9px;padding:8px 12px;background:#3b82f6;color:#fff;font:inherit;font-weight:700';
+      btn.addEventListener('click', function () {
+        try { el.remove(); } catch (_) {}
+        try { onTap(); } catch (_) {}
+      });
+      el.appendChild(span); el.appendChild(btn);
+      setTimeout(function () { try { el.remove(); } catch (_) {} }, 12000);
+    } catch (_) {}
+  }
+
   function notifyReady(entry, url) {
+    const sn = nativeBridge();
+    if (sn) {
+      if (nativePerm(sn) !== 'granted') return Promise.resolve('no-permission');
+      /* an absolute URL on the app's own host: the wrapper keeps those as they are and falls back to the
+         app root for anything else. No "al" parameter - that shape is reserved for the alert inbox. */
+      const viewerUrl = new URL('pdf-view.html?f=' + encodeURIComponent(entry.fileName), location.href).href;
+      let shown = false;
+      try { shown = sn.notify('PDF ready', readyBody(entry), viewerUrl, 'pdf:' + entry.fileName) !== false; }
+      catch (_) { shown = false; }
+      return Promise.resolve(shown ? 'native' : 'native-failed');
+    }
     if (!g.Notification || g.Notification.permission !== 'granted') return Promise.resolve('no-permission');
     if (!navigator.serviceWorker || !navigator.serviceWorker.ready) return Promise.resolve('no-sw');
-    const body = (entry.kind === 'gap' ? entry.label + ' - The Gap review. Tap to open.'
-      : entry.label + ' - Tap to open.');
     return navigator.serviceWorker.ready.then(reg => reg.showNotification('PDF ready', {
-      body, tag: 'pdf:' + entry.fileName, renotify: false,
+      body: readyBody(entry), tag: 'pdf:' + entry.fileName, renotify: false,
       icon: 'icon-192.png?v=33', badge: 'badge-mono-96.png',
       data: { type: 'pdf', file: entry.fileName, url: './pdf-view.html?f=' + encodeURIComponent(entry.fileName) }
     }).then(() => 'shown')).catch(() => 'failed');
@@ -905,10 +974,23 @@
       diag.url = url;
       return notifyReady(entry, url);
     }).then(branch => {
-      diag.route = branch === 'shown' ? 'save+notify' : 'fallback';
-      diag.branch = branch === 'shown' ? 'saved+notified' : 'saved+download';
+      /* 'shown' is the browser path, 'native' the app wrapper's bridge: both mean the alert is up */
+      const told = branch === 'shown' || branch === 'native';
+      diag.notify = branch;
+      diag.route = told ? 'save+notify' : 'fallback';
+      diag.branch = told ? (branch === 'native' ? 'saved+notified-native' : 'saved+notified') : 'saved+download';
       diagAdd(diag);
-      if (branch !== 'shown') { download(entry); notify('Saved to Downloads'); }
+      if (!told) {
+        download(entry);
+        const sn = nativeBridge();
+        const canOpenSettings = !!(sn && typeof sn.openSettings === 'function');
+        if (branch === 'no-permission') {
+          if (canOpenSettings) notifyAction(permissionHint(), settingsLabel(), () => sn.openSettings());
+          else notify(permissionHint());
+        } else if (branch === 'native-failed' && canOpenSettings) {
+          notifyAction(failedHint(), settingsLabel(), () => sn.openSettings());
+        } else notify('Saved to Downloads');
+      }
     }).catch(err => {
       diag.route = 'fallback';
       diag.branch = 'save-failed';
@@ -970,7 +1052,9 @@
     const diag = {
       at: new Date().toISOString(), kind: spec.kind, id: spec.id, hadReady: !!have,
       shareApi: typeof navigator.share, canShareApi: typeof navigator.canShare,
-      permission: (g.Notification && g.Notification.permission) || 'none'
+      permission: (g.Notification && g.Notification.permission) || 'none',
+      native: !!nativeBridge(),
+      nativePermission: nativeBridge() ? nativePerm(nativeBridge()) : ''
     };
 
     if (have) {
@@ -1023,6 +1107,13 @@
     gapRangeSuffix: gapRangeSuffix,
     diag: diagRead,
     diagLine: diagLine,
+    /* test helpers: the notification decision itself, without a tap */
+    notifyReady: notifyReady,
+    permissionHint: permissionHint,
+    failedHint: failedHint,
+    settingsLabel: settingsLabel,
+    notifyAction: notifyAction,
+    nativePermission: () => { const sn = nativeBridge(); return sn ? nativePerm(sn) : ''; },
     toggleDebug: toggleDebug,
     debugOn: diagDebug,
     diagClear: () => { try { localStorage.removeItem(DIAG_KEY); } catch (_) {} return true; },

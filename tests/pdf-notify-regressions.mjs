@@ -20,6 +20,11 @@ const whats = JSON.parse(read('whatsnew.json'));
 
 const results = [];
 const check = (name, fn) => { try { fn(); results.push(['PASS', name]); } catch (e) { results.push(['FAIL', name + ' :: ' + e.message]); } };
+/* the notification decision returns a promise, so those checks are collected and awaited before the summary */
+const pending = [];
+const acheck = (name, fn) => pending.push(Promise.resolve().then(fn).then(
+  () => results.push(['PASS', name]),
+  e => results.push(['FAIL', name + ' :: ' + e.message])));
 const count = (hay, needle) => hay.split(needle).length - 1;
 
 check('share is never called after an await', () => {
@@ -165,6 +170,126 @@ check('every export records its route in the last five, and the bug report pre-f
     assert.ok(pdf.includes("'" + b + "'"), 'branch recorded: ' + b);
   }
 });
+
+/* ------------------------------------------------------------------ v524: the Android wrapper */
+/* A stub page that loads the real exporter. over = what the environment has: SavageNative, Notification,
+   navigator.serviceWorker, I18n. */
+const vmWindow = (over = {}) => {
+  const store = new Map(), toasts = [], listeners = {};
+  const el = () => ({ style: {}, dataset: {}, setAttribute() {}, removeAttribute() {}, appendChild() {}, remove() {}, click() {}, getContext: () => null });
+  const document = { addEventListener: (t, fn) => { (listeners[t] = listeners[t] || []).push(fn); }, getElementById: () => null, querySelector: () => null, createElement: el, head: { appendChild() {} }, body: { appendChild() {} }, documentElement: {} };
+  const window = Object.assign({
+    document, console, setTimeout, clearTimeout, URL, JSON, Math, Date, Promise, String, Number, Object, Array, isFinite,
+    localStorage: { getItem: k => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)), removeItem: k => store.delete(k) },
+    location: { search: '', href: 'https://example.test/app/index.html' },
+    navigator: {}, Notification: undefined, toast: t => toasts.push(t),
+    fetch: () => Promise.reject(new Error('offline')), File: function () {}, Blob: function () {}, Request: function () {}, Response: function () {}
+  }, over);
+  window.window = window;
+  vm.runInNewContext(pdf, window);
+  return { api: window.ExportPdf, store, toasts, listeners };
+};
+
+acheck('the app wrapper gets the alert through the native bridge', async () => {
+  const calls = [];
+  const { api } = vmWindow({ SavageNative: { permission: () => 'granted', notify: function () { calls.push([].slice.call(arguments)); } } });
+  const branch = await api.notifyReady({ kind: 'gap', label: 'ONON', fileName: 'TheGap_ONON_2027-01-01.pdf' }, 'blob:x');
+  assert.equal(branch, 'native', 'the bridge is used, not the absent Notification API');
+  assert.equal(calls.length, 1, 'exactly one native notification');
+  const [title, body, url, tag] = calls[0];
+  assert.equal(title, 'PDF ready');
+  assert.equal(body, 'ONON - The Gap review. Tap to open.', 'the same body the browser path uses');
+  assert.equal(url, 'https://example.test/app/pdf-view.html?f=TheGap_ONON_2027-01-01.pdf', 'an in-scope viewer URL under the app scope');
+  assert.equal(tag, 'pdf:TheGap_ONON_2027-01-01.pdf', 'the same tag prefix as the web path, so pushes never collide');
+  assert.equal(api.nativePermission(), 'granted');
+});
+
+acheck('a permission that is not granted means no alert and no prompt', async () => {
+  const calls = [], asks = [];
+  const { api } = vmWindow({ SavageNative: { permission: () => 'denied', notify: function () { calls.push(1); }, requestPermission: () => asks.push(1) } });
+  assert.equal(await api.notifyReady({ kind: 'news', label: 'AAPL', fileName: 'x.pdf' }, ''), 'no-permission');
+  assert.equal(calls.length, 0, 'nothing is shown');
+  assert.equal(asks.length, 0, 'and the export never asks for the permission');
+});
+
+acheck('the browser PWA path is untouched', async () => {
+  const shown = [];
+  const reg = { showNotification: function (t, o) { shown.push([t, o]); return Promise.resolve(); } };
+  const { api } = vmWindow({ Notification: { permission: 'granted' }, navigator: { serviceWorker: { ready: Promise.resolve(reg) } } });
+  assert.equal(await api.notifyReady({ kind: 'gap', label: 'ONON', fileName: 'f.pdf' }, ''), 'shown');
+  assert.equal(shown.length, 1);
+  assert.equal(shown[0][0], 'PDF ready');
+  assert.equal(shown[0][1].tag, 'pdf:f.pdf');
+  assert.equal(shown[0][1].data.url, './pdf-view.html?f=f.pdf', 'the service worker still gets the relative url');
+});
+
+acheck('an absolute app URL, with no alert parameter', async () => {
+  const calls = [];
+  const { api } = vmWindow({ SavageNative: { permission: () => 'granted', notify: function () { calls.push([].slice.call(arguments)); return true; } } });
+  await api.notifyReady({ kind: 'gap', label: 'ONON', fileName: 'a b.pdf' }, '');
+  assert.equal(calls[0][2], 'https://example.test/app/pdf-view.html?f=a%20b.pdf', 'built from location.href, encoded');
+  assert.ok(!/[?&]al=/.test(calls[0][2]), 'no "al" parameter: that shape belongs to the alert inbox');
+  assert.ok(pdf.includes("new URL('pdf-view.html?f=' + encodeURIComponent(entry.fileName), location.href).href"), 'the URL is absolute');
+});
+
+acheck('a bridge that returns false is recorded as native-failed', async () => {
+  const { api, store } = vmWindow({ SavageNative: { permission: () => 'granted', notify: () => false, openSettings() {} } });
+  assert.equal(await api.notifyReady({ kind: 'news', label: 'AAPL', fileName: 'x.pdf' }, ''), 'native-failed');
+});
+
+acheck('permission "default" counts as not granted, and still never prompts', async () => {
+  const calls = [], asks = [];
+  const { api } = vmWindow({ SavageNative: { permission: () => 'default', notify: function () { calls.push(1); return true; }, requestPermission: () => asks.push(1) } });
+  assert.equal(await api.notifyReady({ kind: 'gap', label: 'ONON', fileName: 'x.pdf' }, ''), 'no-permission');
+  assert.equal(calls.length, 0, 'nothing shown while the permission was never asked');
+  assert.equal(asks.length, 0, 'and no prompt on an export');
+});
+
+acheck('the hint says where to turn notifications on, in the app language', async () => {
+  const he = vmWindow({ I18n: { language: 'he' } }).api;
+  assert.match(he.permissionHint(), /הגדרות/, 'Hebrew UI, Hebrew hint');
+  const en = vmWindow({ I18n: { language: 'en' } }).api;
+  assert.match(en.permissionHint(), /Settings > Apps > Savage Tracker > Notifications/, 'English UI, English hint');
+  assert.equal(en.settingsLabel(), 'Settings', 'the button label');
+  assert.match(he.settingsLabel(), /הגדרות/);
+  assert.match(he.failedHint(), /לא הצלחתי להציג התראה/, 'the failed case has its own line');
+  assert.match(en.failedHint(), /could not be shown/);
+});
+
+check('the refused and failed cases offer the settings button', () => {
+  assert.ok(pdf.includes("typeof sn.openSettings === 'function'"), 'the button needs the native settings hook');
+  assert.ok(pdf.includes('notifyAction(permissionHint(), settingsLabel(), () => sn.openSettings())'), 'not granted: settings');
+  assert.ok(pdf.includes('notifyAction(failedHint(), settingsLabel(), () => sn.openSettings())'), 'failed: settings');
+  assert.ok(pdf.includes("document.getElementById('export-pdf-act')"), 'a toast that can carry one button');
+});
+
+check('the viewer reads the cache directly when the worker is not in control', () => {
+  assert.ok(viewer.includes("await fetch(url, { cache: 'force-cache' })"), 'the worker path is tried first');
+  assert.ok(viewer.includes("const cache = await caches.open('savage-pdf-v1')"), 'then the same cache the exporter wrote');
+  assert.ok(viewer.includes('const hit = await cache.match(url)'), 'matched by the same URL the exporter used');
+  assert.ok(viewer.includes('if (hit) return hit.arrayBuffer()'), 'and the bytes come from there');
+  assert.ok(viewer.includes("if (!(navigator.share && navigator.canShare)) { const sb = $('shareBtn'); if (sb) sb.remove(); }"), 'Share is hidden where it cannot share');
+  assert.ok(viewer.includes("a.href = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }))"), 'Save stays a blob download for the wrapper to intercept');
+});
+
+check('a refused permission explains itself instead of doing nothing', () => {
+  assert.ok(pdf.includes("if (branch === 'no-permission') {"), 'the refused case explains itself');
+  assert.ok(pdf.includes("} else notify('Saved to Downloads');"), 'every other failure keeps the plain fallback');
+  assert.ok(pdf.includes("branch === 'shown' || branch === 'native'"), 'a native alert counts as delivered');
+  assert.ok(pdf.includes("'saved+notified-native'"), 'and is recorded as its own branch');
+  assert.ok(pdf.includes("nativePermission: nativeBridge() ? nativePerm(nativeBridge()) : ''"), 'the record carries the native permission');
+});
+
+check('the summary line names the native permission', () => {
+  const { api, store } = vmWindow({});
+  store.set('portfolioTracker.pdfDiag.v1', JSON.stringify([
+    { at: '2027-01-01T18:41:00Z', kind: 'gap', route: 'fallback', native: true, nativePermission: 'denied', permission: 'none' }
+  ]));
+  const line = api.diagLine();
+  assert.match(line, /^PDF: \d\d:\d\d gap fallback native-perm=denied$/, 'got: ' + line);
+});
+
+await Promise.all(pending);
 
 for (const [s, n] of results) console.log(s + '  ' + n);
 const failed = results.filter(([s]) => s === 'FAIL').length;
