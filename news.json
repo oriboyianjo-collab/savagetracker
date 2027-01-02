@@ -74886,5 +74886,50 @@
     "source_hash": "591dc4d756bc36d715abbda94140245de06059e23424b9713c5bba3f12a23efa"
    }
   }
+ },
+ {
+  "מזהה": "n-17180",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "קונקופיליפס (COP): הסכימה לשלם 72 מיליון דולר כדי ליישב טענות משקיעים של קונצ'ו שרכשה ב-2021",
+  "כותרת_en": "ConocoPhillips (COP): agrees to pay $72 million to settle investor claims over Concho, which it acquired in 2021",
+  "summary": "קונקופיליפס (COP): הסכימה לשלם 72 מיליון דולר כדי ליישב טענות משקיעים של קונצ'ו שרכשה ב-2021",
+  "summary_en": "ConocoPhillips (COP): agrees to pay $72 million to settle investor claims over Concho, which it acquired in 2021",
+  "טקסט": "**Not verified against a primary source**\n\nקונקופיליפס הסכימה לשלם 72 מיליון דולר כדי ליישב את טענות המשקיעים של חברת הנפט והגז הטקסנית קונצ'ו ריסורסז, שאותה רכשה ב-2021, לפי בלומברג לאו ב-31 בדצמבר.\n\nלפי הדיווח, ההצעה הוגשה ביום רביעי לשופט אנדרו ס. הנן בבית המשפט הפדרלי המחוזי של המחוז הדרומי של טקסס, היא חלה על קבוצות משקיעים שאושרו על ידי בית המשפט שרכשו מניות קונצ'ו בין 21 בפברואר 2018 ל-31 ביולי 2019, והיא עתידה לסיים יותר מחמש שנות ליטיגציה נגד קונצ'ו, נגד קונקופיליפס כיורשת שלה בדין, ונגד שלושה מבכירי קונצ'ו לשעבר.\n\nהתביעה היא In re Concho Resources, Inc. Securities Litigation, תיק 4:21-cv-2473, בבית המשפט המחוזי של המחוז הדרומי של טקסס, מחלקת יוסטון, והטענות הן הפרה של סעיף 10(b) ושל כלל 10b-5 בחוק ניירות הערך ובסעיף 20(a). באפריל 2025 אישר בית המשפט את הכיתה בחלקה. לפי רשומת התיק, יתר הנתבעים הם סי. ויליאם ז'ירו, ג'ק פ. הרפר וטימותי א. ליץ'.\n\nההסדר טעון אישור של בית המשפט ואינו סופי, ולא פורסמה הודעת חברה על הפשרה במקורות שנקראו.\n\nמה שיבהיר את התמונה: הגשת הפשרה לתיק או הודעה של קונקופיליפס, וכן תנאי ההסדר והיקף הכיסוי שלו.",
+  "טקסט_en": "**Not verified against a primary source**\n\nConocoPhillips agreed to pay $72 million to settle the investor claims of Concho Resources, the Texas oil and gas producer it bought in 2021, according to Bloomberg Law on December 31.\n\nAccording to the report, the proposal went to Judge Andrew S. Hanen in the US District Court for the Southern District of Texas on Wednesday, it covers court-certified classes of investors who acquired Concho stock between February 21, 2018 and July 31, 2019, and it would end more than five years of litigation against Concho, against ConocoPhillips as its successor in interest, and against three former Concho executives.\n\nThe case is In re Concho Resources, Inc. Securities Litigation, No. 4:21-cv-2473, in the Southern District of Texas, Houston Division, and the claims are for violations of Section 10(b) and Rule 10b-5 of the Securities Exchange Act and of Section 20(a). In April 2025 the court granted class certification in part. According to the docket, the other defendants are C. William Giraud, Jack F. Harper and Timothy A. Leach.\n\nThe settlement needs court approval and is not final, and no company statement on it appeared in the sources read.\n\nWhat would settle the picture: the settlement's filing in the case or a ConocoPhillips statement, plus its terms and the scope of the release.",
+  "קישור": "https://news.bgov.com/health-law-and-business/conocophillips-reaches-72-million-concho-investor-class-accord",
+  "מקורות": [
+   {
+    "url": "https://news.bgov.com/health-law-and-business/conocophillips-reaches-72-million-concho-investor-class-accord",
+    "label": "בלומברג לאו, 31 בדצמבר 2026",
+    "label_en": "Bloomberg Law, December 31 2026"
+   },
+   {
+    "url": "https://storage.courtlistener.com/recap/gov.uscourts.txsd.1838460/gov.uscourts.txsd.1838460.121.0_1.pdf",
+    "label": "החלטה 121 בתיק 4:21-cv-2473, המחוז הדרומי של טקסס, 7 באפריל 2025",
+    "label_en": "Order 121 in No. 4:21-cv-2473, S.D. Tex., April 7 2025"
+   },
+   {
+    "url": "https://www.docketbird.com/court-cases/City-of-Warwick-Retirement-System-v-Concho-Resources-Inc-et-al/txsd-4:2021-cv-02473",
+    "label": "רשומת התיק, המחוז הדרומי של טקסס",
+    "label_en": "Court docket sheet, S.D. Tex."
+   }
+  ],
+  "source_published_date": "2026-12-31",
+  "source_date_basis": "Built from Bloomberg Law's report of December 31, 2026, the court's class certification order in the case, and the docket sheet, all read. The marker is on because the settlement itself rests on Bloomberg Law's account of a proposal made to the judge; the docket snapshot I read ends in August 2026 and does not yet show the settlement papers, and no ConocoPhillips statement on it was read. The case number, the judge, the class period, the claims and the other defendants come from the court's own order and the docket, not from the report. Backfill dated to the report, no push.",
+  "תאריך": "2026-12-31",
+  "הועלה": "2027-01-02 12:07",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "COP"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "696595e340c1507225eae460517eb78640fdc18bb2b85fd742e407781a3f3eb6"
+   }
+  }
  }
 ]
