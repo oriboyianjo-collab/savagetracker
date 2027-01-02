@@ -76576,5 +76576,43 @@
     "source_hash": "c52ea741018c79a5e164009f2d0edd178fbd8b6f4fff3138a4608401a6325c38"
    }
   }
+ },
+ {
+  "מזהה": "n-17126",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "ארה\"ב הטילה את \"אם כל הפצצות\" על אי איראני במצר הורמוז",
+  "כותרת_en": "US drops a \"mother of all bombs\" on an Iranian island in the Strait of Hormuz",
+  "summary": "ארה\"ב הטילה את \"אם כל הפצצות\" על אי איראני במצר הורמוז",
+  "summary_en": "US drops a \"mother of all bombs\" on an Iranian island in the Strait of Hormuz",
+  "טקסט": "**Not verified against a primary source**\n\nפיקוד המרכז האמריקאי הודיע כי כוחות אמריקאיים הטילו פצצת GBU-43, הידועה בכינוי \"אם כל הפצצות\", על אתר של משמרות המהפכה באי איראני במצר הורמוז. בהודעת הפיקוד נאמר: \"בשעה הראשונה לחידוש מבצע 'אפיק פיורי', הטילו כוחות ארה\"ב פצצת GBU-43 על אי איראני שמשמרות המהפכה השתמשו בו כדי לאיים על שכנות באזור ועל ספנות מסחרית העוברת במצר הורמוז. התקיפה כוונה לנוכחות משמרות המהפכה באי\".\n\nלפי מגזין חיל האוויר והחלל, פקיד אמריקאי מסר כי מטוס MC-130 של חיל האוויר האמריקאי הטיל את הפצצה, וכי גם מפציצי B-1B השתתפו בתקיפות לאחר שהמריאו מארה\"ב. הג'רוזלם פוסט דיווח כי מפציצי B-1 טסו בחשאי יותר מ-15 שעות מארה\"ב כדי להצטרף לתקיפות, לפי פקיד הגנה אמריקאי, וציטט פקיד אמריקאי בכיר באומרו שהתקיפות צפויות להימשך ימים.\n\nלפי המגזין, התקיפות צפויות להימשך בימים הקרובים לפי חברי קונגרס שעודכנו בידי גורמים בממשל טראמפ. לא פורסם איזה אי נפגע, מה נגרם לו ואם התנועה במצר הורמוז נפגעה, ולא פורסמה תגובה איראנית לתקיפה.",
+  "טקסט_en": "**Not verified against a primary source**\n\nUS Central Command said that American forces dropped a GBU-43, known as the \"mother of all bombs\", on a Revolutionary Guard site on an Iranian island in the Strait of Hormuz. \"During the initial hour of CENTCOM's resumption of Operation Epic Fury, US forces dropped a GBU-43 Massive Ordnance Air Blast munition on an Iranian island used by the Islamic Revolutionary Guard Corps to threaten regional neighbors and commercial shipping transiting the Strait of Hormuz. The strike targeted the IRGC's presence on the island,\" the command wrote on X.\n\nAccording to Air & Space Forces Magazine, a US official said an American MC-130 dropped the bomb, and that B-1B bombers also took part after launching from the United States. The Jerusalem Post reported that B-1 bombers flew in secret for more than 15 hours from the United States to join the strikes, citing a US defense official, and quoted a senior US official saying the strikes were expected to continue for days.\n\nThe magazine reported that the strikes are expected to continue in the coming days according to lawmakers briefed by Trump administration officials. Not known as of this writing: which island was hit, what damage it took, whether traffic through the Strait of Hormuz has been affected, and any Iranian response.",
+  "קישור": "https://www.airandspaceforces.com/article/0/",
+  "מקורות": [
+   {
+    "url": "https://www.airandspaceforces.com/article/0/",
+    "label": "מגזין חיל האוויר והחלל, 1 בינואר 2027",
+    "label_en": "Air & Space Forces Magazine, January 1 2027"
+   },
+   {
+    "url": "https://www.jpost.com/middle-east/iran-news/article-920074",
+    "label": "ג'רוזלם פוסט, 2 בינואר 2027",
+    "label_en": "The Jerusalem Post, January 2 2027"
+   }
+  ],
+  "source_published_date": "2027-01-02",
+  "source_date_basis": "Built from Air & Space Forces Magazine's January 1 report, read in full, which carries CENTCOM's post on the GBU-43, the US official who says an MC-130 dropped it, the B-1B participation and the lawmakers briefed that the strikes will continue in the coming days, and from the Jerusalem Post's January 2 report, read in full, on the B-1s flying more than 15 hours in secret and the senior US official expecting days of strikes. The marker is on because I read CENTCOM's post as the magazine quotes it, not the post itself. The AP file on PBS is not a source and is not the link here: that URL is already the link and a source on n-17119 and the guard rejects a second card on the same URL, so the card was rebuilt on the two outlets above and the packet's Trump-to-Fox quotes and the CNN 'big bombs' line came out with it, since neither appears on a page I could read. The island is not named in either account and the card does not guess one. The Hormuz shipping question is stated as unknown rather than answered. Fresh, so it pushes.",
+  "תאריך": "2027-01-02",
+  "הועלה": "2027-01-02 05:02",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "6864ac63dc826859eb293f5daad16de5ed2f11faa263e827b3f7b67cbef06d8b"
+   }
+  }
  }
 ]
