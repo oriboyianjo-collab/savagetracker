@@ -77449,5 +77449,86 @@
     "source_hash": "93ffca44047bafdfdd5b58e489aa93145243e73d902a0ed7049319046fbc0881"
    }
   }
+ },
+ {
+  "מזהה": "n-17147",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "עומאן: דיווח רשמי על רסיסים ופגזים שנפלו בכמה אתרים במדינה",
+  "כותרת_en": "Oman says debris and projectiles fell on several sites in the country",
+  "summary": "עומאן: דיווח רשמי על רסיסים ופגזים שנפלו בכמה אתרים במדינה",
+  "summary_en": "Oman says debris and projectiles fell on several sites in the country",
+  "טקסט": "**Not verified against a primary source**\n\nמקור ביטחוני רשמי בעומאן מסר כי כמה אתרים במדינה נפגעו מנפילת רסיסים ופגזים, כתוצאה ממה שהוגדר \"ההסלמה הנוכחית באזור\". לפי סוכנות הידיעות העומאנית, ההודעה לא נקבה בשמות האתרים, לא פירטה מה בדיוק נפל ולא ייחסה את הפגיעות לגורם כלשהו.\n\nעומאן הודיעה כי היא נוקטת \"את כל האמצעים הדרושים\" כדי להתמודד עם כל מה שעלול לפגוע בביטחון המדינה ובתושביה, וקראה לציבור להימנע מהפצת דיווחים וסרטונים ולקבל מידע רק ממקורות רשמיים.\n\nההודעה פורסמה הבוקר, שבת 2 בינואר 2027. היא לא דיווחה על נפגעים או על נזק, ולא נמסר היכן בדיוק נפלו הרסיסים והפגזים. רויטרס, שדיווחה על ההודעה מפי הטלוויזיה הממלכתית, לא מסרה פרטים נוספים.\n\nמה שיבהיר את התמונה: שמות האתרים שנפגעו, מספר הנפגעים אם היו, והאם עומאן תייחס את הפגיעות לאיראן.",
+  "טקסט_en": "**Not verified against a primary source**\n\nAn official Omani security source said several locations in the Sultanate were struck by falling debris and projectiles as a result of what it called \"the current regional escalation\". According to the Omani news agency, the statement did not name the locations, did not specify what fell, and did not attribute the impacts to any party.\n\nOman said it was taking \"all necessary measures\" to address anything that could affect the safety of the country and its residents, and urged the public to refrain from circulating reports and video clips and to obtain information only from official sources.\n\nThe statement was published on Saturday morning, January 2, 2027. It reported no casualties and no damage, and did not say where the debris and projectiles fell. Reuters, which reported the statement from Omani state television, gave no further details.\n\nWhat would settle the picture: the names of the sites hit, the casualty count if there were one, and whether Oman attributes the impacts to Iran.",
+  "קישור": "https://www.omanobserver.om/article/1201951/oman/several-locations-in-oman-struck-by-projectiles-debris",
+  "מקורות": [
+   {
+    "url": "https://www.omanobserver.om/article/1201951/oman/several-locations-in-oman-struck-by-projectiles-debris",
+    "label": "אובזרבר עומאן, 2 בינואר 2027",
+    "label_en": "Oman Observer, January 2 2027"
+   },
+   {
+    "url": "https://www.dawn.com/news/2055470",
+    "label": "רויטרס בדון, 2 בינואר 2027",
+    "label_en": "Reuters via Dawn, January 2 2027"
+   },
+   {
+    "url": "https://www.raya.com/2027/01/02/%D8%B3%D9%84%D8%B7%D9%86%D8%A9-%D8%B9%D9%85%D8%A7%D9%86-%D8%AA%D8%B9%D9%84%D9%86-%D8%AA%D8%B9%D8%B1%D8%B6-%D8%B9%D8%AF%D8%AF-%D9%85%D9%86-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D9%82%D8%B9-%D9%84%D8%B3%D9%82%D9%88%D8%B7-%D8%B4%D8%B8%D8%A7%D9%8A%D8%A7-%D9%88%D9%85%D9%82%D8%B0%D9%88%D9%81%D8%A7%D8%AA",
+    "label": "קריינות QNA באל-ראיה, 2 בינואר 2027",
+    "label_en": "QNA via Al-Raya, January 2 2027"
+   }
+  ],
+  "source_published_date": "2027-01-02",
+  "source_date_basis": "Built from the Omani statement as Oman Observer (the Ministry of Information's own outlet) published it, from Reuters' one-sentence report carried by Dawn, and from the QNA Arabic wire version carried by Al-Raya. The marker is on because the card rests on an unnamed official security source relayed by a state outlet, not on a document: the statement gives no locations, no attribution and no casualty or damage figure, and the card says exactly that. It does not say Iran hit Oman or that anything was intercepted over Oman.",
+  "תאריך": "2027-01-02",
+  "הועלה": "2027-01-02 08:56",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "889aa3cbcce40fdb50f42a94a9258af2bf6ca1c3fb26e5a8f7f9cc5515a56a3c"
+   }
+  }
+ },
+ {
+  "מזהה": "n-17148",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "בחריין: ההגנה האווירית יירטה והשמידה מספר תקיפות אוויריות איראניות",
+  "כותרת_en": "Bahrain says its air defences intercepted and destroyed a number of Iranian aerial attacks",
+  "summary": "בחריין: ההגנה האווירית יירטה והשמידה מספר תקיפות אוויריות איראניות",
+  "summary_en": "Bahrain says its air defences intercepted and destroyed a number of Iranian aerial attacks",
+  "טקסט": "**Not verified against a primary source**\n\nהפיקוד הכללי של כוח ההגנה של בחריין מסר כי מערכות ההגנה האווירית יירטו והשמידו \"מספר תקיפות אוויריות איראניות בוגדניות\" שכוונו נגד הממלכה, היום, שבת 2 בינואר 2027.\n\nבהודעה נאמר כי איראן \"ממשיכה בדרכה העוינת השיטתית\" באמצעות תקיפותיה נגד בחריין, וכי אגפי הכוח ויחידותיו נמצאים \"ברמת הכוננות הגבוהה ביותר\" ומוכנים להגן על הממלכה.\n\nההודעה לא נקבה במספר התקיפות שיורטו, לא ציינה היכן יורטו, ולא דיווחה על נפגעים או על נזק.\n\nמה שיבהיר את התמונה: הודעה של משרד הפנים או של ההגנה האזרחית על נפגעים ונזק, ומספר התקיפות שיורטו.",
+  "טקסט_en": "**Not verified against a primary source**\n\nThe General Command of the Bahrain Defence Force said its air defence systems intercepted and destroyed \"a number of treacherous Iranian aerial attacks\" targeting the Kingdom on Saturday, January 2, 2027.\n\nThe statement said Iran \"continues to pursue its systematic hostile approach\" through its attacks on Bahrain, and that all branches and units of the force were at the highest level of readiness and prepared to defend the Kingdom.\n\nThe statement did not give the number of attacks intercepted, did not say where they were intercepted, and reported no casualties or damage.\n\nWhat would settle the picture: a statement from the interior ministry or civil defence on casualties and damage, and the number of attacks intercepted.",
+  "קישור": "https://www.wam.ae/en/article/18nmp9e-bahrain-air-defences-intercept-destroy-iranian",
+  "מקורות": [
+   {
+    "url": "https://www.wam.ae/en/article/18nmp9e-bahrain-air-defences-intercept-destroy-iranian",
+    "label": "סוכנות הידיעות של איחוד האמירויות (WAM), 2 בינואר 2027",
+    "label_en": "WAM (UAE state news agency), January 2 2027"
+   },
+   {
+    "url": "https://www.gulf-times.com/article/741309/region/bahrain-says-it-intercepted-iranian-aerial-attack",
+    "label": "קריינות QNA בגאלף טיימס, 2 בינואר 2027",
+    "label_en": "QNA via Gulf Times, January 2 2027"
+   }
+  ],
+  "source_published_date": "2027-01-02",
+  "source_date_basis": "Built from the Bahrain Defence Force statement as the UAE state news agency WAM and Qatar's QNA carried it. The marker is on because the statement was read as those agencies quote it: the Bahrain News Agency page carrying it did not load. The card gives no number of intercepts, no location and no casualty or damage figure, because the statement gives none, and it does not say what was fired at Bahrain or where anything came down.",
+  "תאריך": "2027-01-02",
+  "הועלה": "2027-01-02 08:56",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "da66de5567a2a6db3d475bee137a92f902be9b6d94f5cfd834e98e601f19bfa6"
+   }
+  }
  }
 ]
