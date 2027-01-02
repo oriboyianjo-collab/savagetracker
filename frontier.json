@@ -10287,7 +10287,17 @@
       "summary": "Baseten, which runs other companies' AI models in production, is offering verified security teams open-weight models tuned to refuse less on legitimate defensive work, with Goodfire monitors reading the model's internal signals for misuse. The account rests on cost: cheaper open models let a team scan far more of its own code, while the gate and the monitor are meant to keep that looser capability pointed at defense. Early 2027 access will decide it, when approved teams, published guidelines and measured refusal and false-flag rates either appear or do not by March 31, 2027.",
       "ticker": "Private",
       "time": "04:30",
-      "title": "Baseten (Private) loosens open models for verified defenders, but watches inside the model for misuse"
+      "title": "Baseten (Private) loosens open models for verified defenders, but watches inside the model for misuse",
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio-2026123100/baseten-trusted-access-2027-01-02-en-cae40bb4eca473586bd89f955568cac85276e442a1d2224da671922a3eafb6c7-summary.mp3",
+          "durationSeconds": 36.002
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio-2026123100/baseten-trusted-access-2027-01-02-en-cae40bb4eca473586bd89f955568cac85276e442a1d2224da671922a3eafb6c7-full.mp3",
+          "durationSeconds": 250.999
+        }
+      }
     }
   ]
 }
