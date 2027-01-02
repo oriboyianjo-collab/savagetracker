@@ -77358,5 +77358,43 @@
     "source_hash": "b66c03401e4601b4f60ecffbc532f9ff27ebcb3ee3045395507b58d3493d60e1"
    }
   }
+ },
+ {
+  "מזהה": "n-17145",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "פיקוד המרכז: נושאות המטוסים רוזוולט ובוש ומשחתות שיגרו מטוסי קרב וטילי טומהוק בחידוש המבצע",
+  "כותרת_en": "CENTCOM: Theodore Roosevelt and George H.W. Bush carrier strike groups and destroyers launched fighter jets and Tomahawks in the renewed operation",
+  "summary": "פיקוד המרכז: נושאות המטוסים רוזוולט ובוש ומשחתות שיגרו מטוסי קרב וטילי טומהוק בחידוש המבצע",
+  "summary_en": "CENTCOM: Theodore Roosevelt and George H.W. Bush carrier strike groups and destroyers launched fighter jets and Tomahawks in the renewed operation",
+  "טקסט": "בכיתוב של סרטון שפרסם פיקוד המרכז האמריקאי נמסר כי כוחות הצי האמריקאי מקבוצות התקיפה של נושאות המטוסים תיאודור רוזוולט (CVN 71) וג'ורג' הרברט ווקר בוש (CVN 77) שיגרו מטוסי קרב וטילי טומהוק במהלך חידוש מבצע \"אפיק פיורי\". הסרטון פורסם ב-1 בינואר בשעה 22:59.\n\nבסרטון נוסף, שפורסם ב-1 בינואר בשעה 21:24, נראות משחתות של הצי האמריקאי משגרות טילי טומהוק ברגעי הפתיחה של חידוש המבצע.\n\nבשני הסרטונים המיקום רשום כ\"מיקום לא מפורסם\", ולא נמסרו מטרות, מספר שיגורים או תוצאות.\n\nהמשך לידיעה n-17119",
+  "טקסט_en": "A caption on a video released by US Central Command said that US Navy forces from the USS Theodore Roosevelt (CVN 71) and USS George H.W. Bush (CVN 77) carrier strike groups launched fighter jets and Tomahawk Land Attack Missiles during the resumption of Operation Epic Fury. The video was posted on January 1 at 22:59.\n\nA second video, posted on January 1 at 21:24, shows US Navy destroyers launching Tomahawk Land Attack Missiles during the opening moments of the resumption of the operation.\n\nBoth videos list the location as undisclosed. Neither gives targets, the number of launches, or results.\n\nFollow-up to n-17119",
+  "קישור": "https://www.dvidshub.net/video/1034787/us-navy-launches-fighter-jets-and-tlams-during-resumption-operation-epic-fury",
+  "מקורות": [
+   {
+    "url": "https://www.dvidshub.net/video/1034787/us-navy-launches-fighter-jets-and-tlams-during-resumption-operation-epic-fury",
+    "label": "DVIDS, סרטון פיקוד המרכז, 1 בינואר 2027",
+    "label_en": "DVIDS, US Central Command video, January 1 2027"
+   },
+   {
+    "url": "https://www.dvidshub.net/video/1034785/destroyers-launch-tomahawk-land-attack-missiles-during-operation-epic-fury",
+    "label": "DVIDS, סרטון פיקוד המרכז, 1 בינואר 2027",
+    "label_en": "DVIDS, US Central Command video, January 1 2027"
+   }
+  ],
+  "source_published_date": "2027-01-02",
+  "source_date_basis": "Built from the two US Defense Visual Information Distribution Service pages carrying CENTCOM's own video, both read. The marker is off: DVIDS is the Defense Department's distribution service for the military's own product, both pages are credited \"(U.S. Central Command Video)\", so the captions are the issuing command's own words and every claim on the card is a caption's content. The card carries only what the captions say: the two named carrier strike groups, the destroyers, the fighter jets and the Tomahawk launches, the operation name, and the posting times exactly as DVIDS displays them, with no timezone asserted because the page does not state one. It does not say where the ships are, what they hit, how many missiles were fired or what the result was, because the captions give none of that, and it states that absence. Naming the ships is the reason this is a card rather than a line on the main strike card. Fresh, so it pushes.",
+  "תאריך": "2027-01-02",
+  "הועלה": "2027-01-02 07:58",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "6eef0d452c377c01d69329edd3756039b420305e121c024de90cfbc39614fe4f"
+   }
+  }
  }
 ]
