@@ -77820,5 +77820,43 @@
     "source_hash": "b17f0e268089c81eb9fe10afbd66e588810a353b8574360d79d8939271dac051"
    }
   }
+ },
+ {
+  "מזהה": "n-17157",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "משמרות המהפכה טוענים: השמדנו תשתיות של הצי החמישי בבחריין ומכ\"מים בעומאן",
+  "כותרת_en": "IRGC claims it destroyed Fifth Fleet infrastructure in Bahrain and radar facilities in Oman",
+  "summary": "משמרות המהפכה טוענים: השמדנו תשתיות של הצי החמישי בבחריין ומכ\"מים בעומאן",
+  "summary_en": "IRGC claims it destroyed Fifth Fleet infrastructure in Bahrain and radar facilities in Oman",
+  "טקסט": "**Not verified against a primary source**\n\nמשמרות המהפכה הודיעו כי תקפו והשמידו תשתיות תקשורת ותמיכה של הצי החמישי של ארה\"ב בבחריין, וכן מתקני מכ\"ם ותקשורת לוויינית בעומאן. בהודעה, שהופצה על ידי סוכנות תסנים, הסמי-רשמית, נקבו בשם \"ג'בל אל-מרג'אן\" בעומאן ובמכ\"מים ארוכי טווח מדגם מרטלו באי ע'אנם.\n\nלפי רויטרס, לא הייתה תגובה או אישור מבחריין, מעומאן או מארצות הברית. לא נמסרו מספרי נפגעים או נזק, ולא הובהר אם הכוונה בבחריין לבסיס, לאוניות או לשניהם.\n\nההודעה מוצגת כהמשך למבצע שאותו הם מכנים \"פתח אל-מובין\", ולפעולות קודמות שלטענתם בוצעו נגד בסיסים אמריקניים באל-עודייד ובאל-זופרא שבאיחוד האמירויות ונגד תשתיות אמריקניות בבסיס א-סלאם.\n\nבאותו בוקר דיווחה עומאן, מפי מקור ביטחוני רשמי, כי כמה אתרים במדינה נפגעו מנפילת רסיסים ופגזים, בלי שייחסה את הפגיעות לגורם כלשהו. ההודעה של משמרות המהפכה לא נבדקה מול הדיווח העומאני.\n\nהמשך לידיעה n-17135",
+  "טקסט_en": "**Not verified against a primary source**\n\nIran's Revolutionary Guards said they attacked and destroyed communications and support infrastructure of the US Navy's Fifth Fleet in Bahrain, as well as radar and satellite communications facilities in Oman. The statement, carried by the semi-official Tasnim agency, named \"Jebel Al Marjan\" in Oman and long-range Martello radars on Ghannem island.\n\nThere was no immediate confirmation or comment from Bahrain, Oman or the United States, Reuters reported. No casualty or damage figures were given, and it was not clear whether the Bahrain claim refers to the base, to ships, or to both.\n\nThe statement presents the attack as a continuation of what the Guards call Operation Fath al-Mubin, and of earlier claimed operations against US bases at Al-Udeid and Al-Zufra in the Emirates and US infrastructure at Al-Sallam base.\n\nEarlier the same morning, Oman said through an official security source that several sites in the country had been struck by falling debris and projectiles, without attributing the impacts to anyone. The Guards' statement has not been checked against the Omani account.\n\nFollow-up to n-17135",
+  "קישור": "https://www.timesofisrael.com/liveblog_entry/irgc-says-it-destroyed-us-fifth-fleet-infrastructure-in-bahrain-no-confirmation/",
+  "מקורות": [
+   {
+    "url": "https://news.cgtn.com/news/2027-01-02/news-1TnjGFnMZy0/p.html",
+    "label": "CGTN, 2 בינואר 2027 (נוסח ההודעה)",
+    "label_en": "CGTN, January 2 2027 (statement text)"
+   },
+   {
+    "url": "https://www.timesofisrael.com/liveblog_entry/irgc-says-it-destroyed-us-fifth-fleet-infrastructure-in-bahrain-no-confirmation/",
+    "label": "רויטרס ב-Times of Israel, 2 בינואר 2027",
+    "label_en": "Reuters via The Times of Israel, January 2 2027"
+   }
+  ],
+  "source_published_date": "2027-01-02",
+  "source_date_basis": "Built from CGTN's rendering of the Guards' statement, read in full, and from Reuters' report carried by The Times of Israel, read in full, which records that there was no confirmation or comment from Bahrain, Oman or the United States. Everything the Guards assert is presented as their claim: the card does not say the Fifth Fleet's infrastructure was destroyed, does not say Omani radars were hit, and does not connect the claim to Oman's own report of debris and projectiles. The Fifth Fleet is headquartered in Bahrain, which is why the claim is specific; the card does not resolve whether the target was the base or ships. Fresh, so it pushes.",
+  "תאריך": "2027-01-02",
+  "הועלה": "2027-01-02 09:26",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "244e7fba144a3a7762c23b19d7b2b6ff91f7a257cf5dbdb0da483047d452116b"
+   }
+  }
  }
 ]
