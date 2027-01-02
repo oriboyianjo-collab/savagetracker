@@ -108,6 +108,7 @@ function mkRender(nowIso,data,opt={}){
   const fsrc=[cut('function addDays(ds, n){','}'),cut('function usTradingDay(','settling:false}; }'),cut('function zoned(tz, now){','min:(+p.hour%24)*60 + +p.minute};\n}'),cut('const US_HOLIDAYS',"']);"),cut('const US_EARLY',"']);"),cut('const CME_IDX_FULL','15*60e3; }'),cut("const FUT = [{k:'spx'",';'),
    cut('function usSession(now){',"'post' : 'closed';\n}"),cut('function futSessKind(now){','return \'\'; }'),cut('function idxCashOk(x){','}'),cut('function idxQ(x, now){','return null; }'),cut('function futLine(k, now){',"</div>`; }"),miniSrc,fxSrc,cut('function idxCashSpark(','; }'),rsrc].join('\n');
   const sb={Date:FD,Intl,console,idxData:data,tzFmt:{},idxDrag:null,idxEditing:false, addDays:sandbox.addDays,
+   sessionQuote:(sym,rec)=>({us:true,shownPrice:null,dailyPrice:null,dailyPrev:null,dailyPct:null,updating:false,state:'ok'}),   // v526: the session rule itself is covered by tests/session-quote-regressions.mjs; here the tile keeps the record's own pair
    cnbcSymbol:s=>s,marketOf:()=> 'us',OFFH_IDX:/^\.(SPX|NDX|DJI|RUT|IXIC)$/,fpUsLocked:s=>!/^[@.]|=/.test(s),fpRegPrev:()=>null,barSlot:fn=>fn(),portSparkSessions:(bs,d)=>new Map([[d,bs.filter(b=>b.tradeTimeinMills>=fixed-2*3600e3).map(b=>b.close)]]),
    fetchJSON:opt.fetchJSON,idxSave(){}, portPastSeries:()=>null,portPastChart:()=>'',spkHM:()=>({}),
    IDX:opt.tiles||[{k:'spx',s:'.SPX',n:'S&P 500'},{k:'ndx',s:'.NDX',n:'Nasdaq 100'}],

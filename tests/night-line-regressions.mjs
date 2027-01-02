@@ -13,13 +13,20 @@ const src=[
  cut('function nightDropPre(',"q.pre = Object.assign({}, o, {chg, pct: q.price ? chg/q.price*100 : null}); }catch(e){} }"),
  "const yEk = k=>k === 'post' ? 'after' : k === 'night' ? 'night' : 'pre';",
  cut('function yMerge(key, q){',"vol:q.pre && q.pre.vol!=null ? q.pre.vol : null}; }"),
- cut('const NP_KEY','ap(mq[u], u); } }catch(e){} }'),
- cut('function yOne(q, kind, o, store){',"vol:q.pre && q.pre.vol!=null ? q.pre.vol : null};\n  return true;\n}"),
+ cut('const NP_KEY','if(rec) ap(rec, u); } }catch(e){} }'),   // v527: npSave/npRestore read the one record,
+ cut('function sqUp(s){','}'),
+ cut('function sqApp(sym){',"u.slice(0,-4) : u; }"),
+ cut('function sqMqKey(sym){',"a+'.CM=' : u; }"),
+ cut('function sqValidDate(d){',"test(d||''); }"),
+ cut('function sqNewer(a,b){','(b.updated||0); }'),
+ cut('function sqBind(sym,q){','  return q; }'),
+ cut('function sqRec(sym){','return a || b || null; }'),   // v526: one record per symbol
+ cut('function yOne(q, kind, o, store, sym){',"vol:q.pre && q.pre.vol!=null ? q.pre.vol : null};\n  return true;\n}"),   // v526: yOne takes the app symbol for the same-session prior close
  cut('function yApply(o, tg){','if(any){ YWS.applied++; yQueue(); }\n}'),
  cut('function nightApply(q, S){','  npSave(false); }'),
 ].join('\n');
 const store=new Map();
-const sb={__now:0,haltOf:()=>null,yLast:{},yPrev:{},yPrevSet(){},state:{quotes:{}},mq:{},YWS:{subs:new Map(),applied:0,lastTick:0},FUT:[],IDX:[],idxData:{q:{},fut:{}},yDirtyH:new Set(),yDirtyQ:new Set(),yDirtyIdx:false,yQueue(){},zoned:undefined,yHoldKeys:()=>['AGLT'],wlData:{lists:[{items:[{sym:'DJT'}]}]},Intl,console,
+const sb={__now:0,haltOf:()=>null,yLast:{},yPrev:{},yPrevSet(){},state:{quotes:{}},mq:{},YWS:{subs:new Map(),applied:0,lastTick:0},FUT:[],IDX:[],idxData:{q:{},fut:{}},yDirtyH:new Set(),yDirtyQ:new Set(),yDirtyIdx:false,yQueue(){},zoned:undefined,num:v=>v==null||v===''?null:(isFinite(+v)?+v:null),fpRegPrev:()=>null,isCrypto:()=>false,yHoldKeys:()=>['AGLT'],wlData:{lists:[{items:[{sym:'DJT'}]}]},Intl,console,
  localStorage:{getItem:k=>store.has(k)?store.get(k):null,setItem:(k,v)=>store.set(k,v)}};
 sb.Date=class extends Date{constructor(...a){if(a.length===0)super(sb.__now);else super(...a);}static now(){return sb.__now;}};
 vm.runInNewContext(src,sb);
@@ -65,7 +72,7 @@ const rowP={price:100,pre:{price:100.5,ts:sb.__now+1000,kind:'after'}};assert.eq
 console.log('PASS after-session (16:30 ET): CNBC pre/after kept, yOne newest-wins unchanged');
 // 4. persistence
 reset();at('2026-12-08T01:00:00');
-sb.state.quotes.AGLT={price:100,pre:{price:101,ts:nightTs,kind:'night'}};sb.state.quotes.DJT={price:20,pre:{price:19,ts:sb.__now,kind:'pre'}};sb.mq.MSFT={price:400,pre:{price:401,ts:nightTs,kind:'night'}};sb.mq.DJT={price:20,pre:{price:21,ts:nightTs,kind:'night'}};
+sb.state.quotes.AGLT={price:100,pre:{price:101,ts:nightTs,kind:'night'}};sb.state.quotes.DJT={price:20,pre:{price:21,ts:nightTs,kind:'night'}};sb.mq.DJT=sb.state.quotes.DJT;sb.mq.MSFT={price:400,pre:{price:401,ts:nightTs,kind:'night'}};   // v527: one record per symbol (state.quotes.DJT === mq.DJT); MSFT stays mq-only and must not be saved
 sb.npSave(true);const saved=JSON.parse(store.get('portfolioTracker.nightPrints.v1'));assert.deepEqual(Object.keys(saved).sort(),['AGLT','DJT']);assert.equal(saved.MSFT,undefined);   // holdings + watchlist only, not the rest of mqassert.equal(saved.AGLT.price,101);
 sb.state.quotes={AGLT:{price:100},DJT:{price:20}};sb.mq={MSFT:{price:400}};store.set('portfolioTracker.nightPrints.v1',JSON.stringify(Object.assign(JSON.parse(store.get('portfolioTracker.nightPrints.v1')),{MSFT:{price:401,prev:400,ts:nightTs}})));sb.npRestore();assert.equal(sb.mq.MSFT.pre,undefined);assert.equal(sb.state.quotes.AGLT.pre.price,101);assert.equal(sb.state.quotes.AGLT.pre.kind,'night');assert.equal(sb.state.quotes.DJT.pre.price,21);
 // throttle: a second non-forced save within 30 s does not write
