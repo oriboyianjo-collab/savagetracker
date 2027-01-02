@@ -211,7 +211,50 @@ function scoreNewsForPush(items, opts = {}) {
   }
   return { news: out, omitted, errors, held, capped, folded, released, seen, ineligible, openingCount };
 }
-module.exports = { freshNewsIds, footnoteCandidates, frontierCandidates, publicationPayload, newsCandidates, alertReports, scoreNewsForPush, loadPushState, savePushState, freshState, STATE_FILE };
+// ---- live-feed readiness before POST (Ori, 2.1.2027) ----
+// GitHub Pages deploys behind the commit, so a push event can fire before the new news.json is public: the run then
+// posts an item the app does not show yet (the n-17122 run saw "0 new items" for exactly this reason). Before POSTing,
+// wait until the live feed carries the IDs this commit publishes: poll every 15 s for up to 180 s (Ori, 2.1.2027). An
+// ID still missing after that is skipped for this run and left for the next one; it is never pushed late outside the
+// existing freshness window. A revision's ID is already public - only a first publish needs the wait.
+const LIVE_NEWS_URL = process.env.PUSH_LIVE_URL || 'https://oriboyianjo-collab.github.io/savagetracker/news.json';
+async function waitForLiveNews(ids, opts = {}) {
+  const want = [...new Set((ids || []).filter(Boolean))];
+  if (!want.length) return { live: [], missing: [], attempts: 0 };
+  const url = opts.url || LIVE_NEWS_URL;
+  const intervalMs = opts.intervalMs != null ? opts.intervalMs : Number(process.env.PUSH_LIVE_INTERVAL_MS || 15000);
+  const maxWaitMs = opts.maxWaitMs != null ? opts.maxWaitMs : Number(process.env.PUSH_LIVE_MAX_WAIT_MS || 180000);   // 180 s (Ori, 2.1.2027)
+  const sleep = opts.sleep || ((ms) => new Promise((r) => setTimeout(r, ms)));
+  const fetchFn = opts.fetch || ((...a) => fetch(...a));
+  const warnFn = opts.warn || warn;
+  const maxAttempts = Math.max(1, Math.floor(maxWaitMs / Math.max(1, intervalMs)) + 1);
+  const pending = new Set(want), live = new Set();
+  let attempts = 0;
+  for (let i = 0; i < maxAttempts; i++) {
+    attempts++;
+    try {
+      const res = await fetchFn(url + (url.includes('?') ? '&' : '?') + 'cb=' + Date.now(), { signal: AbortSignal.timeout(20000) });
+      if (res && res.ok) {
+        const feed = await res.json();
+        if (Array.isArray(feed)) {
+          const have = new Set(feed.filter(newsId).map(newsId));
+          for (const id of [...pending]) if (have.has(id)) { pending.delete(id); live.add(id); }
+        } else warnFn('live feed check returned an unexpected payload');
+      } else if (res) warnFn('live feed check HTTP ' + res.status);
+    } catch (e) { warnFn('live feed check failed: ' + e.message); }
+    if (!pending.size) break;
+    if (i < maxAttempts - 1) await sleep(intervalMs);
+  }
+  return { live: [...live], missing: [...pending], attempts };
+}
+// The items whose ID is still not public are dropped from this run; the rest go out normally.
+function applyLiveReadiness(items, res) {
+  const missing = new Set((res && res.missing) || []);
+  if (!missing.size) return { items, dropped: [] };
+  const dropped = items.filter((it) => missing.has(newsId(it))).map(newsId);
+  return { items: items.filter((it) => !missing.has(newsId(it))), dropped };
+}
+module.exports = { freshNewsIds, footnoteCandidates, frontierCandidates, publicationPayload, newsCandidates, alertReports, scoreNewsForPush, loadPushState, savePushState, freshState, waitForLiveNews, applyLiveReadiness, STATE_FILE };
 
 // A complete pair is one publication. Missing/unavailable snapshots never replay the archive.
 function footnoteCandidates(before,after){
@@ -242,7 +285,7 @@ function publicationPayload(commit,commitTime,news,reports,footnotes=[],frontier
 if (require.main === module) (async () => {
   if (!key)throw new Error('PUSH_NEWS_KEY missing; nothing queued');
   const after = arg('after') || 'HEAD', before = arg('before');
-  let news = [], reports = [], footnotes = [], frontiers = [], updates, versions, mutedHoldIds, scoreNews = false;
+  let news = [], reports = [], footnotes = [], frontiers = [], updates, versions, mutedHoldIds, scoreNews = false, liveWaitIds = [];
   if(arg('test'))throw new Error('Test sends disabled; use local queue tests');
   const changed=before&&git('diff','--name-only',before,after,'--','news.json','reports.json','footnote.json','frontier.json');
   const journalOnly=typeof changed==='string'&&changed.trim()!==''&&changed.trim().split('\n').every(f=>f==='footnote.json'||f==='frontier.json');
@@ -257,11 +300,22 @@ if (require.main === module) (async () => {
     ({ items: news, updates, versions } = newsCandidates(previousNews, n));
     // A flag-only edit need not produce a news candidate, but must still mute an existing hold.
     mutedHoldIds = new Set(n.filter(pushMuted).map(newsId));
+    // Only first publishes need the live check; a revision's ID is already public and its version is the Worker's job.
+    const freshHere = freshNewsIds(previousNews, n);
+    liveWaitIds = [...freshHere].filter((id) => news.some((it) => newsId(it) === id));
     const r1 = show(after, 'reports.json'), r0 = show(before, 'reports.json');
     if (Array.isArray(r1) && Array.isArray(r0)) reports = alertReports(r0, r1);   // only rows whose change can raise a new alert
 
   }
   if (!scoreNews && !reports.length && !footnotes.length && !frontiers.length) { console.log('push-news: nothing to send (0 new items; feed unchanged)'); return; }
+  // Live-feed readiness before the POST (Part B): a new ID is only posted once the public feed carries it.
+  if (scoreNews && liveWaitIds.length) {
+    const ready = await waitForLiveNews(liveWaitIds);
+    const applied = applyLiveReadiness(news, ready);
+    if (applied.dropped.length) warn('live feed still missing ' + applied.dropped.join(', ') + ' after ' + ready.attempts + ' poll(s); left for the next run');
+    console.log('push-news: live feed readiness ' + (liveWaitIds.length - ready.missing.length) + '/' + liveWaitIds.length + ' new id(s) after ' + ready.attempts + ' poll(s)');
+    news = applied.items;
+  }
   const commit=git('rev-parse',after)?.trim();if(!commit)throw new Error('Exact commit unavailable');
   const commitTime=Number(git('show','-s','--format=%ct',after)?.trim())*1000;
   let st = null;

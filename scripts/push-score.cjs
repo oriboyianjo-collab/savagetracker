@@ -181,6 +181,82 @@ function isContractMajor(t, tk, rank, maxAmt) {
   if (tk.some((s) => MEGA.has(s)) || (rank && rank <= 100)) return true;    // major counterparty: top-100 or MEGA
   return HE_MAJOR_LONG.test(t) || HE_MAJOR_SHELL.test(t) || EN_MAJOR.test(t); // a name the ticker list does not carry
 }
+// ---- military-event statements (Ori, 2.1.2027) ----
+// A statement or announcement whose subject is a military ACTION that happened or is happening is an event, not a
+// statement of position: a strike or attack, an interception, casualties from an attack, the start or end of an
+// operation, or a binding decision on the war. Those take the geo_statement class (base 16, the day floor applies,
+// night hold until 07:00, same caps) instead of macro_statement / macro_other_item, which never notify.
+// What stays out, by Ori's rule of the same day: warnings and advisories, threats, claims, and force posture.
+// Naming, deploying or positioning forces or participating units is background, not an event, while n-17139 reports an
+// interception and is one. A launch counts when what is launched is a weapon: n-17145 reports carriers and destroyers
+// firing Tomahawks as the operation resumes, which is the action itself (Ori, 2.1.2027), while sorties of aircraft with
+// no weapon and no strike are still posture.
+// A binding decision on the war counts only once it is taken: a vote that passed or a decision made (Ori, 2.1.2027).
+// A scheduled future vote is a plan and stays out, which is why n-17120 is not an event.
+const MIL_STRIKE = new RegExp([
+  W('תקיפ', '(?:ה|ות|ים)?'),        // תקיפה / תקיפות / תקיפים, with the usual ה/ב/ו/ל/מ/ש prefixes
+  W('הותקפ', '(?:ה|ו|ים)?'),        // הותקף / הותקפה / הותקפו
+  W('תקפ', '(?:ה|ו|נו)?'), W('תקף'),
+  W('הפצצ', '(?:ה|ות)'), W('הפציץ'), W('הפציצו'),
+  W('ירי'),                          // ירי טילים / ירי ארטילרי
+].join('|'));
+const MIL_INTERCEPT = new RegExp([
+  W('יירוט', '(?:ים)?'), W('יירט', '(?:ה|ו|ים)?'), W('יורט', '(?:ה|ו|ים)?'), W('מיירט', '(?:ת|ים|ות)?'), W('הפיל', '(?:ה|ו)?'), W('הפילו'),
+].join('|'));
+// Destroying a missile or a drone is an interception even when the headline never says יירוט (n-17139).
+const MIL_DESTROY = new RegExp(
+  W('השמיד', '(?:ה|ו|נו)?') + '[^.;]{0,40}' + W('טיל', '(?:ים)?')
+  + '|' + W('טיל', '(?:ים)?') + '[^.;]{0,40}' + W('השמיד', '(?:ה|ו|נו)?'));
+const MIL_CASUALTY = new RegExp([W('הרוג', '(?:ים)?'), W('נהרג', '(?:ה|ו|ים)?'), W('פצוע', '(?:ים)?'), W('נפצע', '(?:ה|ו|ים)?')].join('|'));
+const MIL_OPERATION = new RegExp(
+  '(?<![א-ת])(?:החל|החלו|פתח|פתחו|חידש|חידשו|הסתיים|הסתיימה|הסתיימו)(?![א-ת])[^.;]{0,40}'
+  + '(?:' + W('מבצע', '(?:ים)?') + '|' + WB('פעולות לחימה') + '|' + W('מתקפה') + '|' + W('תקיפה') + '|' + W('לחימה') + ')'
+  + '|' + WB('פעולות לחימה'));
+// Past tense only: a vote that passed, a decision that was taken. A scheduled vote (יצביע, תצביע) or a bare
+// "הצבעה" is a plan, not an action, and stays out (Ori, 2.1.2027 - n-17120).
+const MIL_DECISION = new RegExp(
+  '(?<![א-ת])(?:הצביע|הצביעו|העביר|העבירה|העבירו|אישר|אישרה|אישרו|התקבל|התקבלה|התקבלו|החליט|החליטה|החליטו|דחה|דחו)(?![א-ת])[^.;]{0,40}'
+  + '(?:' + WB('סמכויות מלחמה') + '|' + W('החלטה') + '|' + W('קונגרס') + '|' + W('סנאט') + '|' + WB('הפסקת אש') + '|' + W('מלחמה') + ')');
+const MIL_EN_STRIKE = /\b(?:strikes?|struck|striking|attacks?|attacked|airstrikes?|bombed|bombardment|shelling)\b/i;
+const MIL_EN_INTERCEPT = /\b(?:intercepts?|intercepted|interception|shot down|downed)\b/i;
+const MIL_EN_CASUALTY = /\b(?:killed|dead|wounded|injured|casualties)\b/i;
+const MIL_EN_OPERATION = /\b(?:began|begins|started|starts|launched|resumed|ended|under ?way)\b[^.;]{0,40}\b(?:operations?|offensive|strikes)\b|\boperations?\b[^.;]{0,40}\b(?:began|begins|started|starts|launched|resumed|ended|under ?way)\b/i;
+// English past tense too: voted, passed, approved, adopted, decided. Not "vote"/"votes", which cover a scheduled vote.
+const MIL_EN_DECISION = /\b(?:voted|passed|passes|approved|approves|adopted|decided|decides|rejected|rejects)\b[^.;]{0,40}\b(?:war powers|ceasefire|war)\b/i;
+// A warning, advisory, threat or claim reports what may happen or what someone says happened, not an action.
+// The claim gate is what keeps a "we destroyed their defence ministry" announcement out (n-17135).
+const MIL_NEGATIVE = new RegExp([
+  W('אזהר', '(?:ה|ות|ת)'), W('התרא', '(?:ה|ות)'), W('הנחי', '(?:ות|ים)'), W('התפנות'), W('פינוי'), W('להתפנות'), W('צאו'),
+  W('הימנע', '(?:ו|ות)?'), W('מוכנות'), W('היערכות'), W('עלול', '(?:ה|ים|ות)?'), W('עשוי', '(?:ה|ים|ות)?'),
+  W('צפוי', '(?:ה|ים|ות)?'), W('אפשרות'), W('חשש', '(?:ות)?'), W('מאיים'), W('מאיימ', '(?:ת|ים|ות)?'),
+  W('תאיים'), W('יאיים'), W('תאיימ', '(?:ה|ו)'), W('יאיימ', '(?:ה|ו)'), W('איומים'), W('איום'),
+  W('קורא', '(?:ה|ים)?'), W('קריאה'), W('בקשה'), WB('בקשת'), W('דרישה'), W('דורש', '(?:ת|ים)?'),
+  W('טוענ', '(?:ת|ים|ות)?'), W('טענ', '(?:ה|ו|תי|נו)?'), W('טענות'), WB('לפי דיווח'),
+].join('|'));
+const MIL_EN_NEGATIVE = /\b(?:warns?|warned|warning|advisories?|advisory|urges?|evacuat\w*|may|could|might|threatens?|threatened|threat|claims?|claimed)\b/i;
+// Posture: launching sorties is not by itself an event when the headline's point is which forces took part.
+const MIL_LAUNCH = new RegExp([W('שיגור', '(?:ים)?'), W('שיגרו'), W('שיגרה'), W('המריאו'), W('המראה')].join('|'));
+// A launch of weapons is the action, not posture (Ori, 2.1.2027 - n-17145: carriers and destroyers firing Tomahawks as
+// the operation resumes). Only the weapon makes it an event; aircraft sorties alone stay posture.
+const MIL_WEAPON = '(?<![א-ת])(?:טומהוק|טילי|טילים|טיל|רקטות|רקטה|כטב"ם|כטב"מים|פצצות|פצצה)(?![א-ת])';
+const MIL_LAUNCH_VERB = [W('שיגור', '(?:ים)?'), W('שיגרו'), W('שיגרה'), W('שגרו'), W('שגר')].join('|');
+const MIL_LAUNCH_WEAPON = new RegExp(
+  '(?:' + MIL_LAUNCH_VERB + ')[^.;]{0,40}(?:' + MIL_WEAPON + ')'
+  + '|(?:' + MIL_WEAPON + ')[^.;]{0,40}(?:' + MIL_LAUNCH_VERB + ')');
+const MIL_EN_LAUNCH_WEAPON = /\b(?:launched|fired|firing|launches)\b[^.;]{0,40}\b(?:tomahawks?|missiles?|rockets?|drones?|munitions)\b|\b(?:tomahawks?|missiles?|rockets?|drones?)\b[^.;]{0,40}\b(?:launched|fired|firing)\b/i;
+const MIL_FORCE = new RegExp([W('נושאות המטוסים'), WB('קבוצות התקיפה'), W('משחתות'), W('מפציצים'), W('מטוסי קרב')].join('|'));
+function isMilitaryEventStatement(t) {
+  if (MIL_NEGATIVE.test(t) || MIL_EN_NEGATIVE.test(t)) return false;
+  // Casualties are not the action by themselves: they count when the same headline reports the strike or the
+  // interception that caused them. Wounded in a riot, or a toll since a ceasefire, is not a military action (n-17094,
+  // n-17081), while a death from interception debris is (n-17141).
+  const weaponLaunch = MIL_LAUNCH_WEAPON.test(t) || MIL_EN_LAUNCH_WEAPON.test(t);
+  const attack = MIL_STRIKE.test(t) || MIL_INTERCEPT.test(t) || MIL_DESTROY.test(t) || MIL_EN_STRIKE.test(t) || MIL_EN_INTERCEPT.test(t) || weaponLaunch;
+  const strong = attack || MIL_OPERATION.test(t) || MIL_DECISION.test(t) || MIL_EN_OPERATION.test(t) || MIL_EN_DECISION.test(t);
+  if (!strong) return false;
+  if (MIL_LAUNCH.test(t) && MIL_FORCE.test(t) && !weaponLaunch && !(MIL_STRIKE.test(t) || MIL_INTERCEPT.test(t) || MIL_DESTROY.test(t) || MIL_CASUALTY.test(t) || MIL_DECISION.test(t))) return false;
+  return true;
+}
 function detect(t, a, rank) {
   const tk = (a.tickers || '').split(' ').filter(Boolean);
   const mega = tk.some((s) => MEGA.has(s));
@@ -303,6 +379,8 @@ function detect(t, a, rank) {
     // A statement by a senior foreign official on a geopolitical subject takes the geo lane even when the headline
     // has no geo keyword (Ori, 31.12.2026). Same 16 as the keyword lane, so it is held overnight, not dropped.
     if (isGeoStatement(t, stmt)) return { type: 'geo_statement', base: 16 };
+    // A statement or announcement that reports a military action is an event and takes the same class (Ori, 2.1.2027).
+    if (isMilitaryEventStatement(t)) return { type: 'geo_statement', base: 16, milEvent: true };
     if (stmt) return { type: 'macro_statement', base: 10 };
     return { type: 'macro_other_item', base: 14 };
   }
@@ -486,7 +564,7 @@ function pushable(scored, article, now) {
 }
 
 module.exports = {
-  score, build, detect, staleDays, amounts, isStatement, isIneligible, INELIGIBLE_TYPES,
+  score, build, detect, staleDays, amounts, isStatement, isIneligible, INELIGIBLE_TYPES, isMilitaryEventStatement,
   toScorerArticle, tickersOf, isLate, isFollowUp, loadRank,
   pushable, floorFor, isWeekendIL,
   ilParts, isNightIL, targetsFor, expectedByNow, dynamicFloor,
