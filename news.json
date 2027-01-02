@@ -77868,5 +77868,46 @@
     "source_hash": "244e7fba144a3a7762c23b19d7b2b6ff91f7a257cf5dbdb0da483047d452116b"
    }
   }
+ },
+ {
+  "מזהה": "n-17158",
+  "category": "company",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "אלי לילי (LLY) ופייזר (PFE): הורדות מחיר ה-WAC של בשאגלר, טרוליסיטי ואקסטנדי נכנסו לתוקף ב-1 בינואר",
+  "כותרת_en": "Eli Lilly (LLY) and Pfizer (PFE): WAC cuts on Basaglar, Trulicity and Xtandi took effect January 1",
+  "summary": "אלי לילי (LLY) ופייזר (PFE): הורדות מחיר ה-WAC של בשאגלר, טרוליסיטי ואקסטנדי נכנסו לתוקף ב-1 בינואר",
+  "summary_en": "Eli Lilly (LLY) and Pfizer (PFE): WAC cuts on Basaglar, Trulicity and Xtandi took effect January 1",
+  "טקסט": "**Not verified against a primary source**\n\nמספר יצרניות הורידו ב-1 בינואר 2027 את מחיר ה-WAC, מחיר המחירון לסיטונאים, של תרופות מותג נפוצות: אסטזיס/פייזר את Xtandi, אלי לילי את בשאגלר וטרוליסיטי, ונובו נורדיסק את Wegovy (בהזרקה ובטבליות), אוזמפיק ו-Rybelsus, לפי איגוד הרוקחים הקהילתיים בארה\"ב (NCPA). לפי NCPA, האיגוד עוקב גם אחר יתר התרופות בתוכנית המשא ומתן על מחירי תרופות במדיקר ל-2027.\n\nלפי כתיבה מסחרית של HealthcareQuant מ-1 בינואר, לילי הורידה כ-71% ממחיר ה-WAC של בשאגלר U-100 KwikPen וכ-40% מכלל עטי הטרוליסיטי החד-פעמיים, בלי התאמת מלאי מדף, עם החזר מוגבל לזמן לרוכשים מורשים על רכישות בין 22 ל-31 בדצמבר. לפי אותו דיווח, NCPA וחברת ההפצה Cencora הוציאו אזהרות מלאי לבתי מרקחת עצמאיים, ומחיר המחירון האחיד והחודשי של נובו נורדיסק ל-Wegovy, אוזמפיק ו-Rybelsus עומד על 675 דולר.\n\nהאחוזים עצמם מגיעים מאותה כתיבה מסחרית ולא אושרו בהודעות החברות, ש-NCPA מסכם בלי מספרים.\n\nמה שיבהיר את התמונה: הודעות היצרניות עם מחיר ה-WAC החדש לכל אריזה.",
+  "טקסט_en": "**Not verified against a primary source**\n\nSeveral manufacturers lowered the wholesale acquisition cost, the list price wholesalers pay, of widely dispensed brand-name drugs on January 1, 2027: Astellas/Pfizer on Xtandi, Eli Lilly on Basaglar and Trulicity, and Novo Nordisk on Wegovy (injection and tablets), Ozempic and Rybelsus, according to the National Community Pharmacists Association. NCPA said it is also tracking the remaining drugs in the 2027 Medicare Drug Price Negotiation Program.\n\nAccording to a HealthcareQuant trade write-up dated January 1, Lilly cut the WAC of Basaglar U-100 KwikPen by about 71% and of all Trulicity single-dose pens by about 40%, without a post-cut shelf-stock adjustment, and offered a limited-duration rebate to authorised distributors on purchases made between December 22 and 31. The same report said NCPA and the wholesaler Cencora issued inventory warnings to independent pharmacies, and put Novo Nordisk's uniform monthly list price for Wegovy, Ozempic and Rybelsus at $675.\n\nThe percentages come from that trade write-up and were not confirmed by the manufacturers' own notices, which NCPA summarises without figures.\n\nWhat would settle the picture: the manufacturers' notices with the new WAC for each package.",
+  "קישור": "https://www.ncpa.org/wac-decreases-coming-take-action-now",
+  "מקורות": [
+   {
+    "url": "https://www.ncpa.org/wac-decreases-coming-take-action-now",
+    "label": "NCPA",
+    "label_en": "NCPA"
+   },
+   {
+    "url": "https://healthcarequant.com/news/eli-lilly-basaglar-71-trulicity-40-wac-list-price-cuts-jan-2027/",
+    "label": "HealthcareQuant, 1 בינואר 2027",
+    "label_en": "HealthcareQuant, January 1 2027"
+   }
+  ],
+  "source_published_date": "2027-01-01",
+  "source_date_basis": "Built from NCPA's list of the January 1 WAC decreases, read in full, which names the products without percentages, and from HealthcareQuant's January 1 write-up, read in full, which carries the 71% and 40% figures, the rebate window and the $675 Novo list price. The marker is on because the percentages rest on that single trade write-up and not on the manufacturers' own notices. The card does not say what the new prices are in dollars for Basaglar or Trulicity, because neither page gives them. Novo Nordisk is named because NCPA lists it, but it is not an index member, so the symbols are Lilly and Pfizer only. The event is older than 18 hours, so it goes in at its source date with no push.",
+  "תאריך": "2027-01-01",
+  "הועלה": "2027-01-02 09:34",
+  "history_insert": true,
+  "suppress_push": true,
+  "symbols": [
+   "LLY",
+   "PFE"
+  ],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "eceb3dbddaed6fe00e9ae9217bd69645898b15f5ed4c713e0ee955d9b55b86b4"
+   }
+  }
  }
 ]
