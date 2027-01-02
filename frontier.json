@@ -10363,7 +10363,17 @@
       "summary": "Synavelle's S1 earbuds read brain activity from inside the ear and fade their own audio as sleep begins, a direct signal where watches only infer rest. The company claims 78.0% staging accuracy but publishes no sample or peer-reviewed test, and no price ahead of a Kickstarter launch. Live demonstrations at CES on January 6, 2027, and the crowdfunding terms that follow will show whether the measurement survives outside the lab.",
       "ticker": "Private",
       "time": "05:30",
-      "title": "Synavelle (Private) puts EEG electrodes in sleep earbuds that fade their own sound, but the accuracy claim has no published sample"
+      "title": "Synavelle (Private) puts EEG electrodes in sleep earbuds that fade their own sound, but the accuracy claim has no published sample",
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio-2026123100/synavelle-s1-eeg-sleep-earbuds-2027-01-02-en-87ebe08d62448d1e9d55613b5abafc3db44ce5013fd7214791559a7b6f0b4e56-summary.mp3",
+          "durationSeconds": 29.682
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/frontier-audio-2026123100/synavelle-s1-eeg-sleep-earbuds-2027-01-02-en-87ebe08d62448d1e9d55613b5abafc3db44ce5013fd7214791559a7b6f0b4e56-full.mp3",
+          "durationSeconds": 170.085
+        }
+      }
     }
   ]
 }
