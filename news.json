@@ -78426,5 +78426,53 @@
     "source_hash": "1cc389faf26712bbb32c26e772d263d6b7457875c7b2369b669499309a558fed"
    }
   }
+ },
+ {
+  "מזהה": "n-17170",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "הורמוז: הצבא האמריקאי הודיע לחברות ספנות כי השעה את התמיכה הביטחונית לחציית המצר ואינו ממליץ לחצות",
+  "כותרת_en": "Hormuz: the US military told shipping companies it has suspended security support for strait crossings and advises against transiting",
+  "summary": "הורמוז: הצבא האמריקאי הודיע לחברות ספנות כי השעה את התמיכה הביטחונית לחציית המצר ואינו ממליץ לחצות",
+  "summary_en": "Hormuz: the US military told shipping companies it has suspended security support for strait crossings and advises against transiting",
+  "טקסט": "**Not verified against a primary source**\n\nהצבא האמריקאי הודיע ביום שבת לחברות ספנות כי השעה את התמיכה הביטחונית לכלי שיט שמבקשים לחצות את מצר הורמוז, לאחר שארה\"ב פתחה בתקיפות אוויריות חדשות באיראן. כך דיווחה בלומברג מפי אנשים העוסקים בשינוע נפט וגז דרך המצר, וכך דיווחה גם רויטרס.\n\nלפי הדיווח, הצבא האמריקאי המליץ שלא לחצות את המצר ואמר כי אינו יכול להבטיח את שלומם של כלי השיט או של הצוותים. לא נמסר מתי תחזור התמיכה הביטחונית, ולא נמסר מה בדיוק כללה; לפי ynet, מדובר בסיוע ביטחוני ובליווי של מכליות מסחריות.\n\nלא פורסמה הודעה רשמית של הצבא האמריקאי או של פיקוד המרכז, הגורמים שמסרו את הדברים לא נקבו בשמם, ואף חברת ספנות לא אישרה בפומבי את הפסקת התמיכה.\n\nההשעיה באה לאחר שהמשמרות המהפכה אסרו על מכליות נפט לעגון במסופי נפט במפרץ הפרסי ובמפרץ עומאן מהשעה 17:00 לפי שעון טהראן, והזהירו שמסוף שיפר את האיסור ייחשב ליעד לגיטימי.\n\nמה שיבהיר את התמונה: הודעה רשמית של הצבא האמריקאי או של פיקוד המרכז, ומתי תחזור התמיכה הביטחונית.\n\nהמשך לידיעה n-17144.",
+  "טקסט_en": "**Not verified against a primary source**\n\nThe US military told shipping companies on Saturday that it had suspended security support for vessels seeking to cross the Strait of Hormuz, after the United States launched fresh air strikes on Iran. Bloomberg reported it, citing people involved in oil and gas shipments through the strait, and Reuters carried the report.\n\nAccording to the report, the US military advised against transiting the strait and said it could not guarantee the safety of vessels or crews. It did not say when the security support would resume, and it did not say what the support consisted of; Ynet described it as security assistance and an escort for commercial tankers.\n\nNo official statement was published by the US military or by Central Command, the people who provided the account were not named, and no shipping company publicly confirmed the suspension.\n\nThe suspension followed the Revolutionary Guards' ban on oil tankers docking at oil terminals in the Persian Gulf and the Gulf of Oman from 5 p.m. Tehran time, with a warning that any terminal defying the ban would be considered a legitimate target.\n\nWhat would settle the picture: an official statement from the US military or Central Command, and when the security support resumes.\n\nFollow-up to n-17144.",
+  "קישור": "https://www.dawn.com/news/2055497/us-military-suspends-hormuz-transit-support-for-shipping-companies-bloomberg-news-reports",
+  "מקורות": [
+   {
+    "url": "https://www.dawn.com/news/2055497/us-military-suspends-hormuz-transit-support-for-shipping-companies-bloomberg-news-reports",
+    "label": "דון בציטוט רויטרס, 2 בינואר 2027",
+    "label_en": "Dawn carrying Reuters, January 2 2027"
+   },
+   {
+    "url": "https://www.streetinsider.com/Reuters/US+military+suspends+Hormuz+transit+support+for+shipping+companies%2C+Bloomberg+News+reports/27532063.html",
+    "label": "רויטרס ב-StreetInsider, 2 בינואר 2027",
+    "label_en": "Reuters via StreetInsider, January 2 2027"
+   },
+   {
+    "url": "https://www.ynetnews.com/article/gzt48fbjz",
+    "label": "ynet, 2 בינואר 2027",
+    "label_en": "Ynet, January 2 2027"
+   },
+   {
+    "url": "https://clashreport.com/world/articles/u-s-suspends-security-support-for-ships-crossing-strait-of-hormuz-fb3tokdus4q",
+    "label": "Clash Report, 2 בינואר 2027",
+    "label_en": "Clash Report, January 2 2027"
+   }
+  ],
+  "source_published_date": "2027-01-02",
+  "source_date_basis": "Built from Reuters' dispatch as Dawn and StreetInsider carry the same text, and from Ynet and Clash Report, which report Bloomberg's account, all read. The marker is on because the whole account is second-hand twice over: Bloomberg's unnamed people involved in oil and gas shipments, relayed by Reuters, with no US military or Central Command statement and no named official. The card says that plainly rather than presenting the suspension as announced. It does not say what the security support consisted of or when it might resume, because no source did. The IRGC docking ban is the earlier card n-17144, which is why the relationship is a closing line and not a second account of the ban here. Fresh, so it pushes. Overlap checked: no earlier card covers a US escort or security-support arrangement for Hormuz transits.",
+  "תאריך": "2027-01-02",
+  "הועלה": "2027-01-02 10:46",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "36bf03da4fbafacd543a4478f886ffb2c0d3a9d60de94fb87552d7dc7e5e1102"
+   }
+  }
  }
 ]
