@@ -77186,5 +77186,48 @@
     "source_hash": "2e5a94b083015ca634fdef5977f518a47fb55dfb8569bad9e9942e91940478cf"
    }
   }
+ },
+ {
+  "מזהה": "n-17141",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "דובאי: הרוג ושני פצועים משברי יירוט של ההגנה האווירית בנד א-שבא",
+  "כותרת_en": "Dubai: one killed and two injured by debris from an air-defence interception in Nad Al Sheba",
+  "summary": "דובאי: הרוג ושני פצועים משברי יירוט של ההגנה האווירית בנד א-שבא",
+  "summary_en": "Dubai: one killed and two injured by debris from an air-defence interception in Nad Al Sheba",
+  "טקסט": "**Not verified against a primary source**\n\nהמרכז התקשורתי של ממשלת דובאי מסר בהודעה ברשת X כי הרשויות בדובאי טיפלו באירוע מוגבל לאחר שנפלו שברים על בניין בשכונת נד א-שבא, כתוצאה מפעולת יירוט מוצלחת של מערכות ההגנה האווירית. לפי ההודעה, נהרג אדם בעל אזרחות הודית ונפצעו שניים, שקיבלו את הטיפול הרפואי הנדרש.\n\nלפי גאלף ניוז, הבוקר החל עבור רבים באיחוד האמירויות עם התראת רשויות מפני איומי טילים וקריאה להישאר במקום מוגן, בשעה שצוות ההגנה האווירית טיפל בתקיפה האיראנית.\n\nאיראן שיגרה טילים בליסטיים לעבר ישראל ולעבר מדינות נוספות במזרח התיכון בתגובה לתקיפות האמריקאיות-ישראליות הבוקר, לפי רויטרס.",
+  "טקסט_en": "**Not verified against a primary source**\n\nDubai's Government Media Office said in a post on X that the authorities in Dubai dealt with a limited incident after debris fell on a building in the Nad Al Sheba area, caused by a successful air-defence interception. According to the statement, one person, an Indian national, was killed and two were injured and received the medical care they needed.\n\nGulf News reported that the morning began for many in the UAE with an alert from the authorities warning of potential missile threats and calling on people to shelter in place while the air-defence team dealt with the Iranian attack.\n\nIran has fired ballistic missiles at Israel and at other countries across the Middle East in response to this morning's US-Israeli strikes, according to Reuters.",
+  "קישור": "https://gulfnews.com/uae/1-dead-2-hurt-by-debris-caused-by-irans-attack-1.500803068",
+  "מקורות": [
+   {
+    "url": "https://gulfnews.com/uae/1-dead-2-hurt-by-debris-caused-by-irans-attack-1.500803068",
+    "label": "גאלף ניוז, 2 בינואר 2027",
+    "label_en": "Gulf News, January 2 2027"
+   },
+   {
+    "url": "https://www.skynewsarabia.com/middle-east/1915199-%D9%88%D9%81%D8%A7%D8%A9-%D8%B4%D8%AE%D8%B5-%D9%88%D8%A5%D8%B5%D8%A7%D8%A8%D8%A9-2-%D8%AF%D8%A8%D9%8A-%D8%AC%D8%B1%D8%A7%D8%A1-%D8%B3%D9%82%D9%88%D8%B7-%D8%B4%D8%B8%D8%A7%D9%8A%D8%A7",
+    "label": "סקיי ניוז ערביה, 2 בינואר 2027",
+    "label_en": "Sky News Arabia, January 2 2027"
+   },
+   {
+    "url": "https://www.timesofisrael.com/liveblog_entry/one-killed-two-others-hurt-from-interception-debris-in-dubai-amid-iranian-attacks/",
+    "label": "רויטרס ב'טיימס אוף ישראל', 2 בינואר 2027",
+    "label_en": "Reuters via The Times of Israel, January 2 2027"
+   }
+  ],
+  "source_published_date": "2027-01-02",
+  "source_date_basis": "Built from Gulf News, Sky News Arabia and Reuters' report carried by the Times of Israel live blog, all read. The marker is on because the Dubai Government Media Office statement was read as those outlets quote it, not on the office's own account. The card attributes the casualty figures and the cause to that statement: one dead, an Indian national, two injured and treated, debris from a successful interception on a building in Nad Al Sheba. It does not say what was intercepted, how many interceptions there were, or that the dead person was the first Gulf casualty of the round, because none of the pages read says any of that. Fresh, so it pushes.",
+  "תאריך": "2027-01-02",
+  "הועלה": "2027-01-02 07:18",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "1ff17a5d35ccaa2f0918b057b1592ec2b4d641161505e24ddba73538cb65fa62"
+   }
+  }
  }
 ]
