@@ -102,12 +102,13 @@ check('an optional fair-value range is carried, and a bad one is dropped without
 check('the range shows on the ends and in the header, while the bar keeps the midpoint', () => {
   const e = C.cleanEntry(base({ fair_value_low: 110, fair_value_high: 130 })).entry;
   assert.equal(C.hasRange(e), true);
-  assert.equal(C.fairText(e), '$110.00-130.00');
+  assert.equal(C.fairText(e), '$110\u2013130', 'v525: whole dollars above 100, en dash between the ends');
   const plain = C.cleanEntry(base({})).entry;
   assert.equal(C.hasRange(plain), false);
-  assert.equal(C.fairText(plain), '120.00');
+  assert.equal(C.fairText(plain), '120', 'v525: no cents on the single figure either');
   const g = C.gapRangeHtml(e);
   assert.ok(g.includes('+10.0%') && g.includes('+30.0%'), 'gap at both ends of the range: ' + g);
+  assert.ok(g.includes('+10.0%\u2013+30.0%'), 'v525: the percent range uses the same en dash: ' + g);
 });
 
 check('thesis and catalyst are carried, truncated, and a bad date is dropped', () => {
@@ -168,10 +169,10 @@ check('the PDF carries the table, the thesis, the catalyst and the range', () =>
     localStorage: { getItem: () => null, setItem() {}, removeItem() {} }, location: { search: '', href: 'https://x/' }, navigator: {},
     setTimeout, clearTimeout, URL, fetch: () => Promise.reject(new Error('offline')), File: function () {}, Blob: function () {}, Request: function () {}, Response: function () {} });
   const F = win.ExportPdf.fairRange;
-  assert.equal(F({ fair: 120, currency: 'USD' }), '120.00', 'no range: the single figure, as before');
-  assert.equal(F({ fair: 120, fair_low: 110, fair_high: 130, currency: 'USD' }), '$110.00-130.00');
-  assert.equal(F({ fair: 120, fair_low: 110, fair_high: 130, currency: 'JPY' }), '110.00-130.00', 'no symbol invented for an unknown currency');
-  assert.equal(F({ fair: 120, fair_low: 130, fair_high: 110 }), '120.00', 'a reversed range falls back to the midpoint');
+  assert.equal(F({ fair: 120, currency: 'USD' }), '120', 'v525: no range: the single figure, rounded, no cents');
+  assert.equal(F({ fair: 120, fair_low: 110, fair_high: 130, currency: 'USD' }), '$110\u2013130', 'v525: rounded, en dash');
+  assert.equal(F({ fair: 120, fair_low: 110, fair_high: 130, currency: 'JPY' }), '110\u2013130', 'no symbol invented for an unknown currency');
+  assert.equal(F({ fair: 120, fair_low: 130, fair_high: 110 }), '120', 'a reversed range falls back to the midpoint');
 });
 
 for (const [s, n] of results) console.log(s + '  ' + n);

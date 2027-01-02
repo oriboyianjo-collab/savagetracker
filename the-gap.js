@@ -276,15 +276,24 @@
   /* v523: optional fair-value range. The bar and the track record keep using fair_value (the midpoint);
      only the card ends and the review header show the range. */
   const SYM = { USD: '$', EUR: '€', GBP: '£', ILS: '₪' };
-  const money = (v, cur) => (SYM[cur] ? SYM[cur] : '') + num2(v);
+  const DASH = '\u2013';
+  /* v525: a fair value is display-only rounded and never shows cents (Ori's rounding rule).
+     Above 100 to whole dollars; below 100 to the nearest 0.50, with a trailing ".0" dropped.
+     The bar and the track record still read the exact fair_value: this touches display only. */
+  const fairNum = v => {
+    if (!isNum(v)) return '—';
+    const r = v > 100 ? Math.round(v) : Math.round(v * 2) / 2;
+    return r === Math.round(r) ? String(Math.round(r)) : r.toFixed(1);
+  };
+  const money = (v, cur) => (SYM[cur] ? SYM[cur] : '') + fairNum(v);
   const hasRange = e => !!(e && e.fair_low && e.fair_high && e.fair_low < e.fair_high);
-  const fairText = e => hasRange(e) ? money(e.fair_low, e.currency) + '-' + num2(e.fair_high) : num2(e.fair);
+  const fairText = e => hasRange(e) ? money(e.fair_low, e.currency) + DASH + fairNum(e.fair_high) : fairNum(e.fair);
   const fairTextHtml = e => '<bdi dir="ltr">' + esc(fairText(e)) + '</bdi>';
   /* the gap at the two ends of the range, shown small next to the headline gap */
   const gapRangeHtml = e => {
     if (!hasRange(e) || !(e.price > 0)) return '';
     const lo = (e.fair_low / e.price - 1) * 100, hi = (e.fair_high / e.price - 1) * 100;
-    return '<span class="gp-gapr"><bdi dir="ltr">(' + esc(pct1(lo)) + ' - ' + esc(pct1(hi)) + ')</bdi></span>';
+    return '<span class="gp-gapr"><bdi dir="ltr">(' + esc(pct1(lo)) + DASH + esc(pct1(hi)) + ')</bdi></span>';
   };
   const pct1 = v => (isNum(v) ? (v > 0 ? '+' : '') + v.toFixed(1) + '%' : '—');
 
@@ -573,7 +582,7 @@
   }
 
   // ---------------------------------------------------------------- public API
-  g.GapCore = { cleanEntry, parseIndex, barState, headline, filterEntries, sortEntries, counts, confDots, mdToSections, blocksOf, SORT_RANK, SORTS, rankOf, holdingsLine, disclosureFor, disclosureFooter, DISCLOSURE, DISCLOSURE_HE, hasRange, fairText, gapRangeHtml, tableHtml, isNumericCell };
+  g.GapCore = { cleanEntry, parseIndex, barState, headline, filterEntries, sortEntries, counts, confDots, mdToSections, blocksOf, SORT_RANK, SORTS, rankOf, holdingsLine, disclosureFor, disclosureFooter, DISCLOSURE, DISCLOSURE_HE, hasRange, fairText, fairNum, gapRangeHtml, tableHtml, isNumericCell };
 
   g.GapScreen = {
     mount(deps) {

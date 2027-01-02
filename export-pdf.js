@@ -29,20 +29,28 @@
   /* v523: the exported header shows the fair-value range when the review carries one; the bar and the
      track record keep the midpoint. Symbol only for currencies we know. */
   const SYM = { USD: '$', EUR: '\u20ac', GBP: '\u00a3', ILS: '\u20aa' };
+  const DASH = '\u2013';
+  /* v525: the printed fair value follows the app's rounding rule and never shows cents: above 100 to
+     whole dollars, below 100 to the nearest 0.50 with a trailing ".0" dropped. Display only. */
+  function fairNum(v) {
+    if (!(typeof v === 'number' && isFinite(v))) return '\u2014';
+    const r = v > 100 ? Math.round(v) : Math.round(v * 2) / 2;
+    return r === Math.round(r) ? String(Math.round(r)) : r.toFixed(1);
+  }
   /* the two ends of the range, as the small parenthetical the screen shows next to the gap */
   function gapRangeSuffix(e) {
     const lo = Number(e && e.fair_low), hi = Number(e && e.fair_high), p = Number(e && e.price);
     if (!(isFinite(lo) && isFinite(hi) && lo > 0 && hi > lo && p > 0)) return '';
     const f = v => (v > 0 ? '+' : '') + v.toFixed(1) + '%';
-    return '  (' + f((lo / p - 1) * 100) + ' - ' + f((hi / p - 1) * 100) + ')';
+    return '  (' + f((lo / p - 1) * 100) + DASH + f((hi / p - 1) * 100) + ')';
   }
   function fairRange(e) {
     const lo = Number(e && e.fair_low), hi = Number(e && e.fair_high);
     if (isFinite(lo) && isFinite(hi) && lo > 0 && hi > lo) {
       const sym = SYM[String(e.currency || '').toUpperCase()] || '';
-      return sym + lo.toFixed(2) + '-' + hi.toFixed(2);
+      return sym + fairNum(lo) + DASH + fairNum(hi);
     }
-    return Number(e && e.fair).toFixed(2);
+    return fairNum(Number(e && e.fair));
   }
   const HOLD_DISCLOSURE = 'Auto-generated research, for information only. The author and the publisher may hold positions in securities discussed and may trade them at any time. This is not investment advice and not a recommendation regarding any security.';
 
@@ -1104,6 +1112,7 @@
     get engineLoaded() { return !!engine; },
     disclosureText: HOLD_DISCLOSURE,
     fairRange: fairRange,
+    fairNum: fairNum,
     gapRangeSuffix: gapRangeSuffix,
     diag: diagRead,
     diagLine: diagLine,
