@@ -76771,5 +76771,43 @@
     "source_hash": "50fe295cf2b55c856420ac061ed472e853ac2c634333b43cfe181cb8546442fc"
    }
   }
+ },
+ {
+  "מזהה": "n-17131",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "איחוד האמירויות: מערכות ההגנה זיהו איום אווירי, והתראות חירום חוזרות נשלחו בדובאי ובאבו דאבי",
+  "כותרת_en": "UAE: air defences detected an aerial threat, with repeated emergency alerts in Dubai and Abu Dhabi",
+  "summary": "איחוד האמירויות: מערכות ההגנה זיהו איום אווירי, והתראות חירום חוזרות נשלחו בדובאי ובאבו דאבי",
+  "summary_en": "UAE: air defences detected an aerial threat, with repeated emergency alerts in Dubai and Abu Dhabi",
+  "טקסט": "**Not verified against a primary source**\n\nמשרד ההגנה של איחוד האמירויות מסר כי מערכות ההגנה האווירית זיהו איום המכוון נגד המדינה, כי כל קול שנשמע הוא תוצאה של יירוטים של מערכות ההגנה, וכי המשרד בכוננות מלאה ומוכן להגיב לכל איום. בהודעה שפרסם המשרד בחשבון ה-X שלו בשעה 6:08 ביקש מהציבור לנהוג בזהירות, לפעול לפי הנחיות הרשויות הרשמיות ולהתעדכן בערוצים הרשמיים בלבד, לפי גאלף ניוז.\n\nתושבי דובאי ואבו דאבי קיבלו בשעות הבוקר כמה התראות חירום על איום טילים אפשרי. לפי הרשות הלאומית לניהול חירום ואסונות (NCEMA), איום טילים זוהה בסביבות 4:23, והודעת הרגעה נשלחה ב-4:34. ב-5:42 נקראו התושבים בשתי הערים להיכנס למבנה מוגן קרוב, ולאחר התראת טילים נוספת באבו דאבי הוציא משרד הפנים הודעת הרגעה ומסר כי ניתן לחזור לפעילות רגילה בזהירות.\n\nההודעות לא מסרו מי שיגר את האיום, מה יורט, אם משהו נפגע, ולא פורסמו נתוני נזק או נפגעים.",
+  "טקסט_en": "**Not verified against a primary source**\n\nThe UAE's defence ministry said its air defence systems had detected a threat directed towards the country, that any sounds heard were the result of air defence interceptions, and that the ministry was on full alert and ready to respond to any threat. In a statement posted on its X account at 6.08am it asked the public to exercise caution, follow the instructions of the official authorities and follow updates only through official channels, according to Gulf News.\n\nResidents in Dubai and Abu Dhabi received several emergency alerts early on Saturday warning of a potential missile threat. The National Emergency Crisis and Disaster Management Authority said a missile threat was detected at around 4.23am, and an all-clear followed at 4.34am. At 5.42am residents in both cities were told to seek shelter in the nearest secure building, and after a fresh missile alert in Abu Dhabi the interior ministry issued an all-clear, saying residents could resume normal activities while remaining cautious.\n\nThe statements did not say who launched the threat, what was intercepted, or whether anything was hit, and no damage or casualty figures were published.",
+  "קישור": "https://gulfnews.com/uae/uae-detects-aerial-threat-says-sounds-heard-are-from-air-defence-interceptions-1.500802913",
+  "מקורות": [
+   {
+    "url": "https://gulfnews.com/uae/uae-detects-aerial-threat-says-sounds-heard-are-from-air-defence-interceptions-1.500802913",
+    "label": "גאלף ניוז, 2 בינואר 2027",
+    "label_en": "Gulf News, January 2 2027"
+   },
+   {
+    "url": "https://gulfnews.com/uae/uae-issues-missile-alert-as-us-israel-launch-fresh-strikes-on-iran-1.500802948",
+    "label": "גאלף ניוז, 2 בינואר 2027",
+    "label_en": "Gulf News, January 2 2027"
+   }
+  ],
+  "source_published_date": "2027-01-02",
+  "source_date_basis": "Built from two Gulf News reports, both read, which quote the UAE defence ministry's statement on X and the National Emergency Crisis and Disaster Management Authority's timeline. The marker is on because I read the ministry's statement as Gulf News quotes it. The card records the repetition and the clock times because that is the development: a threat detection at 4.23, an all-clear at 4.34, a fresh alert at 5.42 and a further all-clear after an alert in Abu Dhabi. It does not claim a count of alerts, because no page I read gives one, and it does not attribute the threat to Iran, because the ministry does not. Fresh, so it pushes.",
+  "תאריך": "2027-01-02",
+  "הועלה": "2027-01-02 05:30",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "e25a09121f1b3c62ad661aae043b931038607c9e38ecdfb95c88d8fe69a50c37"
+   }
+  }
  }
 ]
