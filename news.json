@@ -75221,5 +75221,43 @@
     "source_hash": "854354ca84e1fe139858f869c57fe3c9b75e5e7339f1ddfa0653c57766578d6c"
    }
   }
+ },
+ {
+  "מזהה": "n-17188",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "רוסיה: שגרירותה בטהראן מכנה את התקיפות האמריקאיות-ישראליות באיראן \"מעשה תוקפנות נוסף, בלתי מוצדק ובלתי חוקי\"",
+  "כותרת_en": "Russia: its embassy in Tehran calls the US-Israeli strikes on Iran \"another unjustified and unlawful act of aggression\"",
+  "summary": "רוסיה: שגרירותה בטהראן מכנה את התקיפות האמריקאיות-ישראליות באיראן \"מעשה תוקפנות נוסף, בלתי מוצדק ובלתי חוקי\"",
+  "summary_en": "Russia: its embassy in Tehran calls the US-Israeli strikes on Iran \"another unjustified and unlawful act of aggression\"",
+  "טקסט": "**Not verified against a primary source**\n\nשגרירות רוסיה בטהראן פרסמה הודעה בערוץ הטלגרם שלה שבה כינתה את התקיפות האמריקאיות-ישראליות באיראן \"מעשה תוקפנות נוסף, בלתי מוצדק ובלתי חוקי\", לפי רויטרס. לפי אינטרפקס, ההודעה כותרתה \"הצהרת השגרירות בקשר לתוקפנות בלתי מנומקת ובלתי חוקית נוספת של ארצות הברית וישראל נגד איראן\".\n\nלפי אינטרפקס, השגרירות מסרה כי היא עצמה והקונסוליות הכלליות של רוסיה באיספהאן וברשת (Rasht) פועלות בשגרה, והמליצה לאזרחים רוסים באיראן לגלות זהירות מרבית, לשהות במקומות בטוחים ובמרחק ממתקנים צבאיים ומתקנים רגישים אחרים, ולהימנע לחלוטין מצילום ומהסרטה של תקריות צבאיות, ובכלל בערים ובסביבתן, ברחובות ובכבישים המהירים. עוד המליצה השגרירות לסמוך רק על מקורות רשמיים של השלטונות באיראן ולהפסיק לעקוב אחר ערוצים שמפיצים בהלה או מידע כוזב או קוראים לפעולות בלתי חוקיות.\n\nההודעה לא כללה צעד מעבר להמלצות הביטחון, ולא פורסמה הודעה של הקרמלין או של משרד החוץ הרוסי על התקיפות במקורות שנקראו.\n\nמה שיבהיר את התמונה: הודעה של הקרמלין או של משרד החוץ הרוסי, או צעד ממשי כלשהו.",
+  "טקסט_en": "**Not verified against a primary source**\n\nRussia's embassy in Tehran published a statement on its Telegram channel calling the US-Israeli strikes on Iran another \"unjustified and unlawful act of aggression\", according to Reuters. According to Interfax, the statement was titled \"statement of the embassy in connection with another unmotivated and unlawful aggression by the United States and Israel against Iran\".\n\nAccording to Interfax, the embassy said it and Russia's consulates general in Isfahan and Rasht are working normally, and advised Russian citizens in Iran to show maximum caution, to stay in safe places away from military and other sensitive facilities, and not to photograph or film military incidents at all, including in cities and their surroundings, on streets and on highways. The embassy also advised relying only on official Iranian sources and unsubscribing from channels that sow panic, publish disinformation or call for unlawful actions.\n\nThe statement attached no measure beyond the safety advice, and no statement by the Kremlin or Russia's foreign ministry on the strikes appeared in the sources read.\n\nWhat would settle the picture: a statement by the Kremlin or Russia's foreign ministry, or an actual measure.",
+  "קישור": "https://www.interfax.ru/russia/1140165",
+  "מקורות": [
+   {
+    "url": "https://www.interfax.ru/russia/1140165",
+    "label": "אינטרפקס, 2 בינואר 2027",
+    "label_en": "Interfax, January 2 2027"
+   },
+   {
+    "url": "https://www.dawn.com/news/2055524/russian-embassy-in-tehran-calls-us-israeli-strikes-unlawful",
+    "label": "רויטרס ב-Dawn, 2 בינואר 2027",
+    "label_en": "Reuters via Dawn, January 2 2027"
+   }
+  ],
+  "source_published_date": "2027-01-02",
+  "source_date_basis": "Built from Interfax's account of the embassy's statement and from Reuters as Dawn carries it, both read. The marker is on because the embassy's Telegram post itself was not read: its wording and its advice reach the card through two agencies. The card attaches no measure because the statement attached none, and it does not present this as Russia's government position beyond the embassy's own statement, since no Kremlin or foreign ministry statement was read. Fresh, so it pushes. Proofread fixes before append: 'רשת' now carries '(Rasht)' so it is not read as 'online'; the filming advice now includes city surroundings, streets and highways; the channels to unsubscribe from now include those calling for unlawful actions; 'המלצות הביטחון והנסיעה' became 'המלצות הביטחון' because the statement carried no travel advice; the quoted phrase now keeps 'another' inside the quotation marks, as Reuters and Interfax both have it; and the attribution no longer says the post went out on Saturday, since the sources give no posting time.",
+  "תאריך": "2027-01-02",
+  "הועלה": "2027-01-02 13:08",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "574e2ec7bee798ca02440ed35354309ae7f33d60268ca3e347cfd5444c583548"
+   }
+  }
  }
 ]
