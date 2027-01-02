@@ -8539,7 +8539,17 @@
       "lang": "en",
       "ticker": "LMT",
       "category": "COMPANY REVIEW",
-      "featured": true
+      "featured": true,
+      "audio": {
+        "summary": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026123100/lmt-2027-01-02-1100-en-03c198984f9b0d6abeab7ba23fe91093c39d44f99e2ff792e5343f93814ca8e3-summary.mp3",
+          "durationSeconds": 27.065
+        },
+        "full": {
+          "src": "https://github.com/oriboyianjo-collab/savagetracker/releases/download/footnote-audio-2026123100/lmt-2027-01-02-1100-en-03c198984f9b0d6abeab7ba23fe91093c39d44f99e2ff792e5343f93814ca8e3-full.mp3",
+          "durationSeconds": 213.951
+        }
+      }
     }
   ]
 }
