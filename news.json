@@ -77406,5 +77406,48 @@
     "source_hash": "6eef0d452c377c01d69329edd3756039b420305e121c024de90cfbc39614fe4f"
    }
   }
+ },
+ {
+  "מזהה": "n-17146",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "סבא\"א: ביקשנו מאיראן מידע על הבטיחות הגרעינית בעקבות הדיווח על תקיפת פורדו, ולא התקבלה תשובה",
+  "כותרת_en": "IAEA says it is seeking nuclear safety information from Iran over the reported Fordow strike and has had no response",
+  "summary": "סבא\"א: ביקשנו מאיראן מידע על הבטיחות הגרעינית בעקבות הדיווח על תקיפת פורדו, ולא התקבלה תשובה",
+  "summary_en": "IAEA says it is seeking nuclear safety information from Iran over the reported Fordow strike and has had no response",
+  "טקסט": "**Not verified against a primary source**\n\nסבא\"א מסרה כי היא עוקבת מקרוב אחר המצב במזרח התיכון ומבקשת מידע מרשות הפיקוח הגרעיני של איראן בנושאי בטיחות ואבטחה גרעיניות, וכי \"עד כה לא התקבלה תשובה\". לפי רויטרס, הסוכנות ציינה כי שמה לב להודעה הפומבית של הארגון האיראני לאנרגיה אטומית על תקיפת מתקן הגרעין בפורדו, ולהודעה כי אין סכנה לזיהום רדיואקטיבי לאוכלוסייה בסביבה.\n\nפורדו, שנבנה בעומק הר ליד העיר קום מדרום לטהראן, הוא המתקן שעל תקיפתו דיווח הארגון האיראני לאנרגיה אטומית בשעות הבוקר. סבא\"א לא אישרה נזק למתקן ולא פרסמה נתונים רדיולוגיים, ותשובת איראן לבקשת המידע טרם הגיעה.\n\nצה\"ל מסר קודם לכן כי אחד מיעדי המבצע המחודש, שאותו הוא מכנה \"ברית אמת\", הוא פגיעה נוספת בתוכנית הגרעין של איראן ומניעת שיקומה.",
+  "טקסט_en": "**Not verified against a primary source**\n\nThe International Atomic Energy Agency said it was closely monitoring the situation in the Middle East and seeking information from the Iran Nuclear Regulatory Authority regarding nuclear safety and security, and that \"no response has been received so far\", Reuters reported. The agency said it noted the public statement by the Atomic Energy Organisation of Iran reporting an attack on the Fordow nuclear facility and indicating that there was no risk of radioactive contamination to the population in its vicinity.\n\nFordow, built deep inside a mountain near the city of Qom south of Tehran, is the facility whose strike the Iranian atomic energy organisation reported early on Saturday. The IAEA has not confirmed damage at the site or published radiological data, and Iran has not yet answered its request.\n\nThe Israeli military said earlier that one of the objectives of the renewed operation, which it calls True Alliance, was to further damage Iran's nuclear program and prevent Tehran from rebuilding it.",
+  "קישור": "https://www.dawn.com/news/2055469/un-watchdog-iaea-seeks-nuclear-safety-information-from-iran",
+  "מקורות": [
+   {
+    "url": "https://www.dawn.com/news/2055469/un-watchdog-iaea-seeks-nuclear-safety-information-from-iran",
+    "label": "רויטרס בדון, 2 בינואר 2027",
+    "label_en": "Reuters via Dawn, January 2 2027"
+   },
+   {
+    "url": "https://www.walla.co.il/news/breaking-news/383969085",
+    "label": "רויטרס בוואלה, 2 בינואר 2027",
+    "label_en": "Reuters via Walla, January 2 2027"
+   },
+   {
+    "url": "https://bnonews.com/index.php/2027/01/iaea-seeks-information-from-iran-after-reported-strike-on-fordow-nuclear-facility/",
+    "label": "BNO News, 2 בינואר 2027",
+    "label_en": "BNO News, January 2 2027"
+   }
+  ],
+  "source_published_date": "2027-01-02",
+  "source_date_basis": "Built from Reuters' report as carried by Dawn and Walla, and from BNO News, which carries the IAEA statement's wording at length. The marker is on because the IAEA statement was read as those outlets quote it, not on the agency's own site. The card separates three things that are easy to blur: the agency asking for information and getting no answer, the Iranian organisation's claim that Fordow was hit with no radiation risk, and the absence of any IAEA confirmation of damage or radiological reading. It does not say Fordow was destroyed or that a leak occurred. Fresh, so it pushes.",
+  "תאריך": "2027-01-02",
+  "הועלה": "2027-01-02 08:49",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "93ffca44047bafdfdd5b58e489aa93145243e73d902a0ed7049319046fbc0881"
+   }
+  }
  }
 ]
