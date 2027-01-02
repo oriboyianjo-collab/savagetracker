@@ -1,7 +1,7 @@
 {
  "version": 2,
  "hash_version": 2,
- "updated": "2027-01-02T08:29:21.775Z",
+ "updated": "2027-01-02T09:17:22.767Z",
  "reviews": {
   "2027-01-01-GDDY": {
    "status": "active",
@@ -226,6 +226,13 @@
    "hv": 2,
    "ticker": "UNH",
    "at": "2027-01-02T08:29:21.775Z"
+  },
+  "2027-01-02-BURL": {
+   "status": "active",
+   "hash": "be2f23fe3b6fda6201d3c60f1ab08f3f",
+   "hv": 2,
+   "ticker": "BURL",
+   "at": "2027-01-02T09:17:22.767Z"
   }
  }
 }
