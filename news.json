@@ -77143,5 +77143,48 @@
     "source_hash": "ef0fde9558526c18113c9f0918366a7c8faa0b6e82ce71558ced8a28079c13d0"
    }
   }
+ },
+ {
+  "מזהה": "n-17140",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "איראן: סגירה ארצית של בתי ספר ואוניברסיטאות; בטהראן ובפארס משרדי הממשלה יעברו לעבודה מרחוק",
+  "כותרת_en": "Iran closes schools and universities nationwide; government offices in Tehran and Fars move to remote work",
+  "summary": "איראן: סגירה ארצית של בתי ספר ואוניברסיטאות; בטהראן ובפארס משרדי הממשלה יעברו לעבודה מרחוק",
+  "summary_en": "Iran closes schools and universities nationwide; government offices in Tehran and Fars move to remote work",
+  "טקסט": "**Not verified against a primary source**\n\nהשידור הממלכתי האיראני דיווח כי בתי הספר והאוניברסיטאות ברחבי איראן ייסגרו עד להודעה חדשה, בעקבות התקיפות האמריקאיות-ישראליות.\n\nלשכת מושל מחוז טהראן הודיעה כי עובדי המדינה בכל המחוז יעברו לעבודה מרחוק מהשבת ועד להודעה חדשה. לפי ההודעה, שירותי החירום, מוסדות הבריאות, הרשויות המקומיות והכוחות הצבאיים והביטחוניים פטורים מההנחיה, וכך גם בכירים ועובדים שהוגדרו חיוניים. סניפי בנק נבחרים יישארו פתוחים, ובהם סניפים למט\"ח ולכספות.\n\nהממשל המחוזי של פארס הודיע כי משרדי הממשלה במחוז יעבדו מרחוק ביום שבת, כי הלימודים בכל בתי הספר בכל השכבות ובשתי המשמרות יהיו מרחוק, וכך גם הלימודים באוניברסיטאות. כל בחינות בתי הספר ביום שבת בוטלו. מההחלטה הזו פטורים היחידות המבצעיות של גופי השירות וההצלה, הרשויות המקומיות, המרכזים הרפואיים והמערכות הצבאיות, המשטרתיות והביטחוניות, ודרגי הניהול במחוז אינם נכללים בעבודת מרחוק.",
+  "טקסט_en": "**Not verified against a primary source**\n\nIran's state television reported that schools and universities across the country will be closed until further notice following the US-Israeli strikes.\n\nThe Tehran provincial governor's office announced that government employees across the province will work remotely from Saturday until further notice. Emergency services, healthcare facilities, municipalities and the military and security forces are exempt from the order, along with senior officials and employees deemed essential. Selected bank branches will remain open, including those offering foreign exchange services and safe deposit boxes.\n\nThe Fars provincial administration announced that government offices in the province would work remotely on Saturday, that teaching in all schools at every level and in both shifts would be remote, and that university teaching would also be remote. All school exams on Saturday were cancelled. Operational units of service and relief agencies, municipalities, medical centres and the military, police and security bodies are exempt, and the province's management ranks are not covered by the remote-work order.",
+  "קישור": "https://www.iranintl.com/en/202701028767",
+  "מקורות": [
+   {
+    "url": "https://www.iranintl.com/en/202701021143",
+    "label": "איראן אינטרנשיונל, 2 בינואר 2027",
+    "label_en": "Iran International, January 2 2027"
+   },
+   {
+    "url": "https://www.iranintl.com/en/202701028767",
+    "label": "איראן אינטרנשיונל, 2 בינואר 2027",
+    "label_en": "Iran International, January 2 2027"
+   },
+   {
+    "url": "https://fars.iqna.ir/fa/news/4399935/%D8%A7%D8%AF%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%D9%81%D8%A7%D8%B1%D8%B3-%D8%B4%D9%86%D8%A8%D9%87-12-%D8%AF%DB%8C-%D8%AF%D9%88%D8%B1%DA%A9%D8%A7%D8%B1-%D8%B4%D8%AF%D9%86%D8%AF",
+    "label": "איקנא (פארס), 2 בינואר 2027",
+    "label_en": "IQNA (Fars), January 2 2027"
+   }
+  ],
+  "source_published_date": "2027-01-02",
+  "source_date_basis": "Built from two Iran International reports and one Iranian provincial agency report, all read. The marker is on because I read the outlets' accounts of the state television announcement and of the two provincial notices, not the notices themselves. The card states what each announcement covers and who it exempts, because the exemptions are the part that shows this is a continuity measure rather than a shutdown: emergency services, hospitals, municipalities, security forces and bank branches with foreign exchange stay at work. It does not say how long the measures will last, because neither announcement gave an end date. The nationwide closure rests on state television as Iran International reports it; the remote-work orders are provincial, for Tehran and Fars. The title names Tehran and Fars for the remote-work part rather than saying government offices generally, because only those two provinces' orders were read. Fresh, so it pushes.",
+  "תאריך": "2027-01-02",
+  "הועלה": "2027-01-02 06:42",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "2e5a94b083015ca634fdef5977f518a47fb55dfb8569bad9e9942e91940478cf"
+   }
+  }
  }
 ]
