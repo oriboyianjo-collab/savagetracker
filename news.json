@@ -75007,5 +75007,43 @@
     "source_hash": "03da22590f48bf60f60bb075e7a3f388fb1b238f72b52837718b8624b6b4f1b9"
    }
   }
+ },
+ {
+  "מזהה": "n-17183",
+  "category": "macro",
+  "sectors": [],
+  "tags_version": 1,
+  "כותרת": "עיראק: שתי תקיפות אוויריות על מטה חברת אל-מוהנדס במדבר א-סמאווה שבמחוז אל-מות'נא",
+  "כותרת_en": "Iraq: two airstrikes on the Al-Muhandis company headquarters in the Samawah desert in Muthanna province",
+  "summary": "עיראק: שתי תקיפות אוויריות על מטה חברת אל-מוהנדס במדבר א-סמאווה שבמחוז אל-מות'נא",
+  "summary_en": "Iraq: two airstrikes on the Al-Muhandis company headquarters in the Samawah desert in Muthanna province",
+  "טקסט": "**Not verified against a primary source**\n\nלשכת ההסברה הביטחונית של המפקד העליון של הכוחות המזוינים בעיראק מסרה, בהודעה שהגיעה לסוכנות הידיעות העיראקית אינ\"א, כי בשעה 11:30 ביום שבת נפגע מטה חברת אל-מוהנדס במדבר א-סמאווה שבמחוז אל-מות'נא בשתי תקיפות אוויריות, וכי בתקיפות נהרגו ונפצעו מספר בני אדם.\n\nההודעה לא מסרה כמה נהרגו או נפצעו, מה היה אמצעי התקיפה, מה נפגע במתחם ומי ביצע אותה. לפי שפאק ניוז, התקיפות כוונו לעמדות של אל-חשד א-שעבי במדבר שבמחוז אל-מות'נא, והמקור שמסר לה את הדבר לא פירט נפגעים או היקף נזק.\n\nזו תקיפה נפרדת מהתקיפה באזור אל-הבנה שבכ'אד'מיה ומהתקיפה באזור אל-בוביאת שבכרבלא, שתיהן דווחו על ידי אותו גוף באותו יום.\n\nלא פורסמה הודעה אמריקאית או ישראלית על התקיפה, ולא נטל איש אחריות עליה.\n\nמה שיבהיר את התמונה: מניין ההרוגים והפצועים, ומה נפגע במתחם החברה.",
+  "טקסט_en": "**Not verified against a primary source**\n\nThe Security Media Office of the commander-in-chief of Iraq's armed forces said in a release received by the Iraqi News Agency that at 11:30 on Saturday the headquarters of the Al-Muhandis company in the Samawah desert in Muthanna province was hit by two aerial attacks, and that a number of people were killed and wounded.\n\nThe statement gave no number of dead or wounded, did not say what the attack involved, what was hit in the compound or who carried it out. According to Shafaq News, the strikes targeted PMF positions in the desert in Muthanna province, and the source it cited gave no casualty figures or account of the damage.\n\nThis is a separate attack from the one in the al-Habna area of Kadhimiya and the one in the al-Bubiyat area of Karbala, both reported by the same office the same day.\n\nNo US or Israeli statement on the attack was published, and nobody claimed responsibility for it.\n\nWhat would settle the picture: the number of dead and wounded, and what was hit in the company compound.",
+  "קישור": "https://ina.iq/ar/security/284532-.html",
+  "מקורות": [
+   {
+    "url": "https://ina.iq/ar/security/284532-.html",
+    "label": "אינ\"א, הודעת לשכת ההסברה הביטחונית, 2 בינואר 2027",
+    "label_en": "INA, Security Media Office statement, January 2 2027"
+   },
+   {
+    "url": "https://shafaq.com/en/Security/Strikes-target-PMF-positions-in-Iraq-s-Al-Muthanna",
+    "label": "שפאק ניוז, 2 בינואר 2027",
+    "label_en": "Shafaq News, January 2 2027"
+   }
+  ],
+  "source_published_date": "2027-01-02",
+  "source_date_basis": "Built from the Security Media Office statement as INA carried it in Arabic, with the time it gives (11:30), and from Shafaq News, both read. Anadolu's report on the same pair of statements is not cited because the Kadhimiya card n-17182 already carries it, and the company's own background, a state company linked to the PMF set up by a cabinet decision in November 2022, is therefore not on this card; the card attributes the PMF identification of the site to Shafaq instead. The marker is on because the attack is documented by the Iraqi side only, no US or Israeli statement on it was published and nobody claimed it. The card keeps this site apart from the Kadhimiya and Karbala attacks reported by the same office the same day. This desert site has been struck before, in March 2026, so the card is explicit that it rests on the statement dated January 2, 2027 and on nothing earlier. Fresh, so it pushes.",
+  "תאריך": "2027-01-02",
+  "הועלה": "2027-01-02 12:14",
+  "history_insert": false,
+  "suppress_push": false,
+  "symbols": [],
+  "_translation": {
+   "en": {
+    "schema_version": 1,
+    "source_hash": "9db49fd59a5fcb7718d3a416ad01f0e945bea6564f53b9f2c83fc9dc937a4155"
+   }
+  }
  }
 ]
